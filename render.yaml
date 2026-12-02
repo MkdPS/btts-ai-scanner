@@ -2,7 +2,7 @@ services:
   - type: web
     name: btts-ai-scanner
     runtime: docker
-    plan: starter
+   plan: free
     healthCheckPath: /health
     envVars:
       - key: FOOTYSTATS_API_KEY
