@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: btts-ai-scanner
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: FOOTYSTATS_API_KEY
+        sync: false
+      - key: FOOTYSTATS_LEAGUE_ID
+        value: "1625"
