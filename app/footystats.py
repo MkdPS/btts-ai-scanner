@@ -6,7 +6,7 @@ from .config import settings
 BASE_URL = "https://api.football-data-api.com"
 
 
-async def get_demo_league_table():
+async def get_league_table():
 
     params = {
         "key": settings.footystats_api_key,
