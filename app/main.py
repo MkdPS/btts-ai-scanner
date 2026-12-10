@@ -14,8 +14,9 @@ from late_goal_engine import (
 
 
 app = FastAPI(
-    title="Late Goal AI Scanner",
-    version="0.2.0"
+    title="Football AI Scanner",
+    version="0.3.0"
+)
 )
 
 
