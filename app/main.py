@@ -23,7 +23,7 @@ app = FastAPI(
 @app.get("/")
 def root():
     return {
-        "service": "Late Goal AI Scanner",
+        "service": "Football AI Scanner",
         "status": "online",
         "message": "Backend ready"
     }
@@ -33,7 +33,7 @@ def root():
 def health():
     return {
         "status": "ok",
-        "service": "Late Goal AI Scanner"
+        "service": "Football AI Scanner"
     }
 
 
