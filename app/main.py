@@ -1,4 +1,5 @@
 
+
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -6,8 +7,7 @@ from pydantic import BaseModel, Field
 
 from .engine import btts_probability
 from .footystats import get_league_table
-
-from late_goal_engine import (
+from .late_goal_engine import (
     TeamStats,
     calculate_late_goal_score
 )
@@ -16,7 +16,6 @@ from late_goal_engine import (
 app = FastAPI(
     title="Football AI Scanner",
     version="0.3.0"
-)
 )
 
 
@@ -41,7 +40,7 @@ def health():
 @app.get("/api/test/footystats")
 async def test_footystats():
     try:
-       data = await get_league_table()
+        data = await get_league_table()
 
         return {
             "connected": True,
@@ -120,4 +119,3 @@ def calculate_late_goal(payload: LateGoalRequest):
             "dynamics": result["dynamics"]
         }
     }
-
