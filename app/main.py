@@ -13,7 +13,7 @@ from .late_goal_engine import (
 )
 
 
-app = FastAPI
+
     title="Football AI Scanner",
     version="0.3.0"
 )
