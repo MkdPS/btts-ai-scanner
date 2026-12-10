@@ -1,5 +1,3 @@
-
-
 import httpx
 
 from .config import settings
@@ -29,5 +27,7 @@ async def get_demo_league_table():
             params=params,
             headers=headers
         )
+
         response.raise_for_status()
+
         return response.json()
