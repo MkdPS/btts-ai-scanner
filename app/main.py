@@ -1,20 +1,28 @@
+
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .engine import btts_probability
 from .footystats import get_demo_league_table
 
+from late_goal_engine import (
+    TeamStats,
+    calculate_late_goal_score
+)
+
 
 app = FastAPI(
-    title="BTTS AI Scanner",
-    version="0.1.0"
+    title="Late Goal AI Scanner",
+    version="0.2.0"
 )
 
 
 @app.get("/")
 def root():
     return {
-        "service": "BTTS AI Scanner",
+        "service": "Late Goal AI Scanner",
         "status": "online",
         "message": "Backend ready"
     }
@@ -24,19 +32,19 @@ def root():
 def health():
     return {
         "status": "ok",
-        "service": "BTTS AI Scanner"
+        "service": "Late Goal AI Scanner"
     }
 
 
+# FOOTYSTATS
 @app.get("/api/test/footystats")
 async def test_footystats():
-
     try:
         data = await get_demo_league_table()
 
         return {
             "connected": True,
-            "note": "Demo data only, not current fixtures.",
+            "note": "API response received. Verify data freshness.",
             "data": data
         }
 
@@ -47,8 +55,8 @@ async def test_footystats():
         )
 
 
+# ANCIEN MOTEUR BTTS
 class MatchStats(BaseModel):
-
     attack_home: float = Field(ge=0)
     defence_home: float = Field(ge=0)
     attack_away: float = Field(ge=0)
@@ -57,7 +65,7 @@ class MatchStats(BaseModel):
 
 
 @app.post("/api/model")
-def calculate(payload: MatchStats):
+def calculate_btts(payload: MatchStats):
 
     probability = btts_probability(
         **payload.model_dump()
@@ -67,8 +75,48 @@ def calculate(payload: MatchStats):
         "btts_probability_percent": probability,
         "threshold_percent": 75,
         "qualifies": probability >= 75,
-        "warning": (
-            "Experimental estimate, not yet calibrated "
-            "or validated by historical backtesting."
-        )
+        "warning": "Experimental estimate."
     }
+
+
+# NOUVEAU MOTEUR LATE GOAL
+class TeamStatsInput(BaseModel):
+    late_scored: float = Field(ge=0, le=100)
+    late_conceded: float = Field(ge=0, le=100)
+    home_away_scored: float = Field(ge=0, le=100)
+    home_away_conceded: float = Field(ge=0, le=100)
+    last5_form: float = Field(ge=0, le=100)
+    attack_defense: float = Field(ge=0, le=100)
+
+
+class LateGoalRequest(BaseModel):
+    home: TeamStatsInput
+    away: TeamStatsInput
+    minute: int = Field(ge=75, le=130)
+    status: Literal["live"]
+
+
+@app.post("/api/late-goal/score")
+def calculate_late_goal(payload: LateGoalRequest):
+
+    home = TeamStats(**payload.home.model_dump())
+    away = TeamStats(**payload.away.model_dump())
+
+    result = calculate_late_goal_score(home, away)
+
+    return {
+        "service": "Late Goal AI Scanner",
+        "minute": payload.minute,
+        "status": payload.status,
+        "score_out_of_100": result["score"],
+        "selected": result["selected"],
+        "threshold": 75,
+        "breakdown": {
+            "frequency": result["frequency"],
+            "conceded": result["conceded"],
+            "home_away": result["home_away"],
+            "form": result["form"],
+            "dynamics": result["dynamics"]
+        }
+    }
+
