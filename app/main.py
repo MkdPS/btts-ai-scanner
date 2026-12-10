@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .engine import btts_probability
-from .footystats import get_league_table
+from .footystats import get_demo_league_table
 from .late_goal_engine import (
     TeamStats,
     calculate_late_goal_score
