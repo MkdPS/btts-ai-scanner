@@ -1,7 +1,7 @@
+
 import httpx
 
 from .config import settings
-
 
 BASE_URL = "https://api.football-data-api.com"
 
@@ -9,11 +9,11 @@ BASE_URL = "https://api.football-data-api.com"
 async def get_league_table():
 
     params = {
-    "key": settings.footystats_api_key,
-    "season_id": settings.footystats_season_id
-}
+        "key": settings.footystats_api_key,
+        "league_id": settings.footystats_league_id
+    }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=30) as client:
 
         response = await client.get(
             f"{BASE_URL}/league-tables",
