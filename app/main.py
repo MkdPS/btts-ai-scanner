@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .engine import btts_probability
-from .footystats import get_demo_league_table
+from .footystats import get_league_table
 
 from late_goal_engine import (
     TeamStats,
@@ -41,7 +41,7 @@ def health():
 @app.get("/api/test/footystats")
 async def test_footystats():
     try:
-        data = await get_demo_league_table()
+       data = await get_league_table()
 
         return {
             "connected": True,
