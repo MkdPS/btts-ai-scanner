@@ -1,4 +1,5 @@
 
+
 import httpx
 
 from .config import settings
@@ -11,24 +12,18 @@ async def get_demo_league_table():
 
     params = {
         "key": settings.footystats_api_key,
-        "league_id": settings.footystats_league_id,
+        "season_id": settings.footystats_season_id,
     }
 
-    headers = {
-        "Accept": "application/json",
-        "User-Agent": "BTTS-AI-Scanner/1.0",
-    }
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        response = await client.get(url, params=params)
 
-    async with httpx.AsyncClient(
-        timeout=30.0,
-        follow_redirects=True
-    ) as client:
-        response = await client.get(
-            url,
-            params=params,
-            headers=headers
-        )
-
-        response.raise_for_status()
+        if response.status_code != 200:
+            return {
+                "success": False,
+                "status_code": response.status_code,
+                "error": response.text[:1000],
+            }
 
         return response.json()
+
