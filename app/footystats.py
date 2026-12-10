@@ -9,9 +9,9 @@ BASE_URL = "https://api.football-data-api.com"
 async def get_league_table():
 
     params = {
-        "key": settings.footystats_api_key,
-        "league_id": settings.footystats_league_id,
-    }
+    "key": settings.footystats_api_key,
+    "season_id": settings.footystats_season_id
+}
 
     async with httpx.AsyncClient(timeout=20) as client:
 
