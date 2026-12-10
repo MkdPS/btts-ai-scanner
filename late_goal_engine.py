@@ -1,5 +1,6 @@
 
 
+
 from dataclasses import dataclass
 from math import isfinite
 
@@ -15,7 +16,6 @@ class TeamStats:
 
     def __post_init__(self):
         for name, value in vars(self).items():
-
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise ValueError(f"{name} doit être un nombre")
 
@@ -26,17 +26,14 @@ class TeamStats:
                 raise ValueError(f"{name} doit être entre 0 et 100")
 
 
-def calculate_late_goal_score(
-    home: TeamStats,
-    away: TeamStats
-):
+def calculate_late_goal_score(home: TeamStats, away: TeamStats):
 
     # 1. Fréquence des buts tardifs : 30 points
     frequency = (
         home.late_scored + away.late_scored
     ) / 2 * 0.30
 
-    # 2. Buts tardifs encaissés : 25 points
+    # 2. Capacité à concéder des buts tardifs : 25 points
     conceded = (
         home.late_conceded + away.late_conceded
     ) / 2 * 0.25
@@ -49,7 +46,7 @@ def calculate_late_goal_score(
         + away.home_away_conceded
     ) / 4 * 0.20
 
-    # 4. Forme des cinq derniers matchs : 15 points
+    # 4. Forme récente : 15 points
     form = (
         home.last5_form + away.last5_form
     ) / 2 * 0.15
@@ -59,13 +56,8 @@ def calculate_late_goal_score(
         home.attack_defense + away.attack_defense
     ) / 2 * 0.10
 
-    # Note finale sur 100
     score = round(
-        frequency
-        + conceded
-        + home_away
-        + form
-        + dynamics,
+        frequency + conceded + home_away + form + dynamics,
         2
     )
 
