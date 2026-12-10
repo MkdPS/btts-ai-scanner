@@ -35,7 +35,6 @@ def health():
 
 
 
-# FOOTYSTATS
 @app.get("/api/test/footystats")
 async def test_footystats():
     try:
