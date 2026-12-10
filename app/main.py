@@ -1,5 +1,4 @@
 
-
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -12,8 +11,7 @@ from .late_goal_engine import (
     calculate_late_goal_score
 )
 
-
-
+app = FastAPI(
     title="Football AI Scanner",
     version="0.3.0"
 )
