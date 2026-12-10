@@ -34,11 +34,12 @@ def health():
     }
 
 
+
 # FOOTYSTATS
 @app.get("/api/test/footystats")
 async def test_footystats():
     try:
-        data = await get_league_table()
+        data = await get_demo_league_table()
 
         return {
             "connected": True,
@@ -51,6 +52,7 @@ async def test_footystats():
             status_code=502,
             detail=f"FootyStats test failed: {exc}"
         )
+
 
 
 # ANCIEN MOTEUR BTTS
