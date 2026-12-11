@@ -36,23 +36,29 @@ def health():
 
 
 # TEST PITCHAPI
-@app.get("/api/test/pitchapi")
-async def test_pitchapi():
+
+@app.get("/api/test/matches/{date}")
+async def test_pitchapi_matches(date: str):
     try:
-        data = await get_pitchapi_leagues()
+        data = await get_pitchapi_date(date)
+
+        matches = data.get("data", [])
 
         return {
             "connected": True,
             "source": "PitchAPI",
-            "message": "API connection successful",
+            "date": date,
+            "matches_count": len(matches)
+                if isinstance(matches, list) else None,
             "data": data
         }
 
     except Exception as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"PitchAPI test failed: {exc}"
+            detail=f"PitchAPI matches test failed: {exc}"
         )
+
 
 
 # ANCIEN MOTEUR BTTS
