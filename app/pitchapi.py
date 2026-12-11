@@ -1,5 +1,4 @@
 
-
 import os
 import httpx
 
@@ -27,12 +26,10 @@ async def pitchapi_get(endpoint, params=None):
         return response.json()
 
 
-# 1. Championnats
 async def get_pitchapi_leagues():
     return await pitchapi_get("/leagues")
 
 
-# 2. Matchs d'une journée
 async def get_pitchapi_date(date, status="all"):
     return await pitchapi_get(
         f"/date/{date}",
@@ -40,7 +37,6 @@ async def get_pitchapi_date(date, status="all"):
     )
 
 
-# 3. Matchs d'un championnat
 async def get_pitchapi_league_matches(
     league_id,
     season=None,
@@ -57,25 +53,29 @@ async def get_pitchapi_league_matches(
     )
 
 
-# 4. Informations d'un match
 async def get_pitchapi_match(match_id):
     return await pitchapi_get(
         f"/matches/{match_id}"
     )
 
 
-# 5. Statistiques du match et des mi-temps
 async def get_pitchapi_match_stats(match_id):
     return await pitchapi_get(
         f"/matches/{match_id}/stats"
     )
 
 
-# 6. Événements : buts, cartons, remplacements
 async def get_pitchapi_match_events(match_id):
     return await pitchapi_get(
         f"/matches/{match_id}/events"
     )
+
+
+async def get_pitchapi_match_live(match_id):
+    return await pitchapi_get(
+        f"/matches/{match_id}/live"
+    )
+
 
 
 # 7. Données en direct
