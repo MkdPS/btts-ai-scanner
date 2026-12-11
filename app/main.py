@@ -113,6 +113,23 @@ def calculate_late_goal(payload: LateGoalRequest):
         "breakdown": {
             "frequency": result["frequency"],
             "conceded": result["conceded"],
+            @app.get("/api/test/pitchapi")
+async def test_pitchapi():
+    try:
+        data = await get_pitchapi_leagues()
+
+        return {
+            "connected": True,
+            "source": "PitchAPI",
+            "message": "API connection successful",
+            "data": data
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"PitchAPI test failed: {exc}"
+        )
             "home_away": result["home_away"],
             "form": result["form"],
             "dynamics": result["dynamics"]
