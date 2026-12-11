@@ -41,15 +41,7 @@ def health():
 # TEST PITCHAPI
 
 
-@app.get("/api/test/matches/{date}")
-async def test_pitchapi_matches(date: str):
-    try:
-        data = await get_pitchapi_date(date)
 
-        outer = data.get("data", {})
-        inner = outer.get("data", {}) if isinstance(outer, dict) else {}
-
-        
 @app.get("/api/test/matches/{date}")
 async def test_pitchapi_matches(date: str):
     try:
@@ -78,6 +70,7 @@ async def test_pitchapi_matches(date: str):
             status_code=502,
             detail=f"PitchAPI matches test failed: {exc}"
         )
+
 
 
 
