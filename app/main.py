@@ -1,4 +1,4 @@
-
+from .pitchapi import extract_matches
 from .pitchapi import (
     get_pitchapi_match,
     get_pitchapi_match_stats,
@@ -53,21 +53,13 @@ async def test_pitchapi_matches(date: str):
     try:
         data = await get_pitchapi_date(date)
 
-        matches = []
-
-        if isinstance(data, dict):
-            matches = data.get("matches", [])
-
-            if not matches:
-                nested = data.get("data", {})
-                if isinstance(nested, dict):
-                    matches = nested.get("matches", [])
+        matches = extract_matches(data)
 
         return {
             "connected": True,
             "source": "PitchAPI",
             "date": date,
-            "matches_count": len(matches) if isinstance(matches, list) else None,
+            "matches_count": len(matches),
             "matches": matches
         }
 
