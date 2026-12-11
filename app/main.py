@@ -50,29 +50,35 @@ async def test_pitchapi_matches(date: str):
         inner = outer.get("data", {}) if isinstance(outer, dict) else {}
 
         
-matches = data.get("matches", []) if isinstance(data, dict) else []
+@app.get("/api/test/matches/{date}")
+async def test_pitchapi_matches(date: str):
+    try:
+        data = await get_pitchapi_date(date)
 
-if not matches and isinstance(data, dict):
-    nested = data.get("data", {})
-    if isinstance(nested, dict):
-        matches = nested.get("matches", [])
+        matches = []
 
+        if isinstance(data, dict):
+            matches = data.get("matches", [])
 
-     
-return {
-    "connected": True,
-    "source": "PitchAPI",
-    "date": date,
-    "matches_count": len(matches) if isinstance(matches, list) else None,
-    "matches": matches
-}
+            if not matches:
+                nested = data.get("data", {})
+                if isinstance(nested, dict):
+                    matches = nested.get("matches", [])
 
+        return {
+            "connected": True,
+            "source": "PitchAPI",
+            "date": date,
+            "matches_count": len(matches) if isinstance(matches, list) else None,
+            "matches": matches
+        }
 
     except Exception as exc:
         raise HTTPException(
             status_code=502,
             detail=f"PitchAPI matches test failed: {exc}"
         )
+
 
 
 
