@@ -37,10 +37,11 @@ async def pitchapi_get(endpoint, params=None):
 # EXTRACTION CENTRALISEE DES MATCHS
 # =====================================
 
+
 def extract_matches(payload):
     """
-    Extrait les matchs même si PitchAPI
-    utilise plusieurs niveaux d'imbrication.
+    Recherche récursive des listes de matchs
+    dans les réponses PitchAPI.
     """
 
     if isinstance(payload, list):
@@ -54,10 +55,12 @@ def extract_matches(payload):
     if isinstance(matches, list):
         return matches
 
-    data = payload.get("data")
-
-    if isinstance(data, dict):
-        return extract_matches(data)
+    # Recherche dans les objets imbriqués
+    for value in payload.values():
+        if isinstance(value, (dict, list)):
+            result = extract_matches(value)
+            if result:
+                return result
 
     return []
 
