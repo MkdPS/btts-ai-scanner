@@ -1,26 +1,27 @@
-from .pitchapi import (
-    get_pitchapi_match_advanced,
-    get_pitchapi_match_live
-)
-from .pitchapi import extract_matches
-from .pitchapi import (
-    get_pitchapi_match,
-    get_pitchapi_match_stats,
-    get_pitchapi_match_events
-)
 
-from .pitchapi import get_pitchapi_date
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from .engine import btts_probability
-from .pitchapi import get_pitchapi_leagues
+
+from .pitchapi import (
+    extract_matches,
+    get_pitchapi_date,
+    get_pitchapi_leagues,
+    get_pitchapi_match,
+    get_pitchapi_match_advanced,
+    get_pitchapi_match_live,
+    get_pitchapi_match_stats,
+    get_pitchapi_match_events,
+)
+
 from .late_goal_engine import (
     TeamStats,
-    calculate_late_goal_score
+    calculate_late_goal_score,
 )
+
 
 app = FastAPI(
     title="Football AI Scanner",
@@ -45,10 +46,6 @@ def health():
     }
 
 
-
-
-
-
 # TEST PITCHAPI
 
 @app.get("/api/test/match-extra/{match_id}")
@@ -71,10 +68,10 @@ async def test_match_extra(match_id: str):
 
 
 # ANCIEN MOTEUR BTTS
+
 class MatchStats(BaseModel):
     attack_home: float = Field(ge=0)
     defence_home: float = Field(ge=0)
-
     attack_away: float = Field(ge=0)
     defence_away: float = Field(ge=0)
     league_average: float = Field(gt=0)
@@ -82,6 +79,7 @@ class MatchStats(BaseModel):
 
 @app.post("/api/model")
 def calculate_btts(payload: MatchStats):
+
     probability = btts_probability(
         **payload.model_dump()
     )
@@ -93,29 +91,9 @@ def calculate_btts(payload: MatchStats):
         "warning": "Experimental estimate."
     }
 
-@app.get("/api/test/match-extra/{match_id}")
-async def test_match_extra(match_id: str):
-
-    async def safe_call(func):
-        try:
-            return await func(match_id)
-        except Exception as exc:
-            return {"error": str(exc)}
-
-    return {
-        "advanced": await safe_call(
-            get_pitchapi_match_advanced
-        ),
-        "live": await safe_call(
-            get_pitchapi_match_live
-        )
-    }
-
-
-# ANCIEN MOTEUR BTTS
-
 
 # NOUVEAU MOTEUR LATE GOAL
+
 class TeamStatsInput(BaseModel):
     late_scored: float = Field(ge=0, le=100)
     late_conceded: float = Field(ge=0, le=100)
@@ -134,6 +112,7 @@ class LateGoalRequest(BaseModel):
 
 @app.post("/api/late-goal/score")
 def calculate_late_goal(payload: LateGoalRequest):
+
     home = TeamStats(**payload.home.model_dump())
     away = TeamStats(**payload.away.model_dump())
 
@@ -155,23 +134,4 @@ def calculate_late_goal(payload: LateGoalRequest):
         }
     }
 
-
-@app.get("/api/test/match-extra/{match_id}")
-async def test_match_extra(match_id: str):
-
-    async def safe_call(func):
-        try:
-            return await func(match_id)
-        except Exception as exc:
-            return {"error": str(exc)}
-
-    return {
-        "advanced": await safe_call(get_pitchapi_match_advanced),
-        "live": await safe_call(get_pitchapi_match_live)
-    }
-
-        "live": await safe_call(
-            get_pitchapi_match_live
-        )
-    }
 
