@@ -157,3 +157,21 @@ def calculate_late_goal(payload: LateGoalRequest):
         }
     }
 
+@app.get("/api/test/match-extra/{match_id}")
+async def test_match_extra(match_id: str):
+
+    async def safe_call(func):
+        try:
+            return await func(match_id)
+        except Exception as exc:
+            return {"error": str(exc)}
+
+    return {
+        "advanced": await safe_call(
+            get_pitchapi_match_advanced
+        ),
+        "live": await safe_call(
+            get_pitchapi_match_live
+        )
+    }
+
