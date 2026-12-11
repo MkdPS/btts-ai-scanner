@@ -48,10 +48,8 @@ def health():
 
 
 
+
 # TEST PITCHAPI
-
-
-
 
 @app.get("/api/test/match-extra/{match_id}")
 async def test_match_extra(match_id: str):
@@ -71,23 +69,12 @@ async def test_match_extra(match_id: str):
         )
     }
 
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=f"PitchAPI matches test failed: {exc}"
-        )
-
-
-
-
-
-
-
 
 # ANCIEN MOTEUR BTTS
 class MatchStats(BaseModel):
     attack_home: float = Field(ge=0)
     defence_home: float = Field(ge=0)
+
     attack_away: float = Field(ge=0)
     defence_away: float = Field(ge=0)
     league_average: float = Field(gt=0)
