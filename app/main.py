@@ -40,23 +40,26 @@ def health():
 
 # TEST PITCHAPI
 
+
 @app.get("/api/test/matches/{date}")
 async def test_pitchapi_matches(date: str):
     try:
         data = await get_pitchapi_date(date)
 
-        matches = (
-            data.get("data", {})
-                .get("data", {})
-                .get("matches", [])
-        )
+        outer = data.get("data", {})
+        inner = outer.get("data", {}) if isinstance(outer, dict) else {}
+
+        matches = inner.get("matches", []) if isinstance(inner, dict) else []
 
         return {
             "connected": True,
             "source": "PitchAPI",
             "date": date,
-            "matches_count": len(matches)
-                if isinstance(matches, list) else None,
+            "response_type": str(type(data)),
+            "outer_keys": list(outer.keys()) if isinstance(outer, dict) else [],
+            "inner_keys": list(inner.keys()) if isinstance(inner, dict) else [],
+            "matches_type": str(type(matches)),
+            "matches_count": len(matches) if isinstance(matches, list) else None,
             "data": data
         }
 
@@ -65,6 +68,7 @@ async def test_pitchapi_matches(date: str):
             status_code=502,
             detail=f"PitchAPI matches test failed: {exc}"
         )
+
 
 
 
