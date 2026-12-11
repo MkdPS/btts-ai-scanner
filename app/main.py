@@ -1,4 +1,5 @@
 
+
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -13,7 +14,7 @@ from .late_goal_engine import (
 
 app = FastAPI(
     title="Football AI Scanner",
-    version="0.3.0"
+    version="0.4.0"
 )
 
 
@@ -34,24 +35,24 @@ def health():
     }
 
 
-
-@app.get("/api/test/footystats")
-async def test_footystats():
+# TEST PITCHAPI
+@app.get("/api/test/pitchapi")
+async def test_pitchapi():
     try:
-        data = await get_demo_league_table()
+        data = await get_pitchapi_leagues()
 
         return {
             "connected": True,
-            "note": "API response received. Verify data freshness.",
+            "source": "PitchAPI",
+            "message": "API connection successful",
             "data": data
         }
 
     except Exception as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"FootyStats test failed: {exc}"
+            detail=f"PitchAPI test failed: {exc}"
         )
-
 
 
 # ANCIEN MOTEUR BTTS
@@ -65,7 +66,6 @@ class MatchStats(BaseModel):
 
 @app.post("/api/model")
 def calculate_btts(payload: MatchStats):
-
     probability = btts_probability(
         **payload.model_dump()
     )
@@ -97,7 +97,6 @@ class LateGoalRequest(BaseModel):
 
 @app.post("/api/late-goal/score")
 def calculate_late_goal(payload: LateGoalRequest):
-
     home = TeamStats(**payload.home.model_dump())
     away = TeamStats(**payload.away.model_dump())
 
@@ -113,25 +112,9 @@ def calculate_late_goal(payload: LateGoalRequest):
         "breakdown": {
             "frequency": result["frequency"],
             "conceded": result["conceded"],
-            @app.get("/api/test/pitchapi")
-async def test_pitchapi():
-    try:
-        data = await get_pitchapi_leagues()
-
-        return {
-            "connected": True,
-            "source": "PitchAPI",
-            "message": "API connection successful",
-            "data": data
-        }
-
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=f"PitchAPI test failed: {exc}"
-        )
             "home_away": result["home_away"],
             "form": result["form"],
             "dynamics": result["dynamics"]
         }
     }
+
