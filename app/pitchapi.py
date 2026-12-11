@@ -160,8 +160,5 @@ async def get_pitchapi_match_live(match_id):
         f"/matches/{match_id}/live"
     )
 
-async def get_pitchapi_match_live(match_id):
-    return await pitchapi_get(
-        f"/matches/{match_id}/live"
-    )
+
 
