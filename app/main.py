@@ -52,20 +52,24 @@ def health():
 
 
 
-@app.get("/api/test/matches/{date}")
-async def test_pitchapi_matches(date: str):
-    try:
-        data = await get_pitchapi_date(date)
 
-        matches = extract_matches(data)
+@app.get("/api/test/match-extra/{match_id}")
+async def test_match_extra(match_id: str):
 
-        return {
-            "connected": True,
-            "source": "PitchAPI",
-            "date": date,
-            "matches_count": len(matches),
-            "matches": matches
-        }
+    async def safe_call(func):
+        try:
+            return await func(match_id)
+        except Exception as exc:
+            return {"error": str(exc)}
+
+    return {
+        "advanced": await safe_call(
+            get_pitchapi_match_advanced
+        ),
+        "live": await safe_call(
+            get_pitchapi_match_live
+        )
+    }
 
     except Exception as exc:
         raise HTTPException(
