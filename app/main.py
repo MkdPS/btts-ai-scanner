@@ -37,6 +37,7 @@ def health():
 
 
 
+
 # TEST PITCHAPI
 
 @app.get("/api/test/matches/{date}")
@@ -44,11 +45,11 @@ async def test_pitchapi_matches(date: str):
     try:
         data = await get_pitchapi_date(date)
 
-matches = (
-    data.get("data", {})
-        .get("data", {})
-        .get("matches", [])
-)
+        matches = (
+            data.get("data", {})
+                .get("data", {})
+                .get("matches", [])
+        )
 
         return {
             "connected": True,
@@ -64,6 +65,7 @@ matches = (
             status_code=502,
             detail=f"PitchAPI matches test failed: {exc}"
         )
+
 
 
 
