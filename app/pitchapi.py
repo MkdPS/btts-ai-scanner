@@ -1,11 +1,16 @@
 
 
+
 import os
 import httpx
 
 BASE_URL = "https://api.pitchapi.dev/v1"
 TIMEOUT = 30.0
 
+
+# =====================================
+# CONNEXION PITCHAPI
+# =====================================
 
 async def pitchapi_get(endpoint, params=None):
     api_key = os.getenv("PITCHAPI_API_KEY")
@@ -26,6 +31,35 @@ async def pitchapi_get(endpoint, params=None):
 
         response.raise_for_status()
         return response.json()
+
+
+# =====================================
+# EXTRACTION CENTRALISEE DES MATCHS
+# =====================================
+
+def extract_matches(payload):
+    """
+    Extrait les matchs même si PitchAPI
+    utilise plusieurs niveaux d'imbrication.
+    """
+
+    if isinstance(payload, list):
+        return payload
+
+    if not isinstance(payload, dict):
+        return []
+
+    matches = payload.get("matches")
+
+    if isinstance(matches, list):
+        return matches
+
+    data = payload.get("data")
+
+    if isinstance(data, dict):
+        return extract_matches(data)
+
+    return []
 
 
 # =====================================
@@ -120,6 +154,11 @@ async def get_pitchapi_match_advanced(match_id):
 # =====================================
 # DONNEES EN DIRECT
 # =====================================
+
+async def get_pitchapi_match_live(match_id):
+    return await pitchapi_get(
+        f"/matches/{match_id}/live"
+    )
 
 async def get_pitchapi_match_live(match_id):
     return await pitchapi_get(
