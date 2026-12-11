@@ -1,4 +1,10 @@
 
+from .pitchapi import (
+    get_pitchapi_match,
+    get_pitchapi_match_stats,
+    get_pitchapi_match_events
+)
+
 from .pitchapi import get_pitchapi_date
 from typing import Literal
 
@@ -99,6 +105,24 @@ def calculate_btts(payload: MatchStats):
         "qualifies": probability >= 75,
         "warning": "Experimental estimate."
     }
+
+@app.get("/api/test/match-details/{match_id}")
+async def test_match_details(match_id: str):
+
+    async def safe_call(func):
+        try:
+            return await func(match_id)
+        except Exception as exc:
+            return {"error": str(exc)}
+
+    return {
+        "match": await safe_call(get_pitchapi_match),
+        "stats": await safe_call(get_pitchapi_match_stats),
+        "events": await safe_call(get_pitchapi_match_events)
+    }
+
+
+# ANCIEN MOTEUR BTTS
 
 
 # NOUVEAU MOTEUR LATE GOAL
