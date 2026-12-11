@@ -1,3 +1,7 @@
+from .pitchapi import (
+    get_pitchapi_match_advanced,
+    get_pitchapi_match_live
+)
 from .pitchapi import extract_matches
 from .pitchapi import (
     get_pitchapi_match,
@@ -98,8 +102,8 @@ def calculate_btts(payload: MatchStats):
         "warning": "Experimental estimate."
     }
 
-@app.get("/api/test/match-details/{match_id}")
-async def test_match_details(match_id: str):
+@app.get("/api/test/match-extra/{match_id}")
+async def test_match_extra(match_id: str):
 
     async def safe_call(func):
         try:
@@ -108,9 +112,12 @@ async def test_match_details(match_id: str):
             return {"error": str(exc)}
 
     return {
-        "match": await safe_call(get_pitchapi_match),
-        "stats": await safe_call(get_pitchapi_match_stats),
-        "events": await safe_call(get_pitchapi_match_events)
+        "advanced": await safe_call(
+            get_pitchapi_match_advanced
+        ),
+        "live": await safe_call(
+            get_pitchapi_match_live
+        )
     }
 
 
