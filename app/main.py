@@ -49,19 +49,24 @@ async def test_pitchapi_matches(date: str):
         outer = data.get("data", {})
         inner = outer.get("data", {}) if isinstance(outer, dict) else {}
 
-        matches = inner.get("matches", []) if isinstance(inner, dict) else []
+        
+matches = data.get("matches", []) if isinstance(data, dict) else []
 
-        return {
-            "connected": True,
-            "source": "PitchAPI",
-            "date": date,
-            "response_type": str(type(data)),
-            "outer_keys": list(outer.keys()) if isinstance(outer, dict) else [],
-            "inner_keys": list(inner.keys()) if isinstance(inner, dict) else [],
-            "matches_type": str(type(matches)),
-            "matches_count": len(matches) if isinstance(matches, list) else None,
-            "data": data
-        }
+if not matches and isinstance(data, dict):
+    nested = data.get("data", {})
+    if isinstance(nested, dict):
+        matches = nested.get("matches", [])
+
+
+     
+return {
+    "connected": True,
+    "source": "PitchAPI",
+    "date": date,
+    "matches_count": len(matches) if isinstance(matches, list) else None,
+    "matches": matches
+}
+
 
     except Exception as exc:
         raise HTTPException(
