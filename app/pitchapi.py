@@ -2,6 +2,7 @@
 
 
 
+
 import httpx
 from typing import Any, Optional
 
@@ -12,7 +13,15 @@ from .config import settings
 # CONFIGURATION PITCHAPI
 # ==========================================
 
-BASE_URL = settings.pitchapi_base_url.rstrip("/")
+RAW_BASE_URL = settings.pitchapi_base_url.rstrip("/")
+
+# Ajout automatique de /v1 sans duplication
+BASE_URL = (
+    RAW_BASE_URL
+    if RAW_BASE_URL.endswith("/v1")
+    else f"{RAW_BASE_URL}/v1"
+)
+
 TIMEOUT = settings.request_timeout
 
 
@@ -41,7 +50,7 @@ async def pitchapi_get(
             "PITCHAPI_API_KEY est absente dans Render."
         )
 
-    url = f"{BASE_URL}{endpoint}"
+    url = f"{BASE_URL}/{endpoint.lstrip('/')}"
 
     headers = {
         "X-API-KEY": api_key,
@@ -62,7 +71,7 @@ async def pitchapi_get(
             if response.status_code >= 400:
                 raise PitchAPIError(
                     f"PitchAPI HTTP {response.status_code} "
-                    f"sur {endpoint}. "
+                    f"sur {url}. "
                     f"Détail : {response.text[:2000]}"
                 )
 
@@ -90,14 +99,12 @@ async def pitchapi_get(
 # ==========================================
 
 def extract_matches(payload: Any) -> list:
-
     """
     Extrait les matchs depuis les différentes
     structures JSON possibles de PitchAPI.
     """
 
     if isinstance(payload, list):
-
         return [
             item for item in payload
             if isinstance(item, dict)
@@ -109,13 +116,11 @@ def extract_matches(payload: Any) -> list:
     matches = payload.get("matches")
 
     if isinstance(matches, list):
-
         return [
             item for item in matches
             if isinstance(item, dict)
         ]
 
-    # Recherche dans les structures imbriquées
     for key in (
         "data",
         "result",
@@ -127,7 +132,6 @@ def extract_matches(payload: Any) -> list:
         nested = payload.get(key)
 
         if isinstance(nested, (dict, list)):
-
             result = extract_matches(nested)
 
             if result:
