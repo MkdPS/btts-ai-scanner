@@ -1,11 +1,28 @@
 
-
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+# =====================================
+# IMPORTATION DES MOTEURS
+# =====================================
+
 from .engine import btts_probability
+
+from .first_half_engine import (
+    FirstHalfTeamStats,
+    calculate_first_half_score,
+)
+
+from .late_goal_engine import (
+    TeamStats,
+    calculate_late_goal_score,
+)
+
+# =====================================
+# IMPORTATION PITCHAPI
+# =====================================
 
 from .pitchapi import (
     extract_matches,
@@ -18,11 +35,6 @@ from .pitchapi import (
     get_pitchapi_match_events,
 )
 
-from .late_goal_engine import (
-    TeamStats,
-    calculate_late_goal_score,
-)
-
 
 # =====================================
 # APPLICATION
@@ -30,7 +42,7 @@ from .late_goal_engine import (
 
 app = FastAPI(
     title="Football AI Scanner",
-    version="0.5.0",
+    version="0.6.0",
     description="Automatic football match analysis API"
 )
 
@@ -41,6 +53,7 @@ app = FastAPI(
 
 @app.get("/")
 async def root():
+
     return {
         "service": "Football AI Scanner",
         "status": "online",
@@ -59,6 +72,7 @@ async def root():
 
 @app.get("/health")
 async def health():
+
     return {
         "status": "ok",
         "service": "Football AI Scanner"
@@ -73,6 +87,7 @@ async def health():
 async def pitchapi_leagues():
 
     try:
+
         data = await get_pitchapi_leagues()
 
         return {
@@ -82,6 +97,7 @@ async def pitchapi_leagues():
         }
 
     except Exception as exc:
+
         raise HTTPException(
             status_code=502,
             detail=f"PitchAPI error: {str(exc)}"
@@ -99,6 +115,7 @@ async def pitchapi_matches(
 ):
 
     try:
+
         payload = await get_pitchapi_date(
             date,
             status
@@ -116,6 +133,7 @@ async def pitchapi_matches(
         }
 
     except Exception as exc:
+
         raise HTTPException(
             status_code=502,
             detail=f"PitchAPI error: {str(exc)}"
@@ -130,6 +148,7 @@ async def pitchapi_matches(
 async def test_pitchapi_date(date: str):
 
     try:
+
         payload = await get_pitchapi_date(
             date,
             status="all"
@@ -145,6 +164,7 @@ async def test_pitchapi_date(date: str):
         }
 
     except Exception as exc:
+
         raise HTTPException(
             status_code=502,
             detail=str(exc)
@@ -161,9 +181,11 @@ async def test_match_extra(match_id: str):
     async def safe_call(func):
 
         try:
+
             return await func(match_id)
 
         except Exception as exc:
+
             return {
                 "error": str(exc)
             }
@@ -172,15 +194,19 @@ async def test_match_extra(match_id: str):
         "match": await safe_call(
             get_pitchapi_match
         ),
+
         "advanced": await safe_call(
             get_pitchapi_match_advanced
         ),
+
         "live": await safe_call(
             get_pitchapi_match_live
         ),
+
         "stats": await safe_call(
             get_pitchapi_match_stats
         ),
+
         "events": await safe_call(
             get_pitchapi_match_events
         )
@@ -188,7 +214,7 @@ async def test_match_extra(match_id: str):
 
 
 # =====================================
-# MOTEUR BTTS
+# MOTEUR 1 - BTTS
 # =====================================
 
 class MatchStats(BaseModel):
@@ -203,9 +229,12 @@ class MatchStats(BaseModel):
 
 
 @app.post("/api/model")
-async def calculate_btts(payload: MatchStats):
+async def calculate_btts(
+    payload: MatchStats
+):
 
     try:
+
         probability = btts_probability(
             **payload.model_dump()
         )
@@ -219,6 +248,7 @@ async def calculate_btts(payload: MatchStats):
         }
 
     except Exception as exc:
+
         raise HTTPException(
             status_code=500,
             detail=str(exc)
@@ -226,7 +256,72 @@ async def calculate_btts(payload: MatchStats):
 
 
 # =====================================
-# MOTEUR BUT TARDIF
+# MOTEUR 2 - FIRST HALF GOAL
+# =====================================
+
+class FirstHalfTeamInput(BaseModel):
+
+    first_half_scored: float = Field(ge=0, le=100)
+    first_half_conceded: float = Field(ge=0, le=100)
+
+    home_away_scored: float = Field(ge=0, le=100)
+    home_away_conceded: float = Field(ge=0, le=100)
+
+    last5_form: float = Field(ge=0, le=100)
+    attack_defense: float = Field(ge=0, le=100)
+
+
+class FirstHalfRequest(BaseModel):
+
+    home: FirstHalfTeamInput
+    away: FirstHalfTeamInput
+
+
+@app.post("/api/first-half/score")
+async def calculate_first_half(
+    payload: FirstHalfRequest
+):
+
+    try:
+
+        home = FirstHalfTeamStats(
+            **payload.home.model_dump()
+        )
+
+        away = FirstHalfTeamStats(
+            **payload.away.model_dump()
+        )
+
+        result = calculate_first_half_score(
+            home,
+            away
+        )
+
+        return {
+            "scanner": "First Half Goal AI Scanner",
+            "score_out_of_100": result["score"],
+            "selected": result["selected"],
+            "threshold": 75,
+
+            "breakdown": {
+                "frequency": result["frequency"],
+                "conceded": result["conceded"],
+                "home_away": result["home_away"],
+                "form": result["form"],
+                "dynamics": result["dynamics"]
+            }
+        }
+
+    except Exception as exc:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc)
+        )
+
+
+# =====================================
+# MOTEUR 3 - LATE GOAL
 # =====================================
 
 class TeamStatsInput(BaseModel):
@@ -257,6 +352,7 @@ async def calculate_late_goal(
 ):
 
     try:
+
         home = TeamStats(
             **payload.home.model_dump()
         )
@@ -271,7 +367,8 @@ async def calculate_late_goal(
         )
 
         return {
-            "service": "Late Goal AI Scanner",
+            "scanner": "Late Goal AI Scanner",
+
             "minute": payload.minute,
             "status": payload.status,
 
@@ -291,6 +388,7 @@ async def calculate_late_goal(
         }
 
     except Exception as exc:
+
         raise HTTPException(
             status_code=500,
             detail=str(exc)
