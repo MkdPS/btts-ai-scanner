@@ -1,21 +1,22 @@
 
 
 
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
 
-    # FootyStats
+    # FOOTYSTATS
     footystats_api_key: str = ""
     footystats_league_id: int = 1625
     footystats_season_id: int = 0
 
-    # PitchAPI
-    pitchapi_key: str = ""
+    # PITCHAPI
+    pitchapi_api_key: str = ""
     pitchapi_base_url: str = "https://api.pitchapi.dev"
 
-    # Requêtes API
+    # TIMEOUT
     request_timeout: float = 30.0
 
     model_config = SettingsConfigDict(
