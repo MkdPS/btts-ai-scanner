@@ -267,7 +267,10 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         "league_average_goals_per_team_match": round(league_avg_goals_per_team_match, 3) if league_avg_goals_per_team_match is not None else None,
         "teams": output,
         "data_quality": {
-            "matches_with_event_data": sum(1 for _, _, _, _, _ in finished if _events_for(events_by_match, _.get("id")) is not None),
+            "matches_with_event_data": sum(
+                1 for match, *_rest in finished
+                if _events_for(events_by_match, match.get("id")) is not None
+            ),
             "first_half_and_late_rates_use_only_matches_with_events": True,
             "xg_used": False,
         },
@@ -310,3 +313,27 @@ def late_goal_inputs(home: dict, away: dict) -> tuple[dict, dict] | None:
          "home_away_conceded": away["away"]["late_conceded_rate"],
          "last5_form": a["last5_form"], "attack_defense": a["attack_defense"]},
     )
+
+
+
+def btts_inputs(home: dict, away: dict, league_average: float | None) -> dict | None:
+    """Return Poisson-model inputs using goals only (never xG)."""
+    if league_average is None or league_average <= 0:
+        return None
+    home_venue = home.get("home", {})
+    away_venue = away.get("away", {})
+    values = (
+        home_venue.get("goals_scored_per_match"),
+        home_venue.get("goals_conceded_per_match"),
+        away_venue.get("goals_scored_per_match"),
+        away_venue.get("goals_conceded_per_match"),
+    )
+    if any(value is None for value in values):
+        return None
+    return {
+        "attack_home": values[0],
+        "defence_home": values[1],
+        "attack_away": values[2],
+        "defence_away": values[3],
+        "league_average": league_average,
+    }
