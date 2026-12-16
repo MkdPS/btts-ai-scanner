@@ -169,7 +169,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL"};
-let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePeriod="all",scanLoading=false;
+let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
@@ -218,8 +218,35 @@ function renderPerformance(){
  }
  $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
 }
+
+function renderHistory(){
+ const body=$("historyRows");body.textContent="";
+ const rows=performanceData?.selections||[];
+ $("historyCount").textContent=rows.length+" entrée"+(rows.length>1?"s":"");
+ if(!rows.length){const tr=document.createElement("tr"),td=node("td","","Aucune sélection enregistrée pour le moment.");td.colSpan=6;tr.appendChild(td);body.appendChild(tr);return;}
+ const sorted=[...rows].sort((a,b)=>Date.parse(b.selected_at||0)-Date.parse(a.selected_at||0));
+ for(const row of sorted){
+  const tr=document.createElement("tr");
+  const values=[row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"—",(row.home_team||"Équipe domicile")+" – "+(row.away_team||"Équipe extérieure"),row.scanner||"—",row.score==null?"—":Number(row.score).toFixed(2)+(row.unit==="percent"?"%":"/100"),row.status==="won"?"Gagné":row.status==="lost"?"Perdu":"En attente",Number.isFinite(Number(row.decimal_odds))&&Number(row.decimal_odds)>1?Number(row.decimal_odds).toFixed(2):"Non fournie"];
+  values.forEach((value,i)=>tr.appendChild(node("td",i===4?row.status:"",value)));
+  body.appendChild(tr);
+ }
+}
+function setView(view){
+ $("scannerView").classList.toggle("view-hidden",view!=="scanner");
+ $("historyView").classList.toggle("view-hidden",view!=="history");
+ document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
+ document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
+ if(view==="history")renderHistory();
+}
+document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+$("teamSearch").addEventListener("input",e=>{teamQuery=e.target.value.trim();if(scan)render();});
+$("leagueFilter").addEventListener("change",e=>{leagueQuery=e.target.value;if(scan)render();});
+$("dateFrom").addEventListener("change",e=>{dateFrom=e.target.value;if(scan)render();});
+$("dateTo").addEventListener("change",e=>{dateTo=e.target.value;if(scan)render();});
+
 async function loadPerformance(){
- try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();}
+ try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();}
  catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));}
 }
 
