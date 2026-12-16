@@ -1,0 +1,312 @@
+"""Season and recent-form statistics derived from finished match results/events.
+
+Expected input:
+- matches: normalized match dictionaries or PitchAPI match records.
+- events_by_match: {match_id: list_of_events}. A key must be present even
+  when a successfully fetched match has no goals; absent keys mean unavailable.
+All rates are percentages in [0, 100]. No xG is read.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import datetime
+from typing import Any
+
+
+def _team_id(value: Any) -> str | None:
+    if isinstance(value, dict):
+        return value.get("id")
+    return value if isinstance(value, str) else None
+
+
+def _score(match: dict, side: str):
+    score = match.get("score") if isinstance(match.get("score"), dict) else {}
+    value = score.get(side)
+    if value is None:
+        value = match.get("score_home" if side == "home" else "score_away")
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _date_key(match: dict) -> str:
+    value = match.get("date") or match.get("time_utc") or ""
+    return str(value)
+
+
+def _events_for(events_by_match: dict, match_id: Any):
+    raw = events_by_match.get(str(match_id))
+    if raw is None:
+        return None
+    if isinstance(raw, dict):
+        raw = raw.get("events", [])
+    return raw if isinstance(raw, list) else []
+
+
+def _rate(successes: int, total: int) -> float | None:
+    return round(successes * 100 / total, 2) if total else None
+
+
+def _relative_index(value: float | None, baseline: float | None) -> float | None:
+    if value is None or baseline is None or baseline <= 0:
+        return None
+    return round(min(100.0, max(0.0, value / baseline * 50.0)), 2)
+
+
+def _goal_events(events: list) -> list:
+    return [
+        event for event in events
+        if isinstance(event, dict)
+        and (event.get("type") == "goal" or event.get("event_type") == "goal")
+    ]
+
+
+def _minute(event: dict) -> int | None:
+    value = event.get("minute")
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> dict:
+    """Aggregate all supplied finished matches into per-team season metrics."""
+    teams = defaultdict(lambda: {
+        "name": None, "matches": 0, "goals_for": 0, "goals_against": 0,
+        "home_matches": 0, "home_scored": 0, "home_conceded": 0,
+        "away_matches": 0, "away_scored": 0, "away_conceded": 0,
+        "first_half_available": 0, "first_half_scored": 0, "first_half_conceded": 0,
+        "home_first_half_available": 0, "home_first_half_scored": 0, "home_first_half_conceded": 0,
+        "away_first_half_available": 0, "away_first_half_scored": 0, "away_first_half_conceded": 0,
+        "late_available": 0, "late_scored": 0, "late_conceded": 0,
+        "home_late_available": 0, "home_late_scored": 0, "home_late_conceded": 0,
+        "away_late_available": 0, "away_late_scored": 0, "away_late_conceded": 0,
+        "_recent": [],
+    })
+    total_goals = 0
+    total_team_match_records = 0
+    first_half_goal_events = 0
+    first_half_team_match_records = 0
+    late_goal_events = 0
+    late_team_match_records = 0
+
+    finished = []
+    for match in matches:
+        if not isinstance(match, dict):
+            continue
+        home_id = _team_id(match.get("home_team")) or match.get("home_team_id")
+        away_id = _team_id(match.get("away_team")) or match.get("away_team_id")
+        hs, aws = _score(match, "home"), _score(match, "away")
+        if not home_id or not away_id or hs is None or aws is None:
+            continue
+        match_id = match.get("id")
+        if not match_id:
+            continue
+        finished.append((match, str(home_id), str(away_id), hs, aws))
+
+    finished.sort(key=lambda row: _date_key(row[0]))
+    for match, home_id, away_id, hs, aws in finished:
+        total_goals += hs + aws
+        total_team_match_records += 2
+        home = teams[home_id]
+        away = teams[away_id]
+        home["name"] = home["name"] or (match.get("home_team", {}).get("name") if isinstance(match.get("home_team"), dict) else match.get("home_team_name"))
+        away["name"] = away["name"] or (match.get("away_team", {}).get("name") if isinstance(match.get("away_team"), dict) else match.get("away_team_name"))
+        home["matches"] += 1
+        away["matches"] += 1
+        home["goals_for"] += hs
+        home["goals_against"] += aws
+        away["goals_for"] += aws
+        away["goals_against"] += hs
+        home["home_matches"] += 1
+        home["home_scored"] += hs
+        home["home_conceded"] += aws
+        away["away_matches"] += 1
+        away["away_scored"] += aws
+        away["away_conceded"] += hs
+
+        evs = _events_for(events_by_match, match.get("id"))
+        first_home = first_away = late_home = late_away = None
+        if evs is not None:
+            goals = _goal_events(evs)
+            first_half_goal_events += sum(1 for e in goals if (_minute(e) or 999) <= 45)
+            late_goal_events += sum(1 for e in goals if (_minute(e) or 0) >= 75)
+            first_half_team_match_records += 2
+            late_team_match_records += 2
+            first_home = any(e.get("team_id") == home_id and (_minute(e) or 999) <= 45 for e in goals)
+            first_away = any(e.get("team_id") == away_id and (_minute(e) or 999) <= 45 for e in goals)
+            late_home = any(e.get("team_id") == home_id and (_minute(e) or 0) >= 75 for e in goals)
+            late_away = any(e.get("team_id") == away_id and (_minute(e) or 0) >= 75 for e in goals)
+
+            home["first_half_available"] += 1
+            away["first_half_available"] += 1
+            home["late_available"] += 1
+            away["late_available"] += 1
+            home["first_half_scored"] += int(first_home)
+            home["first_half_conceded"] += int(first_away)
+            away["first_half_scored"] += int(first_away)
+            away["first_half_conceded"] += int(first_home)
+            home["late_scored"] += int(late_home)
+            home["late_conceded"] += int(late_away)
+            away["late_scored"] += int(late_away)
+            away["late_conceded"] += int(late_home)
+
+            home["home_first_half_available"] += 1
+            home["home_first_half_scored"] += int(first_home)
+            home["home_first_half_conceded"] += int(first_away)
+            home["home_late_available"] += 1
+            home["home_late_scored"] += int(late_home)
+            home["home_late_conceded"] += int(late_away)
+            away["away_first_half_available"] += 1
+            away["away_first_half_scored"] += int(first_away)
+            away["away_first_half_conceded"] += int(first_home)
+            away["away_late_available"] += 1
+            away["away_late_scored"] += int(late_away)
+            away["away_late_conceded"] += int(late_home)
+
+            involvement_home = bool(first_home or first_away)
+            involvement_away = bool(first_home or first_away)
+            late_involvement = bool(late_home or late_away)
+        else:
+            involvement_home = involvement_away = late_involvement = None
+
+        home["_recent"].append({
+            "date": _date_key(match), "first_half_involvement": involvement_home,
+            "late_involvement": late_involvement,
+        })
+        away["_recent"].append({
+            "date": _date_key(match), "first_half_involvement": involvement_away,
+            "late_involvement": late_involvement,
+        })
+
+    league_avg_goals_per_team_match = (
+        total_goals / total_team_match_records if total_team_match_records else None
+    )
+    league_first_half_involvement = (
+        first_half_goal_events / first_half_team_match_records * 100
+        if first_half_team_match_records else None
+    )
+    league_late_involvement = (
+        late_goal_events / late_team_match_records * 100
+        if late_team_match_records else None
+    )
+
+    output = {}
+    for team_id, item in teams.items():
+        matches_played = item["matches"]
+        home_n, away_n = item["home_matches"], item["away_matches"]
+        first_n, late_n = item["first_half_available"], item["late_available"]
+        recent = sorted(item["_recent"], key=lambda x: x["date"], reverse=True)[:5]
+
+        def recent_rate(key):
+            valid = [row[key] for row in recent if row[key] is not None]
+            return _rate(sum(valid), len(valid)) if valid else None
+
+        avg_scored = item["goals_for"] / matches_played if matches_played else None
+        avg_conceded = item["goals_against"] / matches_played if matches_played else None
+        attack_index = _relative_index(avg_scored, league_avg_goals_per_team_match)
+        defence_vulnerability_index = _relative_index(avg_conceded, league_avg_goals_per_team_match)
+        dynamics = (
+            round((attack_index + defence_vulnerability_index) / 2, 2)
+            if attack_index is not None and defence_vulnerability_index is not None else None
+        )
+
+        output[team_id] = {
+            "team_id": team_id,
+            "team_name": item["name"],
+            "matches": matches_played,
+            "goals_scored_per_match": round(avg_scored, 3) if avg_scored is not None else None,
+            "goals_conceded_per_match": round(avg_conceded, 3) if avg_conceded is not None else None,
+            "btts_rate": _rate(sum(1 for m, h, a, hs, aws in finished if team_id in (h, a) and hs > 0 and aws > 0), matches_played),
+            "home": {
+                "matches": home_n,
+                "goals_scored_per_match": round(item["home_scored"] / home_n, 3) if home_n else None,
+                "goals_conceded_per_match": round(item["home_conceded"] / home_n, 3) if home_n else None,
+                "first_half_scored_rate": _rate(item["home_first_half_scored"], item["home_first_half_available"]),
+                "first_half_conceded_rate": _rate(item["home_first_half_conceded"], item["home_first_half_available"]),
+                "late_scored_rate": _rate(item["home_late_scored"], item["home_late_available"]),
+                "late_conceded_rate": _rate(item["home_late_conceded"], item["home_late_available"]),
+            },
+            "away": {
+                "matches": away_n,
+                "goals_scored_per_match": round(item["away_scored"] / away_n, 3) if away_n else None,
+                "goals_conceded_per_match": round(item["away_conceded"] / away_n, 3) if away_n else None,
+                "first_half_scored_rate": _rate(item["away_first_half_scored"], item["away_first_half_available"]),
+                "first_half_conceded_rate": _rate(item["away_first_half_conceded"], item["away_first_half_available"]),
+                "late_scored_rate": _rate(item["away_late_scored"], item["away_late_available"]),
+                "late_conceded_rate": _rate(item["away_late_conceded"], item["away_late_available"]),
+            },
+            "first_half": {
+                "scored_rate": _rate(item["first_half_scored"], first_n),
+                "conceded_rate": _rate(item["first_half_conceded"], first_n),
+                "last5_form": recent_rate("first_half_involvement"),
+                "attack_defense": _relative_index(
+                    ((item["first_half_scored"] + item["first_half_conceded"]) / (2 * first_n))
+                    if first_n else None,
+                    (league_first_half_involvement / 100) if league_first_half_involvement else None,
+                ),
+                "sample_matches": first_n,
+            },
+            "late_goal": {
+                "scored_rate": _rate(item["late_scored"], late_n),
+                "conceded_rate": _rate(item["late_conceded"], late_n),
+                "last5_form": recent_rate("late_involvement"),
+                "attack_defense": _relative_index(
+                    ((item["late_scored"] + item["late_conceded"]) / (2 * late_n))
+                    if late_n else None,
+                    (league_late_involvement / 100) if league_late_involvement else None,
+                ),
+                "sample_matches": late_n,
+            },
+            "overall_attack_defense_index": dynamics,
+        }
+    return {
+        "matches_processed": len(finished),
+        "teams_count": len(output),
+        "league_average_goals_per_team_match": round(league_avg_goals_per_team_match, 3) if league_avg_goals_per_team_match is not None else None,
+        "teams": output,
+        "data_quality": {
+            "matches_with_event_data": sum(1 for _, _, _, _, _ in finished if _events_for(events_by_match, _.get("id")) is not None),
+            "first_half_and_late_rates_use_only_matches_with_events": True,
+            "xg_used": False,
+        },
+    }
+
+
+def first_half_inputs(home: dict, away: dict) -> tuple[dict, dict] | None:
+    h, a = home.get("first_half", {}), away.get("first_half", {})
+    if any(v is None for v in (h.get("scored_rate"), h.get("conceded_rate"), h.get("last5_form"), h.get("attack_defense"),
+                               home.get("home", {}).get("first_half_scored_rate"), home.get("home", {}).get("first_half_conceded_rate"),
+                               a.get("scored_rate"), a.get("conceded_rate"), a.get("last5_form"), a.get("attack_defense"),
+                               away.get("away", {}).get("first_half_scored_rate"), away.get("away", {}).get("first_half_conceded_rate"))):
+        return None
+    return (
+        {"first_half_scored": h["scored_rate"], "first_half_conceded": h["conceded_rate"],
+         "home_away_scored": home["home"]["first_half_scored_rate"],
+         "home_away_conceded": home["home"]["first_half_conceded_rate"],
+         "last5_form": h["last5_form"], "attack_defense": h["attack_defense"]},
+        {"first_half_scored": a["scored_rate"], "first_half_conceded": a["conceded_rate"],
+         "home_away_scored": away["away"]["first_half_scored_rate"],
+         "home_away_conceded": away["away"]["first_half_conceded_rate"],
+         "last5_form": a["last5_form"], "attack_defense": a["attack_defense"]},
+    )
+
+
+def late_goal_inputs(home: dict, away: dict) -> tuple[dict, dict] | None:
+    h, a = home.get("late_goal", {}), away.get("late_goal", {})
+    if any(v is None for v in (h.get("scored_rate"), h.get("conceded_rate"), h.get("last5_form"), h.get("attack_defense"),
+                               home.get("home", {}).get("late_scored_rate"), home.get("home", {}).get("late_conceded_rate"),
+                               a.get("scored_rate"), a.get("conceded_rate"), a.get("last5_form"), a.get("attack_defense"),
+                               away.get("away", {}).get("late_scored_rate"), away.get("away", {}).get("late_conceded_rate"))):
+        return None
+    return (
+        {"late_scored": h["scored_rate"], "late_conceded": h["conceded_rate"],
+         "home_away_scored": home["home"]["late_scored_rate"],
+         "home_away_conceded": home["home"]["late_conceded_rate"],
+         "last5_form": h["last5_form"], "attack_defense": h["attack_defense"]},
+        {"late_scored": a["scored_rate"], "late_conceded": a["conceded_rate"],
+         "home_away_scored": away["away"]["late_scored_rate"],
+         "home_away_conceded": away["away"]["late_conceded_rate"],
+         "last5_form": a["last5_form"], "attack_defense": a["attack_defense"]},
+    )
