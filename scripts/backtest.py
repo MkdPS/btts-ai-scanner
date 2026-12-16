@@ -1,0 +1,220 @@
+"""Leakage-safe historical backtest using match-level archive and goal events.
+
+Only matches strictly earlier than the target kickoff are used to build inputs.
+Live Late Goal cannot be reconstructed without timestamped live snapshots and is
+therefore deliberately excluded from this pre-match backtest.
+"""
+from __future__ import annotations
+
+import json
+import os
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from app.engine import btts_probability
+from app.first_half_engine import FirstHalfTeamStats, calculate_first_half_score
+from app.historical_stats import btts_inputs, build_team_history, first_half_inputs, late_goal_inputs
+from app.late_goal_engine import TeamStats, calculate_late_goal_score
+
+ARCHIVE = Path("data/matches_archive.json")
+EVENTS = Path("data/goal_events.json")
+OUTPUT = Path(os.getenv("BACKTEST_OUTPUT", "backtest_report.json"))
+THRESHOLD = 75.0
+MAX_MATCHES = int(os.getenv("MAX_BACKTEST_MATCHES", "3000"))
+
+
+def parse_date(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
+    except ValueError:
+        return None
+
+
+def load_json(path, default):
+    try:
+        with path.open(encoding="utf-8") as file:
+            value = json.load(file)
+        return value if isinstance(value, type(default)) else default
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def goal_flags(events):
+    if not isinstance(events, list):
+        return None
+    first_half = False
+    late = False
+    for event in events:
+        if not isinstance(event, dict) or event.get("event_type") != "goal":
+            continue
+        try:
+            minute = int(event.get("minute"))
+            added = int(event.get("minute_added") or 0)
+        except (TypeError, ValueError):
+            continue
+        if minute <= 45:
+            first_half = True
+        if minute >= 75:
+            late = True
+    return {"first_half": first_half, "late_goal": late}
+
+
+def event_sample_counts(matches, events_by_match, team_id):
+    total = home = away = 0
+    for match in matches:
+        if str(match.get("match_id")) not in events_by_match:
+            continue
+        if str(match.get("home_team_id")) == str(team_id):
+            total += 1
+            home += 1
+        elif str(match.get("away_team_id")) == str(team_id):
+            total += 1
+            away += 1
+    return total, home, away
+
+
+def empty_market():
+    return {"evaluated": 0, "selected": 0, "won": 0, "lost": 0, "success_rate": None}
+
+
+def main():
+    archive = load_json(ARCHIVE, {})
+    events = load_json(EVENTS, {})
+    if not archive:
+        raise SystemExit("No match archive found. Run the daily historical sync first.")
+
+    matches = []
+    for row in archive.values():
+        if not isinstance(row, dict):
+            continue
+        kickoff = parse_date(row.get("date"))
+        if not kickoff or not row.get("match_id") or not row.get("home_team_id") or not row.get("away_team_id"):
+            continue
+        if row.get("score_home") is None or row.get("score_away") is None:
+            continue
+        matches.append((kickoff, row))
+    matches.sort(key=lambda pair: pair[0])
+    if MAX_MATCHES > 0:
+        matches = matches[-MAX_MATCHES:]
+
+    groups = defaultdict(list)
+    for kickoff, row in matches:
+        groups[(str(row.get("league_id")), str(row.get("season")))].append((kickoff, row))
+
+    reports = {name: empty_market() for name in ("BTTS", "First Half Goal", "Late Goal")}
+    skipped = Counter()
+    predictions = []
+    for group_matches in groups.values():
+        prior = []
+        for kickoff, target in group_matches:
+            # Exclude same-kickoff timestamps too: no same-time result can leak
+            # into another match's pre-match statistics.
+            home_id = str(target["home_team_id"])
+            away_id = str(target["away_team_id"])
+            target_id = str(target["match_id"])
+            home_name = (target.get("home_team") or {}).get("name") if isinstance(target.get("home_team"), dict) else None
+            away_name = (target.get("away_team") or {}).get("name") if isinstance(target.get("away_team"), dict) else None
+
+            if len(prior) >= 8:
+                history = build_team_history(prior, events)
+                teams = history.get("teams", {})
+                home_history = teams.get(home_id)
+                away_history = teams.get(away_id)
+                if home_history and away_history:
+                    inputs = btts_inputs(home_history, away_history, history.get("league_average_goals_per_team_match"))
+                    if inputs:
+                        score = btts_probability(**inputs)
+                        reports["BTTS"]["evaluated"] += 1
+                        if score >= THRESHOLD:
+                            reports["BTTS"]["selected"] += 1
+                            won = int(target["score_home"]) > 0 and int(target["score_away"]) > 0
+                            reports["BTTS"]["won" if won else "lost"] += 1
+                            predictions.append({
+                                "match_id": target_id, "league": target.get("league_name"),
+                                "home_team": home_name, "away_team": away_name,
+                                "scanner": "BTTS", "score": score, "outcome": "won" if won else "lost",
+                                "kickoff": target.get("date"),
+                            })
+                    else:
+                        skipped["BTTS_insufficient_team_or_venue_sample"] += 1
+
+                    target_events = events.get(target_id)
+                    flags = goal_flags(target_events)
+                    if flags is None:
+                        skipped["event_history_missing_for_target"] += 1
+                    else:
+                        for scanner, input_builder, min_key in (
+                            ("First Half Goal", first_half_inputs, "first_half"),
+                            ("Late Goal", late_goal_inputs, "late_goal"),
+                        ):
+                            h_total, h_home, _ = event_sample_counts(prior, events, home_id)
+                            a_total, _, a_away = event_sample_counts(prior, events, away_id)
+                            if h_total < 8 or a_total < 8 or h_home < 5 or a_away < 5:
+                                skipped[scanner + "_insufficient_event_sample"] += 1
+                                continue
+                            pair = input_builder(home_history, away_history)
+                            if not pair:
+                                skipped[scanner + "_missing_rates"] += 1
+                                continue
+                            if scanner == "First Half Goal":
+                                result = calculate_first_half_score(
+                                    FirstHalfTeamStats(**pair[0]), FirstHalfTeamStats(**pair[1])
+                                )
+                                won = flags["first_half"]
+                            else:
+                                result = calculate_late_goal_score(
+                                    TeamStats(**pair[0]), TeamStats(**pair[1])
+                                )
+                                won = flags["late_goal"]
+                            reports[scanner]["evaluated"] += 1
+                            if result["score"] >= THRESHOLD:
+                                reports[scanner]["selected"] += 1
+                                reports[scanner]["won" if won else "lost"] += 1
+                                predictions.append({
+                                    "match_id": target_id, "league": target.get("league_name"),
+                                    "home_team": home_name, "away_team": away_name,
+                                    "scanner": scanner, "score": result["score"],
+                                    "outcome": "won" if won else "lost", "kickoff": target.get("date"),
+                                })
+                else:
+                    skipped["team_history_missing"] += 1
+            else:
+                skipped["fewer_than_8_prior_matches_in_league"] += 1
+            prior.append(target)
+
+    for summary in reports.values():
+        decided = summary["won"] + summary["lost"]
+        summary["success_rate"] = round(100 * summary["won"] / decided, 2) if decided else None
+        summary["roi_percent"] = None
+        summary["roi_status"] = "not_available_historical_odds_missing"
+
+    output = {
+        "status": "ok",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "PitchAPI match archive + goal events",
+        "method": "Strict chronological walk-forward; only matches before kickoff are used.",
+        "threshold": THRESHOLD,
+        "max_matches": MAX_MATCHES,
+        "matches_in_archive_window": len(matches),
+        "leagues_tested": len(groups),
+        "markets": reports,
+        "skipped_reasons": dict(skipped),
+        "predictions": predictions,
+        "limitations": [
+            "This is a historical reconstruction, not a guarantee of future performance.",
+            "Live Late Goal is excluded because historical live snapshots are not archived.",
+            "ROI is unavailable because historical market odds are not present in the archive.",
+            "Only markets with a score of at least 75 are counted as selections.",
+        ],
+    }
+    OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({key: value for key, value in output.items() if key != "predictions"}, ensure_ascii=False, indent=2))
+    print(f"Backtest report written to {OUTPUT}")
+
+
+if __name__ == "__main__":
+    main()
