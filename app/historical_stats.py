@@ -68,7 +68,7 @@ def _minute(event: dict) -> int | None:
     value = event.get("minute")
     try:
         import re
-        match = re.search(r"\\d+", str(value))
+        match = re.search(r"\d+", str(value))
         return int(match.group(0)) if match else None
     except (TypeError, ValueError):
         return None
