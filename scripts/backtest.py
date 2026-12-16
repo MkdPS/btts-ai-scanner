@@ -119,8 +119,14 @@ def main():
             home_name = (target.get("home_team") or {}).get("name") if isinstance(target.get("home_team"), dict) else None
             away_name = (target.get("away_team") or {}).get("name") if isinstance(target.get("away_team"), dict) else None
 
-            if len(prior) >= 8:
-                history = build_team_history(prior, events)
+            # If the provider supplies only a date (no kickoff time), all
+            # matches on that date are treated as simultaneous and excluded.
+            eligible_prior = [
+                row for row in prior
+                if (parse_date(row.get("date")) or kickoff) < kickoff
+            ]
+            if len(eligible_prior) >= 8:
+                history = build_team_history(eligible_prior, events)
                 teams = history.get("teams", {})
                 home_history = teams.get(home_id)
                 away_history = teams.get(away_id)
@@ -151,8 +157,8 @@ def main():
                             ("First Half Goal", first_half_inputs, "first_half"),
                             ("Late Goal", late_goal_inputs, "late_goal"),
                         ):
-                            h_total, h_home, _ = event_sample_counts(prior, events, home_id)
-                            a_total, _, a_away = event_sample_counts(prior, events, away_id)
+                            h_total, h_home, _ = event_sample_counts(eligible_prior, events, home_id)
+                            a_total, _, a_away = event_sample_counts(eligible_prior, events, away_id)
                             if h_total < 8 or a_total < 8 or h_home < 5 or a_away < 5:
                                 skipped[scanner + "_insufficient_event_sample"] += 1
                                 continue
