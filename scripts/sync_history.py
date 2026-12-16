@@ -16,7 +16,7 @@ from app.historical_stats import build_team_history
 
 BASE_URL = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev").rstrip("/")
 API_KEY = os.getenv("PITCHAPI_API_KEY", "")
-MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "14000"))
+MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "11000"))
 CONCURRENCY = int(os.getenv("PITCHAPI_CONCURRENCY", "8"))
 OUTPUT = Path("data/history.json")
 
