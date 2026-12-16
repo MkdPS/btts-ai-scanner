@@ -44,7 +44,7 @@ The workflow:
 - calculates team season rates, home/away splits and recent form;
 - writes `data/history.json` to the main branch.
 
-It also runs daily at 02:17 UTC. The first run can take time and may use up to 14,000 event requests. The free PitchAPI plan currently allows 15,000 requests per day, so avoid running multiple full syncs on the same day.
+It also runs daily at 02:17 UTC. The first run can take time and may use up to 11,000 event requests. The free PitchAPI plan currently allows 15,000 requests per day, so avoid running multiple full syncs on the same day.
 
 ### 2. Global scanner
 
@@ -70,7 +70,7 @@ python -m unittest discover -s tests -v
 
 ## Important limitations
 
-- PitchAPI Free covers the current season and the previous season, all listed leagues, with a 15,000-request daily allowance. The history sync caps event retrieval at 14,000 requests to leave room for other calls.
+- PitchAPI Free covers the current season and the previous season, all listed leagues, with a 15,000-request daily allowance. The history sync caps event retrieval at 11,000 requests to leave room for other calls.
 - If the provider quota is reached or some event requests fail, the cache records those gaps. First-half and late-goal rates use only matches for which event data was retrieved.
 - GitHub Actions scheduled starts are not guaranteed to execute at the exact minute.
 - The scanner is a statistical screening aid, not a guarantee of an outcome.
