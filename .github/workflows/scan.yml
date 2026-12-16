@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "app/scan_service.py"
-      - "app/dashboard.html"\n      - "app/main.py"\n      - "scripts/update_performance.py"
+      - "app/dashboard.html"
+      - "app/main.py"
+      - "scripts/update_performance.py"
       - ".github/workflows/scan.yml"
   workflow_dispatch:
   schedule:
