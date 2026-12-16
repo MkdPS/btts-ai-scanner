@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   backtest:
-    if: \${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -36,9 +36,9 @@ jobs:
         run: python scripts/backtest.py
       - name: Publish report to scanner-results
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          AUTH_URL="https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git"
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone --quiet --depth 1 --branch scanner-results "$AUTH_URL" /tmp/scanner-results
           cp backtest_report.json /tmp/scanner-results/backtest_report.json
           git -C /tmp/scanner-results config user.name "github-actions[bot]"
