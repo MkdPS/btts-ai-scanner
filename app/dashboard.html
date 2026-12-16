@@ -151,7 +151,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <button class="refresh" id="refresh">↻ Actualiser</button>
 </div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="trading">Journal & Trading</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="trading">Journal & stratégies</button>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -193,24 +193,6 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <section class="performance">
   <div class="performancehead"><h3>Contrôle explicable GO / NO GO</h3><span class="count">Aide à la décision, pas garantie</span></div>
   <div class="perfgrid" id="goNoGoGrid"><div class="empty">Chargement des contrôles…</div></div>
- </section>
- <section class="performance">
-  <div class="performancehead"><h3>Simulateur Back / Lay · argent fictif</h3><span class="count">Aucun ordre réel</span></div>
-  <form id="paperTradeForm" class="filters">
-   <select id="paperSide" aria-label="Sens du pari"><option value="BACK">Back puis Lay</option><option value="LAY">Lay puis Back</option></select>
-   <label>Cote d'entrée <input id="paperEntry" type="number" min="1.01" step="0.01" value="2" required></label>
-   <label>Mise initiale (Back ou Lay) <input id="paperStake" type="number" min="0.01" step="0.01" value="10" required></label>
-   <label>Cote de sortie <input id="paperExit" type="number" min="1.01" step="0.01" value="1.5" required></label>
-   <label>Commission (%) <input id="paperCommission" type="number" min="0" max="100" step="0.1" value="5"></label>
-   <button type="submit">Simuler la couverture</button>
-  </form>
-  <div class="perfgrid" id="paperTradeResult"><div class="empty">Modifie les paramètres puis lance une simulation fictive.</div></div>
-  <p class="perfnote">Hypothèse : les deux ordres sont exécutés intégralement aux cotes saisies. Liquidité, glissement et délais ne sont pas simulés.</p>
- </section>
- <section class="performance">
-  <div class="performancehead"><h3>Marché Back / Lay</h3><span class="count" id="marketStatus">Non connecté</span></div>
-  <div class="perfgrid" id="marketInfo"><div class="empty">Aucun flux Betfair connecté. Aucun prix ou volume fictif n'est affiché.</div></div>
-  <p class="perfnote">Les données visées sont la meilleure offre Back, la meilleure offre Lay, la profondeur disponible, le volume échangé et le dernier prix traité. La connexion Betfair nécessite une clé d'application et des autorisations adaptées.</p>
  </section>
 </section>
 \n<div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
@@ -413,7 +395,7 @@ async function loadBacktest(){
 
 async function loadTradingTools(){
  try{
-  const response=await fetch("/api/scan/trading-tools",{cache:"no-store"});
+  const response=await fetch("/api/scan/strategy-review",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
   $("tradingUpdated").textContent="Mis à jour "+new Date(data.generated_at).toLocaleString("fr-FR");
@@ -438,34 +420,12 @@ async function loadTradingTools(){
    card.appendChild(node("div","perfmeta",item.disclaimer));gates.appendChild(card);
   });
   if(!data.go_no_go?.length)gates.appendChild(node("div","empty","Aucun candidat exploitable à contrôler pour le moment."));
-  $("marketStatus").textContent=data.market_data?.status==="connected"?"Connecté":"Non connecté";
-  const market=$("marketInfo");market.textContent="";
-  market.appendChild(node("div","empty",data.market_data?.message||"Données de marché indisponibles."));
  }catch(error){
   $("tradingUpdated").textContent="Service temporairement indisponible";
   $("goNoGoGrid").textContent="";$("goNoGoGrid").appendChild(node("div","empty","Impossible de charger le journal et les contrôles."));
  }
 }
-$("paperTradeForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const root=$("paperTradeResult");root.textContent="";root.appendChild(node("div","empty","Calcul de la simulation…"));
- try{
-  const response=await fetch("/api/scan/trading-tools/simulate",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({side:$("paperSide").value,entry_odds:Number($("paperEntry").value),
-    stake:Number($("paperStake").value),exit_odds:Number($("paperExit").value),
-    commission_percent:Number($("paperCommission").value)})});
-  const result=await response.json();if(!response.ok)throw new Error(result.detail||"Simulation impossible");
-  root.textContent="";const card=node("article","perfcard");
-  card.appendChild(node("h4","","Résultat théorique · "+result.side));
-  card.appendChild(node("div","rate",(result.net_greened_pnl>=0?"+":"")+result.net_greened_pnl.toFixed(2)+" unités"));
-  [["Mise de couverture",result.hedge_stake],["P&L brut sécurisé",result.gross_greened_pnl],
-   ["Commission estimée",result.commission_estimate],["Rendement sur mise initiale",result.return_percent+"%"]]
-   .forEach(([k,v])=>card.appendChild(node("div","perfmeta",k+" : "+v)));
-  (result.assumptions||[]).concat([result.warning]).forEach(v=>card.appendChild(node("div","perfmeta","• "+v)));
-  root.appendChild(card);
- }catch(error){root.textContent="";root.appendChild(node("div","error",String(error.message||error)));}
-});
-\nfunction renderDiagnostics(){
+function renderDiagnostics(){
  const root=$("diaggrid");root.textContent="";
  if(!scan||!scan.scanner_summary){root.appendChild(node("div","empty","Diagnostics non disponibles pour ce scan."));return;}
  const s=scan.scanner_summary;
