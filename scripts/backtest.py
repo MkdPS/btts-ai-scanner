@@ -120,12 +120,16 @@ def main():
             continue
         matches.append((kickoff, row))
     matches.sort(key=lambda pair: pair[0])
-    if MAX_MATCHES > 0:
-        matches = matches[-MAX_MATCHES:]
 
     groups = defaultdict(list)
     for kickoff, row in matches:
         groups[(str(row.get("league_id")), str(row.get("season")))].append((kickoff, row))
+    if MAX_MATCHES > 0:
+        groups = {
+            key: rows[-MAX_MATCHES:]
+            for key, rows in groups.items()
+        }
+    matches_in_window = sum(len(rows) for rows in groups.values())
 
     reports = {name: empty_market() for name in ("BTTS", "First Half Goal", "Late Goal")}
     skipped = Counter()
@@ -290,7 +294,8 @@ def main():
         "method": "Strict chronological walk-forward; only matches before kickoff are used.",
         "threshold": THRESHOLD,
         "max_matches": MAX_MATCHES,
-        "matches_in_archive_window": len(matches),
+        "matches_in_archive_window": matches_in_window,
+        "max_matches_per_league": MAX_MATCHES,
         "leagues_tested": len(groups),
         "markets": reports,
         "threshold_analysis": threshold_analysis,
