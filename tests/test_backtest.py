@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.backtest import event_sample_counts, goal_flags, parse_date
+from scripts.backtest import event_sample_counts, goal_flags, parse_date, raw_components, weighted_score
 
 
 class BacktestSafetyTests(unittest.TestCase):
@@ -20,6 +20,26 @@ class BacktestSafetyTests(unittest.TestCase):
     def test_date_parser_handles_utc_and_rejects_bad_values(self):
         self.assertIsNotNone(parse_date("2026-12-16T18:00:00Z"))
         self.assertIsNone(parse_date("unknown"))
+
+    def test_weight_profiles_use_normalized_component_inputs(self):
+        pair = (
+            {
+                "first_half_scored": 100, "first_half_conceded": 100,
+                "home_away_scored": 100, "home_away_conceded": 100,
+                "last5_form": 100, "attack_defense": 100,
+            },
+            {
+                "first_half_scored": 100, "first_half_conceded": 100,
+                "home_away_scored": 100, "home_away_conceded": 100,
+                "last5_form": 100, "attack_defense": 100,
+            },
+        )
+        components = raw_components(pair, True)
+        weights = {
+            "frequency": 0.30, "conceded": 0.25, "home_away": 0.20,
+            "form": 0.15, "dynamics": 0.10,
+        }
+        self.assertEqual(weighted_score(components, weights), 100.0)
 
     def test_event_samples_count_home_and_away_venues(self):
         matches = [
