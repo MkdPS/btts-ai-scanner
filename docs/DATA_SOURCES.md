@@ -1,0 +1,58 @@
+# Audit des sources de données
+
+Dernière vérification : 16 décembre 2026.
+
+Le scanner doit rester fondé sur des flux gratuits, accessibles et autorisés. Une source n'est pas considérée comme intégrée simplement parce que son site est consultable dans un navigateur.
+
+## Source actuellement intégrée
+
+### PitchAPI — source principale
+
+- Utilisée par le pipeline de fixtures, de résultats, d'événements et de données live.
+- Le cache historique est construit par `scripts/sync_history.py`.
+- La synchronisation quotidienne est plafonnée à 11 000 requêtes d'événements pour conserver une marge sous le quota journalier annoncé dans le README.
+- Les statistiques du modèle utilisent les buts et les événements; xG et xAG restent exclus.
+- La couverture réelle est suivie par championnat dans `/api/scan/history/status`.
+
+## Sources gratuites examinées
+
+### Open Matchday — candidat de vérification secondaire, non connecté
+
+Dépôt public : https://github.com/oladeeayo/open-matchday
+
+Le projet publie quotidiennement des CSV pour environ 75 compétitions, avec fixtures et résultats. Les scores à la mi-temps, les statistiques détaillées et les minutes de buts ne sont disponibles que pour une partie des matchs. Le jeu de données n'est pas live et son README indique un usage informatif non commercial.
+
+Décision : ne pas le mélanger automatiquement aux statistiques PitchAPI tant qu'une correspondance fiable des compétitions, équipes, saisons et matchs n'a pas été validée. Il peut être évalué comme source indépendante de contrôle historique, jamais comme source live.
+
+### FootyStats — API gratuite trop limitée pour le scanner mondial actuel
+
+Documentation : https://footystats.org/api
+
+La formule gratuite annoncée est limitée à la Premier League et aux saisons passées (jusqu'à 2025/26), avec un quota horaire et des endpoints restreints. La clé de démonstration `example` permet d'essayer les données de démonstration de la Premier League 2025/26. La FAQ précise que l'API ne fournit pas de scores ni de statistiques en direct.
+
+Décision : ne pas la présenter comme une source active du scanner 2026/27 mondial. Elle pourra servir à un test comparatif historique, dans les limites de son offre et de ses conditions.
+
+### SoccerStats — pas d'API officielle annoncée
+
+FAQ : https://www.soccerstats.com/nodeweb/en-gb/info/faq
+
+SoccerStats indique ne pas fournir de service API.
+
+Décision : aucune extraction automatisée du site n'est intégrée. Une utilisation future nécessiterait un accès explicitement autorisé ou un flux de données documenté.
+
+### Flashscore — pas de flux développeur public vérifié
+
+Conditions d'utilisation : https://docs.livesport.services/terms/terms-of-use/tou_2_web_en_v3.pdf
+
+Aucun endpoint développeur public et documenté n'a été identifié. Les conditions publiées réservent l'utilisation/copie du contenu et demandent une autorisation préalable.
+
+Décision : pas de scraping, de flux interne non documenté ni de service tiers qui republie des données extraites sans licence vérifiable.
+
+## Règles d'intégration
+
+1. Gratuité vérifiée avant tout ajout; aucun abonnement payant ne doit être activé automatiquement.
+2. Pas de scraping de sites qui ne proposent pas d'accès automatisé autorisé.
+3. Ne jamais convertir une donnée absente en zéro ou en statistique inventée.
+4. Garder la source, la date de collecte, la couverture et les erreurs traçables.
+5. Une source secondaire ne modifie pas un score ni une sélection tant que son rapprochement avec le match exact n'est pas fiable.
+6. Les données live doivent provenir d'un flux live réel; un CSV quotidien ne peut pas remplacer le suivi en direct.
