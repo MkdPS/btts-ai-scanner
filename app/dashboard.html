@@ -167,7 +167,8 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Date</th><th>Match</th><th>Marché</th><th>Score</th><th>Résultat</th><th>Cote</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  <p class="perfnote">Les entrées en attente ne sont pas comptées comme gagnées ou perdues. Une cote apparaît uniquement si elle a été fournie explicitement.</p>
  <details class="matchdetails" style="margin:14px 0"><summary>Enregistrer une cote BTTS en direct</summary>
- <p class="perfnote">Saisis la cote réellement proposée au moment où tu aurais pris le pari. Les cotes « juste avant le but validant » sont rétrospectives et ne doivent jamais être comptées comme une entrée réellement jouable.</p>
+ <p class="perfnote" id="liveOddsAutoStatus">Collecte automatique en attente de configuration du fournisseur. Les snapshots sont horodatés; la fréquence gratuite est limitée.</p>
+ <p class="perfnote">Saisie manuelle de secours uniquement : si tu l’utilises, saisis une cote réellement observée. La cote avant validation reste rétrospective.</p>
  <form id="liveOddsForm" class="filters" style="margin-top:12px">
   <select id="oddsMatch" required aria-label="Sélection BTTS"><option value="">Choisir une sélection BTTS…</option></select>
   <input id="oddsValue" type="number" min="1.01" max="1000" step="0.01" placeholder="Cote décimale" required>
@@ -251,6 +252,15 @@ function renderPerformance(){
 
 function renderLiveOdds(){
  const select=$("oddsMatch"),history=$("liveOddsHistory");if(!select||!history)return;
+ const autoStatus=$("liveOddsAutoStatus"),provider=performanceData?.live_odds_provider;
+ if(autoStatus){
+  if(provider?.last_poll_at){
+   const when=new Date(provider.last_poll_at).toLocaleString("fr-FR");
+   autoStatus.textContent="Collecte automatique · "+provider.name+" · dernier contrôle : "+when+" · "+(provider.snapshots_added||0)+" snapshot(s) ajouté(s) au dernier passage · cadence cible : "+(provider.poll_interval_minutes||20)+" min. La couverture dépend des marchés disponibles.";
+  }else{
+   autoStatus.textContent="Collecte automatique configurée dans le dépôt, en attente de la première exécution réussie. Vérifier le secret GitHub Actions API_FOOTBALL_KEY.";
+  }
+ }
  const previous=select.value;select.textContent="";select.appendChild(new Option("Choisir une sélection BTTS…",""));
  const rows=(performanceData?.selections||[]).filter(row=>row.scanner==="BTTS");
  rows.forEach(row=>select.appendChild(new Option((row.home_team||"?")+" – "+(row.away_team||"?")+" · "+(row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"date inconnue"),String(row.match_id))));
