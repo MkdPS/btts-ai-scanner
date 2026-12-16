@@ -81,6 +81,38 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertIsNone(result)
 
 
+    def test_pre_match_and_live_late_goal_are_distinct_entries(self):
+        records = []
+        pre_match = {"match_id": "m1", "scanners": {"Late Goal": {
+            "selected": True, "score": 81, "prediction_type": "pre_match"
+        }}}
+        live = {"match_id": "m1", "scanners": {"Late Goal": {
+            "selected": True, "score": 84, "prediction_type": "live_75_plus", "minute": 82
+        }}}
+        _append_new_selections({"selections": [pre_match]}, records)
+        _append_new_selections({"selections": [live]}, records)
+        self.assertEqual(len(records), 2)
+        self.assertEqual({row["prediction_type"] for row in records}, {"pre_match", "live_75_plus"})
+
+    def test_same_live_minute_is_deduplicated_but_new_minute_is_recorded(self):
+        records = []
+        first = {"match_id": "m2", "scanners": {"Late Goal": {
+            "selected": True, "score": 80, "prediction_type": "live_75_plus", "minute": 82
+        }}}
+        later = {"match_id": "m2", "scanners": {"Late Goal": {
+            "selected": True, "score": 83, "prediction_type": "live_75_plus", "minute": 86
+        }}}
+        _append_new_selections({"selections": [first]}, records)
+        _append_new_selections({"selections": [first]}, records)
+        _append_new_selections({"selections": [later]}, records)
+        self.assertEqual(len(records), 2)
+        self.assertEqual({row["minute"] for row in records}, {82, 86})
+
+    def test_roi_status_distinguishes_no_decided_picks(self):
+        summary = _summary([])["BTTS"]
+        self.assertIsNone(summary["roi_percent"])
+        self.assertEqual(summary["roi_status"], "no_decided_picks")
+
     def test_missing_match_id_is_not_added_to_ledger(self):
         records = []
         _append_new_selections({
