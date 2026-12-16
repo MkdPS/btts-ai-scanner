@@ -300,7 +300,7 @@ $("dateTo").addEventListener("change",e=>{dateTo=e.target.value;if(scan)render()
 
 $("liveOddsForm").addEventListener("submit",async event=>{
  event.preventDefault();
- const feedback=$("oddsFeedback"),button=$("liveOddsForm").querySelector("button[type=submit");
+ const feedback=$("oddsFeedback"),button=$("liveOddsForm").querySelector("button[type=submit]");
  button.disabled=true;feedback.textContent="Enregistrement en cours…";
  try{
   const response=await fetch("/api/scan/performance/live-odds",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
