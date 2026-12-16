@@ -222,7 +222,7 @@ def _selection_identity(match_id: Any, scanner: str, result: dict) -> tuple:
     return (str(match_id), scanner, prediction_type or "default", minute)
 
 
-def _append_new_selections(scan: dict, records: list) -> None:
+def _append_new_selections(scan: dict, records: list, audit_log: list | None = None) -> None:
     known = set()
     for row in records:
         if not isinstance(row, dict) or not row.get("match_id"):
@@ -260,6 +260,17 @@ def _append_new_selections(scan: dict, records: list) -> None:
                 "status": "pending",
             })
             known.add(key)
+            if audit_log is not None:
+                audit_log.append({
+                    "event": "selection_recorded",
+                    "at": scan.get("generated_at"),
+                    "match_id": str(item.get("match_id")),
+                    "scanner": scanner,
+                    "prediction_type": result.get("prediction_type"),
+                    "minute": result.get("minute"),
+                    "score": result.get("score"),
+                    "unit": result.get("unit"),
+                })
 
 
 def _should_check_pending(entry: dict, now: datetime | None = None) -> bool:
@@ -289,7 +300,7 @@ def _should_check_pending(entry: dict, now: datetime | None = None) -> bool:
     return True
 
 
-def _settle_pending(records: list) -> None:
+def _settle_pending(records: list, audit_log: list | None = None) -> None:
     if not KEY:
         print("PITCHAPI_API_KEY absent: new picks saved as pending; no results settled.")
         return
@@ -313,7 +324,18 @@ def _settle_pending(records: list) -> None:
                     events = events_response.json()
                 settled = outcome(entry, match, events)
                 if settled:
+                    previous_status = entry.get("status", "pending")
                     entry.update(settled)
+                    if audit_log is not None:
+                        audit_log.append({
+                            "event": "selection_settled",
+                            "at": settled.get("settled_at"),
+                            "match_id": str(match_id),
+                            "scanner": entry.get("scanner"),
+                            "from_status": previous_status,
+                            "to_status": settled.get("status"),
+                            "final_score": settled.get("final_score"),
+                        })
             except (httpx.HTTPError, ValueError):
                 # Provider/network errors do not count as a loss.
                 continue
@@ -357,6 +379,29 @@ def _summary(records: list) -> dict:
     return summary
 
 
+def _league_summary(records: list) -> dict:
+    """League/market results based only on settled selections."""
+    grouped = {}
+    for row in records:
+        if not isinstance(row, dict) or row.get("status") not in {"won", "lost"}:
+            continue
+        league = str(row.get("league") or "Championnat inconnu")
+        scanner = str(row.get("scanner") or "Unknown")
+        bucket = grouped.setdefault(league, {}).setdefault(scanner, {"won": 0, "lost": 0})
+        bucket[row["status"]] += 1
+    output = {}
+    for league, markets in grouped.items():
+        output[league] = {}
+        for scanner, counts in markets.items():
+            decided = counts["won"] + counts["lost"]
+            output[league][scanner] = {
+                **counts,
+                "decided": decided,
+                "success_rate": round(100 * counts["won"] / decided, 2) if decided else None,
+            }
+    return output
+
+
 def main() -> None:
     if len(sys.argv) != 3:
         raise SystemExit("Usage: update_performance.py latest_scan.json performance.json")
@@ -368,11 +413,16 @@ def main() -> None:
     database_path = sys.argv[2]
     database = _load_database(database_path)
     records = database["selections"]
-    _append_new_selections(scan, records)
-    _settle_pending(records)
+    audit_log = database.setdefault("audit_log", [])
+    if not isinstance(audit_log, list):
+        audit_log = []
+        database["audit_log"] = audit_log
+    _append_new_selections(scan, records, audit_log)
+    _settle_pending(records, audit_log)
 
     database["updated_at"] = datetime.now(timezone.utc).isoformat()
     database["summary"] = _summary(records)
+    database["league_summary"] = _league_summary(records)
     with open(database_path, "w", encoding="utf-8") as file:
         json.dump(database, file, ensure_ascii=False, indent=2)
 
