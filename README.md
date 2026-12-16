@@ -65,11 +65,11 @@ The latest scan endpoint may briefly be empty before the first successful schedu
 
 ## Suivi des cotes BTTS en direct
 
-Le tableau de bord propose une saisie horodatée des cotes BTTS observées en direct et leur conservation dans le registre de performance. Deux types sont séparés : la cote d'entrée réellement disponible (`live_entry`) et la cote observée juste avant le but validant (`pre_validation_goal`, rétrospective). Seule la cote d'entrée peut alimenter un rendement simulé.
+Le collecteur automatique `scripts/capture_live_odds.py` récupère les snapshots du marché BTTS en direct via l'API-Football et le workflow `.github/workflows/live-odds.yml` les archive toutes les 20 minutes sur `scanner-results`. Seule la première cote d'entrée automatique alimente le rendement simulé; les snapshots suivants servent à mesurer le mouvement du prix. La dernière observation précédant la première détection du BTTS est archivée séparément et reste rétrospective.
 
-Pour activer l'enregistrement durable, ajouter dans les variables d'environnement Render `SCANNER_RESULTS_GITHUB_TOKEN`, un jeton GitHub limité au dépôt avec la permission **Contents: Read and write**. Ne jamais placer ce jeton dans le dépôt. L'endpoint est `POST /api/scan/performance/live-odds`.
+**Activation requise :** ajouter le secret GitHub Actions `API_FOOTBALL_KEY` dans **Settings → Secrets and variables → Actions**. La clé n'est pas à ajouter au code ni à Render. Le forfait gratuit API-Football annonce 100 requêtes/jour; le rythme de 20 minutes consomme environ 72 requêtes/jour, et ne constitue pas un flux seconde par seconde. La disponibilité des marchés BTTS varie selon les rencontres et les bookmakers. Le formulaire manuel reste un secours.
 
-À ce stade, la collecte des cotes est manuelle : aucun flux bookmaker live autorisé n'est connecté. La feuille de route détaillée, les indicateurs prévus et les règles de calcul figurent dans [docs/LIVE_ODDS_TRACKING.md](docs/LIVE_ODDS_TRACKING.md).
+L'endpoint manuel `POST /api/scan/performance/live-odds` et son secret Render `SCANNER_RESULTS_GITHUB_TOKEN` restent disponibles pour les saisies de secours. La feuille de route détaillée figure dans [docs/LIVE_ODDS_TRACKING.md](docs/LIVE_ODDS_TRACKING.md).
 
 ## Local tests
 
