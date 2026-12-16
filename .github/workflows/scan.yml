@@ -12,6 +12,9 @@ on:
       - "app/late_goal_engine.py"
       - "app/historical_stats.py"
       - "scripts/update_performance.py"
+      - "scripts/sync_history.py"
+      - "data/history.json"
+      - ".github/workflows/history-sync.yml"
       - "tests/**"
       - ".github/workflows/scan.yml"
   workflow_dispatch:
