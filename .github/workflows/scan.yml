@@ -47,6 +47,7 @@ jobs:
       - name: Publish latest scan to scanner-results branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
         run: |
           AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if git ls-remote --exit-code --heads "$AUTH_URL" scanner-results >/dev/null 2>&1; then
@@ -57,6 +58,8 @@ jobs:
             git -C /tmp/scanner-results rm -rf . >/dev/null 2>&1 || true
           fi
           cp latest_scan.json /tmp/scanner-results/latest_scan.json
+          python -m pip install --quiet httpx
+          python scripts/update_performance.py latest_scan.json /tmp/scanner-results/performance.json
           git -C /tmp/scanner-results config user.name "github-actions[bot]"
           git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C /tmp/scanner-results add latest_scan.json performance.json
