@@ -89,6 +89,20 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 @media(max-width:760px){main{padding:22px 15px 44px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.cards{grid-template-columns:1fr}.perfgrid{grid-template-columns:1fr}.diaggrid{grid-template-columns:1fr}.top{align-items:flex-start}.status{font-size:10px;padding:8px 10px}.hero{padding:20px}.diagnostics,.performance{padding:16px}.toolbar{margin-top:20px}}
 @media(max-width:420px){main{padding-left:12px;padding-right:12px}.brand{gap:10px}.logo{width:42px;height:42px;flex-basis:42px}.sub{max-width:230px}.status{white-space:normal;text-align:center}.teams{gap:6px;font-size:14px}.score{font-size:25px}.bottom{align-items:flex-start;flex-direction:column}.bottom>.detail{text-align:left}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.navviews{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 18px}.navviews button.active{background:#1d7058;border-color:#2b9c77;color:#edfff8}
+.filters{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(3,minmax(130px,1fr));gap:9px;margin:0 0 15px}
+.filters input,.filters select{width:100%;min-width:0;background:#101e31;color:#e8f0fa;border:1px solid #304762;border-radius:10px;padding:10px 11px;font:inherit;font-size:11px}
+.filters input:focus,.filters select:focus{outline:2px solid #35d39a;outline-offset:1px}
+.history{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(17,30,48,.96),rgba(13,24,40,.96))}
+.historytable{width:100%;border-collapse:collapse;font-size:11px}.historytable th,.historytable td{text-align:left;padding:11px 9px;border-bottom:1px solid #293d57;vertical-align:top}
+.historytable th{color:#9db1c9;font-weight:750}.historytable td{color:#dce7f3}.historytable .won{color:#72e0b2}.historytable .lost{color:#ff9999}.historytable .pending{color:#f6ce83}
+.historyscroll{overflow-x:auto}.matchdetails{margin-top:13px;border-top:1px solid #293d57;padding-top:10px}
+.matchdetails summary{cursor:pointer;color:#a9c5e1;font-size:11px;font-weight:750;list-style:none}.matchdetails summary:after{content:"＋";float:right;color:#5ed8aa}.matchdetails[open] summary:after{content:"−"}
+.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.detailbox{background:#1a2a40;border:1px solid #304762;border-radius:10px;padding:10px;font-size:10px;color:#a9bbd0;line-height:1.55}.detailbox strong{display:block;color:#eff5fc;font-size:11px;margin-bottom:3px}
+.view-hidden{display:none!important}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input:first-child{grid-column:1/-1}.history{padding:13px}.historytable{min-width:650px}}
+@media(max-width:420px){.filters{grid-template-columns:1fr}.filters input:first-child{grid-column:auto}.detailgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -111,7 +125,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="diaggrid" id="diaggrid"><div class="empty">Chargement des diagnostics…</div></div>
  <p class="perfnote">Les matchs insuffisamment documentés sont écartés. Un score élevé reste une estimation statistique, pas une garantie de résultat.</p>
 </section>
-<section class="performance">
+<section class="performance" id="performanceView">
  <div class="performancehead"><h3>📊 Taux de réussite des sélections</h3><div class="periods">
   <button class="active" data-period="all">Global</button><button data-period="30">30 jours</button><button data-period="7">7 jours</button>
  </div></div>
@@ -132,6 +146,23 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  </div>
  <button class="refresh" id="refresh">↻ Actualiser</button>
 </div>
+<nav class="navviews" aria-label="Navigation principale">
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button>
+</nav>
+<div id="scannerView">
+ <div class="filters" aria-label="Filtres des sélections">
+  <input id="teamSearch" type="search" placeholder="Rechercher une équipe ou un championnat…" aria-label="Recherche">
+  <select id="leagueFilter" aria-label="Championnat"><option value="">Tous les championnats</option></select>
+  <input id="dateFrom" type="date" aria-label="Date de début"><input id="dateTo" type="date" aria-label="Date de fin">
+ </div>
+ <div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
+ <section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
+</div>
+<section class="history view-hidden" id="historyView">
+ <div class="sectionhead"><h3>Historique complet des sélections</h3><span class="count" id="historyCount">0 entrée</span></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Date</th><th>Match</th><th>Marché</th><th>Score</th><th>Résultat</th><th>Cote</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+ <p class="perfnote">Les entrées en attente ne sont pas comptées comme gagnées ou perdues. Une cote apparaît uniquement si elle a été fournie explicitement.</p>
+</section>
 <div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
 <section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
 <div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
