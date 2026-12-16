@@ -70,6 +70,10 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
+## Data-source policy
+
+See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for the free-source audit and integration decisions. PitchAPI remains the only active provider in the automated pipeline; other websites are not silently scraped or presented as connected sources.
+
 ## Important limitations
 
 - PitchAPI Free covers the current season and the previous season, all listed leagues, with a 15,000-request daily allowance. The history sync caps event retrieval at 11,000 requests to leave room for other calls.
