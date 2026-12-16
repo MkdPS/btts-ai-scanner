@@ -30,8 +30,8 @@ def score_pair(match):
     candidates=[match,match.get("score"),match.get("scores"),match.get("result")]
     for c in candidates:
         if not isinstance(c,dict): continue
-        h=first_number(c,("home","home_score","home_goals","localteam_score","local_score"))
-        a=first_number(c,("away","away_score","away_goals","visitorteam_score","awayteam_score","visitor_score"))
+        h=first_number(c,("home","home_score","score_home","home_goals","localteam_score","local_score"))
+        a=first_number(c,("away","away_score","score_away","away_goals","visitorteam_score","awayteam_score","visitor_score"))
         if h is not None and a is not None: return h,a
     return None
 
