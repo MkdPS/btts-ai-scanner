@@ -14,9 +14,12 @@ from typing import Any
 
 
 def _team_id(value: Any) -> str | None:
+    """Return a stable string identifier for provider IDs of any scalar type."""
     if isinstance(value, dict):
-        return value.get("id")
-    return value if isinstance(value, str) else None
+        value = value.get("id")
+    if value is None or value == "":
+        return None
+    return str(value)
 
 
 def _score(match: dict, side: str):
@@ -38,12 +41,19 @@ def _date_key(match: dict) -> str:
 
 
 def _events_for(events_by_match: dict, match_id: Any):
+    """Return events only when the provider supplied a valid event list.
+
+    Missing or malformed event payloads are unavailable data, not a valid
+    empty list (which would incorrectly create 0% goal rates).
+    """
     raw = events_by_match.get(str(match_id))
     if raw is None:
         return None
     if isinstance(raw, dict):
-        raw = raw.get("events", [])
-    return raw if isinstance(raw, list) else []
+        if "events" not in raw:
+            return None
+        raw = raw["events"]
+    return raw if isinstance(raw, list) else None
 
 
 def _rate(successes: int, total: int) -> float | None:
@@ -60,7 +70,7 @@ def _goal_events(events: list) -> list:
     return [
         event for event in events
         if isinstance(event, dict)
-        and (event.get("type") == "goal" or event.get("event_type") == "goal")
+        and str(event.get("type") or event.get("event_type") or "").strip().lower() == "goal"
     ]
 
 
@@ -138,8 +148,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             late_goal_events += sum(1 for e in goals if (_minute(e) or 0) >= 75)
             first_half_team_match_records += 2
             late_team_match_records += 2
-            first_home = any(e.get("team_id") == home_id and (_minute(e) or 999) <= 45 for e in goals)
-            first_away = any(e.get("team_id") == away_id and (_minute(e) or 999) <= 45 for e in goals)
+            first_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 999) <= 45 for e in goals)
+            first_away = any(_team_id(e.get("team_id")) == away_id and (_minute(e) or 999) <= 45 for e in goals)
             late_home = any(e.get("team_id") == home_id and (_minute(e) or 0) >= 75 for e in goals)
             late_away = any(e.get("team_id") == away_id and (_minute(e) or 0) >= 75 for e in goals)
 
