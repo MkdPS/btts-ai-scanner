@@ -94,3 +94,14 @@ See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for the free-source audit and i
 ## Feuille de route qualité et intelligence
 
 La feuille de route validée en sept évolutions et son ordre de livraison sont documentés dans [docs/ROADMAP.md](docs/ROADMAP.md). Le premier incrément expose le rapport consolidé via `/api/scan/intelligence`. Les diagnostics sont descriptifs et ne modifient pas les scores de sélection. Les résultats restent en attente tant que les données ne sont pas suffisantes.
+
+
+## Journal, simulateur et analyse Back/Lay
+
+Une première interface expérimentale est disponible dans l'onglet **Journal & Trading** :
+- journal enrichi avec distinction entre cote d'entrée réelle et snapshots observés ;
+- contrôle GO / NO GO explicable ;
+- simulateur Back/Lay en argent fictif, sans placement d'ordre ;
+- état explicite de la connexion aux données de marché.
+
+Voir [docs/TRADING_TOOLS.md](docs/TRADING_TOOLS.md). La connexion Betfair n'est pas activée et aucun prix de marché n'est inventé.
