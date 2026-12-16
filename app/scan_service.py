@@ -70,6 +70,22 @@ def _status(match: dict) -> str:
     return str(match.get("status") or "").lower().replace("-", "_").replace(" ", "_")
 
 
+def _kickoff_fields(match: dict) -> dict:
+    """Expose the kickoff date/time using PitchAPI's documented UTC fields."""
+    raw_date = match.get("date")
+    time_utc = match.get("time_utc")
+    date_value = str(raw_date).strip() if raw_date else None
+    if not date_value and isinstance(time_utc, str) and len(time_utc) >= 10:
+        date_value = time_utc[:10]
+    return {
+        "date": date_value,
+        "kickoff_time_utc": time_utc,
+        "kickoff_datetime_utc": time_utc,
+        "date_missing_from_provider": date_value is None,
+        "date_source": "date" if raw_date else ("time_utc" if date_value else None),
+    }
+
+
 def _is_live(status: str) -> bool:
     return status == "started" or any(
         token in status
@@ -147,6 +163,11 @@ async def run_global_scan() -> dict:
                 live_snapshot_ids.add(str(selected_match["id"]))
 
     live_calls = 0
+    live_matches_with_minute = 0
+    live_matches_75_plus = 0
+    late_goal_blocked_incomplete_history = 0
+    late_goal_blocked_missing_stats = 0
+    late_goal_evaluated_count = 0
     for match in matches:
         league = match.get("league") or {}
         league_id = _identifier(league)
@@ -162,9 +183,10 @@ async def run_global_scan() -> dict:
             continue
 
         status = _status(match)
+        kickoff = _kickoff_fields(match)
         item = {
             "match_id": match.get("id"),
-            "date": match.get("date"),
+            **kickoff,
             "league": league.get("name") if isinstance(league, dict) else None,
             "home_team": (match.get("home_team") or {}).get("name") if isinstance(match.get("home_team"), dict) else match.get("home_team_name"),
             "away_team": (match.get("away_team") or {}).get("name") if isinstance(match.get("away_team"), dict) else match.get("away_team_name"),
@@ -202,6 +224,11 @@ async def run_global_scan() -> dict:
             except Exception as exc:
                 errors.append({"match_id": match.get("id"), "scanner": "Live snapshot", "error": str(exc)})
 
+        if _is_live(status) and minute is not None:
+            live_matches_with_minute += 1
+            if minute >= 75:
+                live_matches_75_plus += 1
+
         if history.get("events_complete") is True and (_is_upcoming(status) or (
             _is_live(status) and status != "half_time" and minute is not None and minute <= 45
         )):
@@ -219,21 +246,27 @@ async def run_global_scan() -> dict:
                     "breakdown": first_result,
                 }
 
-        if history.get("events_complete") is True and _is_live(status) and minute is not None and minute >= 75:
-            late_inputs = late_goal_inputs(home_history, away_history)
-            if late_inputs:
-                late_result = calculate_late_goal_score(
-                    TeamStats(**late_inputs[0]),
-                    TeamStats(**late_inputs[1]),
-                )
-                item["scanners"]["Late Goal"] = {
-                    "minute": minute,
-                    "score": late_result["score"],
-                    "unit": "points_out_of_100",
-                    "selected": late_result["selected"],
-                    "threshold": THRESHOLD,
-                    "breakdown": late_result,
-                }
+        if _is_live(status) and minute is not None and minute >= 75:
+            if history.get("events_complete") is not True:
+                late_goal_blocked_incomplete_history += 1
+            else:
+                late_inputs = late_goal_inputs(home_history, away_history)
+                if not late_inputs:
+                    late_goal_blocked_missing_stats += 1
+                else:
+                    late_result = calculate_late_goal_score(
+                        TeamStats(**late_inputs[0]),
+                        TeamStats(**late_inputs[1]),
+                    )
+                    late_goal_evaluated_count += 1
+                    item["scanners"]["Late Goal"] = {
+                        "minute": minute,
+                        "score": late_result["score"],
+                        "unit": "points_out_of_100",
+                        "selected": late_result["selected"],
+                        "threshold": THRESHOLD,
+                        "breakdown": late_result,
+                    }
 
         if item["scanners"]:
             results.append(item)
@@ -269,10 +302,30 @@ async def run_global_scan() -> dict:
             "unit": "percent" if scanner_name == "BTTS" else "points_out_of_100",
         }
 
-    # Keep the provider's kickoff date untouched. When it is absent, expose
-    # the UTC scan date separately rather than presenting it as an exact kickoff.
+    scanner_summary["Late Goal"]["live_diagnostics"] = {
+        "live_matches_seen": len(live_matches),
+        "live_matches_with_minute": live_matches_with_minute,
+        "live_matches_at_or_after_75": live_matches_75_plus,
+        "blocked_incomplete_event_history": late_goal_blocked_incomplete_history,
+        "blocked_missing_historical_rates": late_goal_blocked_missing_stats,
+        "evaluated": late_goal_evaluated_count,
+    }
+    if late_goal_evaluated_count == 0:
+        if live_matches_75_plus == 0:
+            scanner_summary["Late Goal"]["evaluation_note"] = (
+                "Aucun match en direct à partir de la 75e minute au moment du scan."
+            )
+        elif late_goal_blocked_incomplete_history:
+            scanner_summary["Late Goal"]["evaluation_note"] = (
+                "Des matchs étaient éligibles en direct, mais leur historique complet d'événements n'était pas disponible."
+            )
+        else:
+            scanner_summary["Late Goal"]["evaluation_note"] = (
+                "Des matchs étaient éligibles en direct, mais les statistiques historiques nécessaires étaient incomplètes."
+            )
+
+    # Keep the provider's kickoff date/time separate from the UTC scan date.
     for item in results:
-        item["date_missing_from_provider"] = item.get("date") is None
         item["scan_date_utc"] = date
 
     LATEST_SCAN = {
