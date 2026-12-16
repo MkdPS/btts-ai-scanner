@@ -54,16 +54,28 @@ def match_selection(fixture: dict, selections: list[dict]) -> dict | None:
 
 def extract_yes(fixture: dict) -> list[tuple[str, float]]:
     found = []
-    for bookmaker in fixture.get("odds") or []:
-        book = str(bookmaker.get("name") or bookmaker.get("bookmaker") or "Bookmaker non précisé")
-        markets = bookmaker.get("bets") or [bookmaker]
+    for market_or_bookmaker in fixture.get("odds") or []:
+        # Some response variants wrap markets inside bookmaker objects; others
+        # return the live market directly without exposing a bookmaker name.
+        nested = market_or_bookmaker.get("bets")
+        if isinstance(nested, list):
+            bookmaker = str(market_or_bookmaker.get("name") or market_or_bookmaker.get("bookmaker") or "Bookmaker non précisé")
+            markets = nested
+        else:
+            bookmaker = str(market_or_bookmaker.get("bookmaker") or "Bookmaker non précisé (flux agrégé)")
+            markets = [market_or_bookmaker]
         for market in markets:
-            if norm(market.get("name")) not in {"bothteamstoscore", "btts"}: continue
+            if norm(market.get("name")) not in {"bothteamstoscore", "btts"}:
+                continue
             for value in market.get("values") or []:
-                if norm(value.get("value")) not in {"yes", "oui"}: continue
-                try: price = float(value.get("odd"))
-                except (TypeError, ValueError): continue
-                if 1 < price <= 1000: found.append((book, price))
+                if norm(value.get("value")) not in {"yes", "oui"}:
+                    continue
+                try:
+                    price = float(value.get("odd"))
+                except (TypeError, ValueError):
+                    continue
+                if 1 < price <= 1000:
+                    found.append((bookmaker, price))
     return found
 
 def main() -> None:
