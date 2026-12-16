@@ -40,6 +40,11 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
  <div class="perfgrid" id="perfgrid"><div class="empty">Chargement des résultats réels…</div></div>
  <div class="perfnote" id="perfnote">Les matchs en attente sont exclus du taux. Une sélection n'est comptée qu'une fois.</div>
 </section>
+<section class="performance">
+ <div class="performancehead"><h3>Backtest historique · walk-forward</h3><span class="count" id="backtestUpdated">En attente du premier rapport</span></div>
+ <div class="perfgrid" id="backtestgrid"><div class="empty">Le backtest sera publié après la synchronisation complète des archives.</div></div>
+ <div class="perfnote" id="backtestnote">Les statistiques de chaque match sont reconstruites uniquement avec les rencontres antérieures. Les cotes historiques manquent encore : aucun ROI ne sera inventé. Les sélections Late Goal en direct ne sont pas incluses dans ce backtest.</div>
+</section>
 <div class="toolbar">
  <div class="tabs" role="tablist">
   <button class="tab active" data-filter="ALL">Toutes</button>
@@ -55,7 +60,7 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL"};
-let scan=null,filter="ALL",performanceData=null,performancePeriod="all",scanLoading=false;
+let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePeriod="all",scanLoading=false;
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
@@ -101,6 +106,39 @@ function renderPerformance(){
 async function loadPerformance(){
  try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();}
  catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));}
+}
+
+function renderBacktest(){
+ const root=$("backtestgrid");root.textContent="";
+ if(!backtestData||backtestData.status!=="ok"){
+  root.appendChild(node("div","empty",backtestData?.message||"Le premier backtest sera disponible après la synchronisation historique."));
+  return;
+ }
+ const markets=backtestData.markets||{};
+ const names=["BTTS","First Half Goal","Late Goal"];
+ const titles={"BTTS":"BTTS","First Half Goal":"But 1ère mi-temps","Late Goal":"Late Goal"};
+ for(const name of names){
+  const row=markets[name]||{},rate=row.success_rate;
+  const card=node("article","perfcard");card.appendChild(node("h4","",titles[name]));
+  card.appendChild(node("div","rate",rate==null?"—":Number(rate).toFixed(1)+"%"));
+  card.appendChild(node("div","perfmeta",(row.won||0)+" gagnés · "+(row.lost||0)+" perdus · "+(row.selected||0)+" sélections"));
+  const bar=node("div","perfbar"),fill=node("span");fill.style.width=(rate==null?0:Math.max(0,Math.min(100,Number(rate))))+"%";bar.appendChild(fill);card.appendChild(bar);
+  card.appendChild(node("div","perfmeta",(row.evaluated||0)+" matchs évaluables avant application du seuil"));
+  if((row.won||0)+(row.lost||0)<30)card.appendChild(node("div","perfmeta","Échantillon limité : prudence."));
+  root.appendChild(card);
+ }
+ $("backtestUpdated").textContent=backtestData.generated_at?"Rapport du "+new Date(backtestData.generated_at).toLocaleString("fr-FR"):"Rapport disponible";
+ $("backtestnote").textContent="Fenêtre : "+(backtestData.matches_in_archive_window||0)+" matchs · "+(backtestData.leagues_tested||0)+" championnats. "+(backtestData.method||"Walk-forward chronologique.")+" ROI non calculé : cotes historiques absentes. Late Goal en direct exclu faute d'archives de snapshots live.";
+}
+async function loadBacktest(){
+ try{
+  const response=await fetch("/api/scan/backtest",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  backtestData=await response.json();renderBacktest();
+ }catch(err){
+  $("backtestgrid").textContent="";
+  $("backtestgrid").appendChild(node("div","empty","Rapport de backtest temporairement indisponible."));
+ }
 }
 
 function renderDiagnostics(){
@@ -199,7 +237,7 @@ async function load(){
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");filter=btn.dataset.filter;if(scan)render()}));
 $("refresh").addEventListener("click",load);
-load();loadPerformance();setInterval(load,60000);setInterval(loadPerformance,60000);
+load();loadPerformance();loadBacktest();setInterval(load,60000);setInterval(loadPerformance,60000);setInterval(loadBacktest,300000);
 document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
 </script>
 </body></html>
