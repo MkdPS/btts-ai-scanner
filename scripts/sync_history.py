@@ -21,6 +21,26 @@ CONCURRENCY = int(os.getenv("PITCHAPI_CONCURRENCY", "8"))
 OUTPUT = Path("data/history.json")
 
 
+class RequestPacer:
+    """Keep the free-plan sustained request rate below 600/minute."""
+    def __init__(self, interval: float = 0.11):
+        self.interval = interval
+        self.lock = asyncio.Lock()
+        self.next_request = 0.0
+
+    async def wait(self):
+        loop = asyncio.get_running_loop()
+        async with self.lock:
+            now = loop.time()
+            delay = max(0.0, self.next_request - now)
+            self.next_request = max(now, self.next_request) + self.interval
+        if delay:
+            await asyncio.sleep(delay)
+
+
+PACER = RequestPacer()
+
+
 class APIError(RuntimeError):
     pass
 
@@ -87,6 +107,7 @@ async def get_json(client: httpx.AsyncClient, endpoint: str, semaphore: asyncio.
     async with semaphore:
         for attempt in range(4):
             try:
+                await PACER.wait()
                 response = await client.get(url, headers={"X-API-KEY": API_KEY, "Accept": "application/json"})
                 if response.status_code == 429 or response.status_code >= 500:
                     delay = int(response.headers.get("Retry-After", "3"))
