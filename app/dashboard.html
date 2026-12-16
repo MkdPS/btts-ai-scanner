@@ -199,7 +199,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
   <form id="paperTradeForm" class="filters">
    <select id="paperSide" aria-label="Sens du pari"><option value="BACK">Back puis Lay</option><option value="LAY">Lay puis Back</option></select>
    <label>Cote d'entrée <input id="paperEntry" type="number" min="1.01" step="0.01" value="2" required></label>
-   <label>Mise / responsabilité initiale <input id="paperStake" type="number" min="0.01" step="0.01" value="10" required></label>
+   <label>Mise initiale (Back ou Lay) <input id="paperStake" type="number" min="0.01" step="0.01" value="10" required></label>
    <label>Cote de sortie <input id="paperExit" type="number" min="1.01" step="0.01" value="1.5" required></label>
    <label>Commission (%) <input id="paperCommission" type="number" min="0" max="100" step="0.1" value="5"></label>
    <button type="submit">Simuler la couverture</button>
@@ -341,7 +341,7 @@ function renderHistory(){
 function setView(view){
  $("scannerView").classList.toggle("view-hidden",view!=="scanner");\n $("tradingView").classList.toggle("view-hidden",view!=="trading");
  $("historyView").classList.toggle("view-hidden",view!=="history");
- document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
+ document.querySelectorAll("#performanceView, #performanceView ~ .performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();\n if(view==="trading")loadTradingTools();
 }
