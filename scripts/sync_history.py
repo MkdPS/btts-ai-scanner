@@ -154,6 +154,14 @@ async def main():
     if not isinstance(event_cache, dict):
         event_cache = {}
 
+    # Previous versions cached malformed event payloads as empty goal lists.
+    # Re-fetch legacy empty lists once so unavailable data cannot become false 0%.
+    if event_cache.get("__schema_version__") != 2:
+        for cached_id, cached_events in list(event_cache.items()):
+            if cached_id != "__schema_version__" and cached_events == []:
+                event_cache.pop(cached_id, None)
+        event_cache["__schema_version__"] = 2
+
     if MATCH_ARCHIVE.exists():
         try:
             match_archive = json.loads(MATCH_ARCHIVE.read_text(encoding="utf-8"))
