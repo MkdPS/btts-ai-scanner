@@ -405,7 +405,7 @@ async function load(){
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");filter=btn.dataset.filter;if(scan)render()}));
 $("refresh").addEventListener("click",load);
-load();loadPerformance();loadBacktest();setInterval(load,60000);setInterval(loadPerformance,60000);setInterval(loadBacktest,300000);
+setView("scanner");load();loadPerformance();loadBacktest();setInterval(load,60000);setInterval(loadPerformance,60000);setInterval(loadBacktest,300000);
 document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
 </script>
 </body></html>
