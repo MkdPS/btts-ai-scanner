@@ -63,10 +63,11 @@ jobs:
         env:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
         run: |
-          curl --fail --silent --show-error --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html
-          grep -q 'backtestgrid' dashboard.html
-          curl --fail --silent --show-error --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json
-          python - <<'PY'
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
+              && grep -q 'backtestgrid' dashboard.html \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json; then
+              if python - <<'PY'
           import json
           with open("backtest_status.json", encoding="utf-8") as file:
               report = json.load(file)
@@ -74,6 +75,15 @@ jobs:
               raise SystemExit("Backtest API returned an unexpected response.")
           print("Dashboard and backtest API deployment verified.")
           PY
+              then
+                exit 0
+              fi
+            fi
+            echo "Waiting for the updated Render deployment (attempt $attempt/30)..."
+            sleep 10
+          done
+          echo "Updated dashboard or backtest API did not become available."
+          exit 1
       - name: Trigger Render scanner
         env:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
