@@ -139,6 +139,9 @@ async def main():
         league_cache = {}
         errors = []
         event_requests_used = 0
+        # Spread the daily event budget across all covered leagues instead of
+        # exhausting it on the first leagues in the catalogue.
+        per_league_event_budget = max(1, MAX_EVENT_REQUESTS // max(1, len(leagues)))
 
         for index, league in enumerate(leagues, start=1):
             league_id = league.get("id")
@@ -167,8 +170,7 @@ async def main():
                 ]
                 matches.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
 
-                remaining = max(0, MAX_EVENT_REQUESTS - event_requests_used)
-                selected = matches[:remaining]
+                selected = matches[:per_league_event_budget]
                 event_requests_used += len(selected)
                 events_by_match = {}
 
