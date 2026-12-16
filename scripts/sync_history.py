@@ -23,7 +23,7 @@ OUTPUT = Path("data/history.json")
 
 class RequestPacer:
     """Keep the free-plan sustained request rate below 600/minute."""
-    def __init__(self, interval: float = 0.11):
+    def __init__(self, interval: float = 0.12):
         self.interval = interval
         self.lock = asyncio.Lock()
         self.next_request = 0.0
