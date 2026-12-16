@@ -245,7 +245,20 @@ function renderDiagnostics(){
 }
 function render(){
  if(!scan)return;
- const rows=selectionsFor(scan).filter(x=>filter==="ALL"||x.name===filter);
+ const allRows=selectionsFor(scan);
+ const leagues=[...new Set(allRows.map(x=>x.item.league).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+ const leagueSelect=$("leagueFilter"),oldLeague=leagueSelect.value;
+ if(leagueSelect.options.length!==leagues.length+1){leagueSelect.textContent="";leagueSelect.appendChild(new Option("Tous les championnats",""));leagues.forEach(name=>leagueSelect.appendChild(new Option(name,name)));leagueSelect.value=leagues.includes(oldLeague)?oldLeague:"";leagueQuery=leagueSelect.value;}
+ const rows=allRows.filter(x=>{
+  if(filter!=="ALL"&&x.name!==filter)return false;
+  const item=x.item,hay=[item.home_team,item.away_team,item.league].join(" ").toLocaleLowerCase("fr");
+  if(teamQuery&&!hay.includes(teamQuery.toLocaleLowerCase("fr")))return false;
+  if(leagueQuery&&item.league!==leagueQuery)return false;
+  const day=String(item.date||item.kickoff_datetime_utc||"").slice(0,10);
+  if(dateFrom&&(!day||day<dateFrom))return false;
+  if(dateTo&&(!day||day>dateTo))return false;
+  return true;
+ });
  $("checked").textContent=scan.matches_checked??"—";
  const from=scan.date_from_utc,to=scan.date_to_utc;
  if(from&&to){
