@@ -92,21 +92,25 @@ def weighted_score(components, weights):
 
 
 def btts_calibration(rows):
-    """Do not treat the scanner's ranking score as a calibrated probability.
-
-    The BTTS engine currently emits a model score on a 0-100 scale. Until a
-    probability model is calibrated and evaluated on unseen data, Brier score
-    and reliability bins would be mathematically misleading.
-    """
-    return {
-        "status": "not_calibrated",
-        "brier_score": None,
-        "bins": [],
-        "reason": (
-            "BTTS output is a 0-100 selection score, not a calibrated probability. "
-            "Brier score is withheld until genuine out-of-sample probabilities exist."
-        ),
-    }
+    if not rows:
+        return {"brier_score": None, "bins": []}
+    brier = sum((row["score"] / 100 - float(bool(row["won"]))) ** 2 for row in rows) / len(rows)
+    bins = []
+    ranges = ((0, 50), (50, 60), (60, 70), (70, 75), (75, 80), (80, 90), (90, 101))
+    for lower, upper in ranges:
+        selected = [
+            row for row in rows
+            if lower <= row["score"] < upper
+        ]
+        if not selected:
+            continue
+        bins.append({
+            "range": f"{lower}-{min(100, upper)}",
+            "sample": len(selected),
+            "mean_predicted_percent": round(sum(row["score"] for row in selected) / len(selected), 2),
+            "observed_percent": round(100 * sum(bool(row["won"]) for row in selected) / len(selected), 2),
+        })
+    return {"brier_score": round(brier, 5), "bins": bins}
 
 
 def event_sample_counts(matches, events_by_match, team_id):
