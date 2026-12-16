@@ -3,11 +3,33 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.update_performance import (
-    _append_new_selections, _should_check_pending, _summary, outcome, score_pair,
+    _append_new_selections, _should_check_pending, _summary, _league_summary, outcome, score_pair,
 )
 
 
 class PerformanceSettlementTests(unittest.TestCase):
+
+    def test_selection_is_recorded_in_append_only_audit_log(self):
+        records, audit = [], []
+        scan = {"generated_at": "2026-12-16T20:00:00+00:00", "selections": [{
+            "match_id": "m-audit", "league": "Test League",
+            "scanners": {"BTTS": {"selected": True, "score": 81, "unit": "percent"}}
+        }]}
+        _append_new_selections(scan, records, audit)
+        _append_new_selections(scan, records, audit)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["event"], "selection_recorded")
+
+    def test_league_summary_is_split_by_market_and_uses_settled_picks(self):
+        summary = _league_summary([
+            {"league": "League A", "scanner": "BTTS", "status": "won"},
+            {"league": "League A", "scanner": "BTTS", "status": "lost"},
+            {"league": "League A", "scanner": "Late Goal", "status": "pending"},
+        ])
+        self.assertEqual(summary["League A"]["BTTS"]["success_rate"], 50.0)
+        self.assertNotIn("Late Goal", summary["League A"])
+
     def test_pitchapi_top_level_score_fields_are_read(self):
         self.assertEqual(score_pair({
             "status": "finished",
