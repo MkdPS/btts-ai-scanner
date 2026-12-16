@@ -212,6 +212,7 @@ async def main():
                     home = match.get("home_team") or match.get("home") or {}
                     away = match.get("away_team") or match.get("away") or {}
                     match_archive[match_id] = {
+                        "id": match_id,
                         "match_id": match_id,
                         "date": match.get("date"),
                         "status": match.get("status"),
