@@ -26,7 +26,7 @@ def _score(match: dict, side: str):
         value = match.get("score_home" if side == "home" else "score_away")
     try:
         import re
-        match = re.search(r"\\d+", str(value))
+        match = re.search(r"\d+", str(value))
         return int(match.group(0)) if match else None
     except (TypeError, ValueError):
         return None
