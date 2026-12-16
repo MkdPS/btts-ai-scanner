@@ -6,7 +6,7 @@ on:
     - cron: "*/30 * * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: global-football-scan
@@ -15,8 +15,10 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - name: Trigger Render scanner
         env:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
@@ -31,4 +33,27 @@ jobs:
             --max-time 240 \
             -X POST \
             -H "X-SCAN-TOKEN: $SCAN_TRIGGER_TOKEN" \
-            "$RENDER_SCANNER_URL/api/scan/run"
+            "$RENDER_SCANNER_URL/api/scan/run" \
+            --output latest_scan.json
+      - name: Publish latest scan to scanner-results branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$AUTH_URL" scanner-results >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch scanner-results "$AUTH_URL" /tmp/scanner-results
+          else
+            git clone --quiet --depth 1 "$AUTH_URL" /tmp/scanner-results
+            git -C /tmp/scanner-results checkout --orphan scanner-results
+            git -C /tmp/scanner-results rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp latest_scan.json /tmp/scanner-results/latest_scan.json
+          git -C /tmp/scanner-results config user.name "github-actions[bot]"
+          git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/scanner-results add latest_scan.json
+          if git -C /tmp/scanner-results diff --cached --quiet; then
+            echo "Latest scan unchanged."
+          else
+            git -C /tmp/scanner-results commit -m "Update global scanner results"
+            git -C /tmp/scanner-results push origin scanner-results
+          fi
