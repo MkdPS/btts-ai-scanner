@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T17:42:51.885238+00:00",
+  "updated_at": "2026-12-16T18:03:50.799148+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -15,7 +15,14 @@
       "prediction_type": null,
       "minute": null,
       "threshold": 75.0,
-      "status": "pending"
+      "status": "won",
+      "settled_at": "2026-12-16T18:03:48.620023+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 4
+      },
+      "goal_minutes": [],
+      "goal_times": []
     },
     {
       "match_id": "m_3rEsg8",
@@ -215,11 +222,11 @@
   ],
   "summary": {
     "BTTS": {
-      "won": 0,
+      "won": 1,
       "lost": 0,
-      "pending": 14,
-      "decided": 0,
-      "success_rate": null
+      "pending": 13,
+      "decided": 1,
+      "success_rate": 100.0
     },
     "First Half Goal": {
       "won": 0,
