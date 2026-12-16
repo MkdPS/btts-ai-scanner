@@ -494,7 +494,7 @@ class LiveOddsCapture(BaseModel):
     match_id: str = Field(min_length=1, max_length=128)
     decimal_odds: float = Field(gt=1.0, le=1000)
     minute: int = Field(ge=1, le=130)
-    score: str = Field(pattern=r"^\\d{1,2}-\\d{1,2}$")
+    score: str = Field(pattern=r"^\d{1,2}-\d{1,2}$")
     bookmaker: str = Field(min_length=1, max_length=80)
     capture_type: Literal["live_entry", "pre_validation_goal"] = "live_entry"
     captured_at: str | None = None
