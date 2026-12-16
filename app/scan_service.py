@@ -81,6 +81,32 @@ def _is_upcoming(status: str) -> bool:
     return status in {"not_started", "scheduled", "upcoming", "fixture"}
 
 
+def history_status() -> dict:
+    cache = load_history_cache()
+    if not cache.get("available"):
+        return {"available": False, "leagues_count": 0, "message": "History cache not built yet."}
+    leagues = cache.get("leagues", {})
+    return {
+        "available": True,
+        "generated_at": cache.get("generated_at"),
+        "leagues_count": len(leagues),
+        "leagues_with_complete_event_history": sum(
+            1 for value in leagues.values() if value.get("events_complete") is True
+        ),
+        "event_coverage": [
+            {
+                "league": value.get("league_name"),
+                "season": value.get("season"),
+                "coverage_percent": value.get("event_coverage_percent", 0),
+                "events_complete": value.get("events_complete", False),
+                "matches_expected": value.get("event_matches_expected", 0),
+                "matches_cached": value.get("event_matches_cached", 0),
+            }
+            for value in leagues.values()
+        ],
+    }
+
+
 def load_history_cache(path: Path = CACHE_PATH) -> dict:
     if not path.exists():
         return {"leagues": {}, "available": False}
