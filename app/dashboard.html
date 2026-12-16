@@ -92,12 +92,18 @@ function renderPerformance(){
   const rows=(performanceData.selections||[]).filter(x=>{if(x.scanner!==name)return false;if(!days)return true;const stamp=Date.parse(x.selected_at||"");return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;});
   const won=rows.filter(x=>x.status==="won").length,lost=rows.filter(x=>x.status==="lost").length,pending=rows.filter(x=>x.status==="pending").length;
   const decided=won+lost,rate=decided?won/decided*100:null;
+  const priced=rows.filter(x=>(x.status==="won"||x.status==="lost")&&Number.isFinite(Number(x.decimal_odds))&&Number(x.decimal_odds)>1);
+  const roiAvailable=decided>0&&priced.length===decided;
+  const netUnits=priced.reduce((sum,x)=>sum+(x.status==="won"?Number(x.decimal_odds)-1:-1),0);
+  const roi=roiAvailable?netUnits/decided*100:null;
   const card=document.createElement("article");card.className="perfcard";
   const heading=document.createElement("h4");heading.textContent=titles[name];card.appendChild(heading);
   const value=document.createElement("div");value.className="rate";value.textContent=rate===null?"—":rate.toFixed(1)+"%";card.appendChild(value);
   const meta=document.createElement("div");meta.className="perfmeta";meta.textContent=won+" gagnés · "+lost+" perdus · "+pending+" en attente";card.appendChild(meta);
   const bar=document.createElement("div");bar.className="perfbar";const fill=document.createElement("span");fill.style.width=(rate||0)+"%";bar.appendChild(fill);card.appendChild(bar);
   const foot=document.createElement("div");foot.className="perfmeta";foot.textContent=decided+" matchs terminés pris en compte";card.appendChild(foot);
+  const roiLine=node("div","perfmeta",roiAvailable?"ROI net : "+(roi>=0?"+":"")+roi.toFixed(1)+"% · "+netUnits.toFixed(2)+" unités":"ROI non calculable : cotes vérifiées manquantes");
+  card.appendChild(roiLine);
   if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
   root.appendChild(card);
  }
