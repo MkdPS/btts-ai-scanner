@@ -33,6 +33,10 @@ class LiveOddsCollectorTests(unittest.TestCase):
         ]}]}]}
         self.assertEqual(module.extract_yes(fixture), [("Bet365", 1.87)])
 
+    def test_does_not_invent_bookmaker_when_provider_returns_aggregated_market(self):
+        fixture = {"odds": [{"name": "Both Teams To Score", "values": [{"value": "Yes", "odd": "1.91"}]}]}
+        self.assertEqual(module.extract_yes(fixture), [("Bookmaker non précisé (flux agrégé)", 1.91)])
+
 
 if __name__ == "__main__":
     unittest.main()
