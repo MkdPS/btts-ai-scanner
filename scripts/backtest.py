@@ -52,8 +52,14 @@ def goal_flags(events):
         if not isinstance(event, dict) or event.get("event_type") != "goal":
             continue
         try:
-            minute = int(event.get("minute"))
-            added = int(event.get("minute_added") or 0)
+            raw_minute = str(event.get("minute")).strip()
+            if "+" in raw_minute:
+                base, added_text = raw_minute.split("+", 1)
+                minute = int(base.strip())
+                added = int(added_text.strip())
+            else:
+                minute = int(raw_minute)
+                added = int(event.get("minute_added") or 0)
         except (TypeError, ValueError):
             continue
         if minute <= 45:
