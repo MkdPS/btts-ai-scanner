@@ -7,7 +7,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 
-ALLOWED = {"BTTS", "First Half Goal", "Late Goal"}
+ALLOWED = {"BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"}
 
 
 def validate(scan: dict) -> dict:
