@@ -1,0 +1,52 @@
+name: Historical walk-forward backtest
+
+on:
+  workflow_run:
+    workflows: ["Daily historical data sync"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historical-walk-forward-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    if: \${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Build leakage-safe historical report
+        env:
+          MAX_BACKTEST_MATCHES: "3000"
+        run: python scripts/backtest.py
+      - name: Publish report to scanner-results
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: |
+          AUTH_URL="https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch scanner-results "$AUTH_URL" /tmp/scanner-results
+          cp backtest_report.json /tmp/scanner-results/backtest_report.json
+          git -C /tmp/scanner-results config user.name "github-actions[bot]"
+          git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/scanner-results add backtest_report.json
+          if git -C /tmp/scanner-results diff --cached --quiet; then
+            echo "Backtest report unchanged."
+          else
+            git -C /tmp/scanner-results commit -m "Update historical walk-forward backtest"
+            git -C /tmp/scanner-results push origin scanner-results
+          fi
