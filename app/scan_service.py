@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import httpx
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -18,11 +19,14 @@ from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_liv
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
 THRESHOLD = 75.0
 LATEST_SCAN: dict | None = None
+LATEST_SCAN_FETCHED_AT = 0.0
+LATEST_SCAN_CACHE_TTL_SECONDS = 30
 
 
 async def get_latest_scan():
-    global LATEST_SCAN
-    if LATEST_SCAN is not None:
+    global LATEST_SCAN, LATEST_SCAN_FETCHED_AT
+    now_monotonic = time.monotonic()
+    if LATEST_SCAN is not None and now_monotonic - LATEST_SCAN_FETCHED_AT < LATEST_SCAN_CACHE_TTL_SECONDS:
         return LATEST_SCAN
     # Durable public result is stored on a separate Git branch by GitHub Actions.
     url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/latest_scan.json"
@@ -31,10 +35,11 @@ async def get_latest_scan():
             response = await client.get(url)
             if response.status_code == 200:
                 LATEST_SCAN = response.json()
+                LATEST_SCAN_FETCHED_AT = time.monotonic()
                 return LATEST_SCAN
     except (httpx.HTTPError, ValueError):
         pass
-    return None
+    return LATEST_SCAN
 
 
 def _identifier(value: Any):
@@ -133,7 +138,7 @@ def load_history_cache(path: Path = CACHE_PATH) -> dict:
 
 
 async def run_global_scan() -> dict:
-    global LATEST_SCAN
+    global LATEST_SCAN, LATEST_SCAN_FETCHED_AT
     cache = load_history_cache()
     if not cache.get("available"):
         LATEST_SCAN = {
@@ -382,4 +387,5 @@ async def run_global_scan() -> dict:
         "live_snapshots_used": live_calls,
         "note": "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Late Goal est évalué avant match pour les rencontres à venir et en direct à partir de la 75e minute. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
     }
+    LATEST_SCAN_FETCHED_AT = time.monotonic()
     return LATEST_SCAN
