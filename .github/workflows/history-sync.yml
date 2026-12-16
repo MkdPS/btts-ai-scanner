@@ -30,7 +30,7 @@ jobs:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           MAX_EVENT_REQUESTS: "11000"
           PITCHAPI_CONCURRENCY: "8"
-        run: python scripts/sync_history.py
+        run: PYTHONPATH=. python scripts/sync_history.py
       - name: Commit refreshed history cache
         run: |
           git config user.name "github-actions[bot]"
