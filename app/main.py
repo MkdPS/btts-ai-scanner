@@ -28,6 +28,10 @@ from .late_goal_engine import (
     TeamStats,
     calculate_late_goal_score,
 )
+from .late_goal_timing_engine import (
+    TeamStats as LateGoalTimingTeamStats,
+    calculate_late_goal_timing_score,
+)
 
 # =====================================
 # IMPORTATION PITCHAPI
@@ -79,7 +83,7 @@ async def api_status():
     return {
         "service": "Global Football Scanner",
         "status": "online",
-        "scanners": ["BTTS", "First Half Goal", "Late Goal"],
+        "scanners": ["BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"],
         "results_endpoint": "/api/scan/results",
     }
 
@@ -436,6 +440,49 @@ async def calculate_late_goal(
             status_code=500,
             detail=str(exc)
         )
+
+
+# =====================================
+# MOTEUR 4 - LATE GOAL TIMING (EXPERIMENTAL)
+# =====================================
+
+class LateGoalTimingTeamInput(BaseModel):
+    late_scored: float = Field(ge=0, le=100)
+    late_conceded: float = Field(ge=0, le=100)
+    home_away_scored: float = Field(ge=0, le=100)
+    home_away_conceded: float = Field(ge=0, le=100)
+    last5_form: float = Field(ge=0, le=100)
+
+
+class LateGoalTimingRequest(BaseModel):
+    home: LateGoalTimingTeamInput
+    away: LateGoalTimingTeamInput
+    minute: int = Field(ge=75, le=100)
+    stoppage_time_elapsed: int | None = Field(default=None, ge=0, le=30)
+    stoppage_time_total: int | None = Field(default=None, ge=0, le=30)
+
+
+@app.post("/api/late-goal-timing/score")
+async def calculate_late_goal_timing(payload: LateGoalTimingRequest):
+    """Experimental live-only timing score; points are not probabilities."""
+    try:
+        result = calculate_late_goal_timing_score(
+            LateGoalTimingTeamStats(**payload.home.model_dump()),
+            LateGoalTimingTeamStats(**payload.away.model_dump()),
+            minute=payload.minute,
+            stoppage_time_elapsed=payload.stoppage_time_elapsed,
+            stoppage_time_total=payload.stoppage_time_total,
+        )
+        return {
+            "scanner": "Late Goal Timing AI",
+            "experimental": True,
+            "unit": "points_out_of_100",
+            "threshold": 75,
+            "odds_included": False,
+            **result,
+        }
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
 
 
 

@@ -160,7 +160,7 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
         minutes = [minute for minute, _added in times]
         # 45+ stoppage time still belongs to the first half.
         won = any(1 <= minute <= 45 for minute, _added in times)
-    elif scanner == "Late Goal":
+    elif scanner in {"Late Goal", "Late Goal Timing"}:
         times = goal_times(events_payload)
         if times is None:
             return None
@@ -343,7 +343,7 @@ def _settle_pending(records: list, audit_log: list | None = None) -> None:
 
 def _summary(records: list) -> dict:
     summary = {}
-    for scanner in ("BTTS", "First Half Goal", "Late Goal"):
+    for scanner in ("BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"):
         rows = [row for row in records if isinstance(row, dict) and row.get("scanner") == scanner]
         won = sum(row.get("status") == "won" for row in rows)
         lost = sum(row.get("status") == "lost" for row in rows)
