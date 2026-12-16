@@ -40,6 +40,18 @@ def fixture_pair(fixture: dict) -> tuple[str, str]:
     teams = fixture.get("teams") or {}
     return norm((teams.get("home") or {}).get("name")), norm((teams.get("away") or {}).get("name"))
 
+def match_selection(fixture: dict, selections: list[dict]) -> dict | None:
+    teams = fixture_pair(fixture)
+    if not all(teams):
+        return None
+    candidates = [
+        row for row in selections
+        if row.get("scanner") == "BTTS"
+        and float(row.get("score") or 0) >= 75
+        and (norm(row.get("home_team")), norm(row.get("away_team"))) == teams
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
 def extract_yes(fixture: dict) -> list[tuple[str, float]]:
     found = []
     for bookmaker in fixture.get("odds") or []:
