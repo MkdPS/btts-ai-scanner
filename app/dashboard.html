@@ -139,7 +139,8 @@ function renderBacktest(){
   const enough=Object.values(profiles||{}).filter(x=>x.minimum_sample_met).length;
   return market+": "+(enough?"profils comparables avec au moins 30 sélections":"échantillon insuffisant pour conclure");
  }).join(" · ");
- $("backtestnote").textContent="Fenêtre : "+(backtestData.matches_in_archive_window||0)+" matchs · "+(backtestData.leagues_tested||0)+" championnats. "+(backtestData.method||"Walk-forward chronologique.")+" ROI non calculé : cotes historiques absentes. Late Goal en direct exclu faute d'archives de snapshots live. Pondérations : "+(weightCoverage||"en attente de données")+". Aucun réglage automatique : validation indépendante nécessaire.";
+ const brier=backtestData.btts_calibration?.brier_score;
+ $("backtestnote").textContent="Fenêtre : "+(backtestData.matches_in_archive_window||0)+" matchs · "+(backtestData.leagues_tested||0)+" championnats. "+(backtestData.method||"Walk-forward chronologique.")+" Brier BTTS : "+(brier==null?"en attente":Number(brier).toFixed(4))+" (plus bas = meilleur). ROI non calculé : cotes historiques absentes. Late Goal en direct exclu faute d'archives de snapshots live. Pondérations : "+(weightCoverage||"en attente de données")+". Aucun réglage automatique : validation indépendante nécessaire.";
 }
 async function loadBacktest(){
  try{
