@@ -91,7 +91,8 @@ def events_list(payload: Any) -> list | None:
     return None
 
 
-def goal_minutes(payload: Any) -> list[int] | None:
+def goal_times(payload: Any) -> list[tuple[int, int]] | None:
+    """Return goal times as (minute, stoppage minute), preserving 90+ time."""
     events = events_list(payload)
     if events is None:
         return None
@@ -109,13 +110,27 @@ def goal_minutes(payload: Any) -> list[int] | None:
         raw_minute = event.get("minute", event.get("time", event.get("elapsed")))
         if isinstance(raw_minute, dict):
             raw_minute = raw_minute.get("elapsed") or raw_minute.get("minute")
-        # "45+2" is minute 45: it remains a first-half event.
         try:
-            minute = int(str(raw_minute).split("+", 1)[0].strip())
+            minute_text = str(raw_minute).strip()
+            if "+" in minute_text:
+                base, added = minute_text.split("+", 1)
+                minute = int(base.strip())
+                stoppage = int(added.strip())
+            else:
+                minute = int(minute_text)
+                stoppage = int(event.get("minute_added") or 0)
+            if minute < 0 or stoppage < 0:
+                continue
         except (TypeError, ValueError):
             continue
-        found.append(minute)
+        found.append((minute, stoppage))
     return found
+
+
+def goal_minutes(payload: Any) -> list[int] | None:
+    """Backward-compatible base-minute view for the performance ledger."""
+    times = goal_times(payload)
+    return None if times is None else [minute for minute, _added in times]
 
 
 def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None:
@@ -133,24 +148,29 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
 
     scanner = entry.get("scanner")
     home_score, away_score = pair
-    minutes = goal_minutes(events_payload)
 
     if scanner == "BTTS":
+        minutes = []
+        times = []
         won = home_score > 0 and away_score > 0
     elif scanner == "First Half Goal":
-        if minutes is None:
+        times = goal_times(events_payload)
+        if times is None:
             return None
-        won = any(1 <= minute <= 45 for minute in minutes)
+        minutes = [minute for minute, _added in times]
+        # 45+ stoppage time still belongs to the first half.
+        won = any(1 <= minute <= 45 for minute, _added in times)
     elif scanner == "Late Goal":
-        if minutes is None:
+        times = goal_times(events_payload)
+        if times is None:
             return None
+        minutes = [minute for minute, _added in times]
         if entry.get("prediction_type") == "pre_match":
-            won = any(minute >= 75 for minute in minutes)
+            won = any(minute >= 75 for minute, _added in times)
         else:
-            # For a live pick, count only goals strictly after the minute
-            # recorded when the selection was made.
+            # Preserve stoppage time: 90+2 is later than a pick made at 90'.
             cutoff = max(75, int(entry.get("minute") or 75))
-            won = any(minute > cutoff for minute in minutes)
+            won = any((minute, added) > (cutoff, 0) for minute, added in times)
     else:
         return None
 
@@ -159,6 +179,10 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
         "settled_at": datetime.now(timezone.utc).isoformat(),
         "final_score": {"home": home_score, "away": away_score},
         "goal_minutes": minutes,
+        "goal_times": [
+            {"minute": minute, "minute_added": added}
+            for minute, added in times
+        ],
     }
 
 
