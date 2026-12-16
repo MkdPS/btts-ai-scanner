@@ -1,6 +1,6 @@
 # Football AI Scanner
 
-Automated football screening API using PitchAPI match results and goal events.
+Automated football screening API using PitchAPI match results and goal events. The current automatic pipeline uses PitchAPI's documented 77-competition catalogue; FootyStats, SoccerStats and Flashscore are not yet connected to this pipeline.
 
 ## Scanners
 
