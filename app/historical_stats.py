@@ -150,8 +150,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             late_team_match_records += 2
             first_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 999) <= 45 for e in goals)
             first_away = any(_team_id(e.get("team_id")) == away_id and (_minute(e) or 999) <= 45 for e in goals)
-            late_home = any(e.get("team_id") == home_id and (_minute(e) or 0) >= 75 for e in goals)
-            late_away = any(e.get("team_id") == away_id and (_minute(e) or 0) >= 75 for e in goals)
+            late_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 0) >= 75 for e in goals)
+            late_away = any(_team_id(e.get("team_id")) == away_id and (_minute(e) or 0) >= 75 for e in goals)
 
             home["first_half_available"] += 1
             away["first_half_available"] += 1
