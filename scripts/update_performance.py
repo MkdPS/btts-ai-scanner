@@ -209,11 +209,28 @@ def _decimal_odds(result: dict) -> float | None:
     return value if 1.01 <= value <= 1000 else None
 
 
+def _selection_identity(match_id: Any, scanner: str, result: dict) -> tuple:
+    """Identify a distinct entry, not merely a match/market pair.
+
+    A pre-match Late Goal pick and a later live 75+ pick are separate decisions.
+    Live entries are keyed by the minute at which the signal was captured, so
+    rerunning the same scan cannot duplicate a pick at the same match minute.
+    Older ledger rows without this metadata retain their historical identity.
+    """
+    prediction_type = result.get("prediction_type")
+    minute = result.get("minute") if prediction_type == "live_75_plus" else None
+    return (str(match_id), scanner, prediction_type or "default", minute)
+
+
 def _append_new_selections(scan: dict, records: list) -> None:
-    known = {
-        (str(row.get("match_id")), row.get("scanner"))
-        for row in records if isinstance(row, dict) and row.get("match_id")
-    }
+    known = set()
+    for row in records:
+        if not isinstance(row, dict) or not row.get("match_id"):
+            continue
+        scanner = row.get("scanner")
+        if not scanner:
+            continue
+        known.add(_selection_identity(row["match_id"], scanner, row))
     for item in scan.get("selections", []):
         if not isinstance(item, dict) or not item.get("match_id"):
             # A missing provider ID makes reliable de-duplication and settlement impossible.
@@ -221,9 +238,10 @@ def _append_new_selections(scan: dict, records: list) -> None:
         for scanner, result in (item.get("scanners") or {}).items():
             if not isinstance(result, dict) or not result.get("selected"):
                 continue
-            key = (str(item.get("match_id")), scanner)
+            key = _selection_identity(item["match_id"], scanner, result)
             if key in known:
                 continue
+            odds = _decimal_odds(result)
             records.append({
                 "match_id": item.get("match_id"),
                 "scanner": scanner,
@@ -237,8 +255,8 @@ def _append_new_selections(scan: dict, records: list) -> None:
                 "prediction_type": result.get("prediction_type"),
                 "minute": result.get("minute"),
                 "threshold": result.get("threshold", 75),
-                "decimal_odds": _decimal_odds(result),
-                "stake_units": 1.0 if _decimal_odds(result) is not None else None,
+                "decimal_odds": odds,
+                "stake_units": 1.0 if odds is not None else None,
                 "status": "pending",
             })
             known.add(key)
@@ -330,7 +348,11 @@ def _summary(records: list) -> dict:
             "odds_coverage_percent": round(100 * len(priced) / decided, 2) if decided else 0.0,
             "net_units": round(net_units, 3) if priced else None,
             "roi_percent": round(100 * net_units / decided, 2) if all_decided_priced else None,
-            "roi_status": "available" if all_decided_priced else "missing_odds",
+            "roi_status": (
+                "available" if all_decided_priced
+                else "no_decided_picks" if decided == 0
+                else "missing_odds"
+            ),
         }
     return summary
 
