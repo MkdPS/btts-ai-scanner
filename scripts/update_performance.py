@@ -75,8 +75,13 @@ def outcome(entry, match, events):
     if scanner=="BTTS": won=home>0 and away>0
     elif scanner=="First Half Goal": won=any(0 <= m <= 45 for m in mins)
     elif scanner=="Late Goal":
-        cutoff=75 if entry.get("prediction_type")=="pre_match" else max(75,int(entry.get("minute") or 75))
-        won=any(m>cutoff for m in mins)
+        if entry.get("prediction_type")=="pre_match":
+            # Pre-match picks cover the full 75th minute onward (75+ included).
+            won=any(m>=75 for m in mins)
+        else:
+            # Live picks only count goals after the recorded selection minute.
+            cutoff=max(75,int(entry.get("minute") or 75))
+            won=any(m>cutoff for m in mins)
     else: return None
     return {"status":"won" if won else "lost","settled_at":datetime.now(timezone.utc).isoformat(),
             "final_score":{"home":home,"away":away},"goal_minutes":mins}
