@@ -31,6 +31,7 @@ from .late_goal_engine import (
 
 from .data_normalizer import normalize_match_bundle
 from .config import settings
+from .data_sources import get_data_sources
 from .scan_service import run_global_scan, get_latest_scan, history_status
 
 from .pitchapi import (
@@ -488,3 +489,9 @@ async def scan_performance():
 @app.get("/api/scan/history/status")
 async def scan_history_status():
     return history_status()
+
+
+@app.get("/api/data-sources")
+async def api_data_sources():
+    """Expose free/public provider policy and actual integration status."""
+    return get_data_sources()

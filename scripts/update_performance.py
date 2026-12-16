@@ -30,8 +30,8 @@ def score_pair(match):
     candidates=[match,match.get("score"),match.get("scores"),match.get("result")]
     for c in candidates:
         if not isinstance(c,dict): continue
-        h=first_number(c,("home","home_score","home_goals","localteam_score","local_score"))
-        a=first_number(c,("away","away_score","away_goals","visitorteam_score","awayteam_score","visitor_score"))
+        h=first_number(c,("home","home_score","score_home","home_goals","localteam_score","local_score"))
+        a=first_number(c,("away","away_score","score_away","away_goals","visitorteam_score","awayteam_score","visitor_score"))
         if h is not None and a is not None: return h,a
     return None
 
@@ -75,8 +75,13 @@ def outcome(entry, match, events):
     if scanner=="BTTS": won=home>0 and away>0
     elif scanner=="First Half Goal": won=any(0 <= m <= 45 for m in mins)
     elif scanner=="Late Goal":
-        cutoff=75 if entry.get("prediction_type")=="pre_match" else max(75,int(entry.get("minute") or 75))
-        won=any(m>cutoff for m in mins)
+        if entry.get("prediction_type")=="pre_match":
+            # Pre-match picks cover the full 75th minute onward (75+ included).
+            won=any(m>=75 for m in mins)
+        else:
+            # Live picks only count goals after the recorded selection minute.
+            cutoff=max(75,int(entry.get("minute") or 75))
+            won=any(m>cutoff for m in mins)
     else: return None
     return {"status":"won" if won else "lost","settled_at":datetime.now(timezone.utc).isoformat(),
             "final_score":{"home":home,"away":away},"goal_minutes":mins}
