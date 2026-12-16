@@ -1,130 +1,278 @@
-"""Persist scanner picks once and settle them only from confirmed PitchAPI results."""
-import json, os, sys
+"""Persist scanner picks once and settle them from confirmed PitchAPI results.
+
+A pick is settled only after the provider reports a terminal match status.
+BTTS uses the final score; first-half and late-goal picks additionally require
+a successfully retrieved event list. Missing data remains pending, never lost.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
 from datetime import datetime, timezone
+from typing import Any
+
 import httpx
 
-API=os.getenv("PITCHAPI_BASE_URL","https://api.pitchapi.dev/v1").rstrip("/")
-KEY=os.getenv("PITCHAPI_API_KEY","")
-TERMINAL={"finished","complete","completed","full_time","ft","ended","after_extra_time","after_penalties"}
+API = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev/v1").rstrip("/")
+KEY = os.getenv("PITCHAPI_API_KEY", "")
+TERMINAL = {
+    "finished", "complete", "completed", "full_time", "ft", "ended",
+    "after_extra_time", "after_penalties",
+}
 
-def unwrap(obj):
+
+def unwrap(obj: Any) -> dict:
+    """Unwrap common provider envelopes without discarding match fields."""
     for _ in range(5):
-        if isinstance(obj,dict):
-            for k in ("data","match","result","response"):
-                v=obj.get(k)
-                if isinstance(v,dict):
-                    obj=v; break
-            else: return obj
-        else: return {}
-    return obj if isinstance(obj,dict) else {}
+        if not isinstance(obj, dict):
+            return {}
+        for key in ("data", "match", "result", "response"):
+            nested = obj.get(key)
+            if isinstance(nested, dict):
+                obj = nested
+                break
+        else:
+            return obj
+    return obj if isinstance(obj, dict) else {}
 
-def first_number(obj, keys):
-    if not isinstance(obj,dict): return None
-    for k in keys:
-        v=obj.get(k)
-        if isinstance(v,(int,float)): return int(v)
-        if isinstance(v,str) and v.isdigit(): return int(v)
+
+def first_number(obj: Any, keys: tuple[str, ...]) -> int | None:
+    if not isinstance(obj, dict):
+        return None
+    for key in keys:
+        value = obj.get(key)
+        if isinstance(value, bool):
+            continue
+        if isinstance(value, (int, float)):
+            return int(value)
+        if isinstance(value, str) and value.strip().isdigit():
+            return int(value.strip())
     return None
 
-def score_pair(match):
-    candidates=[match,match.get("score"),match.get("scores"),match.get("result")]
-    for c in candidates:
-        if not isinstance(c,dict): continue
-        h=first_number(c,("home","home_score","home_goals","localteam_score","local_score"))
-        a=first_number(c,("away","away_score","away_goals","visitorteam_score","awayteam_score","visitor_score"))
-        if h is not None and a is not None: return h,a
+
+def score_pair(match: dict) -> tuple[int, int] | None:
+    """Accept PitchAPI's top-level score_home/score_away and nested variants."""
+    candidates = [
+        match,
+        match.get("score"),
+        match.get("scores"),
+        match.get("result"),
+    ]
+    home_keys = (
+        "score_home", "home_score", "home_goals", "home",
+        "localteam_score", "local_score",
+    )
+    away_keys = (
+        "score_away", "away_score", "away_goals", "away",
+        "visitorteam_score", "awayteam_score", "visitor_score",
+    )
+    for candidate in candidates:
+        home = first_number(candidate, home_keys)
+        away = first_number(candidate, away_keys)
+        if home is not None and away is not None:
+            return home, away
     return None
 
-def events_list(payload):
-    if isinstance(payload,list): return payload
-    if isinstance(payload,dict):
-        for k in ("events","data","result","results"):
-            v=payload.get(k)
-            if isinstance(v,list): return v
-            if isinstance(v,dict):
-                got=events_list(v)
-                if got is not None: return got
+
+def events_list(payload: Any) -> list | None:
+    """Return [] for a valid empty event list and None when data is unavailable."""
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("events", "data", "result", "results", "response"):
+            value = payload.get(key)
+            if isinstance(value, list):
+                return value
+            if isinstance(value, dict):
+                found = events_list(value)
+                if found is not None:
+                    return found
     return None
 
-def goal_minutes(payload):
-    found=[]
-    events=events_list(payload)
-    if events is None: return None
-    for ev in events:
-        if not isinstance(ev,dict): continue
-        typ=str(ev.get("type") or ev.get("event_type") or ev.get("name") or "").lower()
-        if "goal" not in typ: continue
-        if any(x in typ for x in ("disallow","cancel","var overturned")): continue
-        raw=ev.get("minute",ev.get("time",ev.get("elapsed")))
-        if isinstance(raw,dict): raw=raw.get("elapsed") or raw.get("minute")
-        try: minute=int(str(raw).split("+")[0].strip())
-        except (ValueError,TypeError): continue
+
+def goal_minutes(payload: Any) -> list[int] | None:
+    events = events_list(payload)
+    if events is None:
+        return None
+    found = []
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        event_type = str(
+            event.get("type") or event.get("event_type") or event.get("name") or ""
+        ).lower()
+        if "goal" not in event_type:
+            continue
+        if any(token in event_type for token in ("disallow", "cancel", "var overturned")):
+            continue
+        raw_minute = event.get("minute", event.get("time", event.get("elapsed")))
+        if isinstance(raw_minute, dict):
+            raw_minute = raw_minute.get("elapsed") or raw_minute.get("minute")
+        # "45+2" is minute 45: it remains a first-half event.
+        try:
+            minute = int(str(raw_minute).split("+", 1)[0].strip())
+        except (TypeError, ValueError):
+            continue
         found.append(minute)
     return found
 
-def outcome(entry, match, events):
-    status=str(match.get("status") or match.get("state") or "").lower().replace(" ","_")
-    if status not in TERMINAL and not any(x in status for x in ("finished","full_time","completed")):
-        return None
-    pair=score_pair(match)
-    if pair is None: return None
-    home,away=pair
-    scanner=entry["scanner"]
-    mins=goal_minutes(events)
-    if scanner in ("First Half Goal","Late Goal") and mins is None: return None
-    if scanner=="BTTS": won=home>0 and away>0
-    elif scanner=="First Half Goal": won=any(0 <= m <= 45 for m in mins)
-    elif scanner=="Late Goal":
-        cutoff=75 if entry.get("prediction_type")=="pre_match" else max(75,int(entry.get("minute") or 75))
-        won=any(m>cutoff for m in mins)
-    else: return None
-    return {"status":"won" if won else "lost","settled_at":datetime.now(timezone.utc).isoformat(),
-            "final_score":{"home":home,"away":away},"goal_minutes":mins}
 
-def main():
-    scan=json.load(open(sys.argv[1],encoding="utf-8"))
-    path=sys.argv[2]
-    try: db=json.load(open(path,encoding="utf-8"))
-    except (FileNotFoundError,json.JSONDecodeError): db={"version":1,"updated_at":None,"selections":[]}
-    records=db.setdefault("selections",[])
-    known={(str(x.get("match_id")),x.get("scanner")) for x in records}
-    for item in scan.get("selections",[]):
-        for scanner,res in (item.get("scanners") or {}).items():
-            key=(str(item.get("match_id")),scanner)
-            if key in known: continue
-            records.append({"match_id":item.get("match_id"),"scanner":scanner,"league":item.get("league"),
-                "home_team":item.get("home_team"),"away_team":item.get("away_team"),
-                "kickoff_datetime_utc":item.get("kickoff_datetime_utc") or item.get("date"),
-                "selected_at":scan.get("generated_at"),"score":res.get("score"),
-                "unit":res.get("unit"),"prediction_type":res.get("prediction_type"),
-                "minute":res.get("minute"),"threshold":res.get("threshold",75),"status":"pending"})
+def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None:
+    match = unwrap(match_payload)
+    status = str(match.get("status") or match.get("state") or "").lower()
+    status = status.replace(" ", "_").replace("-", "_")
+    if status not in TERMINAL and not any(
+        token in status for token in ("finished", "full_time", "completed")
+    ):
+        return None
+
+    pair = score_pair(match)
+    if pair is None:
+        return None
+
+    scanner = entry.get("scanner")
+    home_score, away_score = pair
+    minutes = goal_minutes(events_payload)
+
+    if scanner == "BTTS":
+        won = home_score > 0 and away_score > 0
+    elif scanner == "First Half Goal":
+        if minutes is None:
+            return None
+        won = any(1 <= minute <= 45 for minute in minutes)
+    elif scanner == "Late Goal":
+        if minutes is None:
+            return None
+        if entry.get("prediction_type") == "pre_match":
+            won = any(minute >= 75 for minute in minutes)
+        else:
+            # For a live pick, count only goals strictly after the minute
+            # recorded when the selection was made.
+            cutoff = max(75, int(entry.get("minute") or 75))
+            won = any(minute > cutoff for minute in minutes)
+    else:
+        return None
+
+    return {
+        "status": "won" if won else "lost",
+        "settled_at": datetime.now(timezone.utc).isoformat(),
+        "final_score": {"home": home_score, "away": away_score},
+        "goal_minutes": minutes,
+    }
+
+
+def _load_database(path: str) -> dict:
+    try:
+        with open(path, encoding="utf-8") as file:
+            data = json.load(file)
+        if not isinstance(data, dict):
+            raise ValueError("Performance database must be a JSON object")
+    except (FileNotFoundError, json.JSONDecodeError):
+        data = {"version": 1, "updated_at": None, "selections": []}
+    if not isinstance(data.get("selections"), list):
+        data["selections"] = []
+    return data
+
+
+def _append_new_selections(scan: dict, records: list) -> None:
+    known = {
+        (str(row.get("match_id")), row.get("scanner"))
+        for row in records if isinstance(row, dict)
+    }
+    for item in scan.get("selections", []):
+        if not isinstance(item, dict):
+            continue
+        for scanner, result in (item.get("scanners") or {}).items():
+            if not isinstance(result, dict) or not result.get("selected"):
+                continue
+            key = (str(item.get("match_id")), scanner)
+            if key in known:
+                continue
+            records.append({
+                "match_id": item.get("match_id"),
+                "scanner": scanner,
+                "league": item.get("league"),
+                "home_team": item.get("home_team"),
+                "away_team": item.get("away_team"),
+                "kickoff_datetime_utc": item.get("kickoff_datetime_utc") or item.get("date"),
+                "selected_at": scan.get("generated_at"),
+                "score": result.get("score"),
+                "unit": result.get("unit"),
+                "prediction_type": result.get("prediction_type"),
+                "minute": result.get("minute"),
+                "threshold": result.get("threshold", 75),
+                "status": "pending",
+            })
             known.add(key)
-    if KEY:
-        headers={"X-API-KEY":KEY,"Accept":"application/json"}
-        with httpx.Client(timeout=20,headers=headers) as client:
-            for entry in records:
-                if entry.get("status")!="pending": continue
-                mid=entry.get("match_id")
-                if not mid: continue
-                try:
-                    mr=client.get(f"{API}/matches/{mid}")
-                    er=client.get(f"{API}/matches/{mid}/events")
-                    mr.raise_for_status(); er.raise_for_status()
-                    match=unwrap(mr.json())
-                    settled=outcome(entry,match,er.json())
-                    if settled: entry.update(settled)
-                except (httpx.HTTPError,ValueError):
-                    continue
-    db["updated_at"]=datetime.now(timezone.utc).isoformat()
-    counts={}
-    for name in ("BTTS","First Half Goal","Late Goal"):
-        rows=[x for x in records if x.get("scanner")==name]
-        won=sum(x.get("status")=="won" for x in rows)
-        lost=sum(x.get("status")=="lost" for x in rows)
-        pending=sum(x.get("status")=="pending" for x in rows)
-        decided=won+lost
-        counts[name]={"won":won,"lost":lost,"pending":pending,"decided":decided,
-                      "success_rate":round(100*won/decided,2) if decided else None}
-    db["summary"]=counts
-    json.dump(db,open(path,"w",encoding="utf-8"),ensure_ascii=False,indent=2)
-if __name__=="__main__": main()
+
+
+def _settle_pending(records: list) -> None:
+    if not KEY:
+        print("PITCHAPI_API_KEY absent: new picks saved as pending; no results settled.")
+        return
+    headers = {"X-API-KEY": KEY, "Accept": "application/json"}
+    with httpx.Client(timeout=20, headers=headers) as client:
+        for entry in records:
+            if not isinstance(entry, dict) or entry.get("status") != "pending":
+                continue
+            match_id = entry.get("match_id")
+            if not match_id:
+                continue
+            try:
+                match_response = client.get(f"{API}/matches/{match_id}")
+                match_response.raise_for_status()
+                match = match_response.json()
+                events = []
+                if entry.get("scanner") != "BTTS":
+                    events_response = client.get(f"{API}/matches/{match_id}/events")
+                    events_response.raise_for_status()
+                    events = events_response.json()
+                settled = outcome(entry, match, events)
+                if settled:
+                    entry.update(settled)
+            except (httpx.HTTPError, ValueError):
+                # Provider/network errors do not count as a loss.
+                continue
+
+
+def _summary(records: list) -> dict:
+    summary = {}
+    for scanner in ("BTTS", "First Half Goal", "Late Goal"):
+        rows = [row for row in records if isinstance(row, dict) and row.get("scanner") == scanner]
+        won = sum(row.get("status") == "won" for row in rows)
+        lost = sum(row.get("status") == "lost" for row in rows)
+        pending = sum(row.get("status") == "pending" for row in rows)
+        decided = won + lost
+        summary[scanner] = {
+            "won": won,
+            "lost": lost,
+            "pending": pending,
+            "decided": decided,
+            "success_rate": round(100 * won / decided, 2) if decided else None,
+        }
+    return summary
+
+
+def main() -> None:
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: update_performance.py latest_scan.json performance.json")
+    with open(sys.argv[1], encoding="utf-8") as file:
+        scan = json.load(file)
+    if not isinstance(scan, dict):
+        raise SystemExit("Latest scan must be a JSON object.")
+
+    database_path = sys.argv[2]
+    database = _load_database(database_path)
+    records = database["selections"]
+    _append_new_selections(scan, records)
+    _settle_pending(records)
+
+    database["updated_at"] = datetime.now(timezone.utc).isoformat()
+    database["summary"] = _summary(records)
+    with open(database_path, "w", encoding="utf-8") as file:
+        json.dump(database, file, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    main()
