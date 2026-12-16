@@ -1,10 +1,12 @@
 
 from typing import Literal
+from pathlib import Path
 import secrets
 
 from fastapi import Header
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 # =====================================
@@ -58,18 +60,23 @@ app = FastAPI(
 # ACCUEIL
 # =====================================
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 async def root():
+    """Serve the user-facing dashboard."""
+    dashboard_path = Path(__file__).with_name("dashboard.html")
+    return HTMLResponse(
+        dashboard_path.read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
 
+
+@app.get("/api/status")
+async def api_status():
     return {
-        "service": "Football AI Scanner",
+        "service": "Global Football Scanner",
         "status": "online",
-        "message": "Backend ready",
-        "scanners": [
-            "BTTS",
-            "First Half Goal",
-            "Late Goal"
-        ]
+        "scanners": ["BTTS", "First Half Goal", "Late Goal"],
+        "results_endpoint": "/api/scan/results",
     }
 
 
