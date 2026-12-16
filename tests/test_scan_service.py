@@ -78,9 +78,9 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
             "away_team": {"id": "away-1", "name": "Away"},
         }
 
-        with patch("app.scan_service.load_history_cache", return_value=cache), \\
-             patch("app.scan_service.get_pitchapi_date", new=AsyncMock(return_value={})), \\
-             patch("app.scan_service.extract_matches", return_value=[fixture]), \\
+        with patch("app.scan_service.load_history_cache", return_value=cache), \
+             patch("app.scan_service.get_pitchapi_date", new=AsyncMock(return_value={})), \
+             patch("app.scan_service.extract_matches", return_value=[fixture]), \
              patch("app.scan_service.btts_probability", return_value=80.0) as probability:
             result = await run_global_scan()
 
