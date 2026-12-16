@@ -1,6 +1,12 @@
 name: Global football scanner
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "app/scan_service.py"
+      - "app/dashboard.html"
+      - ".github/workflows/scan.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/30 * * * *"
@@ -19,6 +25,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Allow Render deployment to finish
+        if: github.event_name == 'push'
+        run: sleep 90
       - name: Trigger Render scanner
         env:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
