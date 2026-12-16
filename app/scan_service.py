@@ -12,6 +12,7 @@ from typing import Any
 from .engine import btts_probability
 from .first_half_engine import FirstHalfTeamStats, calculate_first_half_score
 from .late_goal_engine import TeamStats, calculate_late_goal_score
+from .late_goal_timing_engine import TeamStats as TimingTeamStats, calculate_late_goal_timing_score
 from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_inputs, late_goal_inputs
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
 
@@ -46,29 +47,73 @@ def _identifier(value: Any):
     return value.get("id") if isinstance(value, dict) else value
 
 
-def _live_minute(live_payload: Any, match: dict) -> int | None:
+def _live_clock(live_payload: Any, match: dict) -> tuple[int | None, int | None, int | None]:
+    """Return (regular-time minute, elapsed stoppage minute, official added-time total)."""
+    containers = []
     data = live_payload
-    for _ in range(4):
-        if isinstance(data, dict) and isinstance(data.get("data"), dict):
-            data = data["data"]
-        else:
-            break
-    candidates = []
-    if isinstance(data, dict):
-        clock = data.get("clock")
+    for _ in range(5):
+        if isinstance(data, dict):
+            containers.append(data)
+            nested = data.get("data")
+            if isinstance(nested, dict):
+                data = nested
+                continue
+        break
+    if isinstance(match, dict):
+        containers.append(match)
+
+    def as_int(value):
+        if isinstance(value, bool) or value is None:
+            return None
+        found = re.search(r"\d+", str(value))
+        return int(found.group(0)) if found else None
+
+    minute = elapsed_added = added_total = None
+    for container in containers:
+        clock = container.get("clock")
         if isinstance(clock, dict):
-            candidates.extend([clock.get("minute"), clock.get("elapsed_minute"), clock.get("current_minute")])
-        else:
-            candidates.append(clock)
-        candidates.extend([data.get("minute"), data.get("elapsed_minute")])
-    candidates.append(match.get("minute"))
-    for candidate in candidates:
-        if candidate is None:
-            continue
-        found = re.search(r"\d+", str(candidate))
-        if found:
-            return int(found.group(0))
-    return None
+            if minute is None:
+                minute = as_int(clock.get("minute", clock.get("elapsed_minute", clock.get("current_minute"))))
+            if elapsed_added is None:
+                elapsed_added = as_int(clock.get("added_minute", clock.get("stoppage_minute", clock.get("minute_added"))))
+            if added_total is None:
+                for key in ("added_time_total", "added_time", "stoppage_time_total", "stoppage_time_minutes", "injury_time"):
+                    added_total = as_int(clock.get(key))
+                    if added_total is not None:
+                        break
+        elif clock is not None and minute is None:
+            found = re.search(r"(\d{1,3})(?:\s*\+\s*(\d{1,2}))?", str(clock).strip())
+            if found:
+                minute = int(found.group(1))
+                if found.group(2) is not None:
+                    elapsed_added = int(found.group(2))
+
+        if minute is None:
+            for key in ("minute", "elapsed_minute", "current_minute"):
+                minute = as_int(container.get(key))
+                if minute is not None:
+                    break
+        if elapsed_added is None:
+            for key in ("added_minute", "stoppage_minute", "minute_added"):
+                elapsed_added = as_int(container.get(key))
+                if elapsed_added is not None:
+                    break
+        if added_total is None:
+            for key in ("added_time_total", "added_time", "stoppage_time_total", "stoppage_time_minutes", "injury_time"):
+                added_total = as_int(container.get(key))
+                if added_total is not None:
+                    break
+
+    if minute is not None and minute > 90 and elapsed_added is None:
+        elapsed_added = minute - 90
+        minute = 90
+    return minute, elapsed_added, added_total
+
+
+def _live_minute(live_payload: Any, match: dict) -> int | None:
+    """Keep the base minute for legacy scanners; preserve added time separately."""
+    minute, _elapsed_added, _added_total = _live_clock(live_payload, match)
+    return minute
 
 
 def _status(match: dict) -> str:
@@ -248,6 +293,10 @@ async def run_global_scan() -> dict:
     late_goal_blocked_incomplete_history = 0
     late_goal_blocked_missing_stats = 0
     late_goal_evaluated_count = 0
+    timing_blocked_incomplete_history = 0
+    timing_blocked_missing_stats = 0
+    timing_blocked_unknown_added_time = 0
+    timing_evaluated_count = 0
     for match in matches:
         league = match.get("league") or {}
         league_id = _identifier(league)
@@ -305,12 +354,16 @@ async def run_global_scan() -> dict:
                 }
 
         live_payload = None
-        minute = _live_minute(None, match)
-        if _is_live(status) and minute is None and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
+        minute, stoppage_elapsed, stoppage_total = _live_clock(None, match)
+        needs_stoppage_clock = minute is not None and minute >= 90 and stoppage_total is None
+        if _is_live(status) and (minute is None or needs_stoppage_clock) and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
             try:
                 live_payload = await get_pitchapi_match_live(str(match.get("id")))
                 live_calls += 1
-                minute = _live_minute(live_payload, match)
+                live_minute, live_elapsed, live_total = _live_clock(live_payload, match)
+                minute = live_minute if live_minute is not None else minute
+                stoppage_elapsed = live_elapsed if live_elapsed is not None else stoppage_elapsed
+                stoppage_total = live_total if live_total is not None else stoppage_total
             except Exception as exc:
                 errors.append({"match_id": match.get("id"), "scanner": "Live snapshot", "error": str(exc)})
 
@@ -371,6 +424,52 @@ async def run_global_scan() -> dict:
                         "signal_conflicts": _form_conflicts(home_history.get("late_goal", {})) + _form_conflicts(away_history.get("late_goal", {})),
                     }
 
+
+        # Fourth strategy: experimental live timing, independent from Late Goal.
+        timing_candidate = _is_live(status) and minute is not None and minute >= 75
+        if timing_candidate:
+            if history.get("events_complete") is not True:
+                timing_blocked_incomplete_history += 1
+            else:
+                timing_inputs = late_goal_inputs(home_history, away_history)
+                if not timing_inputs:
+                    timing_blocked_missing_stats += 1
+                elif minute >= 90 and stoppage_total is None:
+                    timing_blocked_unknown_added_time += 1
+                else:
+                    timing_result = calculate_late_goal_timing_score(
+                        TimingTeamStats(**{
+                            key: timing_inputs[0][key]
+                            for key in ("late_scored", "late_conceded", "home_away_scored", "home_away_conceded", "last5_form")
+                        }),
+                        TimingTeamStats(**{
+                            key: timing_inputs[1][key]
+                            for key in ("late_scored", "late_conceded", "home_away_scored", "home_away_conceded", "last5_form")
+                        }),
+                        minute=minute,
+                        stoppage_time_elapsed=stoppage_elapsed,
+                        stoppage_time_total=stoppage_total,
+                    )
+                    if timing_result["eligible"]:
+                        timing_evaluated_count += 1
+                        item["scanners"]["Late Goal Timing"] = {
+                            "minute": minute,
+                            "prediction_type": "live_timing",
+                            "score": timing_result["score"],
+                            "unit": "points_out_of_100",
+                            "selected": timing_result["selected"],
+                            "threshold": THRESHOLD,
+                            "experimental": True,
+                            "method": "Live-only experimental timing model: season late-goal recurrence, conceded rates, venue split, last-five form and match-clock window. No xG and no live odds feed.",
+                            "stoppage_time_elapsed": stoppage_elapsed,
+                            "stoppage_time_total": stoppage_total,
+                            "stoppage_time_remaining": timing_result["stoppage_time_remaining"],
+                            "odds_included": False,
+                            "breakdown": timing_result,
+                        }
+                    elif timing_result["reason"] == "official_added_time_unavailable":
+                        timing_blocked_unknown_added_time += 1
+
         if item["scanners"]:
             results.append(item)
 
@@ -391,7 +490,7 @@ async def run_global_scan() -> dict:
     ]
 
     scanner_summary = {}
-    for scanner_name in ("BTTS", "First Half Goal", "Late Goal"):
+    for scanner_name in ("BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"):
         evaluated = [
             item["scanners"][scanner_name]
             for item in results
@@ -433,9 +532,19 @@ async def run_global_scan() -> dict:
         ),
         "evaluated": late_goal_evaluated_count,
     }
+    scanner_summary["Late Goal Timing"]["live_diagnostics"] = {
+        "evaluated": timing_evaluated_count,
+        "blocked_incomplete_event_history": timing_blocked_incomplete_history,
+        "blocked_missing_historical_rates": timing_blocked_missing_stats,
+        "blocked_unknown_added_time": timing_blocked_unknown_added_time,
+        "live_only": True,
+        "official_added_time_required_at_or_after_90": True,
+        "odds_included": False,
+        "scan_cadence_minutes": 30,
+    }
     # Expose the strongest evaluated candidate without promoting it to a pick.
     # This makes strict-threshold empty states explainable in the dashboard.
-    for scanner_name in ("First Half Goal", "Late Goal"):
+    for scanner_name in ("First Half Goal", "Late Goal", "Late Goal Timing"):
         candidates = [
             item for item in results
             if scanner_name in item.get("scanners", {})
@@ -498,7 +607,7 @@ async def run_global_scan() -> dict:
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Late Goal est évalué avant match pour les rencontres à venir et en direct à partir de la 75e minute. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
+        "note": "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. BTTS est une estimation en pourcentage; First Half, Late Goal et Late Goal Timing sont des notes sur 100. Late Goal est évalué avant match et en direct à partir de la 75e minute; Late Goal Timing est un quatrième modèle expérimental, live uniquement, qui exige le temps additionnel officiel après 90 minutes. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half, Late Goal et Late Goal Timing restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
     }
     LATEST_SCAN_FETCHED_AT = time.monotonic()
     return LATEST_SCAN
