@@ -220,9 +220,15 @@ async def main():
                         "country": merged.get("country"),
                         "season": season,
                         "home_team_id": home.get("id") if isinstance(home, dict) else match.get("home_team_id"),
-                        "home_team": home.get("name") if isinstance(home, dict) else match.get("home_team_name"),
+                        "home_team": {
+                            "id": home.get("id") if isinstance(home, dict) else match.get("home_team_id"),
+                            "name": home.get("name") if isinstance(home, dict) else match.get("home_team_name"),
+                        },
                         "away_team_id": away.get("id") if isinstance(away, dict) else match.get("away_team_id"),
-                        "away_team": away.get("name") if isinstance(away, dict) else match.get("away_team_name"),
+                        "away_team": {
+                            "id": away.get("id") if isinstance(away, dict) else match.get("away_team_id"),
+                            "name": away.get("name") if isinstance(away, dict) else match.get("away_team_name"),
+                        },
                         "score_home": int(match["score_home"]),
                         "score_away": int(match["score_away"]),
                     }
