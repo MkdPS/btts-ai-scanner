@@ -151,7 +151,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <button class="refresh" id="refresh">↻ Actualiser</button>
 </div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="trading">Journal & stratégies</button>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -183,6 +183,19 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 </section>
 <div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
 <section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
+
+<section id="tradingView" class="view-hidden">
+ <section class="performance">
+  <div class="performancehead"><h3>Journal de performance enrichi</h3><span class="count" id="tradingUpdated">Chargement…</span></div>
+  <div class="historyscroll"><table class="historytable"><thead><tr><th>Match</th><th>Stratégie</th><th>Score</th><th>Résultat</th><th>Cote entrée</th><th>Cote observée</th><th>ROI</th></tr></thead><tbody id="tradingJournalRows"></tbody></table></div>
+  <p class="perfnote">Une cote observée après la sélection n'est pas une cote d'entrée. ROI et P&L restent vides si cote d'entrée et mise réelles manquent.</p>
+ </section>
+ <section class="performance">
+  <div class="performancehead"><h3>Contrôle explicable GO / NO GO</h3><span class="count">Aide à la décision, pas garantie</span></div>
+  <div class="perfgrid" id="goNoGoGrid"><div class="empty">Chargement des contrôles…</div></div>
+ </section>
+</section>
+
 <div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
@@ -310,10 +323,12 @@ function renderHistory(){
 }
 function setView(view){
  $("scannerView").classList.toggle("view-hidden",view!=="scanner");
+ $("tradingView").classList.toggle("view-hidden",view!=="trading");
  $("historyView").classList.toggle("view-hidden",view!=="history");
- document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
+ document.querySelectorAll("#performanceView, #performanceView ~ .performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();
+ if(view==="trading")loadTradingTools();
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
 $("teamSearch").addEventListener("input",e=>{teamQuery=e.target.value.trim();if(scan)render();});
@@ -380,6 +395,39 @@ async function loadBacktest(){
  }
 }
 
+
+async function loadTradingTools(){
+ try{
+  const response=await fetch("/api/scan/strategy-review",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  $("tradingUpdated").textContent="Mis à jour "+new Date(data.generated_at).toLocaleString("fr-FR");
+  const journal=$("tradingJournalRows");journal.textContent="";
+  (data.journal||[]).slice().reverse().forEach(row=>{
+   const tr=node("tr");
+   const values=[row.match||row.match_id||"—",row.strategy||"—",
+    row.score==null?"—":Number(row.score).toFixed(2)+(row.score_unit==="percent"?"%":"/100"),
+    row.status==="won"?"Gagné":row.status==="lost"?"Perdu":"En attente",
+    row.entry_odds==null?"Non fournie":Number(row.entry_odds).toFixed(2),
+    row.latest_observed_odds==null?"—":Number(row.latest_observed_odds).toFixed(2),
+    row.net_units==null?"Non calculé":Number(row.net_units).toFixed(2)];
+   values.forEach(v=>tr.appendChild(node("td","",v)));journal.appendChild(tr);
+  });
+  const gates=$("goNoGoGrid");gates.textContent="";
+  (data.go_no_go||[]).slice(0,20).forEach(item=>{
+   const card=node("article","perfcard");
+   card.appendChild(node("h4","",item.match+" · "+item.strategy));
+   card.appendChild(node("div","rate",item.status==="GO"?"GO":item.status==="NO_GO"?"NO GO":"GO avec alertes"));
+   card.appendChild(node("div","perfmeta","Score : "+(item.score==null?"—":Number(item.score).toFixed(2))+" · "+(item.league||"Championnat inconnu")));
+   (item.blockers||[]).concat(item.warnings||[]).forEach(message=>card.appendChild(node("div","perfmeta","• "+message)));
+   card.appendChild(node("div","perfmeta",item.disclaimer));gates.appendChild(card);
+  });
+  if(!data.go_no_go?.length)gates.appendChild(node("div","empty","Aucun candidat exploitable à contrôler pour le moment."));
+ }catch(error){
+  $("tradingUpdated").textContent="Service temporairement indisponible";
+  $("goNoGoGrid").textContent="";$("goNoGoGrid").appendChild(node("div","empty","Impossible de charger le journal et les contrôles."));
+ }
+}
 function renderDiagnostics(){
  const root=$("diaggrid");root.textContent="";
  if(!scan||!scan.scanner_summary){root.appendChild(node("div","empty","Diagnostics non disponibles pour ce scan."));return;}

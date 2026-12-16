@@ -57,6 +57,7 @@ The latest result is saved on the separate `scanner-results` branch, so it does 
 
 - API status: `/health`
 - Latest scan JSON: `/api/scan/results`
+- Quality intelligence report: `/api/scan/intelligence`
 - Historical cache readiness and event coverage: `/api/scan/history/status`
 - Trigger endpoint (protected): `POST /api/scan/run`
 - Durable result file: `https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/latest_scan.json`
@@ -88,3 +89,16 @@ See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for the free-source audit and i
 - If the provider quota is reached or some event requests fail, the cache records those gaps. First-half and late-goal rates use only matches for which event data was retrieved.
 - GitHub Actions scheduled starts are not guaranteed to execute at the exact minute.
 - The scanner is a statistical screening aid, not a guarantee of an outcome.
+
+
+## Feuille de route qualité et intelligence
+
+La feuille de route validée en sept évolutions et son ordre de livraison sont documentés dans [docs/ROADMAP.md](docs/ROADMAP.md). Le premier incrément expose le rapport consolidé via `/api/scan/intelligence`. Les diagnostics sont descriptifs et ne modifient pas les scores de sélection. Les résultats restent en attente tant que les données ne sont pas suffisantes.
+
+
+
+## Journal et contrôle des stratégies
+
+L'onglet **Journal & stratégies** regroupe le suivi des sélections et les contrôles explicables GO / NO GO pour BTTS, First Half Goal et Late Goal. Les cotes d'entrée et observations live restent distinctes ; aucun ROI n'est calculé sans mise et cote d'entrée réellement enregistrées.
+
+Voir [docs/TRADING_TOOLS.md](docs/TRADING_TOOLS.md). Aucun outil Back/Lay ni connexion Betfair n'est prévu.
