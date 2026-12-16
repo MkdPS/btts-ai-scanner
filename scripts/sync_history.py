@@ -93,13 +93,26 @@ def season_value(league: dict) -> str | None:
     return None
 
 
-def extract_events(payload: Any) -> list[dict]:
+def extract_goal_events(payload: Any) -> list[dict]:
     data = unwrap(payload)
-    if isinstance(data, dict):
-        events = data.get("events")
-        if isinstance(events, list):
-            return [event for event in events if isinstance(event, dict)]
-    return []
+    if not isinstance(data, dict):
+        return []
+    events = data.get("events")
+    if not isinstance(events, list):
+        return []
+    # Keep only the small, xG-free event fields needed for goal timing.
+    return [
+        {
+            "event_type": event.get("event_type"),
+            "minute": event.get("minute"),
+            "minute_added": event.get("minute_added", 0),
+            "team_id": event.get("team_id"),
+            "is_own_goal": event.get("is_own_goal", False),
+            "is_penalty": event.get("is_penalty", False),
+        }
+        for event in events
+        if isinstance(event, dict) and event.get("event_type") == "goal"
+    ]
 
 
 async def get_json(client: httpx.AsyncClient, endpoint: str, semaphore: asyncio.Semaphore):
@@ -128,6 +141,18 @@ async def main():
     if not API_KEY:
         raise SystemExit("PITCHAPI_API_KEY is missing from the environment.")
 
+    goal_cache_path = Path("data/goal_events.json")
+    if goal_cache_path.exists():
+        try:
+            event_cache = json.loads(goal_cache_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            event_cache = {}
+    else:
+        event_cache = {}
+    if not isinstance(event_cache, dict):
+        event_cache = {}
+
+    active_match_ids = set()
     semaphore = asyncio.Semaphore(CONCURRENCY)
     limits = httpx.Limits(max_connections=CONCURRENCY * 2, max_keepalive_connections=CONCURRENCY)
     timeout = httpx.Timeout(45.0)
@@ -169,32 +194,46 @@ async def main():
                     if match.get("id") and match.get("score_home") is not None and match.get("score_away") is not None
                 ]
                 matches.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+                active_match_ids.update(str(match["id"]) for match in matches)
 
-                selected = matches[:per_league_event_budget]
+                missing_events = [
+                    match for match in matches
+                    if str(match["id"]) not in event_cache
+                ]
+                selected = missing_events[:per_league_event_budget]
                 event_requests_used += len(selected)
-                events_by_match = {}
 
                 async def fetch_events(match):
                     match_id = str(match["id"])
                     try:
                         result = await get_json(client, f"/matches/{match_id}/events", semaphore)
-                        return match_id, extract_events(result), None
+                        return match_id, extract_goal_events(result), None
                     except Exception as exc:
                         return match_id, None, str(exc)
 
                 event_results = await asyncio.gather(*(fetch_events(match) for match in selected))
                 for match_id, events, error in event_results:
                     if error is None:
-                        events_by_match[match_id] = events
+                        event_cache[match_id] = events
                     else:
                         errors.append({"match_id": match_id, "error": error})
 
+                events_by_match = {
+                    str(match["id"]): event_cache[str(match["id"])]
+                    for match in matches
+                    if str(match["id"]) in event_cache
+                }
                 stats = build_team_history(matches, events_by_match)
+                coverage = len(events_by_match) / len(matches) if matches else 0.0
                 league_cache[str(league_id)] = {
                     "league_id": str(league_id),
                     "league_name": merged.get("name"),
                     "country": merged.get("country"),
                     "season": season,
+                    "event_matches_expected": len(matches),
+                    "event_matches_cached": len(events_by_match),
+                    "event_coverage_percent": round(coverage * 100, 2),
+                    "events_complete": bool(matches) and len(events_by_match) == len(matches),
                     **stats,
                 }
                 print(
@@ -205,6 +244,17 @@ async def main():
             except Exception as exc:
                 errors.append({"league_id": league_id, "error": str(exc)})
                 print(f"ERROR {league_id}: {exc}")
+
+        # Drop event cache entries from seasons no longer included in this sync.
+        event_cache = {
+            match_id: events for match_id, events in event_cache.items()
+            if match_id in active_match_ids
+        }
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        goal_cache_path.write_text(
+            json.dumps(event_cache, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
 
         output = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -217,8 +267,8 @@ async def main():
             "errors": errors[:500],
             "leagues": league_cache,
         }
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"Goal-event cache written to {goal_cache_path} ({goal_cache_path.stat().st_size} bytes)")
         print(f"History cache written to {OUTPUT} ({OUTPUT.stat().st_size} bytes)")
         print(f"Event requests: {event_requests_used}; leagues cached: {len(league_cache)}; errors: {len(errors)}")
 
