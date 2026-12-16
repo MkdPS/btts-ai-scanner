@@ -38,13 +38,11 @@ Mise à jour : 16 décembre 2026. Seuil de sélection inchangé : **75/100 minim
 - Toute adaptation du moteur doit être testée sur des données chronologiquement postérieures, jamais sur le même échantillon d'ajustement.
 
 
-## Phase complémentaire validée — Journal et outils de trading
 
-Les quatre extensions suivantes complètent les sept priorités :
+## Phase complémentaire validée — Approfondissement de nos trois stratégies
 
-8. **Journal enrichi** — cote d'entrée réelle, snapshots live distincts, résultat et P&L uniquement si mise et prix d'entrée sont enregistrés.
-9. **Simulateur en argent fictif** — calcul de couverture Back/Lay, P&L théorique et commission indicative, sans placement d'ordre.
-10. **GO / NO GO explicable** — contrôle du seuil 75, qualité des données, alertes et contradictions. Un GO ne garantit jamais un résultat.
-11. **Mouvements de marché** — meilleure offre Back/Lay, profondeur, volume et dernier prix traité. La connexion Betfair reste désactivée tant que les clés et autorisations ne sont pas configurées.
+8. **Journal enrichi** — conserver les cotes d'entrée réelles et les snapshots live séparément, les résultats et le P&L uniquement si mise et prix d'entrée sont connus.
+9. **Contrôle GO / NO GO explicable** — analyser seuil, fraîcheur et qualité des données, alertes et contradictions sans modifier automatiquement les scores.
+10. **Analyse des résultats par conditions** — approfondir les performances BTTS, First Half Goal et Late Goal par championnat, contexte domicile/extérieur et facteurs de sélection, lorsque les données sont suffisantes.
 
-Détails, hypothèses et limites : [TRADING_TOOLS.md](TRADING_TOOLS.md).
+Le projet reste spécialisé. Aucun développement Back/Lay ou connexion Betfair n'est prévu à ce stade. Détails : [TRADING_TOOLS.md](TRADING_TOOLS.md).
