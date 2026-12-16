@@ -133,6 +133,10 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="perfnote" id="perfnote">Les matchs en attente sont exclus du taux. Une sélection n'est comptée qu'une fois.</div>
 </section>
 <section class="performance">
+ <div class="performancehead"><h3>🏆 Performances par championnat et stratégie</h3><span class="count">Matchs terminés uniquement</span></div>
+ <div class="perfgrid" id="leagueperfgrid"><div class="empty">Chargement des performances par championnat…</div></div>
+</section>
+<section class="performance">
  <div class="performancehead"><h3>Backtest historique · walk-forward</h3><span class="count" id="backtestUpdated">En attente du premier rapport</span></div>
  <div class="perfgrid" id="backtestgrid"><div class="empty">Le backtest sera publié après la synchronisation complète des archives.</div></div>
  <div class="perfnote" id="backtestnote">Les statistiques de chaque match sont reconstruites uniquement avec les rencontres antérieures. Les cotes historiques manquent encore : aucun ROI ne sera inventé. Les sélections Late Goal en direct ne sont pas incluses dans ce backtest.</div>
@@ -216,7 +220,20 @@ function renderPerformance(){
   if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
   root.appendChild(card);
  }
- $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
+ $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Journal d'audit : "+(performanceData.audit_log||[]).length+" événements. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
+ const leagueRoot=$("leagueperfgrid");leagueRoot.textContent="";
+ const leagueRows=[];
+ Object.entries(performanceData.league_summary||{}).forEach(([league,markets])=>Object.entries(markets||{}).forEach(([market,stats])=>leagueRows.push({league,market,...stats})));
+ leagueRows.sort((a,b)=>(b.success_rate??-1)-(a.success_rate??-1));
+ if(!leagueRows.length){leagueRoot.appendChild(node("div","empty","Pas encore assez de sélections terminées pour classer les championnats."));}
+ else leagueRows.slice(0,18).forEach(row=>{
+  const card=document.createElement("article");card.className="perfcard";
+  card.appendChild(node("h4","",row.league+" · "+titles[row.market]));
+  card.appendChild(node("div","rate",row.success_rate.toFixed(1)+"%"));
+  card.appendChild(node("div","perfmeta",row.won+" gagnés · "+row.lost+" perdus · "+row.decided+" décisions"));
+  if(row.decided<20)card.appendChild(node("div","perfmeta","Échantillon limité : classement indicatif."));
+  leagueRoot.appendChild(card);
+ });
 }
 
 function renderHistory(){
@@ -374,7 +391,10 @@ function render(){
    panel.appendChild(node("summary","","Voir les détails du signal"));
    const grid=node("div","detailgrid");
    const coverage=hs.event_coverage_percent;
-   const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+   const quality=item.data_quality||{};
+const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+(quality.flags||[]).forEach(flag=>facts.push(["Alerte données",flag]));
+(result.signal_conflicts||[]).forEach(flag=>facts.push(["Signal contradictoire",flag]));
    facts.forEach(([label,value])=>{const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));grid.appendChild(box);});
    panel.appendChild(grid);card.appendChild(panel);
    root.appendChild(card);
