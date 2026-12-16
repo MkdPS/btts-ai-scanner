@@ -24,6 +24,8 @@ from .late_goal_engine import (
 # IMPORTATION PITCHAPI
 # =====================================
 
+from .data_normalizer import normalize_match_bundle
+
 from .pitchapi import (
     extract_matches,
     get_pitchapi_date,
@@ -211,6 +213,31 @@ async def test_match_extra(match_id: str):
             get_pitchapi_match_events
         )
     }
+
+
+# =====================================
+# NORMALISATION DES DONNEES PITCHAPI
+# =====================================
+
+@app.get("/api/test/normalize/{match_id}")
+async def normalize_pitchapi_match(match_id: str):
+    """Fetch and normalize one match; no historical scores are fabricated."""
+
+    async def safe_call(func):
+        try:
+            return await func(match_id)
+        except Exception as exc:
+            return {"error": str(exc)}
+
+    bundle = {
+        "match": await safe_call(get_pitchapi_match),
+        "advanced": await safe_call(get_pitchapi_match_advanced),
+        "live": await safe_call(get_pitchapi_match_live),
+        "stats": await safe_call(get_pitchapi_match_stats),
+        "events": await safe_call(get_pitchapi_match_events),
+    }
+
+    return normalize_match_bundle(bundle)
 
 
 # =====================================
