@@ -370,6 +370,13 @@ function render(){
    }else if(name==="BTTS"){
     card.appendChild(node("div","method","Estimation Poisson simplifiée à partir des buts marqués/encaissés, sans xG. Ce pourcentage n'est pas encore calibré."));
    }
+   const panel=document.createElement("details");panel.className="matchdetails";
+   panel.appendChild(node("summary","","Voir les détails du signal"));
+   const grid=node("div","detailgrid");
+   const coverage=hs.event_coverage_percent;
+   const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+   facts.forEach(([label,value])=>{const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));grid.appendChild(box);});
+   panel.appendChild(grid);card.appendChild(panel);
    root.appendChild(card);
   }
  }
