@@ -469,6 +469,22 @@ async def global_scan_results():
 
 
 
+@app.get("/api/scan/performance")
+async def scan_performance():
+    """Read the durable selection ledger published by GitHub Actions."""
+    import httpx
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/performance.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url, headers={"Cache-Control": "no-cache"})
+            if response.status_code == 404:
+                return {"status": "empty", "summary": {}, "selections": [], "message": "Aucun historique de performance pour le moment."}
+            response.raise_for_status()
+            return response.json()
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="Historique de performance temporairement indisponible.")
+
+
 @app.get("/api/scan/history/status")
 async def scan_history_status():
     return history_status()
