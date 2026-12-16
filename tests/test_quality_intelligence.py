@@ -28,7 +28,7 @@ class QualityIntelligenceTests(unittest.TestCase):
     def test_roi_requires_entry_odds(self):
         rows=[{"scanner":"BTTS","status":"won","decimal_odds":2.0,"stake_units":1}]
         result=build_intelligence_report({"selections":rows})
-        self.assertEqual(result["strategy_comparison"]["BTTS"]["roi_percent"],100.0)
+        self.assertEqual(result["strategy_comparison"]["BTTS"]["roi_percent"],100.0)\n        missing_stake=build_intelligence_report({"selections":[{"scanner":"BTTS","status":"won","decimal_odds":2.0}]})\n        self.assertIsNone(missing_stake["strategy_comparison"]["BTTS"]["roi_percent"])
         self.assertIsNone(result["strategy_comparison"]["First Half Goal"]["roi_percent"])
 
 if __name__=="__main__":
