@@ -1,0 +1,190 @@
+"""Run the three scanners using the prebuilt historical cache."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .engine import btts_probability
+from .first_half_engine import FirstHalfTeamStats, calculate_first_half_score
+from .late_goal_engine import TeamStats, calculate_late_goal_score
+from .historical_stats import btts_inputs, first_half_inputs, late_goal_inputs
+from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
+
+
+CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
+THRESHOLD = 75.0
+
+
+def _identifier(value: Any):
+    return value.get("id") if isinstance(value, dict) else value
+
+
+def _live_minute(live_payload: Any, match: dict) -> int | None:
+    data = live_payload
+    for _ in range(4):
+        if isinstance(data, dict) and isinstance(data.get("data"), dict):
+            data = data["data"]
+        else:
+            break
+    candidates = []
+    if isinstance(data, dict):
+        clock = data.get("clock")
+        if isinstance(clock, dict):
+            candidates.extend([clock.get("minute"), clock.get("elapsed_minute"), clock.get("current_minute")])
+        else:
+            candidates.append(clock)
+        candidates.extend([data.get("minute"), data.get("elapsed_minute")])
+    candidates.append(match.get("minute"))
+    for candidate in candidates:
+        if candidate is None:
+            continue
+        found = re.search(r"\d+", str(candidate))
+        if found:
+            return int(found.group(0))
+    return None
+
+
+def _status(match: dict) -> str:
+    return str(match.get("status") or "").lower().replace("-", "_").replace(" ", "_")
+
+
+def _is_live(status: str) -> bool:
+    return any(token in status for token in ("live", "in_progress", "inplay", "playing", "first_half", "second_half", "half_time"))
+
+
+def _is_upcoming(status: str) -> bool:
+    return status in {"not_started", "scheduled", "upcoming", "fixture"}
+
+
+def load_history_cache(path: Path = CACHE_PATH) -> dict:
+    if not path.exists():
+        return {"leagues": {}, "available": False}
+    with path.open("r", encoding="utf-8") as file:
+        payload = json.load(file)
+    payload["available"] = True
+    return payload
+
+
+async def run_global_scan() -> dict:
+    cache = load_history_cache()
+    if not cache.get("available"):
+        return {
+            "status": "history_missing",
+            "message": "Le cache historique data/history.json n'existe pas encore. Lance le workflow de synchronisation historique.",
+            "selections": [],
+        }
+
+    now = datetime.now(timezone.utc)
+    date = now.date().isoformat()
+    payload = await get_pitchapi_date(date, status="all")
+    matches = extract_matches(payload)
+    leagues_cache = cache.get("leagues", {})
+    results = []
+    errors = []
+
+    for match in matches:
+        league = match.get("league") or {}
+        league_id = _identifier(league)
+        history = leagues_cache.get(str(league_id)) if league_id else None
+        if not history:
+            continue
+        teams = history.get("teams", {})
+        home_id = _identifier(match.get("home_team")) or match.get("home_team_id")
+        away_id = _identifier(match.get("away_team")) or match.get("away_team_id")
+        home_history = teams.get(str(home_id))
+        away_history = teams.get(str(away_id))
+        if not home_history or not away_history:
+            continue
+
+        status = _status(match)
+        item = {
+            "match_id": match.get("id"),
+            "date": match.get("date"),
+            "league": league.get("name") if isinstance(league, dict) else None,
+            "home_team": (match.get("home_team") or {}).get("name") if isinstance(match.get("home_team"), dict) else match.get("home_team_name"),
+            "away_team": (match.get("away_team") or {}).get("name") if isinstance(match.get("away_team"), dict) else match.get("away_team_name"),
+            "status": status,
+            "scanners": {},
+        }
+
+        if _is_upcoming(status):
+            btts = btts_inputs(home_history, away_history, history.get("league_average_goals_per_team_match"))
+            if btts:
+                probability = btts_probability(**btts)
+                item["scanners"]["BTTS"] = {
+                    "score": probability,
+                    "unit": "percent",
+                    "selected": probability >= THRESHOLD,
+                    "threshold": THRESHOLD,
+                    "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+                }
+
+        if _is_upcoming(status) or _is_live(status):
+            first_inputs = first_half_inputs(home_history, away_history)
+            if first_inputs:
+                first_result = calculate_first_half_score(
+                    FirstHalfTeamStats(**first_inputs[0]),
+                    FirstHalfTeamStats(**first_inputs[1]),
+                )
+                item["scanners"]["First Half Goal"] = {
+                    "score": first_result["score"],
+                    "unit": "points_out_of_100",
+                    "selected": first_result["selected"],
+                    "threshold": THRESHOLD,
+                    "breakdown": first_result,
+                }
+
+        if _is_live(status):
+            try:
+                live = await get_pitchapi_match_live(str(match.get("id")))
+                minute = _live_minute(live, match)
+                if minute is not None and minute >= 75:
+                    late_inputs = late_goal_inputs(home_history, away_history)
+                    if late_inputs:
+                        late_result = calculate_late_goal_score(
+                            TeamStats(**late_inputs[0]),
+                            TeamStats(**late_inputs[1]),
+                        )
+                        item["scanners"]["Late Goal"] = {
+                            "minute": minute,
+                            "score": late_result["score"],
+                            "unit": "points_out_of_100",
+                            "selected": late_result["selected"],
+                            "threshold": THRESHOLD,
+                            "breakdown": late_result,
+                        }
+            except Exception as exc:
+                errors.append({"match_id": match.get("id"), "scanner": "Late Goal", "error": str(exc)})
+
+        if item["scanners"]:
+            results.append(item)
+
+    selections = [
+        {
+            **item,
+            "scanners": {
+                name: result for name, result in item["scanners"].items()
+                if result.get("selected")
+            },
+        }
+        for item in results
+        if any(result.get("selected") for result in item["scanners"].values())
+    ]
+    return {
+        "status": "ok",
+        "generated_at": now.isoformat(),
+        "source": "PitchAPI",
+        "date_utc": date,
+        "matches_checked": len(matches),
+        "matches_with_history": len(results),
+        "selections_count": len(selections),
+        "selections": selections,
+        "errors": errors,
+        "history_generated_at": cache.get("generated_at"),
+        "threshold": THRESHOLD,
+        "xg_used": False,
+        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Les matchs sans historique suffisant sont exclus.",
+    }
