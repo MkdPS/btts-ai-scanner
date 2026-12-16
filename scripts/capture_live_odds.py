@@ -113,10 +113,9 @@ def main() -> None:
                 row["odds_captured_at"] = now
                 row["odds_bookmaker"] = bookmaker
             audit.append({"event":"live_odds_auto_snapshot","at":now,"match_id":str(row.get("match_id")),"scanner":"BTTS","decimal_odds":quote["decimal_odds"],"bookmaker":bookmaker,"source":"api_football_live"})
-    if changed:
-        db["updated_at"] = now
-        db["live_odds_provider"] = {"name":"API-Football","last_poll_at":now,"fixtures_returned":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations}
-        LEDGER.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+    db["updated_at"] = now
+    db["live_odds_provider"] = {"name":"API-Football","last_poll_at":now,"fixtures_returned":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"poll_interval_minutes":20}
+    LEDGER.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"provider":"API-Football","polled_at":now,"fixtures":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"ledger_changed":changed}))
 
 if __name__ == "__main__": main()
