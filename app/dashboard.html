@@ -93,7 +93,8 @@ async function loadPerformance(){
  try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();}
  catch(err){$("perfgrid").innerHTML='<div class="empty">Historique temporairement indisponible. Le scanner continue de fonctionner.</div>';}
 }
-\nfunction render(){
+
+function render(){
  if(!scan)return;
  const rows=selectionsFor(scan).filter(x=>filter==="ALL"||x.name===filter);
  $("checked").textContent=scan.matches_checked??"—";
@@ -167,6 +168,7 @@ async function load(){
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");filter=btn.dataset.filter;if(scan)render()}));
 $("refresh").addEventListener("click",load);
-load();loadPerformance();setInterval(load,60000);setInterval(loadPerformance,60000);\ndocument.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
+load();loadPerformance();setInterval(load,60000);setInterval(loadPerformance,60000);
+document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
 </script>
 </body></html>
