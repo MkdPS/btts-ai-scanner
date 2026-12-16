@@ -28,7 +28,7 @@ jobs:
       - name: Build historical team cache
         env:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
-          MAX_EVENT_REQUESTS: "14000"
+          MAX_EVENT_REQUESTS: "11000"
           PITCHAPI_CONCURRENCY: "8"
         run: python scripts/sync_history.py
       - name: Commit refreshed history cache
