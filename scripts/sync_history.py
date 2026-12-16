@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+from urllib.parse import urlencode
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -135,7 +136,7 @@ async def main():
 
                 matches_payload = await get_json(
                     client,
-                    f"/leagues/{league_id}/matches?season={httpx.QueryParams({'season': season})['season']}&status=played",
+                    f"/leagues/{league_id}/matches?{urlencode({'season': season, 'status': 'played'})}",
                     semaphore,
                 )
                 matches = collection(matches_payload, ("matches", "items", "results"))
