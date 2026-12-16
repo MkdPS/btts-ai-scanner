@@ -16,6 +16,11 @@ from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_liv
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
 THRESHOLD = 75.0
+LATEST_SCAN: dict | None = None
+
+
+def get_latest_scan():
+    return LATEST_SCAN
 
 
 def _identifier(value: Any):
@@ -69,13 +74,15 @@ def load_history_cache(path: Path = CACHE_PATH) -> dict:
 
 
 async def run_global_scan() -> dict:
+    global LATEST_SCAN
     cache = load_history_cache()
     if not cache.get("available"):
-        return {
+        LATEST_SCAN = {
             "status": "history_missing",
             "message": "Le cache historique data/history.json n'existe pas encore. Lance le workflow de synchronisation historique.",
             "selections": [],
         }
+        return LATEST_SCAN
 
     now = datetime.now(timezone.utc)
     date = now.date().isoformat()
@@ -85,6 +92,7 @@ async def run_global_scan() -> dict:
     results = []
     errors = []
 
+    live_calls = 0
     for match in matches:
         league = match.get("league") or {}
         league_id = _identifier(league)
@@ -139,8 +147,12 @@ async def run_global_scan() -> dict:
 
         if _is_live(status):
             try:
-                live = await get_pitchapi_match_live(str(match.get("id")))
-                minute = _live_minute(live, match)
+                live = None
+                minute = _live_minute(None, match)
+                if minute is None and live_calls < 55:
+                    live = await get_pitchapi_match_live(str(match.get("id")))
+                    live_calls += 1
+                    minute = _live_minute(live, match)
                 if minute is not None and minute >= 75:
                     late_inputs = late_goal_inputs(home_history, away_history)
                     if late_inputs:
@@ -173,7 +185,7 @@ async def run_global_scan() -> dict:
         for item in results
         if any(result.get("selected") for result in item["scanners"].values())
     ]
-    return {
+    LATEST_SCAN = {
         "status": "ok",
         "generated_at": now.isoformat(),
         "source": "PitchAPI",
@@ -186,5 +198,7 @@ async def run_global_scan() -> dict:
         "history_generated_at": cache.get("generated_at"),
         "threshold": THRESHOLD,
         "xg_used": False,
+        "live_snapshots_used": live_calls,
         "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Les matchs sans historique suffisant sont exclus.",
     }
+    return LATEST_SCAN
