@@ -146,5 +146,19 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertIsNone(result)
 
 
+class BacktestCalibrationSemanticsTests(unittest.TestCase):
+    def test_selection_score_is_not_reported_as_calibrated_probability(self):
+        from scripts.backtest import btts_calibration
+
+        report = btts_calibration([
+            {"score": 82.0, "won": True},
+            {"score": 76.0, "won": False},
+        ])
+        self.assertEqual(report["status"], "not_calibrated")
+        self.assertIsNone(report["brier_score"])
+        self.assertEqual(report["bins"], [])
+        self.assertIn("not a calibrated probability", report["reason"])
+
+
 if __name__ == "__main__":
     unittest.main()
