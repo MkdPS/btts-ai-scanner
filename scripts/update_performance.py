@@ -379,6 +379,24 @@ def _summary(records: list) -> dict:
     return summary
 
 
+def _seed_legacy_audit(records: list, audit_log: list) -> None:
+    """One-time, explicitly labelled import of picks predating the audit log."""
+    if audit_log:
+        return
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        audit_log.append({
+            "event": "legacy_selection_imported",
+            "at": row.get("selected_at"),
+            "match_id": str(row.get("match_id") or ""),
+            "scanner": row.get("scanner"),
+            "score": row.get("score"),
+            "unit": row.get("unit"),
+            "current_status_at_import": row.get("status", "pending"),
+        })
+
+
 def _league_summary(records: list) -> dict:
     """League/market results based only on settled selections."""
     grouped = {}
@@ -417,6 +435,7 @@ def main() -> None:
     if not isinstance(audit_log, list):
         audit_log = []
         database["audit_log"] = audit_log
+    _seed_legacy_audit(records, audit_log)
     _append_new_selections(scan, records, audit_log)
     _settle_pending(records, audit_log)
 
