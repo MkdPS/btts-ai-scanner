@@ -57,6 +57,7 @@ The latest result is saved on the separate `scanner-results` branch, so it does 
 
 - API status: `/health`
 - Latest scan JSON: `/api/scan/results`
+- Historical cache readiness and event coverage: `/api/scan/history/status`
 - Trigger endpoint (protected): `POST /api/scan/run`
 - Durable result file: `https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/latest_scan.json`
 
