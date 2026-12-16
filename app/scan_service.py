@@ -71,7 +71,10 @@ def _status(match: dict) -> str:
 
 
 def _is_live(status: str) -> bool:
-    return any(token in status for token in ("live", "in_progress", "inplay", "playing", "first_half", "second_half", "half_time"))
+    return status == "started" or any(
+        token in status
+        for token in ("live", "in_progress", "inplay", "playing", "first_half", "second_half", "half_time")
+    )
 
 
 def _is_upcoming(status: str) -> bool:
@@ -155,7 +158,19 @@ async def run_global_scan() -> dict:
                     "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
                 }
 
-        if _is_upcoming(status) or _is_live(status):
+        live_payload = None
+        minute = _live_minute(None, match)
+        if _is_live(status) and minute is None and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
+            try:
+                live_payload = await get_pitchapi_match_live(str(match.get("id")))
+                live_calls += 1
+                minute = _live_minute(live_payload, match)
+            except Exception as exc:
+                errors.append({"match_id": match.get("id"), "scanner": "Live snapshot", "error": str(exc)})
+
+        if _is_upcoming(status) or (
+            _is_live(status) and status != "half_time" and minute is not None and minute <= 45
+        ):
             first_inputs = first_half_inputs(home_history, away_history)
             if first_inputs:
                 first_result = calculate_first_half_score(
@@ -170,35 +185,21 @@ async def run_global_scan() -> dict:
                     "breakdown": first_result,
                 }
 
-        if _is_live(status):
-            try:
-                live = None
-                minute = _live_minute(None, match)
-                if (
-                    minute is None
-                    and live_calls < 55
-                    and str(match.get("id")) in live_snapshot_ids
-                ):
-                    live = await get_pitchapi_match_live(str(match.get("id")))
-                    live_calls += 1
-                    minute = _live_minute(live, match)
-                if minute is not None and minute >= 75:
-                    late_inputs = late_goal_inputs(home_history, away_history)
-                    if late_inputs:
-                        late_result = calculate_late_goal_score(
-                            TeamStats(**late_inputs[0]),
-                            TeamStats(**late_inputs[1]),
-                        )
-                        item["scanners"]["Late Goal"] = {
-                            "minute": minute,
-                            "score": late_result["score"],
-                            "unit": "points_out_of_100",
-                            "selected": late_result["selected"],
-                            "threshold": THRESHOLD,
-                            "breakdown": late_result,
-                        }
-            except Exception as exc:
-                errors.append({"match_id": match.get("id"), "scanner": "Late Goal", "error": str(exc)})
+        if _is_live(status) and minute is not None and minute >= 75:
+            late_inputs = late_goal_inputs(home_history, away_history)
+            if late_inputs:
+                late_result = calculate_late_goal_score(
+                    TeamStats(**late_inputs[0]),
+                    TeamStats(**late_inputs[1]),
+                )
+                item["scanners"]["Late Goal"] = {
+                    "minute": minute,
+                    "score": late_result["score"],
+                    "unit": "points_out_of_100",
+                    "selected": late_result["selected"],
+                    "threshold": THRESHOLD,
+                    "breakdown": late_result,
+                }
 
         if item["scanners"]:
             results.append(item)
