@@ -111,7 +111,7 @@ def _strategy_summary(rows: list[dict]) -> dict:
         priced = 0
         for row in decided:
             odds = _number(row.get("decimal_odds"))
-            stake = _number(row.get("stake_units")) or 1.0
+            stake = _number(row.get("stake_units"))
             if odds is None or odds <= 1 or stake <= 0:
                 continue
             priced += 1
