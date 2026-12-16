@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "app/scan_service.py"
-      - "app/dashboard.html"
+      - "app/dashboard.html"\n      - "app/main.py"\n      - "scripts/update_performance.py"
       - ".github/workflows/scan.yml"
   workflow_dispatch:
   schedule:
@@ -59,7 +59,7 @@ jobs:
           cp latest_scan.json /tmp/scanner-results/latest_scan.json
           git -C /tmp/scanner-results config user.name "github-actions[bot]"
           git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/scanner-results add latest_scan.json
+          git -C /tmp/scanner-results add latest_scan.json performance.json
           if git -C /tmp/scanner-results diff --cached --quiet; then
             echo "Latest scan unchanged."
           else
