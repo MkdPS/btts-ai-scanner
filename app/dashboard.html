@@ -250,25 +250,38 @@ function renderPerformance(){
 }
 
 function renderLiveOdds(){
- const select=$("oddsMatch"), history=$("liveOddsHistory");
- if(!select||!history)return;
- const previous=select.value;
- select.textContent="";
- select.appendChild(new Option("Choisir une sélection BTTS…",""));
+ const select=$("oddsMatch"),history=$("liveOddsHistory");if(!select||!history)return;
+ const previous=select.value;select.textContent="";select.appendChild(new Option("Choisir une sélection BTTS…",""));
  const rows=(performanceData?.selections||[]).filter(row=>row.scanner==="BTTS");
  rows.forEach(row=>select.appendChild(new Option((row.home_team||"?")+" – "+(row.away_team||"?")+" · "+(row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"date inconnue"),String(row.match_id))));
  if(rows.some(row=>String(row.match_id)===previous))select.value=previous;
  history.textContent="";
- const quotes=rows.flatMap(row=>(row.live_odds_quotes||[]).map(quote=>({row,quote}))).sort((a,b)=>Date.parse(b.quote.captured_at||0)-Date.parse(a.quote.captured_at||0));
- if(!quotes.length){history.appendChild(node("div","empty","Aucune cote Live enregistrée pour le moment."));return;}
- quotes.slice(0,30).forEach(({row,quote})=>{
+ const quotes=rows.flatMap(row=>(row.live_odds_quotes||[]).map(quote=>({row,quote})));
+ const comparisons=[];
+ rows.forEach(row=>{
+  const qs=row.live_odds_quotes||[];
+  const entry=qs.filter(q=>q.capture_type==="live_entry").sort((x,y)=>Date.parse(x.captured_at||0)-Date.parse(y.captured_at||0))[0];
+  const pre=qs.filter(q=>q.capture_type==="pre_validation_goal").sort((x,y)=>Date.parse(y.captured_at||0)-Date.parse(x.captured_at||0))[0];
+  if(!entry||!pre)return;
+  const delta=Number(pre.decimal_odds)-Number(entry.decimal_odds),pct=delta/Number(entry.decimal_odds)*100;
   const card=node("article","perfcard");
   card.appendChild(node("h4","",(row.home_team||"?")+" – "+(row.away_team||"?")));
+  card.appendChild(node("div","rate",Number(entry.decimal_odds).toFixed(2)+" → "+Number(pre.decimal_odds).toFixed(2)));
+  card.appendChild(node("div","perfmeta","Entrée réellement observée → dernière cote avant le but validant"));
+  card.appendChild(node("div","perfmeta","Variation : "+(delta>=0?"+":"")+delta.toFixed(2)+" ("+(pct>=0?"+":"")+pct.toFixed(1)+"%)"));
+  card.appendChild(node("div","perfmeta","Comparaison rétrospective uniquement : la cote pré-but ne sert jamais au calcul du ROI."));
+  comparisons.push(card);
+ });
+ if(comparisons.length){history.appendChild(node("div","sectionhead","Comparaison entrée Live / avant validation"));comparisons.forEach(card=>history.appendChild(card));}
+ quotes.sort((x,y)=>Date.parse(y.quote.captured_at||0)-Date.parse(x.quote.captured_at||0));
+ if(!quotes.length){history.appendChild(node("div","empty","Aucune cote Live enregistrée pour le moment."));return;}
+ history.appendChild(node("div","sectionhead","Toutes les captures horodatées"));
+ quotes.slice(0,40).forEach(({row,quote})=>{
+  const card=node("article","perfcard");card.appendChild(node("h4","",(row.home_team||"?")+" – "+(row.away_team||"?")));
   card.appendChild(node("div","rate",Number(quote.decimal_odds).toFixed(2)));
   card.appendChild(node("div","perfmeta",(quote.minute||"?")+"e · "+(quote.score||"score inconnu")+" · "+(quote.bookmaker||"bookmaker inconnu")));
   card.appendChild(node("div","perfmeta",quote.capture_type==="pre_validation_goal"?"Cote rétrospective avant le but validant":"Cote d'entrée Live réellement observée"));
-  card.appendChild(node("div","perfmeta",quote.captured_at?new Date(quote.captured_at).toLocaleString("fr-FR"):"Horodatage absent"));
-  history.appendChild(card);
+  card.appendChild(node("div","perfmeta",quote.captured_at?new Date(quote.captured_at).toLocaleString("fr-FR"):"Horodatage absent"));history.appendChild(card);
  });
 }
 function renderHistory(){
