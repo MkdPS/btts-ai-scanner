@@ -249,6 +249,32 @@ async def run_global_scan() -> dict:
         for item in results
         if any(result.get("selected") for result in item["scanners"].values())
     ]
+    below_threshold = [
+        item for item in results
+        if not any(result.get("selected") for result in item["scanners"].values())
+    ]
+
+    scanner_summary = {}
+    for scanner_name in ("BTTS", "First Half Goal", "Late Goal"):
+        evaluated = [
+            item["scanners"][scanner_name]
+            for item in results
+            if scanner_name in item["scanners"]
+        ]
+        scanner_summary[scanner_name] = {
+            "evaluated": len(evaluated),
+            "selected": sum(1 for result in evaluated if result.get("selected")),
+            "below_threshold": sum(1 for result in evaluated if not result.get("selected")),
+            "threshold": THRESHOLD,
+            "unit": "percent" if scanner_name == "BTTS" else "points_out_of_100",
+        }
+
+    # Keep the provider's kickoff date untouched. When it is absent, expose
+    # the UTC scan date separately rather than presenting it as an exact kickoff.
+    for item in results:
+        item["date_missing_from_provider"] = item.get("date") is None
+        item["scan_date_utc"] = date
+
     LATEST_SCAN = {
         "status": "ok",
         "generated_at": now.isoformat(),
@@ -256,8 +282,13 @@ async def run_global_scan() -> dict:
         "date_utc": date,
         "matches_checked": len(matches),
         "matches_with_history": len(results),
+        "matches_with_scores": len(results),
         "selections_count": len(selections),
+        "below_threshold_count": len(below_threshold),
+        "scanner_summary": scanner_summary,
         "selections": selections,
+        "below_threshold": below_threshold,
+        "all_matches": results,
         "errors": errors,
         "history_generated_at": cache.get("generated_at"),
         "leagues_with_complete_event_history": sum(
@@ -267,6 +298,6 @@ async def run_global_scan() -> dict:
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet.",
+        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
     }
     return LATEST_SCAN
