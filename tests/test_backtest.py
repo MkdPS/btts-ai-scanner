@@ -47,17 +47,20 @@ class BacktestSafetyTests(unittest.TestCase):
         }
         self.assertEqual(weighted_score(components, weights), 100.0)
 
-    def test_btts_selection_score_is_not_treated_as_probability(self):
+    def test_btts_brier_score_is_zero_for_perfect_extreme_predictions(self):
         result = btts_calibration([
             {"score": 100.0, "won": True},
             {"score": 0.0, "won": False},
+        ])
+        self.assertEqual(result["brier_score"], 0.0)
+
+    def test_btts_calibration_reports_sampled_probability_bins(self):
+        result = btts_calibration([
             {"score": 80.0, "won": True},
             {"score": 82.0, "won": False},
         ])
-        self.assertEqual(result["status"], "not_calibrated")
-        self.assertIsNone(result["brier_score"])
-        self.assertEqual(result["bins"], [])
-        self.assertIn("not a calibrated probability", result["reason"])
+        self.assertEqual(result["bins"][0]["sample"], 2)
+        self.assertEqual(result["bins"][0]["observed_percent"], 50.0)
 
     def test_event_samples_count_home_and_away_venues(self):
         matches = [
