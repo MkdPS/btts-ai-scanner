@@ -91,6 +91,56 @@ def _kickoff_fields(match: dict) -> dict:
     }
 
 
+def _data_quality(home: dict, away: dict, history: dict, cache_generated_at: Any) -> dict:
+    """Expose data coverage separately from prediction scores."""
+    home_n = int(home.get("matches") or 0)
+    away_n = int(away.get("matches") or 0)
+    home_venue_n = int((home.get("home") or {}).get("matches") or 0)
+    away_venue_n = int((away.get("away") or {}).get("matches") or 0)
+    sample = min(100.0, min(home_n, away_n) / 10 * 100)
+    venue = min(100.0, min(home_venue_n, away_venue_n) / 5 * 100)
+    try:
+        events = max(0.0, min(100.0, float(history.get("event_coverage_percent") or 0)))
+    except (TypeError, ValueError):
+        events = 0.0
+    age = None
+    freshness = 0.0
+    try:
+        stamp = datetime.fromisoformat(str(cache_generated_at).replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        age = max(0.0, (datetime.now(timezone.utc) - stamp).total_seconds() / 86400)
+        freshness = 100.0 if age <= 3 else 70.0 if age <= 7 else 30.0 if age <= 14 else 0.0
+    except (TypeError, ValueError):
+        pass
+    score = round(sample * .40 + venue * .25 + events * .25 + freshness * .10)
+    flags = []
+    if min(home_n, away_n) < 10:
+        flags.append("Échantillon saison inférieur à 10 matchs.")
+    if min(home_venue_n, away_venue_n) < 5:
+        flags.append("Moins de 5 matchs domicile/extérieur.")
+    if history.get("events_complete") is not True:
+        flags.append("Historique des événements incomplet.")
+    if age is None or age > 7:
+        flags.append("Cache historique absent, invalide ou âgé de plus de 7 jours.")
+    return {"score": score, "level": "high" if score >= 80 else "medium" if score >= 60 else "low",
+            "components": {"season_sample": round(sample), "venue_sample": round(venue),
+                           "event_coverage": round(events), "history_freshness": round(freshness)},
+            "history_age_days": round(age, 1) if age is not None else None,
+            "flags": flags, "used_to_change_prediction_score": False}
+
+
+def _form_conflicts(stats: dict) -> list[str]:
+    season, recent = stats.get("scored_rate"), stats.get("last5_form")
+    if season is None or recent is None:
+        return []
+    if season >= 65 and recent <= 35:
+        return ["Signal saison favorable mais forme récente faible."]
+    if season <= 35 and recent >= 65:
+        return ["Forme récente favorable mais historique de saison faible."]
+    return []
+
+
 def _is_live(status: str) -> bool:
     return status == "started" or any(
         token in status
@@ -234,6 +284,7 @@ async def run_global_scan() -> dict:
                 "event_history_complete": history.get("events_complete") is True,
                 "event_coverage_percent": history.get("event_coverage_percent"),
             },
+            "data_quality": _data_quality(home_history, away_history, history, cache.get("generated_at")),
             "scanners": {},
         }
 
@@ -290,6 +341,7 @@ async def run_global_scan() -> dict:
                         "selected": first_result["selected"],
                         "threshold": THRESHOLD,
                         "breakdown": first_result,
+                        "signal_conflicts": _form_conflicts(home_history.get("first_half", {})) + _form_conflicts(away_history.get("first_half", {})),
                     }
 
         late_goal_is_live_candidate = _is_live(status) and minute is not None and minute >= 75
@@ -316,6 +368,7 @@ async def run_global_scan() -> dict:
                         "threshold": THRESHOLD,
                         "method": "Season event history, venue split and last five matches; no xG.",
                         "breakdown": late_result,
+                        "signal_conflicts": _form_conflicts(home_history.get("late_goal", {})) + _form_conflicts(away_history.get("late_goal", {})),
                     }
 
         if item["scanners"]:
@@ -429,6 +482,7 @@ async def run_global_scan() -> dict:
         "provider_matches_returned_total": provider_matches_count,
         "matches_with_history": len(results),
         "matches_with_scores": len(results),
+        "data_quality_summary": {"high": sum(1 for item in results if item.get("data_quality", {}).get("level") == "high"), "medium": sum(1 for item in results if item.get("data_quality", {}).get("level") == "medium"), "low": sum(1 for item in results if item.get("data_quality", {}).get("level") == "low"), "average_score": round(sum(item.get("data_quality", {}).get("score", 0) for item in results) / len(results), 1) if results else None, "note": "Indice indépendant des notes de sélection; aucune pondération modifiée."},
         "selections_count": len(selections),
         "below_threshold_count": len(below_threshold),
         "scanner_summary": scanner_summary,
