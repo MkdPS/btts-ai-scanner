@@ -190,6 +190,9 @@ async def run_global_scan() -> dict:
     live_calls = 0
     live_matches_with_minute = 0
     live_matches_75_plus = 0
+    first_half_blocked_incomplete_history = 0
+    first_half_blocked_missing_stats = 0
+    first_half_evaluated_count = 0
     late_goal_blocked_incomplete_history = 0
     late_goal_blocked_missing_stats = 0
     late_goal_evaluated_count = 0
@@ -254,22 +257,29 @@ async def run_global_scan() -> dict:
             if minute >= 75:
                 live_matches_75_plus += 1
 
-        if history.get("events_complete") is True and (_is_upcoming(status) or (
+        first_half_candidate = _is_upcoming(status) or (
             _is_live(status) and status != "half_time" and minute is not None and minute <= 45
-        )):
-            first_inputs = first_half_inputs(home_history, away_history)
-            if first_inputs:
-                first_result = calculate_first_half_score(
-                    FirstHalfTeamStats(**first_inputs[0]),
-                    FirstHalfTeamStats(**first_inputs[1]),
-                )
-                item["scanners"]["First Half Goal"] = {
-                    "score": first_result["score"],
-                    "unit": "points_out_of_100",
-                    "selected": first_result["selected"],
-                    "threshold": THRESHOLD,
-                    "breakdown": first_result,
-                }
+        )
+        if first_half_candidate:
+            if history.get("events_complete") is not True:
+                first_half_blocked_incomplete_history += 1
+            else:
+                first_inputs = first_half_inputs(home_history, away_history)
+                if not first_inputs:
+                    first_half_blocked_missing_stats += 1
+                else:
+                    first_half_evaluated_count += 1
+                    first_result = calculate_first_half_score(
+                        FirstHalfTeamStats(**first_inputs[0]),
+                        FirstHalfTeamStats(**first_inputs[1]),
+                    )
+                    item["scanners"]["First Half Goal"] = {
+                        "score": first_result["score"],
+                        "unit": "points_out_of_100",
+                        "selected": first_result["selected"],
+                        "threshold": THRESHOLD,
+                        "breakdown": first_result,
+                    }
 
         late_goal_is_live_candidate = _is_live(status) and minute is not None and minute >= 75
         late_goal_is_pre_match_candidate = _is_upcoming(status)
@@ -331,14 +341,46 @@ async def run_global_scan() -> dict:
             "unit": "percent" if scanner_name == "BTTS" else "points_out_of_100",
         }
 
+    scanner_summary["First Half Goal"]["data_diagnostics"] = {
+        "eligible_matches": first_half_evaluated_count + first_half_blocked_incomplete_history + first_half_blocked_missing_stats,
+        "evaluated": first_half_evaluated_count,
+        "blocked_incomplete_event_history": first_half_blocked_incomplete_history,
+        "blocked_missing_historical_rates": first_half_blocked_missing_stats,
+    }
     scanner_summary["Late Goal"]["live_diagnostics"] = {
         "live_matches_seen": len(live_matches),
         "live_matches_with_minute": live_matches_with_minute,
         "live_matches_at_or_after_75": live_matches_75_plus,
         "blocked_incomplete_event_history": late_goal_blocked_incomplete_history,
         "blocked_missing_historical_rates": late_goal_blocked_missing_stats,
+        "pre_match_evaluated": sum(
+            1 for item in results
+            if item.get("scanners", {}).get("Late Goal", {}).get("prediction_type") == "pre_match"
+        ),
+        "live_evaluated": sum(
+            1 for item in results
+            if item.get("scanners", {}).get("Late Goal", {}).get("prediction_type") == "live_75_plus"
+        ),
         "evaluated": late_goal_evaluated_count,
     }
+    # Expose the strongest evaluated candidate without promoting it to a pick.
+    # This makes strict-threshold empty states explainable in the dashboard.
+    for scanner_name in ("First Half Goal", "Late Goal"):
+        candidates = [
+            item for item in results
+            if scanner_name in item.get("scanners", {})
+        ]
+        if candidates:
+            best = max(candidates, key=lambda item: item["scanners"][scanner_name].get("score", 0))
+            scanner_summary[scanner_name]["best_score"] = best["scanners"][scanner_name].get("score")
+            scanner_summary[scanner_name]["best_match"] = {
+                "league": best.get("league"),
+                "home_team": best.get("home_team"),
+                "away_team": best.get("away_team"),
+            }
+        else:
+            scanner_summary[scanner_name]["best_score"] = None
+            scanner_summary[scanner_name]["best_match"] = None
     if late_goal_evaluated_count == 0:
         if live_matches_75_plus == 0:
             scanner_summary["Late Goal"]["evaluation_note"] = (
