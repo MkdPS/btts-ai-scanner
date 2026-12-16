@@ -42,9 +42,10 @@ The workflow:
 - reads the current season for each league available to the API;
 - retrieves played match results and goal events;
 - calculates team season rates, home/away splits and recent form;
-- writes `data/history.json` to the main branch.
+- writes `data/history.json` and the compact `data/goal_events.json` cache to the main branch;
+- resumes event collection on the next daily run instead of downloading already cached match events again.
 
-It also runs daily at 02:17 UTC. The first run can take time and may use up to 11,000 event requests. The free PitchAPI plan currently allows 15,000 requests per day, so avoid running multiple full syncs on the same day.
+It also runs daily at 02:17 UTC. Each run can use up to 11,000 event requests, distributed across the leagues. If a league has more played matches than fit in that day's allowance, later daily runs fill the remaining event history. First Half Goal and Late Goal are deliberately withheld for that league until its season event history is complete; BTTS can use the full season score results earlier. The free PitchAPI plan currently allows 15,000 requests per day, so avoid repeated manual full syncs on the same day.
 
 ### 2. Global scanner
 
