@@ -3,11 +3,20 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.update_performance import (
-    _append_new_selections, _should_check_pending, _summary, _league_summary, outcome, score_pair,
+    _append_new_selections, _should_check_pending, _summary, _league_summary, _seed_legacy_audit, outcome, score_pair,
 )
 
 
 class PerformanceSettlementTests(unittest.TestCase):
+
+    def test_existing_ledger_rows_are_imported_once_into_audit_trail(self):
+        audit = []
+        rows = [{"match_id": "old-1", "scanner": "BTTS", "score": 77,
+                 "unit": "percent", "status": "pending", "selected_at": "2026-12-01"}]
+        _seed_legacy_audit(rows, audit)
+        _seed_legacy_audit(rows, audit)
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["event"], "legacy_selection_imported")
 
     def test_selection_is_recorded_in_append_only_audit_log(self):
         records, audit = [], []
