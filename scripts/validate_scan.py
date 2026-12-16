@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import math
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 
 ALLOWED = {"BTTS", "First Half Goal", "Late Goal"}
@@ -21,7 +21,7 @@ def validate(scan: dict) -> dict:
     timestamp = datetime.fromisoformat(str(generated).replace("Z", "+00:00"))
     if timestamp.tzinfo is None:
         raise ValueError("generated_at must include a timezone")
-    if timestamp > datetime.now(timezone.utc).replace(microsecond=0) + __import__("datetime").timedelta(minutes=5):
+    if timestamp > datetime.now(timezone.utc).replace(microsecond=0) + timedelta(minutes=5):
         raise ValueError("generated_at is implausibly in the future")
 
     selections = scan.get("selections", [])
