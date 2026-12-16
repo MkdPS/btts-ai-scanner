@@ -11,6 +11,12 @@ class BacktestSafetyTests(unittest.TestCase):
         ])
         self.assertEqual(flags, {"first_half": True, "late_goal": True})
 
+    def test_goal_flags_parse_stoppage_time_strings(self):
+        self.assertEqual(
+            goal_flags([{"event_type": "goal", "minute": "45+3"}]),
+            {"first_half": True, "late_goal": False},
+        )
+
     def test_empty_event_list_is_valid_no_goal_history(self):
         self.assertEqual(goal_flags([]), {"first_half": False, "late_goal": False})
 
