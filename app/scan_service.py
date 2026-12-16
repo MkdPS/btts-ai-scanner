@@ -68,12 +68,22 @@ def _live_clock(live_payload: Any, match: dict) -> tuple[int | None, int | None,
         found = re.search(r"\d+", str(value))
         return int(found.group(0)) if found else None
 
+    def parse_minute(value):
+        if isinstance(value, bool) or value is None:
+            return None, None
+        found = re.search(r"(\d{1,3})(?:\s*\+\s*(\d{1,2}))?", str(value).strip())
+        if not found:
+            return None, None
+        return int(found.group(1)), int(found.group(2)) if found.group(2) is not None else None
+
     minute = elapsed_added = added_total = None
     for container in containers:
         clock = container.get("clock")
         if isinstance(clock, dict):
             if minute is None:
-                minute = as_int(clock.get("minute", clock.get("elapsed_minute", clock.get("current_minute"))))
+                minute, parsed_added = parse_minute(clock.get("minute", clock.get("elapsed_minute", clock.get("current_minute"))))
+                if elapsed_added is None and parsed_added is not None:
+                    elapsed_added = parsed_added
             if elapsed_added is None:
                 elapsed_added = as_int(clock.get("added_minute", clock.get("stoppage_minute", clock.get("minute_added"))))
             if added_total is None:
@@ -90,8 +100,10 @@ def _live_clock(live_payload: Any, match: dict) -> tuple[int | None, int | None,
 
         if minute is None:
             for key in ("minute", "elapsed_minute", "current_minute"):
-                minute = as_int(container.get(key))
+                minute, parsed_added = parse_minute(container.get(key))
                 if minute is not None:
+                    if elapsed_added is None and parsed_added is not None:
+                        elapsed_added = parsed_added
                     break
         if elapsed_added is None:
             for key in ("added_minute", "stoppage_minute", "minute_added"):
