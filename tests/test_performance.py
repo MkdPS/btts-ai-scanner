@@ -57,6 +57,17 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(same_minute["status"], "lost")
         self.assertEqual(after_minute["status"], "won")
 
+    def test_live_late_goal_in_stoppage_time_after_90_is_counted(self):
+        entry = {"scanner": "Late Goal", "prediction_type": "live_75_plus", "minute": 90}
+        match = {"status": "finished", "score_home": 1, "score_away": 0}
+        result = outcome(
+            entry,
+            match,
+            [{"event_type": "goal", "minute": 90, "minute_added": 2}],
+        )
+        self.assertEqual(result["status"], "won")
+        self.assertEqual(result["goal_times"], [{"minute": 90, "minute_added": 2}])
+
     def test_missing_event_list_stays_unsettled(self):
         result = outcome(
             {"scanner": "Late Goal", "prediction_type": "pre_match"},
