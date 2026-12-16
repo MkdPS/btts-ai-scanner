@@ -78,33 +78,6 @@ def go_no_go(match: dict, scanner_name: str, threshold: float = 75.0) -> dict:
             "blockers":blockers,"warnings":list(dict.fromkeys(warnings)),
             "disclaimer":"Aide à la décision uniquement. GO ne signifie ni certitude ni garantie de résultat."}
 
-def simulate_trade(side: str, entry_odds: float, stake: float, exit_odds: float,
-                   commission_percent: float = 0.0) -> dict:
-    side = side.upper()
-    if side not in {"BACK", "LAY"}:
-        raise ValueError("side doit être BACK ou LAY")
-    values = [_num(v) for v in (entry_odds, stake, exit_odds, commission_percent)]
-    if any(v is None for v in values):
-        raise ValueError("Tous les paramètres doivent être numériques.")
-    entry, amount, exit_price, commission = values
-    if entry <= 1 or exit_price <= 1 or amount <= 0 or not 0 <= commission <= 100:
-        raise ValueError("Cotes > 1, mise positive et commission entre 0 et 100 requises.")
-    if side == "BACK":
-        hedge_stake = amount * entry / exit_price
-        green = hedge_stake - amount
-    else:
-        hedge_stake = amount * entry / exit_price
-        green = amount - hedge_stake
-    commission_amount = max(0.0, green) * commission / 100
-    net = green - commission_amount
-    return {"mode":"paper_only","side":side,"entry_odds":entry,"stake":amount,
-            "exit_odds":exit_price,"hedge_stake":round(hedge_stake,2),
-            "gross_greened_pnl":round(green,2),"commission_estimate":round(commission_amount,2),
-            "net_greened_pnl":round(net,2),"return_percent":round(net/amount*100,2),
-            "assumptions":["Les deux ordres sont entièrement exécutés aux prix indiqués.",
-                           "Hors délais, glissement, liquidité et règles particulières du marché."],
-            "warning":"Simulation théorique uniquement; aucun ordre réel n'est envoyé."}
-
 def build_trading_report(ledger: dict, scan: dict | None) -> dict:
     scan = scan if isinstance(scan, dict) else {}
     decisions = []
