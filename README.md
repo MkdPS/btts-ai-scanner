@@ -1,2 +1,76 @@
-# btts-ai-scanner
-Automatic AI football BTTS prediction scanner
+# Football AI Scanner
+
+Automated football screening API using PitchAPI match results and goal events.
+
+## Scanners
+
+- **BTTS** — simplified Poisson estimate in percent, based on season home/away goals scored and conceded.
+- **First Half Goal** — score out of 100 using the agreed 30/25/20/15/10 weighting.
+- **Late Goal** — score out of 100, evaluated for live matches from minute 75 onward, using the same agreed weighting.
+- Selection threshold: **75**.
+- xG and xAG are deliberately excluded.
+
+The score engines do not invent missing values. A scanner is omitted when the historical sample needed for it is unavailable.
+
+## Required secrets and environment variables
+
+### GitHub repository secrets
+
+In **Settings → Secrets and variables → Actions**, create:
+
+1. `PITCHAPI_API_KEY` — your PitchAPI key, used by the daily history synchronization.
+2. `SCAN_TRIGGER_TOKEN` — a long random secret used to authorize the scheduled call to Render.
+
+Do not put either secret in source files or commit them.
+
+### Render environment variables
+
+In the Render service **Environment**, set:
+
+- `PITCHAPI_API_KEY` — the same PitchAPI key.
+- `SCAN_TRIGGER_TOKEN` — exactly the same random value as the GitHub Actions secret.
+
+The `render.yaml` declares both as secret environment variables; the values must still be entered in Render.
+
+## Automation
+
+### 1. Initial and daily historical synchronization
+
+Open **GitHub → Actions → Daily historical data sync → Run workflow**.
+
+The workflow:
+- reads the current season for each league available to the API;
+- retrieves played match results and goal events;
+- calculates team season rates, home/away splits and recent form;
+- writes `data/history.json` to the main branch.
+
+It also runs daily at 02:17 UTC. The first run can take time and may use up to 14,000 event requests. The free PitchAPI plan currently allows 15,000 requests per day, so avoid running multiple full syncs on the same day.
+
+### 2. Global scanner
+
+The **Global football scanner** workflow calls Render every 30 minutes. It can also be started manually from GitHub Actions.
+
+The latest result is saved on the separate `scanner-results` branch, so it does not trigger a Render deployment every 30 minutes.
+
+### 3. Results
+
+- API status: `/health`
+- Latest scan JSON: `/api/scan/results`
+- Trigger endpoint (protected): `POST /api/scan/run`
+- Durable result file: `https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/latest_scan.json`
+
+The latest scan endpoint may briefly be empty before the first successful scheduled run. Render's free service can sleep between requests, so the first call after inactivity may take longer.
+
+## Local tests
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+## Important limitations
+
+- PitchAPI Free covers the current season and the previous season, all listed leagues, with a 15,000-request daily allowance. The history sync caps event retrieval at 14,000 requests to leave room for other calls.
+- If the provider quota is reached or some event requests fail, the cache records those gaps. First-half and late-goal rates use only matches for which event data was retrieved.
+- GitHub Actions scheduled starts are not guaranteed to execute at the exact minute.
+- The scanner is a statistical screening aid, not a guarantee of an outcome.
