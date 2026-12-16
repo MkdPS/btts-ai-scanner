@@ -24,6 +24,8 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
  <div class="stat"><small>Matchs contrôlés · 7 jours</small><strong id="checked">—</strong></div>
  <div class="stat"><small>Sélections retenues</small><strong id="selected">—</strong></div>
  <div class="stat"><small>BTTS retenus</small><strong id="btts">—</strong></div>
+ <div class="stat"><small>But 1ère mi-temps</small><strong id="firstHalf">—</strong></div>
+ <div class="stat"><small>Late Goal</small><strong id="late">—</strong></div>
  <div class="stat"><small>Dernière analyse</small><strong id="updated" style="font-size:15px;margin-top:12px">—</strong></div>
 </section>
 <div class="toolbar">
@@ -69,15 +71,33 @@ function render(){
   const fmt=value=>new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(value+"T00:00:00Z"));
   $("period").textContent="Période analysée : du "+fmt(from)+" au "+fmt(to)+". Les matchs sont évalués avec les historiques disponibles et les seuils minimums configurés.";
  }
- $("selected").textContent=selectionsFor(scan).length;
- $("btts").textContent=selectionsFor(scan).filter(x=>x.name==="BTTS").length;
+ const allSelections=selectionsFor(scan);
+ $("selected").textContent=allSelections.length;
+ $("btts").textContent=allSelections.filter(x=>x.name==="BTTS").length;
+ $("firstHalf").textContent=allSelections.filter(x=>x.name==="First Half Goal").length;
+ $("late").textContent=allSelections.filter(x=>x.name==="Late Goal").length;
  $("updated").textContent=scan.generated_at?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}).format(new Date(scan.generated_at)):"—";
  $("listTitle").textContent=filter==="ALL"?"Toutes les sélections":labels[filter];
  $("listCount").textContent=rows.length+" match"+(rows.length>1?"s":"");
  const root=$("cards");root.innerHTML="";
  if(!rows.length){
-  const msg=scan.status==="ok"?"Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.":"Le scan n'a pas encore produit de résultat.";
-  root.innerHTML='<div class="empty">'+msg+'</div>';
+  const summary=scan.scanner_summary||{};
+  let msg="Le scan n'a pas encore produit de résultat.";
+  if(scan.status==="ok"&&filter==="First Half Goal"){
+   const info=summary["First Half Goal"]||{};
+   const best=info.best_match;
+   const bestName=best?[best.home_team,best.away_team].filter(Boolean).join(" – "):"aucun match exploitable";
+   msg="Aucune sélection validée : seuil strict de 75/100 non atteint. "+(info.evaluated||0)+" matchs évalués. Meilleure note : "+(info.best_score==null?"indisponible":Number(info.best_score).toFixed(2)+"/100")+" ("+bestName+"). "+((info.data_diagnostics?.blocked_incomplete_event_history||0)+" matchs écartés car l'historique complet des événements n'est pas disponible.");
+  }else if(scan.status==="ok"&&filter==="Late Goal"){
+   const info=summary["Late Goal"]||{};
+   const diag=info.live_diagnostics||{};
+   const best=info.best_match;
+   const bestName=best?[best.home_team,best.away_team].filter(Boolean).join(" – "):"aucun match exploitable";
+   msg="Aucune sélection validée : seuil strict de 75/100 non atteint. "+(diag.pre_match_evaluated||0)+" matchs évalués avant match ; "+(diag.live_matches_at_or_after_75||0)+" match(s) en direct à partir de la 75e minute. Meilleure note : "+(info.best_score==null?"indisponible":Number(info.best_score).toFixed(2)+"/100")+" ("+bestName+"). Les matchs insuffisamment documentés sont écartés.";
+  }else if(scan.status==="ok"){
+   msg="Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.";
+  }
+  const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
  }else{
   for(const row of rows){
    const {item,name,result}=row;
