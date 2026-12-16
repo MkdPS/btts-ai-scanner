@@ -48,6 +48,10 @@ Aucun endpoint développeur public et documenté n'a été identifié. Les condi
 
 Décision : pas de scraping, de flux interne non documenté ni de service tiers qui republie des données extraites sans licence vérifiable.
 
+## Seuils de qualité des échantillons
+
+Pour le scanner BTTS, une rencontre n'est pas évaluée si l'une des deux équipes dispose de moins de 8 matchs de saison ou si l'échantillon domicile de l'équipe à domicile / extérieur de l'équipe visiteuse contient moins de 5 matchs. Ces seuils visent à éviter les pourcentages extrêmes issus de trop peu d'observations. Les exclusions sont comptabilisées dans les diagnostics du scan.
+
 ## Règles d'intégration
 
 1. Gratuité vérifiée avant tout ajout; aucun abonnement payant ne doit être activé automatiquement.
