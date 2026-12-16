@@ -12,7 +12,7 @@ from typing import Any
 from .engine import btts_probability
 from .first_half_engine import FirstHalfTeamStats, calculate_first_half_score
 from .late_goal_engine import TeamStats, calculate_late_goal_score
-from .historical_stats import btts_inputs, first_half_inputs, late_goal_inputs
+from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_inputs, late_goal_inputs
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
 
 
@@ -191,6 +191,7 @@ async def run_global_scan() -> dict:
     live_matches_with_minute = 0
     live_matches_75_plus = 0
     btts_blocked_insufficient_sample = 0
+    btts_blocked_missing_stats = 0
     first_half_blocked_incomplete_history = 0
     first_half_blocked_missing_stats = 0
     first_half_evaluated_count = 0
@@ -233,7 +234,10 @@ async def run_global_scan() -> dict:
 
         if _is_upcoming(status):
             if not btts:
-                btts_blocked_insufficient_sample += 1
+                if not btts_sample_size_ok(home_history, away_history):
+                    btts_blocked_insufficient_sample += 1
+                else:
+                    btts_blocked_missing_stats += 1
             else:
                 probability = btts_probability(**btts)
                 item["scanners"]["BTTS"] = {
@@ -345,6 +349,7 @@ async def run_global_scan() -> dict:
 
     scanner_summary["BTTS"]["data_diagnostics"] = {
         "blocked_insufficient_sample": btts_blocked_insufficient_sample,
+        "blocked_missing_historical_stats": btts_blocked_missing_stats,
         "minimum_team_matches": 8,
         "minimum_home_or_away_venue_matches": 5,
     }
