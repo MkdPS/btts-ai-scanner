@@ -1,6 +1,10 @@
 import unittest
 
-from scripts.update_performance import outcome, score_pair
+from datetime import datetime, timezone
+
+from scripts.update_performance import (
+    _append_new_selections, _should_check_pending, _summary, outcome, score_pair,
+)
 
 
 class PerformanceSettlementTests(unittest.TestCase):
@@ -75,6 +79,31 @@ class PerformanceSettlementTests(unittest.TestCase):
             {"data": {"events_unavailable": True}},
         )
         self.assertIsNone(result)
+
+
+    def test_missing_match_id_is_not_added_to_ledger(self):
+        records = []
+        _append_new_selections({
+            "selections": [{
+                "scanners": {"BTTS": {"selected": True, "score": 80}}
+            }]
+        }, records)
+        self.assertEqual(records, [])
+
+    def test_future_fixture_is_not_polled(self):
+        entry = {"kickoff_datetime_utc": "2026-12-17T20:00:00+00:00"}
+        now = datetime(2026, 12, 17, 18, 0, tzinfo=timezone.utc)
+        self.assertFalse(_should_check_pending(entry, now))
+
+    def test_roi_requires_odds_for_every_decided_pick(self):
+        records = [
+            {"scanner": "BTTS", "status": "won", "decimal_odds": 2.0},
+            {"scanner": "BTTS", "status": "lost", "decimal_odds": None},
+        ]
+        summary = _summary(records)["BTTS"]
+        self.assertIsNone(summary["roi_percent"])
+        self.assertEqual(summary["roi_status"], "missing_odds")
+        self.assertEqual(summary["success_rate"], 50.0)
 
     def test_unfinished_match_stays_pending(self):
         result = outcome(
