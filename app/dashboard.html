@@ -19,7 +19,7 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
  <div class="brand"><div class="logo">⚽</div><div><div class="eyebrow">GLOBAL FOOTBALL</div><div class="title">AI SCANNER</div><div class="sub">Sélections automatiques · Tous championnats disponibles dans l'historique</div></div></div>
  <div class="status" id="status"><span class="dot"></span>Connexion au scanner</div>
 </header>
-<section class="hero"><h2>Prévisions mondiales sur 7 jours</h2><p id="period">Analyse des matchs d'aujourd'hui et des six prochains jours. Seuls les matchs atteignant le seuil défini sont affichés. BTTS est exprimé en pourcentage ; les deux autres scanners sont notés sur 100.</p></section>
+<section class="hero"><h2>Prévisions mondiales sur 7 jours</h2><p id="period">Analyse des matchs d'aujourd'hui et des six prochains jours. Seuls les matchs atteignant le seuil défini sont affichés. BTTS est une estimation Poisson en pourcentage (non encore calibrée) ; les deux autres scanners sont notés sur 100.</p></section>
 <section class="stats">
  <div class="stat"><small>Matchs contrôlés · 7 jours</small><strong id="checked">—</strong></div>
  <div class="stat"><small>Sélections retenues</small><strong id="selected">—</strong></div>
@@ -78,10 +78,10 @@ function selectionsFor(data){
 }
 
 function renderPerformance(){
- const root=$("perfgrid"); if(!performanceData){root.innerHTML='<div class="empty">Historique de performance pas encore disponible.</div>';return;}
+ const root=$("perfgrid"); if(!performanceData){root.textContent="";root.appendChild(node("div","empty","Historique de performance pas encore disponible."));return;}
  const now=Date.now(),days=performancePeriod==="all"?null:Number(performancePeriod);
  const names=["BTTS","First Half Goal","Late Goal"],titles={"BTTS":"BTTS","First Half Goal":"But 1ère mi-temps","Late Goal":"Late Goal"};
- root.innerHTML="";
+ root.textContent="";
  for(const name of names){
   const rows=(performanceData.selections||[]).filter(x=>{if(x.scanner!==name)return false;if(!days)return true;const stamp=Date.parse(x.selected_at||"");return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;});
   const won=rows.filter(x=>x.status==="won").length,lost=rows.filter(x=>x.status==="lost").length,pending=rows.filter(x=>x.status==="pending").length;
@@ -91,7 +91,7 @@ function renderPerformance(){
   const value=document.createElement("div");value.className="rate";value.textContent=rate===null?"—":rate.toFixed(1)+"%";card.appendChild(value);
   const meta=document.createElement("div");meta.className="perfmeta";meta.textContent=won+" gagnés · "+lost+" perdus · "+pending+" en attente";card.appendChild(meta);
   const bar=document.createElement("div");bar.className="perfbar";const fill=document.createElement("span");fill.style.width=(rate||0)+"%";bar.appendChild(fill);card.appendChild(bar);
-  const foot=document.createElement("div");foot.className="perfmeta";foot.textContent=decided+" matchs terminés pris en compte";card.appendChild(foot);
+  const foot=document.createElement("div");foot.className="perfmeta";foot.textContent=decided+" matchs terminés pris en compte";card.appendChild(foot);\n  if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
   root.appendChild(card);
  }
  $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
