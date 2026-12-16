@@ -1,0 +1,52 @@
+import unittest
+
+from app.data_normalizer import normalize_stats, normalize_advanced, normalize_events
+from app.historical_stats import build_team_history, first_half_inputs, late_goal_inputs
+
+
+class NormalizerTests(unittest.TestCase):
+    def test_stats_accepts_period_dictionary_and_excludes_xg(self):
+        payload = {"data": {"periods": {
+            "All": {"groups": [{"group_name": "Shots", "items": [
+                {"key": "shots", "title": "Shots", "home": "10", "away": "8"},
+                {"key": "xg", "title": "Expected Goals", "home": "1.2", "away": "0.8"},
+            ]}]},
+            "FirstHalf": {"groups": []},
+        }}}
+        result = normalize_stats(payload)
+        self.assertIn("All", result["periods"])
+        self.assertIn("shots", result["periods"]["All"]["Shots"])
+        self.assertNotIn("xg", result["periods"]["All"]["Shots"])
+        self.assertFalse(result["xg_used"])
+
+    def test_advanced_whitelist_drops_xg_metrics(self):
+        result = normalize_advanced({"data": {"teams": [
+            {"team_id": "t_home", "side": "home", "actions": 12,
+             "territory": {"box_entries": 5, "xg": 1.7}}
+        ]}})
+        self.assertEqual(result["teams"][0]["team"]["id"], "t_home")
+        self.assertIn("box_entries", result["teams"][0]["metrics"])
+        self.assertNotIn("xg", result["teams"][0]["metrics"])
+
+    def test_events_and_history(self):
+        matches = [
+            {"id": "m1", "date": "2026-01-01", "home_team": {"id": "h", "name": "Home"},
+             "away_team": {"id": "a", "name": "Away"}, "score_home": 2, "score_away": 1},
+            {"id": "m2", "date": "2026-01-08", "home_team": {"id": "a", "name": "Away"},
+             "away_team": {"id": "h", "name": "Home"}, "score_home": 0, "score_away": 0},
+        ]
+        events = {
+            "m1": [{"event_type": "goal", "minute": 20, "team_id": "h"},
+                   {"event_type": "goal", "minute": 78, "team_id": "a"}],
+            "m2": [],
+        }
+        result = build_team_history(matches, events)
+        self.assertEqual(result["teams"]["h"]["matches"], 2)
+        self.assertEqual(result["teams"]["h"]["late_goal"]["scored_rate"], 0.0)
+        self.assertEqual(result["teams"]["a"]["late_goal"]["scored_rate"], 50.0)
+        self.assertIsNotNone(first_half_inputs(result["teams"]["h"], result["teams"]["a"]))
+        self.assertIsNotNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
