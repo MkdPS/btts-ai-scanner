@@ -1,0 +1,203 @@
+"""Build the daily historical cache from PitchAPI (scores + goal events only)."""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from app.historical_stats import build_team_history
+
+
+BASE_URL = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev").rstrip("/")
+API_KEY = os.getenv("PITCHAPI_API_KEY", "")
+MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "14000"))
+CONCURRENCY = int(os.getenv("PITCHAPI_CONCURRENCY", "8"))
+OUTPUT = Path("data/history.json")
+
+
+class APIError(RuntimeError):
+    pass
+
+
+def unwrap(payload: Any) -> Any:
+    if isinstance(payload, dict) and isinstance(payload.get("data"), (dict, list)):
+        return payload["data"]
+    return payload
+
+
+def collection(payload: Any, keys: tuple[str, ...]) -> list[dict]:
+    data = unwrap(payload)
+    if isinstance(data, list):
+        return [item for item in data if isinstance(item, dict)]
+    if isinstance(data, dict):
+        for key in keys:
+            value = data.get(key)
+            if isinstance(value, list):
+                return [item for item in value if isinstance(item, dict)]
+    return []
+
+
+def season_value(league: dict) -> str | None:
+    for key in ("current_season", "season", "season_name", "currentSeason"):
+        value = league.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+        if isinstance(value, dict):
+            candidate = value.get("name") or value.get("label") or value.get("season")
+            if candidate:
+                return str(candidate)
+    seasons = league.get("seasons")
+    if isinstance(seasons, list):
+        for season in seasons:
+            if isinstance(season, dict) and (
+                season.get("is_current") is True
+                or season.get("current") is True
+                or season.get("isCurrent") is True
+            ):
+                candidate = season.get("name") or season.get("label") or season.get("season")
+                if candidate:
+                    return str(candidate)
+        for season in seasons:
+            if isinstance(season, dict):
+                candidate = season.get("name") or season.get("label") or season.get("season")
+                if candidate:
+                    return str(candidate)
+            elif isinstance(season, str):
+                return season
+    return None
+
+
+def extract_events(payload: Any) -> list[dict]:
+    data = unwrap(payload)
+    if isinstance(data, dict):
+        events = data.get("events")
+        if isinstance(events, list):
+            return [event for event in events if isinstance(event, dict)]
+    return []
+
+
+async def get_json(client: httpx.AsyncClient, endpoint: str, semaphore: asyncio.Semaphore):
+    url = f"{BASE_URL}/v1/{endpoint.lstrip('/')}"
+    async with semaphore:
+        for attempt in range(4):
+            try:
+                response = await client.get(url, headers={"X-API-KEY": API_KEY, "Accept": "application/json"})
+                if response.status_code == 429 or response.status_code >= 500:
+                    delay = int(response.headers.get("Retry-After", "3"))
+                    if attempt < 3:
+                        await asyncio.sleep(min(max(delay, 1), 30))
+                        continue
+                if response.status_code >= 400:
+                    raise APIError(f"HTTP {response.status_code} {endpoint}: {response.text[:400]}")
+                return response.json()
+            except (httpx.TimeoutException, httpx.TransportError):
+                if attempt == 3:
+                    raise
+                await asyncio.sleep(2 ** attempt)
+    raise APIError(f"Could not fetch {endpoint}")
+
+
+async def main():
+    if not API_KEY:
+        raise SystemExit("PITCHAPI_API_KEY is missing from the environment.")
+
+    semaphore = asyncio.Semaphore(CONCURRENCY)
+    limits = httpx.Limits(max_connections=CONCURRENCY * 2, max_keepalive_connections=CONCURRENCY)
+    timeout = httpx.Timeout(45.0)
+    async with httpx.AsyncClient(timeout=timeout, limits=limits) as client:
+        leagues_payload = await get_json(client, "/leagues", semaphore)
+        leagues = collection(leagues_payload, ("leagues", "items", "results"))
+        print(f"Leagues returned: {len(leagues)}")
+
+        league_cache = {}
+        errors = []
+        event_requests_used = 0
+
+        for index, league in enumerate(leagues, start=1):
+            league_id = league.get("id")
+            if not league_id:
+                continue
+            try:
+                details_payload = await get_json(client, f"/leagues/{league_id}", semaphore)
+                details = unwrap(details_payload)
+                if isinstance(details, dict) and isinstance(details.get("league"), dict):
+                    details = details["league"]
+                merged = {**league, **(details if isinstance(details, dict) else {})}
+                season = season_value(merged)
+                if not season:
+                    errors.append({"league_id": league_id, "error": "current season could not be resolved"})
+                    continue
+
+                matches_payload = await get_json(
+                    client,
+                    f"/leagues/{league_id}/matches?season={httpx.QueryParams({'season': season})['season']}&status=played",
+                    semaphore,
+                )
+                matches = collection(matches_payload, ("matches", "items", "results"))
+                matches = [
+                    match for match in matches
+                    if match.get("id") and match.get("score_home") is not None and match.get("score_away") is not None
+                ]
+                matches.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+
+                remaining = max(0, MAX_EVENT_REQUESTS - event_requests_used)
+                selected = matches[:remaining]
+                event_requests_used += len(selected)
+                events_by_match = {}
+
+                async def fetch_events(match):
+                    match_id = str(match["id"])
+                    try:
+                        result = await get_json(client, f"/matches/{match_id}/events", semaphore)
+                        return match_id, extract_events(result), None
+                    except Exception as exc:
+                        return match_id, None, str(exc)
+
+                event_results = await asyncio.gather(*(fetch_events(match) for match in selected))
+                for match_id, events, error in event_results:
+                    if error is None:
+                        events_by_match[match_id] = events
+                    else:
+                        errors.append({"match_id": match_id, "error": error})
+
+                stats = build_team_history(matches, events_by_match)
+                league_cache[str(league_id)] = {
+                    "league_id": str(league_id),
+                    "league_name": merged.get("name"),
+                    "country": merged.get("country"),
+                    "season": season,
+                    **stats,
+                }
+                print(
+                    f"[{index}/{len(leagues)}] {merged.get('name', league_id)} "
+                    f"{season}: {len(matches)} matches, {len(stats['teams'])} teams, "
+                    f"{len(events_by_match)} event histories"
+                )
+            except Exception as exc:
+                errors.append({"league_id": league_id, "error": str(exc)})
+                print(f"ERROR {league_id}: {exc}")
+
+        output = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "source": "PitchAPI",
+            "xg_used": False,
+            "event_requests_used": event_requests_used,
+            "event_request_cap": MAX_EVENT_REQUESTS,
+            "leagues_count": len(league_cache),
+            "errors_count": len(errors),
+            "errors": errors[:500],
+            "leagues": league_cache,
+        }
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"History cache written to {OUTPUT} ({OUTPUT.stat().st_size} bytes)")
+        print(f"Event requests: {event_requests_used}; leagues cached: {len(league_cache)}; errors: {len(errors)}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
