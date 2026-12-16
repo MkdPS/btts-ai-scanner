@@ -108,6 +108,7 @@ def main():
     reports = {name: empty_market() for name in ("BTTS", "First Half Goal", "Late Goal")}
     skipped = Counter()
     predictions = []
+    evaluations = defaultdict(list)
     for group_matches in groups.values():
         prior = []
         for kickoff, target in group_matches:
@@ -135,9 +136,10 @@ def main():
                     if inputs:
                         score = btts_probability(**inputs)
                         reports["BTTS"]["evaluated"] += 1
+                        won = int(target["score_home"]) > 0 and int(target["score_away"]) > 0
+                        evaluations["BTTS"].append({"score": score, "won": won})
                         if score >= THRESHOLD:
                             reports["BTTS"]["selected"] += 1
-                            won = int(target["score_home"]) > 0 and int(target["score_away"]) > 0
                             reports["BTTS"]["won" if won else "lost"] += 1
                             predictions.append({
                                 "match_id": target_id, "league": target.get("league_name"),
@@ -177,6 +179,7 @@ def main():
                                 )
                                 won = flags["late_goal"]
                             reports[scanner]["evaluated"] += 1
+                            evaluations[scanner].append({"score": result["score"], "won": won})
                             if result["score"] >= THRESHOLD:
                                 reports[scanner]["selected"] += 1
                                 reports[scanner]["won" if won else "lost"] += 1
@@ -191,6 +194,22 @@ def main():
             else:
                 skipped["fewer_than_8_prior_matches_in_league"] += 1
             prior.append(target)
+
+    threshold_analysis = {}
+    for scanner, rows in evaluations.items():
+        threshold_analysis[scanner] = {}
+        for candidate_threshold in (75, 80, 85, 90):
+            selected_rows = [row for row in rows if row["score"] >= candidate_threshold]
+            won = sum(bool(row["won"]) for row in selected_rows)
+            lost = len(selected_rows) - won
+            decided = won + lost
+            threshold_analysis[scanner][str(candidate_threshold)] = {
+                "selected": decided,
+                "won": won,
+                "lost": lost,
+                "success_rate": round(100 * won / decided, 2) if decided else None,
+                "minimum_sample_met": decided >= 30,
+            }
 
     for summary in reports.values():
         decided = summary["won"] + summary["lost"]
@@ -208,6 +227,7 @@ def main():
         "matches_in_archive_window": len(matches),
         "leagues_tested": len(groups),
         "markets": reports,
+        "threshold_analysis": threshold_analysis,
         "skipped_reasons": dict(skipped),
         "predictions": predictions,
         "limitations": [
