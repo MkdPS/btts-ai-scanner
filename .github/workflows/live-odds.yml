@@ -1,0 +1,42 @@
+name: Automatic live BTTS odds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Free API-Football plan: 100 requests/day; this cadence uses about 72/day.
+    - cron: "*/20 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: automatic-live-btts-odds
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout performance ledger
+        uses: actions/checkout@v4
+        with:
+          ref: scanner-results
+      - name: Install dependency
+        run: python -m pip install httpx
+      - name: Capture automatic in-play BTTS odds
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PERFORMANCE_FILE: performance.json
+        run: python scripts/capture_live_odds.py
+      - name: Commit snapshots and market cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add performance.json api_football_market.json
+          if git diff --cached --quiet; then
+            echo "No matching BTTS live odds snapshot to record."
+          else
+            git commit -m "Capture automatic BTTS live odds"
+            git push origin scanner-results
+          fi
