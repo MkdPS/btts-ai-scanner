@@ -67,7 +67,9 @@ def _goal_events(events: list) -> list:
 def _minute(event: dict) -> int | None:
     value = event.get("minute")
     try:
-        return int(value)
+        import re
+        match = re.search(r"\\d+", str(value))
+        return int(match.group(0)) if match else None
     except (TypeError, ValueError):
         return None
 
