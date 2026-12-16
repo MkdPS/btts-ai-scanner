@@ -190,6 +190,7 @@ async def run_global_scan() -> dict:
     live_calls = 0
     live_matches_with_minute = 0
     live_matches_75_plus = 0
+    btts_blocked_insufficient_sample = 0
     first_half_blocked_incomplete_history = 0
     first_half_blocked_missing_stats = 0
     first_half_evaluated_count = 0
@@ -231,8 +232,9 @@ async def run_global_scan() -> dict:
         }
 
         if _is_upcoming(status):
-            btts = btts_inputs(home_history, away_history, history.get("league_average_goals_per_team_match"))
-            if btts:
+            if not btts:
+                btts_blocked_insufficient_sample += 1
+            else:
                 probability = btts_probability(**btts)
                 item["scanners"]["BTTS"] = {
                     "score": probability,
@@ -341,6 +343,11 @@ async def run_global_scan() -> dict:
             "unit": "percent" if scanner_name == "BTTS" else "points_out_of_100",
         }
 
+    scanner_summary["BTTS"]["data_diagnostics"] = {
+        "blocked_insufficient_sample": btts_blocked_insufficient_sample,
+        "minimum_team_matches": 8,
+        "minimum_home_or_away_venue_matches": 5,
+    }
     scanner_summary["First Half Goal"]["data_diagnostics"] = {
         "eligible_matches": first_half_evaluated_count + first_half_blocked_incomplete_history + first_half_blocked_missing_stats,
         "evaluated": first_half_evaluated_count,
