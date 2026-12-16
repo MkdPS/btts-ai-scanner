@@ -134,7 +134,12 @@ function renderBacktest(){
   root.appendChild(card);
  }
  $("backtestUpdated").textContent=backtestData.generated_at?"Rapport du "+new Date(backtestData.generated_at).toLocaleString("fr-FR"):"Rapport disponible";
- $("backtestnote").textContent="Fenêtre : "+(backtestData.matches_in_archive_window||0)+" matchs · "+(backtestData.leagues_tested||0)+" championnats. "+(backtestData.method||"Walk-forward chronologique.")+" ROI non calculé : cotes historiques absentes. Late Goal en direct exclu faute d'archives de snapshots live.";
+ const weightInfo=backtestData.weight_sensitivity||{};
+ const weightCoverage=Object.entries(weightInfo).map(([market,profiles])=>{
+  const enough=Object.values(profiles||{}).filter(x=>x.minimum_sample_met).length;
+  return market+": "+(enough?"profils comparables avec au moins 30 sélections":"échantillon insuffisant pour conclure");
+ }).join(" · ");
+ $("backtestnote").textContent="Fenêtre : "+(backtestData.matches_in_archive_window||0)+" matchs · "+(backtestData.leagues_tested||0)+" championnats. "+(backtestData.method||"Walk-forward chronologique.")+" ROI non calculé : cotes historiques absentes. Late Goal en direct exclu faute d'archives de snapshots live. Pondérations : "+(weightCoverage||"en attente de données")+". Aucun réglage automatique : validation indépendante nécessaire.";
 }
 async function loadBacktest(){
  try{
