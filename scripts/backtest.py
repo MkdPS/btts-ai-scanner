@@ -63,6 +63,28 @@ def goal_flags(events):
     return {"first_half": first_half, "late_goal": late}
 
 
+def raw_components(pair, first_half):
+    if first_half:
+        scored_key, conceded_key = "first_half_scored", "first_half_conceded"
+    else:
+        scored_key, conceded_key = "late_scored", "late_conceded"
+    home, away = pair
+    return {
+        "frequency": (home[scored_key] + away[scored_key]) / 2,
+        "conceded": (home[conceded_key] + away[conceded_key]) / 2,
+        "home_away": (
+            home["home_away_scored"] + home["home_away_conceded"]
+            + away["home_away_scored"] + away["home_away_conceded"]
+        ) / 4,
+        "form": (home["last5_form"] + away["last5_form"]) / 2,
+        "dynamics": (home["attack_defense"] + away["attack_defense"]) / 2,
+    }
+
+
+def weighted_score(components, weights):
+    return round(sum(components[key] * weights[key] for key in weights), 2)
+
+
 def event_sample_counts(matches, events_by_match, team_id):
     total = home = away = 0
     for match in matches:
@@ -179,7 +201,10 @@ def main():
                                 )
                                 won = flags["late_goal"]
                             reports[scanner]["evaluated"] += 1
-                            evaluations[scanner].append({"score": result["score"], "won": won})
+                            evaluations[scanner].append({
+                                "score": result["score"], "won": won,
+                                "components": raw_components(pair, scanner == "First Half Goal"),
+                            })
                             if result["score"] >= THRESHOLD:
                                 reports[scanner]["selected"] += 1
                                 reports[scanner]["won" if won else "lost"] += 1
@@ -211,6 +236,47 @@ def main():
                 "minimum_sample_met": decided >= 30,
             }
 
+    weight_profiles = {
+        "baseline_30_25_20_15_10": {
+            "frequency": 0.30, "conceded": 0.25, "home_away": 0.20,
+            "form": 0.15, "dynamics": 0.10,
+        },
+        "frequency_35_25_20_10_10": {
+            "frequency": 0.35, "conceded": 0.25, "home_away": 0.20,
+            "form": 0.10, "dynamics": 0.10,
+        },
+        "conceded_30_30_20_10_10": {
+            "frequency": 0.30, "conceded": 0.30, "home_away": 0.20,
+            "form": 0.10, "dynamics": 0.10,
+        },
+        "form_25_25_20_20_10": {
+            "frequency": 0.25, "conceded": 0.25, "home_away": 0.20,
+            "form": 0.20, "dynamics": 0.10,
+        },
+        "venue_25_25_25_15_10": {
+            "frequency": 0.25, "conceded": 0.25, "home_away": 0.25,
+            "form": 0.15, "dynamics": 0.10,
+        },
+    }
+    weight_sensitivity = {}
+    for scanner in ("First Half Goal", "Late Goal"):
+        weight_sensitivity[scanner] = {}
+        for profile_name, weights in weight_profiles.items():
+            selected_rows = [
+                row for row in evaluations.get(scanner, [])
+                if weighted_score(row["components"], weights) >= THRESHOLD
+            ]
+            won = sum(bool(row["won"]) for row in selected_rows)
+            decided = len(selected_rows)
+            weight_sensitivity[scanner][profile_name] = {
+                "selected": decided,
+                "won": won,
+                "lost": decided - won,
+                "success_rate": round(100 * won / decided, 2) if decided else None,
+                "minimum_sample_met": decided >= 30,
+                "weights_percent": {key: int(value * 100) for key, value in weights.items()},
+            }
+
     for summary in reports.values():
         decided = summary["won"] + summary["lost"]
         summary["success_rate"] = round(100 * summary["won"] / decided, 2) if decided else None
@@ -228,6 +294,7 @@ def main():
         "leagues_tested": len(groups),
         "markets": reports,
         "threshold_analysis": threshold_analysis,
+        "weight_sensitivity": weight_sensitivity,
         "skipped_reasons": dict(skipped),
         "predictions": predictions,
         "limitations": [
