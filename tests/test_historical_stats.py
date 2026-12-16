@@ -59,6 +59,28 @@ class NormalizerTests(unittest.TestCase):
         self.assertIn("box_entries", result["teams"][0]["metrics"])
         self.assertNotIn("xg", result["teams"][0]["metrics"])
 
+
+    def test_malformed_event_payload_is_unavailable_not_zero_goals(self):
+        matches = [{
+            "id": "m1", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }]
+        result = build_team_history(matches, {"m1": {}})
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
+
+    def test_numeric_event_team_ids_match_normalized_team_ids(self):
+        matches = [{
+            "id": "m1", "date": "2026-01-01",
+            "home_team": {"id": 10}, "away_team": {"id": 20},
+            "score_home": 1, "score_away": 0,
+        }]
+        events = {"m1": [{"event_type": "GOAL", "minute": 80, "team_id": 10}]}
+        result = build_team_history(matches, events)
+        self.assertEqual(result["teams"]["10"]["late_goal"]["scored_rate"], 100.0)
+        self.assertEqual(result["teams"]["20"]["late_goal"]["conceded_rate"], 100.0)
+
     def test_events_and_history(self):
         matches = [
             {"id": "m1", "date": "2026-01-01", "home_team": {"id": "h", "name": "Home"},
