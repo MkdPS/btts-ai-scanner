@@ -320,12 +320,25 @@ def late_goal_inputs(home: dict, away: dict) -> tuple[dict, dict] | None:
 
 
 
+BTTS_MIN_TEAM_MATCHES = 8
+BTTS_MIN_VENUE_MATCHES = 5
+
+
 def btts_inputs(home: dict, away: dict, league_average: float | None) -> dict | None:
-    """Return Poisson-model inputs using goals only (never xG)."""
+    """Return Poisson-model inputs only when season and venue samples are adequate."""
     if league_average is None or league_average <= 0:
         return None
     home_venue = home.get("home", {})
     away_venue = away.get("away", {})
+    # Small samples can produce extreme-looking probabilities that are not
+    # supported by enough observations. Fail closed rather than extrapolate.
+    if (
+        int(home.get("matches") or 0) < BTTS_MIN_TEAM_MATCHES
+        or int(away.get("matches") or 0) < BTTS_MIN_TEAM_MATCHES
+        or int(home_venue.get("matches") or 0) < BTTS_MIN_VENUE_MATCHES
+        or int(away_venue.get("matches") or 0) < BTTS_MIN_VENUE_MATCHES
+    ):
+        return None
     values = (
         home_venue.get("goals_scored_per_match"),
         home_venue.get("goals_conceded_per_match"),
