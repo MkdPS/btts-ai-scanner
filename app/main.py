@@ -589,3 +589,25 @@ async def scan_backtest():
 @app.get("/api/scan/history/status")
 async def scan_history_status():
     return history_status()
+
+
+
+@app.get("/api/scan/intelligence")
+async def scan_intelligence():
+    """Evidence-led quality report; never alters scanner scores or selections."""
+    import httpx
+    from .quality_intelligence import build_intelligence_report
+
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/performance.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url, headers={"Cache-Control": "no-cache"})
+            if response.status_code == 404:
+                ledger = {"selections": []}
+            else:
+                response.raise_for_status()
+                ledger = response.json()
+        latest = await get_latest_scan()
+        return build_intelligence_report(ledger, latest)
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="Rapport d'intelligence temporairement indisponible.")
