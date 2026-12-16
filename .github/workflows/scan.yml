@@ -7,7 +7,12 @@ on:
       - "app/scan_service.py"
       - "app/dashboard.html"
       - "app/main.py"
+      - "app/engine.py"
+      - "app/first_half_engine.py"
+      - "app/late_goal_engine.py"
+      - "app/historical_stats.py"
       - "scripts/update_performance.py"
+      - "tests/**"
       - ".github/workflows/scan.yml"
   workflow_dispatch:
   schedule:
@@ -27,6 +32,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Install dependencies and run regression tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
       - name: Allow Render deployment to finish
         if: github.event_name == 'push'
         run: sleep 90
@@ -46,6 +56,28 @@ jobs:
             -H "X-SCAN-TOKEN: $SCAN_TRIGGER_TOKEN" \
             "$RENDER_SCANNER_URL/api/scan/run" \
             --output latest_scan.json
+      - name: Validate scan output and selection thresholds
+        run: |
+          python - <<'PY'
+          import json
+          with open("latest_scan.json", encoding="utf-8") as file:
+              scan = json.load(file)
+          if not isinstance(scan, dict):
+              raise SystemExit("Scanner response is not a JSON object")
+          if scan.get("status") not in {"ok", "history_missing"}:
+              raise SystemExit(f"Unexpected scanner status: {scan.get('status')}")
+          for match in scan.get("selections", []):
+              for scanner, result in (match.get("scanners") or {}).items():
+                  if result.get("selected") is not True:
+                      raise SystemExit(f"Unselected result included: {scanner}")
+                  if float(result.get("score", 0)) < 75:
+                      raise SystemExit(f"Below-threshold selection included: {scanner}")
+          print(
+              f"Validated status={scan.get('status')}; "
+              f"matches={scan.get('matches_checked', 0)}; "
+              f"selections={scan.get('selections_count', 0)}"
+          )
+          PY
       - name: Publish latest scan to scanner-results branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
