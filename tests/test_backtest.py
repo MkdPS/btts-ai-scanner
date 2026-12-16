@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.backtest import event_sample_counts, goal_flags, parse_date, raw_components, weighted_score
+from scripts.backtest import event_sample_counts, goal_flags, parse_date, raw_components, weighted_score, btts_calibration
 
 
 class BacktestSafetyTests(unittest.TestCase):
@@ -40,6 +40,21 @@ class BacktestSafetyTests(unittest.TestCase):
             "form": 0.15, "dynamics": 0.10,
         }
         self.assertEqual(weighted_score(components, weights), 100.0)
+
+    def test_btts_brier_score_is_zero_for_perfect_extreme_predictions(self):
+        result = btts_calibration([
+            {"score": 100.0, "won": True},
+            {"score": 0.0, "won": False},
+        ])
+        self.assertEqual(result["brier_score"], 0.0)
+
+    def test_btts_calibration_reports_sampled_probability_bins(self):
+        result = btts_calibration([
+            {"score": 80.0, "won": True},
+            {"score": 82.0, "won": False},
+        ])
+        self.assertEqual(result["bins"][0]["sample"], 2)
+        self.assertEqual(result["bins"][0]["observed_percent"], 50.0)
 
     def test_event_samples_count_home_and_away_venues(self):
         matches = [
