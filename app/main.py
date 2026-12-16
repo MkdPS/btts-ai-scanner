@@ -29,7 +29,7 @@ from .late_goal_engine import (
 
 from .data_normalizer import normalize_match_bundle
 from .config import settings
-from .scan_service import run_global_scan, get_latest_scan
+from .scan_service import run_global_scan, get_latest_scan, history_status
 
 from .pitchapi import (
     extract_matches,
@@ -459,3 +459,9 @@ async def global_scan_results():
             "selections": [],
         }
     return result
+
+
+
+@app.get("/api/scan/history/status")
+async def scan_history_status():
+    return history_status()
