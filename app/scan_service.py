@@ -106,6 +106,17 @@ async def run_global_scan() -> dict:
     results = []
     errors = []
 
+    live_matches = [match for match in matches if _is_live(_status(match))]
+    live_snapshot_ids = set()
+    if live_matches:
+        # Rotate the 55 snapshot slots between runs; Free allows 60/minute.
+        slot = int(now.timestamp() // 1800)
+        start = (slot * 55) % len(live_matches)
+        for offset in range(min(55, len(live_matches))):
+            selected_match = live_matches[(start + offset) % len(live_matches)]
+            if selected_match.get("id") is not None:
+                live_snapshot_ids.add(str(selected_match["id"]))
+
     live_calls = 0
     for match in matches:
         league = match.get("league") or {}
@@ -163,7 +174,11 @@ async def run_global_scan() -> dict:
             try:
                 live = None
                 minute = _live_minute(None, match)
-                if minute is None and live_calls < 55:
+                if (
+                    minute is None
+                    and live_calls < 55
+                    and str(match.get("id")) in live_snapshot_ids
+                ):
                     live = await get_pitchapi_match_live(str(match.get("id")))
                     live_calls += 1
                     minute = _live_minute(live, match)
