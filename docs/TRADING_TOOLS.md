@@ -1,15 +1,14 @@
-# Journal, simulateur et trading de marché
+# Journal et contrôle qualité des stratégies
 
-Cette phase ajoute quatre briques en mode prudent :
+Cette phase ajoute deux outils centrés sur nos propres stratégies BTTS, First Half Goal et Late Goal :
 
-1. Journal enrichi : cote d'entrée, mises et P&L restent inconnus tant qu'ils ne sont pas réellement enregistrés. Les snapshots live sont conservés comme observations distinctes, jamais assimilées à une cote d'entrée.
-2. Simulateur Back/Lay : calcul théorique d'une couverture intégrale et du P&L après commission indicative. Il ne place aucun ordre.
-3. GO / NO GO : contrôle explicable du seuil, de la qualité des données, des alertes et contradictions. Un GO n'est pas une prédiction certaine.
-4. Mouvements de marché : contrat de données prévu pour meilleure offre Back/Lay, profondeur, volume échangé et dernier prix traité.
+1. **Journal enrichi** : conserve la stratégie, le score, le résultat, la cote d'entrée réellement enregistrée et les snapshots observés séparément. Une cote pré-validation ne devient jamais rétroactivement une cote d'entrée.
+2. **Contrôle GO / NO GO explicable** : examine le seuil, la qualité des données, les alertes et les contradictions. Le contrôle n'invente pas de probabilité et ne garantit aucun résultat.
 
-## Limites d'intégration
-- Le registre actuel ne contient pas systématiquement de cote d'entrée ni de mise ; aucun ROI n'est donc calculé pour les sélections concernées.
-- La connexion Betfair n'est pas activée : il faut une application key et des autorisations adaptées. Le panneau indique explicitement « non connecté » plutôt que d'afficher des prix fictifs.
-- Le simulateur suppose que les deux jambes sont entièrement exécutées au prix demandé. Il ne modélise pas encore la file d'attente, la liquidité réelle, le slippage ou les délais.
-- Aucun placement d'ordre réel n'est exposé.
-- Le panneau est une aide à l'analyse et non une recommandation de pari.
+## Garde-fous
+- Le seuil de sélection reste 75/100.
+- Le journal n'invente ni mise ni cote d'entrée.
+- Aucun ROI n'est calculé sans cote d'entrée et mise réelles.
+- Les contrôles sont descriptifs : ils ne modifient pas les scores ni les décisions du scanner automatiquement.
+- Aucun marché Back/Lay, flux Betfair ou placement d'ordre n'est inclus.
+- L'objectif est d'évaluer nos trois stratégies avant tout élargissement du périmètre.
