@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import httpx
@@ -199,13 +199,24 @@ def _load_database(path: str) -> dict:
     return data
 
 
+def _decimal_odds(result: dict) -> float | None:
+    """Accept only an explicitly supplied decimal price; never infer odds."""
+    raw = result.get("decimal_odds", result.get("odds_decimal"))
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return value if 1.01 <= value <= 1000 else None
+
+
 def _append_new_selections(scan: dict, records: list) -> None:
     known = {
         (str(row.get("match_id")), row.get("scanner"))
-        for row in records if isinstance(row, dict)
+        for row in records if isinstance(row, dict) and row.get("match_id")
     }
     for item in scan.get("selections", []):
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or not item.get("match_id"):
+            # A missing provider ID makes reliable de-duplication and settlement impossible.
             continue
         for scanner, result in (item.get("scanners") or {}).items():
             if not isinstance(result, dict) or not result.get("selected"):
@@ -226,9 +237,38 @@ def _append_new_selections(scan: dict, records: list) -> None:
                 "prediction_type": result.get("prediction_type"),
                 "minute": result.get("minute"),
                 "threshold": result.get("threshold", 75),
+                "decimal_odds": _decimal_odds(result),
+                "stake_units": 1.0 if _decimal_odds(result) is not None else None,
                 "status": "pending",
             })
             known.add(key)
+
+
+def _should_check_pending(entry: dict, now: datetime | None = None) -> bool:
+    """Avoid polling future fixtures and throttle unresolved result lookups."""
+    now = now or datetime.now(timezone.utc)
+    last_checked = entry.get("last_checked_at")
+    if last_checked:
+        try:
+            checked_at = datetime.fromisoformat(str(last_checked).replace("Z", "+00:00"))
+            if checked_at.tzinfo is None:
+                checked_at = checked_at.replace(tzinfo=timezone.utc)
+            if now - checked_at < timedelta(hours=2):
+                return False
+        except ValueError:
+            pass
+    kickoff = entry.get("kickoff_datetime_utc")
+    if kickoff:
+        try:
+            kickoff_at = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+            if kickoff_at.tzinfo is None:
+                kickoff_at = kickoff_at.replace(tzinfo=timezone.utc)
+            if now < kickoff_at + timedelta(minutes=150):
+                return False
+        except ValueError:
+            # Unknown kickoff is allowed through the normal provider-status check.
+            pass
+    return True
 
 
 def _settle_pending(records: list) -> None:
@@ -241,8 +281,9 @@ def _settle_pending(records: list) -> None:
             if not isinstance(entry, dict) or entry.get("status") != "pending":
                 continue
             match_id = entry.get("match_id")
-            if not match_id:
+            if not match_id or not _should_check_pending(entry):
                 continue
+            entry["last_checked_at"] = datetime.now(timezone.utc).isoformat()
             try:
                 match_response = client.get(f"{API}/matches/{match_id}")
                 match_response.raise_for_status()
@@ -268,12 +309,28 @@ def _summary(records: list) -> dict:
         lost = sum(row.get("status") == "lost" for row in rows)
         pending = sum(row.get("status") == "pending" for row in rows)
         decided = won + lost
+        priced = [
+            row for row in rows
+            if row.get("status") in {"won", "lost"}
+            and isinstance(row.get("decimal_odds"), (int, float))
+            and row.get("decimal_odds") > 1
+        ]
+        all_decided_priced = len(priced) == decided and decided > 0
+        net_units = sum(
+            (float(row["decimal_odds"]) - 1.0) if row.get("status") == "won" else -1.0
+            for row in priced
+        )
         summary[scanner] = {
             "won": won,
             "lost": lost,
             "pending": pending,
             "decided": decided,
             "success_rate": round(100 * won / decided, 2) if decided else None,
+            "odds_covered": len(priced),
+            "odds_coverage_percent": round(100 * len(priced) / decided, 2) if decided else 0.0,
+            "net_units": round(net_units, 3) if priced else None,
+            "roi_percent": round(100 * net_units / decided, 2) if all_decided_priced else None,
+            "roi_status": "available" if all_decided_priced else "missing_odds",
         }
     return summary
 
