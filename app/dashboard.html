@@ -48,6 +48,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .pill.btts{background:rgba(32,132,97,.2);color:#83e9c2;border:1px solid rgba(53,211,154,.18)}
 .pill.first{background:rgba(60,112,180,.2);color:#a7ceff;border:1px solid rgba(119,178,255,.18)}
 .pill.late{background:rgba(169,119,38,.2);color:#ffda91;border:1px solid rgba(246,197,106,.18)}
+.pill.timing{background:rgba(134,93,190,.2);color:#d8baff;border:1px solid rgba(181,139,239,.2)}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:23px 0 19px;font-weight:800;font-size:clamp(14px,1.8vw,17px);letter-spacing:-.02em}
 .teams span{overflow-wrap:anywhere}.teams span:last-child{text-align:right}
 .vs{color:#7188a4;font-size:10px;font-weight:800;letter-spacing:.1em}
@@ -118,6 +119,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="stat"><small>BTTS retenus</small><strong id="btts">—</strong></div>
  <div class="stat"><small>But 1ère mi-temps</small><strong id="firstHalf">—</strong></div>
  <div class="stat"><small>Late Goal</small><strong id="late">—</strong></div>
+ <div class="stat"><small>Late Goal Timing · expérimental</small><strong id="lateTiming">—</strong></div>
  <div class="stat"><small>Dernière analyse</small><strong id="updated" style="font-size:15px;margin-top:12px">—</strong></div>
 </section>
 <section class="diagnostics">
@@ -147,6 +149,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
   <button class="tab" data-filter="BTTS">BTTS</button>
   <button class="tab" data-filter="First Half Goal">But 1ère mi-temps</button>
   <button class="tab" data-filter="Late Goal">Late Goal</button>
+  <button class="tab" data-filter="Late Goal Timing">Timing live</button>
  </div>
  <button class="refresh" id="refresh">↻ Actualiser</button>
 </div>
@@ -186,7 +189,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 <div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
-const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL"};
+const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
 let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
@@ -206,14 +209,14 @@ function selectionsFor(data){
    if(result&&result.selected)rows.push({item,name,result});
   }
  }
- const order={"BTTS":0,"First Half Goal":1,"Late Goal":2};
+ const order={"BTTS":0,"First Half Goal":1,"Late Goal":2,"Late Goal Timing":3};
  return rows.sort((a,b)=>(order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0));
 }
 
 function renderPerformance(){
  const root=$("perfgrid"); if(!performanceData){root.textContent="";root.appendChild(node("div","empty","Historique de performance pas encore disponible."));return;}
  const now=Date.now(),days=performancePeriod==="all"?null:Number(performancePeriod);
- const names=["BTTS","First Half Goal","Late Goal"],titles={"BTTS":"BTTS","First Half Goal":"But 1ère mi-temps","Late Goal":"Late Goal"};
+ const names=["BTTS","First Half Goal","Late Goal","Late Goal Timing"],titles={"BTTS":"BTTS","First Half Goal":"But 1ère mi-temps","Late Goal":"Late Goal","Late Goal Timing":"Late Goal Timing · expérimental"};
  root.textContent="";
  for(const name of names){
   const rows=(performanceData.selections||[]).filter(x=>{if(x.scanner!==name)return false;if(!days)return true;const stamp=Date.parse(x.selected_at||"");return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;});
@@ -387,7 +390,8 @@ function renderDiagnostics(){
  const specs=[
   {name:"BTTS",lines:[["Matchs évalués",s.BTTS?.evaluated??0],["Sous le seuil de 75",s.BTTS?.below_threshold??0],["Échantillon insuffisant",s.BTTS?.data_diagnostics?.blocked_insufficient_sample??0],["Statistiques manquantes",s.BTTS?.data_diagnostics?.blocked_missing_historical_stats??0],["Minimum requis","8 matchs équipe · 5 domicile/extérieur"]]},
   {name:"But 1ère mi-temps",lines:[["Matchs évalués",s["First Half Goal"]?.evaluated??0],["Historique événements incomplet",s["First Half Goal"]?.data_diagnostics?.blocked_incomplete_event_history??0],["Taux historiques manquants",s["First Half Goal"]?.data_diagnostics?.blocked_missing_historical_rates??0],["Meilleure note",s["First Half Goal"]?.best_score==null?"—":Number(s["First Half Goal"].best_score).toFixed(1)+"/100"]]},
-  {name:"Late Goal",lines:[["Matchs évalués",s["Late Goal"]?.evaluated??0],["Live ≥ 75e minute",s["Late Goal"]?.live_diagnostics?.live_matches_at_or_after_75??0],["Historique événements incomplet",s["Late Goal"]?.live_diagnostics?.blocked_incomplete_event_history??0],["Meilleure note",s["Late Goal"]?.best_score==null?"—":Number(s["Late Goal"].best_score).toFixed(1)+"/100"]]}
+  {name:"Late Goal",lines:[["Matchs évalués",s["Late Goal"]?.evaluated??0],["Live ≥ 75e minute",s["Late Goal"]?.live_diagnostics?.live_matches_at_or_after_75??0],["Historique événements incomplet",s["Late Goal"]?.live_diagnostics?.blocked_incomplete_event_history??0],["Meilleure note",s["Late Goal"]?.best_score==null?"—":Number(s["Late Goal"].best_score).toFixed(1)+"/100"]]},
+  {name:"Late Goal Timing · expérimental",lines:[["Matchs évalués",s["Late Goal Timing"]?.evaluated??0],["Temps additionnel officiel manquant",s["Late Goal Timing"]?.live_diagnostics?.blocked_unknown_added_time??0],["Historique incomplet",s["Late Goal Timing"]?.live_diagnostics?.blocked_incomplete_event_history??0],["Cotes live intégrées","Non"],["Meilleure note",s["Late Goal Timing"]?.best_score==null?"—":Number(s["Late Goal Timing"].best_score).toFixed(1)+"/100"]]}
  ];
  for(const spec of specs){const card=node("article","diagcard");card.appendChild(node("h4","",spec.name));for(const [label,value] of spec.lines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));card.appendChild(line);}root.appendChild(card);}
  $("diagUpdated").textContent=scan.generated_at?"Scan du "+new Date(scan.generated_at).toLocaleString("fr-FR"):"Données du dernier scan";
@@ -419,6 +423,7 @@ function render(){
  $("btts").textContent=allSelections.filter(x=>x.name==="BTTS").length;
  $("firstHalf").textContent=allSelections.filter(x=>x.name==="First Half Goal").length;
  $("late").textContent=allSelections.filter(x=>x.name==="Late Goal").length;
+ $("lateTiming").textContent=allSelections.filter(x=>x.name==="Late Goal Timing").length;
  $("updated").textContent=scan.generated_at?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}).format(new Date(scan.generated_at)):"—";
  $("listTitle").textContent=filter==="ALL"?"Toutes les sélections":labels[filter];
  $("listCount").textContent=rows.length+" match"+(rows.length>1?"s":"");
@@ -444,9 +449,9 @@ function render(){
  }else{
   for(const row of rows){
    const {item,name,result}=row;
-   const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":"first";
+   const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":name==="Late Goal Timing"?"timing":"first";
    const value=name==="BTTS"?Number(result.score).toFixed(2)+"%":Number(result.score).toFixed(2)+"/100";
-   const extra=name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
+   const extra=name==="Late Goal Timing"?"Expérimental · live minute "+result.minute+(result.stoppage_time_remaining==null?"":" · "+result.stoppage_time_remaining+" min ajoutées restantes"):name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
    const card=node("article","match");
    const top=node("div","matchtop");top.appendChild(node("span","league",item.league||"Championnat non précisé"));top.appendChild(node("span","pill "+cls,labels[name]));card.appendChild(top);
    const teams=node("div","teams");teams.appendChild(node("span","",item.home_team||"Équipe domicile"));teams.appendChild(node("span","vs","VS"));teams.appendChild(node("span","",item.away_team||"Équipe extérieure"));card.appendChild(teams);
@@ -455,7 +460,7 @@ function render(){
    const breakdown=result.breakdown;
    if(breakdown){
     const detail=node("div","breakdown");
-    const parts=[["Fréquence","frequency"],["Buts encaissés","conceded"],["Domicile/extérieur","home_away"],["Forme récente","form"],["Dynamique","dynamics"]];
+    const parts=[["Fréquence","frequency"],["Buts encaissés","conceded"],["Domicile/extérieur","home_away"],["Forme récente","form"],["Dynamique","dynamics"],["Timing","timing"]];
     for(const [label,key] of parts){if(Number.isFinite(Number(breakdown[key]))){const chip=node("span","metric",label);chip.appendChild(node("strong","",Number(breakdown[key]).toFixed(1)));detail.appendChild(chip);}}
     if(detail.childNodes.length)card.appendChild(detail);
    }else if(name==="BTTS"){
@@ -466,7 +471,7 @@ function render(){
    const grid=node("div","detailgrid");
    const coverage=hs.event_coverage_percent;
    const quality=item.data_quality||{};
-const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cotes live intégrées",name==="Late Goal Timing"?"Non — indisponibles dans le flux actuel":"Sans objet"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
 (quality.flags||[]).forEach(flag=>facts.push(["Alerte données",flag]));
 (result.signal_conflicts||[]).forEach(flag=>facts.push(["Signal contradictoire",flag]));
    facts.forEach(([label,value])=>{const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));grid.appendChild(box);});
