@@ -158,6 +158,22 @@ def build_intelligence_report(ledger: dict, latest_scan: dict | None = None) -> 
     rows=[r for r in rows if isinstance(r,dict)]
     settled=[r for r in rows if r.get("status") in DECIDED]
     scan=latest_scan if isinstance(latest_scan,dict) else {}
+    match_diagnostics = []
+    for match in scan.get("all_matches", []):
+        if not isinstance(match, dict):
+            continue
+        sample = match.get("history_sample") or {}
+        confidence = statistical_confidence(
+            sample.get("home_team_matches"), sample.get("away_team_matches"),
+            sample.get("home_venue_matches"), sample.get("away_venue_matches"))
+        for scanner_name, scanner_result in (match.get("scanners") or {}).items():
+            match_diagnostics.append({
+                "match_id": match.get("match_id"), "league": match.get("league"),
+                "home_team": match.get("home_team"), "away_team": match.get("away_team"),
+                "scanner": scanner_name, "score": scanner_result.get("score"),
+                "signal_diagnostics": signal_diagnostics(scanner_result, match.get("data_quality")),
+                "statistical_confidence": confidence,
+            })
     return {"status":"ok" if rows else "awaiting_data",
         "generated_at":datetime.now(timezone.utc).isoformat(),
         "principles":{"selection_threshold":75,"selection_score_is_probability":False,
@@ -170,6 +186,7 @@ def build_intelligence_report(ledger: dict, latest_scan: dict | None = None) -> 
         "statistical_calibration":_calibration(rows),
         "data_freshness":freshness_status(scan.get("history_generated_at")),
         "data_quality_summary":scan.get("data_quality_summary",{}),
+        "match_diagnostics":match_diagnostics,
         "odds_value":odds_value_diagnostics(rows),
         "sample_status":{"total":len(rows),"decided":len(settled),"pending":len(rows)-len(settled),
             "note":"Aucune conclusion de rentabilité avant un échantillon suffisant."}}
