@@ -71,6 +71,7 @@ def outcome(entry, match, events):
     home,away=pair
     scanner=entry["scanner"]
     mins=goal_minutes(events)
+    if scanner in ("First Half Goal","Late Goal") and mins is None: return None
     if scanner=="BTTS": won=home>0 and away>0
     elif scanner=="First Half Goal": won=any(0 <= m <= 45 for m in mins)
     elif scanner=="Late Goal":
