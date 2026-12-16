@@ -43,12 +43,14 @@ def events_list(payload):
             if isinstance(v,list): return v
             if isinstance(v,dict):
                 got=events_list(v)
-                if got: return got
-    return []
+                if got is not None: return got
+    return None
 
 def goal_minutes(payload):
     found=[]
-    for ev in events_list(payload):
+    events=events_list(payload)
+    if events is None: return None
+    for ev in events:
         if not isinstance(ev,dict): continue
         typ=str(ev.get("type") or ev.get("event_type") or ev.get("name") or "").lower()
         if "goal" not in typ: continue
