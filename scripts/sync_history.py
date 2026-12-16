@@ -19,6 +19,7 @@ API_KEY = os.getenv("PITCHAPI_API_KEY", "")
 MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "14000"))
 CONCURRENCY = int(os.getenv("PITCHAPI_CONCURRENCY", "8"))
 OUTPUT = Path("data/history.json")
+MATCH_ARCHIVE = Path("data/matches_archive.json")
 
 
 class RequestPacer:
@@ -152,6 +153,16 @@ async def main():
     if not isinstance(event_cache, dict):
         event_cache = {}
 
+    if MATCH_ARCHIVE.exists():
+        try:
+            match_archive = json.loads(MATCH_ARCHIVE.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            match_archive = {}
+    else:
+        match_archive = {}
+    if not isinstance(match_archive, dict):
+        match_archive = {}
+
     semaphore = asyncio.Semaphore(CONCURRENCY)
     limits = httpx.Limits(max_connections=CONCURRENCY * 2, max_keepalive_connections=CONCURRENCY)
     timeout = httpx.Timeout(45.0)
@@ -193,6 +204,28 @@ async def main():
                     if match.get("id") and match.get("score_home") is not None and match.get("score_away") is not None
                 ]
                 matches.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+
+                # Keep match-level records so backtests can use only information
+                # available before each historical kickoff (no future-data leakage).
+                for match in matches:
+                    match_id = str(match["id"])
+                    home = match.get("home_team") or match.get("home") or {}
+                    away = match.get("away_team") or match.get("away") or {}
+                    match_archive[match_id] = {
+                        "match_id": match_id,
+                        "date": match.get("date"),
+                        "status": match.get("status"),
+                        "league_id": str(league_id),
+                        "league_name": merged.get("name"),
+                        "country": merged.get("country"),
+                        "season": season,
+                        "home_team_id": home.get("id") if isinstance(home, dict) else match.get("home_team_id"),
+                        "home_team": home.get("name") if isinstance(home, dict) else match.get("home_team_name"),
+                        "away_team_id": away.get("id") if isinstance(away, dict) else match.get("away_team_id"),
+                        "away_team": away.get("name") if isinstance(away, dict) else match.get("away_team_name"),
+                        "score_home": int(match["score_home"]),
+                        "score_away": int(match["score_away"]),
+                    }
 
                 missing_events = [
                     match for match in matches
@@ -250,6 +283,11 @@ async def main():
             json.dumps(event_cache, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
         )
+        MATCH_ARCHIVE.parent.mkdir(parents=True, exist_ok=True)
+        MATCH_ARCHIVE.write_text(
+            json.dumps(match_archive, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
 
         output = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -265,6 +303,7 @@ async def main():
         OUTPUT.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"Goal-event cache written to {goal_cache_path} ({goal_cache_path.stat().st_size} bytes)")
         print(f"History cache written to {OUTPUT} ({OUTPUT.stat().st_size} bytes)")
+        print(f"Match archive written to {MATCH_ARCHIVE} ({MATCH_ARCHIVE.stat().st_size} bytes)")
         print(f"Event requests: {event_requests_used}; leagues cached: {len(league_cache)}; errors: {len(errors)}")
 
 
