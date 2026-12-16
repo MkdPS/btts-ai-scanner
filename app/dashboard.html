@@ -19,9 +19,9 @@ main{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;justi
  <div class="brand"><div class="logo">⚽</div><div><div class="eyebrow">GLOBAL FOOTBALL</div><div class="title">AI SCANNER</div><div class="sub">Sélections automatiques · Tous championnats disponibles dans l'historique</div></div></div>
  <div class="status" id="status"><span class="dot"></span>Connexion au scanner</div>
 </header>
-<section class="hero"><h2>Les sélections du scanner</h2><p>Seuls les matchs atteignant le seuil défini sont affichés. BTTS est exprimé en pourcentage ; les deux autres scanners sont notés sur 100.</p></section>
+<section class="hero"><h2>Prévisions mondiales sur 7 jours</h2><p id="period">Analyse des matchs d'aujourd'hui et des six prochains jours. Seuls les matchs atteignant le seuil défini sont affichés. BTTS est exprimé en pourcentage ; les deux autres scanners sont notés sur 100.</p></section>
 <section class="stats">
- <div class="stat"><small>Matchs contrôlés</small><strong id="checked">—</strong></div>
+ <div class="stat"><small>Matchs contrôlés · 7 jours</small><strong id="checked">—</strong></div>
  <div class="stat"><small>Sélections retenues</small><strong id="selected">—</strong></div>
  <div class="stat"><small>BTTS retenus</small><strong id="btts">—</strong></div>
  <div class="stat"><small>Dernière analyse</small><strong id="updated" style="font-size:15px;margin-top:12px">—</strong></div>
@@ -64,6 +64,11 @@ function render(){
  if(!scan)return;
  const rows=selectionsFor(scan).filter(x=>filter==="ALL"||x.name===filter);
  $("checked").textContent=scan.matches_checked??"—";
+ const from=scan.date_from_utc,to=scan.date_to_utc;
+ if(from&&to){
+  const fmt=value=>new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(value+"T00:00:00Z"));
+  $("period").textContent="Période analysée : du "+fmt(from)+" au "+fmt(to)+". Les matchs sont évalués avec les historiques disponibles et les seuils minimums configurés.";
+ }
  $("selected").textContent=selectionsFor(scan).length;
  $("btts").textContent=selectionsFor(scan).filter(x=>x.name==="BTTS").length;
  $("updated").textContent=scan.generated_at?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}).format(new Date(scan.generated_at)):"—";
@@ -78,7 +83,7 @@ function render(){
    const {item,name,result}=row;
    const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":"first";
    const value=name==="BTTS"?Number(result.score).toFixed(2)+"%":Number(result.score).toFixed(2)+"/100";
-   const extra=name==="Late Goal"?(result.minute?("Minute "+result.minute):"Match en direct"):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
+   const extra=name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
    const card=document.createElement("article");card.className="match";
    card.innerHTML='<div class="matchtop"><span class="league">'+(item.league||"Championnat non précisé")+'</span><span class="pill '+cls+'">'+labels[name]+'</span></div>'+
     '<div class="teams"><span></span><span class="vs">VS</span><span></span></div>'+
@@ -89,7 +94,7 @@ function render(){
  }
  const late=scan.scanner_summary?.["Late Goal"];
  const diag=late?.evaluation_note||"";
- $("foot").textContent="Actualisation automatique toutes les 60 secondes · Seuil minimum : 75 · "+(diag?("Late Goal : "+diag):"");
+ $("foot").textContent="Fenêtre glissante de 7 jours · "+(scan.days_scanned||7)+" jours analysés · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75 · "+(diag?("Late Goal : "+diag):"");
 }
 async function load(){
  $("status").innerHTML='<span class="loader"></span>Actualisation…';
