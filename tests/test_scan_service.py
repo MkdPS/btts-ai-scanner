@@ -44,5 +44,56 @@ class LiveMinuteTests(unittest.TestCase):
         )
 
 
+
+class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_upcoming_match_builds_btts_inputs_with_league_average(self):
+        from unittest.mock import AsyncMock, patch
+        from app.scan_service import run_global_scan
+
+        home = {
+            "matches": 10,
+            "home": {"matches": 5, "goals_scored_per_match": 1.8, "goals_conceded_per_match": 1.0},
+        }
+        away = {
+            "matches": 10,
+            "away": {"matches": 5, "goals_scored_per_match": 1.4, "goals_conceded_per_match": 1.2},
+        }
+        cache = {
+            "available": True,
+            "generated_at": "2026-12-16T00:00:00Z",
+            "leagues": {
+                "league-1": {
+                    "league_average_goals_per_team_match": 1.35,
+                    "teams": {"home-1": home, "away-1": away},
+                    "events_complete": False,
+                    "event_coverage_percent": 0,
+                }
+            },
+        }
+        fixture = {
+            "id": "fixture-1",
+            "status": "scheduled",
+            "league": {"id": "league-1", "name": "Test League"},
+            "home_team": {"id": "home-1", "name": "Home"},
+            "away_team": {"id": "away-1", "name": "Away"},
+        }
+
+        with patch("app.scan_service.load_history_cache", return_value=cache), \\
+             patch("app.scan_service.get_pitchapi_date", new=AsyncMock(return_value={})), \\
+             patch("app.scan_service.extract_matches", return_value=[fixture]), \\
+             patch("app.scan_service.btts_probability", return_value=80.0) as probability:
+            result = await run_global_scan()
+
+        self.assertEqual(result["selections_count"], 1)
+        self.assertEqual(result["selections"][0]["scanners"]["BTTS"]["score"], 80.0)
+        probability.assert_called_once_with(
+            attack_home=1.8,
+            defence_home=1.0,
+            attack_away=1.4,
+            defence_away=1.2,
+            league_average=1.35,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
