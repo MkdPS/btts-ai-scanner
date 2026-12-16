@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Restore durable performance ledger
         run: |
-          git fetch origin scanner-results
+          git fetch origin scanner-results:refs/remotes/origin/scanner-results
           git show origin/scanner-results:performance.json > performance.json
           git show origin/scanner-results:api_football_market.json > api_football_market.json 2>/dev/null || true
       - name: Install dependency
