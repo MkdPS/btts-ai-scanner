@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     # PITCHAPI
     pitchapi_api_key: str = ""
     pitchapi_base_url: str = "https://api.pitchapi.dev"
+    scan_trigger_token: str = ""
 
     # TIMEOUT
     request_timeout: float = 30.0
