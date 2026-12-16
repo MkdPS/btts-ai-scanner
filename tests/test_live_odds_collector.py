@@ -23,6 +23,7 @@ class LiveOddsCollectorTests(unittest.TestCase):
         rows = [
             {"scanner": "BTTS", "score": 74, "home_team": "Chelsea", "away_team": "Aston Villa"},
             {"scanner": "BTTS", "score": 80, "home_team": "Chelsea", "away_team": "Aston Villa"},
+            {"scanner": "BTTS", "score": 82, "home_team": "Chelsea", "away_team": "Aston Villa"},
         ]
         self.assertIsNone(module.match_selection(fixture, rows))
 
