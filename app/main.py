@@ -485,6 +485,26 @@ async def scan_performance():
         raise HTTPException(status_code=503, detail="Historique de performance temporairement indisponible.")
 
 
+@app.get("/api/scan/backtest")
+async def scan_backtest():
+    """Read the latest leakage-safe historical walk-forward report."""
+    import httpx
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/backtest_report.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url, headers={"Cache-Control": "no-cache"})
+            if response.status_code == 404:
+                return {
+                    "status": "not_ready",
+                    "message": "Le premier backtest sera disponible après la prochaine synchronisation historique complète.",
+                    "markets": {},
+                }
+            response.raise_for_status()
+            return response.json()
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="Rapport de backtest temporairement indisponible.")
+
+
 @app.get("/api/scan/history/status")
 async def scan_history_status():
     return history_status()
