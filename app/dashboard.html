@@ -166,6 +166,19 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="sectionhead"><h3>Historique complet des sélections</h3><span class="count" id="historyCount">0 entrée</span></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Date</th><th>Match</th><th>Marché</th><th>Score</th><th>Résultat</th><th>Cote</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  <p class="perfnote">Les entrées en attente ne sont pas comptées comme gagnées ou perdues. Une cote apparaît uniquement si elle a été fournie explicitement.</p>
+ <details class="matchdetails" style="margin:14px 0"><summary>Enregistrer une cote BTTS en direct</summary>
+ <p class="perfnote">Saisis la cote réellement proposée au moment où tu aurais pris le pari. Les cotes « juste avant le but validant » sont rétrospectives et ne doivent jamais être comptées comme une entrée réellement jouable.</p>
+ <form id="liveOddsForm" class="filters" style="margin-top:12px">
+  <select id="oddsMatch" required aria-label="Sélection BTTS"><option value="">Choisir une sélection BTTS…</option></select>
+  <input id="oddsValue" type="number" min="1.01" max="1000" step="0.01" placeholder="Cote décimale" required>
+  <input id="oddsMinute" type="number" min="1" max="130" placeholder="Minute" required>
+  <input id="oddsScore" type="text" pattern="[0-9]{1,2}-[0-9]{1,2}" placeholder="Score (ex. 1-0)" required>
+  <input id="oddsBookmaker" type="text" maxlength="80" placeholder="Bookmaker" required>
+  <select id="oddsType" required><option value="live_entry">Cote au moment de la prise de pari</option><option value="pre_validation_goal">Cote juste avant le but validant (rétrospective)</option></select>
+  <button class="refresh" type="submit">Enregistrer la cote</button>
+ </form><p class="perfnote" id="oddsFeedback">Les cotes sont ajoutées à l'historique et au journal d'audit.</p>
+ <div id="liveOddsHistory" class="perfgrid"></div>
+</details>
 </section>
 <div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
 <section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
@@ -236,7 +249,30 @@ function renderPerformance(){
  });
 }
 
+function renderLiveOdds(){
+ const select=$("oddsMatch"), history=$("liveOddsHistory");
+ if(!select||!history)return;
+ const previous=select.value;
+ select.textContent="";
+ select.appendChild(new Option("Choisir une sélection BTTS…",""));
+ const rows=(performanceData?.selections||[]).filter(row=>row.scanner==="BTTS");
+ rows.forEach(row=>select.appendChild(new Option((row.home_team||"?")+" – "+(row.away_team||"?")+" · "+(row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"date inconnue"),String(row.match_id))));
+ if(rows.some(row=>String(row.match_id)===previous))select.value=previous;
+ history.textContent="";
+ const quotes=rows.flatMap(row=>(row.live_odds_quotes||[]).map(quote=>({row,quote}))).sort((a,b)=>Date.parse(b.quote.captured_at||0)-Date.parse(a.quote.captured_at||0));
+ if(!quotes.length){history.appendChild(node("div","empty","Aucune cote Live enregistrée pour le moment."));return;}
+ quotes.slice(0,30).forEach(({row,quote})=>{
+  const card=node("article","perfcard");
+  card.appendChild(node("h4","",(row.home_team||"?")+" – "+(row.away_team||"?")));
+  card.appendChild(node("div","rate",Number(quote.decimal_odds).toFixed(2)));
+  card.appendChild(node("div","perfmeta",(quote.minute||"?")+"e · "+(quote.score||"score inconnu")+" · "+(quote.bookmaker||"bookmaker inconnu")));
+  card.appendChild(node("div","perfmeta",quote.capture_type==="pre_validation_goal"?"Cote rétrospective avant le but validant":"Cote d'entrée Live réellement observée"));
+  card.appendChild(node("div","perfmeta",quote.captured_at?new Date(quote.captured_at).toLocaleString("fr-FR"):"Horodatage absent"));
+  history.appendChild(card);
+ });
+}
 function renderHistory(){
+ renderLiveOdds();
  const body=$("historyRows");body.textContent="";
  const rows=performanceData?.selections||[];
  $("historyCount").textContent=rows.length+" entrée"+(rows.length>1?"s":"");
@@ -262,8 +298,23 @@ $("leagueFilter").addEventListener("change",e=>{leagueQuery=e.target.value;if(sc
 $("dateFrom").addEventListener("change",e=>{dateFrom=e.target.value;if(scan)render();});
 $("dateTo").addEventListener("change",e=>{dateTo=e.target.value;if(scan)render();});
 
+$("liveOddsForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const feedback=$("oddsFeedback"),button=$("liveOddsForm").querySelector("button[type=submit");
+ button.disabled=true;feedback.textContent="Enregistrement en cours…";
+ try{
+  const response=await fetch("/api/scan/performance/live-odds",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   match_id:$("oddsMatch").value,decimal_odds:Number($("oddsValue").value),minute:Number($("oddsMinute").value),
+   score:$("oddsScore").value,bookmaker:$("oddsBookmaker").value,capture_type:$("oddsType").value
+  })});
+  const result=await response.json();if(!response.ok)throw new Error(result.detail||"Erreur serveur");
+  feedback.textContent="Cote enregistrée dans l'historique permanent.";
+  await loadPerformance();
+ }catch(error){feedback.textContent="Échec : "+String(error.message||error);}
+ finally{button.disabled=false;}
+});
 async function loadPerformance(){
- try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();}
+ try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();renderLiveOdds();}
  catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));}
 }
 
