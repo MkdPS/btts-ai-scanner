@@ -13,7 +13,10 @@ on:
       - "app/historical_stats.py"
       - "scripts/update_performance.py"
       - "scripts/sync_history.py"
+      - "scripts/backtest.py"
+      - "scripts/validate_scan.py"
       - "data/history.json"
+      - "data/matches_archive.json"
       - ".github/workflows/history-sync.yml"
       - "tests/**"
       - ".github/workflows/scan.yml"
@@ -84,27 +87,7 @@ jobs:
           echo "Render scanner completed successfully."
           cat latest_scan.json
       - name: Validate scan output and selection thresholds
-        run: |
-          python - <<'PY'
-          import json
-          with open("latest_scan.json", encoding="utf-8") as file:
-              scan = json.load(file)
-          if not isinstance(scan, dict):
-              raise SystemExit("Scanner response is not a JSON object")
-          if scan.get("status") not in {"ok", "history_missing"}:
-              raise SystemExit(f"Unexpected scanner status: {scan.get('status')}")
-          for match in scan.get("selections", []):
-              for scanner, result in (match.get("scanners") or {}).items():
-                  if result.get("selected") is not True:
-                      raise SystemExit(f"Unselected result included: {scanner}")
-                  if float(result.get("score", 0)) < 75:
-                      raise SystemExit(f"Below-threshold selection included: {scanner}")
-          print(
-              f"Validated status={scan.get('status')}; "
-              f"matches={scan.get('matches_checked', 0)}; "
-              f"selections={scan.get('selections_count', 0)}"
-          )
-          PY
+        run: python scripts/validate_scan.py latest_scan.json
       - name: Publish latest scan to scanner-results branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
