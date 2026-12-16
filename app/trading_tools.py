@@ -90,8 +90,4 @@ def build_trading_report(ledger: dict, scan: dict | None) -> dict:
     decisions.sort(key=lambda x: ({"GO":0,"GO_WITH_WARNINGS":1,"NO_GO":2}.get(x["status"],3),
                                   -(x.get("score") or 0)))
     return {"generated_at":datetime.now(timezone.utc).isoformat(),
-            "journal":build_journal(ledger),"go_no_go":decisions,
-            "market_data":{"provider":"Betfair Exchange","status":"not_connected",
-                "available_fields":["best_back","best_lay","available_depth","traded_volume","last_traded_price"],
-                "message":"Flux Betfair non connecté : aucun prix ni volume ne sera inventé. Connexion API et autorisations nécessaires."},
-            "real_money_execution":False}
+            "journal":build_journal(ledger),"go_no_go":decisions,"real_money_execution":False}
