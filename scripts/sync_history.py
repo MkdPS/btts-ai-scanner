@@ -152,7 +152,6 @@ async def main():
     if not isinstance(event_cache, dict):
         event_cache = {}
 
-    active_match_ids = set()
     semaphore = asyncio.Semaphore(CONCURRENCY)
     limits = httpx.Limits(max_connections=CONCURRENCY * 2, max_keepalive_connections=CONCURRENCY)
     timeout = httpx.Timeout(45.0)
@@ -194,7 +193,6 @@ async def main():
                     if match.get("id") and match.get("score_home") is not None and match.get("score_away") is not None
                 ]
                 matches.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
-                active_match_ids.update(str(match["id"]) for match in matches)
 
                 missing_events = [
                     match for match in matches
@@ -245,11 +243,8 @@ async def main():
                 errors.append({"league_id": league_id, "error": str(exc)})
                 print(f"ERROR {league_id}: {exc}")
 
-        # Drop event cache entries from seasons no longer included in this sync.
-        event_cache = {
-            match_id: events for match_id, events in event_cache.items()
-            if match_id in active_match_ids
-        }
+        # Keep older cache entries: a transient league API error must not erase
+        # previously collected event history. Only current-season IDs are read.
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         goal_cache_path.write_text(
             json.dumps(event_cache, ensure_ascii=False, separators=(",", ":")),
