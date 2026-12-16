@@ -96,12 +96,9 @@ See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for the free-source audit and i
 La feuille de route validée en sept évolutions et son ordre de livraison sont documentés dans [docs/ROADMAP.md](docs/ROADMAP.md). Le premier incrément expose le rapport consolidé via `/api/scan/intelligence`. Les diagnostics sont descriptifs et ne modifient pas les scores de sélection. Les résultats restent en attente tant que les données ne sont pas suffisantes.
 
 
-## Journal, simulateur et analyse Back/Lay
 
-Une première interface expérimentale est disponible dans l'onglet **Journal & Trading** :
-- journal enrichi avec distinction entre cote d'entrée réelle et snapshots observés ;
-- contrôle GO / NO GO explicable ;
-- simulateur Back/Lay en argent fictif, sans placement d'ordre ;
-- état explicite de la connexion aux données de marché.
+## Journal et contrôle des stratégies
 
-Voir [docs/TRADING_TOOLS.md](docs/TRADING_TOOLS.md). La connexion Betfair n'est pas activée et aucun prix de marché n'est inventé.
+L'onglet **Journal & stratégies** regroupe le suivi des sélections et les contrôles explicables GO / NO GO pour BTTS, First Half Goal et Late Goal. Les cotes d'entrée et observations live restent distinctes ; aucun ROI n'est calculé sans mise et cote d'entrée réellement enregistrées.
+
+Voir [docs/TRADING_TOOLS.md](docs/TRADING_TOOLS.md). Aucun outil Back/Lay ni connexion Betfair n'est prévu.
