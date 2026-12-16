@@ -1,5 +1,8 @@
 
 from typing import Literal
+import secrets
+
+from fastapi import Header
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -25,6 +28,8 @@ from .late_goal_engine import (
 # =====================================
 
 from .data_normalizer import normalize_match_bundle
+from .config import settings
+from .scan_service import run_global_scan, get_latest_scan
 
 from .pitchapi import (
     extract_matches,
@@ -420,3 +425,37 @@ async def calculate_late_goal(
             status_code=500,
             detail=str(exc)
         )
+
+
+
+# =====================================
+# SCANNER GLOBAL AUTOMATIQUE
+# =====================================
+
+@app.post("/api/scan/run")
+async def trigger_global_scan(x_scan_token: str | None = Header(default=None)):
+    """Protected endpoint called by the scheduled GitHub Actions workflow."""
+    expected = settings.scan_trigger_token
+    if not expected:
+        raise HTTPException(
+            status_code=503,
+            detail="SCAN_TRIGGER_TOKEN n'est pas configuré dans Render."
+        )
+    if not x_scan_token or not secrets.compare_digest(x_scan_token, expected):
+        raise HTTPException(status_code=401, detail="Invalid scan trigger token.")
+    try:
+        return await run_global_scan()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Global scan failed: {exc}")
+
+
+@app.get("/api/scan/results")
+async def global_scan_results():
+    result = get_latest_scan()
+    if result is None:
+        return {
+            "status": "not_run",
+            "message": "Aucun scan n'a encore été exécuté depuis le dernier redémarrage du service.",
+            "selections": [],
+        }
+    return result
