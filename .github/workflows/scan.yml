@@ -62,13 +62,24 @@ jobs:
             echo "Missing GitHub Actions secret SCAN_TRIGGER_TOKEN"
             exit 1
           fi
-          curl --fail --show-error --silent \
-            --retry 3 --retry-all-errors --retry-delay 10 \
+          HTTP_STATUS=$(curl --silent --show-error \
             --max-time 240 \
             -X POST \
             -H "X-SCAN-TOKEN: $SCAN_TRIGGER_TOKEN" \
             "$RENDER_SCANNER_URL/api/scan/run" \
-            --output latest_scan.json
+            --output latest_scan.json \
+            --write-out "%{http_code}") || {
+              echo "Render request failed before receiving an HTTP response."
+              exit 1
+            }
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo "Render scanner returned HTTP $HTTP_STATUS."
+            echo "Response body:"
+            cat latest_scan.json
+            exit 1
+          fi
+          echo "Render scanner completed successfully."
+          cat latest_scan.json
       - name: Validate scan output and selection thresholds
         run: |
           python - <<'PY'
