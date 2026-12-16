@@ -168,9 +168,9 @@ async def run_global_scan() -> dict:
             except Exception as exc:
                 errors.append({"match_id": match.get("id"), "scanner": "Live snapshot", "error": str(exc)})
 
-        if _is_upcoming(status) or (
+        if history.get("events_complete") is True and (_is_upcoming(status) or (
             _is_live(status) and status != "half_time" and minute is not None and minute <= 45
-        ):
+        )):
             first_inputs = first_half_inputs(home_history, away_history)
             if first_inputs:
                 first_result = calculate_first_half_score(
@@ -185,7 +185,7 @@ async def run_global_scan() -> dict:
                     "breakdown": first_result,
                 }
 
-        if _is_live(status) and minute is not None and minute >= 75:
+        if history.get("events_complete") is True and _is_live(status) and minute is not None and minute >= 75:
             late_inputs = late_goal_inputs(home_history, away_history)
             if late_inputs:
                 late_result = calculate_late_goal_score(
@@ -226,9 +226,13 @@ async def run_global_scan() -> dict:
         "selections": selections,
         "errors": errors,
         "history_generated_at": cache.get("generated_at"),
+        "leagues_with_complete_event_history": sum(
+            1 for value in leagues_cache.values() if value.get("events_complete") is True
+        ),
+        "leagues_in_cache": len(leagues_cache),
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Les matchs sans historique suffisant sont exclus.",
+        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet.",
     }
     return LATEST_SCAN
