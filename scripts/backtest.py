@@ -85,6 +85,28 @@ def weighted_score(components, weights):
     return round(sum(components[key] * weights[key] for key in weights), 2)
 
 
+def btts_calibration(rows):
+    if not rows:
+        return {"brier_score": None, "bins": []}
+    brier = sum((row["score"] / 100 - float(bool(row["won"]))) ** 2 for row in rows) / len(rows)
+    bins = []
+    ranges = ((0, 50), (50, 60), (60, 70), (70, 75), (75, 80), (80, 90), (90, 101))
+    for lower, upper in ranges:
+        selected = [
+            row for row in rows
+            if lower <= row["score"] < upper
+        ]
+        if not selected:
+            continue
+        bins.append({
+            "range": f"{lower}-{min(100, upper)}",
+            "sample": len(selected),
+            "mean_predicted_percent": round(sum(row["score"] for row in selected) / len(selected), 2),
+            "observed_percent": round(100 * sum(bool(row["won"]) for row in selected) / len(selected), 2),
+        })
+    return {"brier_score": round(brier, 5), "bins": bins}
+
+
 def event_sample_counts(matches, events_by_match, team_id):
     total = home = away = 0
     for match in matches:
@@ -298,6 +320,7 @@ def main():
         "max_matches_per_league": MAX_MATCHES,
         "leagues_tested": len(groups),
         "markets": reports,
+        "btts_calibration": btts_calibration(evaluations.get("BTTS", [])),
         "threshold_analysis": threshold_analysis,
         "weight_sensitivity": weight_sensitivity,
         "skipped_reasons": dict(skipped),
