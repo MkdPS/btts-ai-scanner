@@ -143,6 +143,14 @@ async def run_global_scan() -> dict:
             "home_team": (match.get("home_team") or {}).get("name") if isinstance(match.get("home_team"), dict) else match.get("home_team_name"),
             "away_team": (match.get("away_team") or {}).get("name") if isinstance(match.get("away_team"), dict) else match.get("away_team_name"),
             "status": status,
+            "history_sample": {
+                "home_team_matches": home_history.get("matches"),
+                "away_team_matches": away_history.get("matches"),
+                "home_venue_matches": home_history.get("home", {}).get("matches"),
+                "away_venue_matches": away_history.get("away", {}).get("matches"),
+                "event_history_complete": history.get("events_complete") is True,
+                "event_coverage_percent": history.get("event_coverage_percent"),
+            },
             "scanners": {},
         }
 
