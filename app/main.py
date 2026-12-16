@@ -451,7 +451,7 @@ async def trigger_global_scan(x_scan_token: str | None = Header(default=None)):
 
 @app.get("/api/scan/results")
 async def global_scan_results():
-    result = get_latest_scan()
+    result = await get_latest_scan()
     if result is None:
         return {
             "status": "not_run",
