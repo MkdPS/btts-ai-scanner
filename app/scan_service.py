@@ -214,6 +214,11 @@ async def run_global_scan() -> dict:
 
         status = _status(match)
         kickoff = _kickoff_fields(match)
+        btts = btts_inputs(
+            home_history,
+            away_history,
+            history.get("league_average_goals_per_team_match"),
+        )
         item = {
             "match_id": match.get("id"),
             **kickoff,
