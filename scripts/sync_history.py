@@ -94,13 +94,14 @@ def season_value(league: dict) -> str | None:
     return None
 
 
-def extract_goal_events(payload: Any) -> list[dict]:
+def extract_goal_events(payload: Any) -> list[dict] | None:
     data = unwrap(payload)
     if not isinstance(data, dict):
-        return []
+        return None
     events = data.get("events")
     if not isinstance(events, list):
-        return []
+        return None
+    # An empty list is valid; a missing list is unavailable, not zero goals.
     # Keep only the small, xG-free event fields needed for goal timing.
     return [
         {
@@ -236,7 +237,7 @@ async def main():
 
                 missing_events = [
                     match for match in matches
-                    if str(match["id"]) not in event_cache
+                    if not isinstance(event_cache.get(str(match["id"])), list)
                 ]
                 selected = missing_events[:per_league_event_budget]
                 event_requests_used += len(selected)
@@ -245,21 +246,24 @@ async def main():
                     match_id = str(match["id"])
                     try:
                         result = await get_json(client, f"/matches/{match_id}/events", semaphore)
-                        return match_id, extract_goal_events(result), None
+                        events = extract_goal_events(result)
+                        if events is None:
+                            return match_id, None, "event response did not contain a valid events list"
+                        return match_id, events, None
                     except Exception as exc:
                         return match_id, None, str(exc)
 
                 event_results = await asyncio.gather(*(fetch_events(match) for match in selected))
                 for match_id, events, error in event_results:
-                    if error is None:
+                    if error is None and isinstance(events, list):
                         event_cache[match_id] = events
                     else:
-                        errors.append({"match_id": match_id, "error": error})
+                        errors.append({"match_id": match_id, "error": error or "event list unavailable"})
 
                 events_by_match = {
                     str(match["id"]): event_cache[str(match["id"])]
                     for match in matches
-                    if str(match["id"]) in event_cache
+                    if isinstance(event_cache.get(str(match["id"])), list)
                 }
                 stats = build_team_history(matches, events_by_match)
                 coverage = len(events_by_match) / len(matches) if matches else 0.0
