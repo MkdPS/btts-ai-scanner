@@ -195,7 +195,8 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
   <div class="perfgrid" id="goNoGoGrid"><div class="empty">Chargement des contrôles…</div></div>
  </section>
 </section>
-\n<div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
+
+<div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL"};
@@ -321,11 +322,13 @@ function renderHistory(){
  }
 }
 function setView(view){
- $("scannerView").classList.toggle("view-hidden",view!=="scanner");\n $("tradingView").classList.toggle("view-hidden",view!=="trading");
+ $("scannerView").classList.toggle("view-hidden",view!=="scanner");
+ $("tradingView").classList.toggle("view-hidden",view!=="trading");
  $("historyView").classList.toggle("view-hidden",view!=="history");
  document.querySelectorAll("#performanceView, #performanceView ~ .performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
- if(view==="history")renderHistory();\n if(view==="trading")loadTradingTools();
+ if(view==="history")renderHistory();
+ if(view==="trading")loadTradingTools();
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
 $("teamSearch").addEventListener("input",e=>{teamQuery=e.target.value.trim();if(scan)render();});
