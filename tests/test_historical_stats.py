@@ -1,7 +1,38 @@
 import unittest
 
 from app.data_normalizer import normalize_stats, normalize_advanced, normalize_events
-from app.historical_stats import build_team_history, first_half_inputs, late_goal_inputs
+from app.historical_stats import build_team_history, btts_inputs, first_half_inputs, late_goal_inputs
+
+
+
+class BttsSampleQualityTests(unittest.TestCase):
+    def _team(self, matches=10, venue_matches=6):
+        return {
+            "matches": matches,
+            "home": {
+                "matches": venue_matches,
+                "goals_scored_per_match": 1.8,
+                "goals_conceded_per_match": 1.2,
+            },
+            "away": {
+                "matches": venue_matches,
+                "goals_scored_per_match": 1.4,
+                "goals_conceded_per_match": 1.5,
+            },
+        }
+
+    def test_btts_accepts_adequate_season_and_venue_samples(self):
+        result = btts_inputs(self._team(), self._team(), 1.35)
+        self.assertIsNotNone(result)
+
+    def test_btts_rejects_small_overall_season_sample(self):
+        self.assertIsNone(btts_inputs(self._team(matches=7), self._team(), 1.35))
+
+    def test_btts_rejects_small_home_or_away_venue_sample(self):
+        self.assertIsNone(btts_inputs(self._team(venue_matches=4), self._team(), 1.35))
+
+    def test_btts_rejects_missing_league_average(self):
+        self.assertIsNone(btts_inputs(self._team(), self._team(), None))
 
 
 class NormalizerTests(unittest.TestCase):
