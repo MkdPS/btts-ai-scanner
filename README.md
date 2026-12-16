@@ -63,6 +63,14 @@ The latest result is saved on the separate `scanner-results` branch, so it does 
 
 The latest scan endpoint may briefly be empty before the first successful scheduled run. Render's free service can sleep between requests, so the first call after inactivity may take longer.
 
+## Suivi des cotes BTTS en direct
+
+Le tableau de bord propose une saisie horodatée des cotes BTTS observées en direct et leur conservation dans le registre de performance. Deux types sont séparés : la cote d'entrée réellement disponible (`live_entry`) et la cote observée juste avant le but validant (`pre_validation_goal`, rétrospective). Seule la cote d'entrée peut alimenter un rendement simulé.
+
+Pour activer l'enregistrement durable, ajouter dans les variables d'environnement Render `SCANNER_RESULTS_GITHUB_TOKEN`, un jeton GitHub limité au dépôt avec la permission **Contents: Read and write**. Ne jamais placer ce jeton dans le dépôt. L'endpoint est `POST /api/scan/performance/live-odds`.
+
+À ce stade, la collecte des cotes est manuelle : aucun flux bookmaker live autorisé n'est connecté. La feuille de route détaillée, les indicateurs prévus et les règles de calcul figurent dans [docs/LIVE_ODDS_TRACKING.md](docs/LIVE_ODDS_TRACKING.md).
+
 ## Local tests
 
 ```bash
