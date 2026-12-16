@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import httpx
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,8 +20,21 @@ THRESHOLD = 75.0
 LATEST_SCAN: dict | None = None
 
 
-def get_latest_scan():
-    return LATEST_SCAN
+async def get_latest_scan():
+    global LATEST_SCAN
+    if LATEST_SCAN is not None:
+        return LATEST_SCAN
+    # Durable public result is stored on a separate Git branch by GitHub Actions.
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/latest_scan.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url)
+            if response.status_code == 200:
+                LATEST_SCAN = response.json()
+                return LATEST_SCAN
+    except (httpx.HTTPError, ValueError):
+        pass
+    return None
 
 
 def _identifier(value: Any):
