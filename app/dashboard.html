@@ -91,7 +91,8 @@ function renderPerformance(){
   const value=document.createElement("div");value.className="rate";value.textContent=rate===null?"—":rate.toFixed(1)+"%";card.appendChild(value);
   const meta=document.createElement("div");meta.className="perfmeta";meta.textContent=won+" gagnés · "+lost+" perdus · "+pending+" en attente";card.appendChild(meta);
   const bar=document.createElement("div");bar.className="perfbar";const fill=document.createElement("span");fill.style.width=(rate||0)+"%";bar.appendChild(fill);card.appendChild(bar);
-  const foot=document.createElement("div");foot.className="perfmeta";foot.textContent=decided+" matchs terminés pris en compte";card.appendChild(foot);\n  if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
+  const foot=document.createElement("div");foot.className="perfmeta";foot.textContent=decided+" matchs terminés pris en compte";card.appendChild(foot);
+  if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
   root.appendChild(card);
  }
  $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
