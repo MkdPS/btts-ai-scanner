@@ -1,6 +1,36 @@
 import unittest
 
-from app.scan_service import _kickoff_fields, _live_minute
+from app.scan_service import _kickoff_fields, _live_minute, _data_quality, _form_conflicts
+
+
+
+class DataQualityTests(unittest.TestCase):
+    def test_quality_is_separate_from_prediction_score(self):
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).isoformat()
+        result = _data_quality(
+            {"matches": 12, "home": {"matches": 6}},
+            {"matches": 11, "away": {"matches": 5}},
+            {"events_complete": True, "event_coverage_percent": 100},
+            now,
+        )
+        self.assertEqual(result["level"], "high")
+        self.assertFalse(result["used_to_change_prediction_score"])
+        self.assertEqual(result["flags"], [])
+
+    def test_missing_event_history_is_flagged(self):
+        result = _data_quality(
+            {"matches": 8, "home": {"matches": 3}},
+            {"matches": 9, "away": {"matches": 4}},
+            {"events_complete": False, "event_coverage_percent": 0},
+            None,
+        )
+        self.assertIn("Historique des événements incomplet.", result["flags"])
+        self.assertEqual(result["level"], "low")
+
+    def test_season_recent_form_disagreement_is_flagged(self):
+        self.assertTrue(_form_conflicts({"scored_rate": 80, "last5_form": 20}))
+        self.assertFalse(_form_conflicts({"scored_rate": 55, "last5_form": 45}))
 
 
 class KickoffFieldTests(unittest.TestCase):
