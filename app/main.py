@@ -1,6 +1,10 @@
 
 from typing import Literal
 from pathlib import Path
+from datetime import datetime, timezone
+import base64
+import json
+import os
 import secrets
 
 from fastapi import Header
@@ -483,6 +487,83 @@ async def scan_performance():
             return response.json()
     except (httpx.HTTPError, ValueError):
         raise HTTPException(status_code=503, detail="Historique de performance temporairement indisponible.")
+
+
+
+class LiveOddsCapture(BaseModel):
+    match_id: str = Field(min_length=1, max_length=128)
+    decimal_odds: float = Field(gt=1.0, le=1000)
+    minute: int = Field(ge=1, le=130)
+    score: str = Field(pattern=r"^\\d{1,2}-\\d{1,2}$")
+    bookmaker: str = Field(min_length=1, max_length=80)
+    capture_type: Literal["live_entry", "pre_validation_goal"] = "live_entry"
+    captured_at: str | None = None
+
+
+@app.post("/api/scan/performance/live-odds")
+async def capture_live_odds(payload: LiveOddsCapture):
+    """Append a manually observed, timestamped BTTS live price to the GitHub ledger."""
+    token = os.getenv("SCANNER_RESULTS_GITHUB_TOKEN", "")
+    if not token:
+        raise HTTPException(
+            status_code=503,
+            detail="Le suivi durable des cotes nécessite SCANNER_RESULTS_GITHUB_TOKEN dans Render (accès Contents: Read and write).",
+        )
+    import httpx
+    api_url = "https://api.github.com/repos/MkdPS/btts-ai-scanner/contents/performance.json"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    raw_url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/performance.json"
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.get(raw_url, headers={"Cache-Control": "no-cache"})
+            response.raise_for_status()
+            database = response.json()
+            rows = database.get("selections", [])
+            target = next((row for row in rows if str(row.get("match_id")) == payload.match_id and row.get("scanner") == "BTTS"), None)
+            if target is None:
+                raise HTTPException(status_code=404, detail="Sélection BTTS introuvable dans l'historique.")
+            timestamp = payload.captured_at or datetime.now(timezone.utc).isoformat()
+            quote = {
+                "decimal_odds": round(payload.decimal_odds, 3),
+                "minute": payload.minute,
+                "score": payload.score,
+                "bookmaker": payload.bookmaker.strip(),
+                "capture_type": payload.capture_type,
+                "captured_at": timestamp,
+                "source": "manual_user_capture",
+            }
+            target.setdefault("live_odds_quotes", []).append(quote)
+            database.setdefault("audit_log", []).append({
+                "event": "live_odds_captured",
+                "at": timestamp,
+                "match_id": payload.match_id,
+                "scanner": "BTTS",
+                "decimal_odds": quote["decimal_odds"],
+                "minute": payload.minute,
+                "score": payload.score,
+                "capture_type": payload.capture_type,
+                "bookmaker": quote["bookmaker"],
+            })
+            current = await client.get(api_url, headers=headers, params={"ref": "scanner-results"})
+            current.raise_for_status()
+            file_info = current.json()
+            content = base64.b64encode(json.dumps(database, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii")
+            update = await client.put(api_url, headers=headers, json={
+                "message": f"Record BTTS live odds for {payload.match_id}",
+                "content": content,
+                "sha": file_info["sha"],
+                "branch": "scanner-results",
+            })
+            update.raise_for_status()
+            return {"status": "saved", "quote": quote, "audit_event": "live_odds_captured"}
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=503, detail=f"Enregistrement GitHub impossible : {str(exc)[:300]}")
 
 
 @app.get("/api/scan/backtest")
