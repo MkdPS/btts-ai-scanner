@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import httpx
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -145,11 +145,31 @@ async def run_global_scan() -> dict:
 
     now = datetime.now(timezone.utc)
     date = now.date().isoformat()
-    payload = await get_pitchapi_date(date, status="all")
-    matches = extract_matches(payload)
+    dates_to_scan = [
+        (now.date() + timedelta(days=offset)).isoformat()
+        for offset in range(7)
+    ]
+    matches_by_id = {}
+    provider_matches_count = 0
+    errors = []
+    for fixture_date in dates_to_scan:
+        try:
+            payload = await get_pitchapi_date(fixture_date, status="all")
+            day_matches = extract_matches(payload)
+            provider_matches_count += len(day_matches)
+            for match in day_matches:
+                match_id = match.get("id")
+                if match_id is not None:
+                    matches_by_id.setdefault(str(match_id), match)
+        except Exception as exc:
+            errors.append({
+                "date": fixture_date,
+                "scanner": "Fixtures",
+                "error": str(exc),
+            })
+    matches = list(matches_by_id.values())
     leagues_cache = cache.get("leagues", {})
     results = []
-    errors = []
 
     live_matches = [match for match in matches if _is_live(_status(match))]
     live_snapshot_ids = set()
@@ -246,7 +266,9 @@ async def run_global_scan() -> dict:
                     "breakdown": first_result,
                 }
 
-        if _is_live(status) and minute is not None and minute >= 75:
+        late_goal_is_live_candidate = _is_live(status) and minute is not None and minute >= 75
+        late_goal_is_pre_match_candidate = _is_upcoming(status)
+        if late_goal_is_live_candidate or late_goal_is_pre_match_candidate:
             if history.get("events_complete") is not True:
                 late_goal_blocked_incomplete_history += 1
             else:
@@ -260,11 +282,13 @@ async def run_global_scan() -> dict:
                     )
                     late_goal_evaluated_count += 1
                     item["scanners"]["Late Goal"] = {
-                        "minute": minute,
+                        "minute": minute if late_goal_is_live_candidate else None,
+                        "prediction_type": "live_75_plus" if late_goal_is_live_candidate else "pre_match",
                         "score": late_result["score"],
                         "unit": "points_out_of_100",
                         "selected": late_result["selected"],
                         "threshold": THRESHOLD,
+                        "method": "Season event history, venue split and last five matches; no xG.",
                         "breakdown": late_result,
                     }
 
@@ -333,7 +357,12 @@ async def run_global_scan() -> dict:
         "generated_at": now.isoformat(),
         "source": "PitchAPI",
         "date_utc": date,
+        "date_from_utc": dates_to_scan[0],
+        "date_to_utc": dates_to_scan[-1],
+        "days_scanned": len(dates_to_scan),
+        "dates_scanned_utc": dates_to_scan,
         "matches_checked": len(matches),
+        "provider_matches_returned_total": provider_matches_count,
         "matches_with_history": len(results),
         "matches_with_scores": len(results),
         "selections_count": len(selections),
@@ -351,6 +380,6 @@ async def run_global_scan() -> dict:
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": "BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
+        "note": "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. BTTS est une estimation en pourcentage; First Half et Late Goal sont des notes sur 100. Late Goal est évalué avant match pour les rencontres à venir et en direct à partir de la 75e minute. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half et Late Goal restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
     }
     return LATEST_SCAN
