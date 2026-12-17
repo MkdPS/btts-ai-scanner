@@ -564,6 +564,10 @@ function renderDiagnostics(){
   {name:"Late Goal Timing · expérimental",lines:[["Matchs évalués",s["Late Goal Timing"]?.evaluated??0],["Temps additionnel officiel manquant",s["Late Goal Timing"]?.live_diagnostics?.blocked_unknown_added_time??0],["Historique incomplet",s["Late Goal Timing"]?.live_diagnostics?.blocked_incomplete_event_history??0],["Cotes live intégrées","Non"],["Meilleure note",s["Late Goal Timing"]?.best_score==null?"—":Number(s["Late Goal Timing"].best_score).toFixed(1)+"/100"]]}
  ];
  for(const spec of specs){const card=node("article","diagcard");card.appendChild(node("h4","",spec.name));for(const [label,value] of spec.lines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));card.appendChild(line);}root.appendChild(card);}
+ const totalLeagues=Number(scan.leagues_in_cache||0),completeLeagues=Number(scan.leagues_with_complete_event_history||0);
+ const historyCard=node("article","diagcard");historyCard.appendChild(node("h4","","Historique PitchAPI"));
+ const historyLines=[["Ligues dans le cache",totalLeagues],["Historique événements complet",completeLeagues+" / "+totalLeagues],["Couverture complète",totalLeagues?((completeLeagues/totalLeagues)*100).toFixed(1)+"%":"—"],["Dernière synchronisation",scan.history_generated_at?new Date(scan.history_generated_at).toLocaleString("fr-FR"):"Non renseignée"]];
+ for(const [label,value] of historyLines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));historyCard.appendChild(line);}root.appendChild(historyCard);
  $("diagUpdated").textContent=scan.generated_at?"Scan du "+new Date(scan.generated_at).toLocaleString("fr-FR"):"Données du dernier scan";
 }
 function render(){
