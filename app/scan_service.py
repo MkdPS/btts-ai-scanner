@@ -171,13 +171,17 @@ def _data_quality(home: dict, away: dict, history: dict, cache_generated_at: Any
         freshness = 100.0 if age <= 3 else 70.0 if age <= 7 else 30.0 if age <= 14 else 0.0
     except (TypeError, ValueError):
         pass
-    score = round(sample * .40 + venue * .25 + events * .25 + freshness * .10)
+    events_complete = history.get("events_complete") is True and events >= 100.0
+    # Keep the displayed score conservative: rounding 99.75 to 100 would
+    # contradict an incomplete event-history flag. Truncation also prevents
+    # any partially missing component from being rounded up to a perfect score.
+    score = int(sample * .40 + venue * .25 + events * .25 + freshness * .10)
     flags = []
     if min(home_n, away_n) < 10:
         flags.append("Échantillon saison inférieur à 10 matchs.")
     if min(home_venue_n, away_venue_n) < 5:
         flags.append("Moins de 5 matchs domicile/extérieur.")
-    if history.get("events_complete") is not True:
+    if not events_complete:
         flags.append("Historique des événements incomplet.")
     if age is None or age > 7:
         flags.append("Cache historique absent, invalide ou âgé de plus de 7 jours.")
