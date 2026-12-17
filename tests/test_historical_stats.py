@@ -160,6 +160,49 @@ class NormalizerTests(unittest.TestCase):
 
 
 
+class OwnGoalAttributionTests(unittest.TestCase):
+    def _match(self):
+        return {
+            "id": "own-goal",
+            "date": "2026-01-01",
+            "status": "played",
+            "home_team": {"id": "home"},
+            "away_team": {"id": "away"},
+            "score_home": 1,
+            "score_away": 0,
+        }
+
+    def test_own_goal_is_credited_to_the_team_shown_by_running_score(self):
+        events = {
+            "own-goal": [{
+                "event_type": "Goal",
+                "minute": 82,
+                "team_id": "away",
+                "score_home": 1,
+                "score_away": 0,
+                "is_own_goal": True,
+            }]
+        }
+        result = build_team_history([self._match()], events)
+        self.assertEqual(result["teams"]["home"]["late_goal"]["scored_rate"], 100.0)
+        self.assertEqual(result["teams"]["away"]["late_goal"]["conceded_rate"], 100.0)
+        self.assertEqual(result["teams"]["away"]["late_goal"]["scored_rate"], 0.0)
+
+    def test_own_goal_without_score_context_is_not_misattributed(self):
+        events = {
+            "own-goal": [{
+                "event_type": "Goal",
+                "minute": 82,
+                "team_id": "away",
+                "is_own_goal": True,
+            }]
+        }
+        result = build_team_history([self._match()], events)
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertIsNone(result["teams"]["away"]["late_goal"]["scored_rate"])
+        self.assertTrue(result["teams"]["home"]["recent_matches"][0]["late_goal_involvement"])
+
+
 class LastFiveEventCoverageTests(unittest.TestCase):
     def _five_match_sample(self):
         matches = []
