@@ -197,8 +197,7 @@ function kickoffTimestamp(item){
  if(!raw)return Number.POSITIVE_INFINITY;
  const stamp=Date.parse(raw);
  if(!Number.isFinite(stamp))return Number.POSITIVE_INFINITY;
- // A date-only provider value has no kickoff time: keep it last within that day.
- return /^\d{4}-\d{2}-\d{2}$/.test(String(raw).trim())?stamp+86400000-1:stamp;
+ return stamp;
 }
 function localDayKey(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
@@ -233,6 +232,17 @@ function selectionsFor(data){
  }
  const order={"BTTS":0,"First Half Goal":1,"Late Goal":2,"Late Goal Timing":3};
  return rows.sort((a,b)=>{
+  const dayA=localDayKey(a.item),dayB=localDayKey(b.item);
+  if(dayA!==dayB){
+   if(dayA==="date-inconnue")return 1;
+   if(dayB==="date-inconnue")return -1;
+   return dayA.localeCompare(dayB);
+  }
+  const rawA=a.item.kickoff_datetime_utc||a.item.kickoff_time_utc||a.item.date;
+  const rawB=b.item.kickoff_datetime_utc||b.item.kickoff_time_utc||b.item.date;
+  const timedA=typeof rawA==="string"&&/T\d{2}:\d{2}/.test(rawA);
+  const timedB=typeof rawB==="string"&&/T\d{2}:\d{2}/.test(rawB);
+  if(timedA!==timedB)return timedA?-1:1;
   const ta=kickoffTimestamp(a.item),tb=kickoffTimestamp(b.item);
   if(ta!==tb)return ta-tb;
   return (order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0);
