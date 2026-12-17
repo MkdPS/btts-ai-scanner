@@ -68,10 +68,11 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return True
-    # A name alone is not enough to prove that a competition is a domestic
-    # league. Keep ambiguous entries out until provider metadata or a verified
-    # country is available; explicit league metadata above remains sufficient.
-    return bool(country)
+    # A country field only identifies geography; it does not prove that the
+    # competition is a domestic league (cups also carry a country). Require
+    # explicit provider classification above. Ambiguous legacy cache entries
+    # are deliberately excluded until refreshed with trustworthy metadata.
+    return False
 
 
 def _rate(values: list[bool | None]) -> float | None:
