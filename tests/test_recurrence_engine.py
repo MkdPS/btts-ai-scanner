@@ -184,6 +184,15 @@ class GlobalRecurrenceTests(unittest.TestCase):
         self.assertEqual(result["fixtures_without_eligible_team_profiles"], 1)
 
 
+
+    def test_verified_turkish_1_lig_overrides_international_provider_country(self):
+        self.assertTrue(_is_league_competition({
+            "league_id": "l_1BFfna",
+            "league_name": "1. Lig",
+            "country": "INT",
+            "country_code": "INT",
+        }))
+
     def test_classifier_excludes_continental_leagues_even_with_generic_league_metadata(self):
         cache = self._cache(self._rows("home"))
         for key, name, country in (
