@@ -3,6 +3,13 @@ from pathlib import Path
 
 
 class DashboardSafetyTests(unittest.TestCase):
+    def test_history_displays_fixture_kickoff_date_not_selection_date(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("function kickoffDateLabel(item)", dashboard)
+        self.assertIn("const values=[kickoffDateLabel(row)", dashboard)
+        self.assertIn("row.kickoff_datetime_utc||row.date||\"\"", dashboard)
+        self.assertNotIn("const values=[row.selected_at?new Date(row.selected_at)", dashboard)
+
     def test_dashboard_uses_text_nodes_for_dynamic_content(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertNotIn(".innerHTML", dashboard)
