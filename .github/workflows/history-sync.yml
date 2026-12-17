@@ -7,6 +7,7 @@ on:
     paths:
       - "app/historical_stats.py"
       - "scripts/sync_history.py"
+      - "scripts/audit_history.py"
       - ".github/workflows/history-sync.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -37,6 +38,8 @@ jobs:
           MAX_EVENT_REQUESTS: "11000"
           PITCHAPI_CONCURRENCY: "8"
         run: PYTHONPATH=. python scripts/sync_history.py
+      - name: Audit historical cache integrity
+        run: PYTHONPATH=. python scripts/audit_history.py
       - name: Commit refreshed history cache
         run: |
           git config user.name "github-actions[bot]"
