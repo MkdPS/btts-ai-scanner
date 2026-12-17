@@ -1,7 +1,7 @@
 
 from typing import Literal
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import base64
 import json
 import os
@@ -40,7 +40,7 @@ from .late_goal_timing_engine import (
 from .data_normalizer import normalize_match_bundle
 from .config import settings
 from .scan_service import run_global_scan, get_latest_scan, history_status
-from .recurrence_engine import build_global_recurrence
+from .recurrence_engine import build_global_recurrence, build_recurrence_fixtures
 
 from .pitchapi import (
     extract_matches,
@@ -649,3 +649,46 @@ async def global_team_recurrence():
     """Descriptive team recurrence rankings; does not alter scanner scores."""
     from .scan_service import load_history_cache
     return build_global_recurrence(load_history_cache())
+
+
+@app.get("/api/recurrence/fixtures")
+async def global_recurrence_fixtures(
+    market: Literal["first_half", "late_goal"] = "first_half",
+    window: Literal[10, 20] = 10,
+    metric: Literal["scored_rate", "conceded_rate", "involvement_rate"] = "scored_rate",
+):
+    """Cross-reference upcoming fixtures with verified recent team recurrence."""
+    from .scan_service import load_history_cache
+    cache = load_history_cache()
+    if not cache.get("available"):
+        return {
+            "status": "history_missing",
+            "message": "Le cache historique doit être synchronisé avant de croiser les récurrences.",
+            "fixtures_checked": 0,
+            "candidates_count": 0,
+            "fixtures": [],
+        }
+
+    now = datetime.now(timezone.utc)
+    fixtures = []
+    errors = []
+    for offset in range(7):
+        fixture_date = (now.date() + timedelta(days=offset)).isoformat()
+        try:
+            payload = await get_pitchapi_date(fixture_date, status="all")
+            day_matches = extract_matches(payload)
+            fixtures.extend(
+                match for match in day_matches
+                if str(match.get("status") or "").lower().replace("-", "_").replace(" ", "_")
+                in {"not_started", "scheduled", "upcoming", "fixture"}
+            )
+        except Exception as exc:
+            errors.append({"date": fixture_date, "error": str(exc)})
+
+    result = build_recurrence_fixtures(fixtures, cache, market, window, metric)
+    result["date_from_utc"] = now.date().isoformat()
+    result["date_to_utc"] = (now.date() + timedelta(days=6)).isoformat()
+    result["source"] = "PitchAPI + historical event cache"
+    result["history_generated_at"] = cache.get("generated_at")
+    result["errors"] = errors
+    return result

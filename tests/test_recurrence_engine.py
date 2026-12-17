@@ -1,36 +1,54 @@
 import unittest
 
-from app.recurrence_engine import build_global_recurrence
+from app.recurrence_engine import build_global_recurrence, build_recurrence_fixtures
 
 
 class GlobalRecurrenceTests(unittest.TestCase):
-    def _cache(self, recent):
+    def _cache(self, recent, second_recent=None):
+        teams = {
+            "team-1": {
+                "team_id": "team-1", "team_name": "Team One",
+                "matches": len(recent), "recent_matches": recent,
+            }
+        }
+        if second_recent is not None:
+            teams["team-2"] = {
+                "team_id": "team-2", "team_name": "Team Two",
+                "matches": len(second_recent), "recent_matches": second_recent,
+            }
         return {
             "generated_at": "2026-12-17T00:00:00Z",
             "source": "PitchAPI",
             "leagues": {
                 "league-1": {
-                    "league_id": "league-1",
-                    "league_name": "Test League",
-                    "country": "Test",
-                    "season": "2026/2027",
-                    "teams": {
-                        "team-1": {
-                            "team_id": "team-1",
-                            "team_name": "Team One",
-                            "matches": len(recent),
-                            "recent_matches": recent,
-                        }
-                    },
+                    "league_id": "league-1", "league_name": "Test League",
+                    "country": "Test", "season": "2026/2027", "teams": teams,
                 }
             },
         }
+
+    def _rows(self, venue, scored=True, conceded=False):
+        rows = []
+        for index in range(10):
+            actual_venue = venue if index < 5 else ("away" if venue == "home" else "home")
+            rows.append({
+                "date": f"2026-12-{17-index:02d}",
+                "venue": actual_venue,
+                "event_available": True,
+                "first_half_scored": scored if actual_venue == venue else False,
+                "first_half_conceded": conceded if actual_venue == venue else False,
+                "first_half_involvement": scored or conceded,
+                "late_goal_scored": scored if actual_venue == venue else False,
+                "late_goal_conceded": conceded if actual_venue == venue else False,
+                "late_goal_involvement": scored or conceded,
+            })
+        return rows
 
     def test_recent_first_half_and_late_rates_are_separate(self):
         recent = []
         for index in range(10):
             recent.append({
-                "date": f"2026-12-{17-index:02d}",
+                "date": f"2026-12-{17-index:02d}", "venue": "home",
                 "event_available": True,
                 "first_half_scored": index < 8,
                 "first_half_conceded": False,
@@ -48,7 +66,8 @@ class GlobalRecurrenceTests(unittest.TestCase):
 
     def test_missing_event_history_is_not_counted_as_zero(self):
         recent = [
-            {"date": f"2026-12-{17-index:02d}", "event_available": index < 7,
+            {"date": f"2026-12-{17-index:02d}", "venue": "home",
+             "event_available": index < 7,
              "first_half_scored": True if index < 7 else None,
              "first_half_conceded": False if index < 7 else None,
              "first_half_involvement": True if index < 7 else None,
@@ -67,14 +86,43 @@ class GlobalRecurrenceTests(unittest.TestCase):
     def test_twenty_match_window_requires_fifteen_verified_events(self):
         recent = [
             {"date": f"2026-{12 if index < 17 else 11:02d}-{17-index if index < 17 else 30-index:02d}",
-             "event_available": True, "first_half_scored": False,
-             "first_half_conceded": False, "first_half_involvement": False,
-             "late_goal_scored": False, "late_goal_conceded": False,
-             "late_goal_involvement": False}
+             "venue": "home", "event_available": True,
+             "first_half_scored": False, "first_half_conceded": False,
+             "first_half_involvement": False, "late_goal_scored": False,
+             "late_goal_conceded": False, "late_goal_involvement": False}
             for index in range(20)
         ]
         result = build_global_recurrence(self._cache(recent))
         self.assertTrue(result["teams"][0]["first_half"]["20"]["eligible"])
+
+    def test_fixture_radar_crosses_home_and_away_recent_patterns(self):
+        home_recent = self._rows("home", scored=True, conceded=False)
+        away_recent = self._rows("away", scored=False, conceded=True)
+        cache = self._cache(home_recent, away_recent)
+        fixtures = [{
+            "id": "fixture-1", "date": "2026-12-18",
+            "time_utc": "2026-12-18T18:00:00Z",
+            "league": {"id": "league-1", "name": "Test League", "country": "Test"},
+            "home_team": {"id": "team-1", "name": "Team One"},
+            "away_team": {"id": "team-2", "name": "Team Two"},
+        }]
+        result = build_recurrence_fixtures(fixtures, cache, "first_half", 10, "scored_rate")
+        self.assertEqual(result["candidates_count"], 1)
+        candidate = result["fixtures"][0]
+        self.assertEqual(candidate["home_signal"], 100.0)
+        self.assertEqual(candidate["home_basis"], "home")
+        self.assertEqual(candidate["away_basis"], "away")
+        self.assertEqual(candidate["unit"], "descriptive_index_not_probability")
+
+    def test_fixture_radar_excludes_matches_without_both_team_profiles(self):
+        cache = self._cache(self._rows("home"))
+        fixtures = [{
+            "id": "fixture-1", "league": {"id": "league-1"},
+            "home_team": {"id": "team-1"}, "away_team": {"id": "missing"},
+        }]
+        result = build_recurrence_fixtures(fixtures, cache)
+        self.assertEqual(result["candidates_count"], 0)
+        self.assertEqual(result["fixtures_without_eligible_team_profiles"], 1)
 
     def test_old_cache_without_recent_history_is_reported(self):
         cache = self._cache([])
