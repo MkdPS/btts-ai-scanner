@@ -115,7 +115,8 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
             "is_penalty": event.get("is_penalty", False),
         }
         for event in events
-        if isinstance(event, dict) and event.get("event_type") == "goal"
+        if isinstance(event, dict)
+        and str(event.get("event_type") or event.get("type") or "").strip().lower() == "goal"
     ]
 
 
