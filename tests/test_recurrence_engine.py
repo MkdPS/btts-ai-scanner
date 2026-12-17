@@ -183,5 +183,49 @@ class GlobalRecurrenceTests(unittest.TestCase):
         self.assertEqual(result["fixtures_without_eligible_team_profiles"], 1)
 
 
+    def test_classifier_excludes_continental_leagues_even_with_generic_league_metadata(self):
+        cache = self._cache(self._rows("home"))
+        for key, name, country in (
+            ("ucl", "UEFA Champions League", "Europe"),
+            ("uel", "UEFA Europa League", "UEFA"),
+            ("uecl", "UEFA Conference League", "International"),
+            ("lib", "Copa Libertadores", "South America"),
+            ("cup", "League Cup", "England"),
+        ):
+            cache["leagues"][key] = {
+                "league_id": key,
+                "league_name": name,
+                "country": country,
+                "competition_type": "league",
+                "teams": {
+                    "team-1": {
+                        "team_id": "team-1", "team_name": "Team One",
+                        "matches": 10, "recent_matches": self._rows("home"),
+                    }
+                },
+            }
+
+        result = build_global_recurrence(cache)
+        self.assertEqual(result["teams_count"], 1)
+        self.assertEqual(result["excluded_cup_or_international_competitions"], 5)
+        self.assertEqual(result["teams"][0]["league_name"], "Test League")
+
+    def test_classifier_rejects_competitions_without_domestic_country_evidence(self):
+        cache = self._cache(self._rows("home"))
+        cache["leagues"]["ambiguous"] = {
+            "league_id": "ambiguous",
+            "league_name": "Premier Division",
+            "teams": {
+                "team-1": {
+                    "team_id": "team-1", "team_name": "Team One",
+                    "matches": 10, "recent_matches": self._rows("home"),
+                }
+            },
+        }
+        result = build_global_recurrence(cache)
+        self.assertEqual(result["teams_count"], 1)
+        self.assertEqual(result["excluded_cup_or_international_competitions"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

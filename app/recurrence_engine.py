@@ -14,12 +14,25 @@ CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
     "trophy", "shield", "supercopa", "super cup", "knockout",
 )
+INTERNATIONAL_COMPETITION_MARKERS = (
+    "champions league", "europa league", "conference league",
+    "libertadores", "sudamericana", "copa america", "world cup",
+    "club world cup", "nations league", "asian cup", "africa cup",
+    "afcon", "gold cup", "uefa euro", "continental",
+)
+INTERNATIONAL_COUNTRY_MARKERS = {
+    "international", "world", "international competitions",
+    "uefa", "fifa", "conmebol", "concacaf", "caf", "afc", "ofc",
+    "europe", "asia", "africa", "south america", "north america",
+}
 
 def _is_league_competition(league: dict) -> bool:
     """Keep domestic league competitions; exclude cups and international tournaments.
 
-    Prefer explicit provider metadata when present. Older caches only carry
-    country/name, so use conservative, transparent fallbacks for those records.
+    Explicit provider cup flags and recognizable international tournament
+    names take precedence over generic "league" metadata. Older caches often
+    contain only country/name, so ambiguous international competitions are
+    rejected using a conservative, transparent fallback.
     """
     if not isinstance(league, dict):
         return False
@@ -27,9 +40,16 @@ def _is_league_competition(league: dict) -> bool:
         value = league.get(key)
         if isinstance(value, bool) and value:
             return False
+
     country = str(league.get("country") or "").strip().lower()
-    if country in {"international", "world", "international competitions"}:
+    name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
+    if country in INTERNATIONAL_COUNTRY_MARKERS:
         return False
+    if any(marker in name for marker in CUP_NAME_MARKERS):
+        return False
+    if any(marker in name for marker in INTERNATIONAL_COMPETITION_MARKERS):
+        return False
+
     value = league.get("is_league")
     if isinstance(value, bool):
         return value
@@ -37,14 +57,13 @@ def _is_league_competition(league: dict) -> bool:
         value = league.get(key)
         if isinstance(value, str) and value.strip():
             normalized = value.strip().lower().replace("-", "_").replace(" ", "_")
-            if any(token in normalized for token in ("cup", "knockout", "tournament")):
+            if any(token in normalized for token in ("cup", "knockout", "tournament", "international")):
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
-                return True
-    name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
-    if any(marker in name for marker in CUP_NAME_MARKERS):
-        return False
-    return True
+                return bool(country)
+    # Legacy PitchAPI records usually provide a country and competition name.
+    # Do not silently include records with no evidence of a domestic league.
+    return bool(country)
 
 
 def _rate(values: list[bool | None]) -> float | None:
