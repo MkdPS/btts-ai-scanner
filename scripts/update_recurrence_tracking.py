@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -20,6 +21,17 @@ def read_json(path: Path, default):
     with path.open("r", encoding="utf-8") as file:
         return json.load(file)
 
+
+
+def has_valid_concordance(fixture: dict) -> bool:
+    """Reject malformed/out-of-range scores without biasing the ledger toward 70+."""
+    if not isinstance(fixture, dict):
+        return False
+    try:
+        score = float(fixture.get("concordance_index"))
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return math.isfinite(score) and 0.0 <= score <= 100.0
 
 def main():
     output = Path(os.getenv("RECURRENCE_TRACKING_OUTPUT", "recurrence_tracking.json"))
@@ -42,9 +54,7 @@ def main():
         for profile in payload["profiles"]
         if isinstance(profile, dict) and profile.get("status") == "ok"
         for fixture in profile.get("fixtures", [])
-        if isinstance(fixture, dict)
-        and fixture.get("concordance_index") is not None
-        and 0.0 <= float(fixture["concordance_index"]) <= 100.0
+        if has_valid_concordance(fixture)
     ]
 
     database = merge_detections(database, fixtures)
