@@ -109,8 +109,10 @@ def settle_detections(database: dict, match_archive: dict, events_by_match: dict
             continue
         boundary = 45 if market == "first_half" else 75
         goals = _goal_events(verified)
-        qualifying = [event for event in goals if (_minute(event) or 0) <= boundary] if market == "first_half" else [
-            event for event in goals if (_minute(event) or 0) >= boundary
+        qualifying = [
+            event for event in goals
+            if _minute(event) is not None
+            and (_minute(event) <= boundary if market == "first_half" else _minute(event) >= boundary)
         ]
         success = bool(qualifying)
         row.update({
