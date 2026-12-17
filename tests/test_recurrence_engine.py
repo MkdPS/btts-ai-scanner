@@ -223,6 +223,11 @@ class GlobalRecurrenceTests(unittest.TestCase):
             "country_code": "INT",
             "source_catalogue": "PitchAPI /leagues",
         }))
+        self.assertTrue(_is_league_competition({
+            "league_id": "l_1BFfna",
+            "league_name": "1. Lig",
+            "country_code": "INT",
+        }))
         self.assertFalse(_is_league_competition({
             "league_name": "Champions League",
             "source_catalogue": "PitchAPI /leagues",
