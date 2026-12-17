@@ -284,8 +284,13 @@ async def main():
                 for match in matches:
                     match_id = str(match["id"])
                     cached_events = event_cache.get(match_id)
+                    home = match.get("home_team") or match.get("home") or {}
+                    away = match.get("away_team") or match.get("away") or {}
+                    home_id = home.get("id") if isinstance(home, dict) else match.get("home_team_id")
+                    away_id = away.get("id") if isinstance(away, dict) else match.get("away_team_id")
                     if isinstance(cached_events, list) and not event_list_matches_score(
-                        cached_events, match.get("score_home"), match.get("score_away")
+                        cached_events, match.get("score_home"), match.get("score_away"),
+                        home_id, away_id,
                     ):
                         refresh_event_ids.add(match_id)
                         event_cache.pop(match_id, None)
@@ -294,9 +299,9 @@ async def main():
                     match for match in matches
                     if not isinstance(event_cache.get(str(match["id"])), list)
                 ]
-                # Refresh legacy own-goal event records first so the new
-                # score-based attribution is available without re-fetching
-                # every unchanged match in the free-tier cache.
+                # Refresh event lists that still fail score-sequence reconciliation.
+                # Valid duplicate rows are filtered by the history builder; unresolved
+                # sequences remain blocked rather than being interpreted as no goals.
                 priority_refresh = [
                     match for match in missing_events
                     if str(match["id"]) in refresh_event_ids
