@@ -1,0 +1,53 @@
+name: Automatic pre-match BTTS odds
+
+on:
+  workflow_dispatch:
+  schedule:
+    # One daily collection stays within the 100-request free API-Football plan.
+    - cron: "40 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  # All odds and scanner workflows update the same durable ledger.
+  group: scanner-results-publisher
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main branch (collector code)
+        uses: actions/checkout@v4
+      - name: Restore durable performance ledger
+        run: |
+          git fetch origin scanner-results:refs/remotes/origin/scanner-results
+          git show origin/scanner-results:performance.json > performance.json
+          git show origin/scanner-results:api_football_prematch_market.json > api_football_prematch_market.json 2>/dev/null || true
+      - name: Install dependency
+        run: python -m pip install httpx
+      - name: Capture pre-match BTTS odds
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PERFORMANCE_FILE: performance.json
+          PREMATCH_MARKET_FILE: api_football_prematch_market.json
+          PREMATCH_MAX_REQUESTS: "25"
+        run: python scripts/capture_prematch_odds.py
+      - name: Publish updated ledger
+        run: |
+          git worktree add /tmp/scanner-results origin/scanner-results
+          cp performance.json /tmp/scanner-results/performance.json
+          if [ -f api_football_prematch_market.json ]; then
+            cp api_football_prematch_market.json /tmp/scanner-results/api_football_prematch_market.json
+          fi
+          git -C /tmp/scanner-results config user.name "github-actions[bot]"
+          git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/scanner-results add performance.json api_football_prematch_market.json
+          if git -C /tmp/scanner-results diff --cached --quiet; then
+            echo "No new pre-match BTTS quotes to record."
+          else
+            git -C /tmp/scanner-results commit -m "Capture pre-match BTTS odds quotes"
+            git -C /tmp/scanner-results push origin HEAD:scanner-results
+          fi
