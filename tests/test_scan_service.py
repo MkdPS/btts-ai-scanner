@@ -93,6 +93,10 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
             "generated_at": "2026-12-16T00:00:00Z",
             "leagues": {
                 "league-1": {
+                    # Explicit provider-like metadata: this fixture is a
+                    # domestic league, not an ambiguous competition.
+                    "country": "England",
+                    "competition_type": "league",
                     "league_average_goals_per_team_match": 1.35,
                     "teams": {"home-1": home, "away-1": away},
                     "events_complete": False,
