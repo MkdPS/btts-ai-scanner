@@ -426,9 +426,10 @@ function render(){
   const item=x.item,hay=[item.home_team,item.away_team,item.league].join(" ").toLocaleLowerCase("fr");
   if(teamQuery&&!hay.includes(teamQuery.toLocaleLowerCase("fr")))return false;
   if(leagueQuery&&item.league!==leagueQuery)return false;
-  const day=String(item.date||item.kickoff_datetime_utc||"").slice(0,10);
-  if(dateFrom&&(!day||day<dateFrom))return false;
-  if(dateTo&&(!day||day>dateTo))return false;
+  // Apply the date filters to the same Europe/Paris calendar day used by the headings.
+  const day=localDayKey(item);
+  if(dateFrom&&(day==="date-inconnue"||day<dateFrom))return false;
+  if(dateTo&&(day==="date-inconnue"||day>dateTo))return false;
   return true;
  });
  $("checked").textContent=scan.matches_checked??"—";
