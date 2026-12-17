@@ -13,6 +13,7 @@ VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
     "trophy", "shield", "supercopa", "super cup", "knockout",
+    "taca", "taça",
 )
 INTERNATIONAL_COMPETITION_MARKERS = (
     "champions league", "europa league", "conference league",
