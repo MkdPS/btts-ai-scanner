@@ -61,7 +61,7 @@ def _is_league_competition(league: dict) -> bool:
             if any(token in normalized for token in ("cup", "knockout", "tournament", "international")):
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
-                return bool(country)
+                return True
     # PitchAPI's current /leagues catalogue may omit country and type fields
     # even for its domestic league entries. Once explicit cup/international
     # markers and contradictory provider metadata have been rejected above,
