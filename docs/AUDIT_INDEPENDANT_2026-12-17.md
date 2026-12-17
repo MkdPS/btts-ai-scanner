@@ -265,3 +265,21 @@ Un prix live ne remplit plus automatiquement la cote d'entrée d'une sélection 
 - Les coefficients restent inchangés.
 
 **Conclusion mise à jour :** la fiabilité des historiques événementiels et l'attribution des buts ont progressé de façon mesurable. Les limites restantes sont circonscrites : 17 historiques non résolus, fournisseur de cotes suspendu, validation prospective insuffisante et interface à simplifier.
+
+
+### 8.8 Confirmation finale du déploiement et du scan (15:32 UTC)
+
+Le workflow de scan a ensuite terminé avec succès après correction du `PYTHONPATH` du script de publication. Le scan Render a été déclenché, validé et publié sur `scanner-results`.
+
+Dernier scan publié :
+- 315 matchs contrôlés ;
+- BTTS : 271 évaluations, 11 sélections au seuil 75 ;
+- First Half Goal : 251 évaluations, 0 sélection ; meilleur score 72,86 ;
+- Late Goal : 0 évaluation, car aucun match n'était live à partir de la 75e minute ; 313 matchs à venir explicitement exclus ;
+- aucun item Late Goal pré-match n'est publié.
+
+Le registre de performance conserve 14 sélections historiques, mais toujours **0 cote d'entrée et 0 snapshot pré-match**, car l'API-Football a répondu que le compte était suspendu. Le nouveau collecteur ne transforme pas les prix live en cotes d'entrée pré-match.
+
+Les tests Python et le backtest ont tous deux terminé avec succès après les corrections de réconciliation et de classification. Le dernier backtest publié est celui de 15:31 UTC, avec 65 groupes compétition/saison.
+
+Le déploiement et le scan sont donc confirmés. Le blocage restant sur les cotes est externe au code : réactivation du compte API-Football ou choix d'un fournisseur gratuit alternatif. L'épuration graphique reste le prochain chantier une fois ce point clarifié.
