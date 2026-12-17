@@ -131,5 +131,32 @@ class NormalizerTests(unittest.TestCase):
 
 
 
+    def test_period_baselines_measure_match_involvement_not_goal_counts(self):
+        matches = [
+            {"id": "multi", "date": "2026-01-01",
+             "home_team": {"id": "h"}, "away_team": {"id": "a"},
+             "score_home": 3, "score_away": 0},
+            {"id": "none", "date": "2026-01-02",
+             "home_team": {"id": "a"}, "away_team": {"id": "h"},
+             "score_home": 0, "score_away": 0},
+        ]
+        events = {
+            "multi": [
+                {"type": "goal", "minute": 10, "team_id": "h"},
+                {"type": "goal", "minute": 20, "team_id": "h"},
+                {"type": "goal", "minute": 80, "team_id": "h"},
+                {"type": "goal", "minute": 85, "team_id": "h"},
+            ],
+            "none": [],
+        }
+        result = build_team_history(matches, events)
+        # One of two matches had first-half involvement and one of two had
+        # late involvement. Additional goals in those matches do not change
+        # the incidence baseline.
+        self.assertEqual(result["teams"]["h"]["first_half"]["attack_defense"], 50.0)
+        self.assertEqual(result["teams"]["h"]["late_goal"]["attack_defense"], 50.0)
+
+
+
 if __name__ == "__main__":
     unittest.main()
