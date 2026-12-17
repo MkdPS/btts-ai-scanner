@@ -403,7 +403,7 @@ function dateTime(item){
  if(Number.isNaN(d.getTime()))return "Horaire non communiqué";
  return new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(d)+" (Paris)";
 }
-function statusLabel(s){const v=(s||"").toLowerCase();if(["started","live","in_progress","inplay","playing","first_half","second_half","half_time"].some(x=>v.includes(x)))return "EN DIRECT";if(["not_started","scheduled","upcoming","fixture"].includes(v))return "À VENIR";return s||"Statut inconnu"}
+function statusLabel(s,item){const v=(s||"").toLowerCase();const kickoff=item?kickoffTimestamp(item):Number.POSITIVE_INFINITY;if(Number.isFinite(kickoff)&&kickoff>Date.now())return "À VENIR";if(["started","live","in_progress","inplay","playing","first_half","second_half","half_time"].some(x=>v.includes(x)))return "EN DIRECT";if(["not_started","scheduled","upcoming","fixture"].includes(v))return "À VENIR";return s||"Statut inconnu"}
 function selectionsFor(data){
  const rows=[];
  for(const item of (data.selections||[])){
@@ -810,7 +810,7 @@ function render(){
    meterFill.style.width=(Number.isFinite(numericScore)?Math.max(0,Math.min(100,numericScore)):0)+"%";
    meter.appendChild(meterFill);left.appendChild(meter);
    bottom.appendChild(left);
-   bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status)));
+   bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status,item)));
    card.appendChild(bottom);
    const hs=item.history_sample||{};card.appendChild(node("div","sample","Échantillon historique : "+(hs.home_team_matches??"—")+" matchs "+(item.home_team||"domicile")+" · "+(hs.away_team_matches??"—")+" matchs "+(item.away_team||"extérieur")+" · "+(hs.home_venue_matches??"—")+" domicile / "+(hs.away_venue_matches??"—")+" extérieur"));
    const breakdown=result.breakdown;
