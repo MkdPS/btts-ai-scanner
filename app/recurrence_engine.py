@@ -23,7 +23,7 @@ INTERNATIONAL_COMPETITION_MARKERS = (
     "olympic", "international friendly", "world qualifier",
 )
 INTERNATIONAL_COUNTRY_MARKERS = {
-    "international", "world", "international competitions",
+    "international", "int", "intl", "world", "international competitions",
     "uefa", "fifa", "conmebol", "concacaf", "caf", "afc", "ofc",
     "europe", "asia", "africa", "south america", "north america",
 }
@@ -43,7 +43,12 @@ def _is_league_competition(league: dict) -> bool:
         if isinstance(value, bool) and value:
             return False
 
-    country = str(league.get("country") or "").strip().lower()
+    country = str(
+        league.get("country")
+        or league.get("country_name")
+        or league.get("country_code")
+        or ""
+    ).strip().lower()
     name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
     if country in INTERNATIONAL_COUNTRY_MARKERS:
         return False
