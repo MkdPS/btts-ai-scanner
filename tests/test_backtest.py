@@ -1,9 +1,23 @@
 import unittest
 
-from scripts.backtest import event_sample_counts, goal_flags, parse_date, raw_components, weighted_score, btts_calibration
+from scripts.backtest import (
+    event_sample_counts, goal_flags, is_domestic_league_match, parse_date,
+    raw_components, weighted_score, btts_calibration,
+)
 
 
 class BacktestSafetyTests(unittest.TestCase):
+    def test_backtest_uses_only_domestic_league_metadata(self):
+        metadata = {
+            "league-1": {"league_name": "Ligue 1", "country": "France"},
+            "cup-1": {"league_name": "FA Cup", "country": "England"},
+            "int-1": {"league_name": "Champions League", "country": "INT-2"},
+        }
+        self.assertTrue(is_domestic_league_match({"league_id": "league-1"}, metadata))
+        self.assertFalse(is_domestic_league_match({"league_id": "cup-1"}, metadata))
+        self.assertFalse(is_domestic_league_match({"league_id": "int-1"}, metadata))
+        self.assertFalse(is_domestic_league_match({"league_id": "missing"}, metadata))
+
     def test_goal_flags_include_first_half_and_late_periods(self):
         flags = goal_flags([
             {"event_type": "goal", "minute": 45, "minute_added": 2},
