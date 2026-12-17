@@ -3,10 +3,20 @@ import unittest
 from scripts.backtest import (
     event_sample_counts, goal_flags, is_domestic_league_match, parse_date,
     raw_components, weighted_score, btts_calibration, strategy_availability,
+    model_version_manifest,
 )
 
 
 class BacktestSafetyTests(unittest.TestCase):
+    def test_backtest_model_version_manifest_marks_live_models_unbacktested(self):
+        manifest = model_version_manifest()
+        self.assertEqual(set(manifest["backtested"]), {"BTTS", "First Half Goal"})
+        self.assertEqual(
+            set(manifest["live_only_not_backtested"]),
+            {"Late Goal", "Late Goal Timing"},
+        )
+        self.assertEqual(manifest["backtested"]["BTTS"], "btts-poisson-venue-v1")
+
     def test_backtest_uses_only_domestic_league_metadata(self):
         metadata = {
             "league-1": {"league_name": "Ligue 1", "country": "France"},
