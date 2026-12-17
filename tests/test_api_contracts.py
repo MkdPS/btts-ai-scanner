@@ -17,6 +17,11 @@ class ApiContractTests(unittest.TestCase):
         self.assertEqual(window["schema"]["maximum"], 20)
         self.assertEqual(window["schema"]["multipleOf"], 10)
 
+    def test_manual_odds_capture_only_accepts_live_observations(self):
+        schema = app.openapi()["components"]["schemas"]["LiveOddsCapture"]["properties"]
+        self.assertEqual(schema["capture_type"]["enum"], ["live_entry"])
+        self.assertNotIn("captured_at", schema)
+
 
 if __name__ == "__main__":
     unittest.main()
