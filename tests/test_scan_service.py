@@ -46,6 +46,30 @@ class DataQualityTests(unittest.TestCase):
         self.assertIn("Historique des événements incomplet.", result["flags"])
         self.assertEqual(result["level"], "low")
 
+    def test_incomplete_event_history_can_never_show_perfect_quality(self):
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).isoformat()
+        result = _data_quality(
+            {"matches": 12, "home": {"matches": 6}},
+            {"matches": 11, "away": {"matches": 5}},
+            {"events_complete": False, "event_coverage_percent": 99.25},
+            now,
+        )
+        self.assertEqual(result["score"], 99)
+        self.assertIn("Historique des événements incomplet.", result["flags"])
+
+    def test_partial_component_is_not_rounded_up_to_perfect_quality(self):
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).isoformat()
+        result = _data_quality(
+            {"matches": 12, "home": {"matches": 6}},
+            {"matches": 11, "away": {"matches": 5}},
+            {"events_complete": True, "event_coverage_percent": 99.99},
+            now,
+        )
+        self.assertEqual(result["score"], 99)
+        self.assertIn("Historique des événements incomplet.", result["flags"])
+
     def test_season_recent_form_disagreement_is_flagged(self):
         self.assertTrue(_form_conflicts({"scored_rate": 80, "last5_form": 20}))
         self.assertFalse(_form_conflicts({"scored_rate": 55, "last5_form": 45}))
