@@ -727,6 +727,28 @@ function renderBacktest(){
   }
   root.appendChild(card);
  }
+ // Display observed reliability and score calibration as a dedicated card.
+ const bttsThreshold=thresholds.BTTS?.["75"];
+ const calibrationCard=node("article","perfcard");
+ calibrationCard.appendChild(node("h4","","Fiabilité observée · BTTS ≥ 75/100"));
+ const observedRate=bttsThreshold?.success_rate;
+ calibrationCard.appendChild(node("div","rate",observedRate==null?"—":Number(observedRate).toFixed(2)+"%"));
+ calibrationCard.appendChild(node("div","perfmeta",
+  (bttsThreshold?.won??0)+" gagnés · "+(bttsThreshold?.lost??0)+" perdus · "+(bttsThreshold?.selected??0)+" sélections historiques"));
+ const calibrationBins=(backtestData.btts_calibration?.bins||[])
+  .filter(x=>["75-80","80-90","90-100"].includes(x.range));
+ for(const bin of calibrationBins){
+  calibrationCard.appendChild(node("div","perfmeta",
+   bin.range+" : score moyen "+Number(bin.mean_predicted_percent).toFixed(1)+
+   " · réussite observée "+Number(bin.observed_percent).toFixed(1)+
+   "% (n="+Number(bin.sample)+")"));
+ }
+ calibrationCard.appendChild(node("div","perfmeta",
+  "Le score /100 sert au classement ; il ne constitue pas encore une probabilité calibrée."));
+ if(bttsThreshold?.minimum_sample_met!==true){
+  calibrationCard.appendChild(node("div","perfmeta","Échantillon minimum non atteint : interprétation prudente."));
+ }
+ root.appendChild(calibrationCard);
  $("backtestUpdated").textContent=backtestData.generated_at?"Rapport actualisé le "+new Date(backtestData.generated_at).toLocaleString("fr-FR"):"Rapport disponible";
  const brier=backtestData.btts_calibration?.brier_score;
  const bins=backtestData.btts_calibration?.bins||[];
