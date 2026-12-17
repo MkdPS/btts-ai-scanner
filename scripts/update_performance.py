@@ -344,12 +344,12 @@ def _model_snapshot_summary(snapshots: list) -> dict:
         if at and (bucket["latest_evaluated_at"] is None or str(at) > str(bucket["latest_evaluated_at"])):
             bucket["latest_evaluated_at"] = at
     return {
-        scanner: {
+        market: {
             version: metrics
-            for (market, version), metrics in grouped.items()
-            if market == scanner
+            for (group_market, version), metrics in grouped.items()
+            if group_market == market
         }
-        for scanner, _version in grouped
+        for market in sorted({market for market, _version in grouped})
     }
 
 
