@@ -184,3 +184,84 @@ Les références méthodologiques consultées insistent sur la séparation tempo
 Le projet dispose d'un socle logiciel réel, modulaire et automatisé. La priorité n'est pas d'ajouter des modèles ni de modifier les pondérations. Elle est de rendre chaque donnée traçable, de résoudre les ambiguïtés de stratégie, de compléter les historiques nécessaires et de constituer un registre prospectif complet avec des cotes réellement observées.
 
 À ce stade, BTTS présente un premier signal historique à surveiller, mais ni la calibration ni le rendement ne sont démontrés. First Half Goal manque de volume de sélections. Late Goal ne peut pas encore être jugé comme stratégie live à partir du backtest actuel. La prochaine étape doit donc être la fiabilisation et la mesure, pas l'optimisation opportuniste.
+
+
+---
+
+## 8. Addendum — implementation and revalidation (17 décembre 2026, 15:32 UTC)
+
+Les constats ci-dessous remplacent les chiffres initiaux lorsqu'ils concernent les mêmes données.
+
+### 8.1 Late Goal : définition rendue cohérente
+
+- Le scan global n'évalue désormais Late Goal que pour un match réellement live à partir de la minute 75.
+- Les rencontres à venir sont explicitement exclues de ce moteur.
+- Le backtest pré-match n'essaie plus de reconstruire une stratégie live à partir d'un historique de buts final.
+- Le rapport indique `not_evaluable_without_live_snapshots` tant que des snapshots de prédiction live horodatés ne sont pas archivés.
+- Late Goal Timing reste un moteur séparé, expérimental.
+
+### 8.2 Historiques d'événements : 125 incohérences réconciliées
+
+Le premier audit trouvait 142 historiques dont le nombre brut d'événements « goal » ne correspondait pas au score final. L'inspection des séquences a montré que certaines réponses PitchAPI contenaient des lignes anciennes/dupliquées : le score courant de l'événement correspond au score avant le but, et non au score après celui-ci.
+
+Une relecture prudente de la séquence a été ajoutée :
+- un événement est accepté si le score de l'événement correspond au score courant attendu ;
+- l'équipe créditée doit être l'une des deux équipes du match ;
+- le score est incrémenté pour cette équipe ;
+- une ligne dont le score est déjà en retard sur le score courant peut être ignorée comme doublon obsolète ;
+- tout saut de score, identifiant d'équipe inconnu ou désaccord final laisse le match invalide.
+
+Résultat après synchronisation :
+- **11 714 historiques vérifiés sur 11 731** ;
+- **17 historiques encore invalides** ;
+- **61 compétitions complètes sur 77**, contre 35 auparavant ;
+- couverture vérifiée : environ **99,85 %**.
+
+Les 17 cas restants demeurent bloqués ; aucune correction automatique n'est tentée lorsqu'une séquence ne peut pas être prouvée.
+
+### 8.3 Attribution domicile/extérieur : correction d'une erreur de lecture du score
+
+Sur les 11 589 historiques qui passaient déjà le contrôle du nombre de buts :
+- le comptage direct de `team_id` par équipe reproduit exactement les scores domicile et extérieur dans les 11 589 matchs ;
+- ce contrôle inclut 971 matchs comportant au moins un but contre son camp ;
+- l'ancienne méthode interprétant les variations de `score_home/score_away` comme des scores après le but attribuait mal au moins un but dans 417 de ces matchs, dont 398 avec but contre son camp.
+
+Le moteur utilise maintenant `team_id` comme équipe créditée. Les événements réconciliés sont aussi utilisés par le règlement des marchés First Half Goal et Late Goal, afin qu'une ligne dupliquée ne bloque pas inutilement le règlement.
+
+La documentation PitchAPI décrit ces champs comme le score courant au moment de l'événement : [référence officielle Events API](https://pitchapi.dev/docs/events).
+
+### 8.4 Périmètre championnat : exception fournisseur vérifiée
+
+Le catalogue PitchAPI étiquetait `1. Lig` avec `country=INT`, ce qui faisait exclure à tort ce championnat domestique turc. Une exception limitée à l'identifiant exact `l_1BFfna` et au nom `1. Lig` a été ajoutée. La Fédération turque confirme que TFF 1. Lig est le deuxième niveau professionnel national : [statut officiel TFF 2026/2027](https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-tff-1-lig-musabakalari-statusu.pdf).
+
+Le backtest mis à jour inclut maintenant 65 groupes compétition/saison et 11 321 matchs dans sa fenêtre.
+
+### 8.5 Backtest après correction des événements et du périmètre championnat
+
+| Stratégie | Évaluations | Sélections | Gagnées | Perdues | Réussite |
+|---|---:|---:|---:|---:|---:|
+| BTTS | 5 523 | 230 | 140 | 90 | 60,87 % |
+| First Half Goal | 5 341 | 4 | 3 | 1 | 75,00 % |
+| Late Goal | Non testé | Non testé | — | — | Non mesurable |
+
+Le taux First Half Goal de 75 % repose sur quatre sélections seulement : il n'est pas interprétable comme une preuve de performance. Le rendement reste indisponible faute de cotes historiques d'entrée. Aucun coefficient n'a été modifié.
+
+### 8.6 Cotes : collecteur pré-match ajouté, fournisseur bloqué
+
+Deux flux séparés sont maintenant prévus :
+- snapshots de cotes pré-match par bookmaker, conservés dans `prematch_odds_quotes` ;
+- snapshots live, conservés séparément dans `live_odds_quotes`.
+
+Un prix live ne remplit plus automatiquement la cote d'entrée d'une sélection BTTS pré-match. Les prix pré-match sont archivés avec bookmaker et horodatage, mais aucun bookmaker n'est choisi automatiquement et aucun ROI n'est calculé sur un prix théorique.
+
+**Blocage constaté en exécution :** le premier appel API-Football du nouveau collecteur a répondu explicitement `Your account is suspended`. Le secret GitHub a bien permis d'atteindre l'API, mais le compte fournisseur est suspendu. Aucune nouvelle cote n'a donc pu être capturée. Il faut réactiver le compte dans le tableau de bord API-Football ou choisir une autre source gratuite avant de pouvoir valider ce volet.
+
+### 8.7 État des vérifications et travaux restants
+
+- Les tests Python ont réussi après les corrections de réconciliation et de classification.
+- Le backtest actualisé a été exécuté avec succès.
+- Le scan Render a réussi les contrôles de santé, la validation de ses seuils et le déclenchement du scanner ; une première publication du registre a échoué parce que le workflow n'exposait pas `PYTHONPATH` au script de mise à jour. Le workflow a été corrigé et sa nouvelle exécution est en cours au moment de cet addendum ; la publication finale doit encore être confirmée.
+- L'épuration de l'interface n'a pas encore été commencée : elle reste après la stabilisation du registre de cotes et des résultats.
+- Les coefficients restent inchangés.
+
+**Conclusion mise à jour :** la fiabilité des historiques événementiels et l'attribution des buts ont progressé de façon mesurable. Les limites restantes sont circonscrites : 17 historiques non résolus, fournisseur de cotes suspendu, validation prospective insuffisante et interface à simplifier.
