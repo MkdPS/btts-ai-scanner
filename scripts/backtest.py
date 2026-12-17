@@ -16,9 +16,8 @@ from app.engine import btts_probability
 from app.first_half_engine import FirstHalfTeamStats, calculate_first_half_score
 from app.historical_stats import (
     btts_inputs, build_team_history, event_list_matches_score,
-    first_half_inputs, late_goal_inputs,
+    first_half_inputs,
 )
-from app.late_goal_engine import TeamStats, calculate_late_goal_score
 from app.recurrence_engine import _is_league_competition
 
 ARCHIVE = Path("data/matches_archive.json")
@@ -149,6 +148,22 @@ def empty_market():
     return {"evaluated": 0, "selected": 0, "won": 0, "lost": 0, "success_rate": None}
 
 
+def strategy_availability():
+    """State explicitly which strategies this pre-match archive can validate."""
+    return {
+        "Late Goal": {
+            "status": "not_evaluable_without_live_snapshots",
+            "prediction_type": "live_75_plus",
+            "reason": (
+                "Late Goal is a live-only strategy from minute 75. "
+                "The historical archive has match events but no timestamped "
+                "live prediction snapshots, so pre-match reconstruction would "
+                "test a different strategy and is deliberately excluded."
+            ),
+        }
+    }
+
+
 def main():
     archive = load_json(ARCHIVE, {})
     events = load_json(EVENTS, {})
@@ -181,7 +196,7 @@ def main():
         }
     matches_in_window = sum(len(rows) for rows in groups.values())
 
-    reports = {name: empty_market() for name in ("BTTS", "First Half Goal", "Late Goal")}
+    reports = {name: empty_market() for name in ("BTTS", "First Half Goal")}
     skipped = Counter()
     predictions = []
     evaluations = defaultdict(list)
@@ -233,43 +248,34 @@ def main():
                     if flags is None:
                         skipped["event_history_missing_or_inconsistent_for_target"] += 1
                     else:
-                        for scanner, input_builder, min_key in (
-                            ("First Half Goal", first_half_inputs, "first_half"),
-                            ("Late Goal", late_goal_inputs, "late_goal"),
-                        ):
-                            h_total, h_home, _ = event_sample_counts(eligible_prior, events, home_id)
-                            a_total, _, a_away = event_sample_counts(eligible_prior, events, away_id)
-                            if h_total < 8 or a_total < 8 or h_home < 5 or a_away < 5:
-                                skipped[scanner + "_insufficient_event_sample"] += 1
-                                continue
-                            pair = input_builder(home_history, away_history)
+                        scanner = "First Half Goal"
+                        h_total, h_home, _ = event_sample_counts(eligible_prior, events, home_id)
+                        a_total, _, a_away = event_sample_counts(eligible_prior, events, away_id)
+                        if h_total < 8 or a_total < 8 or h_home < 5 or a_away < 5:
+                            skipped[scanner + "_insufficient_event_sample"] += 1
+                        else:
+                            pair = first_half_inputs(home_history, away_history)
                             if not pair:
                                 skipped[scanner + "_missing_rates"] += 1
-                                continue
-                            if scanner == "First Half Goal":
+                            else:
                                 result = calculate_first_half_score(
                                     FirstHalfTeamStats(**pair[0]), FirstHalfTeamStats(**pair[1])
                                 )
                                 won = flags["first_half"]
-                            else:
-                                result = calculate_late_goal_score(
-                                    TeamStats(**pair[0]), TeamStats(**pair[1])
-                                )
-                                won = flags["late_goal"]
-                            reports[scanner]["evaluated"] += 1
-                            evaluations[scanner].append({
-                                "score": result["score"], "won": won,
-                                "components": raw_components(pair, scanner == "First Half Goal"),
-                            })
-                            if result["score"] >= THRESHOLD:
-                                reports[scanner]["selected"] += 1
-                                reports[scanner]["won" if won else "lost"] += 1
-                                predictions.append({
-                                    "match_id": target_id, "league": target.get("league_name"),
-                                    "home_team": home_name, "away_team": away_name,
-                                    "scanner": scanner, "score": result["score"],
-                                    "outcome": "won" if won else "lost", "kickoff": target.get("date"),
+                                reports[scanner]["evaluated"] += 1
+                                evaluations[scanner].append({
+                                    "score": result["score"], "won": won,
+                                    "components": raw_components(pair, True),
                                 })
+                                if result["score"] >= THRESHOLD:
+                                    reports[scanner]["selected"] += 1
+                                    reports[scanner]["won" if won else "lost"] += 1
+                                    predictions.append({
+                                        "match_id": target_id, "league": target.get("league_name"),
+                                        "home_team": home_name, "away_team": away_name,
+                                        "scanner": scanner, "score": result["score"],
+                                        "outcome": "won" if won else "lost", "kickoff": target.get("date"),
+                                    })
                 else:
                     skipped["team_history_missing"] += 1
             else:
@@ -315,7 +321,7 @@ def main():
         },
     }
     weight_sensitivity = {}
-    for scanner in ("First Half Goal", "Late Goal"):
+    for scanner in ("First Half Goal",):
         weight_sensitivity[scanner] = {}
         for profile_name, weights in weight_profiles.items():
             selected_rows = [
@@ -350,6 +356,7 @@ def main():
         "max_matches_per_league": MAX_MATCHES,
         "leagues_tested": len(groups),
         "markets": reports,
+        "strategy_availability": strategy_availability(),
         "btts_calibration": btts_calibration(evaluations.get("BTTS", [])),
         "threshold_analysis": threshold_analysis,
         "weight_sensitivity": weight_sensitivity,
@@ -357,7 +364,7 @@ def main():
         "predictions": predictions,
         "limitations": [
             "This is a historical reconstruction, not a guarantee of future performance.",
-            "Live Late Goal is excluded because historical live snapshots are not archived.",
+            "Late Goal is live-only from minute 75 and is not backtested without timestamped live prediction snapshots; no pre-match proxy is substituted.",
             "ROI is unavailable because historical market odds are not present in the archive.",
             "Only markets with a score of at least 75 are counted as selections.",
         ],
