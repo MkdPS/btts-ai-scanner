@@ -44,7 +44,7 @@ def main():
         for fixture in profile.get("fixtures", [])
         if isinstance(fixture, dict)
         and fixture.get("concordance_index") is not None
-        and float(fixture["concordance_index"]) >= 70.0
+        and 0.0 <= float(fixture["concordance_index"]) <= 100.0
     ]
 
     database = merge_detections(database, fixtures)
