@@ -320,8 +320,8 @@ def _append_new_selections(scan: dict, records: list, audit_log: list | None = N
                     "score": result.get("score"),
                     "unit": result.get("unit"),
                     "model_version": result.get("model_version"),
-                    "data_quality_score": (item.get("data_quality") or {}).get("score"),
-                    "event_coverage_percent": (item.get("history_sample") or {}).get("event_coverage_percent"),
+                    "data_quality_score": (item.get("data_quality") if isinstance(item.get("data_quality"), dict) else {}).get("score"),
+                    "event_coverage_percent": (item.get("history_sample") if isinstance(item.get("history_sample"), dict) else {}).get("event_coverage_percent"),
                 })
 
 
