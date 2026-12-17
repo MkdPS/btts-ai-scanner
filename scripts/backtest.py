@@ -19,9 +19,11 @@ from app.historical_stats import (
     first_half_inputs, late_goal_inputs,
 )
 from app.late_goal_engine import TeamStats, calculate_late_goal_score
+from app.recurrence_engine import _is_league_competition
 
 ARCHIVE = Path("data/matches_archive.json")
 EVENTS = Path("data/goal_events.json")
+HISTORY = Path("data/history.json")
 OUTPUT = Path(os.getenv("BACKTEST_OUTPUT", "backtest_report.json"))
 THRESHOLD = 75.0
 MAX_MATCHES = int(os.getenv("MAX_BACKTEST_MATCHES", "3000"))
@@ -119,6 +121,13 @@ def btts_calibration(rows):
     return {"brier_score": round(brier, 5), "bins": bins}
 
 
+def is_domestic_league_match(match: dict, league_metadata: dict) -> bool:
+    """Apply the same domestic-league-only scope as the live scanners."""
+    league_id = match.get("league_id")
+    metadata = league_metadata.get(str(league_id)) if league_id is not None else None
+    return isinstance(metadata, dict) and _is_league_competition(metadata)
+
+
 def event_sample_counts(matches, events_by_match, team_id):
     total = home = away = 0
     for match in matches:
@@ -143,12 +152,16 @@ def empty_market():
 def main():
     archive = load_json(ARCHIVE, {})
     events = load_json(EVENTS, {})
+    history_cache = load_json(HISTORY, {})
+    league_metadata = history_cache.get("leagues", {}) if isinstance(history_cache, dict) else {}
     if not archive:
         raise SystemExit("No match archive found. Run the daily historical sync first.")
+    if not isinstance(league_metadata, dict) or not league_metadata:
+        raise SystemExit("No league metadata found. Run the daily historical sync first.")
 
     matches = []
     for row in archive.values():
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or not is_domestic_league_match(row, league_metadata):
             continue
         kickoff = parse_date(row.get("date"))
         if not kickoff or not row.get("match_id") or not row.get("home_team_id") or not row.get("away_team_id"):
