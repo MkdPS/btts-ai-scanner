@@ -260,8 +260,17 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         recent = recent_all[:5]
 
         def recent_rate(key):
+            # A "last five" signal is valid only when all five most recent
+            # played matches have verified event histories. Never turn a
+            # partial 1-4 match sample into a misleading five-match form rate.
             valid = [row[key] for row in recent if row[key] is not None]
-            return _rate(sum(valid), len(valid)) if valid else None
+            if len(recent) < 5 or len(valid) != 5:
+                return None
+            return _rate(sum(valid), 5)
+
+        recent_event_matches = sum(
+            1 for row in recent if row.get("event_available") is True
+        )
 
         avg_scored = item["goals_for"] / matches_played if matches_played else None
         avg_conceded = item["goals_against"] / matches_played if matches_played else None
@@ -304,6 +313,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 "scored_rate": _rate(item["first_half_scored"], first_n),
                 "conceded_rate": _rate(item["first_half_conceded"], first_n),
                 "last5_form": recent_rate("first_half_involvement"),
+                "last5_event_matches": recent_event_matches,
+                "last5_window_matches": len(recent),
                 "attack_defense": _relative_index(
                     ((item["first_half_scored"] + item["first_half_conceded"]) / (2 * first_n))
                     if first_n else None,
@@ -315,6 +326,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 "scored_rate": _rate(item["late_scored"], late_n),
                 "conceded_rate": _rate(item["late_conceded"], late_n),
                 "last5_form": recent_rate("late_goal_involvement"),
+                "last5_event_matches": recent_event_matches,
+                "last5_window_matches": len(recent),
                 "attack_defense": _relative_index(
                     ((item["late_scored"] + item["late_conceded"]) / (2 * late_n))
                     if late_n else None,
