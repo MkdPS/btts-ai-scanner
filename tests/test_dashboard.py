@@ -22,6 +22,7 @@ class DashboardSafetyTests(unittest.TestCase):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertIn('if(!/T\\d{2}:\\d{2}/.test(String(raw)))return "Horaire non communiqué";', dashboard)
         self.assertIn("stamp+86400000-1", dashboard)
+        self.assertIn('return raw.trim();', dashboard)
 
     def test_dashboard_has_no_duplicate_selection_container_ids(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
