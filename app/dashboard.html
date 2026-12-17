@@ -751,7 +751,8 @@ const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cote
     facts.push(["Buts encaissés / match à domicile",fmt(inputs.home_conceded_per_match)]);
     facts.push(["Buts marqués / match à l’extérieur",fmt(inputs.away_scored_per_match)]);
     facts.push(["Buts encaissés / match à l’extérieur",fmt(inputs.away_conceded_per_match)]);
-    facts.push(["Moyenne du championnat (buts / équipe / match)",fmt(inputs.league_average_goals_per_team_match)]);
+    facts.push(["Moyenne de buts par équipe et par match dans le championnat",fmt(inputs.league_average_goals_per_team_match)]);
+    facts.push(["Comment lire cette moyenne","Elle concerne une seule équipe. Pour estimer la moyenne totale de buts d’un match, additionnez les moyennes des deux équipes."]);
    }
 (quality.flags||[]).forEach(flag=>facts.push(["Alerte données",flag]));
 (result.signal_conflicts||[]).forEach(flag=>facts.push(["Signal contradictoire",flag]));
