@@ -85,9 +85,32 @@ def main() -> None:
     if not isinstance(rows, list) or not isinstance(audit, list): raise SystemExit("Invalid performance ledger.")
     now = datetime.now(timezone.utc).isoformat()
     headers = {"x-apisports-key": KEY, "Accept": "application/json"}
-    with httpx.Client(timeout=25, headers=headers) as client:
-        bet_id = get_market_id(client)
-        payload = api_get(client, "odds/live", {"bet": bet_id})
+    try:
+        with httpx.Client(timeout=25, headers=headers) as client:
+            bet_id = get_market_id(client)
+            payload = api_get(client, "odds/live", {"bet": bet_id})
+    except (RuntimeError, httpx.HTTPError) as exc:
+        # A provider/account outage is an operational state, not a reason to
+        # crash the scheduled workflow or pretend that odds were collected.
+        message = str(exc)
+        suspended = "account is suspended" in message.lower() or "account suspended" in message.lower()
+        db["updated_at"] = now
+        previous = db.get("live_odds_provider") if isinstance(db.get("live_odds_provider"), dict) else {}
+        db["live_odds_provider"] = {
+            "name": "API-Football",
+            "status": "suspended" if suspended else "unavailable",
+            "last_poll_at": now,
+            "last_successful_poll_at": previous.get("last_successful_poll_at"),
+            "fixtures_returned": 0,
+            "selected_matches_matched": 0,
+            "snapshots_added": 0,
+            "validations_detected": 0,
+            "poll_interval_minutes": None,
+            "last_error": "Compte API-Football suspendu. Réactivation du compte requise." if suspended else "Flux API-Football momentanément indisponible.",
+        }
+        LEDGER.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps({"provider": "API-Football", "status": db["live_odds_provider"]["status"], "polled_at": now, "snapshots_added": 0, "error": db["live_odds_provider"]["last_error"]}, ensure_ascii=False))
+        return
     changed = False
     matched = snapshots = validations = 0
     for fixture in payload.get("response") or []:
@@ -123,7 +146,7 @@ def main() -> None:
             # never be used to calculate its pre-match ROI.
             audit.append({"event":"live_odds_auto_snapshot","at":now,"match_id":str(row.get("match_id")),"scanner":"BTTS","decimal_odds":quote["decimal_odds"],"bookmaker":bookmaker,"source":"api_football_live"})
     db["updated_at"] = now
-    db["live_odds_provider"] = {"name":"API-Football","last_poll_at":now,"fixtures_returned":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"poll_interval_minutes":20}
+    db["live_odds_provider"] = {"name":"API-Football","last_poll_at":now,"fixtures_returned":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"poll_interval_minutes":20,"status":"active","last_successful_poll_at":now,"last_error":None}
     LEDGER.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"provider":"API-Football","polled_at":now,"fixtures":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"ledger_changed":changed}))
 
