@@ -155,14 +155,16 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
         won = home_score > 0 and away_score > 0
     elif scanner == "First Half Goal":
         times = goal_times(events_payload)
-        if times is None:
+        if times is None or len(times) != home_score + away_score:
+            # A fetched list is not sufficient: its goal count must reconcile
+            # with the confirmed full-time score before settling an event market.
             return None
         minutes = [minute for minute, _added in times]
         # 45+ stoppage time still belongs to the first half.
         won = any(1 <= minute <= 45 for minute, _added in times)
     elif scanner in {"Late Goal", "Late Goal Timing"}:
         times = goal_times(events_payload)
-        if times is None:
+        if times is None or len(times) != home_score + away_score:
             return None
         minutes = [minute for minute, _added in times]
         if entry.get("prediction_type") == "pre_match":

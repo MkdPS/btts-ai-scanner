@@ -14,11 +14,16 @@ from pathlib import Path
 
 from app.engine import btts_probability
 from app.first_half_engine import FirstHalfTeamStats, calculate_first_half_score
-from app.historical_stats import btts_inputs, build_team_history, first_half_inputs, late_goal_inputs
+from app.historical_stats import (
+    btts_inputs, build_team_history, event_list_matches_score,
+    first_half_inputs, late_goal_inputs,
+)
 from app.late_goal_engine import TeamStats, calculate_late_goal_score
+from app.recurrence_engine import _is_league_competition
 
 ARCHIVE = Path("data/matches_archive.json")
 EVENTS = Path("data/goal_events.json")
+HISTORY = Path("data/history.json")
 OUTPUT = Path(os.getenv("BACKTEST_OUTPUT", "backtest_report.json"))
 THRESHOLD = 75.0
 MAX_MATCHES = int(os.getenv("MAX_BACKTEST_MATCHES", "3000"))
@@ -43,13 +48,16 @@ def load_json(path, default):
         return default
 
 
-def goal_flags(events):
+def goal_flags(events, score_home=None, score_away=None):
     if not isinstance(events, list):
         return None
+    if score_home is not None and score_away is not None:
+        if not event_list_matches_score(events, score_home, score_away):
+            return None
     first_half = False
     late = False
     for event in events:
-        if not isinstance(event, dict) or event.get("event_type") != "goal":
+        if not isinstance(event, dict) or str(event.get("event_type") or event.get("type") or "").strip().lower() != "goal":
             continue
         try:
             raw_minute = str(event.get("minute")).strip()
@@ -113,10 +121,20 @@ def btts_calibration(rows):
     return {"brier_score": round(brier, 5), "bins": bins}
 
 
+def is_domestic_league_match(match: dict, league_metadata: dict) -> bool:
+    """Apply the same domestic-league-only scope as the live scanners."""
+    league_id = match.get("league_id")
+    metadata = league_metadata.get(str(league_id)) if league_id is not None else None
+    return isinstance(metadata, dict) and _is_league_competition(metadata)
+
+
 def event_sample_counts(matches, events_by_match, team_id):
     total = home = away = 0
     for match in matches:
-        if str(match.get("match_id")) not in events_by_match:
+        match_id = str(match.get("match_id"))
+        if match_id not in events_by_match or not event_list_matches_score(
+            events_by_match[match_id], match.get("score_home"), match.get("score_away")
+        ):
             continue
         if str(match.get("home_team_id")) == str(team_id):
             total += 1
@@ -134,12 +152,16 @@ def empty_market():
 def main():
     archive = load_json(ARCHIVE, {})
     events = load_json(EVENTS, {})
+    history_cache = load_json(HISTORY, {})
+    league_metadata = history_cache.get("leagues", {}) if isinstance(history_cache, dict) else {}
     if not archive:
         raise SystemExit("No match archive found. Run the daily historical sync first.")
+    if not isinstance(league_metadata, dict) or not league_metadata:
+        raise SystemExit("No league metadata found. Run the daily historical sync first.")
 
     matches = []
     for row in archive.values():
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or not is_domestic_league_match(row, league_metadata):
             continue
         kickoff = parse_date(row.get("date"))
         if not kickoff or not row.get("match_id") or not row.get("home_team_id") or not row.get("away_team_id"):
@@ -205,9 +227,11 @@ def main():
                         skipped["BTTS_insufficient_team_or_venue_sample"] += 1
 
                     target_events = events.get(target_id)
-                    flags = goal_flags(target_events)
+                    flags = goal_flags(
+                        target_events, target.get("score_home"), target.get("score_away")
+                    )
                     if flags is None:
-                        skipped["event_history_missing_for_target"] += 1
+                        skipped["event_history_missing_or_inconsistent_for_target"] += 1
                     else:
                         for scanner, input_builder, min_key in (
                             ("First Half Goal", first_half_inputs, "first_half"),
