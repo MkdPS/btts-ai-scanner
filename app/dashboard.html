@@ -654,14 +654,20 @@ function renderRecurrenceFixtures(){
   const row=node("tr"),cell=node("td","","En attente du cache historique et du calendrier des prochains matchs.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
   $("recurrenceFixtureCount").textContent="En attente";return;
  }
- const rows=data.fixtures||[];
- $("recurrenceFixtureCount").textContent=rows.length+" confrontations documentées · "+data.fixtures_checked+" matchs à venir contrôlés";
+ // Chronological reading order: kickoff date first, then exact kickoff time.
+ // Fixtures without a parseable kickoff stay at the end.
+ const rows=[...(data.fixtures||[])].sort((a,b)=>{
+  const ta=kickoffTimestamp(a),tb=kickoffTimestamp(b);
+  if(ta!==tb)return ta-tb;
+  return String(a.home_team||"").localeCompare(String(b.home_team||""),"fr");
+ });
+ $("recurrenceFixtureCount").textContent=rows.length+" confrontations documentées · "+data.fixtures_checked+" matchs à venir contrôlés · tri chronologique";
  if(!rows.length){
   const row=node("tr"),cell=node("td","","Aucun match ne réunit actuellement deux profils d'équipe suffisamment documentés sur cette période.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;
  }
  rows.slice(0,50).forEach(item=>{
   const row=node("tr");
-  const raw=item.kickoff_time_utc||item.date;
+  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
   let kickoff="Date inconnue";
   if(raw){const stamp=Date.parse(raw);kickoff=Number.isFinite(stamp)?new Date(stamp).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:item.kickoff_time_utc?"short":undefined,timeZone:"Europe/Paris"}):String(raw);}
   const basis=(item.home_basis==="home"?"dom.": "global")+"/"+(item.away_basis==="away"?"ext.":"global");
