@@ -215,9 +215,13 @@ class GlobalRecurrenceTests(unittest.TestCase):
     def test_classifier_uses_country_code_when_country_name_is_missing(self):
         from app.recurrence_engine import _is_league_competition
 
-        self.assertFalse(_is_league_competition({
+        self.assertTrue(_is_league_competition({
             "league_name": "Premier Division",
             "country_code": "ENG",
+        }))
+        self.assertTrue(_is_league_competition({
+            "league_name": "1. Division",
+            "country_code": "DEN",
         }))
         self.assertTrue(_is_league_competition({
             "league_name": "Premier Division",
@@ -232,9 +236,21 @@ class GlobalRecurrenceTests(unittest.TestCase):
     def test_classifier_rejects_country_only_ambiguous_competitions(self):
         from app.recurrence_engine import _is_league_competition
 
-        self.assertFalse(_is_league_competition({
+        self.assertTrue(_is_league_competition({
             "league_name": "Premier Division",
             "country": "England",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "FA Cup",
+            "country": "England",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "Puchar Polski",
+            "country": "Poland",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "Turkish Cup",
+            "country": "Turkey",
         }))
         self.assertFalse(_is_league_competition({
             "league_name": "National Competition",

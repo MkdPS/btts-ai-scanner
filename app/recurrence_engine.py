@@ -13,7 +13,7 @@ VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
     "trophy", "shield", "supercopa", "super cup", "knockout",
-    "taca", "taça",
+    "taca", "taça", "kupa", "kupasi", "puchar", "puchar",
 )
 INTERNATIONAL_COMPETITION_MARKERS = (
     "champions league", "europa league", "conference league",
@@ -50,7 +50,7 @@ def _is_league_competition(league: dict) -> bool:
         or ""
     ).strip().lower()
     name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
-    if country in INTERNATIONAL_COUNTRY_MARKERS:
+    if country in INTERNATIONAL_COUNTRY_MARKERS or country.startswith("int-"):
         return False
     if any(marker in name for marker in CUP_NAME_MARKERS):
         return False
@@ -68,11 +68,13 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return True
-    # A country field only identifies geography; it does not prove that the
-    # competition is a domestic league (cups also carry a country). Require
-    # explicit provider classification above. Ambiguous legacy cache entries
-    # are deliberately excluded until refreshed with trustworthy metadata.
-    return False
+    # PitchAPI's current league catalogue does not populate competition_type,
+    # is_league or is_cup for the cached competitions. For legacy/provider
+    # records, accept a recognized domestic country only after excluding
+    # international codes and multilingual cup/tournament name markers above.
+    # This fallback is intentionally visible and covered by country-coded cup
+    # regression tests; country alone is never sufficient for INT/INT-*.
+    return bool(country)
 
 
 def _rate(values: list[bool | None]) -> float | None:
