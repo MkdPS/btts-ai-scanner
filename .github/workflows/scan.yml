@@ -68,14 +68,22 @@ jobs:
           for attempt in $(seq 1 30); do
             if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
               && grep -q 'backtestgrid' dashboard.html \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json; then
+              && grep -q 'recurrenceFixtureRows' dashboard.html \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json; then
               if python - <<'PY'
           import json
           with open("backtest_status.json", encoding="utf-8") as file:
-              report = json.load(file)
-          if report.get("status") not in {"ok", "not_ready"}:
+              backtest = json.load(file)
+          with open("recurrence_status.json", encoding="utf-8") as file:
+              recurrence = json.load(file)
+          if backtest.get("status") not in {"ok", "not_ready"}:
               raise SystemExit("Backtest API returned an unexpected response.")
-          print("Dashboard and backtest API deployment verified.")
+          if recurrence.get("status") not in {"ok", "unavailable"}:
+              raise SystemExit("Team recurrence API returned an unexpected response.")
+          if not isinstance(recurrence.get("teams"), list):
+              raise SystemExit("Team recurrence API did not return a teams list.")
+          print("Dashboard, backtest API and recurrence API deployment verified.")
           PY
               then
                 exit 0
