@@ -1,5 +1,6 @@
 import unittest
 
+from scripts.update_recurrence_tracking import has_valid_concordance
 from app.recurrence_tracking import merge_detections, settle_detections, summarize_tracking
 
 
@@ -119,6 +120,19 @@ class RecurrenceTrackingTests(unittest.TestCase):
         self.assertEqual(summary["success_rate"], 50.0)
         self.assertEqual(summary["pending"], 1)
         self.assertEqual(summary["awaiting_verification"], 1)
+
+
+class RecurrenceInputValidationTests(unittest.TestCase):
+    def test_valid_concordance_keeps_scores_below_display_floor_for_unbiased_history(self):
+        self.assertTrue(has_valid_concordance({"concordance_index": 42.0}))
+        self.assertTrue(has_valid_concordance({"concordance_index": 70.0}))
+        self.assertTrue(has_valid_concordance({"concordance_index": 100.0}))
+
+    def test_malformed_or_out_of_range_concordance_is_ignored_safely(self):
+        for value in (None, "not-a-score", -0.1, 100.1, float("nan"), float("inf")):
+            with self.subTest(value=value):
+                self.assertFalse(has_valid_concordance({"concordance_index": value}))
+        self.assertFalse(has_valid_concordance(None))
 
 
 if __name__ == "__main__":
