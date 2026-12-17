@@ -102,6 +102,22 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(home["late_goal"]["scored_rate"], 0.0)
         self.assertEqual(away["late_goal"]["scored_rate"], 100.0)
 
+    def test_explicitly_disallowed_goal_is_not_counted_as_a_scoring_event(self):
+        matches = [{
+            "id": "var-overturn", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }]
+        events = {"var-overturn": [
+            {"event_type": "goal", "minute": 12, "team_id": "home", "is_disallowed": True},
+            {"event_type": "goal", "minute": 82, "team_id": "home"},
+        ]}
+        result = build_team_history(matches, events)
+        home = result["teams"]["home"]
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 1)
+        self.assertEqual(home["first_half"]["scored_rate"], 0.0)
+        self.assertEqual(home["late_goal"]["scored_rate"], 100.0)
+
     def test_missing_goal_minute_is_excluded_from_period_rates_not_counted_as_no_goal(self):
         matches = [{
             "id": "unknown-minute", "date": "2026-01-01",
