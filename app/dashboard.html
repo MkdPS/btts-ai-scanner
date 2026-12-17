@@ -221,6 +221,37 @@ main{max-width:1460px;padding-top:34px}
 }
 @media(prefers-reduced-motion:reduce){.match{transition:none}.match:hover{transform:none}}
 
+
+/* Premium cockpit pass: stronger opening hierarchy and responsive KPI grid. */
+.hero{padding:25px 28px 27px}
+.hero-kicker{display:flex;align-items:center;gap:9px;margin-bottom:15px;color:#8fb6c9;font-size:9px;font-weight:900;letter-spacing:.16em}
+.hero-pulse{width:7px;height:7px;border-radius:50%;background:#55e6b5;box-shadow:0 0 0 4px rgba(85,230,181,.1),0 0 14px rgba(85,230,181,.55)}
+.hero-content{display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1}
+.hero-content>div:first-child{min-width:0}
+.hero-standard{flex:0 0 158px;padding:12px 15px;border:1px solid rgba(117,190,175,.25);border-radius:14px;background:linear-gradient(145deg,rgba(8,24,34,.55),rgba(9,20,34,.65));text-align:center}
+.hero-standard>span{display:block;color:#9bb5c9;font-size:8px;font-weight:850;letter-spacing:.11em}
+.hero-standard strong{display:block;margin:4px 0 1px;color:#74e9bf;font-size:29px;font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.hero-standard strong span{font-size:13px;color:#a6c2d1;letter-spacing:0}
+.hero-standard small{color:#9aafc1;font-size:9px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.stat{padding:15px 16px;min-height:88px;display:flex;flex-direction:column;justify-content:center}
+.stat small{font-size:10px;line-height:1.4;min-height:27px}
+.stat strong{font-size:clamp(22px,2.4vw,28px)}
+.diagnostics,.performance{backdrop-filter:blur(8px)}
+.sectionhead h3,.performancehead h3{display:flex;align-items:center;gap:8px}
+.sectionhead h3:before{content:"";display:inline-block;width:3px;height:16px;border-radius:4px;background:var(--green)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .hero{padding:20px 18px}
+ .hero-content{align-items:flex-start;flex-direction:column;gap:15px}
+ .hero-standard{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex:auto;text-align:left;padding:9px 12px}
+ .hero-standard strong{margin:0;font-size:23px}
+ .hero-standard small{margin-left:auto}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{min-height:78px;padding:12px}
+ .stat small{font-size:9px;min-height:25px}
+}
+
 </style>
 </head>
 <body>
@@ -229,7 +260,13 @@ main{max-width:1460px;padding-top:34px}
  <div class="brand"><div class="logo">⚽</div><div><div class="eyebrow">FOOTBALL INTELLIGENCE</div><div class="title">FOOTBALL AI SCANNER</div><div class="sub">Sélections automatiques · Tous championnats disponibles dans l'historique</div></div></div>
  <div class="status" id="status"><span class="dot"></span>Connexion au scanner</div>
 </header>
-<section class="hero"><h2>Le cockpit de vos analyses football</h2><p id="period">Analyse des matchs d'aujourd'hui et des six prochains jours. Seuls les matchs atteignant le seuil défini sont affichés. BTTS est une estimation Poisson en pourcentage (non encore calibrée) ; les deux autres scanners sont notés sur 100.</p></section>
+<section class="hero" aria-label="Présentation du scanner">
+ <div class="hero-kicker"><span class="hero-pulse"></span> CENTRE D’ANALYSE · FOOTBALL MONDIAL</div>
+ <div class="hero-content">
+  <div><h2>Le cockpit de vos analyses football</h2><p id="period">Analyse des matchs d'aujourd'hui et des six prochains jours. Seuls les matchs atteignant le seuil défini sont affichés. BTTS est une estimation Poisson en pourcentage (non encore calibrée) ; les deux autres scanners sont notés sur 100.</p></div>
+  <div class="hero-standard"><span>FILTRE DE SÉLECTION</span><strong>75<span>/100</span></strong><small>Seuil minimum appliqué</small></div>
+ </div>
+</section>
 <section class="stats">
  <div class="stat"><small>Matchs contrôlés · 7 jours</small><strong id="checked">—</strong></div>
  <div class="stat"><small>Sélections retenues</small><strong id="selected">—</strong></div>
