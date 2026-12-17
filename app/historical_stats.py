@@ -119,9 +119,9 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     })
     total_goals = 0
     total_team_match_records = 0
-    first_half_goal_events = 0
+    first_half_involvement_matches = 0
     first_half_team_match_records = 0
-    late_goal_events = 0
+    late_involvement_matches = 0
     late_team_match_records = 0
 
     finished = []
@@ -169,8 +169,10 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         first_home = first_away = late_home = late_away = None
         if evs is not None:
             goals = _goal_events(evs)
-            first_half_goal_events += sum(1 for e in goals if (_minute(e) or 999) <= 45)
-            late_goal_events += sum(1 for e in goals if (_minute(e) or 0) >= 75)
+            has_first_half_goal = any((_minute(e) or 999) <= 45 for e in goals)
+            has_late_goal = any((_minute(e) or 0) >= 75 for e in goals)
+            first_half_involvement_matches += int(has_first_half_goal)
+            late_involvement_matches += int(has_late_goal)
             first_half_team_match_records += 2
             late_team_match_records += 2
             first_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 999) <= 45 for e in goals)
@@ -237,12 +239,15 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     league_avg_goals_per_team_match = (
         total_goals / total_team_match_records if total_team_match_records else None
     )
+    # Team rates are match-incidence rates (did either side score in the
+    # period?), not goal counts. Use the same unit for the league baseline:
+    # multiple goals in one match must not inflate the reference rate.
     league_first_half_involvement = (
-        first_half_goal_events / first_half_team_match_records * 100
+        first_half_involvement_matches / first_half_team_match_records * 100
         if first_half_team_match_records else None
     )
     league_late_involvement = (
-        late_goal_events / late_team_match_records * 100
+        late_involvement_matches / late_team_match_records * 100
         if late_team_match_records else None
     )
 
