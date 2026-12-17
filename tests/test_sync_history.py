@@ -71,9 +71,14 @@ class GoalEventCacheQualityTests(unittest.TestCase):
             }
         })
         self.assertEqual(events, [{
+            "provider_event_id": None,
             "event_type": "goal", "minute": 90, "minute_added": 2,
             "team_id": "team-1", "score_home": None, "score_away": None,
             "is_own_goal": False, "is_penalty": False,
+            "detail": None, "description": None, "comment": None,
+            "status": None, "is_disallowed": None, "is_cancelled": None,
+            "cancelled": None, "is_valid": None, "var_decision": None,
+            "sequence": None,
         }])
 
 
