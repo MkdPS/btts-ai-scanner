@@ -211,11 +211,13 @@ def _load_database(path: str) -> dict:
         if not isinstance(data, dict):
             raise ValueError("Performance database must be a JSON object")
     except (FileNotFoundError, json.JSONDecodeError):
-        data = {"version": 1, "updated_at": None, "selections": [], "evaluations": []}
+        data = {"version": 1, "updated_at": None, "selections": [], "evaluations": [], "model_snapshots": []}
     if not isinstance(data.get("selections"), list):
         data["selections"] = []
     if not isinstance(data.get("evaluations"), list):
         data["evaluations"] = []
+    if not isinstance(data.get("model_snapshots"), list):
+        data["model_snapshots"] = []
     return data
 
 
@@ -268,6 +270,87 @@ def _model_snapshot_fields(item: dict, scanner: str, result: dict) -> dict:
     if snapshot:
         fields["model_snapshot"] = snapshot
     return fields
+
+
+def _model_snapshot_identity(match_id: Any, scanner: str, result: dict) -> tuple:
+    prediction_type = result.get("prediction_type") or "default"
+    minute = result.get("minute") if prediction_type in {"live_75_plus", "live_timing"} else None
+    return (str(match_id), scanner, result.get("model_version"), prediction_type, minute)
+
+
+def _append_new_model_snapshots(scan: dict, snapshots: list, audit_log: list | None = None) -> None:
+    """Append one immutable input snapshot per match, market, model version and live minute."""
+    known = {
+        _model_snapshot_identity(row.get("match_id"), row.get("scanner"), row)
+        for row in snapshots
+        if isinstance(row, dict) and row.get("match_id") and row.get("scanner") and row.get("model_version")
+    }
+    for item in scan.get("all_matches", []):
+        if not isinstance(item, dict) or not item.get("match_id"):
+            continue
+        for scanner, result in (item.get("scanners") or {}).items():
+            if not isinstance(result, dict) or not result.get("model_version"):
+                continue
+            key = _model_snapshot_identity(item["match_id"], scanner, result)
+            if key in known:
+                continue
+            fields = _model_snapshot_fields(item, scanner, result)
+            snapshot = {
+                "match_id": str(item["match_id"]),
+                "scanner": scanner,
+                "model_version": result["model_version"],
+                "prediction_type": result.get("prediction_type"),
+                "minute": result.get("minute"),
+                "evaluated_at": scan.get("generated_at"),
+                "score": result.get("score"),
+                "unit": result.get("unit"),
+                "threshold": result.get("threshold", 75),
+                "selected": result.get("selected") is True,
+                "inputs": (fields.get("model_snapshot") or {}).get("inputs"),
+                "model_snapshot": fields.get("model_snapshot") or {},
+            }
+            snapshots.append(snapshot)
+            known.add(key)
+            if audit_log is not None:
+                quality = item.get("data_quality") if isinstance(item.get("data_quality"), dict) else {}
+                history = item.get("history_sample") if isinstance(item.get("history_sample"), dict) else {}
+                audit_log.append({
+                    "event": "model_snapshot_recorded",
+                    "at": scan.get("generated_at"),
+                    "match_id": str(item["match_id"]),
+                    "scanner": scanner,
+                    "model_version": result["model_version"],
+                    "score": result.get("score"),
+                    "selected": result.get("selected") is True,
+                    "data_quality_score": quality.get("score"),
+                    "event_coverage_percent": history.get("event_coverage_percent"),
+                })
+
+
+def _model_snapshot_summary(snapshots: list) -> dict:
+    grouped = {}
+    for row in snapshots:
+        if not isinstance(row, dict) or not row.get("scanner") or not row.get("model_version"):
+            continue
+        key = (row["scanner"], row["model_version"])
+        bucket = grouped.setdefault(key, {
+            "snapshots": 0, "selected": 0, "below_threshold": 0,
+            "latest_evaluated_at": None,
+        })
+        bucket["snapshots"] += 1
+        bucket["selected"] += int(row.get("selected") is True)
+        bucket["below_threshold"] += int(row.get("selected") is not True)
+        at = row.get("evaluated_at")
+        if at and (bucket["latest_evaluated_at"] is None or str(at) > str(bucket["latest_evaluated_at"])):
+            bucket["latest_evaluated_at"] = at
+    return {
+        market: {
+            version: metrics
+            for (group_market, version), metrics in grouped.items()
+            if group_market == market
+        }
+        for market in sorted({market for market, _version in grouped})
+    }
 
 
 def _append_new_selections(scan: dict, records: list, audit_log: list | None = None) -> None:
@@ -642,11 +725,14 @@ def main() -> None:
     evaluations = database["evaluations"]
     _append_new_evaluations(scan, evaluations, audit_log)
     _settle_evaluations(evaluations, audit_log)
+    model_snapshots = database["model_snapshots"]
+    _append_new_model_snapshots(scan, model_snapshots, audit_log)
 
     database["updated_at"] = datetime.now(timezone.utc).isoformat()
     database["summary"] = _summary(records)
     database["league_summary"] = _league_summary(records)
     database["evaluation_summary"] = _evaluation_summary(evaluations)
+    database["model_snapshot_summary"] = _model_snapshot_summary(model_snapshots)
     with open(database_path, "w", encoding="utf-8") as file:
         json.dump(database, file, ensure_ascii=False, indent=2)
 
