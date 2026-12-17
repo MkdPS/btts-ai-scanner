@@ -37,8 +37,12 @@ class HistoricalCacheAuditTests(unittest.TestCase):
                 "last5_event_matches": 2, "last5_window_matches": 2,
             },
             "recent_matches": [
-                {"date": "2026-01-02", "event_available": True},
-                {"date": "2026-01-01", "event_available": True},
+                {"date": "2026-01-02", "venue": "home", "event_available": True,
+                 "first_half_scored": False, "first_half_conceded": False, "first_half_involvement": False,
+                 "late_goal_scored": False, "late_goal_conceded": False, "late_goal_involvement": False},
+                {"date": "2026-01-01", "venue": "away", "event_available": True,
+                 "first_half_scored": False, "first_half_conceded": False, "first_half_involvement": False,
+                 "late_goal_scored": False, "late_goal_conceded": False, "late_goal_involvement": False},
             ],
         }
         return {
@@ -93,7 +97,7 @@ class HistoricalCacheAuditTests(unittest.TestCase):
         cache = self._cache()
         row = cache["leagues"]["league-1"]["teams"]["team-1"]["recent_matches"][0]
         row["venue"] = "neutral"
-        row["event_available"] = "yes"
+        row["event_available"] = False
         row["first_half_involvement"] = True
         result = audit_history_cache(cache)
         self.assertEqual(result["status"], "invalid")
