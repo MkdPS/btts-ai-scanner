@@ -53,6 +53,16 @@ def parse_date(value):
         return None
 
 
+def matches_before_kickoff(prior_matches, kickoff):
+    """Return only strictly earlier fixtures; simultaneous matches cannot leak."""
+    eligible = []
+    for row in prior_matches:
+        previous_kickoff = parse_date(row.get("date"))
+        if previous_kickoff is not None and previous_kickoff < kickoff:
+            eligible.append(row)
+    return eligible
+
+
 def load_json(path, default):
     try:
         with path.open(encoding="utf-8") as file:
@@ -228,10 +238,7 @@ def main():
 
             # If the provider supplies only a date (no kickoff time), all
             # matches on that date are treated as simultaneous and excluded.
-            eligible_prior = [
-                row for row in prior
-                if (parse_date(row.get("date")) or kickoff) < kickoff
-            ]
+            eligible_prior = matches_before_kickoff(prior, kickoff)
             if len(eligible_prior) >= 8:
                 history = build_team_history(eligible_prior, events)
                 teams = history.get("teams", {})
