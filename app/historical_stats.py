@@ -317,8 +317,6 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 "scored_rate": _rate(item["first_half_scored"], first_n),
                 "conceded_rate": _rate(item["first_half_conceded"], first_n),
                 "last5_form": recent_rate("first_half_involvement"),
-                "last5_event_matches": recent_event_matches,
-                "last5_window_matches": len(recent),
                 "attack_defense": _relative_index(
                     ((item["first_half_scored"] + item["first_half_conceded"]) / (2 * first_n))
                     if first_n else None,
@@ -332,8 +330,6 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 "scored_rate": _rate(item["late_scored"], late_n),
                 "conceded_rate": _rate(item["late_conceded"], late_n),
                 "last5_form": recent_rate("late_goal_involvement"),
-                "last5_event_matches": recent_event_matches,
-                "last5_window_matches": len(recent),
                 "attack_defense": _relative_index(
                     ((item["late_scored"] + item["late_conceded"]) / (2 * late_n))
                     if late_n else None,
