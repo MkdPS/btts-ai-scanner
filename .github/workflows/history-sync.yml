@@ -2,6 +2,12 @@ name: Daily historical data sync
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/historical_stats.py"
+      - "scripts/sync_history.py"
+      - ".github/workflows/history-sync.yml"
   schedule:
     - cron: "17 2 * * *"
 
