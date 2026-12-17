@@ -426,9 +426,11 @@ async def run_global_scan() -> dict:
                         "signal_conflicts": _form_conflicts(home_history.get("first_half", {})) + _form_conflicts(away_history.get("first_half", {})),
                     }
 
+        # Late Goal is a live-only strategy. Upcoming fixtures are never
+        # scored here; historical pre-match estimates belong to a different
+        # strategy and must not be mixed with live 75+ opportunities.
         late_goal_is_live_candidate = _is_live(status) and minute is not None and minute >= 75
-        late_goal_is_pre_match_candidate = _is_upcoming(status)
-        if late_goal_is_live_candidate or late_goal_is_pre_match_candidate:
+        if late_goal_is_live_candidate:
             if history.get("events_complete") is not True:
                 late_goal_blocked_incomplete_history += 1
             else:
@@ -442,13 +444,13 @@ async def run_global_scan() -> dict:
                     )
                     late_goal_evaluated_count += 1
                     item["scanners"]["Late Goal"] = {
-                        "minute": minute if late_goal_is_live_candidate else None,
-                        "prediction_type": "live_75_plus" if late_goal_is_live_candidate else "pre_match",
+                        "minute": minute,
+                        "prediction_type": "live_75_plus",
                         "score": late_result["score"],
                         "unit": "points_out_of_100",
                         "selected": late_result["selected"],
                         "threshold": THRESHOLD,
-                        "method": "Season event history, venue split and last five matches; no xG.",
+                        "method": "Live-only from minute 75; season event history, venue split and last five matches; no xG.",
                         "breakdown": late_result,
                         "signal_conflicts": _form_conflicts(home_history.get("late_goal", {})) + _form_conflicts(away_history.get("late_goal", {})),
                     }
@@ -551,14 +553,15 @@ async def run_global_scan() -> dict:
         "live_matches_at_or_after_75": live_matches_75_plus,
         "blocked_incomplete_event_history": late_goal_blocked_incomplete_history,
         "blocked_missing_historical_rates": late_goal_blocked_missing_stats,
-        "pre_match_evaluated": sum(
-            1 for item in results
-            if item.get("scanners", {}).get("Late Goal", {}).get("prediction_type") == "pre_match"
+        "pre_match_not_evaluated": sum(
+            1 for match in matches if _is_upcoming(_status(match))
         ),
         "live_evaluated": sum(
             1 for item in results
             if item.get("scanners", {}).get("Late Goal", {}).get("prediction_type") == "live_75_plus"
         ),
+        "live_only": True,
+        "minimum_live_minute": 75,
         "evaluated": late_goal_evaluated_count,
     }
     scanner_summary["Late Goal Timing"]["live_diagnostics"] = {
