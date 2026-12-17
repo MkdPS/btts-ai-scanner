@@ -66,6 +66,34 @@ class RecurrenceTrackingTests(unittest.TestCase):
         still_waiting = settle_detections(database, archive, bad_events)
         self.assertEqual(still_waiting["selections"][0]["status"], "awaiting_verification")
 
+
+    def test_scored_signal_is_checked_against_the_dominant_team(self):
+        fixture = {**self._fixture(), "dominant_signal": "Équipe à l'extérieur"}
+        database = merge_detections(None, [fixture])
+        archive = {"match-1": {
+            "status": "finished", "score_home": 1, "score_away": 0,
+            "home_team": {"id": "h"}, "away_team": {"id": "a"},
+        }}
+        events = {"match-1": [{
+            "event_type": "goal", "minute": 22, "team_id": "h",
+            "score_home": 0, "score_away": 0,
+        }]}
+        settled = settle_detections(database, archive, events)
+        self.assertEqual(settled["selections"][0]["status"], "lost")
+
+    def test_unknown_goal_minute_is_not_misclassified_as_a_loss(self):
+        database = merge_detections(None, [self._fixture()])
+        archive = {"match-1": {
+            "status": "finished", "score_home": 1, "score_away": 0,
+            "home_team": {"id": "h"}, "away_team": {"id": "a"},
+        }}
+        events = {"match-1": [{
+            "event_type": "goal", "team_id": "h",
+            "score_home": 0, "score_away": 0,
+        }]}
+        settled = settle_detections(database, archive, events)
+        self.assertEqual(settled["selections"][0]["status"], "awaiting_verification")
+
     def test_pending_and_unverified_rows_are_excluded_from_rate(self):
         database = merge_detections(None, [self._fixture()])
         database["selections"].extend([
