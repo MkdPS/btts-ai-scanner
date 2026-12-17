@@ -143,7 +143,33 @@ def audit_history_cache(cache: dict) -> dict:
                 recent = []
             if len(recent) > 20:
                 errors.append(f"{league_id}/{team_id}: plus de 20 matchs récents conservés.")
-            dates = [str(row.get("date") or "") for row in recent if isinstance(row, dict)]
+            dates = []
+            for index, row in enumerate(recent):
+                row_label = f"{league_id}/{team_id}: recent_matches[{index}]"
+                if not isinstance(row, dict):
+                    errors.append(f"{row_label}: entrée d'historique invalide.")
+                    continue
+                date_value = row.get("date")
+                if not isinstance(date_value, str) or len(date_value) < 10:
+                    errors.append(f"{row_label}: date absente ou invalide.")
+                else:
+                    dates.append(date_value)
+                if row.get("venue") not in {"home", "away"}:
+                    errors.append(f"{row_label}: lieu du match doit être home ou away.")
+                event_available = row.get("event_available")
+                if not isinstance(event_available, bool):
+                    errors.append(f"{row_label}: event_available doit être booléen.")
+                for metric in (
+                    "first_half_scored", "first_half_conceded", "first_half_involvement",
+                    "late_goal_scored", "late_goal_conceded", "late_goal_involvement",
+                ):
+                    value = row.get(metric)
+                    if value is not None and not isinstance(value, bool):
+                        errors.append(f"{row_label}: indicateur {metric} doit être booléen ou nul.")
+                    if event_available is False and value is not None:
+                        errors.append(f"{row_label}: indicateur {metric} renseigné sans événement vérifié.")
+                    if event_available is True and metric.endswith("_involvement") and not isinstance(value, bool):
+                        errors.append(f"{row_label}: indicateur {metric} absent malgré des événements vérifiés.")
             if dates != sorted(dates, reverse=True):
                 errors.append(f"{league_id}/{team_id}: historique récent non trié du plus récent au plus ancien.")
 
