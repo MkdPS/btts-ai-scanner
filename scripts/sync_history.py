@@ -95,6 +95,26 @@ def season_value(league: dict) -> str | None:
     return None
 
 
+def merge_competition_metadata(catalogue: dict, details: dict) -> dict:
+    """Merge provider catalogue/detail records without losing known catalogue fields.
+
+    Detail endpoints can return sparse objects with explicit null/empty values.
+    Those must not erase useful country/name/type metadata from the catalogue.
+    A positive cup flag from either source is retained conservatively.
+    """
+    merged = dict(catalogue) if isinstance(catalogue, dict) else {}
+    if isinstance(details, dict):
+        for key, value in details.items():
+            if value is not None and value != "":
+                merged[key] = value
+    for key in ("is_cup", "cup"):
+        if (isinstance(catalogue, dict) and catalogue.get(key) is True) or (
+            isinstance(details, dict) and details.get(key) is True
+        ):
+            merged[key] = True
+    return merged
+
+
 def retain_domestic_match_archive(match_archive: dict, domestic_league_ids: set[str]) -> dict:
     """Keep archived fixtures only for competitions classified as domestic leagues."""
     if not isinstance(match_archive, dict):
@@ -245,7 +265,7 @@ async def main():
                 details = unwrap(details_payload)
                 if isinstance(details, dict) and isinstance(details.get("league"), dict):
                     details = details["league"]
-                merged = {**league, **(details if isinstance(details, dict) else {})}
+                merged = merge_competition_metadata(league, details)
                 if not _is_league_competition(merged):
                     print(f"[{index}/{len(leagues)}] Skipping non-league competition: {merged.get('name', league_id)}")
                     continue
