@@ -1,25 +1,25 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T14:52:41.702177+00:00",
+  "generated_at": "2026-12-17T14:56:44.541446+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
   "max_matches": 3000,
-  "matches_in_archive_window": 11731,
+  "matches_in_archive_window": 11142,
   "max_matches_per_league": 3000,
-  "leagues_tested": 69,
+  "leagues_tested": 64,
   "markets": {
     "BTTS": {
-      "evaluated": 5523,
-      "selected": 230,
-      "won": 140,
-      "lost": 90,
-      "success_rate": 60.87,
+      "evaluated": 5450,
+      "selected": 227,
+      "won": 139,
+      "lost": 88,
+      "success_rate": 61.23,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5091,
+      "evaluated": 4949,
       "selected": 3,
       "won": 3,
       "lost": 0,
@@ -28,7 +28,7 @@
       "roi_status": "not_available_historical_odds_missing"
     },
     "Late Goal": {
-      "evaluated": 5101,
+      "evaluated": 4955,
       "selected": 0,
       "won": 0,
       "lost": 0,
@@ -38,25 +38,25 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.27315,
+    "brier_score": 0.2725,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3213,
-        "mean_predicted_percent": 35.11,
-        "observed_percent": 54.87
+        "sample": 3165,
+        "mean_predicted_percent": 35.12,
+        "observed_percent": 54.72
       },
       {
         "range": "50-60",
-        "sample": 1101,
+        "sample": 1089,
         "mean_predicted_percent": 54.73,
-        "observed_percent": 59.13
+        "observed_percent": 59.6
       },
       {
         "range": "60-70",
-        "sample": 751,
-        "mean_predicted_percent": 64.44,
-        "observed_percent": 61.65
+        "sample": 741,
+        "mean_predicted_percent": 64.42,
+        "observed_percent": 61.67
       },
       {
         "range": "70-75",
@@ -66,15 +66,15 @@
       },
       {
         "range": "75-80",
-        "sample": 132,
-        "mean_predicted_percent": 77.24,
-        "observed_percent": 56.82
+        "sample": 130,
+        "mean_predicted_percent": 77.26,
+        "observed_percent": 57.69
       },
       {
         "range": "80-90",
-        "sample": 90,
-        "mean_predicted_percent": 83.44,
-        "observed_percent": 64.44
+        "sample": 89,
+        "mean_predicted_percent": 83.47,
+        "observed_percent": 64.04
       },
       {
         "range": "90-100",
@@ -87,17 +87,17 @@
   "threshold_analysis": {
     "BTTS": {
       "75": {
-        "selected": 230,
-        "won": 140,
-        "lost": 90,
-        "success_rate": 60.87,
+        "selected": 227,
+        "won": 139,
+        "lost": 88,
+        "success_rate": 61.23,
         "minimum_sample_met": true
       },
       "80": {
-        "selected": 98,
-        "won": 65,
+        "selected": 97,
+        "won": 64,
         "lost": 33,
-        "success_rate": 66.33,
+        "success_rate": 65.98,
         "minimum_sample_met": true
       },
       "85": {
@@ -323,13 +323,14 @@
     }
   },
   "skipped_reasons": {
-    "fewer_than_8_prior_matches_in_league": 641,
-    "team_history_missing": 87,
-    "BTTS_insufficient_team_or_venue_sample": 5480,
-    "First Half Goal_insufficient_event_sample": 5480,
-    "Late Goal_insufficient_event_sample": 5480,
-    "First Half Goal_missing_rates": 432,
-    "Late Goal_missing_rates": 422
+    "fewer_than_8_prior_matches_in_league": 582,
+    "team_history_missing": 58,
+    "BTTS_insufficient_team_or_venue_sample": 5052,
+    "First Half Goal_insufficient_event_sample": 5093,
+    "Late Goal_insufficient_event_sample": 5093,
+    "event_history_missing_or_inconsistent_for_target": 116,
+    "First Half Goal_missing_rates": 344,
+    "Late Goal_missing_rates": 338
   },
   "predictions": [
     {
@@ -1761,36 +1762,6 @@
       "score": 79.46,
       "outcome": "won",
       "kickoff": "2026-12-02"
-    },
-    {
-      "match_id": "m_3sm9Xt",
-      "league": "1. Lig",
-      "home_team": "Ankara Keçiörengücü",
-      "away_team": "Manisa",
-      "scanner": "BTTS",
-      "score": 76.49,
-      "outcome": "lost",
-      "kickoff": "2026-11-07"
-    },
-    {
-      "match_id": "m_3MYMc9",
-      "league": "1. Lig",
-      "home_team": "Batman Petrolspor",
-      "away_team": "Ankara Keçiörengücü",
-      "scanner": "BTTS",
-      "score": 75.98,
-      "outcome": "lost",
-      "kickoff": "2026-12-06"
-    },
-    {
-      "match_id": "m_0fAuWk",
-      "league": "1. Lig",
-      "home_team": "Antalyaspor",
-      "away_team": "Manisa",
-      "scanner": "BTTS",
-      "score": 80.57,
-      "outcome": "won",
-      "kickoff": "2026-12-11"
     },
     {
       "match_id": "m_23U2EA",
