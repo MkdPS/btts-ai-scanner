@@ -338,7 +338,9 @@ async def main():
                     if isinstance(event_cache.get(str(match["id"])), list)
                 }
                 stats = build_team_history(matches, events_by_match)
-                verified_event_matches = stats["data_quality"]["matches_with_event_data"]
+                score_reconciled_event_matches = stats["data_quality"]["matches_with_event_data"]
+                verified_event_matches = stats["data_quality"]["matches_with_timing_data"]
+                unusable_timing_event_matches = stats["data_quality"]["matches_with_unusable_timing_data"]
                 invalid_event_matches = stats["data_quality"]["matches_with_invalid_event_data"]
                 coverage = verified_event_matches / len(matches) if matches else 0.0
                 league_cache[str(league_id)] = {
@@ -354,7 +356,9 @@ async def main():
                     "season": season,
                     "event_matches_expected": len(matches),
                     "event_matches_cached": len(events_by_match),
+                    "event_matches_score_reconciled": score_reconciled_event_matches,
                     "event_matches_verified": verified_event_matches,
+                    "event_matches_unusable_timing": unusable_timing_event_matches,
                     "event_matches_invalid": invalid_event_matches,
                     "event_coverage_percent": round(coverage * 100, 2),
                     "events_complete": bool(matches) and verified_event_matches == len(matches),
