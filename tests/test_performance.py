@@ -31,6 +31,29 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(audit[0]["event"], "selection_recorded")
 
 
+    def test_selection_persists_model_version_and_quality_snapshot(self):
+        records, audit = [], []
+        scan = {"generated_at": "2026-12-17T10:00:00+00:00", "selections": [{
+            "match_id": "m-snapshot", "league": "Test League",
+            "home_team": "Home", "away_team": "Away",
+            "history_sample": {"event_history_complete": True, "event_coverage_percent": 100.0},
+            "data_quality": {"score": 100, "flags": []},
+            "scanner_inputs": {"BTTS": {"attack_home": 1.4, "defence_away": 1.1}},
+            "scanners": {"BTTS": {
+                "selected": True, "score": 81, "unit": "percent",
+                "model_version": "btts-poisson-venue-v1",
+                "method": "Poisson venue split",
+            }},
+        }]}
+        _append_new_selections(scan, records, audit)
+        row = records[0]
+        self.assertEqual(row["model_version"], "btts-poisson-venue-v1")
+        self.assertEqual(row["model_snapshot"]["inputs"]["attack_home"], 1.4)
+        self.assertEqual(row["model_snapshot"]["data_quality"]["score"], 100)
+        self.assertEqual(row["model_snapshot"]["history_sample"]["event_coverage_percent"], 100.0)
+        self.assertEqual(audit[0]["model_version"], "btts-poisson-venue-v1")
+        self.assertEqual(audit[0]["data_quality_score"], 100)
+
     def test_selected_and_below_threshold_evaluations_are_persisted_once(self):
         rows, audit = [], []
         scan = {
@@ -41,9 +64,17 @@ class PerformanceSettlementTests(unittest.TestCase):
                 "home_team": "Home",
                 "away_team": "Away",
                 "kickoff_datetime_utc": "2026-12-18T18:00:00Z",
+                "history_sample": {"event_history_complete": True, "event_coverage_percent": 100.0},
+                "data_quality": {"score": 100, "flags": []},
+                "scanner_inputs": {
+                    "BTTS": {"attack_home": 1.4, "defence_away": 1.1},
+                    "First Half Goal": {"home": {"first_half_scored": 70}, "away": {"first_half_scored": 60}},
+                },
                 "scanners": {
-                    "BTTS": {"selected": True, "score": 81, "unit": "percent"},
-                    "First Half Goal": {"selected": False, "score": 62, "unit": "points_out_of_100"},
+                    "BTTS": {"selected": True, "score": 81, "unit": "percent",
+                             "model_version": "btts-poisson-venue-v1", "method": "Poisson venue split"},
+                    "First Half Goal": {"selected": False, "score": 62, "unit": "points_out_of_100",
+                                        "model_version": "first-half-weighted-v1", "breakdown": {"frequency": 20}},
                 },
             }],
         }
@@ -53,6 +84,12 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(len(audit), 2)
         self.assertEqual({row["selected"] for row in rows}, {True, False})
         self.assertEqual({row["status"] for row in rows}, {"pending"})
+        by_scanner = {row["scanner"]: row for row in rows}
+        self.assertEqual(by_scanner["BTTS"]["model_version"], "btts-poisson-venue-v1")
+        self.assertEqual(by_scanner["BTTS"]["model_snapshot"]["inputs"]["attack_home"], 1.4)
+        self.assertEqual(by_scanner["First Half Goal"]["model_version"], "first-half-weighted-v1")
+        self.assertEqual(by_scanner["First Half Goal"]["model_snapshot"]["breakdown"]["frequency"], 20)
+        self.assertEqual(by_scanner["First Half Goal"]["model_snapshot"]["data_quality"]["score"], 100)
 
     def test_evaluation_summary_separates_selected_from_rejected_outcomes(self):
         summary = _evaluation_summary([
