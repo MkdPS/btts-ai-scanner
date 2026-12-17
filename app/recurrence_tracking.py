@@ -159,6 +159,12 @@ def settle_detections(database: dict, match_archive: dict, events_by_match: dict
         ]
         metric = row.get("metric")
         dominant = row.get("dominant_signal")
+        if metric in {"scored_rate", "conceded_rate"}:
+            all_attributed = _credited_goal_team_ids(goals, home_id, away_id)
+            if any(team_id is None for _event, team_id in all_attributed):
+                row["status"] = "awaiting_verification"
+                row["result_reason"] = "At least one goal in the match cannot be attributed to a team; team-specific result withheld."
+                continue
         if metric == "involvement_rate":
             success = bool(qualifying)
             outcome_description = "At least one verified goal in the target period."
