@@ -9,6 +9,7 @@ on:
       - "app/recurrence_engine.py"
       - "tests/test_backtest.py"
       - "tests/test_historical_stats.py"
+      - "tests/test_recurrence_engine.py"
       - ".github/workflows/backtest.yml"
   workflow_dispatch:
   workflow_run:
