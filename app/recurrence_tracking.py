@@ -25,6 +25,22 @@ def _utc_now(value: str | None = None) -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+
+def filter_qualified_fixtures(fixtures: list[dict], minimum_concordance: float = 70.0) -> list[dict]:
+    """Keep only recurrence candidates with a numeric concordance at or above the floor."""
+    qualified = []
+    for fixture in fixtures:
+        if not isinstance(fixture, dict):
+            continue
+        try:
+            score = float(fixture.get("concordance_index"))
+        except (TypeError, ValueError):
+            continue
+        if score >= minimum_concordance:
+            qualified.append(fixture)
+    return qualified
+
+
 def detection_key(fixture: dict) -> str:
     return "|".join(str(fixture.get(key) or "") for key in ("match_id", "market", "window", "metric"))
 
