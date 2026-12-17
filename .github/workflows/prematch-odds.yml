@@ -1,6 +1,11 @@
 name: Automatic pre-match BTTS odds
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/capture_prematch_odds.py"
+      - ".github/workflows/prematch-odds.yml"
   workflow_dispatch:
   schedule:
     # One daily collection stays within the 100-request free API-Football plan.
