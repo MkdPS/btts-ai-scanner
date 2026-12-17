@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T20:28:11.339921+00:00",
+  "generated_at": "2026-12-17T20:34:11.255610+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -15,12 +15,12 @@
     }
   },
   "max_matches": 3000,
-  "matches_in_archive_window": 11323,
+  "matches_in_archive_window": 11325,
   "max_matches_per_league": 3000,
   "leagues_tested": 65,
   "markets": {
     "BTTS": {
-      "evaluated": 5524,
+      "evaluated": 5526,
       "selected": 230,
       "won": 140,
       "lost": 90,
@@ -29,7 +29,7 @@
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5342,
+      "evaluated": 5344,
       "selected": 4,
       "won": 3,
       "lost": 1,
@@ -46,19 +46,19 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.2732,
+    "brier_score": 0.27318,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3214,
+        "sample": 3215,
         "mean_predicted_percent": 35.11,
-        "observed_percent": 54.88
+        "observed_percent": 54.87
       },
       {
         "range": "50-60",
-        "sample": 1101,
+        "sample": 1102,
         "mean_predicted_percent": 54.73,
-        "observed_percent": 59.13
+        "observed_percent": 59.07
       },
       {
         "range": "60-70",
