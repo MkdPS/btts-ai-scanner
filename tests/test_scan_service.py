@@ -1,8 +1,17 @@
 import unittest
 
-from app.scan_service import _kickoff_fields, _live_minute, _data_quality, _form_conflicts, _is_late_goal_candidate
+from app.scan_service import SCAN_NOTE, _kickoff_fields, _live_minute, _data_quality, _form_conflicts, _is_late_goal_candidate
 
 
+
+
+
+class ScannerExplanationTests(unittest.TestCase):
+    def test_late_goal_is_described_as_live_only_and_scan_cadence_is_transparent(self):
+        self.assertIn("strictement en direct", SCAN_NOTE)
+        self.assertIn("jamais évalué avant match", SCAN_NOTE)
+        self.assertIn("30 minutes", SCAN_NOTE)
+        self.assertIn("surveillance continue", SCAN_NOTE)
 
 
 class LateGoalEligibilityTests(unittest.TestCase):
