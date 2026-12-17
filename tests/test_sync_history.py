@@ -1,10 +1,29 @@
 import unittest
 
-from scripts.sync_history import extract_goal_events, retain_domestic_match_archive
+from scripts.sync_history import (
+    extract_goal_events, merge_competition_metadata, retain_domestic_match_archive,
+)
 from app.historical_stats import event_list_matches_score
 
 
 class DomesticCompetitionArchiveTests(unittest.TestCase):
+    def test_sparse_detail_metadata_does_not_erase_catalogue_country_or_name(self):
+        merged = merge_competition_metadata(
+            {"id": "league-1", "name": "National League", "country": "England"},
+            {"name": None, "country": "", "season": "2026/2027"},
+        )
+        self.assertEqual(merged["name"], "National League")
+        self.assertEqual(merged["country"], "England")
+        self.assertEqual(merged["season"], "2026/2027")
+
+    def test_positive_cup_flag_is_preserved_when_detail_flag_is_false(self):
+        merged = merge_competition_metadata(
+            {"id": "cup-1", "name": "National Cup", "country": "England", "is_cup": True},
+            {"is_cup": False},
+        )
+        self.assertTrue(merged["is_cup"])
+
+
     def test_archive_pruning_keeps_only_classified_domestic_leagues(self):
         archive = {
             "league-match": {"league_id": "domestic", "score_home": 2, "score_away": 1},
