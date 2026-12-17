@@ -201,6 +201,8 @@ function kickoffTimestamp(item){
  return /^\d{4}-\d{2}-\d{2}$/.test(String(raw).trim())?stamp+86400000-1:stamp;
 }
 function localDayKey(item){
+ const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
+ if(typeof raw==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw.trim()))return raw.trim();
  const stamp=kickoffTimestamp(item);
  if(!Number.isFinite(stamp))return "date-inconnue";
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(stamp));
