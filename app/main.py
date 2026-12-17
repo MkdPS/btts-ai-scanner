@@ -662,6 +662,13 @@ async def global_recurrence_fixtures(
     from .scan_service import load_history_cache
     cache = load_history_cache()
     if not cache.get("available"):
+        if all_profiles:
+            return {
+                "status": "ok",
+                "profiles": [],
+                "message": "Le cache historique doit être synchronisé avant de croiser les récurrences.",
+                "history_missing": True,
+            }
         return {
             "status": "history_missing",
             "message": "Le cache historique doit être synchronisé avant de croiser les récurrences.",
