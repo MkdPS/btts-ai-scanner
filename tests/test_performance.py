@@ -149,6 +149,15 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(result["status"], "won")
         self.assertEqual(result["goal_times"], [{"minute": 90, "minute_added": 2}])
 
+    def test_inconsistent_event_count_stays_unsettled(self):
+        result = outcome(
+            {"scanner": "Late Goal", "prediction_type": "pre_match"},
+            {"status": "finished", "score_home": 1, "score_away": 0},
+            [{"event_type": "goal", "minute": 20},
+             {"event_type": "goal", "minute": 82}],
+        )
+        self.assertIsNone(result)
+
     def test_missing_event_list_stays_unsettled(self):
         result = outcome(
             {"scanner": "Late Goal", "prediction_type": "pre_match"},
