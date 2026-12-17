@@ -93,6 +93,23 @@ def _goal_events(events: list) -> list:
     ]
 
 
+def event_list_matches_score(events: Any, home_score: Any, away_score: Any) -> bool:
+    """Verify that a fetched goal-event list reconciles with the final score.
+
+    A present but contradictory event list is unavailable for timing metrics;
+    it must never be interpreted as a complete 0/1 goal history.
+    """
+    if not isinstance(events, list):
+        return False
+    try:
+        expected_goals = int(home_score) + int(away_score)
+    except (TypeError, ValueError):
+        return False
+    if expected_goals < 0:
+        return False
+    return len(_goal_events(events)) == expected_goals
+
+
 def _minute(event: dict) -> int | None:
     value = event.get("minute")
     try:
@@ -151,6 +168,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     first_half_team_match_records = 0
     late_involvement_matches = 0
     late_team_match_records = 0
+    valid_event_matches = 0
+    invalid_event_matches = 0
 
     finished = []
     for match in matches:
@@ -194,6 +213,11 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         away["away_conceded"] += hs
 
         evs = _events_for(events_by_match, match.get("id"))
+        if evs is not None and not event_list_matches_score(evs, hs, aws):
+            invalid_event_matches += 1
+            evs = None
+        elif evs is not None:
+            valid_event_matches += 1
         first_home = first_away = late_home = late_away = None
         if evs is not None:
             goals = _goal_events(evs)
@@ -395,11 +419,9 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         "league_average_goals_per_team_match": round(league_avg_goals_per_team_match, 3) if league_avg_goals_per_team_match is not None else None,
         "teams": output,
         "data_quality": {
-            "matches_with_event_data": sum(
-                1 for match, *_rest in finished
-                if _events_for(events_by_match, match.get("id")) is not None
-            ),
-            "first_half_and_late_rates_use_only_matches_with_events": True,
+            "matches_with_event_data": valid_event_matches,
+            "matches_with_invalid_event_data": invalid_event_matches,
+            "first_half_and_late_rates_use_only_verified_event_histories": True,
             "xg_used": False,
         },
     }

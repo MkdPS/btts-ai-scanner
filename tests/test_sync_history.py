@@ -1,9 +1,16 @@
 import unittest
 
 from scripts.sync_history import extract_goal_events
+from app.historical_stats import event_list_matches_score
 
 
 class GoalEventCacheQualityTests(unittest.TestCase):
+    def test_event_list_must_reconcile_with_final_score(self):
+        self.assertTrue(event_list_matches_score([], 0, 0))
+        self.assertTrue(event_list_matches_score([{"event_type": "goal"}], 1, 0))
+        self.assertFalse(event_list_matches_score([{"event_type": "goal"}], 2, 0))
+        self.assertFalse(event_list_matches_score([], 0, 1))
+
     def test_valid_empty_event_list_is_preserved(self):
         self.assertEqual(extract_goal_events({"data": {"events": []}}), [])
 

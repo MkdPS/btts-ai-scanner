@@ -11,7 +11,7 @@ from typing import Any
 
 import httpx
 
-from app.historical_stats import build_team_history
+from app.historical_stats import build_team_history, event_list_matches_score
 
 
 BASE_URL = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev").rstrip("/")
@@ -159,7 +159,8 @@ async def main():
 
     # Schema 1 and older stored malformed payloads as empty lists. Schema 2
     # correctly treats an empty list as a valid no-goal match. Schema 3 adds
-    # running scores so own goals can be attributed to the credited team.
+    # running scores for own-goal attribution. Schema 4 revalidates event counts
+    # against final scores and refreshes contradictory cached event lists.
     schema_version = event_cache.get("__schema_version__")
     if schema_version in (None, 1):
         for cached_id, cached_events in list(event_cache.items()):
@@ -178,7 +179,7 @@ async def main():
         ):
             refresh_event_ids.add(str(cached_id))
             event_cache.pop(cached_id, None)
-    event_cache["__schema_version__"] = 3
+    event_cache["__schema_version__"] = 4
 
     if MATCH_ARCHIVE.exists():
         try:
@@ -262,6 +263,17 @@ async def main():
                         "score_away": int(match["score_away"]),
                     }
 
+                # Cached lists can exist yet contradict the match result. Refresh
+                # them before calculating coverage; never call such histories complete.
+                for match in matches:
+                    match_id = str(match["id"])
+                    cached_events = event_cache.get(match_id)
+                    if isinstance(cached_events, list) and not event_list_matches_score(
+                        cached_events, match.get("score_home"), match.get("score_away")
+                    ):
+                        refresh_event_ids.add(match_id)
+                        event_cache.pop(match_id, None)
+
                 missing_events = [
                     match for match in matches
                     if not isinstance(event_cache.get(str(match["id"])), list)
@@ -304,7 +316,9 @@ async def main():
                     if isinstance(event_cache.get(str(match["id"])), list)
                 }
                 stats = build_team_history(matches, events_by_match)
-                coverage = len(events_by_match) / len(matches) if matches else 0.0
+                verified_event_matches = stats["data_quality"]["matches_with_event_data"]
+                invalid_event_matches = stats["data_quality"]["matches_with_invalid_event_data"]
+                coverage = verified_event_matches / len(matches) if matches else 0.0
                 league_cache[str(league_id)] = {
                     "league_id": str(league_id),
                     "league_name": merged.get("name"),
@@ -318,14 +332,16 @@ async def main():
                     "season": season,
                     "event_matches_expected": len(matches),
                     "event_matches_cached": len(events_by_match),
+                    "event_matches_verified": verified_event_matches,
+                    "event_matches_invalid": invalid_event_matches,
                     "event_coverage_percent": round(coverage * 100, 2),
-                    "events_complete": bool(matches) and len(events_by_match) == len(matches),
+                    "events_complete": bool(matches) and verified_event_matches == len(matches),
                     **stats,
                 }
                 print(
                     f"[{index}/{len(leagues)}] {merged.get('name', league_id)} "
                     f"{season}: {len(matches)} matches, {len(stats['teams'])} teams, "
-                    f"{len(events_by_match)} event histories"
+                    f"{len(events_by_match)} cached / {verified_event_matches} verified event histories"
                 )
             except Exception as exc:
                 errors.append({"league_id": league_id, "error": str(exc)})
