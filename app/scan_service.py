@@ -357,6 +357,15 @@ async def run_global_scan() -> dict:
                     btts_blocked_missing_stats += 1
             else:
                 probability = btts_probability(**btts)
+                # Publish the exact historical inputs used by the Poisson estimate
+                # so the dashboard can explain the score without changing the model.
+                item["model_inputs"] = {
+                    "home_scored_per_match": btts["attack_home"],
+                    "home_conceded_per_match": btts["defence_home"],
+                    "away_scored_per_match": btts["attack_away"],
+                    "away_conceded_per_match": btts["defence_away"],
+                    "league_average_goals_per_team_match": btts["league_average"],
+                }
                 item["scanners"]["BTTS"] = {
                     "score": probability,
                     "unit": "percent",
