@@ -109,6 +109,10 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
             "minute": event.get("minute"),
             "minute_added": event.get("minute_added", 0),
             "team_id": event.get("team_id"),
+            # Running score lets the historical engine attribute own goals to
+            # the team credited with the goal, rather than the player’s team.
+            "score_home": event.get("score_home"),
+            "score_away": event.get("score_away"),
             "is_own_goal": event.get("is_own_goal", False),
             "is_penalty": event.get("is_penalty", False),
         }
