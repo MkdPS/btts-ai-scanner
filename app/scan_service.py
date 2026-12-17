@@ -16,6 +16,7 @@ from .late_goal_timing_engine import TeamStats as TimingTeamStats, calculate_lat
 from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_inputs, late_goal_inputs
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
 from .recurrence_engine import _is_league_competition
+from .model_versions import MODEL_VERSIONS
 
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
@@ -364,6 +365,7 @@ async def run_global_scan() -> dict:
             },
             "data_quality": _data_quality(home_history, away_history, history, cache.get("generated_at")),
             "scanners": {},
+            "scanner_inputs": {},
         }
 
         if _is_upcoming(status):
@@ -383,7 +385,15 @@ async def run_global_scan() -> dict:
                     "away_conceded_per_match": btts["defence_away"],
                     "league_average_goals_per_team_match": btts["league_average"],
                 }
+                item["scanner_inputs"]["BTTS"] = {
+                    "attack_home": btts["attack_home"],
+                    "defence_home": btts["defence_home"],
+                    "attack_away": btts["attack_away"],
+                    "defence_away": btts["defence_away"],
+                    "league_average": btts["league_average"],
+                }
                 item["scanners"]["BTTS"] = {
+                    "model_version": MODEL_VERSIONS["BTTS"],
                     "score": probability,
                     "unit": "percent",
                     "selected": probability >= THRESHOLD,
@@ -426,7 +436,12 @@ async def run_global_scan() -> dict:
                         FirstHalfTeamStats(**first_inputs[0]),
                         FirstHalfTeamStats(**first_inputs[1]),
                     )
+                    item["scanner_inputs"]["First Half Goal"] = {
+                        "home": first_inputs[0],
+                        "away": first_inputs[1],
+                    }
                     item["scanners"]["First Half Goal"] = {
+                        "model_version": MODEL_VERSIONS["First Half Goal"],
                         "score": first_result["score"],
                         "unit": "points_out_of_100",
                         "selected": first_result["selected"],
@@ -452,7 +467,12 @@ async def run_global_scan() -> dict:
                         TeamStats(**late_inputs[1]),
                     )
                     late_goal_evaluated_count += 1
+                    item["scanner_inputs"]["Late Goal"] = {
+                        "home": late_inputs[0],
+                        "away": late_inputs[1],
+                    }
                     item["scanners"]["Late Goal"] = {
+                        "model_version": MODEL_VERSIONS["Late Goal"],
                         "minute": minute,
                         "prediction_type": "live_75_plus",
                         "score": late_result["score"],
@@ -492,7 +512,15 @@ async def run_global_scan() -> dict:
                     )
                     if timing_result["eligible"]:
                         timing_evaluated_count += 1
+                        item["scanner_inputs"]["Late Goal Timing"] = {
+                            "home": timing_inputs[0],
+                            "away": timing_inputs[1],
+                            "minute": minute,
+                            "stoppage_time_elapsed": stoppage_elapsed,
+                            "stoppage_time_total": stoppage_total,
+                        }
                         item["scanners"]["Late Goal Timing"] = {
+                            "model_version": MODEL_VERSIONS["Late Goal Timing"],
                             "minute": minute,
                             "prediction_type": "live_timing",
                             "score": timing_result["score"],
