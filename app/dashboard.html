@@ -184,9 +184,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div id="liveOddsHistory" class="perfgrid"></div>
 </details>
 </section>
-<div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
-<section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
-<div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
+<div class="foot" id="foot">Sélections classées par date et heure de coup d’envoi · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
@@ -194,6 +192,23 @@ let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePer
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
+function kickoffTimestamp(item){
+ const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
+ if(!raw)return Number.POSITIVE_INFINITY;
+ const stamp=Date.parse(raw);
+ return Number.isFinite(stamp)?stamp:Number.POSITIVE_INFINITY;
+}
+function localDayKey(item){
+ const stamp=kickoffTimestamp(item);
+ if(!Number.isFinite(stamp))return "date-inconnue";
+ return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(stamp));
+}
+function localDayLabel(key){
+ if(key==="date-inconnue")return "Date de coup d’envoi non communiquée";
+ const parts=key.split("-");
+ const date=new Date(Date.UTC(Number(parts[0]),Number(parts[1])-1,Number(parts[2])));
+ return new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
+}
 function dateTime(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return "Horaire non communiqué";
@@ -210,7 +225,11 @@ function selectionsFor(data){
   }
  }
  const order={"BTTS":0,"First Half Goal":1,"Late Goal":2,"Late Goal Timing":3};
- return rows.sort((a,b)=>(order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0));
+ return rows.sort((a,b)=>{
+  const ta=kickoffTimestamp(a.item),tb=kickoffTimestamp(b.item);
+  if(ta!==tb)return ta-tb;
+  return (order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0);
+ });
 }
 
 function renderPerformance(){
@@ -447,8 +466,18 @@ function render(){
   }
   const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
  }else{
+  let previousDay="";
   for(const row of rows){
    const {item,name,result}=row;
+   const day=localDayKey(item);
+   if(day!==previousDay){
+    const heading=node("div","sectionhead");
+    heading.appendChild(node("h3","",localDayLabel(day)));
+    const dayCount=rows.filter(entry=>localDayKey(entry.item)===day).length;
+    heading.appendChild(node("span","count",dayCount+" sélection"+(dayCount>1?"s":"")));
+    root.appendChild(heading);
+    previousDay=day;
+   }
    const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":name==="Late Goal Timing"?"timing":"first";
    const value=name==="BTTS"?Number(result.score).toFixed(2)+"%":Number(result.score).toFixed(2)+"/100";
    const extra=name==="Late Goal Timing"?"Expérimental · live minute "+result.minute+(result.stoppage_time_remaining==null?"":" · "+result.stoppage_time_remaining+" min ajoutées restantes"):name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
