@@ -201,7 +201,9 @@ function kickoffTimestamp(item){
 function localDayKey(item){
  const stamp=kickoffTimestamp(item);
  if(!Number.isFinite(stamp))return "date-inconnue";
- return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(stamp));
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(stamp));
+ const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));
+ return values.year+"-"+values.month+"-"+values.day;
 }
 function localDayLabel(key){
  if(key==="date-inconnue")return "Date de coup d’envoi non communiquée";
