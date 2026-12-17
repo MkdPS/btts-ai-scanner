@@ -18,8 +18,7 @@ def read_json(path: Path, default):
     if not path.exists():
         return default
     with path.open("r", encoding="utf-8") as file:
-        value = json.load(file)
-    return value
+        return json.load(file)
 
 
 def main():
@@ -29,22 +28,23 @@ def main():
         raise SystemExit("RENDER_SCANNER_URL is required.")
 
     database = read_json(output, {"schema_version": 1, "selections": []})
-    all_fixtures = []
-    with httpx.Client(timeout=45.0) as client:
-        for market in ("first_half", "late_goal"):
-            for window in (10, 20):
-                for metric in ("scored_rate", "conceded_rate", "involvement_rate"):
-                    response = client.get(
-                        f"{base_url}/api/recurrence/fixtures",
-                        params={"market": market, "window": window, "metric": metric},
-                    )
-                    response.raise_for_status()
-                    payload = response.json()
-                    if payload.get("status") != "ok":
-                        raise RuntimeError(f"Recurrence endpoint unavailable for {market}/{window}/{metric}.")
-                    all_fixtures.extend(payload.get("fixtures") or [])
+    with httpx.Client(timeout=60.0) as client:
+        response = client.get(
+            f"{base_url}/api/recurrence/fixtures",
+            params={"all_profiles": "true"},
+        )
+        response.raise_for_status()
+        payload = response.json()
+    if payload.get("status") != "ok" or not isinstance(payload.get("profiles"), list):
+        raise RuntimeError("The all-profiles recurrence endpoint returned an invalid response.")
+    fixtures = [
+        fixture
+        for profile in payload["profiles"]
+        if isinstance(profile, dict) and profile.get("status") == "ok"
+        for fixture in profile.get("fixtures", [])
+    ]
 
-    database = merge_detections(database, all_fixtures)
+    database = merge_detections(database, fixtures)
     archive = read_json(ARCHIVE_PATH, {})
     events = read_json(EVENTS_PATH, {})
     database = settle_detections(database, archive, events)
