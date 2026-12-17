@@ -42,13 +42,25 @@ def merge_detections(database: dict | None, fixtures: list[dict], detected_at: s
     rows = result.setdefault("selections", [])
     if not isinstance(rows, list):
         rows = result["selections"] = []
-    known = {row.get("detection_key") for row in rows if isinstance(row, dict)}
+    existing = {
+        row.get("detection_key"): row
+        for row in rows if isinstance(row, dict) and row.get("detection_key")
+    }
+    known = set(existing)
     timestamp = _utc_now(detected_at)
     for fixture in fixtures:
         if not isinstance(fixture, dict) or not fixture.get("match_id"):
             continue
         key = detection_key(fixture)
         if key in known:
+            previous = existing[key]
+            if previous.get("status") in {"pending", "awaiting_verification"}:
+                for field in ("date", "kickoff_time_utc"):
+                    if fixture.get(field):
+                        previous[field] = fixture[field]
+                if str(previous.get("result_reason") or "").startswith("Match absent from the verified archive"):
+                    previous["status"] = "pending"
+                    previous["result_reason"] = None
             continue
         row = dict(fixture)
         row.update({
