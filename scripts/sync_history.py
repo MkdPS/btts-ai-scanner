@@ -109,8 +109,6 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
             "minute": event.get("minute"),
             "minute_added": event.get("minute_added", 0),
             "team_id": event.get("team_id"),
-            # Running score lets the historical engine attribute own goals to
-            # the team credited with the goal, rather than the player’s team.
             "score_home": event.get("score_home"),
             "score_away": event.get("score_away"),
             "is_own_goal": event.get("is_own_goal", False),
@@ -158,13 +156,28 @@ async def main():
     if not isinstance(event_cache, dict):
         event_cache = {}
 
-    # Previous versions cached malformed event payloads as empty goal lists.
-    # Re-fetch legacy empty lists once so unavailable data cannot become false 0%.
-    if event_cache.get("__schema_version__") != 2:
+    # Schema 1 and older stored malformed payloads as empty lists. Schema 2
+    # correctly treats an empty list as a valid no-goal match. Schema 3 adds
+    # running scores so own goals can be attributed to the credited team.
+    schema_version = event_cache.get("__schema_version__")
+    if schema_version in (None, 1):
         for cached_id, cached_events in list(event_cache.items()):
             if cached_id != "__schema_version__" and cached_events == []:
                 event_cache.pop(cached_id, None)
-        event_cache["__schema_version__"] = 2
+
+    refresh_event_ids = set()
+    for cached_id, cached_events in list(event_cache.items()):
+        if cached_id == "__schema_version__" or not isinstance(cached_events, list):
+            continue
+        if any(
+            isinstance(event, dict)
+            and event.get("is_own_goal") is True
+            and (event.get("score_home") is None or event.get("score_away") is None)
+            for event in cached_events
+        ):
+            refresh_event_ids.add(str(cached_id))
+            event_cache.pop(cached_id, None)
+    event_cache["__schema_version__"] = 3
 
     if MATCH_ARCHIVE.exists():
         try:
@@ -251,7 +264,18 @@ async def main():
                     match for match in matches
                     if not isinstance(event_cache.get(str(match["id"])), list)
                 ]
-                selected = missing_events[:per_league_event_budget]
+                # Refresh legacy own-goal event records first so the new
+                # score-based attribution is available without re-fetching
+                # every unchanged match in the free-tier cache.
+                priority_refresh = [
+                    match for match in missing_events
+                    if str(match["id"]) in refresh_event_ids
+                ]
+                remaining_missing = [
+                    match for match in missing_events
+                    if str(match["id"]) not in refresh_event_ids
+                ]
+                selected = (priority_refresh + remaining_missing)[:per_league_event_budget]
                 event_requests_used += len(selected)
 
                 async def fetch_events(match):
