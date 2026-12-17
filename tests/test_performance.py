@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.update_performance import (
-    _append_new_selections, _should_check_pending, _summary, _league_summary, _seed_legacy_audit, outcome, score_pair,
+    _append_new_selections, _append_new_evaluations, _evaluation_summary, _should_check_pending, _summary, _league_summary, _seed_legacy_audit, outcome, score_pair,
 )
 
 
@@ -29,6 +29,52 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(len(audit), 1)
         self.assertEqual(audit[0]["event"], "selection_recorded")
+
+
+    def test_selected_and_below_threshold_evaluations_are_persisted_once(self):
+        rows, audit = [], []
+        scan = {
+            "generated_at": "2026-12-17T10:00:00+00:00",
+            "all_matches": [{
+                "match_id": "m-eval",
+                "league": "Test League",
+                "home_team": "Home",
+                "away_team": "Away",
+                "kickoff_datetime_utc": "2026-12-18T18:00:00Z",
+                "scanners": {
+                    "BTTS": {"selected": True, "score": 81, "unit": "percent"},
+                    "First Half Goal": {"selected": False, "score": 62, "unit": "points_out_of_100"},
+                },
+            }],
+        }
+        _append_new_evaluations(scan, rows, audit)
+        _append_new_evaluations(scan, rows, audit)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(audit), 2)
+        self.assertEqual({row["selected"] for row in rows}, {True, False})
+        self.assertEqual({row["status"] for row in rows}, {"pending"})
+
+    def test_evaluation_summary_separates_selected_from_rejected_outcomes(self):
+        summary = _evaluation_summary([
+            {"scanner": "BTTS", "selected": True, "status": "settled", "market_outcome": "won"},
+            {"scanner": "BTTS", "selected": True, "status": "settled", "market_outcome": "lost"},
+            {"scanner": "BTTS", "selected": False, "status": "settled", "market_outcome": "won"},
+            {"scanner": "BTTS", "selected": False, "status": "pending", "market_outcome": None},
+        ])["BTTS"]
+        self.assertEqual(summary["evaluated"], 4)
+        self.assertEqual(summary["selected"], 2)
+        self.assertEqual(summary["below_threshold"], 2)
+        self.assertEqual(summary["selected_outcomes"]["success_rate"], 50.0)
+        self.assertEqual(summary["below_threshold_outcomes"]["success_rate"], 100.0)
+        self.assertEqual(summary["below_threshold_outcomes"]["pending"], 1)
+
+    def test_evaluation_outcome_uses_the_same_market_definition_for_rejected_pick(self):
+        result = outcome(
+            {"scanner": "BTTS", "selected": False},
+            {"status": "finished", "score_home": 2, "score_away": 1},
+            None,
+        )
+        self.assertEqual(result["status"], "won")
 
     def test_league_summary_is_split_by_market_and_uses_settled_picks(self):
         summary = _league_summary([
