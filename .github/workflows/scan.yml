@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "app/model_versions.py"
       - "app/scan_service.py"
       - "app/dashboard.html"
       - "app/main.py"
