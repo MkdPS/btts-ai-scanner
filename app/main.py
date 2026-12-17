@@ -692,3 +692,28 @@ async def global_recurrence_fixtures(
     result["history_generated_at"] = cache.get("generated_at")
     result["errors"] = errors
     return result
+
+
+@app.get("/api/recurrence/tracking")
+async def global_recurrence_tracking():
+    """Read the durable, verified outcome ledger published by GitHub Actions."""
+    import httpx
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/recurrence_tracking.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url, headers={"Cache-Control": "no-cache"})
+            if response.status_code == 404:
+                return {
+                    "status": "empty",
+                    "summary": {},
+                    "selections": [],
+                    "message": "Le suivi des récurrences sera initialisé au prochain cycle automatisé.",
+                }
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict) or not isinstance(payload.get("selections"), list):
+                raise ValueError("Invalid recurrence tracking ledger.")
+            payload["status"] = "ok"
+            return payload
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="Historique des résultats de récurrences temporairement indisponible.")
