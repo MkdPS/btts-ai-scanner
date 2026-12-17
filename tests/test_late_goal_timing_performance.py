@@ -5,7 +5,7 @@ from scripts.update_performance import outcome, _summary
 
 class LateGoalTimingSettlementTests(unittest.TestCase):
     def match(self):
-        return {"data": {"status": "finished", "score_home": 1, "score_away": 1}}
+        return {"data": {"status": "finished", "score_home": 1, "score_away": 0}}
 
     def entry(self):
         return {"scanner": "Late Goal Timing", "prediction_type": "live_timing", "minute": 90}
