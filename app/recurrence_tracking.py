@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from .historical_stats import _credited_goal_team_ids, _goal_events, _minute, reconcile_goal_events
@@ -76,7 +76,19 @@ def settle_detections(database: dict, match_archive: dict, events_by_match: dict
         if not isinstance(row, dict) or row.get("status") not in {"pending", "awaiting_verification"}:
             continue
         match = archive.get(str(row.get("match_id")))
-        if not isinstance(match, dict) or not _terminal(match):
+        if not isinstance(match, dict):
+            kickoff = row.get("kickoff_time_utc") or row.get("date")
+            try:
+                kickoff_at = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+                if kickoff_at.tzinfo is None:
+                    kickoff_at = kickoff_at.replace(tzinfo=timezone.utc)
+                if datetime.now(timezone.utc) - kickoff_at.astimezone(timezone.utc) > timedelta(hours=72):
+                    row["status"] = "awaiting_verification"
+                    row["result_reason"] = "Match absent from the verified archive after 72 hours; no loss inferred."
+            except (TypeError, ValueError):
+                pass
+            continue
+        if not _terminal(match):
             continue
         try:
             home_score, away_score = int(match.get("score_home")), int(match.get("score_away"))
