@@ -38,6 +38,13 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertIn("Sous le seuil", dashboard)
         self.assertIn("market_outcome", dashboard)
 
+    def test_dashboard_displays_btts_threshold_reliability_and_calibration(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("Fiabilité observée · BTTS ≥ 75/100", dashboard)
+        self.assertIn('thresholds.BTTS?.["75"]', dashboard)
+        self.assertIn("Le score /100 sert au classement", dashboard)
+        self.assertIn("réussite observée", dashboard)
+
     def test_dashboard_has_no_duplicate_selection_container_ids(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertEqual(dashboard.count('id="cards"'), 1)
