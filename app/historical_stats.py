@@ -93,6 +93,31 @@ def _goal_events(events: list) -> list:
     ]
 
 
+def _has_invalid_goal_adjudication(event: dict) -> bool:
+    """Reject goal events explicitly marked as disallowed or cancelled.
+
+    A final-score count match is not sufficient when the provider itself
+    marks an event invalid: a corrected/missing valid event could otherwise
+    make the raw count look plausible.
+    """
+    for key in ("is_disallowed", "is_cancelled", "cancelled"):
+        if event.get(key) is True:
+            return True
+    if event.get("is_valid") is False:
+        return True
+    invalid_statuses = {
+        "cancelled", "canceled", "disallowed", "overturned",
+        "goal_disallowed", "goal_cancelled", "goal_canceled",
+    }
+    for key in ("status", "var_decision"):
+        value = event.get(key)
+        if isinstance(value, str):
+            normalized = value.strip().lower().replace("-", "_").replace(" ", "_")
+            if normalized in invalid_statuses:
+                return True
+    return False
+
+
 def reconcile_goal_events(
     events: Any,
     home_score: Any,
@@ -119,6 +144,8 @@ def reconcile_goal_events(
     if final_home < 0 or final_away < 0:
         return None
     goals = _goal_events(events)
+    if any(_has_invalid_goal_adjudication(event) for event in goals):
+        return None
     expected_goals = final_home + final_away
     if len(goals) == expected_goals:
         return goals
