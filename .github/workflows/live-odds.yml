@@ -2,9 +2,8 @@ name: Automatic live BTTS odds
 
 on:
   workflow_dispatch:
-  schedule:
-    # Free API-Football plan: 100 requests/day; this cadence uses about 72/day.
-    - cron: "*/20 * * * *"
+    # Manual reactivation only until API-Football restores the suspended account.
+
 
 permissions:
   contents: write

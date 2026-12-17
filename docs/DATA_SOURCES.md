@@ -1,6 +1,6 @@
 # Audit des sources de données
 
-Dernière vérification : 16 décembre 2026.
+Dernière vérification : 17 décembre 2026.
 
 Le scanner doit rester fondé sur des flux gratuits, accessibles et autorisés. Une source n'est pas considérée comme intégrée simplement parce que son site est consultable dans un navigateur.
 
@@ -91,3 +91,26 @@ Vérification documentaire : 17 décembre 2026.
 Décision : aucune collecte automatisée, aucun scraping et aucun contournement technique. StatCaddie reste une référence de comparaison manuelle. Une intégration ne pourra être réévaluée qu'avec une API documentée ou une autorisation écrite couvrant l'usage envisagé, sans abonnement payant imposé.
 
 Sources : https://statcaddie.co.uk/about ; https://statcaddie.co.uk/terms
+
+
+## Suivi des cotes en direct — état opérationnel vérifié
+
+Le collecteur BTTS existe dans `scripts/capture_live_odds.py` et le workflow GitHub Actions `.github/workflows/live-odds.yml`. Le dernier essai automatique observé le 17 décembre 2026 a échoué parce que l'API-Football a explicitement répondu : `Your account is suspended`.
+
+Décisions de fiabilité :
+- La programmation automatique toutes les 20 minutes est désactivée tant que le compte fournisseur reste suspendu. Le workflow reste déclenchable manuellement après réactivation.
+- Le collecteur enregistre désormais un état explicite `suspended` ou `unavailable` au lieu de terminer en erreur non gérée ou de faire croire qu'une cote a été collectée.
+- Aucune cote n'est fabriquée. Les snapshots automatiques et les captures manuelles restent horodatés et distincts.
+- Les cotes live ne sont jamais utilisées comme cote d'entrée pré-match pour calculer le ROI.
+
+La saisie manuelle durable via `POST /api/scan/performance/live-odds` nécessite la variable Render `SCANNER_RESULTS_GITHUB_TOKEN`, un jeton GitHub limité au dépôt `MkdPS/btts-ai-scanner` avec permission Contents: Read and write. La variable est déclarée dans `render.yaml` avec `sync: false`; sa valeur doit être configurée dans Render et ne doit jamais être commitée dans le dépôt.
+
+## Validation statistique — dernier rapport disponible
+
+Le backtest walk-forward publié le 17 décembre 2026 rapporte :
+- BTTS : 5 524 matchs évaluables, 230 sélections au seuil de 75, 140 gagnées et 90 perdues, soit 60,87 % de réussite sur les sélections réglées.
+- But en première mi-temps : 5 342 matchs évaluables, 4 sélections, 3 gagnées et 1 perdue, soit 75 % sur un échantillon beaucoup trop faible pour conclure.
+- ROI historique non calculable : les cotes historiques d'entrée ne sont pas disponibles.
+- Late Goal et Late Goal Timing ne sont pas inclus dans le backtest pré-match : ces stratégies sont live-only et ne doivent pas être reconstruites artificiellement à partir des seuls résultats finaux.
+
+Ces chiffres sont descriptifs, ne garantissent aucun résultat futur et ne justifient pas de modifier les coefficients. Les versions des modèles sont conservées dans le rapport pour rendre les évaluations traçables.
