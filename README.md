@@ -6,8 +6,11 @@ Automated football screening API using PitchAPI match results and goal events. T
 
 - **BTTS** — simplified Poisson estimate in percent, based on season home/away goals scored and conceded.
 - **First Half Goal** — score out of 100 using the agreed 30/25/20/15/10 weighting.
-- **Late Goal** — score out of 100, evaluated for live matches from minute 75 onward, using the same agreed weighting.
+- **Late Goal** — live-only score out of 100 from minute 75 onward, using the agreed 30/25/20/15/10 weighting. Upcoming fixtures are never labelled as Late Goal opportunities.
+- **Late Goal Timing** — separate experimental live-only timing score; not a calibrated probability and not included in the historical pre-match backtest.
 - Selection threshold: **75**.
+
+The historical walk-forward backtest evaluates BTTS and First Half Goal only. It explicitly marks Late Goal as not evaluable until timestamped live prediction snapshots have been archived; it does not substitute a pre-match proxy for a live strategy.
 - xG and xAG are deliberately excluded.
 
 The score engines do not invent missing values. A scanner is omitted when the historical sample needed for it is unavailable.
