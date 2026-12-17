@@ -62,12 +62,10 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return True
-    # PitchAPI's current /leagues catalogue may omit country and type fields
-    # even for its domestic league entries. Once explicit cup/international
-    # markers and contradictory provider metadata have been rejected above,
-    # retain a named catalogue entry rather than silently dropping every
-    # team profile. Unknown, unnamed competitions remain excluded.
-    return bool(name.strip())
+    # A name alone is not enough to prove that a competition is a domestic
+    # league. Keep ambiguous entries out until provider metadata or a verified
+    # country is available; explicit league metadata above remains sufficient.
+    return bool(country)
 
 
 def _rate(values: list[bool | None]) -> float | None:
