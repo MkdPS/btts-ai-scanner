@@ -136,9 +136,16 @@ def reconcile_goal_events(
         return None
     goals = _goal_events(events)
     expected_goals = final_home + final_away
-    if len(goals) == expected_goals:
-        return goals
     home_id, away_id = _team_id(home_team_id), _team_id(away_team_id)
+    if len(goals) == expected_goals:
+        # When every event has a credited team, verify the score split too.
+        # Matching only the total goal count can silently assign a home goal
+        # to the away team and corrupt scored/conceded recurrence rates.
+        credited_ids = [_team_id(event.get("team_id")) for event in goals]
+        if all(team_id in {home_id, away_id} for team_id in credited_ids):
+            if credited_ids.count(home_id) != final_home or credited_ids.count(away_id) != final_away:
+                return None
+        return goals
     if not home_id or not away_id:
         return None
 
@@ -304,8 +311,13 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             first_half_team_match_records += 2
             late_team_match_records += 2
 
-            first_half_attribution_complete = all(team_id is not None for _event, team_id in first_half_goals)
-            late_attribution_complete = all(team_id is not None for _event, team_id in late_goals)
+            # Team-specific timing rates require attribution for every goal
+            # in the match, not only goals inside the period being measured.
+            # An unattributed own goal elsewhere can otherwise hide a score
+            # mismatch and make the remaining team's rate look authoritative.
+            match_attribution_complete = all(team_id is not None for _event, team_id in credited_goals)
+            first_half_attribution_complete = match_attribution_complete
+            late_attribution_complete = match_attribution_complete
             first_home = (
                 any(team_id == home_id for _event, team_id in first_half_goals)
                 if first_half_attribution_complete else None
