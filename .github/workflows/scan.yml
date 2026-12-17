@@ -107,6 +107,7 @@ jobs:
           fi
           HTTP_STATUS=$(curl --silent --show-error \
             --max-time 240 \
+            --retry 1 --retry-delay 15 --retry-max-time 45 --retry-connrefused \
             -X POST \
             -H "X-SCAN-TOKEN: $SCAN_TRIGGER_TOKEN" \
             "$RENDER_SCANNER_URL/api/scan/run" \
