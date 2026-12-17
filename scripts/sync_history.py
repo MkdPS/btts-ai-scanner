@@ -107,6 +107,7 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
         {
             # PitchAPI payloads may use either "event_type" or "type".
             # Store one canonical field so downstream reconciliation sees it.
+            "provider_event_id": event.get("id"),
             "event_type": str(event.get("event_type") or event.get("type") or "").strip().lower(),
             "minute": event.get("minute"),
             "minute_added": event.get("minute_added", 0),
@@ -115,6 +116,17 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
             "score_away": event.get("score_away"),
             "is_own_goal": event.get("is_own_goal", False),
             "is_penalty": event.get("is_penalty", False),
+            # Preserve optional provider adjudication fields when supplied.
+            "detail": event.get("detail"),
+            "description": event.get("description"),
+            "comment": event.get("comment"),
+            "status": event.get("status"),
+            "is_disallowed": event.get("is_disallowed"),
+            "is_cancelled": event.get("is_cancelled"),
+            "cancelled": event.get("cancelled"),
+            "is_valid": event.get("is_valid"),
+            "var_decision": event.get("var_decision"),
+            "sequence": event.get("sequence") or event.get("sort_order"),
         }
         for event in events
         if isinstance(event, dict)
@@ -162,8 +174,9 @@ async def main():
     # Schema 1 and older stored malformed payloads as empty lists. Schema 2
     # correctly treats an empty list as a valid no-goal match. Schema 3 adds
     # running scores for own-goal attribution. Schema 4 revalidates event counts
-    # against final scores. Schema 5 normalizes provider event_type/type values
-    # and revalidates old cached lists so valid goal histories can be refreshed.
+    # against final scores. Schema 5 normalizes provider event_type/type values.
+    # Schema 6 preserves provider goal metadata on invalid lists so we can
+    # diagnose duplicate, disallowed or corrected events without guessing.
     schema_version = event_cache.get("__schema_version__")
     if schema_version in (None, 1):
         for cached_id, cached_events in list(event_cache.items()):
@@ -182,7 +195,7 @@ async def main():
         ):
             refresh_event_ids.add(str(cached_id))
             event_cache.pop(cached_id, None)
-    event_cache["__schema_version__"] = 5
+    event_cache["__schema_version__"] = 6
 
     if MATCH_ARCHIVE.exists():
         try:
