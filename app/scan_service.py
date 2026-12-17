@@ -21,6 +21,19 @@ from .model_versions import MODEL_VERSIONS
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
 THRESHOLD = 75.0
+SCAN_NOTE = (
+    "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. "
+    "BTTS est une estimation en pourcentage. First Half Goal est une note sur 100 "
+    "calculée avant match uniquement lorsque l'historique saisonnier des événements "
+    "est complet. Late Goal est une note sur 100 strictement en direct à partir de "
+    "la 75e minute; il n'est jamais évalué avant match. Late Goal Timing est un "
+    "modèle expérimental en direct qui exige le temps additionnel officiel après "
+    "90 minutes. Les scans sont espacés de 30 minutes: les fenêtres live courtes "
+    "peuvent donc être manquées et le scanner ne constitue pas une surveillance "
+    "continue. Les sélections et les résultats sous le seuil sont séparés. "
+    "Si la date du coup d'envoi manque chez PitchAPI, date reste null et "
+    "scan_date_utc indique uniquement la date du scan."
+)
 LATEST_SCAN: dict | None = None
 LATEST_SCAN_FETCHED_AT = 0.0
 LATEST_SCAN_CACHE_TTL_SECONDS = 30
@@ -676,7 +689,7 @@ async def run_global_scan() -> dict:
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. BTTS est une estimation en pourcentage; First Half, Late Goal et Late Goal Timing sont des notes sur 100. Late Goal est évalué avant match et en direct à partir de la 75e minute; Late Goal Timing est un quatrième modèle expérimental, live uniquement, qui exige le temps additionnel officiel après 90 minutes. Les résultats sont séparés entre sélections au seuil et résultats sous le seuil. First Half, Late Goal et Late Goal Timing restent désactivés dans une ligue tant que son historique d'événements de saison n'est pas complet. Si la date du coup d'envoi manque chez PitchAPI, date reste null et scan_date_utc indique uniquement la date du scan.",
+        "note": SCAN_NOTE,
     }
     LATEST_SCAN_FETCHED_AT = time.monotonic()
     return LATEST_SCAN
