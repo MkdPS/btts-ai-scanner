@@ -71,3 +71,10 @@ Le module `/api/recurrence/teams` classe séparément les tendances de chaque é
 - Les matchs sans historique d'événements sont signalés dans la couverture et ne sont jamais transformés en 0%.
 - Le module est descriptif et n'influence ni les scores, ni les seuils, ni les coefficients BTTS / First Half Goal / Late Goal.
 - Les 20 derniers résultats événementiels par équipe sont conservés dans le cache reconstruit par `scripts/sync_history.py`.
+
+
+## Radar des prochains matchs par récurrence
+
+L'API `/api/recurrence/fixtures` croise les calendriers PitchAPI des sept prochains jours avec les profils récents des deux équipes. Elle expose séparément les tendances domicile et extérieur sur les 10 ou 20 derniers matchs, lorsqu'au moins 4 ou 5 matchs de ce lieu disposent d'événements vérifiés. Si l'échantillon de lieu est insuffisant, le profil global peut être utilisé, avec la base explicitement indiquée dans la réponse.
+
+L'indice de concordance est un outil descriptif de classement, pas une probabilité, pas un score de scanner et pas une recommandation de pari. Les matchs non documentés sont exclus. Le radar ne modifie aucun seuil ni coefficient BTTS, First Half Goal ou Late Goal.
