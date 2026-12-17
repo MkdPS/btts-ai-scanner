@@ -515,7 +515,7 @@ function renderLiveOdds(){
   }
  }
  const previous=select.value;select.textContent="";select.appendChild(new Option("Choisir une sélection BTTS…",""));
- const rows=(performanceData?.selections||[]).filter(row=>row.scanner==="BTTS");
+ const rows=(performanceData?.selections||[]).filter(row=>row.scanner==="BTTS"&&(row.status==="pending"||!row.status));
  rows.forEach(row=>select.appendChild(new Option((row.home_team||"?")+" – "+(row.away_team||"?")+" · "+(row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"date inconnue"),String(row.match_id))));
  if(rows.some(row=>String(row.match_id)===previous))select.value=previous;
  history.textContent="";
