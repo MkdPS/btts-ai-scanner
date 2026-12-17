@@ -361,7 +361,7 @@ main{max-width:1460px;padding-top:34px}
  <p class="perfnote">Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. Seuls les indices de concordance ≥ 70/100 sont affichés. Cet indice reste descriptif : ce n'est ni une probabilité ni une sélection de pari.</p>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
- <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th><th>Confirmation sur 20</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th><th>Confirmation sur 20</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="7">Chargement des données…</td></tr></tbody></table></div>
  <p class="perfnote" id="recurrenceNote">Championnats uniquement : les coupes et compétitions internationales sont exclues. Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
  <button class="refresh" id="recurrenceRefresh" type="button">↻ Actualiser les récurrences</button>
 </section>
@@ -622,7 +622,7 @@ function renderRecurrence(){
  const metricLabels={scored_rate:"marque",conceded_rate:"encaisse",involvement_rate:"match avec but"};
  const threshold=Number(recurrenceData.minimum_team_recurrence_rate??75);
  const rows=(recurrenceData.teams||[]).map(team=>({team,stats:team[market]?.[window],confirmed:team[market]?.["20"]}))
-  .filter(item=>item.stats?.eligible&&item.stats[metric]!=null&&Number(item.stats[metric])>=threshold)
+  .filter(item=>item.stats?.eligible&&item.stats[metric]!=null&&item.stats.qualified_rates?.[metric]===true)
   .sort((a,b)=>b.stats[metric]-a.stats[metric]||b.stats.sample_matches-a.stats.sample_matches);
  $("recurrenceCount").textContent=rows.length+" équipes ≥ "+threshold+"/100 · "+recurrenceData.teams_count+" analysées";
  if(!rows.length){const row=node("tr"),cell=node("td","","Aucune équipe de championnat n'atteint actuellement "+threshold+"/100 avec un historique suffisamment vérifié pour ce filtre.");cell.colSpan=7;row.appendChild(cell);body.appendChild(row);$("recurrenceNote").textContent="Aucune équipe ne dépasse le seuil de récurrence de "+threshold+"/100 dans cette sélection. Les données insuffisantes restent exclues.";return;}
