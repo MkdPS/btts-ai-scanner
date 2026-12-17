@@ -19,6 +19,19 @@ class RecurrenceTrackingTests(unittest.TestCase):
         self.assertEqual(second["selections"][0]["concordance_index"], 82.5)
         self.assertEqual(second["selections"][0]["detected_at"], "2026-12-17T10:00:00+00:00")
 
+
+    def test_postponed_fixture_kickoff_updates_without_changing_original_signal(self):
+        first = merge_detections(None, [self._fixture()], "2026-12-17T10:00:00Z")
+        first["selections"][0]["kickoff_time_utc"] = "2026-12-18T18:00:00Z"
+        moved = merge_detections(first, [{
+            **self._fixture(),
+            "kickoff_time_utc": "2026-12-20T18:00:00Z",
+            "concordance_index": 99.0,
+        }], "2026-12-17T11:00:00Z")
+        self.assertEqual(len(moved["selections"]), 1)
+        self.assertEqual(moved["selections"][0]["kickoff_time_utc"], "2026-12-20T18:00:00Z")
+        self.assertEqual(moved["selections"][0]["concordance_index"], 82.5)
+
     def test_first_half_success_requires_verified_goal_event(self):
         database = merge_detections(None, [self._fixture()])
         archive = {"match-1": {
