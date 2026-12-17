@@ -19,6 +19,7 @@ from app.historical_stats import (
     first_half_inputs,
 )
 from app.recurrence_engine import _is_league_competition
+from app.model_versions import MODEL_VERSIONS
 
 ARCHIVE = Path("data/matches_archive.json")
 EVENTS = Path("data/goal_events.json")
@@ -26,6 +27,20 @@ HISTORY = Path("data/history.json")
 OUTPUT = Path(os.getenv("BACKTEST_OUTPUT", "backtest_report.json"))
 THRESHOLD = 75.0
 MAX_MATCHES = int(os.getenv("MAX_BACKTEST_MATCHES", "3000"))
+
+
+def model_version_manifest() -> dict:
+    """Identify exactly which formula versions are and are not backtested."""
+    return {
+        "backtested": {
+            name: MODEL_VERSIONS[name]
+            for name in ("BTTS", "First Half Goal")
+        },
+        "live_only_not_backtested": {
+            name: MODEL_VERSIONS[name]
+            for name in ("Late Goal", "Late Goal Timing")
+        },
+    }
 
 
 def parse_date(value):
@@ -351,6 +366,7 @@ def main():
         "source": "PitchAPI match archive + goal events",
         "method": "Strict chronological walk-forward; only matches before kickoff are used.",
         "threshold": THRESHOLD,
+        "model_versions": model_version_manifest(),
         "max_matches": MAX_MATCHES,
         "matches_in_archive_window": matches_in_window,
         "max_matches_per_league": MAX_MATCHES,
