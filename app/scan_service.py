@@ -230,6 +230,8 @@ def history_status() -> dict:
                 "events_complete": value.get("events_complete", False),
                 "matches_expected": value.get("event_matches_expected", 0),
                 "matches_cached": value.get("event_matches_cached", 0),
+                "matches_verified": value.get("event_matches_verified", value.get("event_matches_cached", 0)),
+                "matches_invalid": value.get("event_matches_invalid", 0),
             }
             for value in leagues.values()
         ],
