@@ -22,7 +22,8 @@ class GlobalRecurrenceTests(unittest.TestCase):
             "leagues": {
                 "league-1": {
                     "league_id": "league-1", "league_name": "Test League",
-                    "country": "Test", "season": "2026/2027", "teams": teams,
+                    "country": "Test", "competition_type": "league",
+                    "season": "2026/2027", "teams": teams,
                 }
             },
         }
@@ -214,13 +215,31 @@ class GlobalRecurrenceTests(unittest.TestCase):
     def test_classifier_uses_country_code_when_country_name_is_missing(self):
         from app.recurrence_engine import _is_league_competition
 
+        self.assertFalse(_is_league_competition({
+            "league_name": "Premier Division",
+            "country_code": "ENG",
+        }))
         self.assertTrue(_is_league_competition({
             "league_name": "Premier Division",
             "country_code": "ENG",
+            "competition_type": "league",
         }))
         self.assertFalse(_is_league_competition({
             "league_name": "Premier Division",
             "country_code": "INT",
+        }))
+
+    def test_classifier_rejects_country_only_ambiguous_competitions(self):
+        from app.recurrence_engine import _is_league_competition
+
+        self.assertFalse(_is_league_competition({
+            "league_name": "Premier Division",
+            "country": "England",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "National Competition",
+            "country": "France",
+            "competition_type": "tournament",
         }))
 
     def test_classifier_rejects_competitions_without_domestic_country_evidence(self):
