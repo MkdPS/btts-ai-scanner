@@ -214,6 +214,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     late_team_match_records = 0
     valid_event_matches = 0
     invalid_event_matches = 0
+    unusable_timing_matches = 0
 
     finished = []
     for match in matches:
@@ -264,12 +265,22 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 invalid_event_matches += 1
             else:
                 valid_event_matches += 1
+        # A score-reconciled event list is not necessarily usable for timing:
+        # without every goal minute, period-specific rates would turn unknowns
+        # into false negatives. Keep score verification separate from timing coverage.
+        timing_events = evs
+        if timing_events is not None:
+            timing_goals = _goal_events(timing_events)
+            if any(_minute(event) is None for event in timing_goals):
+                timing_events = None
+                unusable_timing_matches += 1
+
         first_home = first_away = late_home = late_away = None
-        if evs is not None:
-            goals = _goal_events(evs)
+        if timing_events is not None:
+            goals = _goal_events(timing_events)
             credited_goals = _credited_goal_team_ids(goals, home_id, away_id)
-            first_half_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 999) <= 45]
-            late_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 0) >= 75]
+            first_half_goals = [(event, team_id) for event, team_id in credited_goals if _minute(event) <= 45]
+            late_goals = [(event, team_id) for event, team_id in credited_goals if _minute(event) >= 75]
             has_first_half_goal = bool(first_half_goals)
             has_late_goal = bool(late_goals)
             first_half_involvement_matches += int(has_first_half_goal)
@@ -330,7 +341,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         else:
             involvement_home = involvement_away = late_involvement = None
 
-        event_available = evs is not None
+        event_available = timing_events is not None
         home["_recent"].append({
             "date": _date_key(match),
             "venue": "home",
@@ -467,7 +478,9 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         "data_quality": {
             "matches_with_event_data": valid_event_matches,
             "matches_with_invalid_event_data": invalid_event_matches,
-            "first_half_and_late_rates_use_only_verified_event_histories": True,
+            "matches_with_unusable_timing_data": unusable_timing_matches,
+            "matches_with_timing_data": valid_event_matches - unusable_timing_matches,
+            "first_half_and_late_rates_use_only_verified_event_histories_with_complete_goal_minutes": True,
             "xg_used": False,
         },
     }
