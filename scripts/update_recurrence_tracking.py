@@ -42,6 +42,9 @@ def main():
         for profile in payload["profiles"]
         if isinstance(profile, dict) and profile.get("status") == "ok"
         for fixture in profile.get("fixtures", [])
+        if isinstance(fixture, dict)
+        and fixture.get("concordance_index") is not None
+        and float(fixture["concordance_index"]) >= 70.0
     ]
 
     database = merge_detections(database, fixtures)
