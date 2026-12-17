@@ -361,9 +361,13 @@ def _settle_evaluations(records: list, audit_log: list | None = None, limit: int
                 needs_events = any(row.get("scanner") != "BTTS" for row in eligible)
                 events_payload = []
                 if needs_events:
-                    events_response = client.get(f"{API}/matches/{match_id}/events")
-                    events_response.raise_for_status()
-                    events_payload = events_response.json()
+                    try:
+                        events_response = client.get(f"{API}/matches/{match_id}/events")
+                        events_response.raise_for_status()
+                        events_payload = events_response.json()
+                    except httpx.HTTPError:
+                        # BTTS can still be settled from the final score; event markets stay pending.
+                        events_payload = None
                 for row in eligible:
                     settled = outcome(row, match_payload, events_payload)
                     if not settled:
