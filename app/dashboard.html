@@ -629,7 +629,7 @@ function renderRecurrence(){
  rows.forEach((item,index)=>{
   const t=item.team,s=item.stats,confirmed=item.confirmed;
   const isConfirmed=confirmed?.eligible&&confirmed[metric]!=null&&Number(confirmed[metric])>=threshold;
-  const confirmation=isConfirmed?"Confirmée ≥ "+threshold+"/100 ("+Number(confirmed[metric]).toFixed(1)+"%)":(window==="20"?"—":"Non confirmée sur 20");
+  const confirmation=isConfirmed?"Confirmée ≥ "+threshold+"/100 ("+Number(confirmed[metric]).toFixed(1)+"%)":(!confirmed?.eligible?"Données insuffisantes sur 20":(window==="20"?"Sous le seuil sur 20":"Non confirmée sur 20"));
   const row=node("tr");
   [String(index+1),(t.team_name||"Équipe")+" · "+(t.country||""),t.league_name||"—",
    Number(s[metric]).toFixed(1)+"%",s.sample_matches+"/"+s.window_matches,
