@@ -360,6 +360,10 @@ main{max-width:1460px;padding-top:34px}
  <div class="sectionhead" style="margin-top:22px"><h3>🔎 Prochains matchs à surveiller</h3><span class="count" id="recurrenceFixtureCount">En attente</span></div>
  <p class="perfnote">Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. L'indice est un outil de tri descriptif, jamais une probabilité ou une sélection de pari.</p>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
+ <div class="sectionhead" style="margin-top:24px"><h3>📊 Résultats des matchs surveillés</h3><span class="count" id="recurrenceTrackingCount">Suivi en attente</span></div>
+ <p class="perfnote">Le taux est calculé uniquement sur les matchs terminés dont les événements de buts sont vérifiés et réconciliés avec le score final. Les matchs en attente ou non vérifiables restent hors du dénominateur.</p>
+ <div class="perfgrid" id="recurrenceTrackingSummary"><div class="empty">Initialisation du suivi des résultats…</div></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Détecté le</th><th>Match</th><th>Signal figé</th><th>Score final</th><th>Évaluation</th></tr></thead><tbody id="recurrenceTrackingRows"><tr><td colspan="5">Chargement des résultats suivis…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
  <p class="perfnote" id="recurrenceNote">Championnats uniquement : les coupes et compétitions internationales sont exclues. Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
@@ -369,7 +373,7 @@ main{max-width:1460px;padding-top:34px}
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
-let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,recurrenceFixturesData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
+let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,recurrenceFixturesData=null,recurrenceTrackingData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
@@ -564,10 +568,10 @@ function setView(view){
  document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();
- if(view==="recurrence"){if(recurrenceData)renderRecurrence();else loadRecurrence();}
+ if(view==="recurrence"){if(recurrenceData){renderRecurrence();renderRecurrenceTracking();}else loadRecurrence();}
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
-["recurrenceMarket","recurrenceMetric","recurrenceWindow"].forEach(id=>$(id).addEventListener("change",()=>{if(recurrenceData){renderRecurrence();loadRecurrenceFixtures();}}));
+["recurrenceMarket","recurrenceMetric","recurrenceWindow"].forEach(id=>$(id).addEventListener("change",()=>{if(recurrenceData){renderRecurrence();loadRecurrenceFixtures();renderRecurrenceTracking();}}));
 $("recurrenceRefresh").addEventListener("click",loadRecurrence);
 $("teamSearch").addEventListener("input",e=>{teamQuery=e.target.value.trim();if(scan)render();});
 $("leagueFilter").addEventListener("change",e=>{leagueQuery=e.target.value;if(scan)render();});
@@ -600,7 +604,7 @@ async function loadRecurrence(){
  try{
   const response=await fetch("/api/recurrence/teams",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
-  recurrenceData=await response.json();renderRecurrence();await loadRecurrenceFixtures();
+  recurrenceData=await response.json();renderRecurrence();await loadRecurrenceFixtures();await loadRecurrenceTracking();
  }catch(error){
   body.textContent="";const row=node("tr");const cell=node("td","","Classement temporairement indisponible : "+String(error.message||error));cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
   $("recurrenceCount").textContent="Indisponible";
@@ -678,7 +682,48 @@ function renderRecurrenceFixtures(){
   body.appendChild(row);
  });
 }
-function safelyMin(window){return window==="10"?8:15;}
+
+async function loadRecurrenceTracking(){
+ try{
+  const response=await fetch("/api/recurrence/tracking",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  recurrenceTrackingData=await response.json();
+  renderRecurrenceTracking();
+ }catch(error){
+  recurrenceTrackingData=null;
+  $("recurrenceTrackingCount").textContent="Indisponible";
+  $("recurrenceTrackingSummary").textContent="Historique des résultats temporairement indisponible.";
+  const body=$("recurrenceTrackingRows");body.textContent="";
+  const row=node("tr"),cell=node("td","","Le suivi des résultats n'est pas accessible pour le moment.");cell.colSpan=5;row.appendChild(cell);body.appendChild(row);
+ }
+}
+function renderRecurrenceTracking(){
+ const data=recurrenceTrackingData,body=$("recurrenceTrackingRows"),summary=$("recurrenceTrackingSummary");
+ if(!data){return;}
+ const market=$("recurrenceMarket").value,window=Number($("recurrenceWindow").value),metric=$("recurrenceMetric").value;
+ const all=(data.selections||[]).filter(row=>row.market===market&&Number(row.window)===window&&row.metric===metric);
+ const won=all.filter(row=>row.status==="won").length,lost=all.filter(row=>row.status==="lost").length;
+ const pending=all.filter(row=>row.status==="pending").length,awaiting=all.filter(row=>row.status==="awaiting_verification").length;
+ const settled=won+lost,rate=settled?((won/settled)*100).toFixed(1)+"%":"—";
+ $("recurrenceTrackingCount").textContent=all.length+" matchs enregistrés · "+settled+" évalués";
+ summary.textContent="";
+ [[ "Taux de réussite",rate ],[ "Réussis / échoués",won+" / "+lost ],[ "En attente",pending ],[ "À vérifier",awaiting ]].forEach(([label,value])=>{
+  const card=node("article","perfcard");card.appendChild(node("h4","",label));card.appendChild(node("div","rate",value));summary.appendChild(card);
+ });
+ body.textContent="";
+ const rows=[...all].sort((a,b)=>String(b.detected_at||"").localeCompare(String(a.detected_at||"")));
+ if(!rows.length){const row=node("tr"),cell=node("td","","Aucun match enregistré pour ces paramètres. Les prochaines détections seront ajoutées automatiquement.");cell.colSpan=5;row.appendChild(cell);body.appendChild(row);return;}
+ rows.slice(0,100).forEach(item=>{
+  const row=node("tr");
+  const stamp=item.detected_at?new Date(item.detected_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
+  const statusLabel={won:"Réussi",lost:"Échoué",pending:"En attente",awaiting_verification:"À vérifier"}[item.status]||"Non évalué";
+  const statusClass=item.status==="won"?"won":item.status==="lost"?"lost":"pending";
+  const signal=(item.concordance_index??"—")+"/100 · "+(item.dominant_signal||"—");
+  [stamp,(item.home_team||"Équipe")+" – "+(item.away_team||"Équipe"),signal,item.result_score||"—",statusLabel].forEach((value,index)=>row.appendChild(node("td",index===4?statusClass:"",String(value))));
+  body.appendChild(row);
+ });
+}
+\nfunction safelyMin(window){return window==="10"?8:15;}
 
 function renderBacktest(){
  const root=$("backtestgrid");root.textContent="";
