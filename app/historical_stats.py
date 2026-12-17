@@ -86,11 +86,27 @@ def _relative_index(value: float | None, baseline: float | None) -> float | None
 
 
 def _goal_events(events: list) -> list:
-    return [
-        event for event in events
-        if isinstance(event, dict)
-        and str(event.get("type") or event.get("event_type") or "").strip().lower() == "goal"
-    ]
+    """Return only goal events not explicitly cancelled or disallowed by the provider."""
+    rejected_statuses = {"disallowed", "cancelled", "canceled", "overturned", "void", "invalid"}
+    result = []
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        event_type = str(event.get("type") or event.get("event_type") or "").strip().lower()
+        if event_type != "goal":
+            continue
+        if any(event.get(key) is True for key in ("is_disallowed", "is_cancelled", "cancelled")):
+            continue
+        if event.get("is_valid") is False:
+            continue
+        status = str(event.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if status in rejected_statuses:
+            continue
+        decision = str(event.get("var_decision") or "").strip().lower()
+        if any(token in decision for token in ("disallow", "overturn", "cancel", "void")):
+            continue
+        result.append(event)
+    return result
 
 
 def reconcile_goal_events(
