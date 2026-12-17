@@ -2,7 +2,7 @@ import unittest
 
 from scripts.backtest import (
     event_sample_counts, goal_flags, is_domestic_league_match, parse_date,
-    raw_components, weighted_score, btts_calibration,
+    raw_components, weighted_score, btts_calibration, strategy_availability,
 )
 
 
@@ -17,6 +17,13 @@ class BacktestSafetyTests(unittest.TestCase):
         self.assertFalse(is_domestic_league_match({"league_id": "cup-1"}, metadata))
         self.assertFalse(is_domestic_league_match({"league_id": "int-1"}, metadata))
         self.assertFalse(is_domestic_league_match({"league_id": "missing"}, metadata))
+
+
+    def test_live_late_goal_is_explicitly_not_evaluated_by_prematch_backtest(self):
+        status = strategy_availability()["Late Goal"]
+        self.assertEqual(status["status"], "not_evaluable_without_live_snapshots")
+        self.assertEqual(status["prediction_type"], "live_75_plus")
+        self.assertIn("timestamped live prediction snapshots", status["reason"])
 
     def test_goal_flags_include_first_half_and_late_periods(self):
         flags = goal_flags([
