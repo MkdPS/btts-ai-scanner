@@ -247,7 +247,7 @@ class LastFiveEventCoverageTests(unittest.TestCase):
             })
             events[match_id] = [
                 {"event_type": "goal", "minute": 20, "team_id": home_id},
-                {"event_type": "goal", "minute": 30, "team_id": away_id},
+                {"event_type": "goal", "minute": 80, "team_id": away_id},
             ]
         return matches, events
 
