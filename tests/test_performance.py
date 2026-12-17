@@ -3,7 +3,9 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.update_performance import (
-    _append_new_selections, _append_new_evaluations, _evaluation_summary, _should_check_pending, _summary, _league_summary, _seed_legacy_audit, outcome, score_pair,
+    _append_new_selections, _append_new_evaluations, _append_new_model_snapshots,
+    _model_snapshot_summary, _evaluation_summary, _should_check_pending, _summary,
+    _league_summary, _seed_legacy_audit, outcome, score_pair,
 )
 
 
@@ -90,6 +92,58 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(by_scanner["First Half Goal"]["model_version"], "first-half-weighted-v1")
         self.assertEqual(by_scanner["First Half Goal"]["model_snapshot"]["breakdown"]["frequency"], 20)
         self.assertEqual(by_scanner["First Half Goal"]["model_snapshot"]["data_quality"]["score"], 100)
+
+    def test_model_snapshots_are_append_only_and_capture_rejected_markets(self):
+        snapshots, audit = [], []
+        scan = {
+            "generated_at": "2026-12-17T12:00:00+00:00",
+            "all_matches": [{
+                "match_id": "m-snapshots",
+                "history_sample": {"event_history_complete": True, "event_coverage_percent": 100.0},
+                "data_quality": {"score": 100, "flags": []},
+                "scanner_inputs": {
+                    "BTTS": {"attack_home": 1.4},
+                    "First Half Goal": {"home": {"first_half_scored": 70}},
+                },
+                "scanners": {
+                    "BTTS": {"selected": True, "score": 81, "unit": "percent",
+                             "model_version": "btts-poisson-venue-v1"},
+                    "First Half Goal": {"selected": False, "score": 62, "unit": "points_out_of_100",
+                                        "model_version": "first-half-weighted-v1"},
+                },
+            }],
+        }
+        _append_new_model_snapshots(scan, snapshots, audit)
+        _append_new_model_snapshots(scan, snapshots, audit)
+        self.assertEqual(len(snapshots), 2)
+        self.assertEqual(len(audit), 2)
+        btts = next(row for row in snapshots if row["scanner"] == "BTTS")
+        self.assertEqual(btts["model_snapshot"]["inputs"]["attack_home"], 1.4)
+        self.assertEqual(btts["model_snapshot"]["data_quality"]["score"], 100)
+        self.assertEqual(btts["selected"], True)
+        summary = _model_snapshot_summary(snapshots)
+        self.assertEqual(summary["BTTS"]["btts-poisson-venue-v1"]["snapshots"], 1)
+        self.assertEqual(summary["First Half Goal"]["first-half-weighted-v1"]["below_threshold"], 1)
+
+    def test_model_snapshot_identity_keeps_versions_and_live_minutes_distinct(self):
+        snapshots = []
+        scan = {"generated_at": "2026-12-17T12:00:00+00:00", "all_matches": [{
+            "match_id": "m-live",
+            "scanners": {
+                "Late Goal": {"model_version": "late-goal-live-v1", "prediction_type": "live_75_plus",
+                              "minute": 82, "score": 80, "selected": True},
+                "Late Goal Timing": {"model_version": "late-goal-timing-experimental-v1",
+                                     "prediction_type": "live_timing", "minute": 82, "score": 77,
+                                     "selected": True},
+            },
+        }]}
+        _append_new_model_snapshots(scan, snapshots)
+        _append_new_model_snapshots(scan, snapshots)
+        scan["generated_at"] = "2026-12-17T12:30:00+00:00"
+        scan["all_matches"][0]["scanners"]["Late Goal"]["minute"] = 86
+        _append_new_model_snapshots(scan, snapshots)
+        self.assertEqual(len(snapshots), 3)
+        self.assertEqual({row["minute"] for row in snapshots if row["scanner"] == "Late Goal"}, {82, 86})
 
     def test_evaluation_summary_separates_selected_from_rejected_outcomes(self):
         summary = _evaluation_summary([
