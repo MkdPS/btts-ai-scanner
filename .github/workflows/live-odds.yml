@@ -10,7 +10,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: automatic-live-btts-odds
+  # All workflows writing performance.json share one serialization lock.
+  group: scanner-results-publisher
   cancel-in-progress: false
 
 jobs:
