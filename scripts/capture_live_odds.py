@@ -118,12 +118,9 @@ def main() -> None:
             if any(q.get("source") == "api_football_live" and q.get("bookmaker") == bookmaker and q.get("captured_at") == now for q in quotes): continue
             quote = {"decimal_odds":round(price,3),"minute":elapsed,"score":score,"bookmaker":bookmaker,"capture_type":"live_entry","captured_at":now,"source":"api_football_live","provider_fixture_id":((fixture.get("fixture") or {}).get("id")),"snapshot_note":"Snapshot automatique; fréquence limitée par le quota du forfait."}
             quotes.append(quote); snapshots += 1; changed = True
-            if row.get("decimal_odds") is None:
-                row["decimal_odds"] = round(price, 3)
-                row["stake_units"] = 1.0
-                row["odds_source"] = "api_football_live"
-                row["odds_captured_at"] = now
-                row["odds_bookmaker"] = bookmaker
+            # Live quotes are movement/market-history observations. They are
+            # not the pre-match entry price for this BTTS selection and must
+            # never be used to calculate its pre-match ROI.
             audit.append({"event":"live_odds_auto_snapshot","at":now,"match_id":str(row.get("match_id")),"scanner":"BTTS","decimal_odds":quote["decimal_odds"],"bookmaker":bookmaker,"source":"api_football_live"})
     db["updated_at"] = now
     db["live_odds_provider"] = {"name":"API-Football","last_poll_at":now,"fixtures_returned":len(payload.get("response") or []),"selected_matches_matched":matched,"snapshots_added":snapshots,"validations_detected":validations,"poll_interval_minutes":20}
