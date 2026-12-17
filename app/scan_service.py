@@ -210,6 +210,11 @@ def _is_upcoming(status: str) -> bool:
     return status in {"not_started", "scheduled", "upcoming", "fixture"}
 
 
+def _is_late_goal_candidate(status: str, minute: int | None) -> bool:
+    """Late Goal is eligible only in a live match at minute 75 or later."""
+    return _is_live(status) and minute is not None and minute >= 75
+
+
 def history_status() -> dict:
     cache = load_history_cache()
     if not cache.get("available"):
@@ -429,7 +434,7 @@ async def run_global_scan() -> dict:
         # Late Goal is a live-only strategy. Upcoming fixtures are never
         # scored here; historical pre-match estimates belong to a different
         # strategy and must not be mixed with live 75+ opportunities.
-        late_goal_is_live_candidate = _is_live(status) and minute is not None and minute >= 75
+        late_goal_is_live_candidate = _is_late_goal_candidate(status, minute)
         if late_goal_is_live_candidate:
             if history.get("events_complete") is not True:
                 late_goal_blocked_incomplete_history += 1
