@@ -23,6 +23,18 @@ class BacktestSafetyTests(unittest.TestCase):
     def test_missing_event_list_is_not_treated_as_no_goals(self):
         self.assertIsNone(goal_flags(None))
 
+    def test_goal_flags_reject_event_count_that_disagrees_with_final_score(self):
+        self.assertIsNone(goal_flags([
+            {"event_type": "goal", "minute": 20},
+            {"event_type": "goal", "minute": 80},
+        ], 1, 0))
+
+    def test_goal_flags_accepts_uppercase_provider_goal_type(self):
+        self.assertEqual(
+            goal_flags([{"event_type": "Goal", "minute": 80}], 0, 1),
+            {"first_half": False, "late_goal": True},
+        )
+
     def test_date_parser_handles_utc_and_rejects_bad_values(self):
         self.assertIsNotNone(parse_date("2026-12-16T18:00:00Z"))
         self.assertIsNone(parse_date("unknown"))
@@ -64,8 +76,8 @@ class BacktestSafetyTests(unittest.TestCase):
 
     def test_event_samples_count_home_and_away_venues(self):
         matches = [
-            {"match_id": "1", "home_team_id": "A", "away_team_id": "B"},
-            {"match_id": "2", "home_team_id": "C", "away_team_id": "A"},
+            {"match_id": "1", "home_team_id": "A", "away_team_id": "B", "score_home": 0, "score_away": 0},
+            {"match_id": "2", "home_team_id": "C", "away_team_id": "A", "score_home": 0, "score_away": 0},
         ]
         total, home, away = event_sample_counts(matches, {"1": [], "2": []}, "A")
         self.assertEqual((total, home, away), (2, 1, 1))
