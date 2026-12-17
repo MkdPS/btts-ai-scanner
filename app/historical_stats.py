@@ -243,11 +243,11 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     # period?), not goal counts. Use the same unit for the league baseline:
     # multiple goals in one match must not inflate the reference rate.
     league_first_half_involvement = (
-        first_half_involvement_matches * 2 / first_half_team_match_records * 100
+        first_half_involvement_matches / first_half_team_match_records * 100
         if first_half_team_match_records else None
     )
     league_late_involvement = (
-        late_involvement_matches * 2 / late_team_match_records * 100
+        late_involvement_matches / late_team_match_records * 100
         if late_team_match_records else None
     )
 
