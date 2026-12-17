@@ -16,7 +16,7 @@ from app.historical_stats import build_team_history, event_list_matches_score
 
 BASE_URL = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev").rstrip("/")
 API_KEY = os.getenv("PITCHAPI_API_KEY", "")
-MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "14000"))
+MAX_EVENT_REQUESTS = int(os.getenv("MAX_EVENT_REQUESTS", "11000"))
 CONCURRENCY = int(os.getenv("PITCHAPI_CONCURRENCY", "8"))
 OUTPUT = Path("data/history.json")
 MATCH_ARCHIVE = Path("data/matches_archive.json")
@@ -262,6 +262,7 @@ async def main():
                         "status": match.get("status"),
                         "league_id": str(league_id),
                         "league_name": merged.get("name"),
+                    "source_catalogue": "PitchAPI /leagues",
                         "country": merged.get("country") or merged.get("country_name") or merged.get("country_code"),
                         "country_code": merged.get("country_code"),
                         "season": season,
