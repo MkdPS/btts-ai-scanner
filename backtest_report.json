@@ -1,0 +1,2692 @@
+{
+  "status": "ok",
+  "generated_at": "2026-12-17T14:39:06.731830+00:00",
+  "source": "PitchAPI match archive + goal events",
+  "method": "Strict chronological walk-forward; only matches before kickoff are used.",
+  "threshold": 75.0,
+  "max_matches": 3000,
+  "matches_in_archive_window": 11731,
+  "max_matches_per_league": 3000,
+  "leagues_tested": 69,
+  "markets": {
+    "BTTS": {
+      "evaluated": 5523,
+      "selected": 230,
+      "won": 140,
+      "lost": 90,
+      "success_rate": 60.87,
+      "roi_percent": null,
+      "roi_status": "not_available_historical_odds_missing"
+    },
+    "First Half Goal": {
+      "evaluated": 5512,
+      "selected": 5,
+      "won": 4,
+      "lost": 1,
+      "success_rate": 80.0,
+      "roi_percent": null,
+      "roi_status": "not_available_historical_odds_missing"
+    },
+    "Late Goal": {
+      "evaluated": 5522,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "success_rate": null,
+      "roi_percent": null,
+      "roi_status": "not_available_historical_odds_missing"
+    }
+  },
+  "btts_calibration": {
+    "brier_score": 0.27315,
+    "bins": [
+      {
+        "range": "0-50",
+        "sample": 3213,
+        "mean_predicted_percent": 35.11,
+        "observed_percent": 54.87
+      },
+      {
+        "range": "50-60",
+        "sample": 1101,
+        "mean_predicted_percent": 54.73,
+        "observed_percent": 59.13
+      },
+      {
+        "range": "60-70",
+        "sample": 751,
+        "mean_predicted_percent": 64.44,
+        "observed_percent": 61.65
+      },
+      {
+        "range": "70-75",
+        "sample": 228,
+        "mean_predicted_percent": 72.39,
+        "observed_percent": 60.53
+      },
+      {
+        "range": "75-80",
+        "sample": 132,
+        "mean_predicted_percent": 77.24,
+        "observed_percent": 56.82
+      },
+      {
+        "range": "80-90",
+        "sample": 90,
+        "mean_predicted_percent": 83.44,
+        "observed_percent": 64.44
+      },
+      {
+        "range": "90-100",
+        "sample": 8,
+        "mean_predicted_percent": 92.06,
+        "observed_percent": 87.5
+      }
+    ]
+  },
+  "threshold_analysis": {
+    "BTTS": {
+      "75": {
+        "selected": 230,
+        "won": 140,
+        "lost": 90,
+        "success_rate": 60.87,
+        "minimum_sample_met": true
+      },
+      "80": {
+        "selected": 98,
+        "won": 65,
+        "lost": 33,
+        "success_rate": 66.33,
+        "minimum_sample_met": true
+      },
+      "85": {
+        "selected": 32,
+        "won": 22,
+        "lost": 10,
+        "success_rate": 68.75,
+        "minimum_sample_met": true
+      },
+      "90": {
+        "selected": 8,
+        "won": 7,
+        "lost": 1,
+        "success_rate": 87.5,
+        "minimum_sample_met": false
+      }
+    },
+    "First Half Goal": {
+      "75": {
+        "selected": 5,
+        "won": 4,
+        "lost": 1,
+        "success_rate": 80.0,
+        "minimum_sample_met": false
+      },
+      "80": {
+        "selected": 1,
+        "won": 1,
+        "lost": 0,
+        "success_rate": 100.0,
+        "minimum_sample_met": false
+      },
+      "85": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      },
+      "90": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      }
+    },
+    "Late Goal": {
+      "75": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      },
+      "80": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      },
+      "85": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      },
+      "90": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false
+      }
+    }
+  },
+  "weight_sensitivity": {
+    "First Half Goal": {
+      "baseline_30_25_20_15_10": {
+        "selected": 5,
+        "won": 4,
+        "lost": 1,
+        "success_rate": 80.0,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 30,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 15,
+          "dynamics": 10
+        }
+      },
+      "frequency_35_25_20_10_10": {
+        "selected": 3,
+        "won": 2,
+        "lost": 1,
+        "success_rate": 66.67,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 35,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 10,
+          "dynamics": 10
+        }
+      },
+      "conceded_30_30_20_10_10": {
+        "selected": 3,
+        "won": 2,
+        "lost": 1,
+        "success_rate": 66.67,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 30,
+          "conceded": 30,
+          "home_away": 20,
+          "form": 10,
+          "dynamics": 10
+        }
+      },
+      "form_25_25_20_20_10": {
+        "selected": 6,
+        "won": 5,
+        "lost": 1,
+        "success_rate": 83.33,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 25,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 20,
+          "dynamics": 10
+        }
+      },
+      "venue_25_25_25_15_10": {
+        "selected": 5,
+        "won": 4,
+        "lost": 1,
+        "success_rate": 80.0,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 25,
+          "conceded": 25,
+          "home_away": 25,
+          "form": 15,
+          "dynamics": 10
+        }
+      }
+    },
+    "Late Goal": {
+      "baseline_30_25_20_15_10": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 30,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 15,
+          "dynamics": 10
+        }
+      },
+      "frequency_35_25_20_10_10": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 35,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 10,
+          "dynamics": 10
+        }
+      },
+      "conceded_30_30_20_10_10": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 30,
+          "conceded": 30,
+          "home_away": 20,
+          "form": 10,
+          "dynamics": 10
+        }
+      },
+      "form_25_25_20_20_10": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 25,
+          "conceded": 25,
+          "home_away": 20,
+          "form": 20,
+          "dynamics": 10
+        }
+      },
+      "venue_25_25_25_15_10": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "success_rate": null,
+        "minimum_sample_met": false,
+        "weights_percent": {
+          "frequency": 25,
+          "conceded": 25,
+          "home_away": 25,
+          "form": 15,
+          "dynamics": 10
+        }
+      }
+    }
+  },
+  "skipped_reasons": {
+    "fewer_than_8_prior_matches_in_league": 641,
+    "team_history_missing": 87,
+    "BTTS_insufficient_team_or_venue_sample": 5480,
+    "First Half Goal_insufficient_event_sample": 5480,
+    "Late Goal_insufficient_event_sample": 5480,
+    "First Half Goal_missing_rates": 11,
+    "Late Goal_missing_rates": 1
+  },
+  "predictions": [
+    {
+      "match_id": "m_3h25YQ",
+      "league": "Liga Profesional",
+      "home_team": "Independiente Rivadavia",
+      "away_team": "Unión",
+      "scanner": "BTTS",
+      "score": 80.86,
+      "outcome": "won",
+      "kickoff": "2026-05-10"
+    },
+    {
+      "match_id": "m_4YA1pq",
+      "league": "Serie A",
+      "home_team": "Chapecoense",
+      "away_team": "Botafogo",
+      "scanner": "BTTS",
+      "score": 82.01,
+      "outcome": "won",
+      "kickoff": "2026-04-18"
+    },
+    {
+      "match_id": "m_03oXe0",
+      "league": "Serie A",
+      "home_team": "Atlético-MG",
+      "away_team": "Botafogo",
+      "scanner": "BTTS",
+      "score": 82.29,
+      "outcome": "won",
+      "kickoff": "2026-05-10"
+    },
+    {
+      "match_id": "m_4g7i2n",
+      "league": "Serie A",
+      "home_team": "Chapecoense",
+      "away_team": "Cruzeiro",
+      "scanner": "BTTS",
+      "score": 77.42,
+      "outcome": "won",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_37a3UK",
+      "league": "MLS",
+      "home_team": "FC Dallas",
+      "away_team": "Minnesota United",
+      "scanner": "BTTS",
+      "score": 76.39,
+      "outcome": "lost",
+      "kickoff": "2026-04-23"
+    },
+    {
+      "match_id": "m_3LAAh1",
+      "league": "MLS",
+      "home_team": "New York City FC",
+      "away_team": "Columbus Crew",
+      "scanner": "BTTS",
+      "score": 82.59,
+      "outcome": "lost",
+      "kickoff": "2026-05-10"
+    },
+    {
+      "match_id": "m_0pPmxi",
+      "league": "MLS",
+      "home_team": "Red Bull New York",
+      "away_team": "Columbus Crew",
+      "scanner": "BTTS",
+      "score": 79.5,
+      "outcome": "won",
+      "kickoff": "2026-05-13"
+    },
+    {
+      "match_id": "m_37FecM",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "Vancouver Whitecaps",
+      "scanner": "BTTS",
+      "score": 83.59,
+      "outcome": "won",
+      "kickoff": "2026-07-22"
+    },
+    {
+      "match_id": "m_0bBnoz",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "Chicago Fire FC",
+      "scanner": "BTTS",
+      "score": 77.25,
+      "outcome": "won",
+      "kickoff": "2026-07-22"
+    },
+    {
+      "match_id": "m_0og2iO",
+      "league": "MLS",
+      "home_team": "Red Bull New York",
+      "away_team": "Orlando City",
+      "scanner": "BTTS",
+      "score": 80.65,
+      "outcome": "won",
+      "kickoff": "2026-08-01"
+    },
+    {
+      "match_id": "m_1dhyU1",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "Columbus Crew",
+      "scanner": "BTTS",
+      "score": 83.71,
+      "outcome": "won",
+      "kickoff": "2026-08-02"
+    },
+    {
+      "match_id": "m_0ntjAA",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "San Jose Earthquakes",
+      "scanner": "BTTS",
+      "score": 82.88,
+      "outcome": "won",
+      "kickoff": "2026-08-02"
+    },
+    {
+      "match_id": "m_1hdceN",
+      "league": "MLS",
+      "home_team": "Orlando City",
+      "away_team": "FC Cincinnati",
+      "scanner": "BTTS",
+      "score": 81.79,
+      "outcome": "won",
+      "kickoff": "2026-08-15"
+    },
+    {
+      "match_id": "m_4Ix6YE",
+      "league": "MLS",
+      "home_team": "New York City FC",
+      "away_team": "Philadelphia Union",
+      "scanner": "BTTS",
+      "score": 77.19,
+      "outcome": "won",
+      "kickoff": "2026-08-16"
+    },
+    {
+      "match_id": "m_25GZmW",
+      "league": "MLS",
+      "home_team": "Red Bull New York",
+      "away_team": "Philadelphia Union",
+      "scanner": "BTTS",
+      "score": 78.03,
+      "outcome": "won",
+      "kickoff": "2026-08-29"
+    },
+    {
+      "match_id": "m_2y7aI5",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "CF Montréal",
+      "scanner": "BTTS",
+      "score": 82.73,
+      "outcome": "won",
+      "kickoff": "2026-08-29"
+    },
+    {
+      "match_id": "m_3owv6S",
+      "league": "MLS",
+      "home_team": "Portland Timbers",
+      "away_team": "Minnesota United",
+      "scanner": "BTTS",
+      "score": 76.95,
+      "outcome": "won",
+      "kickoff": "2026-09-06"
+    },
+    {
+      "match_id": "m_3MB9tq",
+      "league": "MLS",
+      "home_team": "Atlanta United",
+      "away_team": "Orlando City",
+      "scanner": "BTTS",
+      "score": 76.53,
+      "outcome": "won",
+      "kickoff": "2026-09-09"
+    },
+    {
+      "match_id": "m_1hX580",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "Charlotte FC",
+      "scanner": "BTTS",
+      "score": 78.9,
+      "outcome": "won",
+      "kickoff": "2026-09-12"
+    },
+    {
+      "match_id": "m_08iqdu",
+      "league": "MLS",
+      "home_team": "San Diego FC",
+      "away_team": "Philadelphia Union",
+      "scanner": "BTTS",
+      "score": 79.1,
+      "outcome": "lost",
+      "kickoff": "2026-09-14"
+    },
+    {
+      "match_id": "m_4g5PSc",
+      "league": "MLS",
+      "home_team": "Toronto FC",
+      "away_team": "Orlando City",
+      "scanner": "BTTS",
+      "score": 86.75,
+      "outcome": "won",
+      "kickoff": "2026-10-14"
+    },
+    {
+      "match_id": "m_3W4jSi",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "New England Revolution",
+      "scanner": "BTTS",
+      "score": 76.44,
+      "outcome": "won",
+      "kickoff": "2026-10-14"
+    },
+    {
+      "match_id": "m_28oaYn",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "Columbus Crew",
+      "scanner": "BTTS",
+      "score": 84.22,
+      "outcome": "lost",
+      "kickoff": "2026-10-18"
+    },
+    {
+      "match_id": "m_0rWoXw",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "FC Cincinnati",
+      "scanner": "BTTS",
+      "score": 81.28,
+      "outcome": "won",
+      "kickoff": "2026-10-28"
+    },
+    {
+      "match_id": "m_2XJ4n5",
+      "league": "MLS",
+      "home_team": "Chicago Fire FC",
+      "away_team": "Orlando City",
+      "scanner": "BTTS",
+      "score": 75.01,
+      "outcome": "won",
+      "kickoff": "2026-10-29"
+    },
+    {
+      "match_id": "m_0pUh94",
+      "league": "MLS",
+      "home_team": "FC Cincinnati",
+      "away_team": "Philadelphia Union",
+      "scanner": "BTTS",
+      "score": 88.6,
+      "outcome": "lost",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_4VXi1B",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "Charlotte FC",
+      "scanner": "BTTS",
+      "score": 79.53,
+      "outcome": "won",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_1jjxcN",
+      "league": "MLS",
+      "home_team": "Inter Miami CF",
+      "away_team": "Columbus Crew",
+      "scanner": "BTTS",
+      "score": 82.83,
+      "outcome": "lost",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_1RwVbl",
+      "league": "K League 2",
+      "home_team": "Gyeongnam",
+      "away_team": "Cheonan City",
+      "scanner": "BTTS",
+      "score": 75.65,
+      "outcome": "won",
+      "kickoff": "2026-07-05"
+    },
+    {
+      "match_id": "m_4ZhRTA",
+      "league": "K League 2",
+      "home_team": "Daegu",
+      "away_team": "Suwon",
+      "scanner": "BTTS",
+      "score": 78.62,
+      "outcome": "won",
+      "kickoff": "2026-07-25"
+    },
+    {
+      "match_id": "m_1GeHAB",
+      "league": "K League 2",
+      "home_team": "Gyeongnam",
+      "away_team": "Daegu",
+      "scanner": "BTTS",
+      "score": 80.09,
+      "outcome": "lost",
+      "kickoff": "2026-08-07"
+    },
+    {
+      "match_id": "m_1EMwvI",
+      "league": "MLS Next Pro",
+      "home_team": "Chicago Fire II",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 82.57,
+      "outcome": "lost",
+      "kickoff": "2026-05-23"
+    },
+    {
+      "match_id": "m_1smCol",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Inter Miami II",
+      "scanner": "BTTS",
+      "score": 81.45,
+      "outcome": "won",
+      "kickoff": "2026-05-24"
+    },
+    {
+      "match_id": "m_2amDF2",
+      "league": "MLS Next Pro",
+      "home_team": "Huntsville City",
+      "away_team": "Connecticut United",
+      "scanner": "BTTS",
+      "score": 76.95,
+      "outcome": "won",
+      "kickoff": "2026-05-31"
+    },
+    {
+      "match_id": "m_3n4BUJ",
+      "league": "MLS Next Pro",
+      "home_team": "Ventura County",
+      "away_team": "Vancouver Whitecaps II",
+      "scanner": "BTTS",
+      "score": 75.58,
+      "outcome": "won",
+      "kickoff": "2026-05-31"
+    },
+    {
+      "match_id": "m_3wJGRY",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Chattanooga",
+      "scanner": "BTTS",
+      "score": 78.31,
+      "outcome": "won",
+      "kickoff": "2026-05-31"
+    },
+    {
+      "match_id": "m_0OE0KZ",
+      "league": "MLS Next Pro",
+      "home_team": "Toronto II",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 79.38,
+      "outcome": "won",
+      "kickoff": "2026-06-05"
+    },
+    {
+      "match_id": "m_3jWqaq",
+      "league": "MLS Next Pro",
+      "home_team": "Austin II",
+      "away_team": "Los Angeles II",
+      "scanner": "BTTS",
+      "score": 76.1,
+      "outcome": "lost",
+      "kickoff": "2026-06-08"
+    },
+    {
+      "match_id": "m_0V59Uv",
+      "league": "MLS Next Pro",
+      "home_team": "Carolina Core",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 80.41,
+      "outcome": "lost",
+      "kickoff": "2026-06-14"
+    },
+    {
+      "match_id": "m_3fQLVv",
+      "league": "MLS Next Pro",
+      "home_team": "New York City II",
+      "away_team": "Chattanooga",
+      "scanner": "BTTS",
+      "score": 81.74,
+      "outcome": "won",
+      "kickoff": "2026-06-21"
+    },
+    {
+      "match_id": "m_27xF7Y",
+      "league": "MLS Next Pro",
+      "home_team": "Atlanta United II",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 88.39,
+      "outcome": "won",
+      "kickoff": "2026-06-27"
+    },
+    {
+      "match_id": "m_3I7ri1",
+      "league": "MLS Next Pro",
+      "home_team": "Carolina Core",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 75.19,
+      "outcome": "lost",
+      "kickoff": "2026-06-28"
+    },
+    {
+      "match_id": "m_0Hc8YT",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Columbus Crew II",
+      "scanner": "BTTS",
+      "score": 82.63,
+      "outcome": "won",
+      "kickoff": "2026-06-29"
+    },
+    {
+      "match_id": "m_4VPQ3E",
+      "league": "MLS Next Pro",
+      "home_team": "Atlanta United II",
+      "away_team": "Toronto II",
+      "scanner": "BTTS",
+      "score": 75.81,
+      "outcome": "lost",
+      "kickoff": "2026-07-04"
+    },
+    {
+      "match_id": "m_0DZ7Xg",
+      "league": "MLS Next Pro",
+      "home_team": "New York RB II",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 84.86,
+      "outcome": "lost",
+      "kickoff": "2026-07-24"
+    },
+    {
+      "match_id": "m_1Xk7C3",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 82.64,
+      "outcome": "lost",
+      "kickoff": "2026-07-26"
+    },
+    {
+      "match_id": "m_2B68Fc",
+      "league": "MLS Next Pro",
+      "home_team": "Huntsville City",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 83.23,
+      "outcome": "won",
+      "kickoff": "2026-08-02"
+    },
+    {
+      "match_id": "m_3V9cHL",
+      "league": "MLS Next Pro",
+      "home_team": "Austin II",
+      "away_team": "Sporting KC II",
+      "scanner": "BTTS",
+      "score": 77.18,
+      "outcome": "lost",
+      "kickoff": "2026-08-10"
+    },
+    {
+      "match_id": "m_4GnIFz",
+      "league": "MLS Next Pro",
+      "home_team": "Huntsville City",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 79.98,
+      "outcome": "won",
+      "kickoff": "2026-08-13"
+    },
+    {
+      "match_id": "m_0HcItg",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Crown Legacy",
+      "scanner": "BTTS",
+      "score": 86.81,
+      "outcome": "won",
+      "kickoff": "2026-08-30"
+    },
+    {
+      "match_id": "m_1TJ5Gp",
+      "league": "MLS Next Pro",
+      "home_team": "Atlanta United II",
+      "away_team": "Connecticut United",
+      "scanner": "BTTS",
+      "score": 83.62,
+      "outcome": "won",
+      "kickoff": "2026-09-08"
+    },
+    {
+      "match_id": "m_2ZkyN4",
+      "league": "MLS Next Pro",
+      "home_team": "New York City II",
+      "away_team": "Connecticut United",
+      "scanner": "BTTS",
+      "score": 76.22,
+      "outcome": "lost",
+      "kickoff": "2026-09-13"
+    },
+    {
+      "match_id": "m_43W5zc",
+      "league": "MLS Next Pro",
+      "home_team": "Orlando City B",
+      "away_team": "Toronto II",
+      "scanner": "BTTS",
+      "score": 79.32,
+      "outcome": "won",
+      "kickoff": "2026-09-13"
+    },
+    {
+      "match_id": "m_3SC7XL",
+      "league": "MLS Next Pro",
+      "home_team": "New York RB II",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 75.54,
+      "outcome": "won",
+      "kickoff": "2026-09-20"
+    },
+    {
+      "match_id": "m_01gabX",
+      "league": "MLS Next Pro",
+      "home_team": "New York RB II",
+      "away_team": "Huntsville City",
+      "scanner": "BTTS",
+      "score": 75.55,
+      "outcome": "won",
+      "kickoff": "2026-10-11"
+    },
+    {
+      "match_id": "m_0Bq39X",
+      "league": "MLS Next Pro",
+      "home_team": "Atlanta United II",
+      "away_team": "Connecticut United",
+      "scanner": "BTTS",
+      "score": 80.87,
+      "outcome": "lost",
+      "kickoff": "2026-10-16"
+    },
+    {
+      "match_id": "m_2EbcAA",
+      "league": "Super League",
+      "home_team": "Yunnan Yukun",
+      "away_team": "Shanghai Shenhua",
+      "scanner": "BTTS",
+      "score": 80.14,
+      "outcome": "lost",
+      "kickoff": "2026-05-16"
+    },
+    {
+      "match_id": "m_06PtUc",
+      "league": "Super League",
+      "home_team": "Beijing Guoan",
+      "away_team": "Wuhan Three Towns",
+      "scanner": "BTTS",
+      "score": 81.17,
+      "outcome": "lost",
+      "kickoff": "2026-06-27"
+    },
+    {
+      "match_id": "m_1k0BAk",
+      "league": "Super League",
+      "home_team": "Zhejiang",
+      "away_team": "Yunnan Yukun",
+      "scanner": "BTTS",
+      "score": 76.58,
+      "outcome": "lost",
+      "kickoff": "2026-08-29"
+    },
+    {
+      "match_id": "m_0iQ8yd",
+      "league": "Super League",
+      "home_team": "Shanghai Shenhua",
+      "away_team": "Yunnan Yukun",
+      "scanner": "BTTS",
+      "score": 84.48,
+      "outcome": "won",
+      "kickoff": "2026-10-10"
+    },
+    {
+      "match_id": "m_19HPmz",
+      "league": "Super League",
+      "home_team": "Liaoning Tieren",
+      "away_team": "Wuhan Three Towns",
+      "scanner": "BTTS",
+      "score": 76.59,
+      "outcome": "won",
+      "kickoff": "2026-10-11"
+    },
+    {
+      "match_id": "m_02ieUe",
+      "league": "Virsliga",
+      "home_team": "Tukums",
+      "away_team": "Riga FC",
+      "scanner": "BTTS",
+      "score": 78.8,
+      "outcome": "won",
+      "kickoff": "2026-05-20"
+    },
+    {
+      "match_id": "m_3ta2c4",
+      "league": "USL Championship",
+      "home_team": "New Mexico United",
+      "away_team": "Oakland Roots",
+      "scanner": "BTTS",
+      "score": 75.69,
+      "outcome": "won",
+      "kickoff": "2026-07-05"
+    },
+    {
+      "match_id": "m_20CosM",
+      "league": "USL Championship",
+      "home_team": "Miami",
+      "away_team": "Birmingham Legion",
+      "scanner": "BTTS",
+      "score": 82.78,
+      "outcome": "won",
+      "kickoff": "2026-07-05"
+    },
+    {
+      "match_id": "m_4GMMTu",
+      "league": "USL Championship",
+      "home_team": "Sporting JAX",
+      "away_team": "Brooklyn",
+      "scanner": "BTTS",
+      "score": 90.39,
+      "outcome": "won",
+      "kickoff": "2026-07-18"
+    },
+    {
+      "match_id": "m_3aNVm4",
+      "league": "USL Championship",
+      "home_team": "Lexington",
+      "away_team": "Oakland Roots",
+      "scanner": "BTTS",
+      "score": 77.89,
+      "outcome": "lost",
+      "kickoff": "2026-07-22"
+    },
+    {
+      "match_id": "m_19UGgT",
+      "league": "USL Championship",
+      "home_team": "Miami",
+      "away_team": "Las Vegas Lights",
+      "scanner": "BTTS",
+      "score": 84.47,
+      "outcome": "lost",
+      "kickoff": "2026-08-08"
+    },
+    {
+      "match_id": "m_3LD9U1",
+      "league": "USL Championship",
+      "home_team": "El Paso Locomotive",
+      "away_team": "Oakland Roots",
+      "scanner": "BTTS",
+      "score": 79.44,
+      "outcome": "lost",
+      "kickoff": "2026-08-09"
+    },
+    {
+      "match_id": "m_1Kk6g2",
+      "league": "USL Championship",
+      "home_team": "Tampa Bay Rowdies",
+      "away_team": "Rhode Island",
+      "scanner": "BTTS",
+      "score": 75.29,
+      "outcome": "lost",
+      "kickoff": "2026-08-15"
+    },
+    {
+      "match_id": "m_21oJjS",
+      "league": "USL Championship",
+      "home_team": "Sporting JAX",
+      "away_team": "Rhode Island",
+      "scanner": "BTTS",
+      "score": 78.1,
+      "outcome": "lost",
+      "kickoff": "2026-09-13"
+    },
+    {
+      "match_id": "m_0nLrot",
+      "league": "USL Championship",
+      "home_team": "El Paso Locomotive",
+      "away_team": "Orange County SC",
+      "scanner": "BTTS",
+      "score": 75.37,
+      "outcome": "won",
+      "kickoff": "2026-10-11"
+    },
+    {
+      "match_id": "m_0gsWR9",
+      "league": "USL Championship",
+      "home_team": "Sporting JAX",
+      "away_team": "Birmingham Legion",
+      "scanner": "BTTS",
+      "score": 85.52,
+      "outcome": "lost",
+      "kickoff": "2026-10-14"
+    },
+    {
+      "match_id": "m_17Feuo",
+      "league": "USL Championship",
+      "home_team": "Sporting JAX",
+      "away_team": "Louisville City",
+      "scanner": "BTTS",
+      "score": 84.26,
+      "outcome": "lost",
+      "kickoff": "2026-10-21"
+    },
+    {
+      "match_id": "m_1iqEB1",
+      "league": "USL Championship",
+      "home_team": "Phoenix Rising",
+      "away_team": "Lexington",
+      "scanner": "BTTS",
+      "score": 75.95,
+      "outcome": "won",
+      "kickoff": "2026-10-25"
+    },
+    {
+      "match_id": "m_0GSQt3",
+      "league": "USL League One",
+      "home_team": "Greenville Triumph",
+      "away_team": "Charlotte Independence",
+      "scanner": "BTTS",
+      "score": 76.17,
+      "outcome": "lost",
+      "kickoff": "2026-10-17"
+    },
+    {
+      "match_id": "m_1tkybL",
+      "league": "Eliteserien",
+      "home_team": "Aalesund",
+      "away_team": "Start",
+      "scanner": "BTTS",
+      "score": 78.27,
+      "outcome": "lost",
+      "kickoff": "2026-09-04"
+    },
+    {
+      "match_id": "m_2dUGBs",
+      "league": "Eliteserien",
+      "home_team": "Lillestrøm",
+      "away_team": "Vålerenga",
+      "scanner": "BTTS",
+      "score": 78.03,
+      "outcome": "lost",
+      "kickoff": "2026-09-12"
+    },
+    {
+      "match_id": "m_39cwtr",
+      "league": "Eliteserien",
+      "home_team": "Rosenborg",
+      "away_team": "Molde",
+      "scanner": "BTTS",
+      "score": 79.42,
+      "outcome": "won",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_1xJ01H",
+      "league": "Eliteserien",
+      "home_team": "Aalesund",
+      "away_team": "Bodø/Glimt",
+      "scanner": "BTTS",
+      "score": 76.01,
+      "outcome": "won",
+      "kickoff": "2026-12-05"
+    },
+    {
+      "match_id": "m_2ZluUc",
+      "league": "Serie B",
+      "home_team": "CRB",
+      "away_team": "Náutico",
+      "scanner": "BTTS",
+      "score": 83.45,
+      "outcome": "won",
+      "kickoff": "2026-07-16"
+    },
+    {
+      "match_id": "m_25kMTE",
+      "league": "Primera Division",
+      "home_team": "Real Oruro",
+      "away_team": "Independiente",
+      "scanner": "BTTS",
+      "score": 87.61,
+      "outcome": "lost",
+      "kickoff": "2026-08-01"
+    },
+    {
+      "match_id": "m_33w0gF",
+      "league": "Primera Division",
+      "home_team": "ABB",
+      "away_team": "Real Oruro",
+      "scanner": "BTTS",
+      "score": 84.71,
+      "outcome": "won",
+      "kickoff": "2026-08-04"
+    },
+    {
+      "match_id": "m_3cHWog",
+      "league": "Primera Division",
+      "home_team": "Gualberto Villarroel SJ",
+      "away_team": "Real Oruro",
+      "scanner": "BTTS",
+      "score": 75.34,
+      "outcome": "won",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_0AzhFf",
+      "league": "Primera Division",
+      "home_team": "Real Oruro",
+      "away_team": "ABB",
+      "scanner": "BTTS",
+      "score": 78.28,
+      "outcome": "won",
+      "kickoff": "2026-12-01"
+    },
+    {
+      "match_id": "m_38tv9r",
+      "league": "Allsvenskan",
+      "home_team": "Västerås SK",
+      "away_team": "Sirius",
+      "scanner": "BTTS",
+      "score": 78.81,
+      "outcome": "lost",
+      "kickoff": "2026-09-05"
+    },
+    {
+      "match_id": "m_4cXx2u",
+      "league": "Allsvenskan",
+      "home_team": "Malmö FF",
+      "away_team": "AIK",
+      "scanner": "BTTS",
+      "score": 82.33,
+      "outcome": "lost",
+      "kickoff": "2026-09-07"
+    },
+    {
+      "match_id": "m_22rRKL",
+      "league": "Allsvenskan",
+      "home_team": "AIK",
+      "away_team": "IFK Göteborg",
+      "scanner": "BTTS",
+      "score": 86.41,
+      "outcome": "won",
+      "kickoff": "2026-10-17"
+    },
+    {
+      "match_id": "m_1IYw86",
+      "league": "Allsvenskan",
+      "home_team": "Malmö FF",
+      "away_team": "Brommapojkarna",
+      "scanner": "BTTS",
+      "score": 82.77,
+      "outcome": "won",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_0VHtAA",
+      "league": "Premier League",
+      "home_team": "Inter Toronto",
+      "away_team": "Supra du Québec",
+      "scanner": "BTTS",
+      "score": 90.6,
+      "outcome": "won",
+      "kickoff": "2026-08-23"
+    },
+    {
+      "match_id": "m_4ZaHvj",
+      "league": "Premier League",
+      "home_team": "Inter Toronto",
+      "away_team": "Pacific",
+      "scanner": "BTTS",
+      "score": 80.38,
+      "outcome": "won",
+      "kickoff": "2026-09-27"
+    },
+    {
+      "match_id": "m_05FkxH",
+      "league": "Premier League",
+      "home_team": "Inter Toronto",
+      "away_team": "Supra du Québec",
+      "scanner": "BTTS",
+      "score": 88.24,
+      "outcome": "won",
+      "kickoff": "2026-10-07"
+    },
+    {
+      "match_id": "m_3Pfeob",
+      "league": "Premier League",
+      "home_team": "Inter Toronto",
+      "away_team": "Atlético Ottawa",
+      "scanner": "BTTS",
+      "score": 76.73,
+      "outcome": "won",
+      "kickoff": "2026-10-25"
+    },
+    {
+      "match_id": "m_04rFpy",
+      "league": "Veikkausliiga",
+      "home_team": "Jaro",
+      "away_team": "Ilves",
+      "scanner": "BTTS",
+      "score": 81.87,
+      "outcome": "won",
+      "kickoff": "2026-07-04"
+    },
+    {
+      "match_id": "m_1fctdi",
+      "league": "Veikkausliiga",
+      "home_team": "Gnistan",
+      "away_team": "Ilves",
+      "scanner": "BTTS",
+      "score": 80.24,
+      "outcome": "won",
+      "kickoff": "2026-08-17"
+    },
+    {
+      "match_id": "m_3PHcNF",
+      "league": "Besta deild",
+      "home_team": "Valur",
+      "away_team": "Keflavík",
+      "scanner": "BTTS",
+      "score": 79.82,
+      "outcome": "won",
+      "kickoff": "2026-06-21"
+    },
+    {
+      "match_id": "m_07H9g7",
+      "league": "Besta deild",
+      "home_team": "ÍBV",
+      "away_team": "Valur",
+      "scanner": "BTTS",
+      "score": 77.74,
+      "outcome": "lost",
+      "kickoff": "2026-07-04"
+    },
+    {
+      "match_id": "m_3OWKm8",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "ÍBV",
+      "scanner": "BTTS",
+      "score": 78.38,
+      "outcome": "won",
+      "kickoff": "2026-07-12"
+    },
+    {
+      "match_id": "m_0ovtBp",
+      "league": "Besta deild",
+      "home_team": "Breidablik",
+      "away_team": "Keflavík",
+      "scanner": "BTTS",
+      "score": 75.5,
+      "outcome": "won",
+      "kickoff": "2026-07-13"
+    },
+    {
+      "match_id": "m_2xkqqN",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Stjarnan",
+      "scanner": "BTTS",
+      "score": 85.11,
+      "outcome": "lost",
+      "kickoff": "2026-07-19"
+    },
+    {
+      "match_id": "m_2xkqqN",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Stjarnan",
+      "scanner": "First Half Goal",
+      "score": 79.54,
+      "outcome": "won",
+      "kickoff": "2026-07-19"
+    },
+    {
+      "match_id": "m_3xTgAz",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "FH",
+      "scanner": "BTTS",
+      "score": 78.99,
+      "outcome": "lost",
+      "kickoff": "2026-07-26"
+    },
+    {
+      "match_id": "m_0BVn9C",
+      "league": "Besta deild",
+      "home_team": "Valur",
+      "away_team": "Stjarnan",
+      "scanner": "BTTS",
+      "score": 75.6,
+      "outcome": "won",
+      "kickoff": "2026-08-03"
+    },
+    {
+      "match_id": "m_3lyH3M",
+      "league": "Besta deild",
+      "home_team": "Stjarnan",
+      "away_team": "Keflavík",
+      "scanner": "BTTS",
+      "score": 79.88,
+      "outcome": "lost",
+      "kickoff": "2026-08-09"
+    },
+    {
+      "match_id": "m_136luo",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "KR",
+      "scanner": "BTTS",
+      "score": 92.24,
+      "outcome": "won",
+      "kickoff": "2026-08-10"
+    },
+    {
+      "match_id": "m_3Rz92Z",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Breidablik",
+      "scanner": "BTTS",
+      "score": 75.76,
+      "outcome": "won",
+      "kickoff": "2026-08-16"
+    },
+    {
+      "match_id": "m_2lIsC1",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "Stjarnan",
+      "scanner": "BTTS",
+      "score": 85.94,
+      "outcome": "won",
+      "kickoff": "2026-08-17"
+    },
+    {
+      "match_id": "m_3YIYph",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "KA",
+      "scanner": "BTTS",
+      "score": 82.05,
+      "outcome": "won",
+      "kickoff": "2026-08-30"
+    },
+    {
+      "match_id": "m_0jUCuQ",
+      "league": "Besta deild",
+      "home_team": "Valur",
+      "away_team": "ÍA",
+      "scanner": "BTTS",
+      "score": 81.86,
+      "outcome": "won",
+      "kickoff": "2026-08-30"
+    },
+    {
+      "match_id": "m_2YAoyo",
+      "league": "Besta deild",
+      "home_team": "Breidablik",
+      "away_team": "Stjarnan",
+      "scanner": "BTTS",
+      "score": 77.6,
+      "outcome": "lost",
+      "kickoff": "2026-08-31"
+    },
+    {
+      "match_id": "m_31IOTB",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Víkingur Reykjavík",
+      "scanner": "BTTS",
+      "score": 89.21,
+      "outcome": "won",
+      "kickoff": "2026-09-01"
+    },
+    {
+      "match_id": "m_1iEO3Q",
+      "league": "Besta deild",
+      "home_team": "ÍA",
+      "away_team": "KR",
+      "scanner": "BTTS",
+      "score": 78.34,
+      "outcome": "won",
+      "kickoff": "2026-09-06"
+    },
+    {
+      "match_id": "m_1DFoWG",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "ÍA",
+      "scanner": "BTTS",
+      "score": 82.43,
+      "outcome": "won",
+      "kickoff": "2026-09-13"
+    },
+    {
+      "match_id": "m_3eTYB9",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "Breidablik",
+      "scanner": "BTTS",
+      "score": 78.03,
+      "outcome": "won",
+      "kickoff": "2026-09-15"
+    },
+    {
+      "match_id": "m_2xwlmX",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Víkingur Reykjavík",
+      "scanner": "BTTS",
+      "score": 86.17,
+      "outcome": "won",
+      "kickoff": "2026-09-19"
+    },
+    {
+      "match_id": "m_0X2HTs",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "KR",
+      "scanner": "BTTS",
+      "score": 93.91,
+      "outcome": "won",
+      "kickoff": "2026-10-10"
+    },
+    {
+      "match_id": "m_0HOdZl",
+      "league": "Besta deild",
+      "home_team": "Valur",
+      "away_team": "KA",
+      "scanner": "BTTS",
+      "score": 81.97,
+      "outcome": "won",
+      "kickoff": "2026-10-17"
+    },
+    {
+      "match_id": "m_1ldzr6",
+      "league": "Besta deild",
+      "home_team": "Fram",
+      "away_team": "ÍA",
+      "scanner": "BTTS",
+      "score": 83.58,
+      "outcome": "won",
+      "kickoff": "2026-10-19"
+    },
+    {
+      "match_id": "m_2dnd1u",
+      "league": "Besta deild",
+      "home_team": "KR",
+      "away_team": "Breidablik",
+      "scanner": "BTTS",
+      "score": 77.42,
+      "outcome": "won",
+      "kickoff": "2026-10-24"
+    },
+    {
+      "match_id": "m_2zFUdK",
+      "league": "Super Liga",
+      "home_team": "Radnički Niš",
+      "away_team": "Partizan Beograd",
+      "scanner": "BTTS",
+      "score": 76.72,
+      "outcome": "won",
+      "kickoff": "2026-10-28"
+    },
+    {
+      "match_id": "m_097ntz",
+      "league": "Super Liga",
+      "home_team": "Radnički 1923",
+      "away_team": "Partizan Beograd",
+      "scanner": "BTTS",
+      "score": 75.49,
+      "outcome": "won",
+      "kickoff": "2026-12-10"
+    },
+    {
+      "match_id": "m_1rRpmv",
+      "league": "1. Division",
+      "home_team": "HB Køge",
+      "away_team": "AaB",
+      "scanner": "BTTS",
+      "score": 81.19,
+      "outcome": "won",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_1Iurfk",
+      "league": "Ekstraklasa",
+      "home_team": "Śląsk Wrocław",
+      "away_team": "Wieczysta Kraków",
+      "scanner": "BTTS",
+      "score": 75.2,
+      "outcome": "lost",
+      "kickoff": "2026-10-25"
+    },
+    {
+      "match_id": "m_42XRoo",
+      "league": "Ekstraklasa",
+      "home_team": "Raków Częstochowa",
+      "away_team": "Widzew Łódź",
+      "scanner": "BTTS",
+      "score": 76.4,
+      "outcome": "won",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_3Q3mcd",
+      "league": "Ekstraklasa",
+      "home_team": "GKS Katowice",
+      "away_team": "Lech Poznań",
+      "scanner": "BTTS",
+      "score": 78.2,
+      "outcome": "lost",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_3xud0Q",
+      "league": "Ekstraklasa",
+      "home_team": "Piast Gliwice",
+      "away_team": "Jagiellonia Białystok",
+      "scanner": "BTTS",
+      "score": 77.63,
+      "outcome": "lost",
+      "kickoff": "2026-12-06"
+    },
+    {
+      "match_id": "m_0EQaTc",
+      "league": "Superligaen",
+      "home_team": "Sønderjyske",
+      "away_team": "FC København",
+      "scanner": "BTTS",
+      "score": 75.13,
+      "outcome": "lost",
+      "kickoff": "2026-11-02"
+    },
+    {
+      "match_id": "m_4fdeQB",
+      "league": "1. Liga",
+      "home_team": "Teplice",
+      "away_team": "Sigma Olomouc",
+      "scanner": "BTTS",
+      "score": 77.64,
+      "outcome": "won",
+      "kickoff": "2026-10-11"
+    },
+    {
+      "match_id": "m_0h5vxZ",
+      "league": "1. Liga",
+      "home_team": "Teplice",
+      "away_team": "Artis Brno",
+      "scanner": "BTTS",
+      "score": 75.75,
+      "outcome": "lost",
+      "kickoff": "2026-10-24"
+    },
+    {
+      "match_id": "m_1n7hVt",
+      "league": "1. liga",
+      "home_team": "Košice",
+      "away_team": "Žilina",
+      "scanner": "BTTS",
+      "score": 75.41,
+      "outcome": "won",
+      "kickoff": "2026-10-25"
+    },
+    {
+      "match_id": "m_2P01JQ",
+      "league": "1. liga",
+      "home_team": "Slovan Bratislava",
+      "away_team": "Košice",
+      "scanner": "BTTS",
+      "score": 91.51,
+      "outcome": "lost",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_1Z0v0s",
+      "league": "1. liga",
+      "home_team": "Podbrezová",
+      "away_team": "Žilina",
+      "scanner": "BTTS",
+      "score": 76.88,
+      "outcome": "lost",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_2fSSnv",
+      "league": "1. liga",
+      "home_team": "Dukla Banská Bystrica",
+      "away_team": "Košice",
+      "scanner": "BTTS",
+      "score": 85.75,
+      "outcome": "won",
+      "kickoff": "2026-12-13"
+    },
+    {
+      "match_id": "m_1F9CHl",
+      "league": "Super League",
+      "home_team": "Young Boys",
+      "away_team": "St. Gallen",
+      "scanner": "BTTS",
+      "score": 86.13,
+      "outcome": "lost",
+      "kickoff": "2026-10-24"
+    },
+    {
+      "match_id": "m_0iJiAX",
+      "league": "Super League",
+      "home_team": "Luzern",
+      "away_team": "Sion",
+      "scanner": "BTTS",
+      "score": 82.32,
+      "outcome": "won",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_3TQyRq",
+      "league": "Super League",
+      "home_team": "Young Boys",
+      "away_team": "FC Zürich",
+      "scanner": "BTTS",
+      "score": 77.34,
+      "outcome": "won",
+      "kickoff": "2026-11-01"
+    },
+    {
+      "match_id": "m_0rFGGy",
+      "league": "Super League",
+      "home_team": "FC Vaduz",
+      "away_team": "Sion",
+      "scanner": "BTTS",
+      "score": 78.65,
+      "outcome": "lost",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_3FSvhT",
+      "league": "Super League",
+      "home_team": "Young Boys",
+      "away_team": "Thun",
+      "scanner": "BTTS",
+      "score": 96.7,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_3FSvhT",
+      "league": "Super League",
+      "home_team": "Young Boys",
+      "away_team": "Thun",
+      "scanner": "First Half Goal",
+      "score": 75.75,
+      "outcome": "lost",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_0Y4X3m",
+      "league": "Super League",
+      "home_team": "FC Vaduz",
+      "away_team": "FC Zürich",
+      "scanner": "BTTS",
+      "score": 78.37,
+      "outcome": "won",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_4BBL5k",
+      "league": "Super League",
+      "home_team": "Luzern",
+      "away_team": "Lugano",
+      "scanner": "BTTS",
+      "score": 78.02,
+      "outcome": "won",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_1JLy0N",
+      "league": "Super League",
+      "home_team": "FC Zürich",
+      "away_team": "Lugano",
+      "scanner": "BTTS",
+      "score": 80.49,
+      "outcome": "won",
+      "kickoff": "2026-12-05"
+    },
+    {
+      "match_id": "m_2oJAZI",
+      "league": "HNL",
+      "home_team": "Slaven Koprivnica",
+      "away_team": "Istra 1961",
+      "scanner": "BTTS",
+      "score": 76.27,
+      "outcome": "lost",
+      "kickoff": "2026-10-30"
+    },
+    {
+      "match_id": "m_1XsRjh",
+      "league": "HNL",
+      "home_team": "Slaven Koprivnica",
+      "away_team": "Osijek",
+      "scanner": "BTTS",
+      "score": 78.84,
+      "outcome": "lost",
+      "kickoff": "2026-11-23"
+    },
+    {
+      "match_id": "m_0BNLYI",
+      "league": "Premiership",
+      "home_team": "Heart of Midlothian",
+      "away_team": "Aberdeen",
+      "scanner": "BTTS",
+      "score": 79.46,
+      "outcome": "won",
+      "kickoff": "2026-12-02"
+    },
+    {
+      "match_id": "m_3sm9Xt",
+      "league": "1. Lig",
+      "home_team": "Ankara Keçiörengücü",
+      "away_team": "Manisa",
+      "scanner": "BTTS",
+      "score": 76.49,
+      "outcome": "lost",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_3MYMc9",
+      "league": "1. Lig",
+      "home_team": "Batman Petrolspor",
+      "away_team": "Ankara Keçiörengücü",
+      "scanner": "BTTS",
+      "score": 75.98,
+      "outcome": "lost",
+      "kickoff": "2026-12-06"
+    },
+    {
+      "match_id": "m_0fAuWk",
+      "league": "1. Lig",
+      "home_team": "Antalyaspor",
+      "away_team": "Manisa",
+      "scanner": "BTTS",
+      "score": 80.57,
+      "outcome": "won",
+      "kickoff": "2026-12-11"
+    },
+    {
+      "match_id": "m_23U2EA",
+      "league": "3. Liga",
+      "home_team": "Alemannia Aachen",
+      "away_team": "Hansa Rostock",
+      "scanner": "BTTS",
+      "score": 78.78,
+      "outcome": "lost",
+      "kickoff": "2026-10-17"
+    },
+    {
+      "match_id": "m_3NaHy0",
+      "league": "3. Liga",
+      "home_team": "Meppen",
+      "away_team": "Würzburger Kickers",
+      "scanner": "BTTS",
+      "score": 75.31,
+      "outcome": "lost",
+      "kickoff": "2026-10-24"
+    },
+    {
+      "match_id": "m_0Qv6k3",
+      "league": "3. Liga",
+      "home_team": "Saarbrücken",
+      "away_team": "Waldhof Mannheim",
+      "scanner": "BTTS",
+      "score": 87.22,
+      "outcome": "won",
+      "kickoff": "2026-11-01"
+    },
+    {
+      "match_id": "m_3kULU1",
+      "league": "3. Liga",
+      "home_team": "Alemannia Aachen",
+      "away_team": "Preussen Münster",
+      "scanner": "BTTS",
+      "score": 75.88,
+      "outcome": "won",
+      "kickoff": "2026-11-01"
+    },
+    {
+      "match_id": "m_02eGB7",
+      "league": "3. Liga",
+      "home_team": "Viktoria Köln",
+      "away_team": "Saarbrücken",
+      "scanner": "BTTS",
+      "score": 82.07,
+      "outcome": "won",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_13w1Qj",
+      "league": "3. Liga",
+      "home_team": "Preussen Münster",
+      "away_team": "MSV Duisburg",
+      "scanner": "BTTS",
+      "score": 78.43,
+      "outcome": "won",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_1mKc8r",
+      "league": "3. Liga",
+      "home_team": "Meppen",
+      "away_team": "Jahn Regensburg",
+      "scanner": "BTTS",
+      "score": 83.72,
+      "outcome": "won",
+      "kickoff": "2026-11-08"
+    },
+    {
+      "match_id": "m_3DD0eN",
+      "league": "3. Liga",
+      "home_team": "Alemannia Aachen",
+      "away_team": "Waldhof Mannheim",
+      "scanner": "BTTS",
+      "score": 76.5,
+      "outcome": "lost",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_2RklDy",
+      "league": "3. Liga",
+      "home_team": "Saarbrücken",
+      "away_team": "Wehen Wiesbaden",
+      "scanner": "BTTS",
+      "score": 75.3,
+      "outcome": "won",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_4YeNHk",
+      "league": "3. Liga",
+      "home_team": "FC Ingolstadt",
+      "away_team": "Jahn Regensburg",
+      "scanner": "BTTS",
+      "score": 82.88,
+      "outcome": "won",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_1jaeVG",
+      "league": "3. Liga",
+      "home_team": "Hoffenheim II",
+      "away_team": "Saarbrücken",
+      "scanner": "BTTS",
+      "score": 77.93,
+      "outcome": "won",
+      "kickoff": "2026-12-06"
+    },
+    {
+      "match_id": "m_47feRA",
+      "league": "3. Liga",
+      "home_team": "Havelse",
+      "away_team": "Hoffenheim II",
+      "scanner": "BTTS",
+      "score": 75.76,
+      "outcome": "lost",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_2jHRDJ",
+      "league": "Eerste Divisie",
+      "home_team": "VVV",
+      "away_team": "AZ II",
+      "scanner": "BTTS",
+      "score": 85.16,
+      "outcome": "won",
+      "kickoff": "2026-10-16"
+    },
+    {
+      "match_id": "m_49OuQd",
+      "league": "Eerste Divisie",
+      "home_team": "Helmond Sport",
+      "away_team": "NAC Breda",
+      "scanner": "First Half Goal",
+      "score": 80.38,
+      "outcome": "won",
+      "kickoff": "2026-10-16"
+    },
+    {
+      "match_id": "m_3nGMmu",
+      "league": "Eerste Divisie",
+      "home_team": "Vitesse",
+      "away_team": "FC Emmen",
+      "scanner": "BTTS",
+      "score": 77.1,
+      "outcome": "lost",
+      "kickoff": "2026-10-23"
+    },
+    {
+      "match_id": "m_1AsEAA",
+      "league": "Eerste Divisie",
+      "home_team": "NAC Breda",
+      "away_team": "Heracles",
+      "scanner": "BTTS",
+      "score": 79.44,
+      "outcome": "won",
+      "kickoff": "2026-10-23"
+    },
+    {
+      "match_id": "m_2oG1fU",
+      "league": "Eerste Divisie",
+      "home_team": "FC Volendam",
+      "away_team": "De Graafschap",
+      "scanner": "First Half Goal",
+      "score": 76.04,
+      "outcome": "won",
+      "kickoff": "2026-10-30"
+    },
+    {
+      "match_id": "m_1Y89yb",
+      "league": "Eerste Divisie",
+      "home_team": "NAC Breda",
+      "away_team": "FC Emmen",
+      "scanner": "BTTS",
+      "score": 76.22,
+      "outcome": "won",
+      "kickoff": "2026-11-14"
+    },
+    {
+      "match_id": "m_3Xhvtm",
+      "league": "Eerste Divisie",
+      "home_team": "Vitesse",
+      "away_team": "AZ II",
+      "scanner": "BTTS",
+      "score": 79.56,
+      "outcome": "lost",
+      "kickoff": "2026-11-20"
+    },
+    {
+      "match_id": "m_1ag3ur",
+      "league": "Eerste Divisie",
+      "home_team": "Utrecht II",
+      "away_team": "FC Emmen",
+      "scanner": "BTTS",
+      "score": 85.93,
+      "outcome": "lost",
+      "kickoff": "2026-11-20"
+    },
+    {
+      "match_id": "m_2SfIbv",
+      "league": "Eerste Divisie",
+      "home_team": "Ajax II",
+      "away_team": "AZ II",
+      "scanner": "BTTS",
+      "score": 81.29,
+      "outcome": "lost",
+      "kickoff": "2026-11-23"
+    },
+    {
+      "match_id": "m_1MIPxC",
+      "league": "Eerste Divisie",
+      "home_team": "RKC Waalwijk",
+      "away_team": "AZ II",
+      "scanner": "BTTS",
+      "score": 83.15,
+      "outcome": "lost",
+      "kickoff": "2026-12-04"
+    },
+    {
+      "match_id": "m_041XzQ",
+      "league": "Eredivisie",
+      "home_team": "Cambuur",
+      "away_team": "Go Ahead Eagles",
+      "scanner": "BTTS",
+      "score": 86.64,
+      "outcome": "lost",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_4OH4hE",
+      "league": "Eredivisie",
+      "home_team": "Telstar",
+      "away_team": "FC Utrecht",
+      "scanner": "BTTS",
+      "score": 80.28,
+      "outcome": "won",
+      "kickoff": "2026-11-01"
+    },
+    {
+      "match_id": "m_3Emnav",
+      "league": "Eredivisie",
+      "home_team": "ADO Den Haag",
+      "away_team": "Sparta Rotterdam",
+      "scanner": "BTTS",
+      "score": 81.36,
+      "outcome": "won",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_3sUZnn",
+      "league": "Eredivisie",
+      "home_team": "Excelsior",
+      "away_team": "Go Ahead Eagles",
+      "scanner": "BTTS",
+      "score": 77.08,
+      "outcome": "lost",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_4cJyXq",
+      "league": "Eredivisie",
+      "home_team": "Cambuur",
+      "away_team": "PSV Eindhoven",
+      "scanner": "BTTS",
+      "score": 79.64,
+      "outcome": "won",
+      "kickoff": "2026-11-08"
+    },
+    {
+      "match_id": "m_2iUNB9",
+      "league": "Eredivisie",
+      "home_team": "NEC Nijmegen",
+      "away_team": "PSV Eindhoven",
+      "scanner": "First Half Goal",
+      "score": 75.06,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_42n8w2",
+      "league": "Eredivisie",
+      "home_team": "FC Groningen",
+      "away_team": "SC Heerenveen",
+      "scanner": "BTTS",
+      "score": 77.26,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_1NQtBM",
+      "league": "Eredivisie",
+      "home_team": "Cambuur",
+      "away_team": "Sparta Rotterdam",
+      "scanner": "BTTS",
+      "score": 87.53,
+      "outcome": "won",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_17Fghi",
+      "league": "Eredivisie",
+      "home_team": "ADO Den Haag",
+      "away_team": "FC Utrecht",
+      "scanner": "BTTS",
+      "score": 77.89,
+      "outcome": "won",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_4bw1Zo",
+      "league": "Eredivisie",
+      "home_team": "Telstar",
+      "away_team": "FC Groningen",
+      "scanner": "BTTS",
+      "score": 87.94,
+      "outcome": "won",
+      "kickoff": "2026-12-04"
+    },
+    {
+      "match_id": "m_1t2mv0",
+      "league": "Eredivisie",
+      "home_team": "FC Groningen",
+      "away_team": "Feyenoord",
+      "scanner": "BTTS",
+      "score": 78.47,
+      "outcome": "won",
+      "kickoff": "2026-12-13"
+    },
+    {
+      "match_id": "m_23nahk",
+      "league": "First Division A",
+      "home_team": "Royal Antwerp",
+      "away_team": "Lommel",
+      "scanner": "BTTS",
+      "score": 75.99,
+      "outcome": "won",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_3TVwFX",
+      "league": "First Division A",
+      "home_team": "Sporting Charleroi",
+      "away_team": "St.Truiden",
+      "scanner": "BTTS",
+      "score": 90.47,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_4IDAhu",
+      "league": "First Division A",
+      "home_team": "Zulte Waregem",
+      "away_team": "Standard Liège",
+      "scanner": "BTTS",
+      "score": 77.45,
+      "outcome": "won",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_4LgaOA",
+      "league": "J3 League",
+      "home_team": "Tochigi",
+      "away_team": "Reilac Shiga",
+      "scanner": "BTTS",
+      "score": 80.9,
+      "outcome": "lost",
+      "kickoff": "2026-10-21"
+    },
+    {
+      "match_id": "m_3zyJW7",
+      "league": "J3 League",
+      "home_team": "Fukushima United",
+      "away_team": "Giravanz Kitakyushu",
+      "scanner": "BTTS",
+      "score": 81.36,
+      "outcome": "won",
+      "kickoff": "2026-10-21"
+    },
+    {
+      "match_id": "m_3lSJVA",
+      "league": "J3 League",
+      "home_team": "Osaka",
+      "away_team": "Nara Club",
+      "scanner": "BTTS",
+      "score": 76.65,
+      "outcome": "lost",
+      "kickoff": "2026-10-21"
+    },
+    {
+      "match_id": "m_0W2xvh",
+      "league": "J3 League",
+      "home_team": "Kamatamare Sanuki",
+      "away_team": "Nara Club",
+      "scanner": "BTTS",
+      "score": 76.92,
+      "outcome": "lost",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_4Nn2F7",
+      "league": "J3 League",
+      "home_team": "Zweigen Kanazawa",
+      "away_team": "Nagano Parceiro",
+      "scanner": "BTTS",
+      "score": 78.76,
+      "outcome": "lost",
+      "kickoff": "2026-11-03"
+    },
+    {
+      "match_id": "m_255Jp7",
+      "league": "J3 League",
+      "home_team": "Ehime",
+      "away_team": "Reilac Shiga",
+      "scanner": "BTTS",
+      "score": 81.02,
+      "outcome": "lost",
+      "kickoff": "2026-11-07"
+    },
+    {
+      "match_id": "m_4M52ZH",
+      "league": "J3 League",
+      "home_team": "Fukushima United",
+      "away_team": "Sagamihara",
+      "scanner": "BTTS",
+      "score": 78.2,
+      "outcome": "lost",
+      "kickoff": "2026-11-14"
+    },
+    {
+      "match_id": "m_4DjjYZ",
+      "league": "J3 League",
+      "home_team": "Kamatamare Sanuki",
+      "away_team": "Gainare Tottori",
+      "scanner": "BTTS",
+      "score": 76.44,
+      "outcome": "lost",
+      "kickoff": "2026-11-25"
+    },
+    {
+      "match_id": "m_31TIHD",
+      "league": "J3 League",
+      "home_team": "Fukushima United",
+      "away_team": "Gainare Tottori",
+      "scanner": "BTTS",
+      "score": 78.91,
+      "outcome": "lost",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_2HbENA",
+      "league": "J3 League",
+      "home_team": "Giravanz Kitakyushu",
+      "away_team": "Fukushima United",
+      "scanner": "BTTS",
+      "score": 77.75,
+      "outcome": "won",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_0DONMD",
+      "league": "Premier League",
+      "home_team": "Rodina",
+      "away_team": "CSKA Moscow",
+      "scanner": "BTTS",
+      "score": 76.59,
+      "outcome": "won",
+      "kickoff": "2026-12-05"
+    },
+    {
+      "match_id": "m_01wwTB",
+      "league": "Saudi Pro League",
+      "home_team": "Al-Ettifaq",
+      "away_team": "Al Hazem",
+      "scanner": "BTTS",
+      "score": 77.39,
+      "outcome": "won",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_3aIT3x",
+      "league": "Saudi Pro League",
+      "home_team": "Al-Fayha",
+      "away_team": "Al Nassr FC",
+      "scanner": "BTTS",
+      "score": 77.01,
+      "outcome": "won",
+      "kickoff": "2026-12-16"
+    },
+    {
+      "match_id": "m_1utErr",
+      "league": "2. Bundesliga",
+      "home_team": "Eintracht Braunschweig",
+      "away_team": "Energie Cottbus",
+      "scanner": "BTTS",
+      "score": 77.92,
+      "outcome": "lost",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_0lBAf7",
+      "league": "Challenger Pro League",
+      "home_team": "FC Liège",
+      "away_team": "KSC Lokeren",
+      "scanner": "BTTS",
+      "score": 82.06,
+      "outcome": "won",
+      "kickoff": "2026-12-04"
+    },
+    {
+      "match_id": "m_2oyA8X",
+      "league": "Championship",
+      "home_team": "Portsmouth",
+      "away_team": "West Ham United",
+      "scanner": "BTTS",
+      "score": 77.47,
+      "outcome": "lost",
+      "kickoff": "2026-11-24"
+    },
+    {
+      "match_id": "m_38gFjt",
+      "league": "Championship",
+      "home_team": "Millwall",
+      "away_team": "Burnley",
+      "scanner": "BTTS",
+      "score": 75.29,
+      "outcome": "lost",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_0SnT62",
+      "league": "LaLiga2",
+      "home_team": "Celta Fortuna",
+      "away_team": "Córdoba",
+      "scanner": "BTTS",
+      "score": 81.17,
+      "outcome": "won",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_1h1tDg",
+      "league": "LaLiga2",
+      "home_team": "FC Andorra",
+      "away_team": "Real Oviedo",
+      "scanner": "BTTS",
+      "score": 77.26,
+      "outcome": "lost",
+      "kickoff": "2026-12-05"
+    },
+    {
+      "match_id": "m_16XH1c",
+      "league": "Ligue 2",
+      "home_team": "Dijon",
+      "away_team": "Red Star",
+      "scanner": "BTTS",
+      "score": 82.8,
+      "outcome": "lost",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_3S7nsk",
+      "league": "Ligue 2",
+      "home_team": "Reims",
+      "away_team": "Saint-Étienne",
+      "scanner": "BTTS",
+      "score": 75.65,
+      "outcome": "lost",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_3tsGl4",
+      "league": "Super Lig",
+      "home_team": "Başakşehir",
+      "away_team": "Çorum FK",
+      "scanner": "BTTS",
+      "score": 83.47,
+      "outcome": "won",
+      "kickoff": "2026-11-23"
+    },
+    {
+      "match_id": "m_2WvtVu",
+      "league": "LaLiga",
+      "home_team": "Racing Santander",
+      "away_team": "Real Sociedad",
+      "scanner": "BTTS",
+      "score": 87.93,
+      "outcome": "won",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_3jVoFq",
+      "league": "LaLiga",
+      "home_team": "Levante",
+      "away_team": "Elche",
+      "scanner": "BTTS",
+      "score": 78.34,
+      "outcome": "won",
+      "kickoff": "2026-11-23"
+    },
+    {
+      "match_id": "m_3N7OsF",
+      "league": "LaLiga",
+      "home_team": "Levante",
+      "away_team": "Racing Santander",
+      "scanner": "BTTS",
+      "score": 77.38,
+      "outcome": "won",
+      "kickoff": "2026-11-27"
+    },
+    {
+      "match_id": "m_0fuQ35",
+      "league": "LaLiga",
+      "home_team": "Barcelona",
+      "away_team": "Atlético Madrid",
+      "scanner": "BTTS",
+      "score": 75.98,
+      "outcome": "won",
+      "kickoff": "2026-12-02"
+    },
+    {
+      "match_id": "m_3zexeG",
+      "league": "League One",
+      "home_team": "Peterborough United",
+      "away_team": "Luton Town",
+      "scanner": "BTTS",
+      "score": 76.54,
+      "outcome": "lost",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_3Bxp0i",
+      "league": "League One",
+      "home_team": "Huddersfield Town",
+      "away_team": "Luton Town",
+      "scanner": "BTTS",
+      "score": 79.15,
+      "outcome": "won",
+      "kickoff": "2026-11-03"
+    },
+    {
+      "match_id": "m_0oafdm",
+      "league": "League One",
+      "home_team": "Burton Albion",
+      "away_team": "Luton Town",
+      "scanner": "BTTS",
+      "score": 80.75,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_1cyu7Y",
+      "league": "League One",
+      "home_team": "Blackpool",
+      "away_team": "Luton Town",
+      "scanner": "BTTS",
+      "score": 84.11,
+      "outcome": "lost",
+      "kickoff": "2026-12-01"
+    },
+    {
+      "match_id": "m_4Agzba",
+      "league": "League Two",
+      "home_team": "Bristol Rovers",
+      "away_team": "Salford City",
+      "scanner": "BTTS",
+      "score": 79.02,
+      "outcome": "won",
+      "kickoff": "2026-10-20"
+    },
+    {
+      "match_id": "m_2AD04l",
+      "league": "League Two",
+      "home_team": "Crewe Alexandra",
+      "away_team": "Barnet",
+      "scanner": "BTTS",
+      "score": 75.56,
+      "outcome": "won",
+      "kickoff": "2026-10-31"
+    },
+    {
+      "match_id": "m_20p5PZ",
+      "league": "League Two",
+      "home_team": "Accrington Stanley",
+      "away_team": "Salford City",
+      "scanner": "BTTS",
+      "score": 75.98,
+      "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_0aDQ8y",
+      "league": "Liga MX",
+      "home_team": "Pumas",
+      "away_team": "CF América",
+      "scanner": "BTTS",
+      "score": 90.66,
+      "outcome": "won",
+      "kickoff": "2026-11-08"
+    },
+    {
+      "match_id": "m_1CicZd",
+      "league": "Liga MX",
+      "home_team": "Tigres",
+      "away_team": "CF América",
+      "scanner": "BTTS",
+      "score": 86.0,
+      "outcome": "lost",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_3Nx40D",
+      "league": "Liga MX",
+      "home_team": "Toluca",
+      "away_team": "Atlas",
+      "scanner": "BTTS",
+      "score": 82.48,
+      "outcome": "lost",
+      "kickoff": "2026-11-26"
+    },
+    {
+      "match_id": "m_1mOY4k",
+      "league": "Liga MX",
+      "home_team": "Monterrey",
+      "away_team": "CF América",
+      "scanner": "BTTS",
+      "score": 85.95,
+      "outcome": "lost",
+      "kickoff": "2026-11-26"
+    },
+    {
+      "match_id": "m_2KQfbx",
+      "league": "Qatar Stars League",
+      "home_team": "Al Shamal",
+      "away_team": "Al Arabi",
+      "scanner": "BTTS",
+      "score": 79.67,
+      "outcome": "lost",
+      "kickoff": "2026-12-03"
+    },
+    {
+      "match_id": "m_0b7SX2",
+      "league": "Ligue 1",
+      "home_team": "Angers",
+      "away_team": "Strasbourg",
+      "scanner": "BTTS",
+      "score": 75.07,
+      "outcome": "lost",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_146ffC",
+      "league": "Ligue 1",
+      "home_team": "Nice",
+      "away_team": "Lens",
+      "scanner": "BTTS",
+      "score": 76.28,
+      "outcome": "won",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_4AXxqK",
+      "league": "Premier League",
+      "home_team": "Manchester United",
+      "away_team": "Brentford",
+      "scanner": "BTTS",
+      "score": 76.62,
+      "outcome": "lost",
+      "kickoff": "2026-11-28"
+    },
+    {
+      "match_id": "m_3ELOjU",
+      "league": "Premier League",
+      "home_team": "Fulham",
+      "away_team": "AFC Bournemouth",
+      "scanner": "BTTS",
+      "score": 75.45,
+      "outcome": "won",
+      "kickoff": "2026-11-29"
+    },
+    {
+      "match_id": "m_2auuWk",
+      "league": "Premier League",
+      "home_team": "Coventry City",
+      "away_team": "Ipswich Town",
+      "scanner": "BTTS",
+      "score": 81.59,
+      "outcome": "lost",
+      "kickoff": "2026-12-01"
+    },
+    {
+      "match_id": "m_3IC4zT",
+      "league": "Premier League",
+      "home_team": "Coventry City",
+      "away_team": "Aston Villa",
+      "scanner": "BTTS",
+      "score": 78.08,
+      "outcome": "lost",
+      "kickoff": "2026-12-13"
+    },
+    {
+      "match_id": "m_1U2ScF",
+      "league": "Saudi First Division",
+      "home_team": "Hajer",
+      "away_team": "Al Taee",
+      "scanner": "BTTS",
+      "score": 81.27,
+      "outcome": "won",
+      "kickoff": "2026-11-24"
+    },
+    {
+      "match_id": "m_018dkX",
+      "league": "Serie B",
+      "home_team": "Hellas Verona",
+      "away_team": "Palermo",
+      "scanner": "BTTS",
+      "score": 77.69,
+      "outcome": "won",
+      "kickoff": "2026-12-06"
+    },
+    {
+      "match_id": "m_2F97MA",
+      "league": "Ligat ha'Al",
+      "home_team": "Hapoel Jerusalem",
+      "away_team": "Hapoel Haifa",
+      "scanner": "BTTS",
+      "score": 85.87,
+      "outcome": "won",
+      "kickoff": "2026-12-01"
+    },
+    {
+      "match_id": "m_2My1xm",
+      "league": "Ligat ha'Al",
+      "home_team": "Beitar Jerusalem",
+      "away_team": "Hapoel Beer Sheva",
+      "scanner": "BTTS",
+      "score": 75.85,
+      "outcome": "lost",
+      "kickoff": "2026-12-06"
+    },
+    {
+      "match_id": "m_0XsEm1",
+      "league": "Serie A",
+      "home_team": "Inter",
+      "away_team": "Como",
+      "scanner": "BTTS",
+      "score": 78.66,
+      "outcome": "lost",
+      "kickoff": "2026-11-08"
+    },
+    {
+      "match_id": "m_08lkfg",
+      "league": "Serie A",
+      "home_team": "Monza",
+      "away_team": "Fiorentina",
+      "scanner": "BTTS",
+      "score": 83.93,
+      "outcome": "lost",
+      "kickoff": "2026-11-23"
+    },
+    {
+      "match_id": "m_1EwoK6",
+      "league": "Bundesliga",
+      "home_team": "Borussia Mönchengladbach",
+      "away_team": "Eintracht Frankfurt",
+      "scanner": "BTTS",
+      "score": 76.73,
+      "outcome": "won",
+      "kickoff": "2026-12-12"
+    },
+    {
+      "match_id": "m_1CKhEo",
+      "league": "Bundesliga",
+      "home_team": "Werder Bremen",
+      "away_team": "Bayer Leverkusen",
+      "scanner": "BTTS",
+      "score": 76.07,
+      "outcome": "lost",
+      "kickoff": "2026-12-13"
+    }
+  ],
+  "limitations": [
+    "This is a historical reconstruction, not a guarantee of future performance.",
+    "Live Late Goal is excluded because historical live snapshots are not archived.",
+    "ROI is unavailable because historical market odds are not present in the archive.",
+    "Only markets with a score of at least 75 are counted as selections."
+  ]
+}
