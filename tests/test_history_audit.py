@@ -69,12 +69,16 @@ class HistoricalCacheAuditTests(unittest.TestCase):
         cache = self._cache()
         league = cache["leagues"]["league-1"]
         league["event_matches_cached"] = 2
+        league["event_matches_score_reconciled"] = 2
         league["event_matches_verified"] = 1
+        league["event_matches_unusable_timing"] = 1
         league["event_coverage_percent"] = 50.0
         result = audit_history_cache(cache)
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["event_matches_cached"], 2)
+        self.assertEqual(result["event_matches_score_reconciled"], 2)
         self.assertEqual(result["event_matches_verified"], 1)
+        self.assertEqual(result["event_matches_unusable_timing"], 1)
         self.assertEqual(result["event_coverage_percent"], 50.0)
         self.assertEqual(result["leagues_with_incomplete_event_history"], 1)
 
