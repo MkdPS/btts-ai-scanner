@@ -47,6 +47,23 @@ def _at_path(data: dict, path: tuple[str, ...]):
     return value
 
 
+def _count(value: Any, label: str, errors: list[str], default: int = 0) -> int:
+    """Parse a non-negative integer count without letting corrupt cache values crash the audit."""
+    if value is None or value == "":
+        return default
+    if isinstance(value, bool):
+        errors.append(f"{label}: valeur de comptage invalide.")
+        return default
+    try:
+        number = float(value)
+        if not math.isfinite(number) or not number.is_integer() or number < 0:
+            raise ValueError
+        return int(number)
+    except (TypeError, ValueError, OverflowError):
+        errors.append(f"{label}: valeur de comptage invalide ({value!r}).")
+        return default
+
+
 def audit_history_cache(cache: dict) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
@@ -73,16 +90,16 @@ def audit_history_cache(cache: dict) -> dict:
         else:
             excluded += 1
 
-        expected = int(league.get("event_matches_expected") or 0)
-        cached = int(league.get("event_matches_cached") or 0)
+        expected = _count(league.get("event_matches_expected"), f"{league_id}: event_matches_expected", errors)
+        cached = _count(league.get("event_matches_cached"), f"{league_id}: event_matches_cached", errors)
         # Cached event lists are not necessarily valid: the sync process
         # reconciles each list against the final score and only verified lists
         # contribute to event_coverage_percent and events_complete.
-        verified = int(league.get("event_matches_verified", cached) or 0)
+        verified = _count(league.get("event_matches_verified", cached), f"{league_id}: event_matches_verified", errors)
         event_expected_total += expected
         event_cached_total += cached
         event_verified_total += verified
-        matches_processed += int(league.get("matches_processed") or 0)
+        matches_processed += _count(league.get("matches_processed"), f"{league_id}: matches_processed", errors)
 
         if expected < 0 or cached < 0 or verified < 0 or cached > expected or verified > cached:
             errors.append(
@@ -110,11 +127,11 @@ def audit_history_cache(cache: dict) -> dict:
                 errors.append(f"{league_id}/{team_id}: fiche équipe invalide.")
                 continue
 
-            played = int(team.get("matches") or 0)
+            played = _count(team.get("matches"), f"{league_id}/{team_id}: matches", errors)
             home = team.get("home") if isinstance(team.get("home"), dict) else {}
             away = team.get("away") if isinstance(team.get("away"), dict) else {}
-            home_played = int(home.get("matches") or 0)
-            away_played = int(away.get("matches") or 0)
+            home_played = _count(home.get("matches"), f"{league_id}/{team_id}: home.matches", errors)
+            away_played = _count(away.get("matches"), f"{league_id}/{team_id}: away.matches", errors)
             if played < 0 or home_played < 0 or away_played < 0:
                 errors.append(f"{league_id}/{team_id}: nombre de matchs négatif.")
             if home_played + away_played != played:
@@ -140,11 +157,11 @@ def audit_history_cache(cache: dict) -> dict:
 
             for market in ("first_half", "late_goal"):
                 stats = team.get(market) if isinstance(team.get(market), dict) else {}
-                sample = int(stats.get("sample_matches") or 0)
+                sample = _count(stats.get("sample_matches"), f"{league_id}/{team_id}: {market}.sample_matches", errors)
                 if sample < 0 or sample > played:
                     errors.append(f"{league_id}/{team_id}: échantillon {market} hors limites.")
-                last5_window = int(stats.get("last5_window_matches") or 0)
-                last5_events = int(stats.get("last5_event_matches") or 0)
+                last5_window = _count(stats.get("last5_window_matches"), f"{league_id}/{team_id}: {market}.last5_window_matches", errors)
+                last5_events = _count(stats.get("last5_event_matches"), f"{league_id}/{team_id}: {market}.last5_event_matches", errors)
                 if not 0 <= last5_events <= last5_window <= 5:
                     errors.append(f"{league_id}/{team_id}: couverture des cinq derniers matchs invalide ({market}).")
                 if stats.get("last5_form") is not None and (last5_window != 5 or last5_events != 5):
@@ -154,7 +171,7 @@ def audit_history_cache(cache: dict) -> dict:
                 ("home", home, home_played), ("away", away, away_played)
             ):
                 for sample_key in ("first_half_sample_matches", "late_sample_matches"):
-                    sample = int(venue.get(sample_key) or 0)
+                    sample = _count(venue.get(sample_key), f"{league_id}/{team_id}: {venue_name}.{sample_key}", errors)
                     if sample < 0 or sample > venue_played:
                         errors.append(f"{league_id}/{team_id}: échantillon {venue_name}/{sample_key} hors limites.")
 
