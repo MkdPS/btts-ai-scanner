@@ -503,11 +503,15 @@ function renderLiveOdds(){
  const select=$("oddsMatch"),history=$("liveOddsHistory");if(!select||!history)return;
  const autoStatus=$("liveOddsAutoStatus"),provider=performanceData?.live_odds_provider;
  if(autoStatus){
-  if(provider?.last_poll_at){
+  if(provider?.status==="suspended"){
+   autoStatus.textContent="Collecte automatique suspendue : le compte API-Football est suspendu. Aucune cote automatique n'est collectée. La relance nécessitera la réactivation du compte fournisseur. La saisie manuelle reste disponible si SCANNER_RESULTS_GITHUB_TOKEN est configuré dans Render.";
+  }else if(provider?.status==="unavailable"){
+   autoStatus.textContent="Flux API-Football indisponible : "+(provider.last_error||"aucune cote automatique collectée")+". La saisie manuelle reste disponible si SCANNER_RESULTS_GITHUB_TOKEN est configuré dans Render.";
+  }else if(provider?.last_poll_at){
    const when=new Date(provider.last_poll_at).toLocaleString("fr-FR");
    autoStatus.textContent="Collecte automatique · "+provider.name+" · dernier contrôle : "+when+" · "+(provider.snapshots_added||0)+" snapshot(s) ajouté(s) au dernier passage · cadence cible : "+(provider.poll_interval_minutes||20)+" min. La couverture dépend des marchés disponibles.";
   }else{
-   autoStatus.textContent="Collecte automatique configurée dans le dépôt, en attente de la première exécution réussie. Vérifier le secret GitHub Actions API_FOOTBALL_KEY.";
+   autoStatus.textContent="Collecte automatique en pause tant que le compte API-Football n'est pas réactivé. Les cotes ne sont jamais estimées. La saisie manuelle nécessite SCANNER_RESULTS_GITHUB_TOKEN dans Render.";
   }
  }
  const previous=select.value;select.textContent="";select.appendChild(new Option("Choisir une sélection BTTS…",""));
