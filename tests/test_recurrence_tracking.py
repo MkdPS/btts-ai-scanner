@@ -9,6 +9,7 @@ class RecurrenceTrackingTests(unittest.TestCase):
             "match_id": "match-1", "market": market, "window": 10,
             "metric": "scored_rate", "home_team": "Home", "away_team": "Away",
             "concordance_index": 82.5, "home_team_rate": 80.0, "away_team_rate": 70.0,
+            "dominant_signal": "Équipe à domicile",
         }
 
     def test_detection_is_frozen_and_not_duplicated(self):
