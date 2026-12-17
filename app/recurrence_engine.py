@@ -10,6 +10,7 @@ from typing import Any
 WINDOW_MIN_COVERAGE = {10: 8, 20: 15}
 VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 MIN_CONCORDANCE_INDEX = 70.0
+MIN_TEAM_RECURRENCE_RATE = 75.0
 
 CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
@@ -231,6 +232,8 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
         "xg_used": False,
         "windows": [10, 20],
         "minimum_covered_matches": {"10": 8, "20": 15},
+        "minimum_team_recurrence_rate": MIN_TEAM_RECURRENCE_RATE,
+        "recurrence_levels": {"10": "recent", "20": "confirmed"},
         "minimum_venue_matches": {"10": 4, "20": 5},
         "teams_count": len(teams_out),
         "eligible_profiles": eligible_profiles,
