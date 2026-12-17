@@ -308,6 +308,7 @@ async def main():
                 league_cache[str(league_id)] = {
                     "league_id": str(league_id),
                     "league_name": merged.get("name"),
+                    "source_catalogue": "PitchAPI /leagues",
                     "country": merged.get("country") or merged.get("country_name") or merged.get("country_code"),
                     "country_code": merged.get("country_code"),
                     "competition_type": merged.get("competition_type") or merged.get("type"),
