@@ -13,8 +13,10 @@ on:
       - "app/late_goal_engine.py"
       - "app/late_goal_timing_engine.py"
       - "app/recurrence_engine.py"
+      - "app/recurrence_tracking.py"
       - "app/historical_stats.py"
       - "scripts/update_performance.py"
+      - "scripts/update_recurrence_tracking.py"
       - "scripts/sync_history.py"
       - "scripts/backtest.py"
       - "scripts/validate_scan.py"
@@ -71,8 +73,14 @@ jobs:
             if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
               && grep -q 'backtestgrid' dashboard.html \
               && grep -q 'recurrenceFixtureRows' dashboard.html \
+              && grep -q 'data-concordance-min="70"' dashboard.html \
+              && grep -q 'data-concordance-min="80"' dashboard.html \
+              && grep -q 'data-concordance-min="90"' dashboard.html \
+              && grep -q 'recurrenceScoreBandRows' dashboard.html \
+              && grep -q 'recurrenceTrackingRows' dashboard.html \
               && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json; then
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/tracking" -o recurrence_tracking_status.json; then
               if python - <<'PY'
           import json
           with open("backtest_status.json", encoding="utf-8") as file:
@@ -85,7 +93,13 @@ jobs:
               raise SystemExit("Team recurrence API returned an unexpected response.")
           if not isinstance(recurrence.get("teams"), list):
               raise SystemExit("Team recurrence API did not return a teams list.")
-          print("Dashboard, backtest API and recurrence API deployment verified.")
+          with open("recurrence_tracking_status.json", encoding="utf-8") as file:
+              tracking = json.load(file)
+          if tracking.get("status") not in {"ok", "empty"}:
+              raise SystemExit("Recurrence tracking API returned an unexpected response.")
+          if not isinstance(tracking.get("selections"), list):
+              raise SystemExit("Recurrence tracking API did not return a selections list.")
+          print("Dashboard, backtest, recurrence and recurrence tracking APIs verified.")
           PY
               then
                 exit 0
@@ -141,10 +155,13 @@ jobs:
           fi
           cp latest_scan.json /tmp/scanner-results/latest_scan.json
           python -m pip install --quiet httpx
+          RENDER_SCANNER_URL="https://btts-ai-scanner.onrender.com" \
+          RECURRENCE_TRACKING_OUTPUT="/tmp/scanner-results/recurrence_tracking.json" \
+          PYTHONPATH="$GITHUB_WORKSPACE" python "$GITHUB_WORKSPACE/scripts/update_recurrence_tracking.py"
           PYTHONPATH="$GITHUB_WORKSPACE" python "$GITHUB_WORKSPACE/scripts/update_performance.py" "$GITHUB_WORKSPACE/latest_scan.json" "/tmp/scanner-results/performance.json"
           git -C /tmp/scanner-results config user.name "github-actions[bot]"
           git -C /tmp/scanner-results config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/scanner-results add latest_scan.json performance.json
+          git -C /tmp/scanner-results add latest_scan.json performance.json recurrence_tracking.json
           if git -C /tmp/scanner-results diff --cached --quiet; then
             echo "Latest scan unchanged."
           else

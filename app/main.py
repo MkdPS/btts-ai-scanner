@@ -85,7 +85,7 @@ async def api_status():
         "service": "Global Football Scanner",
         "status": "online",
         "scanners": ["BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"],
-        "independent_modules": ["Global Team Recurrence"],
+        "independent_modules": ["Global Team Recurrence", "Global Recurrence Outcome Tracking"],
         "results_endpoint": "/api/scan/results",
     }
 
@@ -656,11 +656,19 @@ async def global_recurrence_fixtures(
     market: Literal["first_half", "late_goal"] = "first_half",
     window: int = Query(default=10, ge=10, le=20, multiple_of=10),
     metric: Literal["scored_rate", "conceded_rate", "involvement_rate"] = "scored_rate",
+    all_profiles: bool = Query(default=False),
 ):
     """Cross-reference upcoming fixtures with verified recent team recurrence."""
     from .scan_service import load_history_cache
     cache = load_history_cache()
     if not cache.get("available"):
+        if all_profiles:
+            return {
+                "status": "ok",
+                "profiles": [],
+                "message": "Le cache historique doit être synchronisé avant de croiser les récurrences.",
+                "history_missing": True,
+            }
         return {
             "status": "history_missing",
             "message": "Le cache historique doit être synchronisé avant de croiser les récurrences.",
@@ -685,6 +693,23 @@ async def global_recurrence_fixtures(
         except Exception as exc:
             errors.append({"date": fixture_date, "error": str(exc)})
 
+    if all_profiles:
+        profiles = [
+            build_recurrence_fixtures(fixtures, cache, selected_market, selected_window, selected_metric)
+            for selected_market in ("first_half", "late_goal")
+            for selected_window in (10, 20)
+            for selected_metric in ("scored_rate", "conceded_rate", "involvement_rate")
+        ]
+        return {
+            "status": "ok",
+            "profiles": profiles,
+            "date_from_utc": now.date().isoformat(),
+            "date_to_utc": (now.date() + timedelta(days=6)).isoformat(),
+            "source": "PitchAPI + historical event cache",
+            "history_generated_at": cache.get("generated_at"),
+            "errors": errors,
+        }
+
     result = build_recurrence_fixtures(fixtures, cache, market, window, metric)
     result["date_from_utc"] = now.date().isoformat()
     result["date_to_utc"] = (now.date() + timedelta(days=6)).isoformat()
@@ -692,3 +717,28 @@ async def global_recurrence_fixtures(
     result["history_generated_at"] = cache.get("generated_at")
     result["errors"] = errors
     return result
+
+
+@app.get("/api/recurrence/tracking")
+async def global_recurrence_tracking():
+    """Read the durable, verified outcome ledger published by GitHub Actions."""
+    import httpx
+    url = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/scanner-results/recurrence_tracking.json"
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.get(url, headers={"Cache-Control": "no-cache"})
+            if response.status_code == 404:
+                return {
+                    "status": "empty",
+                    "summary": {},
+                    "selections": [],
+                    "message": "Le suivi des récurrences sera initialisé au prochain cycle automatisé.",
+                }
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict) or not isinstance(payload.get("selections"), list):
+                raise ValueError("Invalid recurrence tracking ledger.")
+            payload["status"] = "ok"
+            return payload
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="Historique des résultats de récurrences temporairement indisponible.")

@@ -86,11 +86,27 @@ def _relative_index(value: float | None, baseline: float | None) -> float | None
 
 
 def _goal_events(events: list) -> list:
-    return [
-        event for event in events
-        if isinstance(event, dict)
-        and str(event.get("type") or event.get("event_type") or "").strip().lower() == "goal"
-    ]
+    """Return only goal events not explicitly cancelled or disallowed by the provider."""
+    rejected_statuses = {"disallowed", "cancelled", "canceled", "overturned", "void", "invalid"}
+    result = []
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        event_type = str(event.get("type") or event.get("event_type") or "").strip().lower()
+        if event_type != "goal":
+            continue
+        if any(event.get(key) is True for key in ("is_disallowed", "is_cancelled", "cancelled")):
+            continue
+        if event.get("is_valid") is False:
+            continue
+        status = str(event.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if status in rejected_statuses:
+            continue
+        decision = str(event.get("var_decision") or "").strip().lower()
+        if any(token in decision for token in ("disallow", "overturn", "cancel", "void")):
+            continue
+        result.append(event)
+    return result
 
 
 def reconcile_goal_events(
@@ -120,9 +136,16 @@ def reconcile_goal_events(
         return None
     goals = _goal_events(events)
     expected_goals = final_home + final_away
-    if len(goals) == expected_goals:
-        return goals
     home_id, away_id = _team_id(home_team_id), _team_id(away_team_id)
+    if len(goals) == expected_goals:
+        # When every event has a credited team, verify the score split too.
+        # Matching only the total goal count can silently assign a home goal
+        # to the away team and corrupt scored/conceded recurrence rates.
+        credited_ids = [_team_id(event.get("team_id")) for event in goals]
+        if home_id and away_id and all(team_id in {home_id, away_id} for team_id in credited_ids):
+            if credited_ids.count(home_id) != final_home or credited_ids.count(away_id) != final_away:
+                return None
+        return goals
     if not home_id or not away_id:
         return None
 
@@ -214,6 +237,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
     late_team_match_records = 0
     valid_event_matches = 0
     invalid_event_matches = 0
+    unusable_timing_matches = 0
 
     finished = []
     for match in matches:
@@ -264,12 +288,22 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
                 invalid_event_matches += 1
             else:
                 valid_event_matches += 1
+        # A score-reconciled event list is not necessarily usable for timing:
+        # without every goal minute, period-specific rates would turn unknowns
+        # into false negatives. Keep score verification separate from timing coverage.
+        timing_events = evs
+        if timing_events is not None:
+            timing_goals = _goal_events(timing_events)
+            if any(_minute(event) is None for event in timing_goals):
+                timing_events = None
+                unusable_timing_matches += 1
+
         first_home = first_away = late_home = late_away = None
-        if evs is not None:
-            goals = _goal_events(evs)
+        if timing_events is not None:
+            goals = _goal_events(timing_events)
             credited_goals = _credited_goal_team_ids(goals, home_id, away_id)
-            first_half_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 999) <= 45]
-            late_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 0) >= 75]
+            first_half_goals = [(event, team_id) for event, team_id in credited_goals if _minute(event) <= 45]
+            late_goals = [(event, team_id) for event, team_id in credited_goals if _minute(event) >= 75]
             has_first_half_goal = bool(first_half_goals)
             has_late_goal = bool(late_goals)
             first_half_involvement_matches += int(has_first_half_goal)
@@ -277,8 +311,13 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             first_half_team_match_records += 2
             late_team_match_records += 2
 
-            first_half_attribution_complete = all(team_id is not None for _event, team_id in first_half_goals)
-            late_attribution_complete = all(team_id is not None for _event, team_id in late_goals)
+            # Team-specific timing rates require attribution for every goal
+            # in the match, not only goals inside the period being measured.
+            # An unattributed own goal elsewhere can otherwise hide a score
+            # mismatch and make the remaining team's rate look authoritative.
+            match_attribution_complete = all(team_id is not None for _event, team_id in credited_goals)
+            first_half_attribution_complete = match_attribution_complete
+            late_attribution_complete = match_attribution_complete
             first_home = (
                 any(team_id == home_id for _event, team_id in first_half_goals)
                 if first_half_attribution_complete else None
@@ -330,7 +369,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         else:
             involvement_home = involvement_away = late_involvement = None
 
-        event_available = evs is not None
+        event_available = timing_events is not None
         home["_recent"].append({
             "date": _date_key(match),
             "venue": "home",
@@ -467,7 +506,9 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         "data_quality": {
             "matches_with_event_data": valid_event_matches,
             "matches_with_invalid_event_data": invalid_event_matches,
-            "first_half_and_late_rates_use_only_verified_event_histories": True,
+            "matches_with_unusable_timing_data": unusable_timing_matches,
+            "matches_with_timing_data": valid_event_matches - unusable_timing_matches,
+            "first_half_and_late_rates_use_only_verified_event_histories_with_complete_goal_minutes": True,
             "xg_used": False,
         },
     }

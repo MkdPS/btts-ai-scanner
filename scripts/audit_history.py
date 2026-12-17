@@ -63,6 +63,7 @@ def audit_history_cache(cache: dict) -> dict:
     teams_count = 0
     matches_processed = 0
     event_expected_total = event_cached_total = event_verified_total = 0
+    event_score_reconciled_total = event_unusable_timing_total = 0
 
     for league_id, league in leagues.items():
         if not isinstance(league, dict):
@@ -75,19 +76,28 @@ def audit_history_cache(cache: dict) -> dict:
 
         expected = int(league.get("event_matches_expected") or 0)
         cached = int(league.get("event_matches_cached") or 0)
-        # Cached event lists are not necessarily valid: the sync process
-        # reconciles each list against the final score and only verified lists
-        # contribute to event_coverage_percent and events_complete.
+        # "Verified" means both score-reconciled and complete goal minutes,
+        # because this coverage drives first-half and late-goal recurrence.
         verified = int(league.get("event_matches_verified", cached) or 0)
+        score_reconciled = int(league.get("event_matches_score_reconciled", verified) or 0)
+        unusable_timing = int(league.get("event_matches_unusable_timing", 0) or 0)
         event_expected_total += expected
         event_cached_total += cached
         event_verified_total += verified
+        event_score_reconciled_total += score_reconciled
+        event_unusable_timing_total += unusable_timing
         matches_processed += int(league.get("matches_processed") or 0)
 
-        if expected < 0 or cached < 0 or verified < 0 or cached > expected or verified > cached:
+        if (
+            expected < 0 or cached < 0 or verified < 0 or cached > expected
+            or verified > cached or score_reconciled < verified
+            or score_reconciled > cached or unusable_timing < 0
+            or score_reconciled - verified != unusable_timing
+        ):
             errors.append(
                 f"{league_id}: couverture événements incohérente "
-                f"(vérifiés={verified}, en cache={cached}, attendus={expected})."
+                f"(vérifiés timing={verified}, score réconcilié={score_reconciled}, "
+                f"minutes inutilisables={unusable_timing}, en cache={cached}, attendus={expected})."
             )
         expected_percent = round(verified * 100.0 / expected, 2) if expected else 0.0
         actual_percent = _number(league.get("event_coverage_percent"))
@@ -173,7 +183,9 @@ def audit_history_cache(cache: dict) -> dict:
         "matches_processed": matches_processed,
         "event_matches_expected": event_expected_total,
         "event_matches_cached": event_cached_total,
+        "event_matches_score_reconciled": event_score_reconciled_total,
         "event_matches_verified": event_verified_total,
+        "event_matches_unusable_timing": event_unusable_timing_total,
         "event_coverage_percent": round(event_verified_total * 100.0 / event_expected_total, 2) if event_expected_total else 0.0,
         "leagues_with_incomplete_event_history": incomplete,
         "errors": errors,

@@ -12,6 +12,7 @@ from typing import Any
 import httpx
 
 from app.historical_stats import build_team_history, event_list_matches_score
+from app.recurrence_engine import _is_league_competition
 
 
 BASE_URL = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev").rstrip("/")
@@ -92,6 +93,38 @@ def season_value(league: dict) -> str | None:
             elif isinstance(season, str):
                 return season
     return None
+
+
+def merge_competition_metadata(catalogue: dict, details: dict) -> dict:
+    """Merge provider catalogue/detail records without losing known catalogue fields.
+
+    Detail endpoints can return sparse objects with explicit null/empty values.
+    Those must not erase useful country/name/type metadata from the catalogue.
+    A positive cup flag from either source is retained conservatively.
+    """
+    merged = dict(catalogue) if isinstance(catalogue, dict) else {}
+    if isinstance(details, dict):
+        for key, value in details.items():
+            if value is not None and value != "":
+                merged[key] = value
+    for key in ("is_cup", "cup"):
+        if (isinstance(catalogue, dict) and catalogue.get(key) is True) or (
+            isinstance(details, dict) and details.get(key) is True
+        ):
+            merged[key] = True
+    return merged
+
+
+def retain_domestic_match_archive(match_archive: dict, domestic_league_ids: set[str]) -> dict:
+    """Keep archived fixtures only for competitions classified as domestic leagues."""
+    if not isinstance(match_archive, dict):
+        return {}
+    allowed = {str(value) for value in domestic_league_ids}
+    return {
+        str(match_id): match
+        for match_id, match in match_archive.items()
+        if isinstance(match, dict) and str(match.get("league_id") or "") in allowed
+    }
 
 
 def extract_goal_events(payload: Any) -> list[dict] | None:
@@ -216,6 +249,7 @@ async def main():
         print(f"Leagues returned: {len(leagues)}")
 
         league_cache = {}
+        domestic_league_ids = set()
         errors = []
         event_requests_used = 0
         # Spread the daily event budget across all covered leagues instead of
@@ -231,7 +265,11 @@ async def main():
                 details = unwrap(details_payload)
                 if isinstance(details, dict) and isinstance(details.get("league"), dict):
                     details = details["league"]
-                merged = {**league, **(details if isinstance(details, dict) else {})}
+                merged = merge_competition_metadata(league, details)
+                if not _is_league_competition(merged):
+                    print(f"[{index}/{len(leagues)}] Skipping non-league competition: {merged.get('name', league_id)}")
+                    continue
+                domestic_league_ids.add(str(league_id))
                 season = season_value(merged)
                 if not season:
                     errors.append({"league_id": league_id, "error": "current season could not be resolved"})
@@ -338,7 +376,9 @@ async def main():
                     if isinstance(event_cache.get(str(match["id"])), list)
                 }
                 stats = build_team_history(matches, events_by_match)
-                verified_event_matches = stats["data_quality"]["matches_with_event_data"]
+                score_reconciled_event_matches = stats["data_quality"]["matches_with_event_data"]
+                verified_event_matches = stats["data_quality"]["matches_with_timing_data"]
+                unusable_timing_event_matches = stats["data_quality"]["matches_with_unusable_timing_data"]
                 invalid_event_matches = stats["data_quality"]["matches_with_invalid_event_data"]
                 coverage = verified_event_matches / len(matches) if matches else 0.0
                 league_cache[str(league_id)] = {
@@ -354,7 +394,9 @@ async def main():
                     "season": season,
                     "event_matches_expected": len(matches),
                     "event_matches_cached": len(events_by_match),
+                    "event_matches_score_reconciled": score_reconciled_event_matches,
                     "event_matches_verified": verified_event_matches,
+                    "event_matches_unusable_timing": unusable_timing_event_matches,
                     "event_matches_invalid": invalid_event_matches,
                     "event_coverage_percent": round(coverage * 100, 2),
                     "events_complete": bool(matches) and verified_event_matches == len(matches),
@@ -366,11 +408,24 @@ async def main():
                     f"{len(events_by_match)} cached / {verified_event_matches} verified event histories"
                 )
             except Exception as exc:
+                # If details are temporarily unavailable, retain prior records
+                # only when the catalogue itself identifies a domestic league.
+                if _is_league_competition(league):
+                    domestic_league_ids.add(str(league_id))
                 errors.append({"league_id": league_id, "error": str(exc)})
                 print(f"ERROR {league_id}: {exc}")
 
-        # Keep older cache entries: a transient league API error must not erase
-        # previously collected event history. Only current-season IDs are read.
+        # Keep older domestic archive entries when a league fetch failed, but
+        # remove every cup/international competition from the historical source.
+        match_archive = retain_domestic_match_archive(match_archive, domestic_league_ids)
+        valid_match_ids = set(match_archive)
+        event_cache = {
+            key: value for key, value in event_cache.items()
+            if key == "__schema_version__" or str(key) in valid_match_ids
+        }
+
+        # Keep older cache entries for eligible domestic leagues after transient
+        # API errors; cup and international event histories are not retained.
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         goal_cache_path.write_text(
             json.dumps(event_cache, ensure_ascii=False, separators=(",", ":")),
