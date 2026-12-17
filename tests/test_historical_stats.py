@@ -164,7 +164,7 @@ class LastFiveEventCoverageTests(unittest.TestCase):
     def _five_match_sample(self):
         matches = []
         events = {}
-        for index in range(5):
+        for index in range(8):
             home_id, away_id = (("h", "a") if index % 2 == 0 else ("a", "h"))
             match_id = f"m{index}"
             matches.append({
@@ -185,14 +185,17 @@ class LastFiveEventCoverageTests(unittest.TestCase):
     def test_last_five_form_requires_all_five_verified_event_lists(self):
         matches, events = self._five_match_sample()
         complete = build_team_history(matches, events)
-        self.assertEqual(complete["teams"]["h"]["first_half"]["last5_event_matches"], 5)
+        self.assertEqual(complete["teams"]["h"]["first_half"]["sample_matches"], 8)
         self.assertEqual(complete["teams"]["h"]["late_goal"]["last5_window_matches"], 5)
+        self.assertEqual(complete["teams"]["h"]["home"]["first_half_sample_matches"], 4)
+        self.assertEqual(complete["teams"]["a"]["away"]["late_sample_matches"], 4)
         self.assertIsNotNone(first_half_inputs(complete["teams"]["h"], complete["teams"]["a"]))
         self.assertIsNotNone(late_goal_inputs(complete["teams"]["h"], complete["teams"]["a"]))
 
         incomplete_events = dict(events)
-        incomplete_events.pop("m4")
+        incomplete_events.pop("m7")
         incomplete = build_team_history(matches, incomplete_events)
+        self.assertEqual(incomplete["teams"]["h"]["first_half"]["last5_event_matches"], 4)
         self.assertIsNone(incomplete["teams"]["h"]["first_half"]["last5_form"])
         self.assertIsNone(incomplete["teams"]["h"]["late_goal"]["last5_form"])
         self.assertIsNone(first_half_inputs(incomplete["teams"]["h"], incomplete["teams"]["a"]))
