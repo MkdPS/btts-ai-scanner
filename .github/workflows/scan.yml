@@ -71,8 +71,10 @@ jobs:
             if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
               && grep -q 'backtestgrid' dashboard.html \
               && grep -q 'recurrenceFixtureRows' dashboard.html \
+              && grep -q 'recurrenceTrackingRows' dashboard.html \
               && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json; then
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/tracking" -o recurrence_tracking_status.json; then
               if python - <<'PY'
           import json
           with open("backtest_status.json", encoding="utf-8") as file:
@@ -85,7 +87,13 @@ jobs:
               raise SystemExit("Team recurrence API returned an unexpected response.")
           if not isinstance(recurrence.get("teams"), list):
               raise SystemExit("Team recurrence API did not return a teams list.")
-          print("Dashboard, backtest API and recurrence API deployment verified.")
+          with open("recurrence_tracking_status.json", encoding="utf-8") as file:
+              tracking = json.load(file)
+          if tracking.get("status") not in {"ok", "empty"}:
+              raise SystemExit("Recurrence tracking API returned an unexpected response.")
+          if not isinstance(tracking.get("selections"), list):
+              raise SystemExit("Recurrence tracking API did not return a selections list.")
+          print("Dashboard, backtest, recurrence and recurrence tracking APIs verified.")
           PY
               then
                 exit 0
