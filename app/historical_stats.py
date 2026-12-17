@@ -40,6 +40,25 @@ def _date_key(match: dict) -> str:
     return str(value)
 
 
+def _is_finished(match: dict) -> bool:
+    """Reject live/scheduled fixtures even if the provider exposes a score.
+
+    Missing status is tolerated for legacy normalized archives and unit-test
+    fixtures; an explicit status must identify a terminal match.
+    """
+    raw = match.get("status") or match.get("state")
+    if raw is None or str(raw).strip() == "":
+        return True
+    status = str(raw).strip().lower().replace(" ", "_").replace("-", "_")
+    terminal = {
+        "played", "finished", "full_time", "fulltime", "ft", "completed",
+        "ended", "after_extra_time", "after_penalties", "penalties",
+    }
+    return status in terminal or any(
+        token in status for token in ("finished", "full_time", "completed")
+    )
+
+
 def _events_for(events_by_match: dict, match_id: Any):
     """Return events only when the provider supplied a valid event list.
 
@@ -107,7 +126,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
 
     finished = []
     for match in matches:
-        if not isinstance(match, dict):
+        if not isinstance(match, dict) or not _is_finished(match):
             continue
         home_id = _team_id(match.get("home_team")) or match.get("home_team_id")
         away_id = _team_id(match.get("away_team")) or match.get("away_team_id")
@@ -119,6 +138,12 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             continue
         finished.append((match, str(home_id), str(away_id), hs, aws))
 
+    # Provider pagination or merged archives can repeat a fixture. Count each
+    # stable match ID once so duplicated rows cannot inflate rates or samples.
+    unique_finished = {}
+    for row in finished:
+        unique_finished.setdefault(str(row[0].get("id")), row)
+    finished = list(unique_finished.values())
     finished.sort(key=lambda row: _date_key(row[0]))
     for match, home_id, away_id, hs, aws in finished:
         total_goals += hs + aws

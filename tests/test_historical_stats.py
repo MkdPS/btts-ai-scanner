@@ -101,5 +101,35 @@ class NormalizerTests(unittest.TestCase):
         self.assertIsNotNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
 
 
+    def test_explicitly_unfinished_scored_fixtures_are_excluded(self):
+        matches = [
+            {"id": "played", "status": "played", "date": "2026-01-01",
+             "home_team": {"id": "h"}, "away_team": {"id": "a"},
+             "score_home": 2, "score_away": 1},
+            {"id": "live", "status": "in_progress", "date": "2026-01-02",
+             "home_team": {"id": "h"}, "away_team": {"id": "b"},
+             "score_home": 1, "score_away": 0},
+            {"id": "scheduled", "status": "scheduled", "date": "2026-01-03",
+             "home_team": {"id": "h"}, "away_team": {"id": "c"},
+             "score_home": 0, "score_away": 0},
+        ]
+        result = build_team_history(matches, {"played": [], "live": [], "scheduled": []})
+        self.assertEqual(result["matches_processed"], 1)
+        self.assertEqual(result["teams"]["h"]["matches"], 1)
+        self.assertNotIn("b", result["teams"])
+        self.assertNotIn("c", result["teams"])
+
+    def test_duplicate_fixture_is_counted_once(self):
+        match = {
+            "id": "duplicate", "status": "finished", "date": "2026-01-01",
+            "home_team": {"id": "h"}, "away_team": {"id": "a"},
+            "score_home": 2, "score_away": 1,
+        }
+        result = build_team_history([match, dict(match)], {"duplicate": []})
+        self.assertEqual(result["matches_processed"], 1)
+        self.assertEqual(result["teams"]["h"]["matches"], 1)
+
+
+
 if __name__ == "__main__":
     unittest.main()
