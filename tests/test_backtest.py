@@ -3,7 +3,7 @@ import unittest
 from scripts.backtest import (
     event_sample_counts, goal_flags, is_domestic_league_match, parse_date,
     raw_components, weighted_score, btts_calibration, strategy_availability,
-    model_version_manifest,
+    model_version_manifest, matches_before_kickoff,
 )
 
 
@@ -69,6 +69,18 @@ class BacktestSafetyTests(unittest.TestCase):
     def test_date_parser_handles_utc_and_rejects_bad_values(self):
         self.assertIsNotNone(parse_date("2026-12-16T18:00:00Z"))
         self.assertIsNone(parse_date("unknown"))
+
+
+    def test_walk_forward_excludes_same_time_and_future_matches(self):
+        kickoff = parse_date("2026-12-17T18:00:00Z")
+        prior = [
+            {"match_id": "earlier", "date": "2026-12-17T17:59:00Z"},
+            {"match_id": "same_time", "date": "2026-12-17T18:00:00Z"},
+            {"match_id": "later", "date": "2026-12-17T18:01:00Z"},
+            {"match_id": "invalid_date", "date": "unknown"},
+        ]
+        eligible = matches_before_kickoff(prior, kickoff)
+        self.assertEqual([row["match_id"] for row in eligible], ["earlier"])
 
     def test_weight_profiles_use_normalized_component_inputs(self):
         pair = (
