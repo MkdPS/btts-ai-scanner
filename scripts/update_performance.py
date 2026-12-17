@@ -242,6 +242,34 @@ def _selection_identity(match_id: Any, scanner: str, result: dict) -> tuple:
     return (str(match_id), scanner, prediction_type or "default", minute)
 
 
+def _model_snapshot_fields(item: dict, scanner: str, result: dict) -> dict:
+    """Capture the exact model version, inputs and quality context used for a score."""
+    scanner_inputs = item.get("scanner_inputs")
+    inputs = scanner_inputs.get(scanner) if isinstance(scanner_inputs, dict) else None
+    if inputs is None and scanner == "BTTS" and isinstance(item.get("model_inputs"), dict):
+        # Compatibility with scan payloads generated before scanner_inputs existed.
+        inputs = item["model_inputs"]
+    snapshot = {
+        "inputs": inputs,
+        "data_quality": item.get("data_quality"),
+        "history_sample": item.get("history_sample"),
+        "method": result.get("method"),
+        "breakdown": result.get("breakdown"),
+        "signal_conflicts": result.get("signal_conflicts"),
+        "experimental": result.get("experimental"),
+        "stoppage_time_elapsed": result.get("stoppage_time_elapsed"),
+        "stoppage_time_total": result.get("stoppage_time_total"),
+        "odds_included": result.get("odds_included"),
+    }
+    snapshot = {key: value for key, value in snapshot.items() if value is not None}
+    fields = {}
+    if result.get("model_version"):
+        fields["model_version"] = result["model_version"]
+    if snapshot:
+        fields["model_snapshot"] = snapshot
+    return fields
+
+
 def _append_new_selections(scan: dict, records: list, audit_log: list | None = None) -> None:
     known = set()
     for row in records:
@@ -277,6 +305,7 @@ def _append_new_selections(scan: dict, records: list, audit_log: list | None = N
                 "threshold": result.get("threshold", 75),
                 "decimal_odds": odds,
                 "stake_units": 1.0 if odds is not None else None,
+                **_model_snapshot_fields(item, scanner, result),
                 "status": "pending",
             })
             known.add(key)
@@ -290,6 +319,9 @@ def _append_new_selections(scan: dict, records: list, audit_log: list | None = N
                     "minute": result.get("minute"),
                     "score": result.get("score"),
                     "unit": result.get("unit"),
+                    "model_version": result.get("model_version"),
+                    "data_quality_score": (item.get("data_quality") if isinstance(item.get("data_quality"), dict) else {}).get("score"),
+                    "event_coverage_percent": (item.get("history_sample") if isinstance(item.get("history_sample"), dict) else {}).get("event_coverage_percent"),
                 })
 
 
@@ -330,6 +362,7 @@ def _append_new_evaluations(scan: dict, evaluations: list, audit_log: list | Non
                 "selected": result.get("selected") is True,
                 "prediction_type": result.get("prediction_type"),
                 "minute": result.get("minute"),
+                **_model_snapshot_fields(item, scanner, result),
                 "status": "pending",
                 "market_outcome": None,
             })
@@ -343,6 +376,9 @@ def _append_new_evaluations(scan: dict, evaluations: list, audit_log: list | Non
                     "selected": result.get("selected") is True,
                     "score": result.get("score"),
                     "threshold": result.get("threshold", 75),
+                    "model_version": result.get("model_version"),
+                    "data_quality_score": (item.get("data_quality") or {}).get("score"),
+                    "event_coverage_percent": (item.get("history_sample") or {}).get("event_coverage_percent"),
                 })
 
 

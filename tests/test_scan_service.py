@@ -172,6 +172,20 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
                 "league_average_goals_per_team_match": 1.35,
             },
         )
+        self.assertEqual(
+            result["selections"][0]["scanners"]["BTTS"]["model_version"],
+            "btts-poisson-venue-v1",
+        )
+        self.assertEqual(
+            result["selections"][0]["scanner_inputs"]["BTTS"],
+            {
+                "attack_home": 1.8,
+                "defence_home": 1.0,
+                "attack_away": 1.4,
+                "defence_away": 1.2,
+                "league_average": 1.35,
+            },
+        )
         probability.assert_called_once_with(
             attack_home=1.8,
             defence_home=1.0,
