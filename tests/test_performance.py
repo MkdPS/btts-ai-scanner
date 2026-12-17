@@ -149,6 +149,33 @@ class PerformanceSettlementTests(unittest.TestCase):
         self.assertEqual(result["status"], "won")
         self.assertEqual(result["goal_times"], [{"minute": 90, "minute_added": 2}])
 
+
+    def test_event_market_settles_after_safe_duplicate_goal_reconciliation(self):
+        match = {
+            "data": {
+                "status": "finished",
+                "score_home": 4,
+                "score_away": 3,
+                "home_team": {"id": "home"},
+                "away_team": {"id": "away"},
+            }
+        }
+        events = {"data": {"events": [
+            {"event_type": "goal", "minute": 6, "team_id": "away", "score_home": 0, "score_away": 0},
+            {"event_type": "goal", "minute": 24, "team_id": "away", "score_home": 0, "score_away": 1},
+            {"event_type": "goal", "minute": 34, "team_id": "away", "score_home": 0, "score_away": 2},
+            {"event_type": "goal", "minute": 46, "team_id": "home", "score_home": 0, "score_away": 3},
+            {"event_type": "goal", "minute": 47, "team_id": "home", "score_home": 0, "score_away": 3},
+            {"event_type": "goal", "minute": 54, "team_id": "home", "score_home": 1, "score_away": 3},
+            {"event_type": "goal", "minute": 77, "team_id": "home", "score_home": 2, "score_away": 3},
+            {"event_type": "goal", "minute": 87, "team_id": "home", "score_home": 3, "score_away": 3},
+            {"event_type": "goal", "minute": 88, "team_id": "home", "score_home": 3, "score_away": 3},
+        ]}}
+        result = outcome({"scanner": "First Half Goal"}, match, events)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["status"], "won")
+        self.assertEqual(len(result["goal_times"]), 7)
+
     def test_inconsistent_event_count_stays_unsettled(self):
         result = outcome(
             {"scanner": "Late Goal", "prediction_type": "pre_match"},
