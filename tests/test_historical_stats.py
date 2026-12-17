@@ -256,6 +256,7 @@ class OwnGoalAttributionTests(unittest.TestCase):
     def test_running_score_gap_is_not_repaired_by_guessing(self):
         events = [
             {"event_type": "goal", "minute": 20, "team_id": "away", "score_home": 0, "score_away": 1},
+            {"event_type": "goal", "minute": 21, "team_id": "away", "score_home": 0, "score_away": 1},
         ]
         self.assertIsNone(reconcile_goal_events(events, 0, 1, "home", "away"))
 
