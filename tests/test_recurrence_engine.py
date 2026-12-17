@@ -211,6 +211,22 @@ class GlobalRecurrenceTests(unittest.TestCase):
         self.assertEqual(result["excluded_cup_or_international_competitions"], 6)
         self.assertEqual(result["teams"][0]["league_name"], "Test League")
 
+    def test_trusted_pitchapi_catalogue_accepts_domestic_entries_without_country(self):
+        from app.recurrence_engine import _is_league_competition
+
+        self.assertTrue(_is_league_competition({
+            "league_name": "1. Division",
+            "source_catalogue": "PitchAPI /leagues",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "Champions League",
+            "source_catalogue": "PitchAPI /leagues",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "FA Cup",
+            "source_catalogue": "PitchAPI /leagues",
+        }))
+
     def test_classifier_uses_country_code_when_country_name_is_missing(self):
         from app.recurrence_engine import _is_league_competition
 
