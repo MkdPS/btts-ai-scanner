@@ -358,7 +358,7 @@ main{max-width:1460px;padding-top:34px}
   <select id="recurrenceWindow" aria-label="Fenêtre"><option value="10">10 derniers matchs</option><option value="20">20 derniers matchs</option></select>
  </div>
  <div class="sectionhead" style="margin-top:22px"><h3>🔎 Prochains matchs à surveiller</h3><span class="count" id="recurrenceFixtureCount">En attente</span></div>
- <p class="perfnote">Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. L'indice est un outil de tri descriptif, jamais une probabilité ou une sélection de pari.</p>
+ <p class="perfnote">Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. Seuls les indices de concordance ≥ 70/100 sont affichés. Cet indice reste descriptif : ce n'est ni une probabilité ni une sélection de pari.</p>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
@@ -661,9 +661,9 @@ function renderRecurrenceFixtures(){
   if(ta!==tb)return ta-tb;
   return String(a.home_team||"").localeCompare(String(b.home_team||""),"fr");
  });
- $("recurrenceFixtureCount").textContent=rows.length+" confrontations documentées · "+data.fixtures_checked+" matchs à venir contrôlés · tri chronologique";
+ $("recurrenceFixtureCount").textContent=rows.length+" matchs avec concordance ≥ 70/100 · "+(data.fixtures_below_threshold||0)+" sous le seuil écartés · tri chronologique";
  if(!rows.length){
-  const row=node("tr"),cell=node("td","","Aucun match ne réunit actuellement deux profils d'équipe suffisamment documentés sur cette période.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;
+  const row=node("tr"),cell=node("td","","Aucun match ne réunit actuellement des profils suffisamment documentés avec une concordance d’au moins 70/100.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;
  }
  rows.slice(0,50).forEach(item=>{
   const row=node("tr");
