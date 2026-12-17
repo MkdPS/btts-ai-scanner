@@ -14,6 +14,8 @@ from typing import Any
 
 import httpx
 
+from app.historical_stats import reconcile_goal_events
+
 API = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev/v1").rstrip("/")
 KEY = os.getenv("PITCHAPI_API_KEY", "")
 TERMINAL = {
@@ -154,17 +156,31 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
         times = []
         won = home_score > 0 and away_score > 0
     elif scanner == "First Half Goal":
-        times = goal_times(events_payload)
-        if times is None or len(times) != home_score + away_score:
-            # A fetched list is not sufficient: its goal count must reconcile
-            # with the confirmed full-time score before settling an event market.
+        raw_events = events_list(events_payload)
+        home_team = match.get("home_team") or {}
+        away_team = match.get("away_team") or {}
+        home_id = home_team.get("id") if isinstance(home_team, dict) else match.get("home_team_id")
+        away_id = away_team.get("id") if isinstance(away_team, dict) else match.get("away_team_id")
+        valid_events = reconcile_goal_events(raw_events, home_score, away_score, home_id, away_id)
+        if valid_events is None:
+            return None
+        times = goal_times(valid_events)
+        if times is None:
             return None
         minutes = [minute for minute, _added in times]
         # 45+ stoppage time still belongs to the first half.
         won = any(1 <= minute <= 45 for minute, _added in times)
     elif scanner in {"Late Goal", "Late Goal Timing"}:
-        times = goal_times(events_payload)
-        if times is None or len(times) != home_score + away_score:
+        raw_events = events_list(events_payload)
+        home_team = match.get("home_team") or {}
+        away_team = match.get("away_team") or {}
+        home_id = home_team.get("id") if isinstance(home_team, dict) else match.get("home_team_id")
+        away_id = away_team.get("id") if isinstance(away_team, dict) else match.get("away_team_id")
+        valid_events = reconcile_goal_events(raw_events, home_score, away_score, home_id, away_id)
+        if valid_events is None:
+            return None
+        times = goal_times(valid_events)
+        if times is None:
             return None
         minutes = [minute for minute, _added in times]
         if entry.get("prediction_type") == "pre_match":
