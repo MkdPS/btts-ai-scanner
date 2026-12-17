@@ -1,0 +1,191 @@
+"""Validate historical cache invariants before the cache is committed."""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+from app.recurrence_engine import _is_league_competition
+
+
+RATE_PATHS = (
+    ("btts_rate",),
+    ("first_half", "scored_rate"),
+    ("first_half", "conceded_rate"),
+    ("first_half", "last5_form"),
+    ("late_goal", "scored_rate"),
+    ("late_goal", "conceded_rate"),
+    ("late_goal", "last5_form"),
+    ("home", "first_half_scored_rate"),
+    ("home", "first_half_conceded_rate"),
+    ("home", "late_scored_rate"),
+    ("home", "late_conceded_rate"),
+    ("away", "first_half_scored_rate"),
+    ("away", "first_half_conceded_rate"),
+    ("away", "late_scored_rate"),
+    ("away", "late_conceded_rate"),
+)
+
+
+def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+
+def _at_path(data: dict, path: tuple[str, ...]):
+    value: Any = data
+    for key in path:
+        if not isinstance(value, dict):
+            return None
+        value = value.get(key)
+    return value
+
+
+def audit_history_cache(cache: dict) -> dict:
+    errors: list[str] = []
+    warnings: list[str] = []
+    leagues = cache.get("leagues") if isinstance(cache, dict) else None
+    if not isinstance(leagues, dict):
+        return {
+            "status": "invalid",
+            "leagues_count": 0,
+            "errors": ["Le cache ne contient pas de dictionnaire 'leagues'."],
+            "warnings": [],
+        }
+
+    domestic = excluded = incomplete = 0
+    teams_count = 0
+    matches_processed = 0
+    event_expected_total = event_cached_total = 0
+
+    for league_id, league in leagues.items():
+        if not isinstance(league, dict):
+            errors.append(f"{league_id}: fiche championnat invalide.")
+            continue
+        if _is_league_competition(league):
+            domestic += 1
+        else:
+            excluded += 1
+
+        expected = int(league.get("event_matches_expected") or 0)
+        cached = int(league.get("event_matches_cached") or 0)
+        event_expected_total += expected
+        event_cached_total += cached
+        matches_processed += int(league.get("matches_processed") or 0)
+
+        if expected < 0 or cached < 0 or cached > expected:
+            errors.append(f"{league_id}: couverture événements incohérente ({cached}/{expected}).")
+        expected_percent = round(cached * 100.0 / expected, 2) if expected else 0.0
+        actual_percent = _number(league.get("event_coverage_percent"))
+        if actual_percent is None or not 0 <= actual_percent <= 100:
+            errors.append(f"{league_id}: pourcentage de couverture invalide.")
+        elif abs(actual_percent - expected_percent) > 0.11:
+            errors.append(f"{league_id}: pourcentage de couverture différent du compte événements.")
+        if expected and cached < expected:
+            incomplete += 1
+        if league.get("events_complete") is True and (not expected or cached != expected):
+            errors.append(f"{league_id}: events_complete est vrai malgré une couverture partielle.")
+
+        teams = league.get("teams")
+        if not isinstance(teams, dict):
+            errors.append(f"{league_id}: dictionnaire des équipes absent.")
+            continue
+        for team_id, team in teams.items():
+            teams_count += 1
+            if not isinstance(team, dict):
+                errors.append(f"{league_id}/{team_id}: fiche équipe invalide.")
+                continue
+
+            played = int(team.get("matches") or 0)
+            home = team.get("home") if isinstance(team.get("home"), dict) else {}
+            away = team.get("away") if isinstance(team.get("away"), dict) else {}
+            home_played = int(home.get("matches") or 0)
+            away_played = int(away.get("matches") or 0)
+            if played < 0 or home_played < 0 or away_played < 0:
+                errors.append(f"{league_id}/{team_id}: nombre de matchs négatif.")
+            if home_played + away_played != played:
+                errors.append(f"{league_id}/{team_id}: domicile + extérieur ne correspond pas au total.")
+
+            recent = team.get("recent_matches")
+            if not isinstance(recent, list):
+                errors.append(f"{league_id}/{team_id}: historique récent absent ou invalide.")
+                recent = []
+            if len(recent) > 20:
+                errors.append(f"{league_id}/{team_id}: plus de 20 matchs récents conservés.")
+            dates = [str(row.get("date") or "") for row in recent if isinstance(row, dict)]
+            if dates != sorted(dates, reverse=True):
+                errors.append(f"{league_id}/{team_id}: historique récent non trié du plus récent au plus ancien.")
+
+            for rate_path in RATE_PATHS:
+                value = _at_path(team, rate_path)
+                if value is None:
+                    continue
+                number = _number(value)
+                if number is None or not 0 <= number <= 100:
+                    errors.append(f"{league_id}/{team_id}: taux invalide ({'.'.join(rate_path)}).")
+
+            for market in ("first_half", "late_goal"):
+                stats = team.get(market) if isinstance(team.get(market), dict) else {}
+                sample = int(stats.get("sample_matches") or 0)
+                if sample < 0 or sample > played:
+                    errors.append(f"{league_id}/{team_id}: échantillon {market} hors limites.")
+                last5_window = int(stats.get("last5_window_matches") or 0)
+                last5_events = int(stats.get("last5_event_matches") or 0)
+                if not 0 <= last5_events <= last5_window <= 5:
+                    errors.append(f"{league_id}/{team_id}: couverture des cinq derniers matchs invalide ({market}).")
+                if stats.get("last5_form") is not None and (last5_window != 5 or last5_events != 5):
+                    errors.append(f"{league_id}/{team_id}: forme {market} calculée sans cinq historiques complets.")
+
+            for venue_name, venue, venue_played in (
+                ("home", home, home_played), ("away", away, away_played)
+            ):
+                for sample_key in ("first_half_sample_matches", "late_sample_matches"):
+                    sample = int(venue.get(sample_key) or 0)
+                    if sample < 0 or sample > venue_played:
+                        errors.append(f"{league_id}/{team_id}: échantillon {venue_name}/{sample_key} hors limites.")
+
+    if incomplete:
+        warnings.append(f"{incomplete} championnat(s) ont un historique d'événements incomplet.")
+    if excluded:
+        warnings.append(f"{excluded} compétition(s) exclues des profils de championnat (coupes, internationales ou ambiguës).")
+
+    return {
+        "status": "ok" if not errors else "invalid",
+        "generated_at": cache.get("generated_at"),
+        "leagues_count": len(leagues),
+        "domestic_leagues_count": domestic,
+        "excluded_competitions_count": excluded,
+        "teams_count": teams_count,
+        "matches_processed": matches_processed,
+        "event_matches_expected": event_expected_total,
+        "event_matches_cached": event_cached_total,
+        "event_coverage_percent": round(event_cached_total * 100.0 / event_expected_total, 2) if event_expected_total else 0.0,
+        "leagues_with_incomplete_event_history": incomplete,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def main() -> int:
+    path = Path("data/history.json")
+    if not path.exists():
+        print(json.dumps({"status": "invalid", "errors": ["data/history.json introuvable."]}, ensure_ascii=False))
+        return 1
+    try:
+        cache = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(json.dumps({"status": "invalid", "errors": [str(exc)]}, ensure_ascii=False))
+        return 1
+    result = audit_history_cache(cache)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["status"] == "ok" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
