@@ -10,6 +10,20 @@ class GoalEventCacheQualityTests(unittest.TestCase):
     def test_missing_event_list_is_not_treated_as_zero_goals(self):
         self.assertIsNone(extract_goal_events({"data": {"status": "ok"}}))
 
+    def test_goal_events_preserve_running_score_for_own_goal_attribution(self):
+        events = extract_goal_events({
+            "data": {
+                "events": [{
+                    "event_type": "Goal", "minute": 82, "minute_added": 0,
+                    "team_id": "away", "score_home": 1, "score_away": 0,
+                    "is_own_goal": True, "is_penalty": False,
+                }]
+            }
+        })
+        self.assertEqual(events[0]["score_home"], 1)
+        self.assertEqual(events[0]["score_away"], 0)
+        self.assertTrue(events[0]["is_own_goal"])
+
     def test_goal_events_are_reduced_to_xg_free_fields(self):
         events = extract_goal_events({
             "data": {
@@ -21,7 +35,8 @@ class GoalEventCacheQualityTests(unittest.TestCase):
         })
         self.assertEqual(events, [{
             "event_type": "goal", "minute": 90, "minute_added": 2,
-            "team_id": "team-1", "is_own_goal": False, "is_penalty": False,
+            "team_id": "team-1", "score_home": None, "score_away": None,
+            "is_own_goal": False, "is_penalty": False,
         }])
 
 

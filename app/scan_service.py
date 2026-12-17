@@ -15,6 +15,7 @@ from .late_goal_engine import TeamStats, calculate_late_goal_score
 from .late_goal_timing_engine import TeamStats as TimingTeamStats, calculate_late_goal_timing_score
 from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_inputs, late_goal_inputs
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
+from .recurrence_engine import _is_league_competition
 
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
@@ -314,6 +315,11 @@ async def run_global_scan() -> dict:
         league_id = _identifier(league)
         history = leagues_cache.get(str(league_id)) if league_id else None
         if not history:
+            continue
+        # The three prediction scanners must use domestic league history only.
+        # The same conservative classifier also powers recurrence analytics;
+        # ambiguous competitions are excluded rather than mixed into league rates.
+        if not _is_league_competition(history):
             continue
         teams = history.get("teams", {})
         home_id = _identifier(match.get("home_team")) or match.get("home_team_id")

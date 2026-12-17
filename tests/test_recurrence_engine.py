@@ -191,6 +191,7 @@ class GlobalRecurrenceTests(unittest.TestCase):
             ("uecl", "UEFA Conference League", "International"),
             ("lib", "Copa Libertadores", "South America"),
             ("cup", "League Cup", "England"),
+            ("taca", "Taça de Portugal", "Portugal"),
         ):
             cache["leagues"][key] = {
                 "league_id": key,
@@ -207,8 +208,20 @@ class GlobalRecurrenceTests(unittest.TestCase):
 
         result = build_global_recurrence(cache)
         self.assertEqual(result["teams_count"], 1)
-        self.assertEqual(result["excluded_cup_or_international_competitions"], 5)
+        self.assertEqual(result["excluded_cup_or_international_competitions"], 6)
         self.assertEqual(result["teams"][0]["league_name"], "Test League")
+
+    def test_classifier_uses_country_code_when_country_name_is_missing(self):
+        from app.recurrence_engine import _is_league_competition
+
+        self.assertTrue(_is_league_competition({
+            "league_name": "Premier Division",
+            "country_code": "ENG",
+        }))
+        self.assertFalse(_is_league_competition({
+            "league_name": "Premier Division",
+            "country_code": "INT",
+        }))
 
     def test_classifier_rejects_competitions_without_domestic_country_evidence(self):
         cache = self._cache(self._rows("home"))

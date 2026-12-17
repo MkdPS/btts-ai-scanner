@@ -97,8 +97,10 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(result["teams"]["h"]["matches"], 2)
         self.assertEqual(result["teams"]["h"]["late_goal"]["scored_rate"], 0.0)
         self.assertEqual(result["teams"]["a"]["late_goal"]["scored_rate"], 50.0)
-        self.assertIsNotNone(first_half_inputs(result["teams"]["h"], result["teams"]["a"]))
-        self.assertIsNotNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
+        # Two matches are not a valid five-match form sample; the scanners
+        # must refuse to score this partial history.
+        self.assertIsNone(first_half_inputs(result["teams"]["h"], result["teams"]["a"]))
+        self.assertIsNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
 
 
     def test_explicitly_unfinished_scored_fixtures_are_excluded(self):
@@ -156,6 +158,91 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(result["teams"]["h"]["first_half"]["attack_defense"], 50.0)
         self.assertEqual(result["teams"]["h"]["late_goal"]["attack_defense"], 50.0)
 
+
+
+class OwnGoalAttributionTests(unittest.TestCase):
+    def _match(self):
+        return {
+            "id": "own-goal",
+            "date": "2026-01-01",
+            "status": "played",
+            "home_team": {"id": "home"},
+            "away_team": {"id": "away"},
+            "score_home": 1,
+            "score_away": 0,
+        }
+
+    def test_own_goal_is_credited_to_the_team_shown_by_running_score(self):
+        events = {
+            "own-goal": [{
+                "event_type": "Goal",
+                "minute": 82,
+                "team_id": "away",
+                "score_home": 1,
+                "score_away": 0,
+                "is_own_goal": True,
+            }]
+        }
+        result = build_team_history([self._match()], events)
+        self.assertEqual(result["teams"]["home"]["late_goal"]["scored_rate"], 100.0)
+        self.assertEqual(result["teams"]["away"]["late_goal"]["conceded_rate"], 100.0)
+        self.assertEqual(result["teams"]["away"]["late_goal"]["scored_rate"], 0.0)
+
+    def test_own_goal_without_score_context_is_not_misattributed(self):
+        events = {
+            "own-goal": [{
+                "event_type": "Goal",
+                "minute": 82,
+                "team_id": "away",
+                "is_own_goal": True,
+            }]
+        }
+        result = build_team_history([self._match()], events)
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertIsNone(result["teams"]["away"]["late_goal"]["scored_rate"])
+        self.assertTrue(result["teams"]["home"]["recent_matches"][0]["late_goal_involvement"])
+
+
+class LastFiveEventCoverageTests(unittest.TestCase):
+    def _five_match_sample(self):
+        matches = []
+        events = {}
+        for index in range(8):
+            home_id, away_id = (("h", "a") if index % 2 == 0 else ("a", "h"))
+            match_id = f"m{index}"
+            matches.append({
+                "id": match_id,
+                "date": f"2026-01-{index + 1:02d}",
+                "status": "played",
+                "home_team": {"id": home_id},
+                "away_team": {"id": away_id},
+                "score_home": 2,
+                "score_away": 1,
+            })
+            events[match_id] = [
+                {"event_type": "goal", "minute": 20, "team_id": home_id},
+                {"event_type": "goal", "minute": 80, "team_id": away_id},
+            ]
+        return matches, events
+
+    def test_last_five_form_requires_all_five_verified_event_lists(self):
+        matches, events = self._five_match_sample()
+        complete = build_team_history(matches, events)
+        self.assertEqual(complete["teams"]["h"]["first_half"]["sample_matches"], 8)
+        self.assertEqual(complete["teams"]["h"]["late_goal"]["last5_window_matches"], 5)
+        self.assertEqual(complete["teams"]["h"]["home"]["first_half_sample_matches"], 4)
+        self.assertEqual(complete["teams"]["a"]["away"]["late_sample_matches"], 4)
+        self.assertIsNotNone(first_half_inputs(complete["teams"]["h"], complete["teams"]["a"]))
+        self.assertIsNotNone(late_goal_inputs(complete["teams"]["h"], complete["teams"]["a"]))
+
+        incomplete_events = dict(events)
+        incomplete_events.pop("m7")
+        incomplete = build_team_history(matches, incomplete_events)
+        self.assertEqual(incomplete["teams"]["h"]["first_half"]["last5_event_matches"], 4)
+        self.assertIsNone(incomplete["teams"]["h"]["first_half"]["last5_form"])
+        self.assertIsNone(incomplete["teams"]["h"]["late_goal"]["last5_form"])
+        self.assertIsNone(first_half_inputs(incomplete["teams"]["h"], incomplete["teams"]["a"]))
+        self.assertIsNone(late_goal_inputs(incomplete["teams"]["h"], incomplete["teams"]["a"]))
 
 
 if __name__ == "__main__":

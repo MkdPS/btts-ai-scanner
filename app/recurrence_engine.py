@@ -13,6 +13,7 @@ VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
     "trophy", "shield", "supercopa", "super cup", "knockout",
+    "taca", "taça",
 )
 INTERNATIONAL_COMPETITION_MARKERS = (
     "champions league", "europa league", "conference league",
@@ -22,7 +23,7 @@ INTERNATIONAL_COMPETITION_MARKERS = (
     "olympic", "international friendly", "world qualifier",
 )
 INTERNATIONAL_COUNTRY_MARKERS = {
-    "international", "world", "international competitions",
+    "international", "int", "intl", "world", "international competitions",
     "uefa", "fifa", "conmebol", "concacaf", "caf", "afc", "ofc",
     "europe", "asia", "africa", "south america", "north america",
 }
@@ -42,7 +43,12 @@ def _is_league_competition(league: dict) -> bool:
         if isinstance(value, bool) and value:
             return False
 
-    country = str(league.get("country") or "").strip().lower()
+    country = str(
+        league.get("country")
+        or league.get("country_name")
+        or league.get("country_code")
+        or ""
+    ).strip().lower()
     name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
     if country in INTERNATIONAL_COUNTRY_MARKERS:
         return False
@@ -62,12 +68,10 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return True
-    # PitchAPI's current /leagues catalogue may omit country and type fields
-    # even for its domestic league entries. Once explicit cup/international
-    # markers and contradictory provider metadata have been rejected above,
-    # retain a named catalogue entry rather than silently dropping every
-    # team profile. Unknown, unnamed competitions remain excluded.
-    return bool(name.strip())
+    # A name alone is not enough to prove that a competition is a domestic
+    # league. Keep ambiguous entries out until provider metadata or a verified
+    # country is available; explicit league metadata above remains sufficient.
+    return bool(country)
 
 
 def _rate(values: list[bool | None]) -> float | None:
@@ -82,10 +86,18 @@ def _window_metrics(recent: list[dict], market: str, window: int, venue: str | N
     if venue:
         rows = [row for row in rows if row.get("venue") == venue]
     available = [row for row in rows if row.get("event_available") is True]
-    scored = [row.get(f"{market}_scored") for row in available]
-    conceded = [row.get(f"{market}_conceded") for row in available]
+    # A goal event can be known to have happened while its credited team is
+    # unavailable (for example, an own goal without a usable running score).
+    # Such a match may inform involvement, but not scored/conceded recurrence.
+    attributed = [
+        row for row in available
+        if isinstance(row.get(f"{market}_scored"), bool)
+        and isinstance(row.get(f"{market}_conceded"), bool)
+    ]
+    scored = [row.get(f"{market}_scored") for row in attributed]
+    conceded = [row.get(f"{market}_conceded") for row in attributed]
     involvement = [row.get(f"{market}_involvement") for row in available]
-    covered = len(available)
+    covered = len(attributed)
     minimum = VENUE_MIN_COVERAGE[window] if venue else WINDOW_MIN_COVERAGE[window]
     return {
         "scored_rate": _rate(scored),
