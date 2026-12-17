@@ -86,6 +86,26 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
         self.assertFalse(result["teams"]["home"]["recent_matches"][0]["event_available"])
 
+    def test_missing_goal_minute_is_excluded_from_period_rates_not_counted_as_no_goal(self):
+        matches = [{
+            "id": "unknown-minute", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }]
+        events = {"unknown-minute": [{
+            "event_type": "goal", "team_id": "home",
+        }]}
+        result = build_team_history(matches, events)
+        home = result["teams"]["home"]
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 1)
+        self.assertEqual(result["data_quality"]["matches_with_unusable_timing_data"], 1)
+        self.assertEqual(result["data_quality"]["matches_with_timing_data"], 0)
+        self.assertIsNone(home["first_half"]["scored_rate"])
+        self.assertIsNone(home["late_goal"]["scored_rate"])
+        self.assertFalse(home["recent_matches"][0]["event_available"])
+        self.assertIsNone(home["recent_matches"][0]["first_half_involvement"])
+        self.assertIsNone(home["recent_matches"][0]["late_goal_involvement"])
+
     def test_zero_zero_match_with_valid_empty_event_list_is_verified(self):
         matches = [{
             "id": "no-goals", "date": "2026-01-01",
