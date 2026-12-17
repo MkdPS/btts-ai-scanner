@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T15:21:37.826319+00:00",
+  "generated_at": "2026-12-17T15:29:06.456433+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -19,11 +19,11 @@
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 4949,
-      "selected": 3,
+      "evaluated": 5268,
+      "selected": 4,
       "won": 3,
-      "lost": 0,
-      "success_rate": 100.0,
+      "lost": 1,
+      "success_rate": 75.0,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     }
@@ -115,10 +115,10 @@
     },
     "First Half Goal": {
       "75": {
-        "selected": 3,
+        "selected": 4,
         "won": 3,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 1,
+        "success_rate": 75.0,
         "minimum_sample_met": false
       },
       "80": {
@@ -147,10 +147,10 @@
   "weight_sensitivity": {
     "First Half Goal": {
       "baseline_30_25_20_15_10": {
-        "selected": 3,
+        "selected": 4,
         "won": 3,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 1,
+        "success_rate": 75.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 30,
@@ -161,10 +161,10 @@
         }
       },
       "frequency_35_25_20_10_10": {
-        "selected": 2,
+        "selected": 3,
         "won": 2,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 1,
+        "success_rate": 66.67,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 35,
@@ -175,10 +175,10 @@
         }
       },
       "conceded_30_30_20_10_10": {
-        "selected": 2,
+        "selected": 3,
         "won": 2,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 1,
+        "success_rate": 66.67,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 30,
@@ -189,10 +189,10 @@
         }
       },
       "form_25_25_20_20_10": {
-        "selected": 4,
+        "selected": 6,
         "won": 4,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 2,
+        "success_rate": 66.67,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -203,10 +203,10 @@
         }
       },
       "venue_25_25_25_15_10": {
-        "selected": 3,
+        "selected": 5,
         "won": 3,
-        "lost": 0,
-        "success_rate": 100.0,
+        "lost": 2,
+        "success_rate": 60.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -224,7 +224,7 @@
     "BTTS_insufficient_team_or_venue_sample": 5052,
     "First Half Goal_insufficient_event_sample": 5093,
     "event_history_missing_or_inconsistent_for_target": 116,
-    "First Half Goal_missing_rates": 344
+    "First Half Goal_missing_rates": 25
   },
   "predictions": [
     {
@@ -1595,6 +1595,16 @@
       "scanner": "BTTS",
       "score": 96.7,
       "outcome": "won",
+      "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_3FSvhT",
+      "league": "Super League",
+      "home_team": "Young Boys",
+      "away_team": "Thun",
+      "scanner": "First Half Goal",
+      "score": 75.75,
+      "outcome": "lost",
       "kickoff": "2026-11-21"
     },
     {
