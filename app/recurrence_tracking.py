@@ -1,0 +1,151 @@
+"""Durable evaluation ledger for the independent global recurrence radar.
+
+A detection is frozen at first observation. Outcomes are settled only from a
+finished domestic-league match with a score-reconciled, verified goal-event list.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from copy import deepcopy
+from datetime import datetime, timezone
+from typing import Any
+
+from .historical_stats import _goal_events, _minute, reconcile_goal_events
+
+SCHEMA_VERSION = 1
+TERMINAL_STATUSES = {"played", "finished", "full_time", "fulltime", "ft", "completed", "ended", "after_extra_time", "after_penalties", "penalties"}
+
+
+def _utc_now(value: str | None = None) -> str:
+    if value:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        return stamp.astimezone(timezone.utc).isoformat()
+    return datetime.now(timezone.utc).isoformat()
+
+
+def detection_key(fixture: dict) -> str:
+    return "|".join(str(fixture.get(key) or "") for key in ("match_id", "market", "window", "metric"))
+
+
+def _terminal(match: dict) -> bool:
+    raw = str(match.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+    return raw in TERMINAL_STATUSES or any(token in raw for token in ("finished", "full_time", "completed"))
+
+
+def merge_detections(database: dict | None, fixtures: list[dict], detected_at: str | None = None) -> dict:
+    """Add new fixture detections without overwriting their original signal snapshot."""
+    result = deepcopy(database) if isinstance(database, dict) else {}
+    result.setdefault("schema_version", SCHEMA_VERSION)
+    result.setdefault("generated_at", None)
+    rows = result.setdefault("selections", [])
+    if not isinstance(rows, list):
+        rows = result["selections"] = []
+    known = {row.get("detection_key") for row in rows if isinstance(row, dict)}
+    timestamp = _utc_now(detected_at)
+    for fixture in fixtures:
+        if not isinstance(fixture, dict) or not fixture.get("match_id"):
+            continue
+        key = detection_key(fixture)
+        if key in known:
+            continue
+        row = dict(fixture)
+        row.update({
+            "detection_key": key,
+            "detected_at": timestamp,
+            "status": "pending",
+            "outcome": None,
+            "settled_at": None,
+            "result_score": None,
+            "result_reason": None,
+        })
+        rows.append(row)
+        known.add(key)
+    result["generated_at"] = timestamp
+    return result
+
+
+def settle_detections(database: dict, match_archive: dict, events_by_match: dict, settled_at: str | None = None) -> dict:
+    """Settle pending recurrence records only when final score and events reconcile."""
+    result = deepcopy(database)
+    timestamp = _utc_now(settled_at)
+    archive = match_archive if isinstance(match_archive, dict) else {}
+    event_map = events_by_match if isinstance(events_by_match, dict) else {}
+    for row in result.get("selections", []):
+        if not isinstance(row, dict) or row.get("status") not in {"pending", "awaiting_verification"}:
+            continue
+        match = archive.get(str(row.get("match_id")))
+        if not isinstance(match, dict) or not _terminal(match):
+            continue
+        try:
+            home_score, away_score = int(match.get("score_home")), int(match.get("score_away"))
+        except (TypeError, ValueError):
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Final score unavailable."
+            continue
+        raw_events = event_map.get(str(row.get("match_id")))
+        if not isinstance(raw_events, list):
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Verified goal-event history unavailable."
+            continue
+        home = match.get("home_team") or {}
+        away = match.get("away_team") or {}
+        home_id = str((home.get("id") if isinstance(home, dict) else None) or match.get("home_team_id") or "")
+        away_id = str((away.get("id") if isinstance(away, dict) else None) or match.get("away_team_id") or "")
+        if not home_id or not away_id:
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Team identifiers unavailable."
+            continue
+        verified = reconcile_goal_events(raw_events, home_score, away_score, home_id, away_id)
+        if verified is None:
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Goal events do not reconcile with the final score."
+            continue
+        market = row.get("market")
+        if market not in {"first_half", "late_goal"}:
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Unknown recurrence market."
+            continue
+        boundary = 45 if market == "first_half" else 75
+        goals = _goal_events(verified)
+        qualifying = [event for event in goals if (_minute(event) or 0) <= boundary] if market == "first_half" else [
+            event for event in goals if (_minute(event) or 0) >= boundary
+        ]
+        success = bool(qualifying)
+        row.update({
+            "status": "won" if success else "lost",
+            "outcome": "yes" if success else "no",
+            "settled_at": timestamp,
+            "result_score": f"{home_score}-{away_score}",
+            "result_reason": "Verified goal event found in target period." if success else "No verified goal event in target period.",
+            "verified_goal_events": len(goals),
+        })
+    result["generated_at"] = timestamp
+    return result
+
+
+def summarize_tracking(database: dict) -> dict:
+    """Return honest totals; pending and unverified rows never enter success rate."""
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for row in database.get("selections", []) if isinstance(database, dict) else []:
+        if isinstance(row, dict):
+            groups[str(row.get("market") or "unknown")].append(row)
+    summary = {}
+    for market, rows in groups.items():
+        won = sum(row.get("status") == "won" for row in rows)
+        lost = sum(row.get("status") == "lost" for row in rows)
+        pending = sum(row.get("status") == "pending" for row in rows)
+        awaiting = sum(row.get("status") == "awaiting_verification" for row in rows)
+        settled = won + lost
+        summary[market] = {
+            "detected": len(rows),
+            "settled": settled,
+            "won": won,
+            "lost": lost,
+            "pending": pending,
+            "awaiting_verification": awaiting,
+            "success_rate": round(won * 100.0 / settled, 1) if settled else None,
+            "rate_basis": "verified_settled_matches_only",
+        }
+    return {"summary": summary, "selections": database.get("selections", []) if isinstance(database, dict) else []}
