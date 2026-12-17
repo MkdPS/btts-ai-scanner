@@ -95,6 +95,20 @@ class RecurrenceTrackingTests(unittest.TestCase):
         settled = settle_detections(database, archive, events)
         self.assertEqual(settled["selections"][0]["status"], "lost")
 
+    def test_unattributed_goal_anywhere_withholds_team_specific_settlement(self):
+        database = merge_detections(None, [self._fixture()])
+        archive = {"match-1": {
+            "status": "finished", "score_home": 1, "score_away": 1,
+            "home_team": {"id": "h"}, "away_team": {"id": "a"},
+        }}
+        events = {"match-1": [
+            {"event_type": "goal", "minute": 22, "team_id": "h"},
+            {"event_type": "goal", "minute": 82},
+        ]}
+        settled = settle_detections(database, archive, events)
+        self.assertEqual(settled["selections"][0]["status"], "awaiting_verification")
+        self.assertIn("cannot be attributed", settled["selections"][0]["result_reason"])
+
     def test_unknown_goal_minute_is_not_misclassified_as_a_loss(self):
         database = merge_detections(None, [self._fixture()])
         archive = {"match-1": {
