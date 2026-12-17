@@ -49,7 +49,16 @@ def _is_league_competition(league: dict) -> bool:
         or league.get("country_code")
         or ""
     ).strip().lower()
-    name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
+    raw_name = str(league.get("league_name") or league.get("name") or "").strip()
+    name = " " + raw_name.lower() + " "
+
+    # PitchAPI labels TFF 1. Lig with country=INT, but the Turkish Football
+    # Federation confirms it is Turkey's domestic second-tier league. Override
+    # only this exact provider ID + name pair; do not weaken INT filtering.
+    provider_league_id = str(league.get("league_id") or league.get("id") or "")
+    if provider_league_id == "l_1BFfna" and raw_name.casefold() in {"1. lig", "1.lig"}:
+        return True
+
     if country in INTERNATIONAL_COUNTRY_MARKERS or country.startswith("int-"):
         return False
     if any(marker in name for marker in CUP_NAME_MARKERS):
