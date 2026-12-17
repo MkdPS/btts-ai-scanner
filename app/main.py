@@ -656,6 +656,7 @@ async def global_recurrence_fixtures(
     market: Literal["first_half", "late_goal"] = "first_half",
     window: int = Query(default=10, ge=10, le=20, multiple_of=10),
     metric: Literal["scored_rate", "conceded_rate", "involvement_rate"] = "scored_rate",
+    all_profiles: bool = Query(default=False),
 ):
     """Cross-reference upcoming fixtures with verified recent team recurrence."""
     from .scan_service import load_history_cache
@@ -684,6 +685,23 @@ async def global_recurrence_fixtures(
             )
         except Exception as exc:
             errors.append({"date": fixture_date, "error": str(exc)})
+
+    if all_profiles:
+        profiles = [
+            build_recurrence_fixtures(fixtures, cache, selected_market, selected_window, selected_metric)
+            for selected_market in ("first_half", "late_goal")
+            for selected_window in (10, 20)
+            for selected_metric in ("scored_rate", "conceded_rate", "involvement_rate")
+        ]
+        return {
+            "status": "ok",
+            "profiles": profiles,
+            "date_from_utc": now.date().isoformat(),
+            "date_to_utc": (now.date() + timedelta(days=6)).isoformat(),
+            "source": "PitchAPI + historical event cache",
+            "history_generated_at": cache.get("generated_at"),
+            "errors": errors,
+        }
 
     result = build_recurrence_fixtures(fixtures, cache, market, window, metric)
     result["date_from_utc"] = now.date().isoformat()
