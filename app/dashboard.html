@@ -197,6 +197,30 @@ main{max-width:1460px;padding-top:34px}
 .scoremeter{width:min(230px,48vw);height:5px;margin-top:8px;overflow:hidden;border-radius:99px;background:rgba(125,151,179,.2)}
 .scoremeter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#238a69,#55e6b5);box-shadow:0 0 12px rgba(66,224,173,.22)}
 @media(max-width:420px){.scoremeter{width:min(250px,72vw)}}
+
+/* Match-card polish: clearer hierarchy, calmer spacing, accessible disclosure. */
+.match{position:relative;overflow:hidden;padding:20px;background:linear-gradient(150deg,rgba(23,42,66,.98),rgba(12,24,40,.99));}
+.match:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,rgba(66,224,173,.85),rgba(66,224,173,.08));opacity:.72;pointer-events:none}
+.matchtop{min-height:25px;align-items:center}
+.matchtop .league{max-width:calc(100% - 112px);letter-spacing:.015em}
+.teams{gap:12px;margin:25px 0 21px;line-height:1.28}
+.teams span:not(.vs){text-wrap:balance}
+.vs{padding:6px 8px;border:1px solid rgba(120,151,183,.2);border-radius:8px;background:rgba(7,15,27,.45);font-size:9px}
+.bottom{align-items:center;padding-top:15px}
+.bottom .detail{max-width:48%;line-height:1.5}
+.matchdetails{margin-top:15px;padding-top:12px}
+.matchdetails summary{display:flex;align-items:center;min-height:34px;padding:4px 2px;outline-offset:4px}
+.matchdetails summary:focus-visible{outline:2px solid var(--green);border-radius:5px}
+.detailbox{padding:12px;line-height:1.6}
+@media(max-width:600px){
+ .match{padding:16px;border-radius:15px}
+ .teams{gap:7px;margin:20px 0 17px;font-size:15px}
+ .vs{padding:5px 6px}
+ .bottom{align-items:flex-start}
+ .bottom .detail{max-width:46%;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.match{transition:none}.match:hover{transform:none}}
+
 </style>
 </head>
 <body>
