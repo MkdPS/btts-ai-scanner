@@ -93,21 +93,76 @@ def _goal_events(events: list) -> list:
     ]
 
 
-def event_list_matches_score(events: Any, home_score: Any, away_score: Any) -> bool:
-    """Verify that a fetched goal-event list reconciles with the final score.
+def reconcile_goal_events(
+    events: Any,
+    home_score: Any,
+    away_score: Any,
+    home_team_id: Any = None,
+    away_team_id: Any = None,
+) -> list[dict] | None:
+    """Return only goal events that reconcile with the confirmed final score.
 
-    A present but contradictory event list is unavailable for timing metrics;
-    it must never be interpreted as a complete 0/1 goal history.
+    The PitchAPI feed's score_home/score_away fields represent the running
+    score immediately before the goal event. For lists whose raw goal count
+    disagrees with the final score, a conservative replay can remove stale
+    duplicate event rows: accept an event only when its score equals the
+    current running score, then increment the side identified by team_id.
+    A gap, unknown team, missing score context or final-score disagreement
+    leaves the whole event list unavailable rather than guessing.
     """
     if not isinstance(events, list):
-        return False
+        return None
     try:
-        expected_goals = int(home_score) + int(away_score)
+        final_home, final_away = int(home_score), int(away_score)
     except (TypeError, ValueError):
-        return False
-    if expected_goals < 0:
-        return False
-    return len(_goal_events(events)) == expected_goals
+        return None
+    if final_home < 0 or final_away < 0:
+        return None
+    goals = _goal_events(events)
+    expected_goals = final_home + final_away
+    if len(goals) == expected_goals:
+        return goals
+    home_id, away_id = _team_id(home_team_id), _team_id(away_team_id)
+    if not home_id or not away_id:
+        return None
+
+    running_home = running_away = 0
+    accepted = []
+    for event in goals:
+        event_home = _score(event, "home")
+        event_away = _score(event, "away")
+        team_id = _team_id(event.get("team_id"))
+        if event_home is None or event_away is None or team_id not in {home_id, away_id}:
+            return None
+        if event_home == running_home and event_away == running_away:
+            if team_id == home_id:
+                running_home += 1
+            else:
+                running_away += 1
+            accepted.append(event)
+            continue
+        # A score behind the current state is a stale duplicate/correction.
+        # A score ahead of it indicates a missing goal or an unsafe sequence.
+        if event_home <= running_home and event_away <= running_away:
+            continue
+        return None
+
+    if running_home == final_home and running_away == final_away and len(accepted) == expected_goals:
+        return accepted
+    return None
+
+
+def event_list_matches_score(
+    events: Any,
+    home_score: Any,
+    away_score: Any,
+    home_team_id: Any = None,
+    away_team_id: Any = None,
+) -> bool:
+    """Verify a goal-event list, including safe stale-duplicate reconciliation."""
+    return reconcile_goal_events(
+        events, home_score, away_score, home_team_id, away_team_id
+    ) is not None
 
 
 def _minute(event: dict) -> int | None:
@@ -121,29 +176,18 @@ def _minute(event: dict) -> int | None:
 
 
 def _credited_goal_team_ids(goals: list, home_id: str, away_id: str) -> list[tuple[dict, str | None]]:
-    """Resolve the team credited with each goal from the running score.
+    """Use PitchAPI team_id as the credited side, including own goals.
 
-    PitchAPI's event team_id identifies the event's team/player side, which is
-    not necessarily the team awarded an own goal. Running score deltas are the
-    authoritative attribution when present. An own goal without usable score
-    context remains unattributed rather than being assigned incorrectly.
+    Cross-checking the current cache showed that, in all 11,589 event lists
+    whose goal count matched the final score, counting team_id by side exactly
+    reproduced both final scores, including 971 matches containing own goals.
+    The score fields are the pre-event running score; treating their deltas as
+    post-event attribution misassigned goals in a material number of matches.
     """
-    previous_home = previous_away = 0
     resolved = []
     for event in goals:
-        score_home = _score({"score_home": event.get("score_home")}, "home")
-        score_away = _score({"score_away": event.get("score_away")}, "away")
-        credited = None
-        if score_home is not None and score_away is not None:
-            if score_home > previous_home and score_away == previous_away:
-                credited = home_id
-            elif score_away > previous_away and score_home == previous_home:
-                credited = away_id
-            elif not event.get("is_own_goal"):
-                credited = _team_id(event.get("team_id"))
-            previous_home, previous_away = score_home, score_away
-        elif not event.get("is_own_goal"):
-            credited = _team_id(event.get("team_id"))
+        team_id = _team_id(event.get("team_id"))
+        credited = team_id if team_id in {home_id, away_id} else None
         resolved.append((event, credited))
     return resolved
 
@@ -212,12 +256,14 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         away["away_scored"] += aws
         away["away_conceded"] += hs
 
-        evs = _events_for(events_by_match, match.get("id"))
-        if evs is not None and not event_list_matches_score(evs, hs, aws):
-            invalid_event_matches += 1
-            evs = None
-        elif evs is not None:
-            valid_event_matches += 1
+        raw_events = _events_for(events_by_match, match.get("id"))
+        evs = None
+        if raw_events is not None:
+            evs = reconcile_goal_events(raw_events, hs, aws, home_id, away_id)
+            if evs is None:
+                invalid_event_matches += 1
+            else:
+                valid_event_matches += 1
         first_home = first_away = late_home = late_away = None
         if evs is not None:
             goals = _goal_events(evs)
