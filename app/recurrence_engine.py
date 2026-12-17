@@ -55,7 +55,10 @@ def _is_league_competition(league: dict) -> bool:
     # 1. Lig with country code INT. Its identity is corroborated by the
     # catalogue entry; keep this narrow exception while still rejecting the
     # explicitly named international tournaments below.
-    known_domestic_code_exception = trusted_catalogue and name.strip() == "1. lig"
+    known_domestic_code_exception = (
+        name.strip() == "1. lig"
+        and (trusted_catalogue or str(league.get("league_id") or "") == "l_1BFfna")
+    )
     if country in INTERNATIONAL_COUNTRY_MARKERS and not known_domestic_code_exception:
         return False
     if any(marker in name for marker in CUP_NAME_MARKERS):
