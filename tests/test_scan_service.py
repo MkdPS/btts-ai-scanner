@@ -1,7 +1,25 @@
 import unittest
 
-from app.scan_service import _kickoff_fields, _live_minute, _data_quality, _form_conflicts
+from app.scan_service import _kickoff_fields, _live_minute, _data_quality, _form_conflicts, _is_late_goal_candidate
 
+
+
+
+class LateGoalEligibilityTests(unittest.TestCase):
+    def test_upcoming_fixture_is_never_a_late_goal_candidate(self):
+        self.assertFalse(_is_late_goal_candidate("scheduled", 0))
+        self.assertFalse(_is_late_goal_candidate("not_started", None))
+
+    def test_live_match_before_minute_75_is_not_eligible(self):
+        self.assertFalse(_is_late_goal_candidate("started", 74))
+        self.assertFalse(_is_late_goal_candidate("second_half", 74))
+
+    def test_live_match_from_minute_75_is_eligible(self):
+        self.assertTrue(_is_late_goal_candidate("started", 75))
+        self.assertTrue(_is_late_goal_candidate("second_half", 90))
+
+    def test_unknown_minute_is_not_eligible_even_if_live(self):
+        self.assertFalse(_is_late_goal_candidate("in_progress", None))
 
 
 class DataQualityTests(unittest.TestCase):
