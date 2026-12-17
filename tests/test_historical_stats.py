@@ -86,6 +86,22 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
         self.assertFalse(result["teams"]["home"]["recent_matches"][0]["event_available"])
 
+    def test_stoppage_time_goals_stay_in_their_correct_periods(self):
+        matches = [{
+            "id": "stoppage-time", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 1,
+        }]
+        events = {"stoppage-time": [
+            {"event_type": "goal", "minute": "45+2", "team_id": "home"},
+            {"event_type": "goal", "minute": "90+4", "team_id": "away"},
+        ]}
+        result = build_team_history(matches, events)
+        home, away = result["teams"]["home"], result["teams"]["away"]
+        self.assertEqual(home["first_half"]["scored_rate"], 100.0)
+        self.assertEqual(home["late_goal"]["scored_rate"], 0.0)
+        self.assertEqual(away["late_goal"]["scored_rate"], 100.0)
+
     def test_missing_goal_minute_is_excluded_from_period_rates_not_counted_as_no_goal(self):
         matches = [{
             "id": "unknown-minute", "date": "2026-01-01",
