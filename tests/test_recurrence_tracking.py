@@ -61,7 +61,7 @@ class RecurrenceTrackingTests(unittest.TestCase):
             "score_home": 0, "score_away": 0,
         }, {
             "event_type": "goal", "minute": 40, "team_id": "h",
-            "score_home": 0, "score_away": 0,
+            "score_home": 0, "score_away": 1,
         }]}
         still_waiting = settle_detections(database, archive, bad_events)
         self.assertEqual(still_waiting["selections"][0]["status"], "awaiting_verification")
