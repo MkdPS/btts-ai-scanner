@@ -9,6 +9,7 @@ from typing import Any
 
 WINDOW_MIN_COVERAGE = {10: 8, 20: 15}
 VENUE_MIN_COVERAGE = {10: 4, 20: 5}
+MIN_CONCORDANCE_INDEX = 70.0
 
 CUP_NAME_MARKERS = (
     " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
@@ -253,6 +254,7 @@ def build_recurrence_fixtures(
     profiles = _team_profiles(cache)
     candidates = []
     skipped = 0
+    skipped_below_threshold = 0
     for match in matches:
         league = match.get("league") or {}
         league_id = league.get("id") if isinstance(league, dict) else league
@@ -296,6 +298,13 @@ def build_recurrence_fixtures(
             index = max(available_signals)
             dominant = "Équipe à domicile" if home_signal is not None and home_signal >= (away_signal or -1) else "Équipe à l'extérieur"
 
+        # Only sufficiently concordant fixtures belong in this radar. Apply
+        # the threshold server-side so excluded rows cannot be consumed by
+        # another client or mistaken for eligible candidates.
+        if index < MIN_CONCORDANCE_INDEX:
+            skipped_below_threshold += 1
+            continue
+
         date_value = match.get("date") or match.get("time_utc")
         candidates.append({
             "match_id": str(match.get("id") or ""),
@@ -328,8 +337,10 @@ def build_recurrence_fixtures(
         "market": market,
         "window": window,
         "metric": metric,
+        "minimum_concordance_index": MIN_CONCORDANCE_INDEX,
         "fixtures_checked": len(matches),
         "candidates_count": len(candidates),
+        "fixtures_below_threshold": skipped_below_threshold,
         "fixtures_without_eligible_team_profiles": skipped,
         "notice": "Indice de concordance descriptif construit à partir des récurrences récentes domicile/extérieur. Ce n'est ni une probabilité ni une sélection de pari et il ne modifie aucun scanner.",
         "fixtures": candidates,
