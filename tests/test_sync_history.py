@@ -1,7 +1,19 @@
 import unittest
 
-from scripts.sync_history import extract_goal_events
+from scripts.sync_history import extract_goal_events, retain_domestic_match_archive
 from app.historical_stats import event_list_matches_score
+
+
+class DomesticCompetitionArchiveTests(unittest.TestCase):
+    def test_archive_pruning_keeps_only_classified_domestic_leagues(self):
+        archive = {
+            "league-match": {"league_id": "domestic", "score_home": 2, "score_away": 1},
+            "cup-match": {"league_id": "cup", "score_home": 1, "score_away": 0},
+            "unknown-match": {"score_home": 0, "score_away": 0},
+        }
+        filtered = retain_domestic_match_archive(archive, {"domestic"})
+        self.assertEqual(list(filtered), ["league-match"])
+        self.assertEqual(filtered["league-match"]["league_id"], "domestic")
 
 
 class GoalEventCacheQualityTests(unittest.TestCase):
