@@ -245,7 +245,8 @@ async def main():
                         "status": match.get("status"),
                         "league_id": str(league_id),
                         "league_name": merged.get("name"),
-                        "country": merged.get("country"),
+                        "country": merged.get("country") or merged.get("country_name") or merged.get("country_code"),
+                        "country_code": merged.get("country_code"),
                         "season": season,
                         "home_team_id": (home.get("id") or match.get("home_team_id")) if isinstance(home, dict) else match.get("home_team_id"),
                         "home_team": {
@@ -307,7 +308,8 @@ async def main():
                 league_cache[str(league_id)] = {
                     "league_id": str(league_id),
                     "league_name": merged.get("name"),
-                    "country": merged.get("country"),
+                    "country": merged.get("country") or merged.get("country_name") or merged.get("country_code"),
+                    "country_code": merged.get("country_code"),
                     "competition_type": merged.get("competition_type") or merged.get("type"),
                     "format": merged.get("format"),
                     "category": merged.get("category"),
