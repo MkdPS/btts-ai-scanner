@@ -73,6 +73,10 @@ jobs:
             if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
               && grep -q 'backtestgrid' dashboard.html \
               && grep -q 'recurrenceFixtureRows' dashboard.html \
+              && grep -q 'data-concordance-min="70"' dashboard.html \
+              && grep -q 'data-concordance-min="80"' dashboard.html \
+              && grep -q 'data-concordance-min="90"' dashboard.html \
+              && grep -q 'recurrenceScoreBandRows' dashboard.html \
               && grep -q 'recurrenceTrackingRows' dashboard.html \
               && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
               && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json \
