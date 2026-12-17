@@ -40,6 +40,7 @@ from .late_goal_timing_engine import (
 from .data_normalizer import normalize_match_bundle
 from .config import settings
 from .scan_service import run_global_scan, get_latest_scan, history_status
+from .recurrence_engine import build_global_recurrence
 
 from .pitchapi import (
     extract_matches,
@@ -84,6 +85,7 @@ async def api_status():
         "service": "Global Football Scanner",
         "status": "online",
         "scanners": ["BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"],
+        "independent_modules": ["Global Team Recurrence"],
         "results_endpoint": "/api/scan/results",
     }
 
@@ -636,3 +638,14 @@ async def scan_backtest():
 @app.get("/api/scan/history/status")
 async def scan_history_status():
     return history_status()
+
+
+# =====================================
+# MODULE INDEPENDANT - RECURRENCES MONDIALES
+# =====================================
+
+@app.get("/api/recurrence/teams")
+async def global_team_recurrence():
+    """Descriptive team recurrence rankings; does not alter scanner scores."""
+    from .scan_service import load_history_cache
+    return build_global_recurrence(load_history_cache())

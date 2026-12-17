@@ -154,7 +154,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <button class="refresh" id="refresh">↻ Actualiser</button>
 </div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Récurrences mondiales</button>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -184,11 +184,23 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div id="liveOddsHistory" class="perfgrid"></div>
 </details>
 </section>
+<section class="history view-hidden" id="recurrenceView">
+ <div class="sectionhead"><h3>🌍 Récurrences mondiales des équipes</h3><span class="count" id="recurrenceCount">Chargement…</span></div>
+ <p class="perfnote">Classement descriptif indépendant des trois scanners. Les taux mesurent la fréquence observée sur les derniers matchs disposant d'événements vérifiés, pas une probabilité pour le prochain match.</p>
+ <div class="filters" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <select id="recurrenceMarket" aria-label="Période de match"><option value="first_half">Première mi-temps (0–45')</option><option value="late_goal">Late Goal (75'+)</option></select>
+  <select id="recurrenceMetric" aria-label="Indicateur"><option value="scored_rate">L'équipe marque</option><option value="conceded_rate">L'équipe encaisse</option><option value="involvement_rate">Au moins un but dans le match</option></select>
+  <select id="recurrenceWindow" aria-label="Fenêtre"><option value="10">10 derniers matchs</option><option value="20">20 derniers matchs</option></select>
+ </div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
+ <p class="perfnote" id="recurrenceNote">Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
+ <button class="refresh" id="recurrenceRefresh" type="button">↻ Actualiser les récurrences</button>
+</section>
 <div class="foot" id="foot">Sélections classées par date et heure de coup d’envoi · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
-let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
+let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
@@ -350,11 +362,15 @@ function renderHistory(){
 function setView(view){
  $("scannerView").classList.toggle("view-hidden",view!=="scanner");
  $("historyView").classList.toggle("view-hidden",view!=="history");
+ $("recurrenceView").classList.toggle("view-hidden",view!=="recurrence");
  document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();
+ if(view==="recurrence"){if(recurrenceData)renderRecurrence();else loadRecurrence();}
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+["recurrenceMarket","recurrenceMetric","recurrenceWindow"].forEach(id=>$(id).addEventListener("change",()=>{if(recurrenceData)renderRecurrence();}));
+$("recurrenceRefresh").addEventListener("click",loadRecurrence);
 $("teamSearch").addEventListener("input",e=>{teamQuery=e.target.value.trim();if(scan)render();});
 $("leagueFilter").addEventListener("change",e=>{leagueQuery=e.target.value;if(scan)render();});
 $("dateFrom").addEventListener("change",e=>{dateFrom=e.target.value;if(scan)render();});
@@ -379,6 +395,45 @@ async function loadPerformance(){
  try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();renderLiveOdds();}
  catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));}
 }
+
+async function loadRecurrence(){
+ const body=$("recurrenceRows");body.textContent="";body.appendChild(node("tr","",""));
+ $("recurrenceCount").textContent="Actualisation…";
+ try{
+  const response=await fetch("/api/recurrence/teams",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  recurrenceData=await response.json();renderRecurrence();
+ }catch(error){
+  body.textContent="";const row=node("tr");const cell=node("td","","Classement temporairement indisponible : "+String(error.message||error));cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
+  $("recurrenceCount").textContent="Indisponible";
+ }
+}
+function renderRecurrence(){
+ const body=$("recurrenceRows");body.textContent="";
+ if(!recurrenceData||recurrenceData.status!=="ok"){
+  const row=node("tr"),cell=node("td","","Historique récent indisponible. La synchronisation quotidienne doit d'abord reconstruire les 20 derniers matchs avec leurs événements.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
+  $("recurrenceCount").textContent="En attente de synchronisation";
+  $("recurrenceNote").textContent="Équipes sans historique récent exploitable : "+(recurrenceData?.teams_missing_recent_history??"—")+". Aucun taux n'est estimé à partir de données absentes.";
+  return;
+ }
+ const market=$("recurrenceMarket").value,metric=$("recurrenceMetric").value,window=$("recurrenceWindow").value;
+ const metricLabels={scored_rate:"marque",conceded_rate:"encaisse",involvement_rate:"match avec but"};
+ const rows=(recurrenceData.teams||[]).map(team=>({team,stats:team[market]?.[window]}))
+  .filter(item=>item.stats?.eligible&&item.stats[metric]!=null)
+  .sort((a,b)=>b.stats[metric]-a.stats[metric]||b.stats.sample_matches-a.stats.sample_matches)
+  .slice(0,50);
+ $("recurrenceCount").textContent=rows.length+" équipes éligibles · "+recurrenceData.teams_count+" analysées";
+ if(!rows.length){const row=node("tr"),cell=node("td","","Aucune équipe ne remplit actuellement le minimum de données vérifiées pour ce filtre.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;}
+ rows.forEach((item,index)=>{
+  const t=item.team,s=item.stats,row=node("tr");
+  [String(index+1),(t.team_name||"Équipe")+" · "+(t.country||""),t.league_name||"—",
+   Number(s[metric]).toFixed(1)+"%",s.sample_matches+"/"+s.window_matches,
+   Number(s.coverage_percent).toFixed(1)+"%"].forEach(value=>row.appendChild(node("td","",value)));
+  body.appendChild(row);
+ });
+ $("recurrenceNote").textContent="Indicateur : l'équipe "+metricLabels[metric]+". Fenêtre : "+window+" derniers matchs. Minimum requis : "+safelyMin(window)+" matchs avec événements vérifiés. Cache : "+(recurrenceData.generated_at?new Date(recurrenceData.generated_at).toLocaleString("fr-FR"):"date inconnue")+". Classement informatif, non intégré aux scores de sélection.";
+}
+function safelyMin(window){return window==="10"?8:15;}
 
 function renderBacktest(){
  const root=$("backtestgrid");root.textContent="";

@@ -185,13 +185,26 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         else:
             involvement_home = involvement_away = late_involvement = None
 
+        event_available = evs is not None
         home["_recent"].append({
-            "date": _date_key(match), "first_half_involvement": involvement_home,
-            "late_involvement": late_involvement,
+            "date": _date_key(match),
+            "event_available": event_available,
+            "first_half_scored": first_home,
+            "first_half_conceded": first_away,
+            "first_half_involvement": involvement_home,
+            "late_goal_scored": late_home,
+            "late_goal_conceded": late_away,
+            "late_goal_involvement": late_involvement,
         })
         away["_recent"].append({
-            "date": _date_key(match), "first_half_involvement": involvement_away,
-            "late_involvement": late_involvement,
+            "date": _date_key(match),
+            "event_available": event_available,
+            "first_half_scored": first_away,
+            "first_half_conceded": first_home,
+            "first_half_involvement": involvement_away,
+            "late_goal_scored": late_away,
+            "late_goal_conceded": late_home,
+            "late_goal_involvement": late_involvement,
         })
 
     league_avg_goals_per_team_match = (
@@ -211,7 +224,8 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         matches_played = item["matches"]
         home_n, away_n = item["home_matches"], item["away_matches"]
         first_n, late_n = item["first_half_available"], item["late_available"]
-        recent = sorted(item["_recent"], key=lambda x: x["date"], reverse=True)[:5]
+        recent_all = sorted(item["_recent"], key=lambda x: x["date"], reverse=True)
+        recent = recent_all[:5]
 
         def recent_rate(key):
             valid = [row[key] for row in recent if row[key] is not None]
@@ -230,6 +244,9 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             "team_id": team_id,
             "team_name": item["name"],
             "matches": matches_played,
+            # Keep the latest 20 match-level event outcomes for the independent
+            # recurrence module; None means event history was unavailable.
+            "recent_matches": recent_all[:20],
             "goals_scored_per_match": round(avg_scored, 3) if avg_scored is not None else None,
             "goals_conceded_per_match": round(avg_conceded, 3) if avg_conceded is not None else None,
             "btts_rate": _rate(sum(1 for m, h, a, hs, aws in finished if team_id in (h, a) and hs > 0 and aws > 0), matches_played),
@@ -265,7 +282,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             "late_goal": {
                 "scored_rate": _rate(item["late_scored"], late_n),
                 "conceded_rate": _rate(item["late_conceded"], late_n),
-                "last5_form": recent_rate("late_involvement"),
+                "last5_form": recent_rate("late_goal_involvement"),
                 "attack_defense": _relative_index(
                     ((item["late_scored"] + item["late_conceded"]) / (2 * late_n))
                     if late_n else None,
