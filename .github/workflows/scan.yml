@@ -150,19 +150,19 @@ jobs:
           else
             git -C /tmp/scanner-results commit -m "Update global scanner results"
             for attempt in 1 2 3 4 5; do
-  git -C /tmp/scanner-results fetch origin scanner-results
-  if ! git -C /tmp/scanner-results rebase origin/scanner-results; then
-    git -C /tmp/scanner-results rebase --abort || true
-    echo "Could not rebase publisher commit; refusing to overwrite scanner-results."
-    exit 1
-  fi
-  if git -C /tmp/scanner-results push origin HEAD:scanner-results; then
-    echo "Published successfully on attempt $attempt."
-    exit 0
-  fi
-  echo "Publication race detected (attempt $attempt/5); retrying..."
-  sleep $((attempt * 2))
-done
-echo "Could not publish scanner-results after 5 attempts."
-exit 1
+              git -C /tmp/scanner-results fetch origin scanner-results
+              if ! git -C /tmp/scanner-results rebase origin/scanner-results; then
+                git -C /tmp/scanner-results rebase --abort || true
+                echo "Could not rebase publisher commit; refusing to overwrite scanner-results."
+                exit 1
+              fi
+              if git -C /tmp/scanner-results push origin HEAD:scanner-results; then
+                echo "Published successfully on attempt $attempt."
+                exit 0
+              fi
+              echo "Publication race detected (attempt $attempt/5); retrying..."
+              sleep $((attempt * 2))
+            done
+            echo "Could not publish scanner-results after 5 attempts."
+            exit 1
           fi
