@@ -1,13 +1,14 @@
-"""Independent worldwide team recurrence rankings from verified event history.
+"""Independent recurrence analytics from verified goal-event history.
 
-This module is descriptive only: it never changes the three match-scanner scores.
-Missing event histories are excluded from denominators and reduce coverage.
+The recurrence detector is descriptive only and never changes the three
+match-scanner scores. Missing event histories are excluded from denominators.
 """
 from __future__ import annotations
 
 from typing import Any
 
 WINDOW_MIN_COVERAGE = {10: 8, 20: 15}
+VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 
 
 def _rate(values: list[bool | None]) -> float | None:
@@ -17,17 +18,16 @@ def _rate(values: list[bool | None]) -> float | None:
     return round(sum(valid) * 100.0 / len(valid), 1)
 
 
-def _window_metrics(recent: list[dict], market: str, window: int) -> dict:
+def _window_metrics(recent: list[dict], market: str, window: int, venue: str | None = None) -> dict:
     rows = recent[:window]
+    if venue:
+        rows = [row for row in rows if row.get("venue") == venue]
     available = [row for row in rows if row.get("event_available") is True]
-    scored_key = f"{market}_scored"
-    conceded_key = f"{market}_conceded"
-    involvement_key = f"{market}_involvement"
-    scored = [row.get(scored_key) for row in available]
-    conceded = [row.get(conceded_key) for row in available]
-    involvement = [row.get(involvement_key) for row in available]
+    scored = [row.get(f"{market}_scored") for row in available]
+    conceded = [row.get(f"{market}_conceded") for row in available]
+    involvement = [row.get(f"{market}_involvement") for row in available]
     covered = len(available)
-    minimum = WINDOW_MIN_COVERAGE[window]
+    minimum = VENUE_MIN_COVERAGE[window] if venue else WINDOW_MIN_COVERAGE[window]
     return {
         "scored_rate": _rate(scored),
         "conceded_rate": _rate(conceded),
@@ -36,8 +36,46 @@ def _window_metrics(recent: list[dict], market: str, window: int) -> dict:
         "sample_matches": covered,
         "coverage_percent": round(covered * 100.0 / len(rows), 1) if rows else 0.0,
         "minimum_sample": minimum,
-        "eligible": len(rows) >= minimum and covered >= minimum,
+        "eligible": covered >= minimum,
+        "scope": venue or "all",
     }
+
+
+def _team_profiles(cache: dict[str, Any]) -> dict[tuple[str, str], tuple[dict, list[dict]]]:
+    profiles = {}
+    leagues = cache.get("leagues") if isinstance(cache, dict) else None
+    if not isinstance(leagues, dict):
+        return profiles
+    for league_id, league in leagues.items():
+        if not isinstance(league, dict):
+            continue
+        teams = league.get("teams") or {}
+        if not isinstance(teams, dict):
+            continue
+        for team_id, team in teams.items():
+            if isinstance(team, dict) and isinstance(team.get("recent_matches"), list):
+                profiles[(str(league.get("league_id") or league_id), str(team.get("team_id") or team_id))] = (
+                    team,
+                    sorted(
+                        (row for row in team["recent_matches"] if isinstance(row, dict)),
+                        key=lambda row: str(row.get("date") or ""),
+                        reverse=True,
+                    )[:20],
+                )
+    return profiles
+
+
+def _best_team_metrics(recent: list[dict], market: str, window: int, preferred_venue: str) -> dict | None:
+    overall = _window_metrics(recent, market, window)
+    if not overall["eligible"]:
+        return None
+    venue = _window_metrics(recent, market, window, preferred_venue)
+    if venue["eligible"]:
+        return venue
+    # Fall back transparently when the recent sample contains too few matches
+    # at the team's actual venue; the response explicitly labels this fallback.
+    overall["scope"] = "all_fallback"
+    return overall
 
 
 def build_global_recurrence(cache: dict[str, Any]) -> dict:
@@ -84,6 +122,8 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
                 "matches_in_season": team.get("matches", 0),
                 "first_half": {},
                 "late_goal": {},
+                "home_venue": {},
+                "away_venue": {},
             }
             for market in ("first_half", "late_goal"):
                 for window in (10, 20):
@@ -91,6 +131,8 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
                     profile[market][str(window)] = metrics
                     if metrics["eligible"]:
                         eligible_profiles += 1
+                    profile["home_venue"].setdefault(market, {})[str(window)] = _window_metrics(recent, market, window, "home")
+                    profile["away_venue"].setdefault(market, {})[str(window)] = _window_metrics(recent, market, window, "away")
             teams_out.append(profile)
 
     teams_out.sort(key=lambda row: (row["league_name"], row["team_name"]))
@@ -101,9 +143,105 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
         "xg_used": False,
         "windows": [10, 20],
         "minimum_covered_matches": {"10": 8, "20": 15},
+        "minimum_venue_matches": {"10": 4, "20": 5},
         "teams_count": len(teams_out),
         "eligible_profiles": eligible_profiles,
         "teams_missing_recent_history": teams_missing_recent,
         "notice": "Classement descriptif, indépendant des scores et coefficients des trois scanners. Les matchs sans événements vérifiés ne sont pas comptés comme des 0%.",
         "teams": teams_out,
+    }
+
+
+def build_recurrence_fixtures(
+    matches: list[dict], cache: dict[str, Any], market: str = "first_half",
+    window: int = 10, metric: str = "scored_rate",
+) -> dict:
+    """Cross-reference upcoming fixtures with eligible recent team recurrence."""
+    if market not in {"first_half", "late_goal"} or window not in {10, 20}:
+        raise ValueError("Unsupported recurrence market or window.")
+    if metric not in {"scored_rate", "conceded_rate", "involvement_rate"}:
+        raise ValueError("Unsupported recurrence metric.")
+    profiles = _team_profiles(cache)
+    candidates = []
+    skipped = 0
+    for match in matches:
+        league = match.get("league") or {}
+        league_id = league.get("id") if isinstance(league, dict) else league
+        home = match.get("home_team") or {}
+        away = match.get("away_team") or {}
+        home_id = home.get("id") if isinstance(home, dict) else match.get("home_team_id")
+        away_id = away.get("id") if isinstance(away, dict) else match.get("away_team_id")
+        if not league_id or not home_id or not away_id:
+            skipped += 1
+            continue
+        home_profile = profiles.get((str(league_id), str(home_id)))
+        away_profile = profiles.get((str(league_id), str(away_id)))
+        if not home_profile or not away_profile:
+            skipped += 1
+            continue
+        home_team, home_recent = home_profile
+        away_team, away_recent = away_profile
+        hm = _best_team_metrics(home_recent, market, window, "home")
+        am = _best_team_metrics(away_recent, market, window, "away")
+        if not hm or not am or hm.get(metric) is None or am.get(metric) is None:
+            skipped += 1
+            continue
+
+        if metric == "scored_rate":
+            home_signal = round((hm["scored_rate"] + am["conceded_rate"]) / 2, 1) if am.get("conceded_rate") is not None else None
+            away_signal = round((am["scored_rate"] + hm["conceded_rate"]) / 2, 1) if hm.get("conceded_rate") is not None else None
+        elif metric == "conceded_rate":
+            home_signal = round((hm["conceded_rate"] + am["scored_rate"]) / 2, 1) if am.get("scored_rate") is not None else None
+            away_signal = round((am["conceded_rate"] + hm["scored_rate"]) / 2, 1) if hm.get("scored_rate") is not None else None
+        else:
+            home_signal = away_signal = None
+
+        if metric == "involvement_rate":
+            index = round((hm[metric] + am[metric]) / 2, 1)
+            dominant = "Les deux équipes"
+        else:
+            available_signals = [value for value in (home_signal, away_signal) if value is not None]
+            if not available_signals:
+                skipped += 1
+                continue
+            index = max(available_signals)
+            dominant = "Équipe à domicile" if home_signal is not None and home_signal >= (away_signal or -1) else "Équipe à l'extérieur"
+
+        date_value = match.get("date") or match.get("time_utc")
+        candidates.append({
+            "match_id": str(match.get("id") or ""),
+            "date": date_value,
+            "kickoff_time_utc": match.get("time_utc"),
+            "league": league.get("name") if isinstance(league, dict) else None,
+            "country": league.get("country") if isinstance(league, dict) else None,
+            "home_team": home.get("name") if isinstance(home, dict) else match.get("home_team_name"),
+            "away_team": away.get("name") if isinstance(away, dict) else match.get("away_team_name"),
+            "market": market,
+            "window": window,
+            "metric": metric,
+            "concordance_index": index,
+            "unit": "descriptive_index_not_probability",
+            "dominant_signal": dominant,
+            "home_signal": home_signal,
+            "away_signal": away_signal,
+            "home_team_rate": hm.get(metric),
+            "away_team_rate": am.get(metric),
+            "home_sample": hm.get("sample_matches"),
+            "away_sample": am.get("sample_matches"),
+            "home_coverage": hm.get("coverage_percent"),
+            "away_coverage": am.get("coverage_percent"),
+            "home_basis": hm.get("scope"),
+            "away_basis": am.get("scope"),
+        })
+    candidates.sort(key=lambda row: (-row["concordance_index"], str(row.get("date") or "")))
+    return {
+        "status": "ok",
+        "market": market,
+        "window": window,
+        "metric": metric,
+        "fixtures_checked": len(matches),
+        "candidates_count": len(candidates),
+        "fixtures_without_eligible_team_profiles": skipped,
+        "notice": "Indice de concordance descriptif construit à partir des récurrences récentes domicile/extérieur. Ce n'est ni une probabilité ni une sélection de pari et il ne modifie aucun scanner.",
+        "fixtures": candidates,
     }
