@@ -61,9 +61,33 @@ class GlobalRecurrenceTests(unittest.TestCase):
         result = build_global_recurrence(self._cache(recent))
         team = result["teams"][0]
         self.assertEqual(team["first_half"]["10"]["scored_rate"], 80.0)
+        self.assertTrue(team["first_half"]["10"]["qualified_rates"]["scored_rate"])
+        self.assertFalse(team["late_goal"]["10"]["qualified_rates"]["scored_rate"])
+        self.assertEqual(result["minimum_team_recurrence_rate"], 75.0)
+        self.assertEqual(result["recurrence_levels"], {"10": "recent", "20": "confirmed"})
         self.assertEqual(team["first_half"]["10"]["involvement_rate"], 90.0)
         self.assertEqual(team["late_goal"]["10"]["scored_rate"], 70.0)
         self.assertTrue(team["first_half"]["10"]["eligible"])
+
+
+    def test_exactly_75_percent_meets_team_recurrence_threshold(self):
+        recent = []
+        for index in range(10):
+            valid = index < 8
+            recent.append({
+                "date": f"2026-12-{17-index:02d}", "venue": "home",
+                "event_available": valid,
+                "first_half_scored": index < 6 if valid else None,
+                "first_half_conceded": False if valid else None,
+                "first_half_involvement": index < 6 if valid else None,
+                "late_goal_scored": False if valid else None,
+                "late_goal_conceded": False if valid else None,
+                "late_goal_involvement": False if valid else None,
+            })
+        result = build_global_recurrence(self._cache(recent))
+        metrics = result["teams"][0]["first_half"]["10"]
+        self.assertEqual(metrics["scored_rate"], 75.0)
+        self.assertTrue(metrics["qualified_rates"]["scored_rate"])
 
     def test_missing_event_history_is_not_counted_as_zero(self):
         recent = [
