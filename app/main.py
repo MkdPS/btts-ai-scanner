@@ -85,7 +85,7 @@ async def api_status():
         "service": "Global Football Scanner",
         "status": "online",
         "scanners": ["BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"],
-        "independent_modules": ["Global Team Recurrence"],
+        "independent_modules": ["Global Team Recurrence", "Global Recurrence Outcome Tracking"],
         "results_endpoint": "/api/scan/results",
     }
 
