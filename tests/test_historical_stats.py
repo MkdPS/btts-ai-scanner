@@ -70,6 +70,20 @@ class NormalizerTests(unittest.TestCase):
         self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
         self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
 
+    def test_exact_goal_count_with_wrong_team_split_is_excluded(self):
+        matches = [{
+            "id": "wrong-team-split", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }]
+        events = {"wrong-team-split": [{
+            "event_type": "goal", "minute": 82, "team_id": "away",
+        }]}
+        result = build_team_history(matches, events)
+        self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertIsNone(result["teams"]["away"]["late_goal"]["scored_rate"])
+
     def test_event_history_with_goal_count_mismatch_is_excluded(self):
         matches = [{
             "id": "bad-events", "date": "2026-01-01",
@@ -277,6 +291,8 @@ class OwnGoalAttributionTests(unittest.TestCase):
         result = build_team_history([self._match()], events)
         self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
         self.assertIsNone(result["teams"]["away"]["late_goal"]["scored_rate"])
+        self.assertIsNone(result["teams"]["home"]["first_half"]["scored_rate"])
+        self.assertIsNone(result["teams"]["away"]["first_half"]["scored_rate"])
         self.assertTrue(result["teams"]["home"]["recent_matches"][0]["late_goal_involvement"])
 
     def test_stale_duplicate_goal_rows_reconcile_by_pre_event_score(self):
