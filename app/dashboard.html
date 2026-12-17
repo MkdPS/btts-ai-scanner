@@ -191,6 +191,12 @@ main{max-width:1460px;padding-top:34px}
 .navcaption span:first-child{color:#70e7c0;font-weight:900;letter-spacing:.16em}
 .navcaption span:last-child{text-align:right}
 @media(max-width:760px){.guidebar{grid-template-columns:1fr;gap:7px}.guideitem{padding:11px 13px}.navcaption{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* Match cards: make the score easier to scan without overstating its meaning. */
+.score small{display:inline-block;margin-left:3px;color:#a8bdd2;font-size:9px;font-weight:750;letter-spacing:.015em}
+.scoremeter{width:min(230px,48vw);height:5px;margin-top:8px;overflow:hidden;border-radius:99px;background:rgba(125,151,179,.2)}
+.scoremeter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#238a69,#55e6b5);box-shadow:0 0 12px rgba(66,224,173,.22)}
+@media(max-width:420px){.scoremeter{width:min(250px,72vw)}}
 </style>
 </head>
 <body>
@@ -733,7 +739,18 @@ function render(){
    const card=node("article","match");
    const top=node("div","matchtop");top.appendChild(node("span","league",item.league||"Championnat non précisé"));top.appendChild(node("span","pill "+cls,labels[name]));card.appendChild(top);
    const teams=node("div","teams");teams.appendChild(node("span","",item.home_team||"Équipe domicile"));teams.appendChild(node("span","vs","VS"));teams.appendChild(node("span","",item.away_team||"Équipe extérieure"));card.appendChild(teams);
-   const bottom=node("div","bottom"),left=node("div"),score=node("div","score");score.appendChild(document.createTextNode(value+" "));score.appendChild(node("small","",name==="BTTS"?"probabilité estimée":"note /100"));left.appendChild(score);left.appendChild(node("div","detail",extra));bottom.appendChild(left);bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status)));card.appendChild(bottom);
+   const bottom=node("div","bottom"),left=node("div"),score=node("div","score");
+   score.appendChild(document.createTextNode(value+" "));
+   score.appendChild(node("small","",name==="BTTS"?"estimation non calibrée":"note /100"));
+   left.appendChild(score);
+   left.appendChild(node("div","detail",extra));
+   const meter=node("div","scoremeter"),meterFill=node("span");
+   const numericScore=Number(result.score);
+   meterFill.style.width=(Number.isFinite(numericScore)?Math.max(0,Math.min(100,numericScore)):0)+"%";
+   meter.appendChild(meterFill);left.appendChild(meter);
+   bottom.appendChild(left);
+   bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status)));
+   card.appendChild(bottom);
    const hs=item.history_sample||{};card.appendChild(node("div","sample","Échantillon historique : "+(hs.home_team_matches??"—")+" matchs "+(item.home_team||"domicile")+" · "+(hs.away_team_matches??"—")+" matchs "+(item.away_team||"extérieur")+" · "+(hs.home_venue_matches??"—")+" domicile / "+(hs.away_venue_matches??"—")+" extérieur"));
    const breakdown=result.breakdown;
    if(breakdown){
