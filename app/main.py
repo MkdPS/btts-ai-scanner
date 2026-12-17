@@ -7,7 +7,7 @@ import json
 import os
 import secrets
 
-from fastapi import Header
+from fastapi import Header, Query
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -654,7 +654,7 @@ async def global_team_recurrence():
 @app.get("/api/recurrence/fixtures")
 async def global_recurrence_fixtures(
     market: Literal["first_half", "late_goal"] = "first_half",
-    window: int = Field(default=10, ge=10, le=20, multiple_of=10),
+    window: int = Query(default=10, ge=10, le=20, multiple_of=10),
     metric: Literal["scored_rate", "conceded_rate", "involvement_rate"] = "scored_rate",
 ):
     """Cross-reference upcoming fixtures with verified recent team recurrence."""
