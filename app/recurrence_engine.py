@@ -27,6 +27,9 @@ def _is_league_competition(league: dict) -> bool:
         value = league.get(key)
         if isinstance(value, bool) and value:
             return False
+    country = str(league.get("country") or "").strip().lower()
+    if country in {"international", "world", "international competitions"}:
+        return False
     value = league.get("is_league")
     if isinstance(value, bool):
         return value
@@ -38,9 +41,6 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return True
-    country = str(league.get("country") or "").strip().lower()
-    if country in {"international", "world", "international competitions"}:
-        return False
     name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
     if any(marker in name for marker in CUP_NAME_MARKERS):
         return False
