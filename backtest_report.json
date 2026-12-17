@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T14:39:06.731830+00:00",
+  "generated_at": "2026-12-17T14:52:41.702177+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -19,16 +19,16 @@
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5512,
-      "selected": 5,
-      "won": 4,
-      "lost": 1,
-      "success_rate": 80.0,
+      "evaluated": 5091,
+      "selected": 3,
+      "won": 3,
+      "lost": 0,
+      "success_rate": 100.0,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     },
     "Late Goal": {
-      "evaluated": 5522,
+      "evaluated": 5101,
       "selected": 0,
       "won": 0,
       "lost": 0,
@@ -117,10 +117,10 @@
     },
     "First Half Goal": {
       "75": {
-        "selected": 5,
-        "won": 4,
-        "lost": 1,
-        "success_rate": 80.0,
+        "selected": 3,
+        "won": 3,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false
       },
       "80": {
@@ -179,10 +179,10 @@
   "weight_sensitivity": {
     "First Half Goal": {
       "baseline_30_25_20_15_10": {
-        "selected": 5,
-        "won": 4,
-        "lost": 1,
-        "success_rate": 80.0,
+        "selected": 3,
+        "won": 3,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 30,
@@ -193,10 +193,10 @@
         }
       },
       "frequency_35_25_20_10_10": {
-        "selected": 3,
+        "selected": 2,
         "won": 2,
-        "lost": 1,
-        "success_rate": 66.67,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 35,
@@ -207,10 +207,10 @@
         }
       },
       "conceded_30_30_20_10_10": {
-        "selected": 3,
+        "selected": 2,
         "won": 2,
-        "lost": 1,
-        "success_rate": 66.67,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 30,
@@ -221,10 +221,10 @@
         }
       },
       "form_25_25_20_20_10": {
-        "selected": 6,
-        "won": 5,
-        "lost": 1,
-        "success_rate": 83.33,
+        "selected": 4,
+        "won": 4,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -235,10 +235,10 @@
         }
       },
       "venue_25_25_25_15_10": {
-        "selected": 5,
-        "won": 4,
-        "lost": 1,
-        "success_rate": 80.0,
+        "selected": 3,
+        "won": 3,
+        "lost": 0,
+        "success_rate": 100.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -328,8 +328,8 @@
     "BTTS_insufficient_team_or_venue_sample": 5480,
     "First Half Goal_insufficient_event_sample": 5480,
     "Late Goal_insufficient_event_sample": 5480,
-    "First Half Goal_missing_rates": 11,
-    "Late Goal_missing_rates": 1
+    "First Half Goal_missing_rates": 432,
+    "Late Goal_missing_rates": 422
   },
   "predictions": [
     {
@@ -1703,16 +1703,6 @@
       "kickoff": "2026-11-21"
     },
     {
-      "match_id": "m_3FSvhT",
-      "league": "Super League",
-      "home_team": "Young Boys",
-      "away_team": "Thun",
-      "scanner": "First Half Goal",
-      "score": 75.75,
-      "outcome": "lost",
-      "kickoff": "2026-11-21"
-    },
-    {
       "match_id": "m_0Y4X3m",
       "league": "Super League",
       "home_team": "FC Vaduz",
@@ -2071,16 +2061,6 @@
       "score": 79.64,
       "outcome": "won",
       "kickoff": "2026-11-08"
-    },
-    {
-      "match_id": "m_2iUNB9",
-      "league": "Eredivisie",
-      "home_team": "NEC Nijmegen",
-      "away_team": "PSV Eindhoven",
-      "scanner": "First Half Goal",
-      "score": 75.06,
-      "outcome": "won",
-      "kickoff": "2026-11-21"
     },
     {
       "match_id": "m_42n8w2",
