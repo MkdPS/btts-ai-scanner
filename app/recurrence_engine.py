@@ -10,6 +10,42 @@ from typing import Any
 WINDOW_MIN_COVERAGE = {10: 8, 20: 15}
 VENUE_MIN_COVERAGE = {10: 4, 20: 5}
 
+CUP_NAME_MARKERS = (
+    " cup", "cup ", "copa", "coupe", "pokal", "beker", "coppa",
+    "trophy", "shield", "supercopa", "super cup", "knockout",
+)
+
+def _is_league_competition(league: dict) -> bool:
+    """Keep domestic league competitions; exclude cups and international tournaments.
+
+    Prefer explicit provider metadata when present. Older caches only carry
+    country/name, so use conservative, transparent fallbacks for those records.
+    """
+    if not isinstance(league, dict):
+        return False
+    for key in ("is_cup", "cup"):
+        value = league.get(key)
+        if isinstance(value, bool) and value:
+            return False
+    value = league.get("is_league")
+    if isinstance(value, bool):
+        return value
+    for key in ("competition_type", "type", "format", "kind", "category"):
+        value = league.get(key)
+        if isinstance(value, str) and value.strip():
+            normalized = value.strip().lower().replace("-", "_").replace(" ", "_")
+            if any(token in normalized for token in ("cup", "knockout", "tournament")):
+                return False
+            if normalized in {"league", "domestic_league", "national_league", "division"}:
+                return True
+    country = str(league.get("country") or "").strip().lower()
+    if country in {"international", "world", "international competitions"}:
+        return False
+    name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
+    if any(marker in name for marker in CUP_NAME_MARKERS):
+        return False
+    return True
+
 
 def _rate(values: list[bool | None]) -> float | None:
     valid = [value for value in values if isinstance(value, bool)]
@@ -47,7 +83,7 @@ def _team_profiles(cache: dict[str, Any]) -> dict[tuple[str, str], tuple[dict, l
     if not isinstance(leagues, dict):
         return profiles
     for league_id, league in leagues.items():
-        if not isinstance(league, dict):
+        if not isinstance(league, dict) or not _is_league_competition(league):
             continue
         teams = league.get("teams") or {}
         if not isinstance(teams, dict):
@@ -94,8 +130,12 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
     teams_out = []
     eligible_profiles = 0
     teams_missing_recent = 0
+    excluded_competitions = 0
     for league_id, league in leagues.items():
         if not isinstance(league, dict):
+            continue
+        if not _is_league_competition(league):
+            excluded_competitions += 1
             continue
         teams = league.get("teams") or {}
         if not isinstance(teams, dict):
@@ -147,7 +187,9 @@ def build_global_recurrence(cache: dict[str, Any]) -> dict:
         "teams_count": len(teams_out),
         "eligible_profiles": eligible_profiles,
         "teams_missing_recent_history": teams_missing_recent,
-        "notice": "Classement descriptif, indépendant des scores et coefficients des trois scanners. Les matchs sans événements vérifiés ne sont pas comptés comme des 0%.",
+        "excluded_cup_or_international_competitions": excluded_competitions,
+        "scope": "domestic_league_competitions_only",
+        "notice": "Récurrences calculées uniquement sur les matchs des championnats. Coupes et compétitions internationales exclues. Les matchs sans événements vérifiés ne sont pas comptés comme des 0%.",
         "teams": teams_out,
     }
 
