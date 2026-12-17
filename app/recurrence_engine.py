@@ -117,6 +117,11 @@ def _window_metrics(recent: list[dict], market: str, window: int, venue: str | N
         "scored_rate": _rate(scored),
         "conceded_rate": _rate(conceded),
         "involvement_rate": _rate(involvement),
+        "qualified_rates": {
+            "scored_rate": _rate(scored) is not None and _rate(scored) >= MIN_TEAM_RECURRENCE_RATE,
+            "conceded_rate": _rate(conceded) is not None and _rate(conceded) >= MIN_TEAM_RECURRENCE_RATE,
+            "involvement_rate": _rate(involvement) is not None and _rate(involvement) >= MIN_TEAM_RECURRENCE_RATE,
+        },
         "window_matches": len(rows),
         "sample_matches": covered,
         "coverage_percent": round(covered * 100.0 / len(rows), 1) if rows else 0.0,
