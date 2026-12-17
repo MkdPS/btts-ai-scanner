@@ -60,3 +60,14 @@ Pour le scanner BTTS, une rencontre n'est pas évaluée si l'une des deux équip
 4. Garder la source, la date de collecte, la couverture et les erreurs traçables.
 5. Une source secondaire ne modifie pas un score ni une sélection tant que son rapprochement avec le match exact n'est pas fiable.
 6. Les données live doivent provenir d'un flux live réel; un CSV quotidien ne peut pas remplacer le suivi en direct.
+
+
+## Module indépendant — récurrences des équipes
+
+Le module `/api/recurrence/teams` classe séparément les tendances de chaque équipe en première mi-temps (0–45') et en fin de match (75'+), sur ses 10 et 20 derniers matchs. Il distingue les buts marqués par l'équipe, les buts encaissés et les matchs avec au moins un but dans la période.
+
+- Les taux récents sont calculés uniquement sur les matchs dont la liste d'événements a été vérifiée.
+- Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés; fenêtre de 20 matchs : au moins 15.
+- Les matchs sans historique d'événements sont signalés dans la couverture et ne sont jamais transformés en 0%.
+- Le module est descriptif et n'influence ni les scores, ni les seuils, ni les coefficients BTTS / First Half Goal / Late Goal.
+- Les 20 derniers résultats événementiels par équipe sont conservés dans le cache reconstruit par `scripts/sync_history.py`.
