@@ -14,7 +14,10 @@ from pathlib import Path
 
 from app.engine import btts_probability
 from app.first_half_engine import FirstHalfTeamStats, calculate_first_half_score
-from app.historical_stats import btts_inputs, build_team_history, first_half_inputs, late_goal_inputs
+from app.historical_stats import (
+    btts_inputs, build_team_history, event_list_matches_score,
+    first_half_inputs, late_goal_inputs,
+)
 from app.late_goal_engine import TeamStats, calculate_late_goal_score
 
 ARCHIVE = Path("data/matches_archive.json")
@@ -43,13 +46,16 @@ def load_json(path, default):
         return default
 
 
-def goal_flags(events):
+def goal_flags(events, score_home=None, score_away=None):
     if not isinstance(events, list):
         return None
+    if score_home is not None and score_away is not None:
+        if not event_list_matches_score(events, score_home, score_away):
+            return None
     first_half = False
     late = False
     for event in events:
-        if not isinstance(event, dict) or event.get("event_type") != "goal":
+        if not isinstance(event, dict) or str(event.get("event_type") or event.get("type") or "").strip().lower() != "goal":
             continue
         try:
             raw_minute = str(event.get("minute")).strip()
@@ -116,7 +122,10 @@ def btts_calibration(rows):
 def event_sample_counts(matches, events_by_match, team_id):
     total = home = away = 0
     for match in matches:
-        if str(match.get("match_id")) not in events_by_match:
+        match_id = str(match.get("match_id"))
+        if match_id not in events_by_match or not event_list_matches_score(
+            events_by_match[match_id], match.get("score_home"), match.get("score_away")
+        ):
             continue
         if str(match.get("home_team_id")) == str(team_id):
             total += 1
@@ -205,9 +214,11 @@ def main():
                         skipped["BTTS_insufficient_team_or_venue_sample"] += 1
 
                     target_events = events.get(target_id)
-                    flags = goal_flags(target_events)
+                    flags = goal_flags(
+                        target_events, target.get("score_home"), target.get("score_away")
+                    )
                     if flags is None:
-                        skipped["event_history_missing_for_target"] += 1
+                        skipped["event_history_missing_or_inconsistent_for_target"] += 1
                     else:
                         for scanner, input_builder, min_key in (
                             ("First Half Goal", first_half_inputs, "first_half"),
