@@ -1,7 +1,7 @@
 import unittest
 
 from app.data_normalizer import normalize_stats, normalize_advanced, normalize_events
-from app.historical_stats import build_team_history, btts_inputs, first_half_inputs, late_goal_inputs
+from app.historical_stats import build_team_history, btts_inputs, first_half_inputs, late_goal_inputs, reconcile_goal_events
 
 
 
@@ -198,13 +198,13 @@ class OwnGoalAttributionTests(unittest.TestCase):
             "score_away": 0,
         }
 
-    def test_own_goal_is_credited_to_the_team_shown_by_running_score(self):
+    def test_team_id_is_credited_side_even_for_own_goal(self):
         events = {
             "own-goal": [{
                 "event_type": "Goal",
                 "minute": 82,
-                "team_id": "away",
-                "score_home": 1,
+                "team_id": "home",
+                "score_home": 0,
                 "score_away": 0,
                 "is_own_goal": True,
             }]
@@ -214,12 +214,11 @@ class OwnGoalAttributionTests(unittest.TestCase):
         self.assertEqual(result["teams"]["away"]["late_goal"]["conceded_rate"], 100.0)
         self.assertEqual(result["teams"]["away"]["late_goal"]["scored_rate"], 0.0)
 
-    def test_own_goal_without_score_context_is_not_misattributed(self):
+    def test_own_goal_without_credited_team_id_is_not_misattributed(self):
         events = {
             "own-goal": [{
                 "event_type": "Goal",
                 "minute": 82,
-                "team_id": "away",
                 "is_own_goal": True,
             }]
         }
@@ -227,6 +226,38 @@ class OwnGoalAttributionTests(unittest.TestCase):
         self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
         self.assertIsNone(result["teams"]["away"]["late_goal"]["scored_rate"])
         self.assertTrue(result["teams"]["home"]["recent_matches"][0]["late_goal_involvement"])
+
+    def test_stale_duplicate_goal_rows_reconcile_by_pre_event_score(self):
+        events = [
+            {"event_type": "goal", "minute": 6, "team_id": "away", "score_home": 0, "score_away": 0},
+            {"event_type": "goal", "minute": 24, "team_id": "away", "score_home": 0, "score_away": 1},
+            {"event_type": "goal", "minute": 34, "team_id": "away", "score_home": 0, "score_away": 2},
+            {"event_type": "goal", "minute": 46, "team_id": "home", "score_home": 0, "score_away": 3},
+            {"event_type": "goal", "minute": 47, "team_id": "home", "score_home": 0, "score_away": 3},
+            {"event_type": "goal", "minute": 54, "team_id": "home", "score_home": 1, "score_away": 3},
+            {"event_type": "goal", "minute": 77, "team_id": "home", "score_home": 2, "score_away": 3},
+            {"event_type": "goal", "minute": 87, "team_id": "home", "score_home": 3, "score_away": 3},
+            {"event_type": "goal", "minute": 88, "team_id": "home", "score_home": 3, "score_away": 3},
+        ]
+        reconciled = reconcile_goal_events(events, 4, 3, "home", "away")
+        self.assertIsNotNone(reconciled)
+        self.assertEqual(len(reconciled), 7)
+        match = {
+            "id": "duplicate-goal-rows", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 4, "score_away": 3,
+        }
+        result = build_team_history([match], {"duplicate-goal-rows": events})
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 1)
+        self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 0)
+        self.assertEqual(result["teams"]["home"]["late_goal"]["scored_rate"], 100.0)
+        self.assertEqual(result["teams"]["away"]["late_goal"]["conceded_rate"], 100.0)
+
+    def test_running_score_gap_is_not_repaired_by_guessing(self):
+        events = [
+            {"event_type": "goal", "minute": 20, "team_id": "away", "score_home": 0, "score_away": 1},
+        ]
+        self.assertIsNone(reconcile_goal_events(events, 0, 1, "home", "away"))
 
 
 class LastFiveEventCoverageTests(unittest.TestCase):
