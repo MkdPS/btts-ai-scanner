@@ -30,8 +30,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: global-football-scan
-  cancel-in-progress: true
+  # Scan and backtest both publish to scanner-results; share one lock.
+  group: scanner-results-publisher
+  cancel-in-progress: false
 
 jobs:
   scan:
