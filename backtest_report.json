@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T14:56:44.541446+00:00",
+  "generated_at": "2026-12-17T15:16:23.070535+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -26,15 +26,13 @@
       "success_rate": 100.0,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
-    },
+    }
+  },
+  "strategy_availability": {
     "Late Goal": {
-      "evaluated": 4955,
-      "selected": 0,
-      "won": 0,
-      "lost": 0,
-      "success_rate": null,
-      "roi_percent": null,
-      "roi_status": "not_available_historical_odds_missing"
+      "status": "not_evaluable_without_live_snapshots",
+      "prediction_type": "live_75_plus",
+      "reason": "Late Goal is a live-only strategy from minute 75. The historical archive has match events but no timestamped live prediction snapshots, so pre-match reconstruction would test a different strategy and is deliberately excluded."
     }
   },
   "btts_calibration": {
@@ -144,36 +142,6 @@
         "success_rate": null,
         "minimum_sample_met": false
       }
-    },
-    "Late Goal": {
-      "75": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false
-      },
-      "80": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false
-      },
-      "85": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false
-      },
-      "90": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false
-      }
     }
   },
   "weight_sensitivity": {
@@ -248,78 +216,6 @@
           "dynamics": 10
         }
       }
-    },
-    "Late Goal": {
-      "baseline_30_25_20_15_10": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false,
-        "weights_percent": {
-          "frequency": 30,
-          "conceded": 25,
-          "home_away": 20,
-          "form": 15,
-          "dynamics": 10
-        }
-      },
-      "frequency_35_25_20_10_10": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false,
-        "weights_percent": {
-          "frequency": 35,
-          "conceded": 25,
-          "home_away": 20,
-          "form": 10,
-          "dynamics": 10
-        }
-      },
-      "conceded_30_30_20_10_10": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false,
-        "weights_percent": {
-          "frequency": 30,
-          "conceded": 30,
-          "home_away": 20,
-          "form": 10,
-          "dynamics": 10
-        }
-      },
-      "form_25_25_20_20_10": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false,
-        "weights_percent": {
-          "frequency": 25,
-          "conceded": 25,
-          "home_away": 20,
-          "form": 20,
-          "dynamics": 10
-        }
-      },
-      "venue_25_25_25_15_10": {
-        "selected": 0,
-        "won": 0,
-        "lost": 0,
-        "success_rate": null,
-        "minimum_sample_met": false,
-        "weights_percent": {
-          "frequency": 25,
-          "conceded": 25,
-          "home_away": 25,
-          "form": 15,
-          "dynamics": 10
-        }
-      }
     }
   },
   "skipped_reasons": {
@@ -327,10 +223,8 @@
     "team_history_missing": 58,
     "BTTS_insufficient_team_or_venue_sample": 5052,
     "First Half Goal_insufficient_event_sample": 5093,
-    "Late Goal_insufficient_event_sample": 5093,
     "event_history_missing_or_inconsistent_for_target": 116,
-    "First Half Goal_missing_rates": 344,
-    "Late Goal_missing_rates": 338
+    "First Half Goal_missing_rates": 344
   },
   "predictions": [
     {
@@ -2636,7 +2530,7 @@
   ],
   "limitations": [
     "This is a historical reconstruction, not a guarantee of future performance.",
-    "Live Late Goal is excluded because historical live snapshots are not archived.",
+    "Late Goal is live-only from minute 75 and is not backtested without timestamped live prediction snapshots; no pre-match proxy is substituted.",
     "ROI is unavailable because historical market odds are not present in the archive.",
     "Only markets with a score of at least 75 are counted as selections."
   ]
