@@ -188,6 +188,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         event_available = evs is not None
         home["_recent"].append({
             "date": _date_key(match),
+            "venue": "home",
             "event_available": event_available,
             "first_half_scored": first_home,
             "first_half_conceded": first_away,
@@ -198,6 +199,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         })
         away["_recent"].append({
             "date": _date_key(match),
+            "venue": "away",
             "event_available": event_available,
             "first_half_scored": first_away,
             "first_half_conceded": first_home,
