@@ -142,7 +142,7 @@ def reconcile_goal_events(
         # Matching only the total goal count can silently assign a home goal
         # to the away team and corrupt scored/conceded recurrence rates.
         credited_ids = [_team_id(event.get("team_id")) for event in goals]
-        if all(team_id in {home_id, away_id} for team_id in credited_ids):
+        if home_id and away_id and all(team_id in {home_id, away_id} for team_id in credited_ids):
             if credited_ids.count(home_id) != final_home or credited_ids.count(away_id) != final_away:
                 return None
         return goals
