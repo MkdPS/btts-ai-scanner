@@ -116,6 +116,16 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(result["selections_count"], 1)
         self.assertEqual(result["selections"][0]["scanners"]["BTTS"]["score"], 80.0)
+        self.assertEqual(
+            result["selections"][0]["model_inputs"],
+            {
+                "home_scored_per_match": 1.8,
+                "home_conceded_per_match": 1.0,
+                "away_scored_per_match": 1.4,
+                "away_conceded_per_match": 1.2,
+                "league_average_goals_per_team_match": 1.35,
+            },
+        )
         probability.assert_called_once_with(
             attack_home=1.8,
             defence_home=1.0,
