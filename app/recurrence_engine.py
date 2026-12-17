@@ -19,6 +19,7 @@ INTERNATIONAL_COMPETITION_MARKERS = (
     "libertadores", "sudamericana", "copa america", "world cup",
     "club world cup", "nations league", "asian cup", "africa cup",
     "afcon", "gold cup", "uefa euro", "continental",
+    "olympic", "international friendly", "world qualifier",
 )
 INTERNATIONAL_COUNTRY_MARKERS = {
     "international", "world", "international competitions",
@@ -61,9 +62,12 @@ def _is_league_competition(league: dict) -> bool:
                 return False
             if normalized in {"league", "domestic_league", "national_league", "division"}:
                 return bool(country)
-    # Legacy PitchAPI records usually provide a country and competition name.
-    # Do not silently include records with no evidence of a domestic league.
-    return bool(country)
+    # PitchAPI's current /leagues catalogue may omit country and type fields
+    # even for its domestic league entries. Once explicit cup/international
+    # markers and contradictory provider metadata have been rejected above,
+    # retain a named catalogue entry rather than silently dropping every
+    # team profile. Unknown, unnamed competitions remain excluded.
+    return bool(name.strip())
 
 
 def _rate(values: list[bool | None]) -> float | None:
