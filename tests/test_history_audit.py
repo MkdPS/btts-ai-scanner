@@ -89,6 +89,26 @@ class HistoricalCacheAuditTests(unittest.TestCase):
         self.assertTrue(any("event_matches_expected" in error for error in result["errors"]))
         self.assertTrue(any("matches" in error for error in result["errors"]))
 
+    def test_recent_match_event_flags_and_venue_are_validated(self):
+        cache = self._cache()
+        row = cache["leagues"]["league-1"]["teams"]["team-1"]["recent_matches"][0]
+        row["venue"] = "neutral"
+        row["event_available"] = "yes"
+        row["first_half_involvement"] = True
+        result = audit_history_cache(cache)
+        self.assertEqual(result["status"], "invalid")
+        self.assertTrue(any("lieu du match" in error for error in result["errors"]))
+        self.assertTrue(any("event_available" in error for error in result["errors"]))
+        self.assertTrue(any("sans événement vérifié" in error for error in result["errors"]))
+
+    def test_recent_match_verified_events_require_involvement_flags(self):
+        cache = self._cache()
+        row = cache["leagues"]["league-1"]["teams"]["team-1"]["recent_matches"][0]
+        row["first_half_involvement"] = None
+        result = audit_history_cache(cache)
+        self.assertEqual(result["status"], "invalid")
+        self.assertTrue(any("indicateur first_half_involvement absent" in error for error in result["errors"]))
+
     def test_inconsistent_venue_totals_and_rates_fail_audit(self):
         cache = self._cache()
         team = cache["leagues"]["league-1"]["teams"]["team-1"]
