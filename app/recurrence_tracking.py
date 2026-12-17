@@ -10,7 +10,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
-from .historical_stats import _goal_events, _minute, reconcile_goal_events
+from .historical_stats import _credited_goal_team_ids, _goal_events, _minute, reconcile_goal_events
 
 SCHEMA_VERSION = 1
 TERMINAL_STATUSES = {"played", "finished", "full_time", "fulltime", "ft", "completed", "ended", "after_extra_time", "after_penalties", "penalties"}
@@ -109,18 +109,45 @@ def settle_detections(database: dict, match_archive: dict, events_by_match: dict
             continue
         boundary = 45 if market == "first_half" else 75
         goals = _goal_events(verified)
+        if any(_minute(event) is None for event in goals):
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "At least one goal event has no verifiable minute."
+            continue
         qualifying = [
             event for event in goals
-            if _minute(event) is not None
-            and (_minute(event) <= boundary if market == "first_half" else _minute(event) >= boundary)
+            if (_minute(event) <= boundary if market == "first_half" else _minute(event) >= boundary)
         ]
-        success = bool(qualifying)
+        metric = row.get("metric")
+        dominant = row.get("dominant_signal")
+        if metric == "involvement_rate":
+            success = bool(qualifying)
+            outcome_description = "At least one verified goal in the target period."
+        elif metric in {"scored_rate", "conceded_rate"}:
+            if dominant not in {"Équipe à domicile", "Équipe à l'extérieur"}:
+                row["status"] = "awaiting_verification"
+                row["result_reason"] = "Dominant team signal is unavailable."
+                continue
+            if metric == "scored_rate":
+                expected_team = home_id if dominant == "Équipe à domicile" else away_id
+            else:
+                expected_team = away_id if dominant == "Équipe à domicile" else home_id
+            attributed = _credited_goal_team_ids(qualifying, home_id, away_id)
+            if any(team_id is None for _event, team_id in attributed):
+                row["status"] = "awaiting_verification"
+                row["result_reason"] = "A goal in the target period cannot be attributed to a team."
+                continue
+            success = any(team_id == expected_team for _event, team_id in attributed)
+            outcome_description = "The team indicated by the dominant signal scored in the target period."
+        else:
+            row["status"] = "awaiting_verification"
+            row["result_reason"] = "Unknown recurrence metric."
+            continue
         row.update({
             "status": "won" if success else "lost",
             "outcome": "yes" if success else "no",
             "settled_at": timestamp,
             "result_score": f"{home_score}-{away_score}",
-            "result_reason": "Verified goal event found in target period." if success else "No verified goal event in target period.",
+            "result_reason": outcome_description if success else "The detected recurrence did not occur for the indicated team/period.",
             "verified_goal_events": len(goals),
         })
     result["generated_at"] = timestamp
