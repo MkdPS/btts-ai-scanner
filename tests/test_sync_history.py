@@ -25,6 +25,22 @@ class GoalEventCacheQualityTests(unittest.TestCase):
         self.assertEqual(events[0]["event_type"], "goal")
         self.assertTrue(event_list_matches_score(events, 1, 0))
 
+
+    def test_goal_event_preserves_optional_provider_adjudication_metadata(self):
+        events = extract_goal_events({
+            "data": {
+                "events": [{
+                    "event_type": "goal", "minute": 74, "team_id": "home",
+                    "detail": "Goal disallowed", "is_disallowed": True,
+                    "status": "cancelled", "id": "provider-event-1",
+                }]
+            }
+        })
+        self.assertEqual(events[0]["detail"], "Goal disallowed")
+        self.assertTrue(events[0]["is_disallowed"])
+        self.assertEqual(events[0]["status"], "cancelled")
+        self.assertEqual(events[0]["provider_event_id"], "provider-event-1")
+
     def test_valid_empty_event_list_is_preserved(self):
         self.assertEqual(extract_goal_events({"data": {"events": []}}), [])
 
