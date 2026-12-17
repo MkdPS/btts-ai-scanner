@@ -193,9 +193,11 @@ def _load_database(path: str) -> dict:
         if not isinstance(data, dict):
             raise ValueError("Performance database must be a JSON object")
     except (FileNotFoundError, json.JSONDecodeError):
-        data = {"version": 1, "updated_at": None, "selections": []}
+        data = {"version": 1, "updated_at": None, "selections": [], "evaluations": []}
     if not isinstance(data.get("selections"), list):
         data["selections"] = []
+    if not isinstance(data.get("evaluations"), list):
+        data["evaluations"] = []
     return data
 
 
@@ -271,6 +273,151 @@ def _append_new_selections(scan: dict, records: list, audit_log: list | None = N
                     "score": result.get("score"),
                     "unit": result.get("unit"),
                 })
+
+
+
+def _evaluation_identity(match_id: Any, scanner: str, result: dict) -> tuple:
+    prediction_type = result.get("prediction_type")
+    minute = result.get("minute") if prediction_type == "live_75_plus" else None
+    return (str(match_id), scanner, prediction_type or "default", minute)
+
+
+def _append_new_evaluations(scan: dict, evaluations: list, audit_log: list | None = None) -> None:
+    """Persist every scored market, including below-threshold decisions, once."""
+    known = {
+        _evaluation_identity(row.get("match_id"), row.get("scanner"), row)
+        for row in evaluations
+        if isinstance(row, dict) and row.get("match_id") and row.get("scanner")
+    }
+    for item in scan.get("all_matches", []):
+        if not isinstance(item, dict) or not item.get("match_id"):
+            continue
+        for scanner, result in (item.get("scanners") or {}).items():
+            if not isinstance(result, dict):
+                continue
+            key = _evaluation_identity(item["match_id"], scanner, result)
+            if key in known:
+                continue
+            evaluations.append({
+                "match_id": str(item["match_id"]),
+                "scanner": scanner,
+                "league": item.get("league"),
+                "home_team": item.get("home_team"),
+                "away_team": item.get("away_team"),
+                "kickoff_datetime_utc": item.get("kickoff_datetime_utc") or item.get("date"),
+                "evaluated_at": scan.get("generated_at"),
+                "score": result.get("score"),
+                "unit": result.get("unit"),
+                "threshold": result.get("threshold", 75),
+                "selected": result.get("selected") is True,
+                "prediction_type": result.get("prediction_type"),
+                "minute": result.get("minute"),
+                "status": "pending",
+                "market_outcome": None,
+            })
+            known.add(key)
+            if audit_log is not None:
+                audit_log.append({
+                    "event": "market_evaluated",
+                    "at": scan.get("generated_at"),
+                    "match_id": str(item["match_id"]),
+                    "scanner": scanner,
+                    "selected": result.get("selected") is True,
+                    "score": result.get("score"),
+                    "threshold": result.get("threshold", 75),
+                })
+
+
+def _settle_evaluations(records: list, audit_log: list | None = None, limit: int = 40) -> None:
+    """Settle a bounded number of unique fixtures per run; rejected picks count too."""
+    if not KEY:
+        return
+    headers = {"X-API-KEY": KEY, "Accept": "application/json"}
+    now = datetime.now(timezone.utc)
+    processed = 0
+    with httpx.Client(timeout=20, headers=headers) as client:
+        for match_id in dict.fromkeys(
+            str(row.get("match_id")) for row in records
+            if isinstance(row, dict) and row.get("status") == "pending" and row.get("match_id")
+        ):
+            if processed >= limit:
+                break
+            rows = [
+                row for row in records
+                if isinstance(row, dict) and str(row.get("match_id")) == match_id
+                and row.get("status") == "pending"
+            ]
+            eligible = [row for row in rows if _should_check_pending(row, now)]
+            if not eligible:
+                continue
+            processed += 1
+            checked_at = now.isoformat()
+            for row in eligible:
+                row["last_checked_at"] = checked_at
+            try:
+                match_response = client.get(f"{API}/matches/{match_id}")
+                match_response.raise_for_status()
+                match_payload = match_response.json()
+                needs_events = any(row.get("scanner") != "BTTS" for row in eligible)
+                events_payload = []
+                if needs_events:
+                    try:
+                        events_response = client.get(f"{API}/matches/{match_id}/events")
+                        events_response.raise_for_status()
+                        events_payload = events_response.json()
+                    except httpx.HTTPError:
+                        # BTTS can still be settled from the final score; event markets stay pending.
+                        events_payload = None
+                for row in eligible:
+                    settled = outcome(row, match_payload, events_payload)
+                    if not settled:
+                        continue
+                    row.update({
+                        "status": "settled",
+                        "market_outcome": settled["status"],
+                        "settled_at": settled["settled_at"],
+                        "final_score": settled["final_score"],
+                        "goal_times": settled.get("goal_times", []),
+                    })
+                    if audit_log is not None:
+                        audit_log.append({
+                            "event": "market_evaluation_settled",
+                            "at": settled["settled_at"],
+                            "match_id": match_id,
+                            "scanner": row.get("scanner"),
+                            "selected": row.get("selected") is True,
+                            "market_outcome": settled["status"],
+                        })
+            except (httpx.HTTPError, ValueError):
+                # Missing provider data is not a negative result; retry after the throttle window.
+                continue
+
+
+def _evaluation_summary(evaluations: list) -> dict:
+    output = {}
+    for scanner in ("BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"):
+        rows = [row for row in evaluations if isinstance(row, dict) and row.get("scanner") == scanner]
+        selected = [row for row in rows if row.get("selected") is True]
+        rejected = [row for row in rows if row.get("selected") is not True]
+        def counts(group: list) -> dict:
+            won = sum(row.get("market_outcome") == "won" for row in group)
+            lost = sum(row.get("market_outcome") == "lost" for row in group)
+            decided = won + lost
+            return {
+                "won": won,
+                "lost": lost,
+                "pending": sum(row.get("status") != "settled" for row in group),
+                "decided": decided,
+                "success_rate": round(100 * won / decided, 2) if decided else None,
+            }
+        output[scanner] = {
+            "evaluated": len(rows),
+            "selected": len(selected),
+            "below_threshold": len(rejected),
+            "selected_outcomes": counts(selected),
+            "below_threshold_outcomes": counts(rejected),
+        }
+    return output
 
 
 def _should_check_pending(entry: dict, now: datetime | None = None) -> bool:
@@ -438,10 +585,14 @@ def main() -> None:
     _seed_legacy_audit(records, audit_log)
     _append_new_selections(scan, records, audit_log)
     _settle_pending(records, audit_log)
+    evaluations = database["evaluations"]
+    _append_new_evaluations(scan, evaluations, audit_log)
+    _settle_evaluations(evaluations, audit_log)
 
     database["updated_at"] = datetime.now(timezone.utc).isoformat()
     database["summary"] = _summary(records)
     database["league_summary"] = _league_summary(records)
+    database["evaluation_summary"] = _evaluation_summary(evaluations)
     with open(database_path, "w", encoding="utf-8") as file:
         json.dump(database, file, ensure_ascii=False, indent=2)
 

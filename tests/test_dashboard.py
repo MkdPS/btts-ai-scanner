@@ -25,6 +25,19 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertIn('if(!/T\\d{2}:\\d{2}/.test(String(raw)))return "Horaire non communiqué";', dashboard)
         self.assertIn('return raw.trim();', dashboard)
 
+    def test_dashboard_shows_global_historical_event_coverage(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("Historique PitchAPI", dashboard)
+        self.assertIn("leagues_with_complete_event_history", dashboard)
+        self.assertIn("history_generated_at", dashboard)
+
+    def test_dashboard_exposes_retained_and_below_threshold_evaluation_tracking(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn('id="evaluationgrid"', dashboard)
+        self.assertIn("performanceData.evaluations", dashboard)
+        self.assertIn("Sous le seuil", dashboard)
+        self.assertIn("market_outcome", dashboard)
+
     def test_dashboard_has_no_duplicate_selection_container_ids(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertEqual(dashboard.count('id="cards"'), 1)

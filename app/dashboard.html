@@ -135,6 +135,11 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div class="perfnote" id="perfnote">Les matchs en attente sont exclus du taux. Une sélection n'est comptée qu'une fois.</div>
 </section>
 <section class="performance">
+ <div class="performancehead"><h3>🧪 Contrôle des matchs retenus et écartés</h3><span class="count">Résultat réel du marché évalué</span></div>
+ <div class="perfgrid" id="evaluationgrid"><div class="empty">Chargement du suivi des matchs évalués…</div></div>
+ <div class="perfnote">Les matchs sous le seuil restent suivis à titre de contrôle statistique. Leur résultat ne constitue pas une sélection de pari et n’est jamais ajouté au taux de réussite des sélections retenues.</div>
+</section>
+<section class="performance">
  <div class="performancehead"><h3>🏆 Performances par championnat et stratégie</h3><span class="count">Matchs terminés uniquement</span></div>
  <div class="perfgrid" id="leagueperfgrid"><div class="empty">Chargement des performances par championnat…</div></div>
 </section>
@@ -288,6 +293,35 @@ function renderPerformance(){
   card.appendChild(roiLine);
   if(decided<30)card.appendChild(node("div","perfmeta","Échantillon encore limité : interpréter ce taux avec prudence."));
   root.appendChild(card);
+ }
+
+ const evaluationRoot=$("evaluationgrid");
+ if(evaluationRoot){
+  evaluationRoot.textContent="";
+  for(const name of names){
+   const evaluated=(performanceData.evaluations||[]).filter(row=>{
+    if(row.scanner!==name)return false;
+    if(!days)return true;
+    const stamp=Date.parse(row.evaluated_at||"");
+    return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;
+   });
+   const retained=evaluated.filter(row=>row.selected===true);
+   const rejected=evaluated.filter(row=>row.selected!==true);
+   const outcomeStats=group=>({
+    won:group.filter(row=>row.market_outcome==="won").length,
+    lost:group.filter(row=>row.market_outcome==="lost").length,
+    pending:group.filter(row=>row.status!=="settled").length
+   });
+   const a=outcomeStats(retained),b=outcomeStats(rejected);
+   const rate=x=>(x.won+x.lost)?(100*x.won/(x.won+x.lost)).toFixed(1)+"%":"—";
+   const card=document.createElement("article");card.className="perfcard";
+   card.appendChild(node("h4","",titles[name]));
+   card.appendChild(node("div","perfmeta",evaluated.length+" évaluations · "+retained.length+" retenus · "+rejected.length+" sous le seuil"));
+   card.appendChild(node("div","perfmeta","Retenus : "+a.won+" marché validé · "+a.lost+" non validé · "+a.pending+" en attente · taux "+rate(a)));
+   card.appendChild(node("div","perfmeta","Sous le seuil : "+b.won+" marché validé · "+b.lost+" non validé · "+b.pending+" en attente · taux "+rate(b)));
+   if(evaluated.length===0)card.appendChild(node("div","perfmeta","Aucune évaluation enregistrée sur cette période."));
+   evaluationRoot.appendChild(card);
+  }
  }
  $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Journal d'audit : "+(performanceData.audit_log||[]).length+" événements. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
  const leagueRoot=$("leagueperfgrid");leagueRoot.textContent="";
@@ -530,6 +564,10 @@ function renderDiagnostics(){
   {name:"Late Goal Timing · expérimental",lines:[["Matchs évalués",s["Late Goal Timing"]?.evaluated??0],["Temps additionnel officiel manquant",s["Late Goal Timing"]?.live_diagnostics?.blocked_unknown_added_time??0],["Historique incomplet",s["Late Goal Timing"]?.live_diagnostics?.blocked_incomplete_event_history??0],["Cotes live intégrées","Non"],["Meilleure note",s["Late Goal Timing"]?.best_score==null?"—":Number(s["Late Goal Timing"].best_score).toFixed(1)+"/100"]]}
  ];
  for(const spec of specs){const card=node("article","diagcard");card.appendChild(node("h4","",spec.name));for(const [label,value] of spec.lines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));card.appendChild(line);}root.appendChild(card);}
+ const totalLeagues=Number(scan.leagues_in_cache||0),completeLeagues=Number(scan.leagues_with_complete_event_history||0);
+ const historyCard=node("article","diagcard");historyCard.appendChild(node("h4","","Historique PitchAPI"));
+ const historyLines=[["Ligues dans le cache",totalLeagues],["Historique événements complet",completeLeagues+" / "+totalLeagues],["Couverture complète",totalLeagues?((completeLeagues/totalLeagues)*100).toFixed(1)+"%":"—"],["Dernière synchronisation",scan.history_generated_at?new Date(scan.history_generated_at).toLocaleString("fr-FR"):"Non renseignée"]];
+ for(const [label,value] of historyLines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));historyCard.appendChild(line);}root.appendChild(historyCard);
  $("diagUpdated").textContent=scan.generated_at?"Scan du "+new Date(scan.generated_at).toLocaleString("fr-FR"):"Données du dernier scan";
 }
 function render(){
