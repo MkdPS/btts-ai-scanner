@@ -731,7 +731,7 @@ function render(){
    panel.appendChild(node("summary","","Ouvrir la fiche d’analyse complète"));
    const grid=node("div","detailgrid");
    const quality=item.data_quality||{};
-   const qualityScore=Number.isFinite(Number(quality.score))?Math.max(0,Math.min(100,Number(quality.score))):null;
+   const qualityScore=quality.score!==null&&quality.score!==undefined&&Number.isFinite(Number(quality.score))?Math.max(0,Math.min(100,Number(quality.score))):null;
    const qualityPanel=node("section","qualitypanel");
    const qualityHead=node("div","qualityhead");
    qualityHead.appendChild(node("span","","Qualité des données"));
