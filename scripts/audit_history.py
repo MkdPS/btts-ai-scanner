@@ -159,6 +159,16 @@ def audit_history_cache(cache: dict) -> dict:
                 event_available = row.get("event_available")
                 if not isinstance(event_available, bool):
                     errors.append(f"{row_label}: event_available doit être booléen.")
+                elif event_available is False and any(
+                    row.get(metric) is not None
+                    for metric in (
+                        "first_half_scored", "first_half_conceded", "first_half_involvement",
+                        "late_goal_scored", "late_goal_conceded", "late_goal_involvement",
+                    )
+                ):
+                    errors.append(
+                        f"{row_label}: event_available est faux mais des indicateurs sont renseignés."
+                    )
                 for metric in (
                     "first_half_scored", "first_half_conceded", "first_half_involvement",
                     "late_goal_scored", "late_goal_conceded", "late_goal_involvement",
