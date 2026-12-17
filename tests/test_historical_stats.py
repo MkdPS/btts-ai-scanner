@@ -186,6 +186,35 @@ class NormalizerTests(unittest.TestCase):
 
 
 
+class GoalEventAdjudicationTests(unittest.TestCase):
+    def test_explicitly_disallowed_or_cancelled_goal_events_are_unavailable(self):
+        invalid_metadata = (
+            {"is_disallowed": True},
+            {"is_cancelled": True},
+            {"cancelled": True},
+            {"is_valid": False},
+            {"status": "cancelled"},
+            {"status": "goal disallowed"},
+            {"var_decision": "overturned"},
+        )
+        match = {
+            "id": "adjudication", "date": "2026-01-01", "status": "played",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }
+        for metadata in invalid_metadata:
+            with self.subTest(metadata=metadata):
+                events = {"adjudication": [{
+                    "event_type": "goal", "minute": 82, "team_id": "home",
+                    **metadata,
+                }]}
+                result = build_team_history([match], events)
+                self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
+                self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
+                self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+                self.assertFalse(result["teams"]["home"]["recent_matches"][0]["event_available"])
+
+
 class OwnGoalAttributionTests(unittest.TestCase):
     def _match(self):
         return {
