@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "app/model_versions.py"
       - "scripts/backtest.py"
       - "app/historical_stats.py"
       - "app/recurrence_engine.py"
