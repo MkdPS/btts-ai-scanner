@@ -195,6 +195,35 @@ class NormalizerTests(unittest.TestCase):
         self.assertIsNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
 
 
+    def test_home_and_away_goal_averages_follow_fixture_sides(self):
+        matches = [
+            {
+                "id": "h-at-home", "date": "2026-01-01",
+                "home_team": {"id": "h"}, "away_team": {"id": "a"},
+                "score_home": 2, "score_away": 1,
+            },
+            {
+                "id": "h-away", "date": "2026-01-08",
+                "home_team": {"id": "a"}, "away_team": {"id": "h"},
+                "score_home": 0, "score_away": 3,
+            },
+        ]
+        result = build_team_history(matches, {})
+        home_team = result["teams"]["h"]
+        away_team = result["teams"]["a"]
+
+        self.assertEqual(home_team["home"]["matches"], 1)
+        self.assertEqual(home_team["home"]["goals_scored_per_match"], 2.0)
+        self.assertEqual(home_team["home"]["goals_conceded_per_match"], 1.0)
+        self.assertEqual(home_team["away"]["matches"], 1)
+        self.assertEqual(home_team["away"]["goals_scored_per_match"], 3.0)
+        self.assertEqual(home_team["away"]["goals_conceded_per_match"], 0.0)
+
+        self.assertEqual(away_team["away"]["goals_scored_per_match"], 1.0)
+        self.assertEqual(away_team["away"]["goals_conceded_per_match"], 2.0)
+        self.assertEqual(away_team["home"]["goals_scored_per_match"], 0.0)
+        self.assertEqual(away_team["home"]["goals_conceded_per_match"], 3.0)
+
     def test_explicitly_unfinished_scored_fixtures_are_excluded(self):
         matches = [
             {"id": "played", "status": "played", "date": "2026-01-01",
