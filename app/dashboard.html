@@ -196,7 +196,9 @@ function kickoffTimestamp(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return Number.POSITIVE_INFINITY;
  const stamp=Date.parse(raw);
- return Number.isFinite(stamp)?stamp:Number.POSITIVE_INFINITY;
+ if(!Number.isFinite(stamp))return Number.POSITIVE_INFINITY;
+ // A date-only provider value has no kickoff time: keep it last within that day.
+ return /^\\d{4}-\\d{2}-\\d{2}$/.test(String(raw).trim())?stamp+86400000-1:stamp;
 }
 function localDayKey(item){
  const stamp=kickoffTimestamp(item);
@@ -214,8 +216,9 @@ function localDayLabel(key){
 function dateTime(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return "Horaire non communiqué";
+ if(!/T\\d{2}:\\d{2}/.test(String(raw)))return "Horaire non communiqué";
  const d=new Date(raw);
- if(Number.isNaN(d.getTime()))return String(raw);
+ if(Number.isNaN(d.getTime()))return "Horaire non communiqué";
  return new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(d)+" (Paris)";
 }
 function statusLabel(s){const v=(s||"").toLowerCase();if(["started","live","in_progress","inplay","playing","first_half","second_half","half_time"].some(x=>v.includes(x)))return "EN DIRECT";if(["not_started","scheduled","upcoming","fixture"].includes(v))return "À VENIR";return s||"Statut inconnu"}
