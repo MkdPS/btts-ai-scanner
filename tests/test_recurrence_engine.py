@@ -132,5 +132,56 @@ class GlobalRecurrenceTests(unittest.TestCase):
         self.assertEqual(result["teams_count"], 0)
 
 
+
+    def test_global_recurrence_excludes_cups_and_international_competitions(self):
+        cache = self._cache(self._rows("home"))
+        cache["leagues"]["cup-1"] = {
+            "league_id": "cup-1", "league_name": "FA Cup",
+            "country": "England", "teams": {
+                "team-1": {
+                    "team_id": "team-1", "team_name": "Team One",
+                    "matches": 10, "recent_matches": self._rows("home"),
+                }
+            },
+        }
+        cache["leagues"]["international-1"] = {
+            "league_id": "international-1", "league_name": "Champions League",
+            "country": "International", "teams": {
+                "team-1": {
+                    "team_id": "team-1", "team_name": "Team One",
+                    "matches": 10, "recent_matches": self._rows("home"),
+                }
+            },
+        }
+        result = build_global_recurrence(cache)
+        self.assertEqual(result["teams_count"], 1)
+        self.assertEqual(result["excluded_cup_or_international_competitions"], 2)
+        self.assertEqual(result["scope"], "domestic_league_competitions_only")
+        self.assertEqual(result["teams"][0]["league_name"], "Test League")
+
+    def test_fixture_radar_does_not_use_cup_team_profiles(self):
+        cache = self._cache(self._rows("home"), self._rows("away"))
+        cache["leagues"]["cup-1"] = {
+            "league_id": "cup-1", "league_name": "Copa Nacional",
+            "country": "Test", "teams": {
+                "team-1": {
+                    "team_id": "team-1", "team_name": "Team One",
+                    "matches": 10, "recent_matches": self._rows("home"),
+                },
+                "team-2": {
+                    "team_id": "team-2", "team_name": "Team Two",
+                    "matches": 10, "recent_matches": self._rows("away"),
+                },
+            },
+        }
+        fixture = [{
+            "id": "cup-fixture", "league": {"id": "cup-1", "name": "Copa Nacional"},
+            "home_team": {"id": "team-1"}, "away_team": {"id": "team-2"},
+        }]
+        result = build_recurrence_fixtures(fixture, cache)
+        self.assertEqual(result["candidates_count"], 0)
+        self.assertEqual(result["fixtures_without_eligible_team_profiles"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
