@@ -61,6 +61,8 @@ class GlobalRecurrenceTests(unittest.TestCase):
         result = build_global_recurrence(self._cache(recent))
         team = result["teams"][0]
         self.assertEqual(team["first_half"]["10"]["scored_rate"], 80.0)
+        self.assertTrue(team["first_half"]["10"]["qualified_rates"]["scored_rate"])
+        self.assertFalse(team["late_goal"]["10"]["qualified_rates"]["scored_rate"])
         self.assertEqual(result["minimum_team_recurrence_rate"], 75.0)
         self.assertEqual(result["recurrence_levels"], {"10": "recent", "20": "confirmed"})
         self.assertEqual(team["first_half"]["10"]["involvement_rate"], 90.0)
