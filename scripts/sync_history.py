@@ -105,7 +105,9 @@ def extract_goal_events(payload: Any) -> list[dict] | None:
     # Keep only the small, xG-free event fields needed for goal timing.
     return [
         {
-            "event_type": event.get("event_type"),
+            # PitchAPI payloads may use either "event_type" or "type".
+            # Store one canonical field so downstream reconciliation sees it.
+            "event_type": str(event.get("event_type") or event.get("type") or "").strip().lower(),
             "minute": event.get("minute"),
             "minute_added": event.get("minute_added", 0),
             "team_id": event.get("team_id"),
@@ -160,7 +162,8 @@ async def main():
     # Schema 1 and older stored malformed payloads as empty lists. Schema 2
     # correctly treats an empty list as a valid no-goal match. Schema 3 adds
     # running scores for own-goal attribution. Schema 4 revalidates event counts
-    # against final scores and refreshes contradictory cached event lists.
+    # against final scores. Schema 5 normalizes provider event_type/type values
+    # and revalidates old cached lists so valid goal histories can be refreshed.
     schema_version = event_cache.get("__schema_version__")
     if schema_version in (None, 1):
         for cached_id, cached_events in list(event_cache.items()):
@@ -179,7 +182,7 @@ async def main():
         ):
             refresh_event_ids.add(str(cached_id))
             event_cache.pop(cached_id, None)
-    event_cache["__schema_version__"] = 4
+    event_cache["__schema_version__"] = 5
 
     if MATCH_ARCHIVE.exists():
         try:
