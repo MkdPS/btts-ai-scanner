@@ -358,11 +358,16 @@ main{max-width:1460px;padding-top:34px}
   <select id="recurrenceWindow" aria-label="Fenêtre"><option value="10">10 derniers matchs</option><option value="20">20 derniers matchs</option></select>
  </div>
  <div class="sectionhead" style="margin-top:22px"><h3>🔎 Prochains matchs à surveiller</h3><span class="count" id="recurrenceFixtureCount">En attente</span></div>
- <p class="perfnote">Seuls les matchs avec une concordance d'au moins 70/100 sont retenus et affichés. Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. L'indice est un outil de tri descriptif, jamais une probabilité ou une sélection de pari.</p>
+ <p class="perfnote">Le radar conserve toutes les détections pour l'évaluation statistique, mais n'affiche ici que celles qui atteignent le seuil choisi. L'indice est descriptif : ce n'est ni une probabilité ni une sélection de pari.</p>
+ <div class="periods" id="recurrenceScoreFilters" role="group" aria-label="Seuil minimum de concordance">
+  <button type="button" class="active" data-concordance-min="70">≥ 70/100</button><button type="button" data-concordance-min="80">≥ 80/100</button><button type="button" data-concordance-min="90">≥ 90/100</button>
+ </div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>📊 Résultats des matchs surveillés</h3><span class="count" id="recurrenceTrackingCount">Suivi en attente</span></div>
  <p class="perfnote">Le taux est calculé uniquement sur les matchs terminés dont les événements de buts sont vérifiés et réconciliés avec le score final. Les matchs en attente ou non vérifiables restent hors du dénominateur.</p>
  <div class="perfgrid" id="recurrenceTrackingSummary"><div class="empty">Initialisation du suivi des résultats…</div></div>
+ <div class="sectionhead" style="margin-top:18px"><h3>Résultats selon le niveau de concordance</h3><span class="count">Matchs vérifiés uniquement</span></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Tranche</th><th>Réussis</th><th>Échoués</th><th>Évalués</th><th>Taux de réussite</th></tr></thead><tbody id="recurrenceScoreBandRows"><tr><td colspan="5">Calcul en attente…</td></tr></tbody></table></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Détecté le</th><th>Match</th><th>Signal figé</th><th>Score final</th><th>Évaluation</th></tr></thead><tbody id="recurrenceTrackingRows"><tr><td colspan="5">Chargement des résultats suivis…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
@@ -373,7 +378,7 @@ main{max-width:1460px;padding-top:34px}
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
-let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,recurrenceFixturesData=null,recurrenceTrackingData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
+let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,recurrenceFixturesData=null,recurrenceTrackingData=null,performancePeriod="all",recurrenceMinScore=70,scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
@@ -660,14 +665,14 @@ function renderRecurrenceFixtures(){
  }
  // Chronological reading order: kickoff date first, then exact kickoff time.
  // Fixtures without a parseable kickoff stay at the end.
- const rows=[...(data.fixtures||[])].filter(item=>Number.isFinite(Number(item.concordance_index))&&Number(item.concordance_index)>=70).sort((a,b)=>{
+ const rows=[...(data.fixtures||[])].filter(item=>Number.isFinite(Number(item.concordance_index))&&Number(item.concordance_index)>=recurrenceMinScore).sort((a,b)=>{
   const ta=kickoffTimestamp(a),tb=kickoffTimestamp(b);
   if(ta!==tb)return ta-tb;
   return String(a.home_team||"").localeCompare(String(b.home_team||""),"fr");
  });
- $("recurrenceFixtureCount").textContent=rows.length+" matchs retenus ≥ 70/100 · "+data.fixtures_checked+" matchs à venir contrôlés · tri chronologique";
+ $("recurrenceFixtureCount").textContent=rows.length+" matchs retenus ≥ "+recurrenceMinScore+"/100 · "+data.fixtures_checked+" matchs à venir contrôlés · tri chronologique";
  if(!rows.length){
-  const row=node("tr"),cell=node("td","","Aucun match suffisamment documenté n'atteint actuellement le seuil minimum de 70/100.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;
+  const row=node("tr"),cell=node("td","","Aucun match suffisamment documenté n'atteint actuellement le seuil minimum de "+recurrenceMinScore+"/100.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;
  }
  rows.slice(0,50).forEach(item=>{
   const row=node("tr");
@@ -709,6 +714,16 @@ function renderRecurrenceTracking(){
  summary.textContent="";
  [[ "Taux de réussite",rate ],[ "Réussis / échoués",won+" / "+lost ],[ "En attente",pending ],[ "À vérifier",awaiting ]].forEach(([label,value])=>{
   const card=node("article","perfcard");card.appendChild(node("h4","",label));card.appendChild(node("div","rate",value));summary.appendChild(card);
+ });
+ const bandBody=$("recurrenceScoreBandRows");bandBody.textContent="";
+ const bands=[{label:"Sous 70",min:0,max:70},{label:"70–79",min:70,max:80},{label:"80–89",min:80,max:90},{label:"90–100",min:90,max:101}];
+ bands.forEach(band=>{
+  const group=all.filter(item=>{const score=Number(item.concordance_index);return Number.isFinite(score)&&score>=band.min&&score<band.max&&(item.status==="won"||item.status==="lost");});
+  const bandWon=group.filter(item=>item.status==="won").length,bandLost=group.length-bandWon;
+  const bandRate=group.length?((bandWon/group.length)*100).toFixed(1)+"%":"—";
+  const row=node("tr");
+  [band.label,String(bandWon),String(bandLost),String(group.length),bandRate].forEach(value=>row.appendChild(node("td","",value)));
+  bandBody.appendChild(row);
  });
  body.textContent="";
  const rows=[...all].sort((a,b)=>String(b.detected_at||"").localeCompare(String(a.detected_at||"")));
@@ -945,6 +960,10 @@ async function load(){
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");filter=btn.dataset.filter;if(scan)render()}));
 $("refresh").addEventListener("click",load);
+ document.querySelectorAll("[data-concordance-min]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-concordance-min]").forEach(item=>item.classList.remove("active"));
+  btn.classList.add("active");recurrenceMinScore=Number(btn.dataset.concordanceMin)||70;renderRecurrenceFixtures();
+ }));
 setView("scanner");load();loadPerformance();loadBacktest();setInterval(load,60000);setInterval(loadPerformance,60000);setInterval(loadBacktest,300000);
 document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
 </script>
