@@ -184,9 +184,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
  <div id="liveOddsHistory" class="perfgrid"></div>
 </details>
 </section>
-<div class="sectionhead"><h3 id="listTitle">Toutes les sélections</h3><span class="count" id="listCount">0 match</span></div>
-<section class="cards" id="cards"><div class="empty"><span class="loader"></span>Chargement des dernières sélections…</div></section>
-<div class="foot" id="foot">Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
+<div class="foot" id="foot">Sélections classées par date et heure de coup d’envoi · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
 <script>
 const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"LATE GOAL","Late Goal Timing":"LATE GOAL TIMING · TEST"};
@@ -194,11 +192,34 @@ let scan=null,filter="ALL",performanceData=null,backtestData=null,performancePer
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
 function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
+function kickoffTimestamp(item){
+ const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
+ if(!raw)return Number.POSITIVE_INFINITY;
+ const stamp=Date.parse(raw);
+ if(!Number.isFinite(stamp))return Number.POSITIVE_INFINITY;
+ return stamp;
+}
+function localDayKey(item){
+ const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
+ if(typeof raw==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.trim()))return raw.trim();
+ const stamp=kickoffTimestamp(item);
+ if(!Number.isFinite(stamp))return "date-inconnue";
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(stamp));
+ const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));
+ return values.year+"-"+values.month+"-"+values.day;
+}
+function localDayLabel(key){
+ if(key==="date-inconnue")return "Date de coup d’envoi non communiquée";
+ const parts=key.split("-");
+ const date=new Date(Date.UTC(Number(parts[0]),Number(parts[1])-1,Number(parts[2])));
+ return new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
+}
 function dateTime(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return "Horaire non communiqué";
+ if(!/T\d{2}:\d{2}/.test(String(raw)))return "Horaire non communiqué";
  const d=new Date(raw);
- if(Number.isNaN(d.getTime()))return String(raw);
+ if(Number.isNaN(d.getTime()))return "Horaire non communiqué";
  return new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(d)+" (Paris)";
 }
 function statusLabel(s){const v=(s||"").toLowerCase();if(["started","live","in_progress","inplay","playing","first_half","second_half","half_time"].some(x=>v.includes(x)))return "EN DIRECT";if(["not_started","scheduled","upcoming","fixture"].includes(v))return "À VENIR";return s||"Statut inconnu"}
@@ -210,7 +231,22 @@ function selectionsFor(data){
   }
  }
  const order={"BTTS":0,"First Half Goal":1,"Late Goal":2,"Late Goal Timing":3};
- return rows.sort((a,b)=>(order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0));
+ return rows.sort((a,b)=>{
+  const dayA=localDayKey(a.item),dayB=localDayKey(b.item);
+  if(dayA!==dayB){
+   if(dayA==="date-inconnue")return 1;
+   if(dayB==="date-inconnue")return -1;
+   return dayA.localeCompare(dayB);
+  }
+  const rawA=a.item.kickoff_datetime_utc||a.item.kickoff_time_utc||a.item.date;
+  const rawB=b.item.kickoff_datetime_utc||b.item.kickoff_time_utc||b.item.date;
+  const timedA=typeof rawA==="string"&&/T\d{2}:\d{2}/.test(rawA);
+  const timedB=typeof rawB==="string"&&/T\d{2}:\d{2}/.test(rawB);
+  if(timedA!==timedB)return timedA?-1:1;
+  const ta=kickoffTimestamp(a.item),tb=kickoffTimestamp(b.item);
+  if(ta!==tb)return ta-tb;
+  return (order[a.name]??9)-(order[b.name]??9)||Number(b.result.score||0)-Number(a.result.score||0);
+ });
 }
 
 function renderPerformance(){
@@ -407,9 +443,10 @@ function render(){
   const item=x.item,hay=[item.home_team,item.away_team,item.league].join(" ").toLocaleLowerCase("fr");
   if(teamQuery&&!hay.includes(teamQuery.toLocaleLowerCase("fr")))return false;
   if(leagueQuery&&item.league!==leagueQuery)return false;
-  const day=String(item.date||item.kickoff_datetime_utc||"").slice(0,10);
-  if(dateFrom&&(!day||day<dateFrom))return false;
-  if(dateTo&&(!day||day>dateTo))return false;
+  // Apply the date filters to the same Europe/Paris calendar day used by the headings.
+  const day=localDayKey(item);
+  if(dateFrom&&(day==="date-inconnue"||day<dateFrom))return false;
+  if(dateTo&&(day==="date-inconnue"||day>dateTo))return false;
   return true;
  });
  $("checked").textContent=scan.matches_checked??"—";
@@ -447,8 +484,18 @@ function render(){
   }
   const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
  }else{
+  let previousDay="";
   for(const row of rows){
    const {item,name,result}=row;
+   const day=localDayKey(item);
+   if(day!==previousDay){
+    const heading=node("div","sectionhead");
+    heading.appendChild(node("h3","",localDayLabel(day)));
+    const dayCount=rows.filter(entry=>localDayKey(entry.item)===day).length;
+    heading.appendChild(node("span","count",dayCount+" sélection"+(dayCount>1?"s":"")));
+    root.appendChild(heading);
+    previousDay=day;
+   }
    const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":name==="Late Goal Timing"?"timing":"first";
    const value=name==="BTTS"?Number(result.score).toFixed(2)+"%":Number(result.score).toFixed(2)+"/100";
    const extra=name==="Late Goal Timing"?"Expérimental · live minute "+result.minute+(result.stoppage_time_remaining==null?"":" · "+result.stoppage_time_remaining+" min ajoutées restantes"):name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
@@ -472,6 +519,15 @@ function render(){
    const coverage=hs.event_coverage_percent;
    const quality=item.data_quality||{};
 const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cotes live intégrées",name==="Late Goal Timing"?"Non — indisponibles dans le flux actuel":"Sans objet"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+   const inputs=item.model_inputs||{};
+   if(name==="BTTS"&&Object.keys(inputs).length){
+    const fmt=value=>value==null?"Non disponible":Number(value).toFixed(2);
+    facts.push(["Buts marqués / match à domicile",fmt(inputs.home_scored_per_match)]);
+    facts.push(["Buts encaissés / match à domicile",fmt(inputs.home_conceded_per_match)]);
+    facts.push(["Buts marqués / match à l’extérieur",fmt(inputs.away_scored_per_match)]);
+    facts.push(["Buts encaissés / match à l’extérieur",fmt(inputs.away_conceded_per_match)]);
+    facts.push(["Moyenne du championnat (buts / équipe / match)",fmt(inputs.league_average_goals_per_team_match)]);
+   }
 (quality.flags||[]).forEach(flag=>facts.push(["Alerte données",flag]));
 (result.signal_conflicts||[]).forEach(flag=>facts.push(["Signal contradictoire",flag]));
    facts.forEach(([label,value])=>{const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));grid.appendChild(box);});

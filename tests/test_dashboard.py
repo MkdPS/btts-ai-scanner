@@ -9,6 +9,28 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertIn('function node(tag,className,text)', dashboard)
         self.assertIn('function renderDiagnostics()', dashboard)
 
+
+    def test_selected_matches_are_sorted_by_kickoff_and_grouped_in_paris_time(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("function kickoffTimestamp(item)", dashboard)
+        self.assertIn('timeZone:"Europe/Paris"', dashboard)
+        self.assertIn("return ta-tb;", dashboard)
+        self.assertIn("const dayA=localDayKey(a.item),dayB=localDayKey(b.item);", dashboard)
+        self.assertIn("if(timedA!==timedB)return timedA?-1:1;", dashboard)
+        self.assertIn("function localDayKey(item)", dashboard)
+        self.assertIn("const day=localDayKey(item);", dashboard)
+
+    def test_dashboard_does_not_invent_midnight_for_date_only_fixtures(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn('if(!/T\\d{2}:\\d{2}/.test(String(raw)))return "Horaire non communiqué";', dashboard)
+        self.assertIn('return raw.trim();', dashboard)
+
+    def test_dashboard_has_no_duplicate_selection_container_ids(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertEqual(dashboard.count('id="cards"'), 1)
+        self.assertEqual(dashboard.count('id="listTitle"'), 1)
+        self.assertEqual(dashboard.count('id="listCount"'), 1)
+
     def test_dashboard_exposes_data_quality_and_calibration_notes(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertIn('id="diaggrid"', dashboard)
