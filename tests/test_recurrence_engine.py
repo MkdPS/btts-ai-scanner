@@ -1,6 +1,6 @@
 import unittest
 
-from app.recurrence_engine import build_global_recurrence, build_recurrence_fixtures
+from app.recurrence_engine import build_global_recurrence, build_recurrence_fixtures, _is_league_competition
 
 
 class GlobalRecurrenceTests(unittest.TestCase):
