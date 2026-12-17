@@ -282,7 +282,7 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
             "late_goal": {
                 "scored_rate": _rate(item["late_scored"], late_n),
                 "conceded_rate": _rate(item["late_conceded"], late_n),
-                "last5_form": recent_rate("late_involvement"),
+                "last5_form": recent_rate("late_goal_involvement"),
                 "attack_defense": _relative_index(
                     ((item["late_scored"] + item["late_conceded"]) / (2 * late_n))
                     if late_n else None,
