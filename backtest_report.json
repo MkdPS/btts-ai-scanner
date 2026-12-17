@@ -1,9 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T16:36:26.792436+00:00",
+  "generated_at": "2026-12-17T16:41:42.375849+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
+  "model_versions": {
+    "backtested": {
+      "BTTS": "btts-poisson-venue-v1",
+      "First Half Goal": "first-half-weighted-v1"
+    },
+    "live_only_not_backtested": {
+      "Late Goal": "late-goal-live-v1",
+      "Late Goal Timing": "late-goal-timing-experimental-v1"
+    }
+  },
   "max_matches": 3000,
   "matches_in_archive_window": 11323,
   "max_matches_per_league": 3000,
