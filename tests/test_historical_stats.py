@@ -70,6 +70,32 @@ class NormalizerTests(unittest.TestCase):
         self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
         self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
 
+    def test_event_history_with_goal_count_mismatch_is_excluded(self):
+        matches = [{
+            "id": "bad-events", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }]
+        events = {"bad-events": [
+            {"event_type": "goal", "minute": 20, "team_id": "home"},
+            {"event_type": "goal", "minute": 82, "team_id": "home"},
+        ]}
+        result = build_team_history(matches, events)
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
+        self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
+        self.assertFalse(result["teams"]["home"]["recent_matches"][0]["event_available"])
+
+    def test_zero_zero_match_with_valid_empty_event_list_is_verified(self):
+        matches = [{
+            "id": "no-goals", "date": "2026-01-01",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 0, "score_away": 0,
+        }]
+        result = build_team_history(matches, {"no-goals": []})
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 1)
+        self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 0)
+
     def test_numeric_event_team_ids_match_normalized_team_ids(self):
         matches = [{
             "id": "m1", "date": "2026-01-01",
@@ -84,7 +110,7 @@ class NormalizerTests(unittest.TestCase):
     def test_events_and_history(self):
         matches = [
             {"id": "m1", "date": "2026-01-01", "home_team": {"id": "h", "name": "Home"},
-             "away_team": {"id": "a", "name": "Away"}, "score_home": 2, "score_away": 1},
+             "away_team": {"id": "a", "name": "Away"}, "score_home": 1, "score_away": 1},
             {"id": "m2", "date": "2026-01-08", "home_team": {"id": "a", "name": "Away"},
              "away_team": {"id": "h", "name": "Home"}, "score_home": 0, "score_away": 0},
         ]
@@ -137,7 +163,7 @@ class NormalizerTests(unittest.TestCase):
         matches = [
             {"id": "multi", "date": "2026-01-01",
              "home_team": {"id": "h"}, "away_team": {"id": "a"},
-             "score_home": 3, "score_away": 0},
+             "score_home": 4, "score_away": 0},
             {"id": "none", "date": "2026-01-02",
              "home_team": {"id": "a"}, "away_team": {"id": "h"},
              "score_home": 0, "score_away": 0},
@@ -216,12 +242,12 @@ class LastFiveEventCoverageTests(unittest.TestCase):
                 "status": "played",
                 "home_team": {"id": home_id},
                 "away_team": {"id": away_id},
-                "score_home": 2,
+                "score_home": 1,
                 "score_away": 1,
             })
             events[match_id] = [
                 {"event_type": "goal", "minute": 20, "team_id": home_id},
-                {"event_type": "goal", "minute": 80, "team_id": away_id},
+                {"event_type": "goal", "minute": 30, "team_id": away_id},
             ]
         return matches, events
 
