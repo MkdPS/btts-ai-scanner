@@ -504,6 +504,15 @@ function render(){
    const coverage=hs.event_coverage_percent;
    const quality=item.data_quality||{};
 const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cotes live intégrées",name==="Late Goal Timing"?"Non — indisponibles dans le flux actuel":"Sans objet"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
+   const inputs=item.model_inputs||{};
+   if(name==="BTTS"&&Object.keys(inputs).length){
+    const fmt=value=>value==null?"Non disponible":Number(value).toFixed(2);
+    facts.push(["Buts marqués / match à domicile",fmt(inputs.home_scored_per_match)]);
+    facts.push(["Buts encaissés / match à domicile",fmt(inputs.home_conceded_per_match)]);
+    facts.push(["Buts marqués / match à l’extérieur",fmt(inputs.away_scored_per_match)]);
+    facts.push(["Buts encaissés / match à l’extérieur",fmt(inputs.away_conceded_per_match)]);
+    facts.push(["Moyenne du championnat (buts / équipe / match)",fmt(inputs.league_average_goals_per_team_match)]);
+   }
 (quality.flags||[]).forEach(flag=>facts.push(["Alerte données",flag]));
 (result.signal_conflicts||[]).forEach(flag=>facts.push(["Signal contradictoire",flag]));
    facts.forEach(([label,value])=>{const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));grid.appendChild(box);});
