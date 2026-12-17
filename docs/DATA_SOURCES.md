@@ -78,3 +78,16 @@ Le module `/api/recurrence/teams` classe séparément les tendances de chaque é
 L'API `/api/recurrence/fixtures` croise les calendriers PitchAPI des sept prochains jours avec les profils récents des deux équipes. Elle expose séparément les tendances domicile et extérieur sur les 10 ou 20 derniers matchs, lorsqu'au moins 4 ou 5 matchs de ce lieu disposent d'événements vérifiés. Si l'échantillon de lieu est insuffisant, le profil global peut être utilisé, avec la base explicitement indiquée dans la réponse.
 
 L'indice de concordance est un outil descriptif de classement, pas une probabilité, pas un score de scanner et pas une recommandation de pari. Les matchs non documentés sont exclus. Le radar ne modifie aucun seuil ni coefficient BTTS, First Half Goal ou Late Goal.
+
+
+### StatCaddie — source examinée, non intégrable sans autorisation explicite
+
+Vérification documentaire : 17 décembre 2026.
+
+- Les pages publiques présentent StatCaddie comme un site de statistiques consultables avant et après match, sans annoncer d'API développeur publique.
+- Les conditions d'utilisation interdisent de copier, scraper, télécharger en masse ou republier les statistiques, car les données sous-jacentes sont fournies sous licence pour le site.
+- L'accès gratuit au site ne constitue donc pas une autorisation d'extraction automatisée ni une licence de réutilisation dans Football AI Scanner.
+
+Décision : aucune collecte automatisée, aucun scraping et aucun contournement technique. StatCaddie reste une référence de comparaison manuelle. Une intégration ne pourra être réévaluée qu'avec une API documentée ou une autorisation écrite couvrant l'usage envisagé, sans abonnement payant imposé.
+
+Sources : https://statcaddie.co.uk/about ; https://statcaddie.co.uk/terms
