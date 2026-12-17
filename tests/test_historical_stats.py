@@ -97,8 +97,10 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(result["teams"]["h"]["matches"], 2)
         self.assertEqual(result["teams"]["h"]["late_goal"]["scored_rate"], 0.0)
         self.assertEqual(result["teams"]["a"]["late_goal"]["scored_rate"], 50.0)
-        self.assertIsNotNone(first_half_inputs(result["teams"]["h"], result["teams"]["a"]))
-        self.assertIsNotNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
+        # Two matches are not a valid five-match form sample; the scanners
+        # must refuse to score this partial history.
+        self.assertIsNone(first_half_inputs(result["teams"]["h"], result["teams"]["a"]))
+        self.assertIsNone(late_goal_inputs(result["teams"]["h"], result["teams"]["a"]))
 
 
     def test_explicitly_unfinished_scored_fixtures_are_excluded(self):
