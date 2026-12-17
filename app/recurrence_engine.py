@@ -23,7 +23,7 @@ INTERNATIONAL_COMPETITION_MARKERS = (
     "olympic", "international friendly", "world qualifier",
 )
 INTERNATIONAL_COUNTRY_MARKERS = {
-    "international", "int", "intl", "world", "international competitions",
+    "international", "int", "intl", "int-2", "world", "international competitions",
     "uefa", "fifa", "conmebol", "concacaf", "caf", "afc", "ofc",
     "europe", "asia", "africa", "south america", "north america",
 }
@@ -50,7 +50,13 @@ def _is_league_competition(league: dict) -> bool:
         or ""
     ).strip().lower()
     name = " " + str(league.get("league_name") or league.get("name") or "").strip().lower() + " "
-    if country in INTERNATIONAL_COUNTRY_MARKERS:
+    trusted_catalogue = league.get("source_catalogue") == "PitchAPI /leagues"
+    # The current provider catalogue incorrectly labels the domestic Turkish
+    # 1. Lig with country code INT. Its identity is corroborated by the
+    # catalogue entry; keep this narrow exception while still rejecting the
+    # explicitly named international tournaments below.
+    known_domestic_code_exception = trusted_catalogue and name.strip() == "1. lig"
+    if country in INTERNATIONAL_COUNTRY_MARKERS and not known_domestic_code_exception:
         return False
     if any(marker in name for marker in CUP_NAME_MARKERS):
         return False
@@ -72,7 +78,6 @@ def _is_league_competition(league: dict) -> bool:
     # cache. Its current response omits country/type fields for many valid
     # domestic entries, so trusted catalogue provenance is sufficient after
     # explicit cup and international markers have already been rejected.
-    trusted_catalogue = league.get("source_catalogue") == "PitchAPI /leagues"
     return bool(country) or (trusted_catalogue and bool(name.strip()))
 
 
