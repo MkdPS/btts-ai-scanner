@@ -395,6 +395,15 @@ function localDayLabel(key){
  const date=new Date(Date.UTC(Number(parts[0]),Number(parts[1])-1,Number(parts[2])));
  return new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
 }
+function kickoffDateLabel(item){
+ const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
+ if(!raw)return "Date du match inconnue";
+ let date;
+ if(typeof raw==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.trim()))date=new Date(raw.trim()+"T12:00:00Z");
+ else date=new Date(raw);
+ if(Number.isNaN(date.getTime()))return "Date du match inconnue";
+ return new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Paris"}).format(date);
+}
 function dateTime(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return "Horaire non communiqué";
@@ -553,10 +562,16 @@ function renderHistory(){
  const rows=performanceData?.selections||[];
  $("historyCount").textContent=rows.length+" entrée"+(rows.length>1?"s":"");
  if(!rows.length){const tr=document.createElement("tr"),td=node("td","","Aucune sélection enregistrée pour le moment.");td.colSpan=6;tr.appendChild(td);body.appendChild(tr);return;}
- const sorted=[...rows].sort((a,b)=>Date.parse(b.selected_at||0)-Date.parse(a.selected_at||0));
+ const sorted=[...rows].sort((a,b)=>{
+  const kickoffA=Date.parse(a.kickoff_datetime_utc||a.date||"");
+  const kickoffB=Date.parse(b.kickoff_datetime_utc||b.date||"");
+  const safeA=Number.isFinite(kickoffA)?kickoffA:Number.POSITIVE_INFINITY;
+  const safeB=Number.isFinite(kickoffB)?kickoffB:Number.POSITIVE_INFINITY;
+  return safeA-safeB;
+ });
  for(const row of sorted){
   const tr=document.createElement("tr");
-  const values=[row.selected_at?new Date(row.selected_at).toLocaleDateString("fr-FR"):"—",(row.home_team||"Équipe domicile")+" – "+(row.away_team||"Équipe extérieure"),row.scanner||"—",row.score==null?"—":Number(row.score).toFixed(2)+(row.unit==="percent"?"%":"/100"),row.status==="won"?"Gagné":row.status==="lost"?"Perdu":"En attente",Number.isFinite(Number(row.decimal_odds))&&Number(row.decimal_odds)>1?Number(row.decimal_odds).toFixed(2):"Non fournie"];
+  const values=[kickoffDateLabel(row),(row.home_team||"Équipe domicile")+" – "+(row.away_team||"Équipe extérieure"),row.scanner||"—",row.score==null?"—":Number(row.score).toFixed(2)+(row.unit==="percent"?"%":"/100"),row.status==="won"?"Gagné":row.status==="lost"?"Perdu":"En attente",Number.isFinite(Number(row.decimal_odds))&&Number(row.decimal_odds)>1?Number(row.decimal_odds).toFixed(2):"Non fournie"];
   values.forEach((value,i)=>tr.appendChild(node("td",i===4?row.status:"",value)));
   body.appendChild(tr);
  }
