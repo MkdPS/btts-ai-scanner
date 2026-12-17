@@ -103,6 +103,34 @@ def _minute(event: dict) -> int | None:
         return None
 
 
+def _credited_goal_team_ids(goals: list, home_id: str, away_id: str) -> list[tuple[dict, str | None]]:
+    """Resolve the team credited with each goal from the running score.
+
+    PitchAPI's event team_id identifies the event's team/player side, which is
+    not necessarily the team awarded an own goal. Running score deltas are the
+    authoritative attribution when present. An own goal without usable score
+    context remains unattributed rather than being assigned incorrectly.
+    """
+    previous_home = previous_away = 0
+    resolved = []
+    for event in goals:
+        score_home = _score({"score_home": event.get("score_home")}, "home")
+        score_away = _score({"score_away": event.get("score_away")}, "away")
+        credited = None
+        if score_home is not None and score_away is not None:
+            if score_home > previous_home and score_away == previous_away:
+                credited = home_id
+            elif score_away > previous_away and score_home == previous_home:
+                credited = away_id
+            elif not event.get("is_own_goal"):
+                credited = _team_id(event.get("team_id"))
+            previous_home, previous_away = score_home, score_away
+        elif not event.get("is_own_goal"):
+            credited = _team_id(event.get("team_id"))
+        resolved.append((event, credited))
+    return resolved
+
+
 def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> dict:
     """Aggregate all supplied finished matches into per-team season metrics."""
     teams = defaultdict(lambda: {
@@ -169,46 +197,66 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         first_home = first_away = late_home = late_away = None
         if evs is not None:
             goals = _goal_events(evs)
-            has_first_half_goal = any((_minute(e) or 999) <= 45 for e in goals)
-            has_late_goal = any((_minute(e) or 0) >= 75 for e in goals)
+            credited_goals = _credited_goal_team_ids(goals, home_id, away_id)
+            first_half_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 999) <= 45]
+            late_goals = [(event, team_id) for event, team_id in credited_goals if (_minute(event) or 0) >= 75]
+            has_first_half_goal = bool(first_half_goals)
+            has_late_goal = bool(late_goals)
             first_half_involvement_matches += int(has_first_half_goal)
             late_involvement_matches += int(has_late_goal)
             first_half_team_match_records += 2
             late_team_match_records += 2
-            first_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 999) <= 45 for e in goals)
-            first_away = any(_team_id(e.get("team_id")) == away_id and (_minute(e) or 999) <= 45 for e in goals)
-            late_home = any(_team_id(e.get("team_id")) == home_id and (_minute(e) or 0) >= 75 for e in goals)
-            late_away = any(_team_id(e.get("team_id")) == away_id and (_minute(e) or 0) >= 75 for e in goals)
 
-            home["first_half_available"] += 1
-            away["first_half_available"] += 1
-            home["late_available"] += 1
-            away["late_available"] += 1
-            home["first_half_scored"] += int(first_home)
-            home["first_half_conceded"] += int(first_away)
-            away["first_half_scored"] += int(first_away)
-            away["first_half_conceded"] += int(first_home)
-            home["late_scored"] += int(late_home)
-            home["late_conceded"] += int(late_away)
-            away["late_scored"] += int(late_away)
-            away["late_conceded"] += int(late_home)
+            first_half_attribution_complete = all(team_id is not None for _event, team_id in first_half_goals)
+            late_attribution_complete = all(team_id is not None for _event, team_id in late_goals)
+            first_home = (
+                any(team_id == home_id for _event, team_id in first_half_goals)
+                if first_half_attribution_complete else None
+            )
+            first_away = (
+                any(team_id == away_id for _event, team_id in first_half_goals)
+                if first_half_attribution_complete else None
+            )
+            late_home = (
+                any(team_id == home_id for _event, team_id in late_goals)
+                if late_attribution_complete else None
+            )
+            late_away = (
+                any(team_id == away_id for _event, team_id in late_goals)
+                if late_attribution_complete else None
+            )
 
-            home["home_first_half_available"] += 1
-            home["home_first_half_scored"] += int(first_home)
-            home["home_first_half_conceded"] += int(first_away)
-            home["home_late_available"] += 1
-            home["home_late_scored"] += int(late_home)
-            home["home_late_conceded"] += int(late_away)
-            away["away_first_half_available"] += 1
-            away["away_first_half_scored"] += int(first_away)
-            away["away_first_half_conceded"] += int(first_home)
-            away["away_late_available"] += 1
-            away["away_late_scored"] += int(late_away)
-            away["away_late_conceded"] += int(late_home)
+            if first_half_attribution_complete:
+                home["first_half_available"] += 1
+                away["first_half_available"] += 1
+                home["first_half_scored"] += int(first_home)
+                home["first_half_conceded"] += int(first_away)
+                away["first_half_scored"] += int(first_away)
+                away["first_half_conceded"] += int(first_home)
+                home["home_first_half_available"] += 1
+                home["home_first_half_scored"] += int(first_home)
+                home["home_first_half_conceded"] += int(first_away)
+                away["away_first_half_available"] += 1
+                away["away_first_half_scored"] += int(first_away)
+                away["away_first_half_conceded"] += int(first_home)
 
-            involvement_home = bool(first_home or first_away)
-            involvement_away = bool(first_home or first_away)
-            late_involvement = bool(late_home or late_away)
+            if late_attribution_complete:
+                home["late_available"] += 1
+                away["late_available"] += 1
+                home["late_scored"] += int(late_home)
+                home["late_conceded"] += int(late_away)
+                away["late_scored"] += int(late_away)
+                away["late_conceded"] += int(late_home)
+                home["home_late_available"] += 1
+                home["home_late_scored"] += int(late_home)
+                home["home_late_conceded"] += int(late_away)
+                away["away_late_available"] += 1
+                away["away_late_scored"] += int(late_away)
+                away["away_late_conceded"] += int(late_home)
+
+            involvement_home = bool(first_half_goals)
+            involvement_away = bool(first_half_goals)
+            late_involvement = bool(late_goals)
         else:
             involvement_home = involvement_away = late_involvement = None
 
