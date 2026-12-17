@@ -65,6 +65,19 @@ class HistoricalCacheAuditTests(unittest.TestCase):
         self.assertEqual(result["leagues_with_incomplete_event_history"], 1)
         self.assertTrue(result["warnings"])
 
+    def test_event_coverage_uses_verified_not_merely_cached_event_lists(self):
+        cache = self._cache()
+        league = cache["leagues"]["league-1"]
+        league["event_matches_cached"] = 2
+        league["event_matches_verified"] = 1
+        league["event_coverage_percent"] = 50.0
+        result = audit_history_cache(cache)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["event_matches_cached"], 2)
+        self.assertEqual(result["event_matches_verified"], 1)
+        self.assertEqual(result["event_coverage_percent"], 50.0)
+        self.assertEqual(result["leagues_with_incomplete_event_history"], 1)
+
     def test_inconsistent_venue_totals_and_rates_fail_audit(self):
         cache = self._cache()
         team = cache["leagues"]["league-1"]["teams"]["team-1"]
