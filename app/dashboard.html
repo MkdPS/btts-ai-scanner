@@ -362,7 +362,7 @@ main{max-width:1460px;padding-top:34px}
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="6">Chargement des données…</td></tr></tbody></table></div>
- <p class="perfnote" id="recurrenceNote">Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
+ <p class="perfnote" id="recurrenceNote">Championnats uniquement : les coupes et compétitions internationales sont exclues. Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
  <button class="refresh" id="recurrenceRefresh" type="button">↻ Actualiser les récurrences</button>
 </section>
 <div class="foot" id="foot">Sélections classées par date et heure de coup d’envoi · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
@@ -611,7 +611,7 @@ function renderRecurrence(){
  if(!recurrenceData||recurrenceData.status!=="ok"){
   const row=node("tr"),cell=node("td","","Historique récent indisponible. La synchronisation quotidienne doit d'abord reconstruire les 20 derniers matchs avec leurs événements.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
   $("recurrenceCount").textContent="En attente de synchronisation";
-  $("recurrenceNote").textContent="Équipes sans historique récent exploitable : "+(recurrenceData?.teams_missing_recent_history??"—")+". Aucun taux n'est estimé à partir de données absentes.";
+  $("recurrenceNote").textContent="Championnats uniquement : coupes et compétitions internationales exclues. Équipes sans historique récent exploitable : "+(recurrenceData?.teams_missing_recent_history??"—")+". Aucun taux n'est estimé à partir de données absentes.";
   return;
  }
  const market=$("recurrenceMarket").value,metric=$("recurrenceMetric").value,window=$("recurrenceWindow").value;
@@ -621,7 +621,7 @@ function renderRecurrence(){
   .sort((a,b)=>b.stats[metric]-a.stats[metric]||b.stats.sample_matches-a.stats.sample_matches)
   .slice(0,50);
  $("recurrenceCount").textContent=rows.length+" équipes éligibles · "+recurrenceData.teams_count+" analysées";
- if(!rows.length){const row=node("tr"),cell=node("td","","Aucune équipe ne remplit actuellement le minimum de données vérifiées pour ce filtre.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);return;}
+ if(!rows.length){const row=node("tr"),cell=node("td","","Aucune équipe de championnat ne remplit actuellement le minimum de données vérifiées pour ce filtre.");cell.colSpan=6;row.appendChild(cell);body.appendChild(row);$("recurrenceNote").textContent="Championnats uniquement : coupes et compétitions internationales exclues. Aucune équipe ne remplit le minimum de données vérifiées.";return;}
  rows.forEach((item,index)=>{
   const t=item.team,s=item.stats,row=node("tr");
   [String(index+1),(t.team_name||"Équipe")+" · "+(t.country||""),t.league_name||"—",
@@ -629,7 +629,7 @@ function renderRecurrence(){
    Number(s.coverage_percent).toFixed(1)+"%"].forEach(value=>row.appendChild(node("td","",value)));
   body.appendChild(row);
  });
- $("recurrenceNote").textContent="Indicateur : l'équipe "+metricLabels[metric]+". Fenêtre : "+window+" derniers matchs. Minimum requis : "+safelyMin(window)+" matchs avec événements vérifiés. Cache : "+(recurrenceData.generated_at?new Date(recurrenceData.generated_at).toLocaleString("fr-FR"):"date inconnue")+". Classement informatif, non intégré aux scores de sélection.";
+ $("recurrenceNote").textContent="Championnats uniquement : coupes et compétitions internationales exclues ("+(recurrenceData.excluded_cup_or_international_competitions??0)+" compétitions écartées). Indicateur : l'équipe "+metricLabels[metric]+". Fenêtre : "+window+" derniers matchs. Minimum requis : "+safelyMin(window)+" matchs avec événements vérifiés. Cache : "+(recurrenceData.generated_at?new Date(recurrenceData.generated_at).toLocaleString("fr-FR"):"date inconnue")+". Classement informatif, non intégré aux scores de sélection.";
 }
 async function loadRecurrenceFixtures(){
  const body=$("recurrenceFixtureRows");
