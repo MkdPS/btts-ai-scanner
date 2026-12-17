@@ -51,6 +51,12 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertEqual(dashboard.count('id="listTitle"'), 1)
         self.assertEqual(dashboard.count('id="listCount"'), 1)
 
+    def test_manual_live_odds_picker_only_lists_pending_btts_selections(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn('row.scanner==="BTTS"&&(row.status==="pending"||!row.status)', dashboard)
+        self.assertIn('capture_type:"live_entry"', dashboard)
+        self.assertNotIn('pre_validation_goal</option>', dashboard)
+
     def test_dashboard_exposes_data_quality_and_calibration_notes(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertIn('id="diaggrid"', dashboard)
