@@ -81,10 +81,18 @@ def _window_metrics(recent: list[dict], market: str, window: int, venue: str | N
     if venue:
         rows = [row for row in rows if row.get("venue") == venue]
     available = [row for row in rows if row.get("event_available") is True]
-    scored = [row.get(f"{market}_scored") for row in available]
-    conceded = [row.get(f"{market}_conceded") for row in available]
+    # A goal event can be known to have happened while its credited team is
+    # unavailable (for example, an own goal without a usable running score).
+    # Such a match may inform involvement, but not scored/conceded recurrence.
+    attributed = [
+        row for row in available
+        if isinstance(row.get(f"{market}_scored"), bool)
+        and isinstance(row.get(f"{market}_conceded"), bool)
+    ]
+    scored = [row.get(f"{market}_scored") for row in attributed]
+    conceded = [row.get(f"{market}_conceded") for row in attributed]
     involvement = [row.get(f"{market}_involvement") for row in available]
-    covered = len(available)
+    covered = len(attributed)
     minimum = VENUE_MIN_COVERAGE[window] if venue else WINDOW_MIN_COVERAGE[window]
     return {
         "scored_rate": _rate(scored),
