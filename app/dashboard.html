@@ -83,6 +83,18 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .perfbar{height:6px;border-radius:8px;background:#34465e;margin-top:11px;overflow:hidden}
 .perfbar span{display:block;height:100%;background:linear-gradient(90deg,#239a72,#53dfaa);border-radius:8px}
 .perfnote{color:var(--muted);font-size:10px;margin-top:13px;line-height:1.6}
+.insightcard{background:linear-gradient(145deg,rgba(23,42,65,.92),rgba(16,31,50,.96));border:1px solid rgba(105,145,185,.2);border-radius:15px;padding:15px;min-width:0}
+.insightcard h4{margin:0 0 8px;color:#dce9f7;font-size:11px}
+.insightstatus{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(66,224,173,.1);border:1px solid rgba(66,224,173,.2);color:#9cebd0;font-size:9px;font-weight:850;margin:3px 0 8px}
+.insightstatus.warn{background:rgba(245,199,111,.09);border-color:rgba(245,199,111,.22);color:#f5d28f}
+.insightstatus.info{background:rgba(139,188,255,.09);border-color:rgba(139,188,255,.2);color:#b8d5ff}
+.insightcard p{margin:7px 0;color:#aebfd2;font-size:10px;line-height:1.6}
+.insightcard strong{color:#f1f7fc}
+.insightcard .insightmetric{font-size:23px;font-weight:950;letter-spacing:-.04em;color:#f5fbff;font-variant-numeric:tabular-nums}
+.insightlist{margin:8px 0 0;padding-left:17px;color:#aebfd2;font-size:10px;line-height:1.7}
+#insightgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){#insightgrid{grid-template-columns:1fr}}
+
 .foot{margin-top:28px;padding-top:18px;border-top:1px solid #1e3047;color:#8296b0;font-size:10px;text-align:center}
 .loader{display:inline-block;width:13px;height:13px;border:2px solid #61738b;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -429,6 +441,12 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <div class="performancehead"><h3>Backtest historique · walk-forward</h3><span class="count" id="backtestUpdated">En attente du premier rapport</span></div>
  <div class="perfgrid" id="backtestgrid"><div class="empty">Le backtest sera publié après la synchronisation complète des archives.</div></div>
  <div class="perfnote" id="backtestnote">Les statistiques de chaque match sont reconstruites uniquement avec les rencontres antérieures. Les cotes historiques manquent encore : aucun ROI ne sera inventé. Les sélections Late Goal en direct ne sont pas incluses dans ce backtest.</div>
+</section>
+<section class="performance" id="intelligenceInsights">
+ <div class="performancehead"><h3>🧠 Intelligence Data · Ce que les chiffres nous apprennent</h3><span class="count" id="insightUpdated">Analyse automatique du rapport</span></div>
+ <p class="perfnote">Cette lecture transforme les résultats du walk-forward en explications et en priorités de travail. Elle distingue les faits mesurés, les limites de l'échantillon et les actions à tester. Elle ne modifie jamais les coefficients.</p>
+ <div class="perfgrid" id="insightgrid"><div class="empty">Chargement des interprétations statistiques…</div></div>
+ <div class="perfnote" id="insightnote">Les taux observés ne sont pas des garanties. Les résultats restent séparés par stratégie et les matchs futurs ne servent jamais à reconstruire les prédictions historiques.</div>
 </section>
 <div class="toolbar">
  <div class="tabs" role="tablist">
@@ -905,11 +923,104 @@ function renderBacktest(){
  }).join(" · ");
  $("backtestnote").textContent="Backtest walk-forward chronologique : "+(backtestData.matches_in_archive_window||0).toLocaleString("fr-FR")+" matchs dans les archives · "+(backtestData.leagues_tested||0)+" championnats testés. Les prédictions n'utilisent que les matchs antérieurs au coup d'envoi. Brier BTTS : "+(brier==null?"en attente":Number(brier).toFixed(5))+" (plus bas = meilleur). Calibration BTTS pour les scores 75+ : "+calibration+". ROI non calculé faute de cotes historiques vérifiées. Late Goal live exclu faute d'instantanés horodatés. Sensibilité des pondérations : "+(weightCoverage||"en attente")+". Aucun ajustement automatique des coefficients.";
 }
+function wilsonInterval(wins,total){
+ if(!total)return null;
+ const z=1.96,p=wins/total,z2=z*z,den=1+z2/total;
+ const center=(p+z2/(2*total))/den;
+ const margin=z*Math.sqrt((p*(1-p)+z2/(4*total))/total)/den;
+ return [Math.max(0,(center-margin)*100),Math.min(100,(center+margin)*100)];
+}
+function insightCard(title,status,body,kind="info"){
+ const card=node("article","insightcard");
+ card.appendChild(node("h4","",title));
+ card.appendChild(node("span","insightstatus "+(kind==="warn"?"warn":kind==="info"?"info":""),status));
+ body.forEach(line=>{const p=node("p");p.textContent=line.replaceAll("<strong>","").replaceAll("</strong>","");card.appendChild(p);});
+ return card;
+}
+function renderInsights(){
+ const root=$("insightgrid");if(!root)return;root.textContent="";
+ if(!backtestData||backtestData.status!=="ok"){
+  root.appendChild(node("div","empty","L'analyse pédagogique apparaîtra dès que le rapport walk-forward sera disponible."));
+  return;
+ }
+ const markets=backtestData.markets||{},thresholds=backtestData.threshold_analysis||{},availability=backtestData.strategy_availability||{};
+ const btts=markets.BTTS||{},fh=markets["First Half Goal"]||{},late=availability["Late Goal"]||{};
+ const btts75=thresholds.BTTS?.["75"]||{},fh75=thresholds["First Half Goal"]?.["75"]||{};
+ const bins=backtestData.btts_calibration?.bins||[];
+ const highBins=bins.filter(x=>["75-80","80-90","90-100"].includes(x.range));
+ const bttsN=Number(btts75.won||0)+Number(btts75.lost||0);
+ const bttsCI=wilsonInterval(Number(btts75.won||0),bttsN);
+ const bttsGap=highBins.length?highBins.reduce((sum,x)=>sum+(Number(x.mean_predicted_percent)-Number(x.observed_percent))*Number(x.sample),0)/highBins.reduce((sum,x)=>sum+Number(x.sample),0):null;
+ const thresholdRows=[75,80,85,90].map(t=>{const x=thresholds.BTTS?.[String(t)];return x?"≥"+t+" : "+Number(x.success_rate??0).toFixed(1)+"% ("+Number(x.selected||0)+" sélections"+(x.minimum_sample_met?"":" · petit échantillon")+")":null;}).filter(Boolean);
+ const bttsBody=[
+  "<strong>"+Number(btts.selected||0).toLocaleString("fr-FR")+" sélections</strong> au seuil 75/100, dont "+Number(btts.won||0)+" gagnées et "+Number(btts.lost||0)+" perdues sur le backtest.",
+  "Sensibilité du seuil : "+(thresholdRows.join(" · ")||"comparaison indisponible")+". Cela permet de voir le compromis entre volume de sélections et taux observé ; le seuil officiel reste 75/100.",
+  "La réussite observée au seuil 75 est de <strong>"+(btts75.success_rate==null?"non disponible":Number(btts75.success_rate).toFixed(2)+"%")+"</strong>"+(bttsCI?" ; intervalle de confiance à 95% approximatif : "+bttsCI[0].toFixed(1)+"–"+bttsCI[1].toFixed(1)+"%.":"; aucun résultat décisif exploitable."),
+  bttsGap==null?"La calibration des scores 75+ n'est pas encore disponible.":"Sur les tranches 75+, le score moyen surestime la fréquence observée d'environ <strong>"+bttsGap.toFixed(1)+" points</strong> en moyenne pondérée. Ce décalage doit être étudié avant de présenter le score comme une probabilité."
+ ];
+ root.appendChild(insightCard("1 · BTTS — interprétation du score","Calibration à auditer",bttsBody,"warn"));
+ const binCard=node("article","insightcard");binCard.appendChild(node("h4","","BTTS — où le modèle se trompe-t-il ?"));
+ binCard.appendChild(node("span","insightstatus info","Lecture par tranche de score"));
+ if(!highBins.length)binCard.appendChild(node("p","","Aucune tranche de score 75+ suffisamment documentée."));
+ highBins.forEach(x=>{
+  const diff=Number(x.mean_predicted_percent)-Number(x.observed_percent);
+  const p=node("p");
+  p.textContent=x.range+" : score moyen "+Number(x.mean_predicted_percent).toFixed(1)+"%, fréquence réelle "+Number(x.observed_percent).toFixed(1)+"% (n="+Number(x.sample)+"). "+(diff>2?"Le score est trop optimiste de "+diff.toFixed(1)+" points.":diff< -2?"Le score est prudent de "+Math.abs(diff).toFixed(1)+" points.":"L'écart est faible dans cet échantillon.");
+  binCard.appendChild(p);
+ });
+ binCard.appendChild(node("p","","Action : examiner les variables des gagnants et perdants, puis tester une calibration séparée sur une période chronologique non utilisée pour l'ajustement."));
+ root.appendChild(binCard);
+ const fhN=Number(fh75.won||0)+Number(fh75.lost||0),fhCI=wilsonInterval(Number(fh75.won||0),fhN);
+ const fhBody=[
+  "Le moteur a évalué <strong>"+Number(fh.evaluated||0).toLocaleString("fr-FR")+" matchs</strong> et retenu "+Number(fh.selected||0)+" sélections au seuil de 75.",
+  "Résultat observé : <strong>"+(fh75.success_rate==null?"pas encore calculable":Number(fh75.success_rate).toFixed(1)+"%")+"</strong> sur "+fhN+" matchs décidés"+(fhCI?" ; intervalle de confiance à 95% approximatif : "+fhCI[0].toFixed(1)+"–"+fhCI[1].toFixed(1)+"%.":"")+" .",
+  fhN<30?"L'échantillon est trop petit pour confirmer la méthode. Trois réussites sur quatre peuvent sembler prometteuses, mais une seule défaite supplémentaire ferait fortement varier le taux.":"L'échantillon dépasse le seuil exploratoire ; il faut encore vérifier la stabilité par ligue et par période."
+ ];
+ root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
+ const lateBody=[
+  "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
+  "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
+  "Action : enregistrer à chaque observation la minute, le score, les indicateurs disponibles, le score IA, la décision ≥75 ou non, puis le résultat final. Sans ces snapshots, aucune conclusion de performance ne doit être publiée."
+ ];
+ root.appendChild(insightCard("3 · Late Goal — mesure en direct","Pas de conclusion prématurée",lateBody,"warn"));
+ const skipped=Object.entries(backtestData.skipped_reasons||{}).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,4);
+ const skipCard=node("article","insightcard");skipCard.appendChild(node("h4","","4 · Qualité et couverture des données"));
+ skipCard.appendChild(node("span","insightstatus info","Pourquoi des matchs sont écartés ?"));
+ const meanings={
+  fewer_than_8_prior_matches_in_league:"Pas assez d'historique antérieur dans le championnat : le moteur évite de calculer sur une base trop courte.",
+  team_history_missing:"Historique d'une équipe absent : aucune valeur n'est inventée.",
+  BTTS_insufficient_team_or_venue_sample:"Échantillon équipe ou domicile/extérieur insuffisant pour le BTTS.",
+  First_Half_Goal_insufficient_event_sample:"Pas assez d'événements vérifiés pour calculer la récurrence en première période.",
+  event_history_missing_or_inconsistent_for_target:"Historique des événements incomplet ou incohérent pour la période ciblée.",
+  First_Half_Goal_missing_rates:"Taux de première mi-temps indisponibles."
+ };
+ if(!skipped.length)skipCard.appendChild(node("p","","Aucun motif d'exclusion détaillé dans le rapport."));
+ skipped.forEach(([key,value])=>{
+  const label=key.replaceAll("_"," ");
+  const meaning=meanings[key]||"Le volume correspond à des données qui ne satisfont pas les contrôles de fiabilité.";
+  const p=node("p");p.textContent=Number(value).toLocaleString("fr-FR")+" matchs — "+label+" : "+meaning;skipCard.appendChild(p);
+ });
+ root.appendChild(skipCard);
+ const weight=backtestData.weight_sensitivity||{};
+ const weightNotes=Object.entries(weight).map(([market,profiles])=>{
+  const tested=Object.values(profiles||{}).filter(x=>x.minimum_sample_met===true).length;
+  return "<strong>"+market+"</strong> : "+(tested?"comparaisons avec échantillon minimum atteint":"échantillon insuffisant pour départager les pondérations");
+ });
+ const policy=insightCard("5 · Décision d'amélioration","Aucun changement automatique",[
+  "Priorité BTTS : mesurer et corriger la calibration des scores, pas augmenter artificiellement les notes.",
+  "Priorité première mi-temps : accumuler un échantillon prospectif plus large et analyser les facteurs associés aux buts avant la pause.",
+  "Priorité Late Goal : construire un historique de snapshots live avant tout backtest.",
+  "Sensibilité des coefficients : "+(weightNotes.join(" · ")||"non disponible")+". <strong>Aucun coefficient n'est modifié</strong> tant qu'un test indépendant ne démontre pas une amélioration."
+ ],"");
+ root.appendChild(policy);
+ $("insightUpdated").textContent=backtestData.generated_at?"Rapport analysé le "+new Date(backtestData.generated_at).toLocaleString("fr-FR"):"Analyse disponible";
+ $("insightnote").textContent="Méthode : walk-forward chronologique sans fuite d'information. Les intervalles sont indicatifs (Wilson à 95%). Une corrélation ou une récurrence historique ne prouve pas une capacité prédictive. Les cotes historiques sont absentes : aucun ROI n'est calculé.";
+}
 async function loadBacktest(){
  try{
   const response=await fetch("/api/scan/backtest",{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
-  backtestData=await response.json();renderBacktest();
+  backtestData=await response.json();renderBacktest();renderInsights();
  }catch(err){
   $("backtestgrid").textContent="";
   $("backtestgrid").appendChild(node("div","empty","Rapport de backtest temporairement indisponible."));
