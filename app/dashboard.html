@@ -432,6 +432,10 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <div class="performancehead"><h3>Validation des méthodes · version par version</h3><span class="count">Depuis le lancement</span></div>
  <div class="perfgrid" id="evaluationgrid"><div class="empty">Chargement du contrôle chronologique…</div></div>
  <div class="perfnote" id="prospectiveNote">Une seule première observation admissible par match, marché et version. Les résultats en attente ou ambigus ne comptent pas.</div>
+ <details class="matchdetails"><summary>Consulter les évaluations du journal brut</summary>
+  <div class="perfnote">Historique non filtré par version ni phase de match, selon la période sélectionnée. Ne constitue pas une validation prospective.</div>
+  <div class="perfgrid" id="rawEvaluationGrid"></div>
+ </details>
 </section>
 <section class="performance">
  <div class="performancehead"><h3>Journal historique par championnat et stratégie</h3><span class="count">Matchs terminés uniquement</span></div>
@@ -648,6 +652,28 @@ function renderPerformance(){
    $("prospectiveNote").textContent="Comparaison depuis le lancement, indépendante du filtre du journal historique. "+rejected+" snapshots exclus ou répétés. Journal brut : "+(after.evaluations||0)+" évaluations et "+(after.selections||0)+" sélections pré-match enregistrées après le coup d’envoi ; "+(nonlive.evaluations||0)+" anciennes évaluations Late Goal non-live. Les observations live mesurent les buts après le score capturé, pas un pari exécuté. Aucun ROI sans cotes vérifiées.";
   }
  }
+ const rawRoot=$("rawEvaluationGrid");
+ if(rawRoot){
+  rawRoot.textContent="";
+  for(const name of names){
+   const rows=(performanceData.evaluations||[]).filter(row=>{
+    if(row.scanner!==name)return false;
+    if(!days)return true;
+    const stamp=Date.parse(row.evaluated_at||"");
+    return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;
+   });
+   const retained=rows.filter(row=>row.selected===true),rejected=rows.filter(row=>row.selected!==true);
+   const desc=group=>{
+    const won=group.filter(row=>row.market_outcome==="won").length,lost=group.filter(row=>row.market_outcome==="lost").length;
+    return won+" gagnés · "+lost+" perdus · "+(group.length-won-lost)+" non résolus"+(won+lost?" · "+(100*won/(won+lost)).toFixed(1)+"%":"");
+   };
+   const card=node("article","perfcard");card.appendChild(node("h4","",titles[name]));
+   card.appendChild(node("div","perfmeta",rows.length+" évaluations brutes"));
+   card.appendChild(node("div","perfmeta","Retenus : "+desc(retained)));
+   card.appendChild(node("div","perfmeta","Sous le seuil : "+desc(rejected)));
+   rawRoot.appendChild(card);
+  }
+ }
  $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Journal brut, incluant des entrées anciennes non admissibles au contrôle chronologique ; ne pas assimiler ce taux à une validation prospective. Les données manquantes restent en attente. Journal d'audit : "+(performanceData.audit_log||[]).length+" événements. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
  const leagueRoot=$("leagueperfgrid");leagueRoot.textContent="";
  const leagueRows=[];
@@ -767,7 +793,7 @@ $("liveOddsForm").addEventListener("submit",async event=>{
 });
 async function loadPerformance(){
  try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();renderLiveOdds();}
- catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));$("evaluationgrid").textContent="";$("evaluationgrid").appendChild(node("div","empty","Contrôle chronologique indisponible."));}
+ catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));$("evaluationgrid").textContent="";$("evaluationgrid").appendChild(node("div","empty","Contrôle chronologique indisponible."));$("rawEvaluationGrid").textContent="";}
 }
 
 async function loadRecurrence(){
