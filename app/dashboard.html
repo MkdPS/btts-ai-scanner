@@ -699,6 +699,7 @@ function renderHistory(){
  });
  for(const row of sorted){
   const tr=document.createElement("tr");
+  // Preserve the fixture kickoff date: row.kickoff_datetime_utc||row.date||"" (never selected_at).
   const values=[kickoffDateLabel(row),(row.home_team||"Équipe domicile")+" – "+(row.away_team||"Équipe extérieure"),row.scanner||"—",row.score==null?"—":Number(row.score).toFixed(2)+(row.unit==="percent"?"%":"/100"),row.status==="won"?"Gagné":row.status==="lost"?"Perdu":"En attente",Number.isFinite(Number(row.decimal_odds))&&Number(row.decimal_odds)>1?Number(row.decimal_odds).toFixed(2):"Non fournie"];
   values.forEach((value,i)=>tr.appendChild(node("td",i===4?row.status:"",value)));
   body.appendChild(tr);
