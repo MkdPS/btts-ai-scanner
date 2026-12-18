@@ -519,16 +519,20 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <div class="sectionhead"><h3>But Équipe AI +0,5 — expérimentation</h3><span class="count" id="tgStatus">Chargement…</span></div>
  <p class="perfnote">Une équipe identifiée marque au moins un but en temps réglementaire. Module indépendant, aucune sélection dans le scanner principal. Score ≥ 75/100, non calibré ; tous les critères contextuels doivent être documentés avant le match.</p>
  <div class="perfgrid" id="tgSummary"></div>
+ <p class="perfnote" id="tgAutomation"></p>
+ <div class="sectionhead" style="margin-top:24px"><h3>Contrôle des sources</h3></div><div class="perfgrid" id="tgEvidence"></div>
+ <details class="matchdetails"><summary>Couverture documentaire par critère</summary><div id="tgCriteria" class="detailgrid"></div></details>
  <div class="sectionhead" style="margin-top:24px"><h3>Enjeux sportifs et lieu du match</h3></div>
  <div class="perfgrid" id="tgGroups"></div>
- <p class="perfnote">Le taux est calculé uniquement sur les résultats terminés et avec critères intégralement documentés. Les cellules vides signifient « non mesurable », et non 0 %.</p>
+ <p class="perfnote">Le taux est calculé uniquement sur les résultats terminés et avec critères intégralement documentés. Une catégorie est attribuée une seule fois selon l’enjeu dominant. Moins de 30 résultats : échantillon exploratoire. Les intervalles à 95 % sont indicatifs (matchs et équipes corrélés).</p>
  <div class="sectionhead" style="margin-top:24px"><h3>Cohorte expérimentale — historique et contrôles</h3></div>
  <p class="perfnote" id="tgCohortNote"></p>
  <div class="filters" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-  <select id="tgFilter" aria-label="Filtre expérimental"><option value="strict">Critères tous documentés</option><option value="priority">Dossiers prioritaires (proxy Elo)</option><option value="score">Score ≥ 75, sans validation contextuelle</option><option value="control">Contrôles sous le seuil</option><option value="all">Toutes les observations</option></select>
+  <select id="tgFilter" aria-label="Filtre expérimental"><option value="strict">Critères tous documentés</option><option value="priority">Dossiers prioritaires (proxy Elo)</option><option value="score">Score ≥ 75, sans validation contextuelle</option><option value="control">Contrôles sous le seuil</option><option value="conflict">Divergences de sources</option><option value="all">Toutes les observations</option></select>
   <select id="tgVenue" aria-label="Lieu"><option value="all">Domicile et extérieur</option><option value="home">Domicile</option><option value="away">Extérieur</option></select>
  </div>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Date (Paris)</th><th>Équipe cible / adversaire</th><th>Lieu</th><th>Score</th><th>Enjeu</th><th>Validation et preuves</th><th>Résultat</th></tr></thead><tbody id="tgRows"></tbody></table></div>
+ <div class="row" style="display:flex;gap:8px;align-items:center;margin-top:12px"><button class="refresh" id="tgPrev" type="button">Précédent</button><span class="count" id="tgPageLabel"></span><button class="refresh" id="tgNext" type="button">Suivant</button></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Étude historique exploratoire</h3></div>
  <div class="perfgrid" id="tgPilot"></div>
  <p class="perfnote">Le pilote ne valide pas la formation : l'enjeu immédiat et les données de supériorité structurelle ne sont pas reconstitués. Le proxy Elo n'est qu'un outil de recherche. Aucun rendement financier calculable sans cotes vérifiées.</p>
@@ -778,30 +782,56 @@ function renderHistory(){
   body.appendChild(tr);
  }
 }
-let tgData=null;
+let tgData=null,tgPage=0;
+const TG_PAGE_SIZE=50;
 function tgCard(root,title,main,detail){
  const card=node("div","perfcard");card.append(node("h4","",title),node("strong","",main),node("p","perfnote",detail));root.appendChild(card);
 }
 function tgMetric(root,title,m){
- tgCard(root,title,m.rate_pct==null?"—":m.rate_pct.toFixed(2)+" %",m.n+" observations · "+m.won+" marquées · "+m.lost+" non marquées · "+m.pending+" en attente");
+ const ci=m.wilson_95_nominal_pct;
+ const detail=m.n+" validées · "+m.won+" marquées · "+m.lost+" non marquées · "+m.pending+" en attente"+(m.documented_direction_n!=null?" · "+m.documented_direction_n+" enjeux documentés":"")+(ci?" · IC 95 % indicatif "+ci[0]+"–"+ci[1]+" %":"")+(m.sample_status==="exploratory"?" · Échantillon exploratoire":"");
+ tgCard(root,title,m.rate_pct==null?"—":m.rate_pct.toFixed(2)+" %",detail);
 }
 function renderTeamGoal(){
  if(!tgData||tgData.status!=="ok")return;
- const d=tgData,summary=$("tgSummary"),groups=$("tgGroups"),pilot=$("tgPilot"),body=$("tgRows");
- [summary,groups,pilot,body].forEach(el=>el.textContent="");
+ const d=tgData,summary=$("tgSummary"),groups=$("tgGroups"),pilot=$("tgPilot"),body=$("tgRows"),evidence=$("tgEvidence");
+ [summary,groups,pilot,body,evidence,$("tgCriteria")].forEach(el=>el.textContent="");
  tgCard(summary,"Critères entièrement documentés",d.strict.n,d.strict.pending+" en attente · "+(d.strict.rate_pct==null?"Taux non mesurable":d.strict.rate_pct+" %"));
  tgCard(summary,"Observations avant le match",d.observations,d.score_signals.n+" au seuil · "+d.controls.n+" sous le seuil");
  tgCard(summary,"Dossiers prioritaires",d.priority.n,d.fixture_confirmations+" calendriers documentés · filtre provisoire");
  for(const [key,label] of Object.entries({home_defend:"Domicile · Défendre",home_gain:"Domicile · Conquérir",away_defend:"Extérieur · Défendre",away_gain:"Extérieur · Conquérir"}))tgMetric(groups,label,d.groups[key]);
+ const auto=d.automation||{}, counts=d.automatic_evidence_counts||{}, diag=auto.diagnostics||{};
+ const labels={ok:"Collecte automatique opérationnelle",blocked:"Collecte bloquée — données à vérifier",stale:"Rapport ancien",initial_only:"Cohorte initiale — collecte automatique non confirmée"};
+ $("tgAutomation").textContent=(labels[auto.status]||"Statut automatique inconnu")+
+   (auto.last_successful_run?" · Dernière collecte réussie "+new Date(auto.last_successful_run).toLocaleString("fr-FR",{timeZone:"Europe/Paris"})+" (Paris)":"")+
+   (diag.coherent_leagues!=null?" · "+diag.coherent_leagues+"/"+auto.max_pilot_leagues+" championnats pilotes cohérents":"")+
+   (diag.reason?" · "+diag.reason:"")+(auto.source_errors!=null?" · "+auto.source_errors+" fichiers externes indisponibles":"");
+ tgCard(evidence,"Rapprochements concordants",counts.concordant||0,"Calendrier (jour) et points/matchs cohérents entre deux sources — pas de validation de l'enjeu.");
+ tgCard(evidence,"Divergences à vérifier",d.source_conflicts||0,"Bloquées : rapprochement contradictoire.");
+ tgCard(evidence,"Données incomplètes ou non rapprochées",(counts.unavailable||0)+(counts.source_incomplete||0)+(counts.identity_unmatched||0),"Jamais assimilées à des preuves. Valeurs et enjeux : revue documentaire obligatoire.");
+ for(const [key,label] of Object.entries(d.criteria||{})){
+  const c=node("div","detailbox");c.append(node("strong","",label),node("span","",(d.evidence_coverage?.[key]||0)+" / "+d.observations+" documentés"));$("tgCriteria").appendChild(c);
+ }
  const f=$("tgFilter").value,v=$("tgVenue").value;
- const rows=d.records.filter(r=>(v==="all"||v===r.side)&&(f==="all"||(f==="strict"&&r.strict_validated)||(f==="priority"&&r.priority)||(f==="score"&&r.passes_score)||(f==="control"&&!r.passes_score)));
- $("tgCohortNote").textContent="Observation figée le "+new Date(d.observed_at).toLocaleString("fr-FR",{timeZone:"Europe/Paris"})+" (Paris). "+rows.length+" dossiers affichés. Résultats rapprochés avec l'archive après le jour du match ; pas de nouvelle cohorte automatique.";
+ const rows=d.records.filter(r=>(v==="all"||v===r.side)&&(f==="all"||(f==="strict"&&r.strict_validated)||(f==="priority"&&r.priority)||(f==="score"&&r.passes_score)||(f==="control"&&!r.passes_score)||(f==="conflict"&&r.source_conflict)));
+ const pages=Math.max(1,Math.ceil(rows.length/TG_PAGE_SIZE));tgPage=Math.min(tgPage,pages-1);
+ $("tgPrev").disabled=tgPage===0;$("tgNext").disabled=tgPage>=pages-1;$("tgPageLabel").textContent="Page "+(tgPage+1)+"/"+pages;
+ $("tgCohortNote").textContent="Première cohorte : "+new Date(d.observed_at).toLocaleString("fr-FR",{timeZone:"Europe/Paris"})+" (Paris). "+rows.length+" dossiers dans ce filtre. Les observations sont figées avant le match et rapprochées après le jour du match.";
  $("tgStatus").textContent="Test indépendant · "+d.strict.n+" validée(s)";
  if(!rows.length){const tr=node("tr"),td=node("td","","Aucun dossier ne réunit tous les critères documentés.");td.colSpan=7;tr.appendChild(td);body.appendChild(tr);}
- for(const r of rows){
-  const tr=node("tr"),status=r.strict_validated?"Critères documentés":r.passes_score?"Incomplet · non validé":"Sous le seuil";
+ for(const r of rows.slice(tgPage*TG_PAGE_SIZE,(tgPage+1)*TG_PAGE_SIZE)){
+  const tr=node("tr"),status=r.source_conflict?"Divergence · bloqué":r.strict_validated?"Critères documentés":r.passes_score?"Incomplet · non validé":"Sous le seuil";
   [dateTime({kickoff_datetime_utc:r.kickoff_utc}),r.team_name+" / "+r.opponent_name,r.side==="home"?"Domicile":"Extérieur",r.score.toFixed(2)+"/100",r.direction==="defend"?"Défendre":r.direction==="gain"?"Conquérir":"Non documenté"].forEach(x=>tr.appendChild(node("td","",x)));
   const td=node("td"),details=node("details",""),sum=node("summary","",status);details.appendChild(sum);
+  const e=r.automatic_evidence;
+  if(e){
+   const el=node("p","perfnote","Contrôle automatique : "+({concordant:"concordant",conflict:"divergent",source_incomplete:"source secondaire incomplète",identity_unmatched:"identité non rapprochée",unavailable:"indisponible"}[e.status]||"indisponible"));
+   details.appendChild(el);
+   const t=e.local_table;
+   if(t)details.appendChild(node("p","perfnote","Archive PitchAPI : équipe "+t.target.points+" pts / "+t.target.played+" matchs, adversaire "+t.opponent.points+" pts / "+t.opponent.played+" matchs. Écart au voisin supérieur : "+(t.gap_above??"—")+" pt(s), inférieur : "+(t.gap_below??"—")+" pt(s). Classement indicatif, enjeu non déduit."));
+   for(const h of (e.historical_seasons||[]))details.appendChild(node("p","perfnote",h.season+" : rang par points "+h.target.rank_min+"–"+h.target.rank_max+" / "+h.target.team_count+" ; adversaire "+h.opponent.rank_min+"–"+h.opponent.rank_max+" (indicatif)."));
+   if(e.current_source?.source_url?.startsWith("https://")){const a=node("a","","Source secondaire OpenFootball");a.href=e.current_source.source_url;a.target="_blank";a.rel="noopener noreferrer";details.appendChild(a);}
+  }
   for(const key of r.missing_criteria)details.appendChild(node("p","perfnote","Manquant : "+d.criteria[key]));
   for(const [key,claim] of Object.entries(r.documented_claims)){
    const p=node("p","perfnote",d.criteria[key]+" : "+claim.reason+" ");const a=node("a","","Source");
@@ -821,10 +851,12 @@ async function loadTeamGoal(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   tgData=await response.json();if(tgData.status!=="ok")throw new Error("Données indisponibles");
   renderTeamGoal();
- }catch(e){tgData=null;["tgSummary","tgGroups","tgPilot","tgRows"].forEach(id=>$(id).textContent="");$("tgStatus").textContent="Rapport indisponible";$("tgCohortNote").textContent="Impossible de charger le rapport expérimental.";}
+ }catch(e){tgData=null;["tgSummary","tgGroups","tgPilot","tgRows","tgEvidence"].forEach(id=>$(id).textContent="");$("tgStatus").textContent="Rapport indisponible";$("tgCohortNote").textContent="Impossible de charger le rapport expérimental.";}
  finally{$("tgRefresh").disabled=false;}
 }
-["tgFilter","tgVenue"].forEach(id=>$(id).addEventListener("change",renderTeamGoal));
+["tgFilter","tgVenue"].forEach(id=>$(id).addEventListener("change",()=>{tgPage=0;renderTeamGoal();}));
+$("tgPrev").addEventListener("click",()=>{if(tgPage>0){tgPage--;renderTeamGoal();}});
+$("tgNext").addEventListener("click",()=>{tgPage++;renderTeamGoal();});
 $("tgRefresh").addEventListener("click",loadTeamGoal);
 
 function setView(view){
