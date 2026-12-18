@@ -287,6 +287,11 @@ def build_team_history(matches: list[dict], events_by_match: dict[str, Any]) -> 
         evs = None
         if raw_events is not None:
             evs = reconcile_goal_events(raw_events, hs, aws, home_id, away_id)
+            # A score-reconciled goal list is not sufficient for period rates:
+            # every goal must also have a parseable minute. Otherwise the
+            # match could be falsely counted as having no first-half/late goal.
+            if evs is not None and any(_minute(event) is None for event in _goal_events(evs)):
+                evs = None
             if evs is None:
                 invalid_event_matches += 1
             else:
