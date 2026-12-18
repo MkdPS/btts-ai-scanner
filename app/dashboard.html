@@ -252,6 +252,134 @@ main{max-width:1460px;padding-top:34px}
  .stat small{font-size:9px;min-height:25px}
 }
 
+
+/* =========================================================
+   DESIGN SYSTEM 2026 — premium, calm, readable
+   Presentation only: no scanner rules, scores or API flows changed.
+   ========================================================= */
+:root{
+ --bg:#080d16;--panel:#101a28;--panel2:#152235;--line:rgba(151,177,207,.15);
+ --muted:#91a2b8;--text:#f3f6fb;--green:#42d6a2;--blue:#8ebcff;
+ --shadow:0 12px 34px rgba(0,0,0,.18);
+}
+html{scroll-padding-top:96px}
+body{
+ background:
+ radial-gradient(ellipse at 12% -12%,rgba(38,171,131,.11),transparent 34%),
+ radial-gradient(ellipse at 92% 0%,rgba(74,126,190,.09),transparent 30%),
+ var(--bg);
+ font-size:14px;line-height:1.55;letter-spacing:0;
+}
+main{max-width:1380px;padding:28px 34px 58px}
+.top{margin-bottom:20px;align-items:center}
+.logo{border-radius:15px;box-shadow:0 7px 22px rgba(44,211,157,.15)}
+.eyebrow{font-size:9px;letter-spacing:.2em}
+.title{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em}
+.sub{font-size:11px}
+.status{font-size:10px;padding:8px 12px}
+.hero{
+ padding:23px 26px;border-radius:18px;margin-bottom:15px;
+ background:linear-gradient(112deg,rgba(17,48,48,.94),rgba(15,29,46,.98) 66%,rgba(19,39,58,.96));
+ border-color:rgba(89,190,157,.2);box-shadow:var(--shadow)
+}
+.hero:after{opacity:.55}
+.hero h2{font-size:clamp(19px,2.2vw,24px)}
+.hero p{font-size:11px;line-height:1.65}
+.stats{gap:10px;margin:13px 0 17px}
+.stat{
+ min-height:88px;padding:14px 16px;border-radius:14px;
+ background:linear-gradient(145deg,#142236,#101a29);
+ border-color:var(--line);box-shadow:0 7px 20px rgba(0,0,0,.12)
+}
+.stat:before{width:2px;top:15px;bottom:15px}
+.stat small{font-size:9px;letter-spacing:.06em}
+.stat strong{font-size:clamp(22px,2.5vw,28px);margin-top:5px}
+.navviews{
+ top:8px;gap:5px;padding:6px;margin:8px 0 17px;
+ border-radius:13px;background:rgba(9,17,28,.94);
+ border-color:rgba(132,159,190,.16);box-shadow:0 8px 24px rgba(0,0,0,.18)
+}
+.navviews button{padding:9px 13px;font-size:11px;border-radius:9px}
+.navviews button.active{background:#17664f;border-color:rgba(66,214,162,.34);box-shadow:none}
+.guidebar{display:none}
+.navcaption{margin:12px 2px 6px}
+.toolbar{margin:18px 0 10px;padding:4px 0}
+.tabs{gap:6px}
+.tab,button{font-size:11px;padding:8px 12px;border-radius:9px}
+.tab.active{box-shadow:none}
+.refresh{background:#17263a}
+.filters{gap:8px;margin-bottom:12px}
+.filters input,.filters select{padding:10px 12px;font-size:11px;border-radius:9px}
+.sectionhead{margin:18px 0 10px}
+.sectionhead h3,.performancehead h3{font-size:14px;font-weight:800}
+.cards{gap:12px}
+.match{
+ padding:17px;border-radius:15px;background:#111e2e;
+ border-color:rgba(145,171,201,.15);box-shadow:0 7px 20px rgba(0,0,0,.12)
+}
+.match:before{width:2px;opacity:.65}
+.match:hover{transform:translateY(-1px);border-color:rgba(66,214,162,.32);box-shadow:0 10px 24px rgba(0,0,0,.17)}
+.teams{margin:19px 0 16px;font-size:15px}
+.score{font-size:29px}
+.scoremeter{margin-top:8px}
+.sample{font-size:9px;line-height:1.5;color:#8fa1b8}
+.diagnostics,.performance,.history{
+ padding:18px;border-radius:16px;background:#0f1a29;
+ border-color:rgba(145,171,201,.15);box-shadow:0 8px 24px rgba(0,0,0,.12)
+}
+.diaggrid,.perfgrid{gap:9px}
+.diagcard,.perfcard{padding:13px;border-radius:12px;background:#142236;border-color:rgba(145,171,201,.13)}
+.diagline{font-size:10px;padding:6px 0}
+.perfcard h4{font-size:10px}
+.rate{font-size:25px}
+.perfnote{font-size:10px;line-height:1.55}
+.historytable{font-size:10px}
+.historytable th,.historytable td{padding:10px 8px}
+.matchdetails summary{min-height:39px;font-size:11px}
+.qualitypanel{padding:12px}
+.detailbox{font-size:10px}
+.empty,.error{padding:23px;border-radius:13px}
+button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
+.filters input:focus-visible,.filters select:focus-visible{
+ outline:2px solid var(--green);outline-offset:2px
+}
+@media(min-width:1100px){
+ main{padding-top:32px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ main{padding:22px 20px 48px}
+ .diaggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ main{padding:17px 13px 38px}
+ .top{gap:10px}
+ .title{font-size:23px}
+ .sub{max-width:250px}
+ .hero{padding:19px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{min-height:78px;padding:12px}
+ .navviews{top:4px;margin:8px 0 13px}
+ .navviews button{padding:8px 11px}
+ .diagnostics,.performance,.history{padding:14px}
+ .diaggrid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .toolbar{align-items:flex-start}
+ .tabs{width:100%}
+}
+@media(max-width:420px){
+ main{padding-left:11px;padding-right:11px}
+ .status{font-size:9px;padding:7px 9px}
+ .logo{width:42px;height:42px;flex-basis:42px}
+ .title{font-size:20px}
+ .stat small{font-size:8px}
+ .stat strong{font-size:22px}
+ .teams{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
