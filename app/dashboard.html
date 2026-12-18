@@ -438,7 +438,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
   <button class="tab" data-filter="Late Goal">Late Goal</button>
   <button class="tab" data-filter="Late Goal Timing">Timing live</button>
  </div>
- <button class="refresh" id="refresh">↻ Actualiser</button>
+ <span class="count" aria-live="polite">Actualisation automatique · 60 s</span>
 </div>
 <section class="guidebar" aria-label="Guide rapide">
  <div class="guideitem"><span class="guideicon">01</span><div><strong>Repérer</strong><small>Les matchs retenus apparaissent dans le Scanner.</small></div></div>
@@ -1096,7 +1096,6 @@ async function load(){
  }finally{scanLoading=false;}
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");filter=btn.dataset.filter;if(scan)render()}));
-$("refresh").addEventListener("click",load);
 setView("scanner");load();loadPerformance();loadBacktest();setInterval(load,60000);setInterval(loadPerformance,60000);setInterval(loadBacktest,300000);
 document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-period]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");performancePeriod=btn.dataset.period;renderPerformance();}));
 </script>
