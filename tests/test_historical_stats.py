@@ -70,6 +70,21 @@ class NormalizerTests(unittest.TestCase):
         self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
         self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
 
+    def test_goal_event_without_minute_is_excluded_from_period_rates(self):
+        match = {
+            "id": "missing-minute", "date": "2026-01-01", "status": "played",
+            "home_team": {"id": "home"}, "away_team": {"id": "away"},
+            "score_home": 1, "score_away": 0,
+        }
+        result = build_team_history([match], {
+            "missing-minute": [{"event_type": "goal", "team_id": "home"}],
+        })
+        self.assertEqual(result["data_quality"]["matches_with_event_data"], 0)
+        self.assertEqual(result["data_quality"]["matches_with_invalid_event_data"], 1)
+        self.assertIsNone(result["teams"]["home"]["first_half"]["scored_rate"])
+        self.assertIsNone(result["teams"]["home"]["late_goal"]["scored_rate"])
+        self.assertFalse(result["teams"]["home"]["recent_matches"][0]["event_available"])
+
     def test_event_history_with_goal_count_mismatch_is_excluded(self):
         matches = [{
             "id": "bad-events", "date": "2026-01-01",
