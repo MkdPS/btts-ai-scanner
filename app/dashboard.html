@@ -469,7 +469,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
 </section>
 <div class="navcaption"><span>ESPACE DE TRAVAIL</span><span>Choisis une vue pour explorer les analyses</span></div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Récurrences mondiales</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Récurrences mondiales</button><button data-view="teamgoal">But équipe +0,5 · Test</button>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -514,6 +514,25 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Rang</th><th>Équipe</th><th>Championnat</th><th>Récurrence</th><th>Échantillon vérifié</th><th>Couverture</th><th>Confirmation sur 20</th></tr></thead><tbody id="recurrenceRows"><tr><td colspan="7">Chargement des données…</td></tr></tbody></table></div>
  <p class="perfnote" id="recurrenceNote">Championnats uniquement : les coupes et compétitions internationales sont exclues. Fenêtre de 10 matchs : au moins 8 historiques d'événements vérifiés. Fenêtre de 20 matchs : au moins 15. Les données manquantes ne sont jamais transformées en 0%.</p>
  <button class="refresh" id="recurrenceRefresh" type="button">↻ Actualiser les récurrences</button>
+</section>
+<section class="history view-hidden" id="teamGoalView">
+ <div class="sectionhead"><h3>But Équipe AI +0,5 — expérimentation</h3><span class="count" id="tgStatus">Chargement…</span></div>
+ <p class="perfnote">Une équipe identifiée marque au moins un but en temps réglementaire. Module indépendant, aucune sélection dans le scanner principal. Score ≥ 75/100, non calibré ; tous les critères contextuels doivent être documentés avant le match.</p>
+ <div class="perfgrid" id="tgSummary"></div>
+ <div class="sectionhead" style="margin-top:24px"><h3>Enjeux sportifs et lieu du match</h3></div>
+ <div class="perfgrid" id="tgGroups"></div>
+ <p class="perfnote">Le taux est calculé uniquement sur les résultats terminés et avec critères intégralement documentés. Les cellules vides signifient « non mesurable », et non 0 %.</p>
+ <div class="sectionhead" style="margin-top:24px"><h3>Cohorte expérimentale — historique et contrôles</h3></div>
+ <p class="perfnote" id="tgCohortNote"></p>
+ <div class="filters" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <select id="tgFilter" aria-label="Filtre expérimental"><option value="strict">Critères tous documentés</option><option value="priority">Dossiers prioritaires (proxy Elo)</option><option value="score">Score ≥ 75, sans validation contextuelle</option><option value="control">Contrôles sous le seuil</option><option value="all">Toutes les observations</option></select>
+  <select id="tgVenue" aria-label="Lieu"><option value="all">Domicile et extérieur</option><option value="home">Domicile</option><option value="away">Extérieur</option></select>
+ </div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Date (Paris)</th><th>Équipe cible / adversaire</th><th>Lieu</th><th>Score</th><th>Enjeu</th><th>Validation et preuves</th><th>Résultat</th></tr></thead><tbody id="tgRows"></tbody></table></div>
+ <div class="sectionhead" style="margin-top:24px"><h3>Étude historique exploratoire</h3></div>
+ <div class="perfgrid" id="tgPilot"></div>
+ <p class="perfnote">Le pilote ne valide pas la formation : l'enjeu immédiat et les données de supériorité structurelle ne sont pas reconstitués. Le proxy Elo n'est qu'un outil de recherche. Aucun rendement financier calculable sans cotes vérifiées.</p>
+ <button class="refresh" id="tgRefresh" type="button">↻ Actualiser le rapport expérimental</button>
 </section>
 <div class="foot" id="foot">Sélections classées par date et heure de coup d’envoi · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75</div>
 </main>
@@ -759,10 +778,61 @@ function renderHistory(){
   body.appendChild(tr);
  }
 }
+let tgData=null;
+function tgCard(root,title,main,detail){
+ const card=node("div","perfcard");card.append(node("h4","",title),node("strong","",main),node("p","perfnote",detail));root.appendChild(card);
+}
+function tgMetric(root,title,m){
+ tgCard(root,title,m.rate_pct==null?"—":m.rate_pct.toFixed(2)+" %",m.n+" observations · "+m.won+" marquées · "+m.lost+" non marquées · "+m.pending+" en attente");
+}
+function renderTeamGoal(){
+ if(!tgData||tgData.status!=="ok")return;
+ const d=tgData,summary=$("tgSummary"),groups=$("tgGroups"),pilot=$("tgPilot"),body=$("tgRows");
+ [summary,groups,pilot,body].forEach(el=>el.textContent="");
+ tgCard(summary,"Critères entièrement documentés",d.strict.n,d.strict.pending+" en attente · "+(d.strict.rate_pct==null?"Taux non mesurable":d.strict.rate_pct+" %"));
+ tgCard(summary,"Observations avant le match",d.observations,d.score_signals.n+" au seuil · "+d.controls.n+" sous le seuil");
+ tgCard(summary,"Dossiers prioritaires",d.priority.n,d.fixture_confirmations+" calendriers documentés · filtre provisoire");
+ for(const [key,label] of Object.entries({home_defend:"Domicile · Défendre",home_gain:"Domicile · Conquérir",away_defend:"Extérieur · Défendre",away_gain:"Extérieur · Conquérir"}))tgMetric(groups,label,d.groups[key]);
+ const f=$("tgFilter").value,v=$("tgVenue").value;
+ const rows=d.records.filter(r=>(v==="all"||v===r.side)&&(f==="all"||(f==="strict"&&r.strict_validated)||(f==="priority"&&r.priority)||(f==="score"&&r.passes_score)||(f==="control"&&!r.passes_score)));
+ $("tgCohortNote").textContent="Observation figée le "+new Date(d.observed_at).toLocaleString("fr-FR",{timeZone:"Europe/Paris"})+" (Paris). "+rows.length+" dossiers affichés. Résultats rapprochés avec l'archive après le jour du match ; pas de nouvelle cohorte automatique.";
+ $("tgStatus").textContent="Test indépendant · "+d.strict.n+" validée(s)";
+ if(!rows.length){const tr=node("tr"),td=node("td","","Aucun dossier ne réunit tous les critères documentés.");td.colSpan=7;tr.appendChild(td);body.appendChild(tr);}
+ for(const r of rows){
+  const tr=node("tr"),status=r.strict_validated?"Critères documentés":r.passes_score?"Incomplet · non validé":"Sous le seuil";
+  [dateTime({kickoff_datetime_utc:r.kickoff_utc}),r.team_name+" / "+r.opponent_name,r.side==="home"?"Domicile":"Extérieur",r.score.toFixed(2)+"/100",r.direction==="defend"?"Défendre":r.direction==="gain"?"Conquérir":"Non documenté"].forEach(x=>tr.appendChild(node("td","",x)));
+  const td=node("td"),details=node("details",""),sum=node("summary","",status);details.appendChild(sum);
+  for(const key of r.missing_criteria)details.appendChild(node("p","perfnote","Manquant : "+d.criteria[key]));
+  for(const [key,claim] of Object.entries(r.documented_claims)){
+   const p=node("p","perfnote",d.criteria[key]+" : "+claim.reason+" ");const a=node("a","","Source");
+   if(claim.source_url.startsWith("https://")){a.href=claim.source_url;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);}details.appendChild(p);
+  }
+  td.appendChild(details);tr.appendChild(td);tr.appendChild(node("td",r.result,r.result==="won"?"A marqué":r.result==="lost"?"N’a pas marqué":"En attente"));body.appendChild(tr);
+ }
+ const m=d.pilot.metrics;
+ for(const [key,label] of Object.entries({eligible_home:"Domicile — référence",eligible_away:"Extérieur — référence",score_75_both_venues:"Score ≥ 75 — pilote",score_75_level_proxy_both_venues:"Score + proxy Elo — pilote"})){
+  const x=m[key];tgCard(pilot,label,x.rate_pct.toFixed(2)+" %",x.won+"/"+x.n+" équipes ayant marqué");
+ }
+}
+async function loadTeamGoal(){
+ $("tgStatus").textContent="Actualisation…";$("tgRefresh").disabled=true;
+ try{
+  const response=await fetch("/api/experimental/team-goal",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  tgData=await response.json();if(tgData.status!=="ok")throw new Error("Données indisponibles");
+  renderTeamGoal();
+ }catch(e){tgData=null;["tgSummary","tgGroups","tgPilot","tgRows"].forEach(id=>$(id).textContent="");$("tgStatus").textContent="Rapport indisponible";$("tgCohortNote").textContent="Impossible de charger le rapport expérimental.";}
+ finally{$("tgRefresh").disabled=false;}
+}
+["tgFilter","tgVenue"].forEach(id=>$(id).addEventListener("change",renderTeamGoal));
+$("tgRefresh").addEventListener("click",loadTeamGoal);
+
 function setView(view){
  $("scannerView").classList.toggle("view-hidden",view!=="scanner");
  $("historyView").classList.toggle("view-hidden",view!=="history");
  $("recurrenceView").classList.toggle("view-hidden",view!=="recurrence");
+ $("teamGoalView").classList.toggle("view-hidden",view!=="teamgoal");
+ if(view==="teamgoal")loadTeamGoal();
  document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();

@@ -1,0 +1,130 @@
+{
+  "version": "team-goal-context-v2-experimental",
+  "start": "2026-11-01",
+  "end": "2026-12-17",
+  "threshold": 75.0,
+  "elo_gap": 100.0,
+  "league_seasons": 13,
+  "archive_matches": 2191,
+  "counts": {
+    "matches": 785,
+    "team_targets": 1570,
+    "insufficient": 230
+  },
+  "rejected": {},
+  "metrics": {
+    "eligible_home": {
+      "n": 670,
+      "won": 528,
+      "lost": 142,
+      "rate_pct": 78.81,
+      "wilson_95_nominal_pct": [
+        75.55,
+        81.73
+      ]
+    },
+    "eligible_away": {
+      "n": 670,
+      "won": 468,
+      "lost": 202,
+      "rate_pct": 69.85,
+      "wilson_95_nominal_pct": [
+        66.27,
+        73.2
+      ]
+    },
+    "eligible_both_venues": {
+      "n": 1340,
+      "won": 996,
+      "lost": 344,
+      "rate_pct": 74.33,
+      "wilson_95_nominal_pct": [
+        71.92,
+        76.6
+      ]
+    },
+    "score_75_home": {
+      "n": 454,
+      "won": 367,
+      "lost": 87,
+      "rate_pct": 80.84,
+      "wilson_95_nominal_pct": [
+        76.96,
+        84.19
+      ]
+    },
+    "score_75_away": {
+      "n": 265,
+      "won": 198,
+      "lost": 67,
+      "rate_pct": 74.72,
+      "wilson_95_nominal_pct": [
+        69.16,
+        79.57
+      ]
+    },
+    "score_75_both_venues": {
+      "n": 719,
+      "won": 565,
+      "lost": 154,
+      "rate_pct": 78.58,
+      "wilson_95_nominal_pct": [
+        75.43,
+        81.42
+      ]
+    },
+    "relative_level_proxy_only": {
+      "n": 29,
+      "won": 25,
+      "lost": 4,
+      "rate_pct": 86.21,
+      "wilson_95_nominal_pct": [
+        69.44,
+        94.5
+      ]
+    },
+    "score_75_level_proxy_home": {
+      "n": 14,
+      "won": 14,
+      "lost": 0,
+      "rate_pct": 100.0,
+      "wilson_95_nominal_pct": [
+        78.47,
+        100.0
+      ]
+    },
+    "score_75_level_proxy_away": {
+      "n": 14,
+      "won": 11,
+      "lost": 3,
+      "rate_pct": 78.57,
+      "wilson_95_nominal_pct": [
+        52.41,
+        92.43
+      ]
+    },
+    "score_75_level_proxy_both_venues": {
+      "n": 28,
+      "won": 25,
+      "lost": 3,
+      "rate_pct": 89.29,
+      "wilson_95_nominal_pct": [
+        72.8,
+        96.29
+      ]
+    },
+    "home_setback_plus_level_proxy": {
+      "n": 7,
+      "won": 7,
+      "lost": 0,
+      "rate_pct": 100.0,
+      "wilson_95_nominal_pct": [
+        64.57,
+        100.0
+      ]
+    }
+  },
+  "complete_context": "not_evaluable",
+  "roi": null,
+  "score_is_probability": false
+}
