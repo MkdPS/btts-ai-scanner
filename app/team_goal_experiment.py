@@ -1,12 +1,17 @@
 """Read-only, isolated prospective research for one team to score >=1."""
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 import json
 import math
+import time
+import httpx
 
 DATA = Path(__file__).resolve().parents[1] / "data"
+REPORT_URL = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/team-goal-results/team_goal_report.json"
+_remote_cache = (0.0, None)
+
 CRITERIA = {
     "fixture": "Calendrier officiel",
     "competition_format": "Championnat régulier",
@@ -73,9 +78,11 @@ def claim_valid(key, claim, row, reviewed):
     if key == "market_values":
         return (value == "documented" and number(facts.get("target"), 1)
                 and number(facts.get("opponent"),1) and bool(facts.get("currency"))
-                and before(facts.get("as_of"), checked))
+                and before(facts.get("as_of"), checked)
+                and checked-dt(facts["as_of"])<=timedelta(days=180))
     if key == "current_level":
         return (value == "documented" and before(facts.get("as_of"), checked)
+                and checked-dt(facts["as_of"])<=timedelta(days=7)
                 and all(rank(facts.get(t)) and type(facts[t].get("played")) is int
                         and facts[t]["played"] > 0 and number(facts[t].get("points"))
                         for t in ("target","opponent")))
@@ -84,7 +91,8 @@ def claim_valid(key, claim, row, reviewed):
     if key == "sporting_stakes":
         return value in ("title", "qualification", "promotion", "survival", "important_position")
     if key == "urgency":
-        return value == "immediate" and facts.get("round_consequence") is True
+        return (value == "immediate" and facts.get("round_consequence") is True
+                and dt(row["kickoff_utc"])-checked<=timedelta(hours=72))
     if key == "stake_direction":
         return value in ("defend","gain")
     return key == "opponent_fit" and value == "compatible"
@@ -120,8 +128,15 @@ def settlement(row, candidates, now):
 def metrics(rows):
     c = Counter(r["result"] for r in rows)
     resolved = c["won"]+c["lost"]
-    return dict(n=len(rows),won=c["won"],lost=c["lost"],pending=c["pending"],
-                rate_pct=round(100*c["won"]/resolved,2) if resolved else None)
+    interval=None
+    if resolved:
+        p=c["won"]/resolved; z=1.959963984540054; d=1+z*z/resolved
+        center=(p+z*z/(2*resolved))/d
+        half=z*math.sqrt(p*(1-p)/resolved+z*z/(4*resolved*resolved))/d
+        interval=[round(100*(center-half),2),round(100*(center+half),2)]
+    return dict(n=len(rows),won=c["won"],lost=c["lost"],pending=c["pending"],resolved=resolved,
+                rate_pct=round(100*c["won"]/resolved,2) if resolved else None,
+                wilson_95_nominal_pct=interval, sample_status="exploratory" if resolved<30 else "descriptive")
 
 def report(cohort, reviews, archive, pilot, now=None):
     now = now or datetime.now(timezone.utc)
@@ -147,16 +162,25 @@ def report(cohort, reviews, archive, pilot, now=None):
         valid = verify_context(row, review, now)
         missing = [k for k in CRITERIA if k not in valid]
         # Elo is for research prioritisation only: never equivalent to structural evidence.
-        strict = row["passes_score"] and not missing
+        auto=row.get("automatic_evidence")
+        auto_at=dt(auto.get("checked_at")) if isinstance(auto,dict) else None
+        auto_valid=bool(auto_at and observed<=auto_at<kickoff and auto_at<=now)
+        conflict=bool((auto_valid and auto.get("status")=="conflict") or row.get("schedule_conflict"))
+        strict = row["passes_score"] and not missing and not conflict
         direction = valid.get("stake_direction",{}).get("value")
-        records.append(dict(row, strict_validated=strict,
+        records.append(dict(row, automatic_evidence=auto if auto_valid else None, strict_validated=strict, source_conflict=bool(conflict),
             priority=row["passes_score"] and row.get("relative_level_proxy") is True,
             direction=direction, missing_criteria=missing, documented_claims=valid,
-            result=settlement(row,by_id[row["match_id"]],now)))
+            result="pending" if conflict else settlement(row,by_id[row["match_id"]],now)))
     records.sort(key=lambda r:(r["kickoff_utc"],r["match_id"],r["side"]))
     qualified = [r for r in records if r["strict_validated"]]
     groups = {side+"_"+direction: metrics([r for r in qualified if r["side"]==side and r["direction"]==direction])
               for side in ("home","away") for direction in ("defend","gain")}
+    for key,group in groups.items():
+        side,direction=key.split("_")
+        documented=sum(r["side"]==side and r["direction"]==direction for r in records)
+        group["documented_direction_n"]=documented
+        group["validation_rate_pct"]=round(100*group["n"]/documented,2) if documented else None
     return dict(status="ok",mode="experimental",version=cohort["version"],observed_at=cohort["observed_at"],
                 threshold=75,criteria=CRITERIA, pilot=pilot, observations=len(records), rejected=rejected,
                 score_signals=metrics([r for r in records if r["passes_score"]]),
@@ -164,9 +188,39 @@ def report(cohort, reviews, archive, pilot, now=None):
                 controls=metrics([r for r in records if not r["passes_score"]]),
                 strict=metrics(qualified),groups=groups,
                 fixture_confirmations=sum("fixture" in r["documented_claims"] for r in records),
-                archive_available=bool(archive),records=records,production_selections=0)
+                archive_available=bool(archive),records=records,production_selections=0,
+                evidence_coverage={k:sum(k in r["documented_claims"] for r in records) for k in CRITERIA},
+                automatic_evidence_counts=dict(Counter((r.get("automatic_evidence") or {}).get("status","not_checked") for r in records)),
+                source_conflicts=sum(r["source_conflict"] for r in records))
+
+def load_remote_report(now=None):
+    """Read only our independent published research report. No production state."""
+    global _remote_cache
+    now=now or datetime.now(timezone.utc)
+    cached_at,value=_remote_cache
+    if value is not None and time.monotonic()-cached_at<60:
+        return value
+    try:
+        response=httpx.get(REPORT_URL,timeout=5,follow_redirects=True)
+        response.raise_for_status()
+        value=response.json()
+        generated=dt(value.get("generated_at"))
+        if (value.get("status")!="ok" or value.get("mode")!="experimental"
+            or value.get("production_selections")!=0 or value.get("threshold")!=75
+            or not generated or generated>now or not isinstance(value.get("automation"),dict)
+            or not isinstance(value.get("records"),list) or value.get("observations")!=len(value["records"])):
+            return None
+        if now-generated>timedelta(hours=6):
+            value["automation"]["status"]="stale"
+        _remote_cache=(time.monotonic(),value)
+        return value
+    except (httpx.HTTPError,ValueError,TypeError,AttributeError):
+        return None
 
 def load_report():
+    remote=load_remote_report()
+    if remote is not None:
+        return remote
     folder = DATA / "team_goal_experiment"
     def read(path, fallback=None):
         try:
@@ -176,7 +230,10 @@ def load_report():
                 return fallback
             raise
     try:
-        return report(read(folder/"cohort_2026-12-18.json"),read(folder/"context_reviews.json"),
+        initial=report(read(folder/"cohort_2026-12-18.json"),read(folder/"context_reviews.json"),
                       read(DATA/"matches_archive.json",{}),read(folder/"pilot.json"))
+        initial["automation"]={"status":"initial_only","last_successful_run":None,
+                               "diagnostics":{},"source_errors":None,"max_pilot_leagues":13}
+        return initial
     except (OSError, ValueError, KeyError, TypeError):
         return {"status":"unavailable","mode":"experimental","production_selections":0}
