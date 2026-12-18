@@ -1,0 +1,49 @@
+name: Team goal independent research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/team-goal-experiment.yml'
+      - 'app/team_goal_research.py'
+      - 'app/team_goal_evidence.py'
+      - 'app/team_goal_experiment.py'
+      - 'scripts/run_team_goal_experiment.py'
+      - 'data/team_goal_experiment/context_reviews.json'
+permissions:
+  contents: write
+concurrency:
+  group: independent-team-goal-research
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: team-goal-results
+          path: .team-goal-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install httpx
+      - name: Read existing scan and archive, without calling PitchAPI
+        run: |
+          git fetch origin scanner-results
+          git show FETCH_HEAD:latest_scan.json > /tmp/team-goal-latest-scan.json
+          PYTHONPATH=. python scripts/run_team_goal_experiment.py --snapshot /tmp/team-goal-latest-scan.json --state-dir .team-goal-results
+      - name: Publish only independent research files
+        working-directory: .team-goal-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add team_goal_state.json team_goal_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update independent team-goal research"
+            git push origin HEAD:team-goal-results
+          fi
