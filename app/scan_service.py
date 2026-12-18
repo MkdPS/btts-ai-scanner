@@ -17,6 +17,7 @@ from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_input
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
 from .recurrence_engine import _is_league_competition
 from .model_versions import MODEL_VERSIONS
+from .prospective_audit import timestamp
 
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
@@ -163,6 +164,31 @@ def _kickoff_fields(match: dict) -> dict:
     }
 
 
+def _is_prematch_candidate(status: str, kickoff: dict, observed_at: datetime) -> bool:
+    """Provider status alone is not sufficient if the kickoff has arrived."""
+    start = timestamp(kickoff.get("kickoff_datetime_utc"))
+    return _is_upcoming(status) and start is not None and observed_at < start
+
+
+def _observed_live_score(payload: Any, match: dict, minute: int, elapsed: int | None):
+    """Use only a score from a source with the same clock, not a mixed snapshot."""
+    source = payload if isinstance(payload, dict) else match
+    for _ in range(5):
+        if not isinstance(source, dict):
+            return None
+        clock_minute, clock_added, _ = _live_clock(source, {})
+        if clock_minute == minute and (clock_added or 0) == (elapsed or 0):
+            candidates = [(source.get("score_home"), source.get("score_away"))]
+            score = source.get("score")
+            if isinstance(score, dict):
+                candidates.append((score.get("home"), score.get("away")))
+            for home, away in candidates:
+                if all(isinstance(v,int) and not isinstance(v,bool) and v >= 0 for v in (home,away)):
+                    return {"home": home, "away": away}
+        source = source.get("data")
+    return None
+
+
 def _data_quality(home: dict, away: dict, history: dict, cache_generated_at: Any) -> dict:
     """Expose data coverage separately from prediction scores."""
     home_n = int(home.get("matches") or 0)
@@ -288,17 +314,20 @@ async def run_global_scan() -> dict:
         for offset in range(7)
     ]
     matches_by_id = {}
+    fixture_received_at = {}
     provider_matches_count = 0
     errors = []
     for fixture_date in dates_to_scan:
         try:
             payload = await get_pitchapi_date(fixture_date, status="all")
             day_matches = extract_matches(payload)
+            received = datetime.now(timezone.utc).isoformat()
             provider_matches_count += len(day_matches)
             for match in day_matches:
                 match_id = match.get("id")
                 if match_id is not None:
                     matches_by_id.setdefault(str(match_id), match)
+                    fixture_received_at.setdefault(str(match_id), received)
         except Exception as exc:
             errors.append({
                 "date": fixture_date,
@@ -323,6 +352,7 @@ async def run_global_scan() -> dict:
     live_calls = 0
     live_matches_with_minute = 0
     live_matches_75_plus = 0
+    prematch_blocked_kickoff = 0
     btts_blocked_insufficient_sample = 0
     btts_blocked_missing_stats = 0
     first_half_blocked_incomplete_history = 0
@@ -381,7 +411,11 @@ async def run_global_scan() -> dict:
             "scanner_inputs": {},
         }
 
-        if _is_upcoming(status):
+        observed_at = datetime.now(timezone.utc)
+        prematch_candidate = _is_prematch_candidate(status, kickoff, observed_at)
+        if _is_upcoming(status) and not prematch_candidate:
+            prematch_blocked_kickoff += 1
+        if prematch_candidate:
             if not btts:
                 if not btts_sample_size_ok(home_history, away_history):
                     btts_blocked_insufficient_sample += 1
@@ -407,6 +441,7 @@ async def run_global_scan() -> dict:
                 }
                 item["scanners"]["BTTS"] = {
                     "model_version": MODEL_VERSIONS["BTTS"],
+                    "observed_at": observed_at.isoformat(),
                     "score": probability,
                     "unit": "percent",
                     "selected": probability >= THRESHOLD,
@@ -415,11 +450,13 @@ async def run_global_scan() -> dict:
                 }
 
         live_payload = None
+        live_observed_at = fixture_received_at.get(str(match.get('id')))
         minute, stoppage_elapsed, stoppage_total = _live_clock(None, match)
         needs_stoppage_clock = minute is not None and minute >= 90 and stoppage_total is None
         if _is_live(status) and (minute is None or needs_stoppage_clock) and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
             try:
                 live_payload = await get_pitchapi_match_live(str(match.get("id")))
+                live_observed_at = datetime.now(timezone.utc).isoformat()
                 live_calls += 1
                 live_minute, live_elapsed, live_total = _live_clock(live_payload, match)
                 minute = live_minute if live_minute is not None else minute
@@ -433,9 +470,9 @@ async def run_global_scan() -> dict:
             if minute >= 75:
                 live_matches_75_plus += 1
 
-        first_half_candidate = _is_upcoming(status) or (
-            _is_live(status) and status != "half_time" and minute is not None and minute <= 45
-        )
+        # The target is a goal in the entire first half, not a future live goal.
+        # Scoring after kickoff could count a goal already scored.
+        first_half_candidate = _is_prematch_candidate(status, kickoff, datetime.now(timezone.utc))
         if first_half_candidate:
             if history.get("events_complete") is not True:
                 first_half_blocked_incomplete_history += 1
@@ -455,6 +492,7 @@ async def run_global_scan() -> dict:
                     }
                     item["scanners"]["First Half Goal"] = {
                         "model_version": MODEL_VERSIONS["First Half Goal"],
+                        "observed_at": datetime.now(timezone.utc).isoformat(),
                         "score": first_result["score"],
                         "unit": "points_out_of_100",
                         "selected": first_result["selected"],
@@ -462,6 +500,11 @@ async def run_global_scan() -> dict:
                         "breakdown": first_result,
                         "signal_conflicts": _form_conflicts(home_history.get("first_half", {})) + _form_conflicts(away_history.get("first_half", {})),
                     }
+
+        # Preserve evidence at the time of the live observation. Unknown score
+        # and unknown 90+ elapsed time remain unknown rather than being inferred.
+        observed_score = _observed_live_score(live_payload, match, minute, stoppage_elapsed) if _is_live(status) and minute is not None else None
+        observed_added = 0 if minute is not None and minute < 90 else stoppage_elapsed
 
         # Late Goal is a live-only strategy. Upcoming fixtures are never
         # scored here; historical pre-match estimates belong to a different
@@ -486,6 +529,9 @@ async def run_global_scan() -> dict:
                     }
                     item["scanners"]["Late Goal"] = {
                         "model_version": MODEL_VERSIONS["Late Goal"],
+                        "observed_at": live_observed_at,
+                        "observed_score": observed_score,
+                        "stoppage_time_elapsed": observed_added,
                         "minute": minute,
                         "prediction_type": "live_75_plus",
                         "score": late_result["score"],
@@ -534,6 +580,8 @@ async def run_global_scan() -> dict:
                         }
                         item["scanners"]["Late Goal Timing"] = {
                             "model_version": MODEL_VERSIONS["Late Goal Timing"],
+                            "observed_at": live_observed_at,
+                            "observed_score": observed_score,
                             "minute": minute,
                             "prediction_type": "live_timing",
                             "score": timing_result["score"],
@@ -542,7 +590,7 @@ async def run_global_scan() -> dict:
                             "threshold": THRESHOLD,
                             "experimental": True,
                             "method": "Live-only experimental timing model: season late-goal recurrence, conceded rates, venue split, last-five form and match-clock window. No xG and no live odds feed.",
-                            "stoppage_time_elapsed": stoppage_elapsed,
+                            "stoppage_time_elapsed": observed_added,
                             "stoppage_time_total": stoppage_total,
                             "stoppage_time_remaining": timing_result["stoppage_time_remaining"],
                             "odds_included": False,
@@ -554,6 +602,17 @@ async def run_global_scan() -> dict:
         if item["scanners"]:
             results.append(item)
 
+    # A fixture might kick off while other matches are being processed.
+    # Publish only pre-match decisions that are still pre-match at scan completion.
+    completed_at = datetime.now(timezone.utc)
+    expired_prematch = 0
+    for item in results:
+        if not _is_prematch_candidate(item["status"], item, completed_at):
+            for market in ("BTTS", "First Half Goal"):
+                if item["scanners"].pop(market, None) is not None:
+                    expired_prematch += 1
+                item["scanner_inputs"].pop(market, None)
+    results = [item for item in results if item["scanners"]]
     selections = [
         {
             **item,
@@ -593,7 +652,7 @@ async def run_global_scan() -> dict:
     }
     scanner_summary["First Half Goal"]["data_diagnostics"] = {
         "eligible_matches": first_half_evaluated_count + first_half_blocked_incomplete_history + first_half_blocked_missing_stats,
-        "evaluated": first_half_evaluated_count,
+        "evaluated": scanner_summary["First Half Goal"]["evaluated"],
         "blocked_incomplete_event_history": first_half_blocked_incomplete_history,
         "blocked_missing_historical_rates": first_half_blocked_missing_stats,
     }
@@ -662,7 +721,10 @@ async def run_global_scan() -> dict:
 
     LATEST_SCAN = {
         "status": "ok",
-        "generated_at": now.isoformat(),
+        "generated_at": completed_at.isoformat(),
+        "scan_started_at": now.isoformat(),
+        "prematch_blocked_kickoff": prematch_blocked_kickoff,
+        "prematch_expired_during_scan": expired_prematch,
         "source": "PitchAPI",
         "date_utc": date,
         "date_from_utc": dates_to_scan[0],
