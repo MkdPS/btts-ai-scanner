@@ -84,7 +84,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .perfbar span{display:block;height:100%;background:linear-gradient(90deg,#239a72,#53dfaa);border-radius:8px}
 .perfnote{color:var(--muted);font-size:10px;margin-top:13px;line-height:1.6}
 .insightcard{background:linear-gradient(145deg,rgba(23,42,65,.92),rgba(16,31,50,.96));border:1px solid rgba(105,145,185,.2);border-radius:15px;padding:15px;min-width:0}
-.fh-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.fh-stat{padding:10px 9px;border:1px solid rgba(139,188,255,.16);background:rgba(7,19,33,.42);border-radius:10px;min-width:0}.fh-stat .value{display:block;color:#f5fbff;font-size:22px;font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.fh-stat .label{display:block;color:#9eb2c9;font-size:9px;line-height:1.35;margin-top:3px}.fh-verdict{padding:10px 11px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f3d89f;font-size:10px;line-height:1.55;margin:9px 0}.fh-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.fh-explain>div{padding:9px;border-radius:9px;background:rgba(139,188,255,.055);color:#aebfd2;font-size:9px;line-height:1.5}.fh-explain strong{display:block;color:#e5effa;margin-bottom:3px}@media(max-width:500px){.fh-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.fh-explain{grid-template-columns:1fr}}
+.fh-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.fh-compare-card{background:linear-gradient(145deg,rgba(18,37,59,.96),rgba(10,24,40,.98));border:1px solid rgba(139,188,255,.2);border-radius:14px;padding:14px;min-width:0}.fh-compare-card.current{border-color:rgba(77,211,164,.35)}.fh-compare-kicker{font-size:9px;font-weight:900;letter-spacing:.12em;color:#9eb4cc;text-transform:uppercase}.fh-compare-number{font-size:30px;font-weight:950;letter-spacing:-.05em;color:#f4f8ff;margin:6px 0}.fh-compare-card.current .fh-compare-number{color:#74e0b7}.fh-compare-sub{font-size:10px;line-height:1.55;color:#aebfd2}.fh-compare-foot{font-size:9px;line-height:1.5;color:#8298b1;border-top:1px solid rgba(139,188,255,.12);padding-top:9px;margin-top:10px}.fh-compare-alert{margin:8px 0 12px;padding:10px 12px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f2d49a;font-size:10px;line-height:1.55}@media(max-width:620px){.fh-compare{grid-template-columns:1fr}}.fh-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.fh-stat{padding:10px 9px;border:1px solid rgba(139,188,255,.16);background:rgba(7,19,33,.42);border-radius:10px;min-width:0}.fh-stat .value{display:block;color:#f5fbff;font-size:22px;font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.fh-stat .label{display:block;color:#9eb2c9;font-size:9px;line-height:1.35;margin-top:3px}.fh-verdict{padding:10px 11px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f3d89f;font-size:10px;line-height:1.55;margin:9px 0}.fh-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.fh-explain>div{padding:9px;border-radius:9px;background:rgba(139,188,255,.055);color:#aebfd2;font-size:9px;line-height:1.5}.fh-explain strong{display:block;color:#e5effa;margin-bottom:3px}@media(max-width:500px){.fh-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.fh-explain{grid-template-columns:1fr}}
 .insightcard h4{margin:0 0 8px;color:#dce9f7;font-size:11px}
 .insightstatus{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(66,224,173,.1);border:1px solid rgba(66,224,173,.2);color:#9cebd0;font-size:9px;font-weight:850;margin:3px 0 8px}
 .insightstatus.warn{background:rgba(245,199,111,.09);border-color:rgba(245,199,111,.22);color:#f5d28f}
@@ -1066,6 +1066,28 @@ function renderDiagnostics(){
  for(const [label,value] of historyLines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));historyCard.appendChild(line);}root.appendChild(historyCard);
  $("diagUpdated").textContent=scan.generated_at?"Scan du "+new Date(scan.generated_at).toLocaleString("fr-FR"):"Données du dernier scan";
 }
+function renderFirstHalfComparison(root,data){
+ const info=data.scanner_summary?.["First Half Goal"]||{};
+ const historical=backtestData?.threshold_analysis?.["First Half Goal"]?.["75"]||{};
+ const wins=Number(historical.won||0),losses=Number(historical.lost||0),sample=wins+losses;
+ const rate=historical.success_rate==null?(sample?wins/sample*100:null):Number(historical.success_rate);
+ const wrap=node("section","fh-compare");
+ const current=node("div","fh-compare-card current");
+ current.appendChild(node("div","fh-compare-kicker","01 · Scanner actuel · matchs à venir / éligibles"));
+ current.appendChild(node("div","fh-compare-number",Number(info.selected||0)+" sélection"));
+ current.appendChild(node("div","fh-compare-sub",Number(info.evaluated||0)+" matchs réellement évalués avec les données et critères requis. Seuls les scores ≥ 75/100 sont retenus."));
+ const best=info.best_match?[info.best_match.home_team,info.best_match.away_team].filter(Boolean).join(" – "):"Aucun candidat exploitable";
+ current.appendChild(node("div","fh-compare-foot","Meilleur score actuel : "+(info.best_score==null?"non disponible":Number(info.best_score).toFixed(2)+"/100")+" · "+best));
+ const past=node("div","fh-compare-card");
+ past.appendChild(node("div","fh-compare-kicker","02 · Résultats historiques · backtest"));
+ past.appendChild(node("div","fh-compare-number",rate==null?"—":rate.toFixed(1)+"%"));
+ past.appendChild(node("div","fh-compare-sub",wins+" gagnés · "+losses+" perdus · "+sample+" sélections historiques au seuil de 75/100."));
+ past.appendChild(node("div","fh-compare-foot","Résultat passé uniquement. Cet échantillon ne prédit pas le nombre de sélections du scan actuel."));
+ wrap.appendChild(current);wrap.appendChild(past);root.appendChild(wrap);
+ const warning=node("div","fh-compare-alert");
+ warning.textContent=sample<30?"Échantillon historique insuffisant : "+sample+" résultats ne permettent pas d'estimer solidement la fiabilité de la stratégie. Le taux de "+(rate==null?"—":rate.toFixed(1)+"%")+" est descriptif, pas une garantie.":"Les performances historiques et les sélections actuelles sont deux mesures distinctes.";
+ root.appendChild(warning);
+}
 function renderFirstHalfBestCandidate(root,data){
  const candidates=(data.all_matches||[]).filter(item=>item.scanners?.["First Half Goal"]);
  if(!candidates.length)return;
@@ -1151,7 +1173,7 @@ function render(){
    msg="Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.";
   }
   const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
-  if(scan.status==="ok"&&filter==="First Half Goal")renderFirstHalfBestCandidate(root,scan);
+  if(scan.status==="ok"&&filter==="First Half Goal"){renderFirstHalfComparison(root,scan);renderFirstHalfBestCandidate(root,scan);}
  }else{
   let previousDay="";
   for(const row of rows){
