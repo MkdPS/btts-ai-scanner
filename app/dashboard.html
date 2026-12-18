@@ -979,7 +979,7 @@ function renderInsights(){
  root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
  const lateBody=[
   "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
-  "<strong>"+safeInsight(late.status||"Non évalué")+"</strong> : "+safeInsight(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
+  "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
   "Action : enregistrer à chaque observation la minute, le score, les indicateurs disponibles, le score IA, la décision ≥75 ou non, puis le résultat final. Sans ces snapshots, aucune conclusion de performance ne doit être publiée."
  ];
  root.appendChild(insightCard("3 · Late Goal — mesure en direct","Pas de conclusion prématurée",lateBody,"warn"));
