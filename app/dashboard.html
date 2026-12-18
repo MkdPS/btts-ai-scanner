@@ -930,12 +930,11 @@ function wilsonInterval(wins,total){
  const margin=z*Math.sqrt((p*(1-p)+z2/(4*total))/total)/den;
  return [Math.max(0,(center-margin)*100),Math.min(100,(center+margin)*100)];
 }
-function safeInsight(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function insightCard(title,status,body,kind="info"){
  const card=node("article","insightcard");
  card.appendChild(node("h4","",title));
  card.appendChild(node("span","insightstatus "+(kind==="warn"?"warn":kind==="info"?"info":""),status));
- body.forEach(line=>{const p=node("p");p.innerHTML=line;card.appendChild(p);});
+ body.forEach(line=>{const p=node("p");p.textContent=line.replaceAll("<strong>","").replaceAll("</strong>","");card.appendChild(p);});
  return card;
 }
 function renderInsights(){
@@ -966,7 +965,7 @@ function renderInsights(){
  highBins.forEach(x=>{
   const diff=Number(x.mean_predicted_percent)-Number(x.observed_percent);
   const p=node("p");
-  p.innerHTML="<strong>"+safeInsight(x.range)+"</strong> : score moyen "+Number(x.mean_predicted_percent).toFixed(1)+"%, fréquence réelle "+Number(x.observed_percent).toFixed(1)+"% (n="+Number(x.sample)+"). "+(diff>2?"Le score est trop optimiste de "+diff.toFixed(1)+" points.":diff< -2?"Le score est prudent de "+Math.abs(diff).toFixed(1)+" points.":"L'écart est faible dans cet échantillon.");
+  p.textContent=x.range+" : score moyen "+Number(x.mean_predicted_percent).toFixed(1)+"%, fréquence réelle "+Number(x.observed_percent).toFixed(1)+"% (n="+Number(x.sample)+"). "+(diff>2?"Le score est trop optimiste de "+diff.toFixed(1)+" points.":diff< -2?"Le score est prudent de "+Math.abs(diff).toFixed(1)+" points.":"L'écart est faible dans cet échantillon.");
   binCard.appendChild(p);
  });
  binCard.appendChild(node("p","","Action : examiner les variables des gagnants et perdants, puis tester une calibration séparée sur une période chronologique non utilisée pour l'ajustement."));
@@ -999,7 +998,7 @@ function renderInsights(){
  skipped.forEach(([key,value])=>{
   const label=key.replaceAll("_"," ");
   const meaning=meanings[key]||"Le volume correspond à des données qui ne satisfont pas les contrôles de fiabilité.";
-  const p=node("p");p.innerHTML="<strong>"+Number(value).toLocaleString("fr-FR")+" matchs — "+safeInsight(label)+"</strong><br>"+safeInsight(meaning);skipCard.appendChild(p);
+  const p=node("p");p.textContent=Number(value).toLocaleString("fr-FR")+" matchs — "+label+" : "+meaning;skipCard.appendChild(p);
  });
  root.appendChild(skipCard);
  const weight=backtestData.weight_sensitivity||{};
