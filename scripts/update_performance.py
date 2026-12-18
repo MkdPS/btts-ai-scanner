@@ -15,6 +15,7 @@ from typing import Any
 import httpx
 
 from app.historical_stats import reconcile_goal_events
+from app.prospective_audit import live_goal_after_observation
 
 API = os.getenv("PITCHAPI_BASE_URL", "https://api.pitchapi.dev/v1").rstrip("/")
 KEY = os.getenv("PITCHAPI_API_KEY", "")
@@ -186,9 +187,22 @@ def outcome(entry: dict, match_payload: Any, events_payload: Any) -> dict | None
         if entry.get("prediction_type") == "pre_match":
             won = any(minute >= 75 for minute, _added in times)
         else:
-            # Preserve stoppage time: 90+2 is later than a pick made at 90'.
-            cutoff = max(75, int(entry.get("minute") or 75))
-            won = any((minute, added) > (cutoff, 0) for minute, added in times)
+            snapshot = entry.get("model_snapshot") or {}
+            if snapshot.get("observed_at"):
+                # New observations have evidence of the live score and clock.
+                # If incomplete or inconsistent, leave pending rather than
+                # crediting a goal that may have occurred before observation.
+                won = live_goal_after_observation(
+                    snapshot.get("observed_score"), entry.get("minute"),
+                    snapshot.get("stoppage_time_elapsed"), (home_score, away_score), times
+                )
+                if won is None:
+                    return None
+            else:
+                # Legacy records lack the actual observed scoreboard. The
+                # raw journal is retained but excluded from the strict audit.
+                cutoff = max(75, int(entry.get("minute") or 75))
+                won = any((minute, added) > (cutoff, 0) for minute, added in times)
     else:
         return None
 
@@ -240,7 +254,7 @@ def _selection_identity(match_id: Any, scanner: str, result: dict) -> tuple:
     Older ledger rows without this metadata retain their historical identity.
     """
     prediction_type = result.get("prediction_type")
-    minute = result.get("minute") if prediction_type == "live_75_plus" else None
+    minute = result.get("minute") if prediction_type in {"live_75_plus", "live_timing"} else None
     return (str(match_id), scanner, prediction_type or "default", minute)
 
 
@@ -259,6 +273,8 @@ def _model_snapshot_fields(item: dict, scanner: str, result: dict) -> dict:
         "breakdown": result.get("breakdown"),
         "signal_conflicts": result.get("signal_conflicts"),
         "experimental": result.get("experimental"),
+        "observed_at": result.get("observed_at"),
+        "observed_score": result.get("observed_score"),
         "stoppage_time_elapsed": result.get("stoppage_time_elapsed"),
         "stoppage_time_total": result.get("stoppage_time_total"),
         "odds_included": result.get("odds_included"),
@@ -302,6 +318,10 @@ def _append_new_model_snapshots(scan: dict, snapshots: list, audit_log: list | N
                 "prediction_type": result.get("prediction_type"),
                 "minute": result.get("minute"),
                 "evaluated_at": scan.get("generated_at"),
+                "observed_at": result.get("observed_at"),
+                "observed_score": result.get("observed_score"),
+                "stoppage_time_elapsed": result.get("stoppage_time_elapsed"),
+                "kickoff_datetime_utc": item.get("kickoff_datetime_utc"),
                 "score": result.get("score"),
                 "unit": result.get("unit"),
                 "threshold": result.get("threshold", 75),
@@ -411,7 +431,7 @@ def _append_new_selections(scan: dict, records: list, audit_log: list | None = N
 
 def _evaluation_identity(match_id: Any, scanner: str, result: dict) -> tuple:
     prediction_type = result.get("prediction_type")
-    minute = result.get("minute") if prediction_type == "live_75_plus" else None
+    minute = result.get("minute") if prediction_type in {"live_75_plus", "live_timing"} else None
     return (str(match_id), scanner, prediction_type or "default", minute)
 
 
