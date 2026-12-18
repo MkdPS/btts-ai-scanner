@@ -530,6 +530,65 @@ def _settle_evaluations(records: list, audit_log: list | None = None, limit: int
                 continue
 
 
+def _reconcile_legacy_selected_evaluations(selections: list, evaluations: list, audit_log: list | None = None) -> int:
+    """Backfill selected picks created before the all-market evaluation ledger existed.
+
+    This preserves provenance and never overwrites a newer evaluation or its outcome.
+    """
+    known = {
+        _evaluation_identity(row.get("match_id"), row.get("scanner"), row)
+        for row in evaluations
+        if isinstance(row, dict) and row.get("match_id") and row.get("scanner")
+        and row.get("selected") is True
+    }
+    added = 0
+    for selection in selections:
+        if not isinstance(selection, dict) or selection.get("selected") is False:
+            continue
+        match_id = selection.get("match_id")
+        scanner = selection.get("scanner")
+        if not match_id or not scanner:
+            continue
+        key = _evaluation_identity(match_id, scanner, selection)
+        if key in known:
+            continue
+        legacy_status = selection.get("status", "pending")
+        market_outcome = legacy_status if legacy_status in {"won", "lost"} else None
+        row = {
+            "match_id": str(match_id),
+            "scanner": scanner,
+            "league": selection.get("league"),
+            "home_team": selection.get("home_team"),
+            "away_team": selection.get("away_team"),
+            "kickoff_datetime_utc": selection.get("kickoff_datetime_utc") or selection.get("date"),
+            "evaluated_at": selection.get("selected_at") or selection.get("evaluated_at"),
+            "score": selection.get("score"),
+            "unit": selection.get("unit"),
+            "threshold": selection.get("threshold", 75),
+            "selected": True,
+            "prediction_type": selection.get("prediction_type"),
+            "minute": selection.get("minute"),
+            "model_version": selection.get("model_version"),
+            "status": "settled" if market_outcome else "pending",
+            "market_outcome": market_outcome,
+            "final_score": selection.get("final_score"),
+            "settled_at": selection.get("settled_at"),
+            "evaluation_source": "legacy_selection_backfill",
+        }
+        evaluations.append(row)
+        known.add(key)
+        added += 1
+        if audit_log is not None:
+            audit_log.append({
+                "event": "legacy_selection_reconciled",
+                "at": row.get("evaluated_at"),
+                "match_id": str(match_id),
+                "scanner": scanner,
+                "market_outcome": market_outcome,
+            })
+    return added
+
+
 def _evaluation_summary(evaluations: list) -> dict:
     output = {}
     for scanner in ("BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"):
@@ -724,6 +783,7 @@ def main() -> None:
     _settle_pending(records, audit_log)
     evaluations = database["evaluations"]
     _append_new_evaluations(scan, evaluations, audit_log)
+    _reconcile_legacy_selected_evaluations(records, evaluations, audit_log)
     _settle_evaluations(evaluations, audit_log)
     model_snapshots = database["model_snapshots"]
     _append_new_model_snapshots(scan, model_snapshots, audit_log)

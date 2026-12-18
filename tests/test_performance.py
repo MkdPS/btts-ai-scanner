@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from scripts.update_performance import (
     _append_new_selections, _append_new_evaluations, _append_new_model_snapshots,
     _model_snapshot_summary, _evaluation_summary, _should_check_pending, _summary,
+    _reconcile_legacy_selected_evaluations,
     _league_summary, _seed_legacy_audit, outcome, score_pair,
 )
 
@@ -144,6 +145,38 @@ class PerformanceSettlementTests(unittest.TestCase):
         _append_new_model_snapshots(scan, snapshots)
         self.assertEqual(len(snapshots), 3)
         self.assertEqual({row["minute"] for row in snapshots if row["scanner"] == "Late Goal"}, {82, 86})
+
+    def test_legacy_selected_picks_are_backfilled_once_with_verified_outcomes(self):
+        selections = [
+            {"match_id": "old-win", "scanner": "BTTS", "selected": True,
+             "score": 81, "unit": "percent", "status": "won",
+             "selected_at": "2026-12-01T10:00:00+00:00",
+             "final_score": {"home": 2, "away": 1}},
+            {"match_id": "old-pending", "scanner": "BTTS", "selected": True,
+             "score": 77, "status": "pending", "selected_at": "2026-12-02T10:00:00+00:00"},
+            {"match_id": "not-selected", "scanner": "BTTS", "selected": False,
+             "score": 60, "status": "won"},
+        ]
+        evaluations, audit = [], []
+        self.assertEqual(_reconcile_legacy_selected_evaluations(selections, evaluations, audit), 2)
+        self.assertEqual(_reconcile_legacy_selected_evaluations(selections, evaluations, audit), 0)
+        self.assertEqual(len(evaluations), 2)
+        won = next(row for row in evaluations if row["match_id"] == "old-win")
+        pending = next(row for row in evaluations if row["match_id"] == "old-pending")
+        self.assertEqual((won["status"], won["market_outcome"]), ("settled", "won"))
+        self.assertEqual(won["evaluation_source"], "legacy_selection_backfill")
+        self.assertEqual(won["final_score"], {"home": 2, "away": 1})
+        self.assertEqual((pending["status"], pending["market_outcome"]), ("pending", None))
+        self.assertEqual(len(audit), 2)
+
+    def test_existing_selected_evaluation_is_not_duplicated_by_legacy_backfill(self):
+        selections = [{"match_id": "same", "scanner": "BTTS", "selected": True,
+                       "status": "won", "score": 80}]
+        evaluations = [{"match_id": "same", "scanner": "BTTS", "selected": True,
+                        "status": "settled", "market_outcome": "lost"}]
+        self.assertEqual(_reconcile_legacy_selected_evaluations(selections, evaluations), 0)
+        self.assertEqual(len(evaluations), 1)
+        self.assertEqual(evaluations[0]["market_outcome"], "lost")
 
     def test_evaluation_summary_separates_selected_from_rejected_outcomes(self):
         summary = _evaluation_summary([
