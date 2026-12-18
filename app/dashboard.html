@@ -930,6 +930,7 @@ function wilsonInterval(wins,total){
  const margin=z*Math.sqrt((p*(1-p)+z2/(4*total))/total)/den;
  return [Math.max(0,(center-margin)*100),Math.min(100,(center+margin)*100)];
 }
+function safeInsight(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function insightCard(title,status,body,kind="info"){
  const card=node("article","insightcard");
  card.appendChild(node("h4","",title));
@@ -951,8 +952,10 @@ function renderInsights(){
  const bttsN=Number(btts75.won||0)+Number(btts75.lost||0);
  const bttsCI=wilsonInterval(Number(btts75.won||0),bttsN);
  const bttsGap=highBins.length?highBins.reduce((sum,x)=>sum+(Number(x.mean_predicted_percent)-Number(x.observed_percent))*Number(x.sample),0)/highBins.reduce((sum,x)=>sum+Number(x.sample),0):null;
+ const thresholdRows=[75,80,85,90].map(t=>{const x=thresholds.BTTS?.[String(t)];return x?"≥"+t+" : "+Number(x.success_rate??0).toFixed(1)+"% ("+Number(x.selected||0)+" sélections"+(x.minimum_sample_met?"":" · petit échantillon")+")":null;}).filter(Boolean);
  const bttsBody=[
   "<strong>"+Number(btts.selected||0).toLocaleString("fr-FR")+" sélections</strong> au seuil 75/100, dont "+Number(btts.won||0)+" gagnées et "+Number(btts.lost||0)+" perdues sur le backtest.",
+  "Sensibilité du seuil : "+(thresholdRows.join(" · ")||"comparaison indisponible")+". Cela permet de voir le compromis entre volume de sélections et taux observé ; le seuil officiel reste 75/100.",
   "La réussite observée au seuil 75 est de <strong>"+(btts75.success_rate==null?"non disponible":Number(btts75.success_rate).toFixed(2)+"%")+"</strong>"+(bttsCI?" ; intervalle de confiance à 95% approximatif : "+bttsCI[0].toFixed(1)+"–"+bttsCI[1].toFixed(1)+"%.":"; aucun résultat décisif exploitable."),
   bttsGap==null?"La calibration des scores 75+ n'est pas encore disponible.":"Sur les tranches 75+, le score moyen surestime la fréquence observée d'environ <strong>"+bttsGap.toFixed(1)+" points</strong> en moyenne pondérée. Ce décalage doit être étudié avant de présenter le score comme une probabilité."
  ];
@@ -963,7 +966,7 @@ function renderInsights(){
  highBins.forEach(x=>{
   const diff=Number(x.mean_predicted_percent)-Number(x.observed_percent);
   const p=node("p");
-  p.innerHTML="<strong>"+x.range+"</strong> : score moyen "+Number(x.mean_predicted_percent).toFixed(1)+"%, fréquence réelle "+Number(x.observed_percent).toFixed(1)+"% (n="+Number(x.sample)+"). "+(diff>2?"Le score est trop optimiste de "+diff.toFixed(1)+" points.":diff< -2?"Le score est prudent de "+Math.abs(diff).toFixed(1)+" points.":"L'écart est faible dans cet échantillon.");
+  p.innerHTML="<strong>"+safeInsight(x.range)+"</strong> : score moyen "+Number(x.mean_predicted_percent).toFixed(1)+"%, fréquence réelle "+Number(x.observed_percent).toFixed(1)+"% (n="+Number(x.sample)+"). "+(diff>2?"Le score est trop optimiste de "+diff.toFixed(1)+" points.":diff< -2?"Le score est prudent de "+Math.abs(diff).toFixed(1)+" points.":"L'écart est faible dans cet échantillon.");
   binCard.appendChild(p);
  });
  binCard.appendChild(node("p","","Action : examiner les variables des gagnants et perdants, puis tester une calibration séparée sur une période chronologique non utilisée pour l'ajustement."));
@@ -977,7 +980,7 @@ function renderInsights(){
  root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
  const lateBody=[
   "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
-  "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
+  "<strong>"+safeInsight(late.status||"Non évalué")+"</strong> : "+safeInsight(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
   "Action : enregistrer à chaque observation la minute, le score, les indicateurs disponibles, le score IA, la décision ≥75 ou non, puis le résultat final. Sans ces snapshots, aucune conclusion de performance ne doit être publiée."
  ];
  root.appendChild(insightCard("3 · Late Goal — mesure en direct","Pas de conclusion prématurée",lateBody,"warn"));
@@ -996,7 +999,7 @@ function renderInsights(){
  skipped.forEach(([key,value])=>{
   const label=key.replaceAll("_"," ");
   const meaning=meanings[key]||"Le volume correspond à des données qui ne satisfont pas les contrôles de fiabilité.";
-  const p=node("p");p.innerHTML="<strong>"+Number(value).toLocaleString("fr-FR")+" matchs — "+label+"</strong><br>"+meaning;skipCard.appendChild(p);
+  const p=node("p");p.innerHTML="<strong>"+Number(value).toLocaleString("fr-FR")+" matchs — "+safeInsight(label)+"</strong><br>"+safeInsight(meaning);skipCard.appendChild(p);
  });
  root.appendChild(skipCard);
  const weight=backtestData.weight_sensitivity||{};
