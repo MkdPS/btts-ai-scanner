@@ -84,6 +84,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .perfbar span{display:block;height:100%;background:linear-gradient(90deg,#239a72,#53dfaa);border-radius:8px}
 .perfnote{color:var(--muted);font-size:10px;margin-top:13px;line-height:1.6}
 .insightcard{background:linear-gradient(145deg,rgba(23,42,65,.92),rgba(16,31,50,.96));border:1px solid rgba(105,145,185,.2);border-radius:15px;padding:15px;min-width:0}
+.fh-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.fh-compare-card{background:linear-gradient(145deg,rgba(18,37,59,.96),rgba(10,24,40,.98));border:1px solid rgba(139,188,255,.2);border-radius:14px;padding:14px;min-width:0}.fh-compare-card.current{border-color:rgba(77,211,164,.35)}.fh-compare-kicker{font-size:9px;font-weight:900;letter-spacing:.12em;color:#9eb4cc;text-transform:uppercase}.fh-compare-number{font-size:30px;font-weight:950;letter-spacing:-.05em;color:#f4f8ff;margin:6px 0}.fh-compare-card.current .fh-compare-number{color:#74e0b7}.fh-compare-sub{font-size:10px;line-height:1.55;color:#aebfd2}.fh-compare-foot{font-size:9px;line-height:1.5;color:#8298b1;border-top:1px solid rgba(139,188,255,.12);padding-top:9px;margin-top:10px}.fh-compare-alert{margin:8px 0 12px;padding:10px 12px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f2d49a;font-size:10px;line-height:1.55}@media(max-width:620px){.fh-compare{grid-template-columns:1fr}}.fh-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.fh-stat{padding:10px 9px;border:1px solid rgba(139,188,255,.16);background:rgba(7,19,33,.42);border-radius:10px;min-width:0}.fh-stat .value{display:block;color:#f5fbff;font-size:22px;font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.fh-stat .label{display:block;color:#9eb2c9;font-size:9px;line-height:1.35;margin-top:3px}.fh-verdict{padding:10px 11px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f3d89f;font-size:10px;line-height:1.55;margin:9px 0}.fh-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.fh-explain>div{padding:9px;border-radius:9px;background:rgba(139,188,255,.055);color:#aebfd2;font-size:9px;line-height:1.5}.fh-explain strong{display:block;color:#e5effa;margin-bottom:3px}@media(max-width:500px){.fh-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.fh-explain{grid-template-columns:1fr}}
 .insightcard h4{margin:0 0 8px;color:#dce9f7;font-size:11px}
 .insightstatus{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(66,224,173,.1);border:1px solid rgba(66,224,173,.2);color:#9cebd0;font-size:9px;font-weight:850;margin:3px 0 8px}
 .insightstatus.warn{background:rgba(245,199,111,.09);border-color:rgba(245,199,111,.22);color:#f5d28f}
@@ -970,13 +971,34 @@ function renderInsights(){
  });
  binCard.appendChild(node("p","","Action : examiner les variables des gagnants et perdants, puis tester une calibration séparée sur une période chronologique non utilisée pour l'ajustement."));
  root.appendChild(binCard);
- const fhN=Number(fh75.won||0)+Number(fh75.lost||0),fhCI=wilsonInterval(Number(fh75.won||0),fhN);
- const fhBody=[
-  "Le moteur a évalué <strong>"+Number(fh.evaluated||0).toLocaleString("fr-FR")+" matchs</strong> et retenu "+Number(fh.selected||0)+" sélections au seuil de 75.",
-  "Résultat observé : <strong>"+(fh75.success_rate==null?"pas encore calculable":Number(fh75.success_rate).toFixed(1)+"%")+"</strong> sur "+fhN+" matchs décidés"+(fhCI?" ; intervalle de confiance à 95% approximatif : "+fhCI[0].toFixed(1)+"–"+fhCI[1].toFixed(1)+"%.":"")+" .",
-  fhN<30?"L'échantillon est trop petit pour confirmer la méthode. Trois réussites sur quatre peuvent sembler prometteuses, mais une seule défaite supplémentaire ferait fortement varier le taux.":"L'échantillon dépasse le seuil exploratoire ; il faut encore vérifier la stabilité par ligue et par période."
- ];
- root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
+ const fhWins=Number(fh75.won||0),fhLosses=Number(fh75.lost||0),fhN=fhWins+fhLosses;
+ const fhRate=fh75.success_rate==null?(fhN?fhWins/fhN*100:null):Number(fh75.success_rate);
+ const fhCI=wilsonInterval(fhWins,fhN);
+ const currentFhSelections=scan&&scan.status==="ok"?selectionsFor(scan).filter(x=>x.name==="First Half Goal").length:null;
+ const fhCard=node("article","insightcard");
+ fhCard.appendChild(node("h4","","2 · BUT EN 1ÈRE MI-TEMPS — BILAN DISTINCT"));
+ fhCard.appendChild(node("span","insightstatus warn","Historique encourageant · preuve statistique insuffisante"));
+ const fhStats=node("div","fh-summary");
+ const addFhStat=(value,label)=>{const box=node("div","fh-stat");box.appendChild(node("span","value",String(value)));box.appendChild(node("span","label",label));fhStats.appendChild(box);};
+ addFhStat(fhN,"Sélections historiques évaluées");
+ addFhStat(fhWins,"Gagnées");
+ addFhStat(fhLosses,"Perdues");
+ addFhStat(fhRate==null?"—":fhRate.toFixed(1)+"%","Réussite historique observée");
+ fhCard.appendChild(fhStats);
+ const liveBox=node("div","fh-verdict");
+ liveBox.textContent="SCANNER ACTUEL : "+(currentFhSelections==null?"données du scan indisponibles":currentFhSelections+" sélection(s) validée(s)")+". Ce chiffre concerne les matchs de la fenêtre actuelle ; il ne remplace pas le bilan historique.";
+ fhCard.appendChild(liveBox);
+ const fhExplain=node("div","fh-explain");
+ const expl=(title,body)=>{const d=node("div");d.appendChild(node("strong","",title));d.appendChild(document.createTextNode(body));fhExplain.appendChild(d);};
+ expl("Période historique","Résultats issus du rapport walk-forward disponible, sur des matchs passés évalués chronologiquement.");
+ expl("Seuil appliqué","Seules les prédictions historiques notées au moins 75/100 sont comptées dans ce bilan.");
+ expl("Incertitude statistique",fhCI?"Intervalle de confiance indicatif à 95 % : "+fhCI[0].toFixed(1)+" à "+fhCI[1].toFixed(1)+" %.":"Intervalle non calculable sans résultat historique.");
+ expl("Lecture correcte","3/4 donne 75 %, mais quatre matchs ne suffisent pas à établir une performance stable ni à garantir les prochains résultats.");
+ fhCard.appendChild(fhExplain);
+ const fhFooter=node("p");
+ fhFooter.textContent=fh.evaluated==null?"Nombre total de matchs évalués : non communiqué.":"Le moteur a évalué "+Number(fh.evaluated).toLocaleString("fr-FR")+" matchs dans le périmètre du backtest. "+(fhN<30?"Échantillon très limité : poursuivre la collecte sans modifier les coefficients.":"Échantillon exploratoire ; poursuivre la validation par période et championnat.");
+ fhCard.appendChild(fhFooter);
+ root.appendChild(fhCard);
  const lateBody=[
   "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
   "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
@@ -1044,6 +1066,62 @@ function renderDiagnostics(){
  for(const [label,value] of historyLines){const line=node("div","diagline");line.appendChild(node("span","",label));line.appendChild(node("strong","",value));historyCard.appendChild(line);}root.appendChild(historyCard);
  $("diagUpdated").textContent=scan.generated_at?"Scan du "+new Date(scan.generated_at).toLocaleString("fr-FR"):"Données du dernier scan";
 }
+function renderFirstHalfComparison(root,data){
+ const info=data.scanner_summary?.["First Half Goal"]||{};
+ const historical=backtestData?.threshold_analysis?.["First Half Goal"]?.["75"]||{};
+ const wins=Number(historical.won||0),losses=Number(historical.lost||0),sample=wins+losses;
+ const rate=historical.success_rate==null?(sample?wins/sample*100:null):Number(historical.success_rate);
+ const wrap=node("section","fh-compare");
+ const current=node("div","fh-compare-card current");
+ current.appendChild(node("div","fh-compare-kicker","01 · Scanner actuel · matchs à venir / éligibles"));
+ current.appendChild(node("div","fh-compare-number",Number(info.selected||0)+" sélection"));
+ current.appendChild(node("div","fh-compare-sub",Number(info.evaluated||0)+" matchs réellement évalués avec les données et critères requis. Seuls les scores ≥ 75/100 sont retenus."));
+ const best=info.best_match?[info.best_match.home_team,info.best_match.away_team].filter(Boolean).join(" – "):"Aucun candidat exploitable";
+ current.appendChild(node("div","fh-compare-foot","Meilleur score actuel : "+(info.best_score==null?"non disponible":Number(info.best_score).toFixed(2)+"/100")+" · "+best));
+ const past=node("div","fh-compare-card");
+ past.appendChild(node("div","fh-compare-kicker","02 · Résultats historiques · backtest"));
+ past.appendChild(node("div","fh-compare-number",rate==null?"—":rate.toFixed(1)+"%"));
+ past.appendChild(node("div","fh-compare-sub",wins+" gagnés · "+losses+" perdus · "+sample+" sélections historiques au seuil de 75/100."));
+ past.appendChild(node("div","fh-compare-foot","Résultat passé uniquement. Cet échantillon ne prédit pas le nombre de sélections du scan actuel."));
+ wrap.appendChild(current);wrap.appendChild(past);root.appendChild(wrap);
+ const warning=node("div","fh-compare-alert");
+ warning.textContent=sample<30?"Échantillon historique insuffisant : "+sample+" résultats ne permettent pas d'estimer solidement la fiabilité de la stratégie. Le taux de "+(rate==null?"—":rate.toFixed(1)+"%")+" est descriptif, pas une garantie.":"Les performances historiques et les sélections actuelles sont deux mesures distinctes.";
+ root.appendChild(warning);
+}
+function renderFirstHalfBestCandidate(root,data){
+ const candidates=(data.all_matches||[]).filter(item=>item.scanners?.["First Half Goal"]);
+ if(!candidates.length)return;
+ const item=candidates.reduce((best,current)=>Number(current.scanners["First Half Goal"].score)>Number(best.scanners["First Half Goal"].score)?current:best);
+ const result=item.scanners["First Half Goal"],inputs=item.scanner_inputs?.["First Half Goal"]||{},home=inputs.home||{},away=inputs.away||{},breakdown=result.breakdown||{};
+ const card=node("article","match");
+ card.appendChild(node("div","matchtop","MEILLEUR CANDIDAT SOUS LE SEUIL"));
+ const teams=node("div","teams");teams.appendChild(node("span","",item.home_team||"Équipe domicile"));teams.appendChild(node("span","vs","VS"));teams.appendChild(node("span","",item.away_team||"Équipe extérieure"));card.appendChild(teams);
+ card.appendChild(node("div","score",Number(result.score).toFixed(2)+"/100"));
+ card.appendChild(node("div","detail","Non sélectionné : le seuil strict de 75/100 n’est pas atteint. Cette fiche explique le score sans transformer le candidat en pronostic."));
+ const parts=[["Fréquence des buts marqués","frequency","30%"],["Buts encaissés","conceded","25%"],["Domicile / extérieur","home_away","20%"],["Forme des 5 derniers matchs","form","15%"],["Dynamique attaque / défense","dynamics","10%"]];
+ const breakdownGrid=node("div","detailgrid");
+ for(const [label,key,weight] of parts){
+  const box=node("div","detailbox");box.appendChild(node("strong","",label+" · poids "+weight));
+  box.appendChild(document.createTextNode(breakdown[key]==null?"Contribution non fournie":Number(breakdown[key]).toFixed(2)+" points / 100"));
+  breakdownGrid.appendChild(box);
+ }
+ card.appendChild(node("div","sheetsection","Décomposition exacte du score"));card.appendChild(breakdownGrid);
+ const rawGrid=node("div","detailgrid");
+ const rate=value=>value==null?"Non disponible":Number(value).toFixed(1)+"%";
+ const raw=[
+  ["Domicile · fréquence marquer",rate(home.first_half_scored)],["Domicile · fréquence encaisser",rate(home.first_half_conceded)],
+  ["Extérieur · fréquence marquer",rate(away.first_half_scored)],["Extérieur · fréquence encaisser",rate(away.first_half_conceded)],
+  ["Domicile · split lieu marquer",rate(home.home_away_scored)],["Domicile · split lieu encaisser",rate(home.home_away_conceded)],
+  ["Extérieur · split lieu marquer",rate(away.home_away_scored)],["Extérieur · split lieu encaisser",rate(away.home_away_conceded)],
+  ["Domicile · forme 5 matchs",rate(home.last5_form)],["Extérieur · forme 5 matchs",rate(away.last5_form)],
+  ["Domicile · dynamique attaque/défense",rate(home.attack_defense)],["Extérieur · dynamique attaque/défense",rate(away.attack_defense)]
+ ];
+ for(const [label,value] of raw){const box=node("div","detailbox");box.appendChild(node("strong","",label));box.appendChild(document.createTextNode(value));rawGrid.appendChild(box);}
+ card.appendChild(node("div","sheetsection","Paramètres statistiques réellement transmis au moteur"));card.appendChild(rawGrid);
+ const samples=item.history_sample?.first_half_event_samples||{};
+ card.appendChild(node("div","sample","Échantillons événements : "+(samples.home_team??"—")+" matchs pour l’équipe à domicile · "+(samples.away_team??"—")+" pour l’équipe à l’extérieur · "+(samples.home_venue??"—")+" matchs domicile · "+(samples.away_venue??"—")+" matchs extérieur."));
+ root.appendChild(card);
+}
 function render(){
  if(!scan)return;
  const allRows=selectionsFor(scan);
@@ -1077,6 +1155,7 @@ function render(){
  $("listTitle").textContent=filter==="ALL"?"Toutes les sélections":labels[filter];
  $("listCount").textContent=rows.length+" match"+(rows.length>1?"s":"");
  const root=$("cards");root.textContent="";
+ if(filter==="First Half Goal"&&scan.status==="ok")renderFirstHalfComparison(root,scan);
  if(!rows.length){
   const summary=scan.scanner_summary||{};
   let msg="Le scan n'a pas encore produit de résultat.";
@@ -1095,6 +1174,7 @@ function render(){
    msg="Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.";
   }
   const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
+  if(scan.status==="ok"&&filter==="First Half Goal")renderFirstHalfBestCandidate(root,scan);
  }else{
   let previousDay="";
   for(const row of rows){
@@ -1154,6 +1234,27 @@ function render(){
    const coverage=hs.event_coverage_percent;
 const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cotes live intégrées",name==="Late Goal Timing"?"Non — indisponibles dans le flux actuel":"Sans objet"],["Échantillon",(hs.home_team_matches??"—")+" matchs équipe domicile · "+(hs.away_team_matches??"—")+" matchs équipe extérieure"],["Fiabilité des données",quality.score==null?"Non renseignée":quality.score+"/100 · "+(quality.level||"")],["Couverture événements",coverage==null?"Non renseignée":Number(coverage).toFixed(1)+"%"],["Interprétation",name==="BTTS"?"Pourcentage estimatif non calibré, pas une garantie.":"Note sur 100, pas une probabilité de réussite."]];
    const inputs=item.model_inputs||{};
+   const fhInputs=item.scanner_inputs?.["First Half Goal"];
+   if(name==="First Half Goal"&&fhInputs?.home&&fhInputs?.away){
+    const fmtRate=value=>value==null?"Non disponible":Number(value).toFixed(1)+"%";
+    const home=fhInputs.home,away=fhInputs.away;
+    facts.push(["But 1ère mi-temps marqué — domicile",fmtRate(home.first_half_scored)]);
+    facts.push(["But 1ère mi-temps encaissé — domicile",fmtRate(home.first_half_conceded)]);
+    facts.push(["But 1ère mi-temps marqué — extérieur",fmtRate(away.first_half_scored)]);
+    facts.push(["But 1ère mi-temps encaissé — extérieur",fmtRate(away.first_half_conceded)]);
+    facts.push(["Récurrence domicile — buts marqués",fmtRate(home.home_away_scored)]);
+    facts.push(["Récurrence domicile — buts encaissés",fmtRate(home.home_away_conceded)]);
+    facts.push(["Récurrence extérieur — buts marqués",fmtRate(away.home_away_scored)]);
+    facts.push(["Récurrence extérieur — buts encaissés",fmtRate(away.home_away_conceded)]);
+    facts.push(["Forme récente domicile — 5 matchs",fmtRate(home.last5_form)]);
+    facts.push(["Forme récente extérieur — 5 matchs",fmtRate(away.last5_form)]);
+    facts.push(["Dynamique attaque/défense domicile",fmtRate(home.attack_defense)]);
+    facts.push(["Dynamique attaque/défense extérieur",fmtRate(away.attack_defense)]);
+    const fhSamples=hs.first_half_event_samples||{};
+    facts.push(["Échantillon événements 1ère mi-temps",(fhSamples.home_team??"—")+" matchs domicile · "+(fhSamples.away_team??"—")+" matchs extérieur"]);
+    facts.push(["Échantillon événements par lieu",(fhSamples.home_venue??"—")+" matchs à domicile · "+(fhSamples.away_venue??"—")+" matchs à l’extérieur"]);
+    facts.push(["Lecture des fréquences","Pourcentage de matchs historiques concernés, pas une probabilité que le prochain match produise un but."]);
+   }
    if(name==="BTTS"&&Object.keys(inputs).length){
     const fmt=value=>value==null?"Non disponible":Number(value).toFixed(2);
     facts.push(["Buts marqués / match à domicile",fmt(inputs.home_scored_per_match)]);

@@ -375,6 +375,12 @@ async def run_global_scan() -> dict:
                 "away_venue_matches": away_history.get("away", {}).get("matches"),
                 "event_history_complete": history.get("events_complete") is True,
                 "event_coverage_percent": history.get("event_coverage_percent"),
+                "first_half_event_samples": {
+                    "home_team": (home_history.get("first_half") or {}).get("sample_matches"),
+                    "away_team": (away_history.get("first_half") or {}).get("sample_matches"),
+                    "home_venue": (home_history.get("home") or {}).get("first_half_sample_matches"),
+                    "away_venue": (away_history.get("away") or {}).get("first_half_sample_matches"),
+                },
             },
             "data_quality": _data_quality(home_history, away_history, history, cache.get("generated_at")),
             "scanners": {},
