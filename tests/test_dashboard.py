@@ -45,6 +45,14 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertIn("Sous le seuil", dashboard)
         self.assertIn("market_outcome", dashboard)
 
+    def test_versioned_audit_is_separate_from_raw_journal(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("performanceData.prospective_audit", dashboard)
+        self.assertIn('id="rawEvaluationGrid"', dashboard)
+        self.assertIn("heure de publication certifiée", dashboard)
+        self.assertIn("Aucun ROI sans cotes vérifiées", dashboard)
+        self.assertIn("Aucune observation versionnée admissible", dashboard)
+
     def test_dashboard_displays_btts_threshold_reliability_and_calibration(self):
         dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
         self.assertIn("Fiabilité observée · BTTS ≥ 75/100", dashboard)

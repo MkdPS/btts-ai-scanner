@@ -422,19 +422,23 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <p class="perfnote">Les matchs insuffisamment documentés sont écartés. Un score élevé reste une estimation statistique, pas une garantie de résultat.</p>
 </section>
 <section class="performance" id="performanceView">
- <div class="performancehead"><h3>📊 Taux de réussite des sélections</h3><div class="periods">
+ <div class="performancehead"><h3>Journal historique des sélections</h3><div class="periods">
   <button class="active" data-period="all">Global</button><button data-period="30">30 jours</button><button data-period="7">7 jours</button>
  </div></div>
  <div class="perfgrid" id="perfgrid"><div class="empty">Chargement des résultats réels…</div></div>
  <div class="perfnote" id="perfnote">Les matchs en attente sont exclus du taux. Une sélection n'est comptée qu'une fois.</div>
 </section>
 <section class="performance">
- <div class="performancehead"><h3>🧪 Contrôle des matchs retenus et écartés</h3><span class="count">Résultat réel du marché évalué</span></div>
- <div class="perfgrid" id="evaluationgrid"><div class="empty">Chargement du suivi des matchs évalués…</div></div>
- <div class="perfnote">Les matchs sous le seuil restent suivis à titre de contrôle statistique. Leur résultat ne constitue pas une sélection de pari et n’est jamais ajouté au taux de réussite des sélections retenues.</div>
+ <div class="performancehead"><h3>Validation des méthodes · version par version</h3><span class="count">Depuis le lancement</span></div>
+ <div class="perfgrid" id="evaluationgrid"><div class="empty">Chargement du contrôle chronologique…</div></div>
+ <div class="perfnote" id="prospectiveNote">Une seule première observation admissible par match, marché et version. Les résultats en attente ou ambigus ne comptent pas.</div>
+ <details class="matchdetails"><summary>Consulter les évaluations du journal brut</summary>
+  <div class="perfnote">Historique non filtré par version ni phase de match, selon la période sélectionnée. Ne constitue pas une validation prospective.</div>
+  <div class="perfgrid" id="rawEvaluationGrid"></div>
+ </details>
 </section>
 <section class="performance">
- <div class="performancehead"><h3>🏆 Performances par championnat et stratégie</h3><span class="count">Matchs terminés uniquement</span></div>
+ <div class="performancehead"><h3>Journal historique par championnat et stratégie</h3><span class="count">Matchs terminés uniquement</span></div>
  <div class="perfgrid" id="leagueperfgrid"><div class="empty">Chargement des performances par championnat…</div></div>
 </section>
 <section class="performance">
@@ -613,32 +617,64 @@ function renderPerformance(){
  const evaluationRoot=$("evaluationgrid");
  if(evaluationRoot){
   evaluationRoot.textContent="";
+  const audit=performanceData.prospective_audit;
+  if(!audit){
+   evaluationRoot.appendChild(node("div","empty","Contrôle chronologique indisponible. Aucun taux prospectif n'est estimé."));
+  }else{
+   const fmt=group=>group?.success_rate==null?"—":Number(group.success_rate).toFixed(1)+"%";
+   for(const name of names){
+    const versions=Object.entries(audit.markets?.[name]||{});
+    if(!versions.length){
+     const card=node("article","perfcard");
+     card.appendChild(node("h4","",titles[name]));
+     card.appendChild(node("div","rate","—"));
+     card.appendChild(node("div","perfmeta","Aucune observation versionnée admissible."));
+     evaluationRoot.appendChild(card);
+     continue;
+    }
+    for(const [version,metrics] of versions){
+     const a=metrics.selected,b=metrics.below_threshold;
+     const card=node("article","perfcard");
+     card.appendChild(node("h4","",titles[name]));
+     card.appendChild(node("div","perfmeta",version));
+     card.appendChild(node("div","rate",fmt(a)));
+     card.appendChild(node("div","perfmeta","Retenus : "+a.won+" gagnés · "+a.lost+" perdus · "+a.unresolved+" non résolus"));
+     card.appendChild(node("div","perfmeta","Sous le seuil : "+fmt(b)+" ("+b.won+"/"+b.decided+" résolus)"));
+     if(a.wilson_95)card.appendChild(node("div","perfmeta","Intervalle indicatif à 95% : "+a.wilson_95.map(x=>Number(x).toFixed(1)+"%").join(" – ")));
+     if(!a.minimum_sample_met)card.appendChild(node("div","perfmeta","Échantillon exploratoire : aucune conclusion de fiabilité."));
+     if(metrics.legacy_scan_time)card.appendChild(node("div","perfmeta",metrics.legacy_scan_time+" observations anciennes : heure du scan, pas heure de publication certifiée."));
+     if(metrics.ambiguous_outcomes)card.appendChild(node("div","perfmeta",metrics.ambiguous_outcomes+" résultats ambigus non comptés."));
+     evaluationRoot.appendChild(card);
+    }
+   }
+   const rejected=Object.values(audit.exclusions||{}).reduce((sum,n)=>sum+Number(n||0),0);
+   const after=audit.raw_post_kickoff_records||{},nonlive=audit.raw_nonlive_late_goal_records||{};
+   $("prospectiveNote").textContent="Comparaison depuis le lancement, indépendante du filtre du journal historique. "+rejected+" snapshots exclus ou répétés. Journal brut : "+(after.evaluations||0)+" évaluations et "+(after.selections||0)+" sélections pré-match enregistrées après le coup d’envoi ; "+(nonlive.evaluations||0)+" anciennes évaluations Late Goal non-live. Les observations live mesurent les buts après le score capturé, pas un pari exécuté. Aucun ROI sans cotes vérifiées.";
+  }
+ }
+ const rawRoot=$("rawEvaluationGrid");
+ if(rawRoot){
+  rawRoot.textContent="";
   for(const name of names){
-   const evaluated=(performanceData.evaluations||[]).filter(row=>{
+   const rows=(performanceData.evaluations||[]).filter(row=>{
     if(row.scanner!==name)return false;
     if(!days)return true;
     const stamp=Date.parse(row.evaluated_at||"");
     return Number.isFinite(stamp)&&now-stamp>=0&&now-stamp<=days*86400000;
    });
-   const retained=evaluated.filter(row=>row.selected===true);
-   const rejected=evaluated.filter(row=>row.selected!==true);
-   const outcomeStats=group=>({
-    won:group.filter(row=>row.market_outcome==="won").length,
-    lost:group.filter(row=>row.market_outcome==="lost").length,
-    pending:group.filter(row=>row.status!=="settled").length
-   });
-   const a=outcomeStats(retained),b=outcomeStats(rejected);
-   const rate=x=>(x.won+x.lost)?(100*x.won/(x.won+x.lost)).toFixed(1)+"%":"—";
-   const card=document.createElement("article");card.className="perfcard";
-   card.appendChild(node("h4","",titles[name]));
-   card.appendChild(node("div","perfmeta",evaluated.length+" évaluations · "+retained.length+" retenus · "+rejected.length+" sous le seuil"));
-   card.appendChild(node("div","perfmeta","Retenus : "+a.won+" marché validé · "+a.lost+" non validé · "+a.pending+" en attente · taux "+rate(a)));
-   card.appendChild(node("div","perfmeta","Sous le seuil : "+b.won+" marché validé · "+b.lost+" non validé · "+b.pending+" en attente · taux "+rate(b)));
-   if(evaluated.length===0)card.appendChild(node("div","perfmeta","Aucune évaluation enregistrée sur cette période."));
-   evaluationRoot.appendChild(card);
+   const retained=rows.filter(row=>row.selected===true),rejected=rows.filter(row=>row.selected!==true);
+   const desc=group=>{
+    const won=group.filter(row=>row.market_outcome==="won").length,lost=group.filter(row=>row.market_outcome==="lost").length;
+    return won+" gagnés · "+lost+" perdus · "+(group.length-won-lost)+" non résolus"+(won+lost?" · "+(100*won/(won+lost)).toFixed(1)+"%":"");
+   };
+   const card=node("article","perfcard");card.appendChild(node("h4","",titles[name]));
+   card.appendChild(node("div","perfmeta",rows.length+" évaluations brutes"));
+   card.appendChild(node("div","perfmeta","Retenus : "+desc(retained)));
+   card.appendChild(node("div","perfmeta","Sous le seuil : "+desc(rejected)));
+   rawRoot.appendChild(card);
   }
  }
- $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Seuls les matchs terminés et vérifiés entrent dans le taux ; les données manquantes restent en attente. Journal d'audit : "+(performanceData.audit_log||[]).length+" événements. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
+ $("perfnote").textContent="Période : "+(performancePeriod==="all"?"depuis le lancement":performancePeriod+" derniers jours, selon la date de sélection")+". Journal brut, incluant des entrées anciennes non admissibles au contrôle chronologique ; ne pas assimiler ce taux à une validation prospective. Les données manquantes restent en attente. Journal d'audit : "+(performanceData.audit_log||[]).length+" événements. Dernière mise à jour : "+(performanceData.updated_at?new Date(performanceData.updated_at).toLocaleString("fr-FR"):"en attente")+".";
  const leagueRoot=$("leagueperfgrid");leagueRoot.textContent="";
  const leagueRows=[];
  Object.entries(performanceData.league_summary||{}).forEach(([league,markets])=>Object.entries(markets||{}).forEach(([market,stats])=>leagueRows.push({league,market,...stats})));
@@ -757,7 +793,7 @@ $("liveOddsForm").addEventListener("submit",async event=>{
 });
 async function loadPerformance(){
  try{const response=await fetch("/api/scan/performance",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);performanceData=await response.json();renderPerformance();renderHistory();renderLiveOdds();}
- catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));}
+ catch(err){$("perfgrid").textContent="";$("perfgrid").appendChild(node("div","empty","Historique temporairement indisponible. Le scanner continue de fonctionner."));$("evaluationgrid").textContent="";$("evaluationgrid").appendChild(node("div","empty","Contrôle chronologique indisponible."));$("rawEvaluationGrid").textContent="";}
 }
 
 async function loadRecurrence(){

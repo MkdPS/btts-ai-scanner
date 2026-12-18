@@ -1,6 +1,7 @@
 import unittest
 
-from app.scan_service import SCAN_NOTE, _kickoff_fields, _live_minute, _data_quality, _form_conflicts, _is_late_goal_candidate
+from datetime import datetime, timedelta, timezone
+from app.scan_service import _is_prematch_candidate, _observed_live_score, SCAN_NOTE, _kickoff_fields, _live_minute, _data_quality, _form_conflicts, _is_late_goal_candidate
 
 
 
@@ -126,6 +127,20 @@ class LiveMinuteTests(unittest.TestCase):
 
 
 
+class PrematchGuardTests(unittest.TestCase):
+    def test_status_and_kickoff_must_agree(self):
+        now=datetime.now(timezone.utc)
+        self.assertFalse(_is_prematch_candidate("scheduled", {}, now))
+        self.assertFalse(_is_prematch_candidate("scheduled", {"kickoff_datetime_utc":now.isoformat()}, now))
+        self.assertFalse(_is_prematch_candidate("live", {"kickoff_datetime_utc":(now+timedelta(hours=1)).isoformat()}, now))
+        self.assertTrue(_is_prematch_candidate("scheduled", {"kickoff_datetime_utc":(now+timedelta(hours=1)).isoformat()}, now))
+
+    def test_live_score_requires_same_clock_and_nonnegative_integer_scores(self):
+        self.assertEqual(_observed_live_score({"data":{"minute":80,"score_home":1,"score_away":0}}, {}, 80, 0), {"home":1,"away":0})
+        self.assertIsNone(_observed_live_score({"data":{"minute":79,"score_home":1,"score_away":0}}, {}, 80, 0))
+        self.assertIsNone(_observed_live_score({"data":{"minute":80,"score_home":1}}, {"score_home":1,"score_away":0}, 80, 0))
+
+
 class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
     async def test_upcoming_match_builds_btts_inputs_with_league_average(self):
         from unittest.mock import AsyncMock, patch
@@ -158,6 +173,7 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
         fixture = {
             "id": "fixture-1",
             "status": "scheduled",
+            "time_utc": (datetime.now(timezone.utc)+timedelta(days=1)).isoformat(),
             "league": {"id": "league-1", "name": "Test League"},
             "home_team": {"id": "home-1", "name": "Home"},
             "away_team": {"id": "away-1", "name": "Away"},
