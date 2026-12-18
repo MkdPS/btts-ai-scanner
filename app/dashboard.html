@@ -1155,6 +1155,7 @@ function render(){
  $("listTitle").textContent=filter==="ALL"?"Toutes les sélections":labels[filter];
  $("listCount").textContent=rows.length+" match"+(rows.length>1?"s":"");
  const root=$("cards");root.textContent="";
+ if(filter==="First Half Goal"&&scan.status==="ok")renderFirstHalfComparison(root,scan);
  if(!rows.length){
   const summary=scan.scanner_summary||{};
   let msg="Le scan n'a pas encore produit de résultat.";
@@ -1173,7 +1174,7 @@ function render(){
    msg="Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.";
   }
   const empty=document.createElement("div");empty.className="empty";empty.textContent=msg;root.appendChild(empty);
-  if(scan.status==="ok"&&filter==="First Half Goal"){renderFirstHalfComparison(root,scan);renderFirstHalfBestCandidate(root,scan);}
+  if(scan.status==="ok"&&filter==="First Half Goal")renderFirstHalfBestCandidate(root,scan);
  }else{
   let previousDay="";
   for(const row of rows){
