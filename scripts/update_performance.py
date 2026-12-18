@@ -536,7 +536,7 @@ def _reconcile_legacy_selected_evaluations(selections: list, evaluations: list, 
     This preserves provenance and never overwrites a newer evaluation or its outcome.
     """
     known = {
-        (str(row.get("match_id")), row.get("scanner"))
+        _evaluation_identity(row.get("match_id"), row.get("scanner"), row)
         for row in evaluations
         if isinstance(row, dict) and row.get("match_id") and row.get("scanner")
         and row.get("selected") is True
@@ -549,7 +549,7 @@ def _reconcile_legacy_selected_evaluations(selections: list, evaluations: list, 
         scanner = selection.get("scanner")
         if not match_id or not scanner:
             continue
-        key = (str(match_id), scanner)
+        key = _evaluation_identity(match_id, scanner, selection)
         if key in known:
             continue
         legacy_status = selection.get("status", "pending")
