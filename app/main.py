@@ -533,7 +533,12 @@ async def scan_performance():
             if response.status_code == 404:
                 return {"status": "empty", "summary": {}, "selections": [], "message": "Aucun historique de performance pour le moment."}
             response.raise_for_status()
-            return response.json()
+            data = response.json()
+            if not isinstance(data, dict):
+                raise ValueError("Invalid performance ledger")
+            from .prospective_audit import build_prospective_audit
+            data["prospective_audit"] = build_prospective_audit(data)
+            return data
     except (httpx.HTTPError, ValueError):
         raise HTTPException(status_code=503, detail="Historique de performance temporairement indisponible.")
 
