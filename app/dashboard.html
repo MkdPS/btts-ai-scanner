@@ -84,6 +84,7 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .perfbar span{display:block;height:100%;background:linear-gradient(90deg,#239a72,#53dfaa);border-radius:8px}
 .perfnote{color:var(--muted);font-size:10px;margin-top:13px;line-height:1.6}
 .insightcard{background:linear-gradient(145deg,rgba(23,42,65,.92),rgba(16,31,50,.96));border:1px solid rgba(105,145,185,.2);border-radius:15px;padding:15px;min-width:0}
+.fh-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.fh-stat{padding:10px 9px;border:1px solid rgba(139,188,255,.16);background:rgba(7,19,33,.42);border-radius:10px;min-width:0}.fh-stat .value{display:block;color:#f5fbff;font-size:22px;font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.fh-stat .label{display:block;color:#9eb2c9;font-size:9px;line-height:1.35;margin-top:3px}.fh-verdict{padding:10px 11px;border-radius:10px;background:rgba(245,199,111,.08);border:1px solid rgba(245,199,111,.2);color:#f3d89f;font-size:10px;line-height:1.55;margin:9px 0}.fh-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.fh-explain>div{padding:9px;border-radius:9px;background:rgba(139,188,255,.055);color:#aebfd2;font-size:9px;line-height:1.5}.fh-explain strong{display:block;color:#e5effa;margin-bottom:3px}@media(max-width:500px){.fh-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.fh-explain{grid-template-columns:1fr}}
 .insightcard h4{margin:0 0 8px;color:#dce9f7;font-size:11px}
 .insightstatus{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(66,224,173,.1);border:1px solid rgba(66,224,173,.2);color:#9cebd0;font-size:9px;font-weight:850;margin:3px 0 8px}
 .insightstatus.warn{background:rgba(245,199,111,.09);border-color:rgba(245,199,111,.22);color:#f5d28f}
@@ -970,13 +971,34 @@ function renderInsights(){
  });
  binCard.appendChild(node("p","","Action : examiner les variables des gagnants et perdants, puis tester une calibration séparée sur une période chronologique non utilisée pour l'ajustement."));
  root.appendChild(binCard);
- const fhN=Number(fh75.won||0)+Number(fh75.lost||0),fhCI=wilsonInterval(Number(fh75.won||0),fhN);
- const fhBody=[
-  "Le moteur a évalué <strong>"+Number(fh.evaluated||0).toLocaleString("fr-FR")+" matchs</strong> et retenu "+Number(fh.selected||0)+" sélections au seuil de 75.",
-  "Résultat observé : <strong>"+(fh75.success_rate==null?"pas encore calculable":Number(fh75.success_rate).toFixed(1)+"%")+"</strong> sur "+fhN+" matchs décidés"+(fhCI?" ; intervalle de confiance à 95% approximatif : "+fhCI[0].toFixed(1)+"–"+fhCI[1].toFixed(1)+"%.":"")+" .",
-  fhN<30?"L'échantillon est trop petit pour confirmer la méthode. Trois réussites sur quatre peuvent sembler prometteuses, mais une seule défaite supplémentaire ferait fortement varier le taux.":"L'échantillon dépasse le seuil exploratoire ; il faut encore vérifier la stabilité par ligue et par période."
- ];
- root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
+ const fhWins=Number(fh75.won||0),fhLosses=Number(fh75.lost||0),fhN=fhWins+fhLosses;
+ const fhRate=fh75.success_rate==null?(fhN?fhWins/fhN*100:null):Number(fh75.success_rate);
+ const fhCI=wilsonInterval(fhWins,fhN);
+ const currentFhSelections=scan&&scan.status==="ok"?selectionsFor(scan).filter(x=>x.name==="First Half Goal").length:null;
+ const fhCard=node("article","insightcard");
+ fhCard.appendChild(node("h4","","2 · BUT EN 1ÈRE MI-TEMPS — BILAN DISTINCT"));
+ fhCard.appendChild(node("span","insightstatus warn","Historique encourageant · preuve statistique insuffisante"));
+ const fhStats=node("div","fh-summary");
+ const addFhStat=(value,label)=>{const box=node("div","fh-stat");box.appendChild(node("span","value",String(value)));box.appendChild(node("span","label",label));fhStats.appendChild(box);};
+ addFhStat(fhN,"Sélections historiques évaluées");
+ addFhStat(fhWins,"Gagnées");
+ addFhStat(fhLosses,"Perdues");
+ addFhStat(fhRate==null?"—":fhRate.toFixed(1)+"%","Réussite historique observée");
+ fhCard.appendChild(fhStats);
+ const liveBox=node("div","fh-verdict");
+ liveBox.textContent="SCANNER ACTUEL : "+(currentFhSelections==null?"données du scan indisponibles":currentFhSelections+" sélection(s) validée(s)")+". Ce chiffre concerne les matchs de la fenêtre actuelle ; il ne remplace pas le bilan historique.";
+ fhCard.appendChild(liveBox);
+ const fhExplain=node("div","fh-explain");
+ const expl=(title,body)=>{const d=node("div");d.appendChild(node("strong","",title));d.appendChild(document.createTextNode(body));fhExplain.appendChild(d);};
+ expl("Période historique","Résultats issus du rapport walk-forward disponible, sur des matchs passés évalués chronologiquement.");
+ expl("Seuil appliqué","Seules les prédictions historiques notées au moins 75/100 sont comptées dans ce bilan.");
+ expl("Incertitude statistique",fhCI?"Intervalle de confiance indicatif à 95 % : "+fhCI[0].toFixed(1)+" à "+fhCI[1].toFixed(1)+" %.":"Intervalle non calculable sans résultat historique.");
+ expl("Lecture correcte","3/4 donne 75 %, mais quatre matchs ne suffisent pas à établir une performance stable ni à garantir les prochains résultats.");
+ fhCard.appendChild(fhExplain);
+ const fhFooter=node("p");
+ fhFooter.textContent=fh.evaluated==null?"Nombre total de matchs évalués : non communiqué.":"Le moteur a évalué "+Number(fh.evaluated).toLocaleString("fr-FR")+" matchs dans le périmètre du backtest. "+(fhN<30?"Échantillon très limité : poursuivre la collecte sans modifier les coefficients.":"Échantillon exploratoire ; poursuivre la validation par période et championnat.");
+ fhCard.appendChild(fhFooter);
+ root.appendChild(fhCard);
  const lateBody=[
   "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
   "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
