@@ -7,6 +7,7 @@ result-resolution process is implemented.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -42,15 +43,18 @@ def build_snapshots(scan: dict) -> list[dict]:
             continue
 
         score = prediction.get("score")
-        if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 100:
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 100:
             raise ValueError(f"Invalid Late Goal score for match {match.get('match_id')}.")
         if prediction.get("prediction_type") != "live_75_plus":
             raise ValueError("Late Goal observation is not marked as live_75_plus.")
         if prediction.get("unit") != "points_out_of_100":
             raise ValueError("Late Goal score unit is not points_out_of_100.")
         threshold = prediction.get("threshold", 75)
-        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or threshold < 75:
+        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or threshold < 75:
             raise ValueError("Late Goal threshold must be numeric and at least 75.")
+
+        if not isinstance(prediction.get("selected"), bool):
+            raise ValueError("Invalid Late Goal selection flag.")
 
         snapshots.append({
             "snapshot_id": f"{generated_at}|{match['match_id']}|{prediction.get('model_version', 'unknown')}",
@@ -85,7 +89,13 @@ def update_ledger(scan_path: Path, ledger_path: Path) -> dict:
         raise ValueError("Scan JSON is missing or invalid.")
     snapshots = build_snapshots(scan)
 
-    ledger = load_json(ledger_path, {"version": 1, "snapshots": []})
+    if ledger_path.exists():
+        try:
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise ValueError("Existing live prediction ledger is corrupt; refusing to overwrite it.") from exc
+    else:
+        ledger = {"version": 1, "snapshots": []}
     if not isinstance(ledger, dict) or not isinstance(ledger.get("snapshots", []), list):
         raise ValueError("Live prediction ledger has an invalid structure.")
     rows = ledger.setdefault("snapshots", [])
