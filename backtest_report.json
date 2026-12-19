@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-17T21:26:07.658807+00:00",
+  "generated_at": "2026-12-19T02:51:27.491777+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -15,21 +15,21 @@
     }
   },
   "max_matches": 3000,
-  "matches_in_archive_window": 11326,
+  "matches_in_archive_window": 11362,
   "max_matches_per_league": 3000,
   "leagues_tested": 65,
   "markets": {
     "BTTS": {
-      "evaluated": 5527,
-      "selected": 230,
-      "won": 140,
-      "lost": 90,
-      "success_rate": 60.87,
+      "evaluated": 5562,
+      "selected": 233,
+      "won": 141,
+      "lost": 92,
+      "success_rate": 60.52,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5345,
+      "evaluated": 5379,
       "selected": 4,
       "won": 3,
       "lost": 1,
@@ -46,43 +46,43 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.27318,
+    "brier_score": 0.27308,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3216,
-        "mean_predicted_percent": 35.11,
-        "observed_percent": 54.88
+        "sample": 3229,
+        "mean_predicted_percent": 35.13,
+        "observed_percent": 54.85
       },
       {
         "range": "50-60",
-        "sample": 1102,
-        "mean_predicted_percent": 54.73,
-        "observed_percent": 59.07
+        "sample": 1109,
+        "mean_predicted_percent": 54.72,
+        "observed_percent": 59.06
       },
       {
         "range": "60-70",
-        "sample": 751,
-        "mean_predicted_percent": 64.44,
-        "observed_percent": 61.65
+        "sample": 760,
+        "mean_predicted_percent": 64.43,
+        "observed_percent": 61.84
       },
       {
         "range": "70-75",
-        "sample": 228,
+        "sample": 231,
         "mean_predicted_percent": 72.39,
-        "observed_percent": 60.53
+        "observed_percent": 60.17
       },
       {
         "range": "75-80",
-        "sample": 132,
-        "mean_predicted_percent": 77.24,
-        "observed_percent": 56.82
+        "sample": 134,
+        "mean_predicted_percent": 77.23,
+        "observed_percent": 56.72
       },
       {
         "range": "80-90",
-        "sample": 90,
-        "mean_predicted_percent": 83.44,
-        "observed_percent": 64.44
+        "sample": 91,
+        "mean_predicted_percent": 83.45,
+        "observed_percent": 63.74
       },
       {
         "range": "90-100",
@@ -95,17 +95,17 @@
   "threshold_analysis": {
     "BTTS": {
       "75": {
-        "selected": 230,
-        "won": 140,
-        "lost": 90,
-        "success_rate": 60.87,
+        "selected": 233,
+        "won": 141,
+        "lost": 92,
+        "success_rate": 60.52,
         "minimum_sample_met": true
       },
       "80": {
-        "selected": 98,
+        "selected": 99,
         "won": 65,
-        "lost": 33,
-        "success_rate": 66.33,
+        "lost": 34,
+        "success_rate": 65.66,
         "minimum_sample_met": true
       },
       "85": {
@@ -231,8 +231,8 @@
   "skipped_reasons": {
     "fewer_than_8_prior_matches_in_league": 591,
     "team_history_missing": 59,
-    "BTTS_insufficient_team_or_venue_sample": 5149,
-    "First Half Goal_insufficient_event_sample": 5190,
+    "BTTS_insufficient_team_or_venue_sample": 5150,
+    "First Half Goal_insufficient_event_sample": 5192,
     "event_history_missing_or_inconsistent_for_target": 116,
     "First Half Goal_missing_rates": 25
   },
@@ -1828,6 +1828,16 @@
       "kickoff": "2026-12-12"
     },
     {
+      "match_id": "m_25EulV",
+      "league": "3. Liga",
+      "home_team": "Viktoria Köln",
+      "away_team": "Waldhof Mannheim",
+      "scanner": "BTTS",
+      "score": 76.13,
+      "outcome": "lost",
+      "kickoff": "2026-12-18"
+    },
+    {
       "match_id": "m_2jHRDJ",
       "league": "Eerste Divisie",
       "home_team": "VVV",
@@ -1926,6 +1936,16 @@
       "score": 83.15,
       "outcome": "lost",
       "kickoff": "2026-12-04"
+    },
+    {
+      "match_id": "m_2LGS8h",
+      "league": "Eerste Divisie",
+      "home_team": "Helmond Sport",
+      "away_team": "AZ II",
+      "scanner": "BTTS",
+      "score": 84.17,
+      "outcome": "lost",
+      "kickoff": "2026-12-18"
     },
     {
       "match_id": "m_041XzQ",
@@ -2386,6 +2406,16 @@
       "score": 75.98,
       "outcome": "won",
       "kickoff": "2026-11-21"
+    },
+    {
+      "match_id": "m_3rEsg8",
+      "league": "League Two",
+      "home_team": "Crewe Alexandra",
+      "away_team": "Salford City",
+      "scanner": "BTTS",
+      "score": 76.66,
+      "outcome": "won",
+      "kickoff": "2026-12-17"
     },
     {
       "match_id": "m_0aDQ8y",
