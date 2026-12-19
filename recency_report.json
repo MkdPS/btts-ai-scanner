@@ -1,0 +1,111 @@
+{
+  "protocol": "btts-recency-shadow-v1",
+  "updated_at": "2026-12-19T21:46:11.622875+00:00",
+  "threshold": 75,
+  "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
+  "half_life_days": 90,
+  "rho_recent": -0.032,
+  "capture": {
+    "new": 0,
+    "excluded": {},
+    "status": "awaiting_first_run"
+  },
+  "market": "BTTS",
+  "captured": 0,
+  "decided": 0,
+  "unresolved": 0,
+  "resolution": {},
+  "models": {
+    "current": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    },
+    "league_rate": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    },
+    "smoothed_poisson": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    },
+    "recent_poisson": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    },
+    "dc_recent": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    },
+    "calibrated_current": {
+      "evaluated": 0,
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "market_frequency": null,
+      "brier": null,
+      "log_loss": null,
+      "calibration_bins": [],
+      "selected_total": 0,
+      "selected_unresolved": 0
+    }
+  },
+  "notes": [
+    "Research only: never changes production selections.",
+    "Same verified league-season and historical scoring inputs as current scanner; all candidates on same resolved cohort.",
+    "Prior archive days strictly precede source scan UTC day; original archive revision and runner capture preserved.",
+    "No stable identity or history mismatch means no enrollment. Frozen first observation; no retrospective enrollment.",
+    "Shared provider, no independent final-score verification, no odds or profitability claims."
+  ]
+}
