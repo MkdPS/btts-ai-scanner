@@ -394,6 +394,15 @@ async def run_global_scan() -> dict:
         item = {
             "match_id": match.get("id"),
             **kickoff,
+            # Stable identity of the historical inputs already used by the
+            # scanner. Metadata for independent research; never used to
+            # change scores, decisions, or eligibility.
+            "research_identity": {
+                "league_id": str(league_id),
+                "season": history.get("season"),
+                "home_team_id": str(home_id),
+                "away_team_id": str(away_id),
+            },
             "league": league.get("name") if isinstance(league, dict) else None,
             "home_team": (match.get("home_team") or {}).get("name") if isinstance(match.get("home_team"), dict) else match.get("home_team_name"),
             "away_team": (match.get("away_team") or {}).get("name") if isinstance(match.get("away_team"), dict) else match.get("away_team_name"),

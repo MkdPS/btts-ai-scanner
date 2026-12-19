@@ -1,0 +1,57 @@
+name: Independent BTTS recency shadow
+on:
+  workflow_run:
+    workflows: ["Global football scanner"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/recency-shadow.yml"
+      - "experiments/model_validation/recency_shadow.py"
+      - "app/scan_service.py"
+permissions:
+  contents: write
+concurrency:
+  group: independent-btts-recency-shadow
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: recency-validation-results
+          path: .recency-validation-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the source archive and freeze prospective candidate scores
+        run: |
+          ARCHIVE_COMMIT=$(git rev-parse HEAD)
+          git fetch --depth 1 origin scanner-results
+          SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
+          git show "${SOURCE_COMMIT}:latest_scan.json" > /tmp/recency-scan.json
+          git show "${SOURCE_COMMIT}:performance.json" > /tmp/recency-performance.json
+          PYTHONPATH=. python experiments/model_validation/recency_shadow.py \
+            --scan /tmp/recency-scan.json --ledger /tmp/recency-performance.json \
+            --archive data/matches_archive.json --cache data/history.json \
+            --state .recency-validation-results/recency_state.json \
+            --report .recency-validation-results/recency_report.json \
+            --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Publish only independent recency research
+        working-directory: .recency-validation-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recency_state.json recency_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update independent BTTS recency shadow"
+            git push origin HEAD:refs/heads/recency-validation-results
+          fi
