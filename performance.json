@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T23:58:47.447937+00:00",
+  "updated_at": "2026-12-19T00:55:40.667485+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -15687,6 +15687,52 @@
       "scanner": "Late Goal",
       "selected": false,
       "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-19T00:55:37.883813+00:00",
+      "match_id": "m_2UHe58",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "score": 48.15,
+      "threshold": 75.0,
+      "model_version": "first-half-weighted-v1",
+      "data_quality_score": 95,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-19T00:55:37.883813+00:00",
+      "match_id": "m_3EJJqa",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "score": 47.98,
+      "threshold": 75.0,
+      "model_version": "first-half-weighted-v1",
+      "data_quality_score": 95,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-19T00:55:37.883813+00:00",
+      "match_id": "m_2UHe58",
+      "scanner": "First Half Goal",
+      "model_version": "first-half-weighted-v1",
+      "score": 48.15,
+      "selected": false,
+      "data_quality_score": 95,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-19T00:55:37.883813+00:00",
+      "match_id": "m_3EJJqa",
+      "scanner": "First Half Goal",
+      "model_version": "first-half-weighted-v1",
+      "score": 47.98,
+      "selected": false,
+      "data_quality_score": 95,
+      "event_coverage_percent": 100.0
     }
   ],
   "league_summary": {
@@ -34179,6 +34225,154 @@
       "final_score": null,
       "settled_at": null,
       "evaluation_source": "legacy_selection_backfill"
+    },
+    {
+      "match_id": "m_2UHe58",
+      "scanner": "First Half Goal",
+      "league": "Pro League",
+      "home_team": "Al Jazira",
+      "away_team": "Al Dhafra",
+      "kickoff_datetime_utc": "2026-12-25T12:50:00Z",
+      "evaluated_at": "2026-12-19T00:55:37.883813+00:00",
+      "score": 48.15,
+      "unit": "points_out_of_100",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "first-half-weighted-v1",
+      "model_snapshot": {
+        "inputs": {
+          "home": {
+            "first_half_scored": 80.0,
+            "first_half_conceded": 20.0,
+            "home_away_scored": 100.0,
+            "home_away_conceded": 0.0,
+            "last5_form": 60.0,
+            "attack_defense": 62.28
+          },
+          "away": {
+            "first_half_scored": 27.27,
+            "first_half_conceded": 45.45,
+            "home_away_scored": 0.0,
+            "home_away_conceded": 60.0,
+            "last5_form": 80.0,
+            "attack_defense": 45.3
+          }
+        },
+        "data_quality": {
+          "score": 95,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 80,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Moins de 5 matchs domicile/extérieur."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 10,
+          "away_team_matches": 11,
+          "home_venue_matches": 4,
+          "away_venue_matches": 5,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "breakdown": {
+          "score": 48.15,
+          "selected": false,
+          "frequency": 16.09,
+          "conceded": 8.18,
+          "home_away": 8.0,
+          "form": 10.5,
+          "dynamics": 5.38
+        },
+        "signal_conflicts": [
+          "Forme récente favorable mais historique de saison faible."
+        ],
+        "observed_at": "2026-12-19T00:55:37.883763+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_3EJJqa",
+      "scanner": "First Half Goal",
+      "league": "Pro League",
+      "home_team": "Shabab Al Ahli",
+      "away_team": "Al Wahda",
+      "kickoff_datetime_utc": "2026-12-25T15:35:00Z",
+      "evaluated_at": "2026-12-19T00:55:37.883813+00:00",
+      "score": 47.98,
+      "unit": "points_out_of_100",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "first-half-weighted-v1",
+      "model_snapshot": {
+        "inputs": {
+          "home": {
+            "first_half_scored": 50.0,
+            "first_half_conceded": 20.0,
+            "home_away_scored": 75.0,
+            "home_away_conceded": 25.0,
+            "last5_form": 80.0,
+            "attack_defense": 43.6
+          },
+          "away": {
+            "first_half_scored": 30.0,
+            "first_half_conceded": 60.0,
+            "home_away_scored": 20.0,
+            "home_away_conceded": 60.0,
+            "last5_form": 80.0,
+            "attack_defense": 56.05
+          }
+        },
+        "data_quality": {
+          "score": 95,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 80,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Moins de 5 matchs domicile/extérieur."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 10,
+          "away_team_matches": 10,
+          "home_venue_matches": 4,
+          "away_venue_matches": 5,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "breakdown": {
+          "score": 47.98,
+          "selected": false,
+          "frequency": 12.0,
+          "conceded": 10.0,
+          "home_away": 9.0,
+          "form": 12.0,
+          "dynamics": 4.98
+        },
+        "signal_conflicts": [
+          "Forme récente favorable mais historique de saison faible."
+        ],
+        "observed_at": "2026-12-19T00:55:37.883807+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
     }
   ],
   "evaluation_summary": {
@@ -34202,9 +34396,9 @@
       }
     },
     "First Half Goal": {
-      "evaluated": 311,
+      "evaluated": 313,
       "selected": 0,
-      "below_threshold": 311,
+      "below_threshold": 313,
       "selected_outcomes": {
         "won": 0,
         "lost": 0,
@@ -34215,7 +34409,7 @@
       "below_threshold_outcomes": {
         "won": 51,
         "lost": 9,
-        "pending": 251,
+        "pending": 253,
         "decided": 60,
         "success_rate": 85.0
       }
@@ -69055,6 +69249,186 @@
         },
         "signal_conflicts": []
       }
+    },
+    {
+      "match_id": "m_2UHe58",
+      "scanner": "First Half Goal",
+      "model_version": "first-half-weighted-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-19T00:55:37.883813+00:00",
+      "observed_at": "2026-12-19T00:55:37.883763+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2026-12-25T12:50:00Z",
+      "score": 48.15,
+      "unit": "points_out_of_100",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "home": {
+          "first_half_scored": 80.0,
+          "first_half_conceded": 20.0,
+          "home_away_scored": 100.0,
+          "home_away_conceded": 0.0,
+          "last5_form": 60.0,
+          "attack_defense": 62.28
+        },
+        "away": {
+          "first_half_scored": 27.27,
+          "first_half_conceded": 45.45,
+          "home_away_scored": 0.0,
+          "home_away_conceded": 60.0,
+          "last5_form": 80.0,
+          "attack_defense": 45.3
+        }
+      },
+      "model_snapshot": {
+        "inputs": {
+          "home": {
+            "first_half_scored": 80.0,
+            "first_half_conceded": 20.0,
+            "home_away_scored": 100.0,
+            "home_away_conceded": 0.0,
+            "last5_form": 60.0,
+            "attack_defense": 62.28
+          },
+          "away": {
+            "first_half_scored": 27.27,
+            "first_half_conceded": 45.45,
+            "home_away_scored": 0.0,
+            "home_away_conceded": 60.0,
+            "last5_form": 80.0,
+            "attack_defense": 45.3
+          }
+        },
+        "data_quality": {
+          "score": 95,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 80,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Moins de 5 matchs domicile/extérieur."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 10,
+          "away_team_matches": 11,
+          "home_venue_matches": 4,
+          "away_venue_matches": 5,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "breakdown": {
+          "score": 48.15,
+          "selected": false,
+          "frequency": 16.09,
+          "conceded": 8.18,
+          "home_away": 8.0,
+          "form": 10.5,
+          "dynamics": 5.38
+        },
+        "signal_conflicts": [
+          "Forme récente favorable mais historique de saison faible."
+        ],
+        "observed_at": "2026-12-19T00:55:37.883763+00:00"
+      }
+    },
+    {
+      "match_id": "m_3EJJqa",
+      "scanner": "First Half Goal",
+      "model_version": "first-half-weighted-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-19T00:55:37.883813+00:00",
+      "observed_at": "2026-12-19T00:55:37.883807+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2026-12-25T15:35:00Z",
+      "score": 47.98,
+      "unit": "points_out_of_100",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "home": {
+          "first_half_scored": 50.0,
+          "first_half_conceded": 20.0,
+          "home_away_scored": 75.0,
+          "home_away_conceded": 25.0,
+          "last5_form": 80.0,
+          "attack_defense": 43.6
+        },
+        "away": {
+          "first_half_scored": 30.0,
+          "first_half_conceded": 60.0,
+          "home_away_scored": 20.0,
+          "home_away_conceded": 60.0,
+          "last5_form": 80.0,
+          "attack_defense": 56.05
+        }
+      },
+      "model_snapshot": {
+        "inputs": {
+          "home": {
+            "first_half_scored": 50.0,
+            "first_half_conceded": 20.0,
+            "home_away_scored": 75.0,
+            "home_away_conceded": 25.0,
+            "last5_form": 80.0,
+            "attack_defense": 43.6
+          },
+          "away": {
+            "first_half_scored": 30.0,
+            "first_half_conceded": 60.0,
+            "home_away_scored": 20.0,
+            "home_away_conceded": 60.0,
+            "last5_form": 80.0,
+            "attack_defense": 56.05
+          }
+        },
+        "data_quality": {
+          "score": 95,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 80,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Moins de 5 matchs domicile/extérieur."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 10,
+          "away_team_matches": 10,
+          "home_venue_matches": 4,
+          "away_venue_matches": 5,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "breakdown": {
+          "score": 47.98,
+          "selected": false,
+          "frequency": 12.0,
+          "conceded": 10.0,
+          "home_away": 9.0,
+          "form": 12.0,
+          "dynamics": 4.98
+        },
+        "signal_conflicts": [
+          "Forme récente favorable mais historique de saison faible."
+        ],
+        "observed_at": "2026-12-19T00:55:37.883807+00:00"
+      }
     }
   ],
   "model_snapshot_summary": {
@@ -69068,10 +69442,10 @@
     },
     "First Half Goal": {
       "first-half-weighted-v1": {
-        "snapshots": 258,
+        "snapshots": 260,
         "selected": 0,
-        "below_threshold": 258,
-        "latest_evaluated_at": "2026-12-18T08:15:34.606303+00:00"
+        "below_threshold": 260,
+        "latest_evaluated_at": "2026-12-19T00:55:37.883813+00:00"
       }
     }
   }
