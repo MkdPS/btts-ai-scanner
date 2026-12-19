@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T12:46:09.017834+00:00",
+  "updated_at": "2026-12-19T13:38:03.159737+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -15833,6 +15833,78 @@
       "scanner": "Late Goal",
       "selected": false,
       "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.437792+00:00",
+      "match_id": "m_0sT8gu",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.437841+00:00",
+      "match_id": "m_0sT8gu",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.437866+00:00",
+      "match_id": "m_0sT8gu",
+      "scanner": "Late Goal",
+      "selected": false,
+      "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.824769+00:00",
+      "match_id": "m_318qjC",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.824831+00:00",
+      "match_id": "m_318qjC",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:02.824866+00:00",
+      "match_id": "m_318qjC",
+      "scanner": "Late Goal",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:03.141363+00:00",
+      "match_id": "m_1Sgmpc",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:03.141415+00:00",
+      "match_id": "m_1Sgmpc",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-19T13:38:03.141442+00:00",
+      "match_id": "m_1Sgmpc",
+      "scanner": "Late Goal",
+      "selected": false,
+      "market_outcome": "won"
     }
   ],
   "league_summary": {
@@ -21533,8 +21605,15 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "lost",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.437792+00:00",
+      "final_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_0sT8gu",
@@ -21550,8 +21629,20 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.437841+00:00",
+      "final_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goal_times": [
+        {
+          "minute": 41,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_0sT8gu",
@@ -21567,8 +21658,20 @@
       "selected": false,
       "prediction_type": "pre_match",
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "lost",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.437866+00:00",
+      "final_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goal_times": [
+        {
+          "minute": 41,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_318qjC",
@@ -21584,8 +21687,15 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.824769+00:00",
+      "final_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_318qjC",
@@ -21601,8 +21711,36 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.824831+00:00",
+      "final_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goal_times": [
+        {
+          "minute": 29,
+          "minute_added": 0
+        },
+        {
+          "minute": 40,
+          "minute_added": 0
+        },
+        {
+          "minute": 47,
+          "minute_added": 0
+        },
+        {
+          "minute": 75,
+          "minute_added": 0
+        },
+        {
+          "minute": 90,
+          "minute_added": 1
+        }
+      ]
     },
     {
       "match_id": "m_318qjC",
@@ -21618,8 +21756,36 @@
       "selected": false,
       "prediction_type": "pre_match",
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:02.824866+00:00",
+      "final_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goal_times": [
+        {
+          "minute": 29,
+          "minute_added": 0
+        },
+        {
+          "minute": 40,
+          "minute_added": 0
+        },
+        {
+          "minute": 47,
+          "minute_added": 0
+        },
+        {
+          "minute": 75,
+          "minute_added": 0
+        },
+        {
+          "minute": 90,
+          "minute_added": 1
+        }
+      ]
     },
     {
       "match_id": "m_1Sgmpc",
@@ -21635,8 +21801,15 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:03.141363+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_1Sgmpc",
@@ -21652,8 +21825,28 @@
       "selected": false,
       "prediction_type": null,
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:03.141415+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goal_times": [
+        {
+          "minute": 22,
+          "minute_added": 0
+        },
+        {
+          "minute": 45,
+          "minute_added": 4
+        },
+        {
+          "minute": 87,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_1Sgmpc",
@@ -21669,8 +21862,28 @@
       "selected": false,
       "prediction_type": "pre_match",
       "minute": null,
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-19T13:38:01.902615+00:00",
+      "settled_at": "2026-12-19T13:38:03.141442+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goal_times": [
+        {
+          "minute": 22,
+          "minute_added": 0
+        },
+        {
+          "minute": 45,
+          "minute_added": 4
+        },
+        {
+          "minute": 87,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_46yDxK",
@@ -34634,11 +34847,11 @@
         "success_rate": 66.67
       },
       "below_threshold_outcomes": {
-        "won": 20,
-        "lost": 17,
-        "pending": 228,
-        "decided": 37,
-        "success_rate": 54.05
+        "won": 22,
+        "lost": 18,
+        "pending": 225,
+        "decided": 40,
+        "success_rate": 55.0
       }
     },
     "First Half Goal": {
@@ -34653,11 +34866,11 @@
         "success_rate": null
       },
       "below_threshold_outcomes": {
-        "won": 52,
+        "won": 55,
         "lost": 12,
-        "pending": 249,
-        "decided": 64,
-        "success_rate": 81.25
+        "pending": 246,
+        "decided": 67,
+        "success_rate": 82.09
       }
     },
     "Late Goal": {
@@ -34672,11 +34885,11 @@
         "success_rate": null
       },
       "below_threshold_outcomes": {
-        "won": 26,
-        "lost": 38,
-        "pending": 240,
-        "decided": 64,
-        "success_rate": 40.62
+        "won": 28,
+        "lost": 39,
+        "pending": 237,
+        "decided": 67,
+        "success_rate": 41.79
       }
     },
     "Late Goal Timing": {
