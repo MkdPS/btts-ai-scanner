@@ -1,6 +1,6 @@
 {
   "protocol": "first-half-shadow-v1",
-  "updated_at": "2026-12-19T21:54:52.172626+00:00",
+  "updated_at": "2026-12-19T21:56:21.011205+00:00",
   "threshold": 75,
   "market": "First Half Goal",
   "training_cutoff": "2026-10-31",
@@ -14,14 +14,27 @@
     0.10257775890218962
   ],
   "capture": {
-    "new": 0,
-    "excluded": {},
-    "status": "awaiting_first_run"
+    "new": 86,
+    "excluded": {
+      "unmatched_or_incomplete_league_event_archive": 15,
+      "missing_candidate_inputs": 7
+    },
+    "archive_exclusions": {
+      "outside_domestic_whitelist": 609
+    },
+    "source_admission": {
+      "new": 223,
+      "excluded": {
+        "already_settled_or_kickoff_conflict": 2
+      }
+    }
   },
-  "captured": 0,
+  "captured": 86,
   "decided": 0,
-  "unresolved": 0,
-  "resolution": {},
+  "unresolved": 86,
+  "resolution": {
+    "awaiting_result": 86
+  },
   "models": {
     "current": {
       "evaluated": 0,
@@ -48,8 +61,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 29,
+      "selected_unresolved": 29
     },
     "venue_market_rate": {
       "evaluated": 0,
@@ -62,8 +75,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 40,
+      "selected_unresolved": 40
     },
     "calibrated_current": {
       "evaluated": 0,
@@ -76,8 +89,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 29,
+      "selected_unresolved": 29
     },
     "recent_venue_rate": {
       "evaluated": 0,
@@ -90,8 +103,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 41,
+      "selected_unresolved": 41
     },
     "last5_smoothed": {
       "evaluated": 0,
@@ -104,8 +117,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 37,
+      "selected_unresolved": 37
     },
     "venue_min": {
       "evaluated": 0,
@@ -118,8 +131,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 17,
+      "selected_unresolved": 17
     },
     "concordant_recent": {
       "evaluated": 0,
@@ -132,8 +145,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 14,
+      "selected_unresolved": 14
     },
     "poisson_goals": {
       "evaluated": 0,
@@ -146,8 +159,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 28,
+      "selected_unresolved": 28
     },
     "logistic_combination": {
       "evaluated": 0,
@@ -160,8 +173,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 28,
+      "selected_unresolved": 28
     }
   },
   "notes": [
