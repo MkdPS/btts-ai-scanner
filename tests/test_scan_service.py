@@ -163,6 +163,7 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
                     # domestic league, not an ambiguous competition.
                     "country": "England",
                     "competition_type": "league",
+                    "season": "2026/2027",
                     "league_average_goals_per_team_match": 1.35,
                     "teams": {"home-1": home, "away-1": away},
                     "events_complete": False,
@@ -187,6 +188,10 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(result["selections_count"], 1)
         self.assertEqual(result["selections"][0]["scanners"]["BTTS"]["score"], 80.0)
+        self.assertEqual(result["selections"][0]["research_identity"], {
+            "league_id": "league-1", "season": "2026/2027",
+            "home_team_id": "home-1", "away_team_id": "away-1",
+        })
         self.assertEqual(
             result["selections"][0]["model_inputs"],
             {
