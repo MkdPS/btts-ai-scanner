@@ -1,1 +1,1064 @@
-{"protocol":"ldem-prospective-v1","status":"waiting","models":{},"captured":0,"decided":0,"unresolved":0,"context_missing":0,"fully_documented_reviews":0}
+{
+  "protocol": "ldem-prospective-v1",
+  "updated_at": "2026-12-19T22:26:26.139385+00:00",
+  "threshold": 75,
+  "capture": {
+    "new": 110,
+    "new_context": 0,
+    "excluded": {
+      "archive_mismatch_or_ambiguous_league": 5
+    },
+    "archive_exclusions": {
+      "outside_domestic_whitelist": 609
+    },
+    "source_admission": {
+      "new": 223,
+      "excluded": {
+        "already_settled_or_kickoff_conflict": 2
+      }
+    }
+  },
+  "captured": 110,
+  "decided": 0,
+  "unresolved": 110,
+  "resolution": {
+    "awaiting_result": 110
+  },
+  "context_missing": 11,
+  "fully_documented_reviews": 0,
+  "models": {
+    "poisson": {
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "total_signals": 5,
+      "pending": 5
+    },
+    "observable_checklist_only": {
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "total_signals": 11,
+      "pending": 11
+    },
+    "poisson_and_observable_checklist": {
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "total_signals": 0,
+      "pending": 0
+    },
+    "strict_ldem_reviewed": {
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "total_signals": 0,
+      "pending": 0
+    },
+    "strict_combined_reviewed": {
+      "selected": 0,
+      "won": 0,
+      "lost": 0,
+      "hit_rate": null,
+      "wilson_95": null,
+      "total_signals": 0,
+      "pending": 0
+    }
+  },
+  "directions": {
+    "defend": {
+      "ldem": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "hit_rate": null,
+        "wilson_95": null
+      },
+      "combined": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "hit_rate": null,
+        "wilson_95": null
+      }
+    },
+    "gain": {
+      "ldem": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "hit_rate": null,
+        "wilson_95": null
+      },
+      "combined": {
+        "selected": 0,
+        "won": 0,
+        "lost": 0,
+        "hit_rate": null,
+        "wilson_95": null
+      }
+    }
+  },
+  "upcoming_to_document": [
+    {
+      "match_id": "m_1N60x9",
+      "home_team": "Hannover 96",
+      "away_team": "Kaiserslautern",
+      "league": "2. Bundesliga",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "poisson": 44.33,
+      "research_identity": {
+        "league_id": "l_3hvsne",
+        "season": "2026/2027",
+        "home_team_id": "t_33mcYF",
+        "away_team_id": "t_4A8Qez"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-11",
+          false,
+          2,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-28",
+            false,
+            0,
+            3
+          ],
+          [
+            "2026-12-11",
+            false,
+            2,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-08",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-11-21",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-11-28",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            3
+          ],
+          [
+            "2026-12-12",
+            false,
+            0,
+            4
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-21",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            3
+          ]
+        ],
+        "home_goals_last_five": 8,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_3WcJSF",
+      "home_team": "Samsunspor",
+      "away_team": "Gaziantep FK",
+      "league": "Super Lig",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "poisson": 53.44,
+      "research_identity": {
+        "league_id": "l_0S1uaf",
+        "season": "2026/2027",
+        "home_team_id": "t_3ecBqd",
+        "away_team_id": "t_13kqMs"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-14",
+          true,
+          1,
+          3
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-21",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-05",
+            false,
+            0,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-07",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-11-21",
+            false,
+            1,
+            2
+          ],
+          [
+            "2026-11-28",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            2,
+            6
+          ],
+          [
+            "2026-12-12",
+            false,
+            2,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-07",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-11-28",
+            true,
+            3,
+            1
+          ]
+        ],
+        "home_goals_last_five": 9,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 2
+      }
+    },
+    {
+      "match_id": "m_2YeH0O",
+      "home_team": "Olympiacos",
+      "away_team": "Panetolikos",
+      "league": "Super League 1",
+      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
+      "poisson": 18.39,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_3rpdJh",
+        "away_team_id": "t_0rCy1r"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-12",
+          false,
+          1,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-28",
+            false,
+            0,
+            3
+          ],
+          [
+            "2026-12-12",
+            false,
+            1,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-10-31",
+            false,
+            3,
+            2
+          ],
+          [
+            "2026-11-08",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-11-22",
+            true,
+            6,
+            2
+          ],
+          [
+            "2026-11-29",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-12-13",
+            false,
+            2,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-08",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-11-22",
+            true,
+            6,
+            2
+          ]
+        ],
+        "home_goals_last_five": 14,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 4,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_090fOB",
+      "home_team": "Panathinaikos",
+      "away_team": "Iraklis",
+      "league": "Super League 1",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "poisson": 23.33,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_3ImeRW",
+        "away_team_id": "t_3oOBuY"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-12",
+          true,
+          1,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-22",
+            false,
+            2,
+            6
+          ],
+          [
+            "2026-12-06",
+            false,
+            0,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-08",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-11-22",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-11-29",
+            false,
+            4,
+            0
+          ],
+          [
+            "2026-12-06",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-13",
+            false,
+            2,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-22",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-06",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_goals_last_five": 12,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 5,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_0OBXP1",
+      "home_team": "Palermo",
+      "away_team": "Virtus Entella",
+      "league": "Serie B",
+      "kickoff_datetime_utc": "2026-12-20T16:15:00+00:00",
+      "poisson": 40.03,
+      "research_identity": {
+        "league_id": "l_0jy5yE",
+        "season": "2026/2027",
+        "home_team_id": "t_3ZOp3T",
+        "away_team_id": "t_35OKws"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-13",
+          true,
+          0,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-28",
+            false,
+            0,
+            2
+          ],
+          [
+            "2026-12-09",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-24",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-11-28",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-12-06",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-12-09",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-12",
+            false,
+            1,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-28",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-12-09",
+            true,
+            2,
+            2
+          ]
+        ],
+        "home_goals_last_five": 12,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_16T36B",
+      "home_team": "Arsenal",
+      "away_team": "Manchester United",
+      "league": "Premier League",
+      "kickoff_datetime_utc": "2026-12-20T16:30:00+00:00",
+      "poisson": 30.63,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_1gkhxH",
+        "away_team_id": "t_2I313i"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-13",
+          false,
+          1,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-02",
+            false,
+            1,
+            2
+          ],
+          [
+            "2026-12-13",
+            false,
+            1,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-21",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-11-29",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-02",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-13",
+            true,
+            4,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-29",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-13",
+            true,
+            4,
+            1
+          ]
+        ],
+        "home_goals_last_five": 10,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 1,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_0s01wq",
+      "home_team": "Deportivo Alavés",
+      "away_team": "Elche",
+      "league": "LaLiga",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "poisson": 49.06,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_1cpTpB",
+        "away_team_id": "t_2PLTQW"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-11",
+          true,
+          0,
+          0
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-23",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            0,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-06",
+            false,
+            0,
+            0
+          ],
+          [
+            "2026-11-21",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-11-28",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-12-04",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-12",
+            false,
+            3,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-21",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-04",
+            true,
+            2,
+            2
+          ]
+        ],
+        "home_goals_last_five": 10,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_3tYMXU",
+      "home_team": "FC Goa",
+      "away_team": "Mohun Bagan SG",
+      "league": "Indian Super League",
+      "kickoff_datetime_utc": "2026-12-22T14:00:00+00:00",
+      "poisson": 51.81,
+      "research_identity": {
+        "league_id": "l_1qpFVw",
+        "season": "2026/2027",
+        "home_team_id": "t_2KWKFi",
+        "away_team_id": "t_3p0lpu"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-17",
+          false,
+          2,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-05",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-12-17",
+            false,
+            2,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-21",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-11-29",
+            true,
+            2,
+            3
+          ],
+          [
+            "2026-12-05",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-09",
+            false,
+            5,
+            3
+          ],
+          [
+            "2026-12-13",
+            false,
+            2,
+            2
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-29",
+            true,
+            2,
+            3
+          ],
+          [
+            "2026-12-05",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_goals_last_five": 12,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_3AGcms",
+      "home_team": "Orlando Pirates",
+      "away_team": "Polokwane City",
+      "league": "Premier Soccer League",
+      "kickoff_datetime_utc": "2026-12-22T17:30:00+00:00",
+      "poisson": 11.63,
+      "research_identity": {
+        "league_id": "l_1Kknkl",
+        "season": "2026/2027",
+        "home_team_id": "t_0rMbPz",
+        "away_team_id": "t_1Q6bjD"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-16",
+          true,
+          0,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-24",
+            false,
+            1,
+            3
+          ],
+          [
+            "2026-12-05",
+            false,
+            0,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-09-20",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-10-13",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-10-31",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-11-24",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-16",
+            false,
+            0,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-10-31",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-11-24",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_goals_last_five": 9,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 4,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_4LWU5f",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "league": "Liga Portugal",
+      "kickoff_datetime_utc": "2026-12-22T18:45:00+00:00",
+      "poisson": 50.91,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_2kXart",
+        "away_team_id": "t_4gF23N"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-11",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-08",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-01",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-11-08",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-11-30",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ],
+          [
+            "2026-12-14",
+            false,
+            2,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-01",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ]
+        ],
+        "home_goals_last_five": 10,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_2v22c3",
+      "home_team": "Al Masry SC",
+      "away_team": "El Gouna FC",
+      "league": "Premier League",
+      "kickoff_datetime_utc": "2026-12-23T15:00:00+00:00",
+      "poisson": 30.83,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_3MOerq",
+        "away_team_id": "t_3n5kbU"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-15",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-10-30",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-08",
+            false,
+            0,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-10-19",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-10-28",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-11-24",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-09",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-16",
+            true,
+            2,
+            2
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-24",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-16",
+            true,
+            2,
+            2
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 1,
+        "home_losses_last_five": 0
+      }
+    }
+  ],
+  "notes": [
+    "Strict LDEM and combined require all factual and contextual criteria, not merely a partial checklist.",
+    "Both defending and gaining an important place admitted by explicit pre-kickoff review.",
+    "Manual review gate checks provenance and structure, not truth of cited claims; no automatic context approval.",
+    "All prospective observations frozen from verified current scanner + archive; no production promotion or odds."
+  ]
+}
