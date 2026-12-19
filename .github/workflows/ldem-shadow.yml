@@ -1,0 +1,59 @@
+name: Independent BTTS LDEM shadow
+on:
+  workflow_run:
+    workflows: ["Global football scanner"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ldem-shadow.yml"
+      - "experiments/model_validation/ldem_shadow.py"
+      - "experiments/model_validation/ldem_research.py"
+      - "app/scan_service.py"
+permissions:
+  contents: write
+concurrency:
+  group: independent-btts-ldem-shadow
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: ldem-validation-results
+          path: .ldem-validation-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the source archive and freeze prospective candidate scores
+        run: |
+          ARCHIVE_COMMIT=$(git rev-parse HEAD)
+          git fetch --depth 1 origin scanner-results
+          SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
+          git show "${SOURCE_COMMIT}:latest_scan.json" > /tmp/ldem-scan.json
+          git show "${SOURCE_COMMIT}:performance.json" > /tmp/ldem-performance.json
+          PYTHONPATH=. python experiments/model_validation/ldem_shadow.py \
+            --scan /tmp/ldem-scan.json --ledger /tmp/ldem-performance.json \
+            --archive data/matches_archive.json --cache data/history.json \
+            --state .ldem-validation-results/ldem_state.json \
+            --report .ldem-validation-results/ldem_report.json \
+            --reviews .ldem-validation-results/ldem_reviews.json \
+            --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Publish only independent LDEM research
+        working-directory: .ldem-validation-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ldem_state.json ldem_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update independent BTTS LDEM shadow"
+            git push origin HEAD:refs/heads/ldem-validation-results
+          fi

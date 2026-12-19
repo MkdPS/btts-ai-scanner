@@ -448,6 +448,17 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <div class="perfgrid" id="backtestgrid"><div class="empty">Le backtest sera publié après la synchronisation complète des archives.</div></div>
  <div class="perfnote" id="backtestnote">Les statistiques de chaque match sont reconstruites uniquement avec les rencontres antérieures. Les cotes historiques manquent encore : aucun ROI ne sera inventé. Les sélections Late Goal en direct ne sont pas incluses dans ce backtest.</div>
 </section>
+<section class="performance" id="ldemView">
+ <div class="performancehead"><h3>BTTS LDEM · Expérimentation indépendante</h3><span class="count" id="ldemStatus">En attente</span></div>
+ <p class="perfnote">Favori extérieur et outsider domicile. Tous les critères sont obligatoires pour la méthode complète, y compris les enjeux à défendre ou à conquérir. Une checklist partielle ne valide pas une sélection. Le seuil Poisson reste 75 %.</p>
+ <div class="sectionhead"><h3>Résultats chronologiques · 1 nov. – 18 déc. 2026</h3></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Approche</th><th>Réussites / observations</th><th>Taux</th></tr></thead><tbody id="ldemHistory"><tr><td colspan="3">Chargement…</td></tr></tbody></table></div>
+ <div class="sectionhead"><h3>Suivi pré-match depuis le lancement</h3><span id="ldemCoverage" class="count">—</span></div>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Approche</th><th>Signaux</th><th>En attente</th><th>Réussites / décidés</th><th>Taux</th></tr></thead><tbody id="ldemProspective"><tr><td colspan="5">En attente du rapport indépendant…</td></tr></tbody></table></div>
+ <p class="perfnote" id="ldemTransfer"></p>
+ <p class="perfnote" id="ldemContext"></p>
+ <p class="perfnote">Aucune promotion vers les sélections officielles. Les preuves contextuelles exigent une vérification des sources ; sans elles la méthode complète n'est pas évaluable. Aucun ROI sans cotes réelles.</p>
+ </section>
 <section class="performance" id="intelligenceInsights">
  <div class="performancehead"><h3>🧠 Intelligence Data · Ce que les chiffres nous apprennent</h3><span class="count" id="insightUpdated">Analyse automatique du rapport</span></div>
  <p class="perfnote">Cette lecture transforme les résultats du walk-forward en explications et en priorités de travail. Elle distingue les faits mesurés, les limites de l'échantillon et les actions à tester. Elle ne modifie jamais les coefficients.</p>
@@ -903,6 +914,7 @@ function setView(view){
  document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();
+ if(view==="performance")loadLdem();
  if(view==="recurrence"){if(recurrenceData){renderRecurrence();loadRecurrenceFixtures();}else loadRecurrence();}
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
@@ -1219,6 +1231,33 @@ function renderInsights(){
  root.appendChild(policy);
  $("insightUpdated").textContent=backtestData.generated_at?"Rapport analysé le "+new Date(backtestData.generated_at).toLocaleString("fr-FR"):"Analyse disponible";
  $("insightnote").textContent="Méthode : walk-forward chronologique sans fuite d'information. Les intervalles sont indicatifs (Wilson à 95%). Une corrélation ou une récurrence historique ne prouve pas une capacité prédictive. Les cotes historiques sont absentes : aucun ROI n'est calculé.";
+}
+async function loadLdem(){
+ const h=$("ldemHistory"),p=$("ldemProspective");
+ const empty=(body,text,n)=>{body.textContent="";const tr=node("tr"),td=node("td","",text);td.colSpan=n;tr.appendChild(td);body.appendChild(tr);};
+ const pct=r=>r==null?"—":Number(r).toFixed(2)+" %";
+ const add=(body,values)=>{const tr=node("tr");values.forEach(v=>tr.appendChild(node("td","",String(v))));body.appendChild(tr);};
+ try{
+  const response=await fetch("/api/experimental/ldem",{cache:"no-store"});
+  if(!response.ok)throw new Error("rapport indisponible");
+  const d=await response.json(),hist=d.historical?.scopes?.all,pros=d.prospective;
+  if(!hist){empty(h,"Rapport historique indisponible.",3);return;}
+  h.textContent="";
+  const historical=[["Poisson ≥ 75 %",hist.poisson],["Checklist factuelle partielle",hist.observable_checklist_only],["Poisson + checklist partielle",hist.poisson_and_observable_checklist],["LDEM complète",hist.strict_ldem],["Poisson + LDEM complète",hist.strict_combined]];
+  historical.forEach(([label,s])=>add(h,[label,s.selected==null?"Contexte non documenté":s.won+"/"+s.selected,pct(s.hit_rate)]));
+  const tf=d.period_transfer?.markets;
+  if(tf){
+   const f=tf.first_half?.["10"]?.transfer_rules?.any_period_goal,l=tf.late_goal?.["10"]?.transfer_rules?.any_period_goal;
+   $("ldemTransfer").textContent="Test de transfert vers les concordances pré-match : 1ère mi-temps "+(f?f.won+"/"+f.selected:"—")+" ; Late Goal "+(l?.selected?l.won+"/"+l.selected:"aucun signal").concat(". Adaptation exploratoire, aucun changement de seuil.");
+  }
+  $("ldemStatus").textContent=d.prospective_status==="ok"?"Suivi indépendant actif":d.prospective_status==="stale"?"Rapport ancien":"En attente du premier rapport";
+  if(!pros){empty(p,"Aucune observation prospective disponible.",5);return;}
+  $("ldemCoverage").textContent=pros.captured+" observés · "+pros.decided+" résolus";
+  p.textContent="";
+  const labels={poisson:"Poisson ≥ 75 %",observable_checklist_only:"Checklist partielle",poisson_and_observable_checklist:"Poisson + checklist partielle",strict_ldem_reviewed:"LDEM complète documentée",strict_combined_reviewed:"Poisson + LDEM complète documentée"};
+  Object.entries(labels).forEach(([key,label])=>{const x=pros.models[key];if(x)add(p,[label,x.total_signals,x.pending,x.won+"/"+x.selected,pct(x.hit_rate)]);});
+  $("ldemContext").textContent=pros.context_missing+" observations factuellement concordantes sans preuve contextuelle complète ; "+pros.fully_documented_reviews+" dossiers documentés. Les deux directions d'enjeu sont conservées séparément dans le rapport.";
+ }catch(e){$("ldemStatus").textContent="Indisponible";empty(h,"Impossible de lire le rapport d’étude.",3);empty(p,"Suivi indépendant indisponible.",5);}
 }
 async function loadBacktest(){
  try{

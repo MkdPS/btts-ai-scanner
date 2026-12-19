@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from .engine import btts_probability
 from .team_goal_experiment import load_report as load_team_goal_report
+from .ldem_report import load_report as load_ldem_report
 
 from .first_half_engine import (
     FirstHalfTeamStats,
@@ -79,6 +80,11 @@ async def root():
         dashboard_path.read_text(encoding="utf-8"),
         headers={"Cache-Control": "no-store"},
     )
+
+
+@app.get("/api/experimental/ldem")
+def experimental_ldem():
+    return load_ldem_report()
 
 
 @app.get("/api/experimental/team-goal")

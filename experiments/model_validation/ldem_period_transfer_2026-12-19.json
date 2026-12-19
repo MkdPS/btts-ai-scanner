@@ -1,0 +1,237 @@
+{
+  "protocol": "ldem-period-transfer-v1",
+  "historical_from": "2026-11-01",
+  "historical_through": "2026-12-18",
+  "markets": {
+    "first_half": {
+      "10": {
+        "base": {
+          "target_team": {
+            "selected": 19,
+            "won": 12,
+            "lost": 7,
+            "hit_rate": 63.16,
+            "wilson_95": [
+              41.04,
+              80.85
+            ]
+          },
+          "any_period_goal": {
+            "selected": 19,
+            "won": 16,
+            "lost": 3,
+            "hit_rate": 84.21,
+            "wilson_95": [
+              62.43,
+              94.48
+            ]
+          }
+        },
+        "known_context_proxy": {
+          "target_team": {
+            "selected": 19,
+            "won": 12,
+            "lost": 7,
+            "hit_rate": 63.16,
+            "wilson_95": [
+              41.04,
+              80.85
+            ]
+          },
+          "any_period_goal": {
+            "selected": 19,
+            "won": 16,
+            "lost": 3,
+            "hit_rate": 84.21,
+            "wilson_95": [
+              62.43,
+              94.48
+            ]
+          }
+        },
+        "transfer_rules": {
+          "target_team": {
+            "selected": 6,
+            "won": 4,
+            "lost": 2,
+            "hit_rate": 66.67,
+            "wilson_95": [
+              30.0,
+              90.32
+            ]
+          },
+          "any_period_goal": {
+            "selected": 6,
+            "won": 5,
+            "lost": 1,
+            "hit_rate": 83.33,
+            "wilson_95": [
+              43.65,
+              96.99
+            ]
+          }
+        }
+      },
+      "20": {
+        "base": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "known_context_proxy": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "transfer_rules": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        }
+      }
+    },
+    "late_goal": {
+      "10": {
+        "base": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "known_context_proxy": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "transfer_rules": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        }
+      },
+      "20": {
+        "base": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "known_context_proxy": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        },
+        "transfer_rules": {
+          "target_team": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          },
+          "any_period_goal": {
+            "selected": 0,
+            "won": 0,
+            "lost": 0,
+            "hit_rate": null,
+            "wilson_95": null
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Adaptation only, NOT original LDEM for first half or 75+.",
+    "All original directional >=75% attacker and opponent concession checks retained.",
+    "Transfer requires target more wins than losses and >=7 total goals in last five championship matches, target scored period goal in both last relevant-venue fixtures and opponent conceded in both at its venue.",
+    "Strict sporting/structural context remains unknown, no live or production changes."
+  ],
+  "source_archive_blob_sha": "d54afc559ba74554e8763f9c121e859a20435030",
+  "source_events_blob_sha": "7683d5fed736cd59fefd7c7b62a287ff6410f2eb"
+}

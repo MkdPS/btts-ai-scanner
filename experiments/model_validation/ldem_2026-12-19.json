@@ -1,0 +1,127 @@
+{
+  "protocol": "ldem-research-v1",
+  "from": "2026-11-01",
+  "through": "2026-12-18",
+  "archive_rows": 11790,
+  "excluded": {
+    "outside_domestic_whitelist": 609,
+    "ambiguous_team_date_rows": 512
+  },
+  "scopes": {
+    "all": {
+      "eligible_matches": 2053,
+      "leagues": 59,
+      "baseline": {
+        "selected": 2053,
+        "won": 1135,
+        "lost": 918,
+        "hit_rate": 55.28,
+        "wilson_95": [
+          53.13,
+          57.42
+        ]
+      },
+      "poisson": {
+        "selected": 99,
+        "won": 58,
+        "lost": 41,
+        "hit_rate": 58.59,
+        "wilson_95": [
+          48.74,
+          67.79
+        ]
+      },
+      "observable_checklist_only": {
+        "selected": 238,
+        "won": 141,
+        "lost": 97,
+        "hit_rate": 59.24,
+        "wilson_95": [
+          52.9,
+          65.29
+        ]
+      },
+      "poisson_and_observable_checklist": {
+        "selected": 12,
+        "won": 8,
+        "lost": 4,
+        "hit_rate": 66.67,
+        "wilson_95": [
+          39.06,
+          86.19
+        ]
+      },
+      "strict_ldem": {
+        "status": "not_evaluable_missing_historical_context",
+        "selected": null,
+        "hit_rate": null
+      },
+      "strict_combined": {
+        "status": "not_evaluable_missing_historical_context",
+        "selected": null,
+        "hit_rate": null
+      }
+    },
+    "december": {
+      "eligible_matches": 802,
+      "leagues": 50,
+      "baseline": {
+        "selected": 802,
+        "won": 463,
+        "lost": 339,
+        "hit_rate": 57.73,
+        "wilson_95": [
+          54.28,
+          61.1
+        ]
+      },
+      "poisson": {
+        "selected": 35,
+        "won": 21,
+        "lost": 14,
+        "hit_rate": 60.0,
+        "wilson_95": [
+          43.57,
+          74.45
+        ]
+      },
+      "observable_checklist_only": {
+        "selected": 95,
+        "won": 59,
+        "lost": 36,
+        "hit_rate": 62.11,
+        "wilson_95": [
+          52.06,
+          71.21
+        ]
+      },
+      "poisson_and_observable_checklist": {
+        "selected": 4,
+        "won": 2,
+        "lost": 2,
+        "hit_rate": 50.0,
+        "wilson_95": [
+          15.0,
+          85.0
+        ]
+      },
+      "strict_ldem": {
+        "status": "not_evaluable_missing_historical_context",
+        "selected": null,
+        "hit_rate": null
+      },
+      "strict_combined": {
+        "status": "not_evaluable_missing_historical_context",
+        "selected": null,
+        "hit_rate": null
+      }
+    }
+  },
+  "notes": [
+    "Five observable checklist rules are NOT the complete LDEM method.",
+    "Historical context, sporting stakes, and offensive behaviour are not established in the score archive.",
+    "Matched cohort, no same-day/future features, descriptive Wilson intervals ignore repeated-team correlation.",
+    "No odds, no ROI, no production changes; no threshold tuning."
+  ],
+  "source_archive_blob_sha": "d54afc559ba74554e8763f9c121e859a20435030"
+}
