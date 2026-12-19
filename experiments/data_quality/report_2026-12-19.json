@@ -1,0 +1,126 @@
+{
+  "protocol": "cross-source-audit-v1",
+  "sample_size": 100,
+  "internal_event_status": {
+    "internally_consistent": 95,
+    "inconsistent": 5
+  },
+  "normalized_event_status": {
+    "internally_consistent": 100
+  },
+  "sources": {
+    "Flashscore": {
+      "documented_matches": 6,
+      "fields": {
+        "final_score": {
+          "missing": 94,
+          "agrees": 6
+        },
+        "btts": {
+          "missing": 94,
+          "agrees": 6
+        },
+        "first_half_goal": {
+          "missing": 98,
+          "agrees": 2
+        },
+        "late_goal_75plus": {
+          "missing": 98,
+          "agrees": 2
+        },
+        "first_half_score": {
+          "missing": 98,
+          "agrees": 2
+        },
+        "goal_timeline": {
+          "missing": 98,
+          "agrees": 2
+        }
+      }
+    },
+    "Sofascore": {
+      "documented_matches": 10,
+      "fields": {
+        "final_score": {
+          "agrees": 10,
+          "missing": 90
+        },
+        "btts": {
+          "agrees": 10,
+          "missing": 90
+        },
+        "first_half_goal": {
+          "agrees": 9,
+          "missing": 91
+        },
+        "late_goal_75plus": {
+          "missing": 91,
+          "agrees": 9
+        },
+        "first_half_score": {
+          "missing": 92,
+          "agrees": 8
+        },
+        "goal_timeline": {
+          "missing": 92,
+          "agrees": 7,
+          "disagrees": 1
+        }
+      }
+    },
+    "SoccerSTATS": {
+      "documented_matches": 1,
+      "fields": {
+        "final_score": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "btts": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "first_half_goal": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "late_goal_75plus": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "first_half_score": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "goal_timeline": {
+          "missing": 99,
+          "agrees": 1
+        }
+      }
+    },
+    "FootyStats": {
+      "documented_matches": 1,
+      "fields": {
+        "final_score": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "btts": {
+          "missing": 99,
+          "agrees": 1
+        },
+        "first_half_goal": {
+          "missing": 100
+        },
+        "late_goal_75plus": {
+          "missing": 100
+        },
+        "first_half_score": {
+          "missing": 100
+        },
+        "goal_timeline": {
+          "missing": 100
+        }
+      }
+    }
+  }
+}
