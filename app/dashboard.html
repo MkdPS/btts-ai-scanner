@@ -20,6 +20,8 @@ main{max-width:1320px;margin:auto;padding:30px 28px 64px}
 .sub{color:var(--muted);font-size:12px;margin-top:5px}
 .status{border:1px solid rgba(53,211,154,.25);background:rgba(21,83,67,.25);padding:9px 13px;border-radius:999px;color:#b9f1dc;font-size:11px;font-weight:750;white-space:nowrap}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 12px rgba(53,211,154,.55)}
+.status.warning{color:#ffd39b;border-color:#a66a30;background:rgba(135,78,25,.25)}
+.status.warning .dot{background:#ffb768;box-shadow:none}
 .hero{position:relative;overflow:hidden;padding:27px 28px;border:1px solid #2b4662;border-radius:22px;background:linear-gradient(112deg,rgba(24,54,76,.96),rgba(17,30,49,.97) 68%,rgba(20,54,59,.92));margin-bottom:18px;box-shadow:var(--shadow)}
 .hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(112,190,202,.13);border-radius:50%;right:-65px;top:-125px;box-shadow:0 0 0 24px rgba(112,190,202,.025),0 0 0 50px rgba(112,190,202,.02);pointer-events:none}
 .hero h2{margin:0 0 6px;font-size:clamp(19px,2.4vw,24px);letter-spacing:-.025em}
@@ -545,7 +547,10 @@ const labels={"BTTS":"BTTS","First Half Goal":"BUT 1ÈRE MI-TEMPS","Late Goal":"
 let scan=null,filter="ALL",performanceData=null,backtestData=null,recurrenceData=null,recurrenceFixturesData=null,performancePeriod="all",scanLoading=false,teamQuery="",leagueQuery="",dateFrom="",dateTo="";
 const $=id=>document.getElementById(id);
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
-function setStatus(label,loading=false){const root=$("status");root.textContent="";root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));}
+function setStatus(label,loading=false,warning=false){
+ const root=$("status");root.classList.toggle("warning",warning);root.textContent="";
+ root.appendChild(loading?node("span","loader"):node("span","dot"));root.appendChild(document.createTextNode(label));
+}
 function kickoffTimestamp(item){
  const raw=item.kickoff_datetime_utc||item.kickoff_time_utc||item.date;
  if(!raw)return Number.POSITIVE_INFINITY;
@@ -585,7 +590,34 @@ function dateTime(item){
  if(Number.isNaN(d.getTime()))return "Horaire non communiqué";
  return new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).format(d)+" (Paris)";
 }
-function statusLabel(s,item){const v=(s||"").toLowerCase();const kickoff=item?kickoffTimestamp(item):Number.POSITIVE_INFINITY;if(Number.isFinite(kickoff)&&kickoff>Date.now())return "À VENIR";if(["started","live","in_progress","inplay","playing","first_half","second_half","half_time"].some(x=>v.includes(x)))return "EN DIRECT";if(["not_started","scheduled","upcoming","fixture"].includes(v))return "À VENIR";return s||"Statut inconnu"}
+// The page refreshes its cached result, not the underlying scan.
+function scanAgeMs(generatedAt,now=Date.now()){
+ if(typeof generatedAt!=="string"||! /T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/i.test(generatedAt))return null;
+ const stamp=Date.parse(generatedAt);
+ return Number.isFinite(stamp)&&stamp<=now?now-stamp:null;
+}
+function scanFreshness(generatedAt,now=Date.now()){
+ const age=scanAgeMs(generatedAt,now);
+ return age===null?{label:"Âge du scan inconnu",warning:true}:age>75*60000?
+ {label:"Dernier scan ancien",warning:true}:{label:"Dernier scan récent",warning:false};
+}
+function statusLabel(s,item,generatedAt,now=Date.now()){
+ const v=String(s||"").trim().toLowerCase().replace(/[ -]/g,"_");
+ const raw=item?.kickoff_datetime_utc||item?.kickoff_time_utc||item?.date;
+ const parsed=typeof raw==="string"&&/T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/i.test(raw)?Date.parse(raw):NaN;
+ const kickoff=Number.isFinite(parsed)?parsed:null;
+ const age=scanAgeMs(generatedAt,now);
+ const upcoming=["not_started","scheduled","upcoming","fixture"];
+ const terminal=["finished","complete","completed","full_time","ft","ended","after_extra_time","after_penalties"];
+ if(terminal.includes(v))return "TERMINÉ";
+ if(["cancelled","canceled","postponed","abandoned","suspended"].includes(v))return "STATUT SPÉCIAL · À VÉRIFIER";
+ if(upcoming.includes(v))return kickoff===null?"PROGRAMMÉ · HORAIRE NON VÉRIFIÉ":kickoff>now?"À VENIR":"COUP D’ENVOI PASSÉ · STATUT À VÉRIFIER";
+ if(v==="started"||["live","in_progress","inplay","playing","first_half","second_half","half_time"].includes(v)){
+  if(kickoff!==null&&kickoff>now)return "STATUT INCOHÉRENT · À VÉRIFIER";
+  return age!==null&&age<=90000?"EN DIRECT AU SCAN":"LIVE AU DERNIER SCAN · À VÉRIFIER";
+ }
+ return "STATUT NON CONFIRMÉ";
+}
 function selectionsFor(data){
  const rows=[];
  for(const item of (data.selections||[])){
@@ -1211,7 +1243,7 @@ function render(){
  $("firstHalf").textContent=allSelections.filter(x=>x.name==="First Half Goal").length;
  $("late").textContent=allSelections.filter(x=>x.name==="Late Goal").length;
  $("lateTiming").textContent=allSelections.filter(x=>x.name==="Late Goal Timing").length;
- $("updated").textContent=scan.generated_at?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}).format(new Date(scan.generated_at)):"—";
+ $("updated").textContent=scanAgeMs(scan.generated_at)!==null?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",timeZone:"Europe/Paris"}).format(new Date(scan.generated_at))+" (Paris)":"—";
  $("listTitle").textContent=filter==="ALL"?"Toutes les sélections":labels[filter];
  $("listCount").textContent=rows.length+" match"+(rows.length>1?"s":"");
  const root=$("cards");root.textContent="";
@@ -1228,7 +1260,10 @@ function render(){
    const diag=info.live_diagnostics||{};
    const best=info.best_match;
    const bestName=best?[best.home_team,best.away_team].filter(Boolean).join(" – "):"aucun match exploitable";
-   msg="Aucune sélection validée : seuil strict de 75/100 non atteint. "+(diag.pre_match_evaluated||0)+" matchs évalués avant match ; "+(diag.live_matches_at_or_after_75||0)+" match(s) en direct à partir de la 75e minute. Meilleure note : "+(info.best_score==null?"indisponible":Number(info.best_score).toFixed(2)+"/100")+" ("+bestName+"). Les matchs insuffisamment documentés sont écartés.";
+   const evaluated=Number(diag.live_evaluated??info.evaluated??0);
+   msg=evaluated===0?
+    "Aucun match live admissible évalué lors du dernier scan. "+(diag.live_matches_at_or_after_75||0)+" match(s) observé(s) à partir de la 75e minute. "+(diag.blocked_incomplete_event_history||0)+" écarté(s) pour historique incomplet. Cela ne démontre pas que le seuil de 75 est trop élevé.":
+    "Aucune sélection validée au seuil de 75 sur "+evaluated+" match(s) live évalué(s). Meilleure note : "+(info.best_score==null?"indisponible":Number(info.best_score).toFixed(2)+"/100")+" ("+bestName+").";
   }else if(scan.status==="ok"){
    msg="Aucune sélection n'atteint actuellement le seuil de 75. Le scanner n'affiche volontairement aucun pronostic en dessous du seuil.";
   }
@@ -1248,7 +1283,7 @@ function render(){
    }
    const cls=name==="BTTS"?"btts":name==="Late Goal"?"late":name==="Late Goal Timing"?"timing":"first";
    const value=name==="BTTS"?Number(result.score).toFixed(2)+"%":Number(result.score).toFixed(2)+"/100";
-   const extra=name==="Late Goal Timing"?"Expérimental · live minute "+result.minute+(result.stoppage_time_remaining==null?"":" · "+result.stoppage_time_remaining+" min ajoutées restantes"):name==="Late Goal"?(result.prediction_type==="pre_match"?"Prévision avant match · but après la 75e":(result.minute?("En direct · minute "+result.minute):"Match en direct")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
+   const extra=name==="Late Goal Timing"?"Expérimental · minute observée "+result.minute+(result.stoppage_time_remaining==null?"":" · "+result.stoppage_time_remaining+" min ajoutées restantes au scan"):name==="Late Goal"?(result.prediction_type==="pre_match"?"Ancienne prévision avant match · but après la 75e":(result.minute?("Minute observée au scan : "+result.minute):"Observation live au scan")):(name==="BTTS"?"Deux équipes marquent":"Au moins un but avant la pause");
    const card=node("article","match");
    const top=node("div","matchtop");top.appendChild(node("span","league",item.league||"Championnat non précisé"));top.appendChild(node("span","pill "+cls,labels[name]));card.appendChild(top);
    const teams=node("div","teams");teams.appendChild(node("span","",item.home_team||"Équipe domicile"));teams.appendChild(node("span","vs","VS"));teams.appendChild(node("span","",item.away_team||"Équipe extérieure"));card.appendChild(teams);
@@ -1262,7 +1297,7 @@ function render(){
    meterFill.style.width=(Number.isFinite(numericScore)?Math.max(0,Math.min(100,numericScore)):0)+"%";
    meter.appendChild(meterFill);left.appendChild(meter);
    bottom.appendChild(left);
-   bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status,item)));
+   bottom.appendChild(node("div","detail",dateTime(item)+" · "+statusLabel(item.status,item,scan.generated_at)));
    card.appendChild(bottom);
    const hs=item.history_sample||{};card.appendChild(node("div","sample","Échantillon historique : "+(hs.home_team_matches??"—")+" matchs "+(item.home_team||"domicile")+" · "+(hs.away_team_matches??"—")+" matchs "+(item.away_team||"extérieur")+" · "+(hs.home_venue_matches??"—")+" domicile / "+(hs.away_venue_matches??"—")+" extérieur"));
    const breakdown=result.breakdown;
@@ -1324,7 +1359,7 @@ const facts=[["Méthode",result.method||"Analyse statistique du scanner"],["Cote
  renderDiagnostics();
  const late=scan.scanner_summary?.["Late Goal"];
  const diag=late?.evaluation_note||"";
- $("foot").textContent="Fenêtre glissante de 7 jours · "+(scan.days_scanned||7)+" jours analysés · Actualisation automatique toutes les 60 secondes · Seuil minimum : 75 · "+(diag?("Late Goal : "+diag):"");
+ $("foot").textContent="Fenêtre glissante de 7 jours · "+(scan.days_scanned||7)+" jours analysés · Lecture des résultats toutes les 60 secondes · Scan planifié toutes les 30 min (retards possibles) · Seuil minimum : 75 · "+(diag?("Late Goal : "+diag):"");
 }
 async function load(){
  if(scanLoading)return;scanLoading=true;setStatus("Actualisation…",true);
@@ -1333,14 +1368,15 @@ async function load(){
   if(!response.ok)throw new Error("Réponse serveur "+response.status);
   const data=await response.json();scan=data;
   if(data.status==="ok"){
-   setStatus("Scanner connecté");
+   const freshness=scanFreshness(data.generated_at);
+   setStatus(freshness.label,false,freshness.warning);
    render();
   }else{
-   $("status").textContent="En attente d'un premier scan";
+   setStatus("En attente d’un premier scan",false,true);
    const empty=node("div","empty",data.message||"Aucun résultat disponible.");$("cards").textContent="";$("cards").appendChild(empty);renderDiagnostics();
   }
  }catch(err){
-  $("status").textContent="Connexion indisponible";
+  setStatus("Connexion indisponible",false,true);
   const error=node("div","error","Impossible de récupérer les résultats : "+String(err.message||err));$("cards").textContent="";$("cards").appendChild(error);
  }finally{scanLoading=false;}
 }

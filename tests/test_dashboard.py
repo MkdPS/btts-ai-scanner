@@ -1,4 +1,6 @@
 import unittest
+import shutil
+import subprocess
 from pathlib import Path
 
 
@@ -78,6 +80,39 @@ class DashboardSafetyTests(unittest.TestCase):
         self.assertIn("Échantillon insuffisant", dashboard)
         self.assertIn("non encore calibrée", dashboard)
         self.assertIn("Échantillon encore limité", dashboard)
+
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js absent : tests des fonctions d’affichage ignorés")
+    def test_dashboard_live_status_and_scan_freshness(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        helpers = dashboard[dashboard.index("function scanAgeMs("):dashboard.index("function selectionsFor(")]
+        checks = """
+const assert=require("node:assert/strict");
+const now=Date.parse("2026-12-19T21:00:00Z");
+const past={kickoff_datetime_utc:"2026-12-19T20:00:00Z"};
+const future={kickoff_datetime_utc:"2026-12-20T20:00:00Z"};
+const fresh="2026-12-19T20:59:30Z";
+const old="2026-12-19T19:00:00Z";
+assert.equal(statusLabel("not_started",past,fresh,now),"COUP D’ENVOI PASSÉ · STATUT À VÉRIFIER");
+assert.equal(statusLabel("not_started",future,fresh,now),"À VENIR");
+assert.equal(statusLabel("not_started",{date:"2026-12-19"},fresh,now),"PROGRAMMÉ · HORAIRE NON VÉRIFIÉ");
+assert.equal(statusLabel("live",past,fresh,now),"EN DIRECT AU SCAN");
+assert.equal(statusLabel("live",past,old,now),"LIVE AU DERNIER SCAN · À VÉRIFIER");
+assert.equal(statusLabel("live",future,fresh,now),"STATUT INCOHÉRENT · À VÉRIFIER");
+assert.equal(statusLabel("finished",past,old,now),"TERMINÉ");
+assert.equal(statusLabel("not_live",past,fresh,now),"STATUT NON CONFIRMÉ");
+assert.equal(scanFreshness(old,now).warning,true);
+assert.equal(scanFreshness(fresh,now).warning,false);
+assert.equal(scanFreshness("2026-12-19",now).warning,true);
+assert.equal(scanFreshness("2026-12-19T22:00:00Z",now).warning,true);
+"""
+        subprocess.run(["node", "-e", helpers + checks], check=True)
+
+    def test_dashboard_distinguishes_empty_live_evaluation_from_below_threshold(self):
+        dashboard = Path("app/dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("Aucun match live admissible évalué lors du dernier scan", dashboard)
+        self.assertIn("Scan planifié toutes les 30 min (retards possibles)", dashboard)
+        self.assertIn("scanFreshness(data.generated_at)", dashboard)
 
 
 if __name__ == "__main__":
