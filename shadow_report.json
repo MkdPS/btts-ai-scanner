@@ -1,0 +1,94 @@
+{
+  "protocol": "calibration-shadow-v1",
+  "updated_at": "2026-12-19T21:36:10.351677+00:00",
+  "threshold": 75,
+  "training_cutoff": "2026-10-31",
+  "historical_report_commit": "fd70466623e3e83c4a7dd829ae3cc23687598254",
+  "capture": {
+    "new": 0,
+    "excluded": {},
+    "status": "awaiting_first_run"
+  },
+  "markets": {
+    "BTTS": {
+      "captured": 0,
+      "decided": 0,
+      "unresolved": 0,
+      "resolution": {},
+      "models": {
+        "current": {
+          "evaluated": 0,
+          "selected": 0,
+          "won": 0,
+          "lost": 0,
+          "hit_rate": null,
+          "wilson_95": null,
+          "market_frequency": null,
+          "brier": null,
+          "log_loss": null,
+          "calibration_bins": [],
+          "selected_total": 0,
+          "selected_unresolved": 0
+        },
+        "calibrated_current": {
+          "evaluated": 0,
+          "selected": 0,
+          "won": 0,
+          "lost": 0,
+          "hit_rate": null,
+          "wilson_95": null,
+          "market_frequency": null,
+          "brier": null,
+          "log_loss": null,
+          "calibration_bins": [],
+          "selected_total": 0,
+          "selected_unresolved": 0
+        }
+      }
+    },
+    "First Half Goal": {
+      "captured": 0,
+      "decided": 0,
+      "unresolved": 0,
+      "resolution": {},
+      "models": {
+        "current": {
+          "evaluated": 0,
+          "selected": 0,
+          "won": 0,
+          "lost": 0,
+          "hit_rate": null,
+          "wilson_95": null,
+          "market_frequency": null,
+          "brier": null,
+          "log_loss": null,
+          "calibration_bins": [],
+          "selected_total": 0,
+          "selected_unresolved": 0
+        },
+        "calibrated_current": {
+          "evaluated": 0,
+          "selected": 0,
+          "won": 0,
+          "lost": 0,
+          "hit_rate": null,
+          "wilson_95": null,
+          "market_frequency": null,
+          "brier": null,
+          "log_loss": null,
+          "calibration_bins": [],
+          "selected_total": 0,
+          "selected_unresolved": 0
+        }
+      }
+    }
+  },
+  "late_goal": "Not enrolled: needs distinct timestamped live state and outcomes.",
+  "notes": [
+    "Research only; frozen first observation per match and market, never a production decision.",
+    "Capture time recorded by the automation, not a separately verified publication time. Minimum lead 10 min.",
+    "Identical resolved observations for both models; unresolved excluded from rates.",
+    "Production snapshot does not contain stable league IDs; domestic-only scope cannot be certified here.",
+    "No odds or independently corroborated final scores; no profitability or promotion claim."
+  ]
+}
