@@ -1,13 +1,14 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-19T21:48:39.935659+00:00",
+  "updated_at": "2026-12-19T21:57:15.969250+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
   "rho_recent": -0.032,
   "capture": {
-    "new": 110,
+    "new": 0,
     "excluded": {
+      "already_frozen": 110,
       "unmatched_or_ambiguous_league_archive": 5
     },
     "archive_exclusions": {
