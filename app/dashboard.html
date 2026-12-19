@@ -394,13 +394,14 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+.return-home-link{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;color:inherit;text-decoration:none;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap}.return-home-link:hover,.return-home-link:focus-visible{text-decoration:underline}.return-home-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
 <header class="top">
  <div class="brand"><div class="logo">⚽</div><div><div class="eyebrow">FOOTBALL INTELLIGENCE</div><div class="title">FOOTBALL AI SCANNER</div><div class="sub">Sélections automatiques · Tous championnats disponibles dans l'historique</div></div></div>
- <div class="status" id="status"><span class="dot"></span>Connexion au scanner</div>
+ <a class="return-home-link" href="/">← Retour aux sélections</a><div class="status" id="status"><span class="dot"></span>Connexion au scanner</div>
 </header>
 <section class="hero" aria-label="Présentation du scanner">
  <div class="hero-kicker"><span class="hero-pulse"></span> CENTRE D’ANALYSE · FOOTBALL MONDIAL</div>
