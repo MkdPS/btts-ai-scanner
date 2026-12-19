@@ -1,4 +1,4735 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "observations": {}
+  "observations": {
+    "[\"m_06QaK1\",\"BTTS\"]": {
+      "match_id": "m_06QaK1",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super Lig",
+      "home_team": "Gençlerbirliği",
+      "away_team": "Çorum FK",
+      "kickoff_datetime_utc": "2026-12-20T10:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.457965+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 63.96,
+      "calibrated_current": 63.03502620320878,
+      "research_identity": {
+        "league_id": "l_0S1uaf",
+        "season": "2026/2027",
+        "home_team_id": "t_1AQRlk",
+        "away_team_id": "t_2SLZgT"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 137,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.9715388632708521,
+        1.429539310496004
+      ],
+      "lambda_recent": [
+        1.8988889169694543,
+        1.256524745929695
+      ],
+      "league_rate": 48.90510948905109,
+      "smoothed_poisson": 65.47,
+      "recent_poisson": 60.82,
+      "dc_recent": 61.15
+    },
+    "[\"m_1UXQVi\",\"BTTS\"]": {
+      "match_id": "m_1UXQVi",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Chonburi FC",
+      "away_team": "Ayutthaya United FC",
+      "kickoff_datetime_utc": "2026-12-20T11:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458167+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 48.33,
+      "calibrated_current": 59.45139732552752,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_4CxLl1",
+        "away_team_id": "t_49IcgA"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 12,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.1384892554254258,
+        1.7826808419689135
+      ],
+      "lambda_recent": [
+        1.3072513666074408,
+        1.7107082134478695
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 56.54,
+      "recent_poisson": 59.76,
+      "dc_recent": 60.11
+    },
+    "[\"m_4cEtwc\",\"BTTS\"]": {
+      "match_id": "m_4cEtwc",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Eredivisie",
+      "home_team": "NEC Nijmegen",
+      "away_team": "ADO Den Haag",
+      "kickoff_datetime_utc": "2026-12-20T11:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458224+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 36.63,
+      "calibrated_current": 56.698950319360506,
+      "research_identity": {
+        "league_id": "l_4H43wr",
+        "season": "2026/2027",
+        "home_team_id": "t_20mGQ4",
+        "away_team_id": "t_0aaGiw"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 143,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.499367484908433,
+        1.1968249217201836
+      ],
+      "lambda_recent": [
+        1.465213251444709,
+        1.3131407769343695
+      ],
+      "league_rate": 67.13286713286713,
+      "smoothed_poisson": 54.2,
+      "recent_poisson": 56.21,
+      "dc_recent": 56.6
+    },
+    "[\"m_05d7pu\",\"BTTS\"]": {
+      "match_id": "m_05d7pu",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie A",
+      "home_team": "Fiorentina",
+      "away_team": "Bologna",
+      "kickoff_datetime_utc": "2026-12-20T11:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458315+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 49.73,
+      "calibrated_current": 59.7771592906275,
+      "research_identity": {
+        "league_id": "l_0ALvwF",
+        "season": "2026/2027",
+        "home_team_id": "t_3QzSiW",
+        "away_team_id": "t_2O0E6I"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 152,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.151503289473684,
+        1.7194321150441378
+      ],
+      "lambda_recent": [
+        1.332703457236477,
+        1.6455643224963497
+      ],
+      "league_rate": 54.60526315789474,
+      "smoothed_poisson": 56.13,
+      "recent_poisson": 59.42,
+      "dc_recent": 59.78
+    },
+    "[\"m_3yKCXM\",\"BTTS\"]": {
+      "match_id": "m_3yKCXM",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Ratchaburi FC",
+      "away_team": "Pattani FC",
+      "kickoff_datetime_utc": "2026-12-20T12:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458372+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 57.38,
+      "calibrated_current": 61.54133145624686,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_2AiWxB",
+        "away_team_id": "t_2xyWba"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 12,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        2.2818205794205793,
+        1.1868467605387314
+      ],
+      "lambda_recent": [
+        2.138772607651552,
+        1.241703464602622
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 62.39,
+      "recent_poisson": 62.73,
+      "dc_recent": 63.02
+    },
+    "[\"m_3O3ut9\",\"BTTS\"]": {
+      "match_id": "m_3O3ut9",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premiership",
+      "home_team": "Aberdeen",
+      "away_team": "Celtic",
+      "kickoff_datetime_utc": "2026-12-20T12:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458424+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 37.26,
+      "calibrated_current": 56.84837818212641,
+      "research_identity": {
+        "league_id": "l_1LMdEO",
+        "season": "2026/2027",
+        "home_team_id": "t_1etTie",
+        "away_team_id": "t_3k7Fcc"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 104,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 16,
+        "home_venue_matches": 9,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        0.9350291631445478,
+        1.571442529328083
+      ],
+      "lambda_recent": [
+        1.1147547562568783,
+        1.5655934191449077
+      ],
+      "league_rate": 58.65384615384615,
+      "smoothed_poisson": 48.12,
+      "recent_poisson": 53.16,
+      "dc_recent": 53.54
+    },
+    "[\"m_2WvnGZ\",\"BTTS\"]": {
+      "match_id": "m_2WvnGZ",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "2. Bundesliga",
+      "home_team": "Darmstadt",
+      "away_team": "Greuther Fürth",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458459+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 42.43,
+      "calibrated_current": 58.06969447017264,
+      "research_identity": {
+        "league_id": "l_3hvsne",
+        "season": "2026/2027",
+        "home_team_id": "t_1Qfggt",
+        "away_team_id": "t_35WZR0"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 128,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.918122647748505,
+        0.9561808675
+      ],
+      "lambda_recent": [
+        1.946975453274657,
+        0.9290964931827439
+      ],
+      "league_rate": 54.6875,
+      "smoothed_poisson": 52.52,
+      "recent_poisson": 51.87,
+      "dc_recent": 52.2
+    },
+    "[\"m_0TIVwv\",\"BTTS\"]": {
+      "match_id": "m_0TIVwv",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "2. Bundesliga",
+      "home_team": "FC Heidenheim",
+      "away_team": "Eintracht Braunschweig",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458514+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 38.05,
+      "calibrated_current": 57.03557962744756,
+      "research_identity": {
+        "league_id": "l_3hvsne",
+        "season": "2026/2027",
+        "home_team_id": "t_2m5aqN",
+        "away_team_id": "t_1f37zD"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 128,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.9363448583367302,
+        0.8944544221487604
+      ],
+      "lambda_recent": [
+        1.824895552774414,
+        0.9509144605051334
+      ],
+      "league_rate": 54.6875,
+      "smoothed_poisson": 50.59,
+      "recent_poisson": 51.47,
+      "dc_recent": 51.81
+    },
+    "[\"m_1N60x9\",\"BTTS\"]": {
+      "match_id": "m_1N60x9",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "2. Bundesliga",
+      "home_team": "Hannover 96",
+      "away_team": "Kaiserslautern",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458566+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 44.33,
+      "calibrated_current": 58.51614355644169,
+      "research_identity": {
+        "league_id": "l_3hvsne",
+        "season": "2026/2027",
+        "home_team_id": "t_33mcYF",
+        "away_team_id": "t_4A8Qez"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 128,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.4621469481969356,
+        1.1146784660185183
+      ],
+      "lambda_recent": [
+        1.615401904637543,
+        1.1748681487045947
+      ],
+      "league_rate": 54.6875,
+      "smoothed_poisson": 51.63,
+      "recent_poisson": 55.37,
+      "dc_recent": 55.75
+    },
+    "[\"m_0LrGo9\",\"BTTS\"]": {
+      "match_id": "m_0LrGo9",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "First Division A",
+      "home_team": "Standard Liège",
+      "away_team": "Anderlecht",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458616+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 21.95,
+      "calibrated_current": 53.18813182334306,
+      "research_identity": {
+        "league_id": "l_2L6d1F",
+        "season": "2026/2027",
+        "home_team_id": "t_0xsWjs",
+        "away_team_id": "t_2J5yFC"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 127,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.5398465553162075,
+        0.7090701342300961
+      ],
+      "lambda_recent": [
+        1.6113574635636554,
+        0.859946072675592
+      ],
+      "league_rate": 48.818897637795274,
+      "smoothed_poisson": 39.9,
+      "recent_poisson": 46.17,
+      "dc_recent": 46.54
+    },
+    "[\"m_44WtvN\",\"BTTS\"]": {
+      "match_id": "m_44WtvN",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "3. Liga",
+      "home_team": "Stuttgart II",
+      "away_team": "Saarbrücken",
+      "kickoff_datetime_utc": "2026-12-20T12:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458698+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 84.87,
+      "calibrated_current": 67.60794166087774,
+      "research_identity": {
+        "league_id": "l_47077Y",
+        "season": "2026/2027",
+        "home_team_id": "t_0qOp3f",
+        "away_team_id": "t_2uAVJz"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 171,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.9093372172604843,
+        2.520326407940432
+      ],
+      "lambda_recent": [
+        1.9849242630923063,
+        2.141657335810455
+      ],
+      "league_rate": 60.8187134502924,
+      "smoothed_poisson": 78.33,
+      "recent_poisson": 76.13,
+      "dc_recent": 76.35
+    },
+    "[\"m_2W5k7J\",\"BTTS\"]": {
+      "match_id": "m_2W5k7J",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "League Two",
+      "home_team": "Colchester United",
+      "away_team": "Fleetwood Town",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458805+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 41.72,
+      "calibrated_current": 57.90251967130986,
+      "research_identity": {
+        "league_id": "l_1W6idJ",
+        "season": "2026/2027",
+        "home_team_id": "t_43vQL7",
+        "away_team_id": "t_4X5ywG"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 227,
+      "history_samples": {
+        "home_team_matches": 19,
+        "away_team_matches": 19,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.4743703308888632,
+        0.9624582204593113
+      ],
+      "lambda_recent": [
+        1.5355165416527086,
+        1.0048518743765398
+      ],
+      "league_rate": 57.268722466960355,
+      "smoothed_poisson": 47.66,
+      "recent_poisson": 49.74,
+      "dc_recent": 50.13
+    },
+    "[\"m_1p69To\",\"BTTS\"]": {
+      "match_id": "m_1p69To",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "Albacete",
+      "away_team": "Mallorca",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458864+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 14.45,
+      "calibrated_current": 51.37994926793198,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_4FyD35",
+        "away_team_id": "t_06N2GA"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 18,
+        "home_venue_matches": 8,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        0.8929158538224696,
+        0.687179059519161
+      ],
+      "lambda_recent": [
+        1.049706159990694,
+        0.7073753465469202
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 29.35,
+      "recent_poisson": 32.96,
+      "dc_recent": 33.37
+    },
+    "[\"m_49tcuR\",\"BTTS\"]": {
+      "match_id": "m_49tcuR",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Málaga",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458914+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 37.84,
+      "calibrated_current": 56.98583662173604,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_17aOG3",
+        "away_team_id": "t_2DcXQn"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.8198129996414092,
+        0.9757746592406186
+      ],
+      "lambda_recent": [
+        1.77216602700507,
+        1.1734268830479146
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 52.21,
+      "recent_poisson": 57.33,
+      "dc_recent": 57.68
+    },
+    "[\"m_1xpyTu\",\"BTTS\"]": {
+      "match_id": "m_1xpyTu",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League",
+      "home_team": "FC Vaduz",
+      "away_team": "Lugano",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458960+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 75.83,
+      "calibrated_current": 65.66592280003591,
+      "research_identity": {
+        "league_id": "l_4d6Bwl",
+        "season": "2026/2027",
+        "home_team_id": "t_0EP7Df",
+        "away_team_id": "t_1akMDV"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 102,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.780945237855452,
+        2.238507156493582
+      ],
+      "lambda_recent": [
+        1.762133180233396,
+        1.969385508313688
+      ],
+      "league_rate": 69.6078431372549,
+      "smoothed_poisson": 74.29,
+      "recent_poisson": 71.27,
+      "dc_recent": 71.54
+    },
+    "[\"m_3WcJSF\",\"BTTS\"]": {
+      "match_id": "m_3WcJSF",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super Lig",
+      "home_team": "Samsunspor",
+      "away_team": "Gaziantep FK",
+      "kickoff_datetime_utc": "2026-12-20T13:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.458995+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 53.44,
+      "calibrated_current": 60.63619600798873,
+      "research_identity": {
+        "league_id": "l_0S1uaf",
+        "season": "2026/2027",
+        "home_team_id": "t_3ecBqd",
+        "away_team_id": "t_13kqMs"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 137,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.3958847260263605,
+        1.4906481635353712
+      ],
+      "lambda_recent": [
+        1.513689369628893,
+        1.2531602693928123
+      ],
+      "league_rate": 48.90510948905109,
+      "smoothed_poisson": 58.29,
+      "recent_poisson": 55.72,
+      "dc_recent": 56.1
+    },
+    "[\"m_0O5DlT\",\"BTTS\"]": {
+      "match_id": "m_0O5DlT",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier Soccer League",
+      "home_team": "Stellenbosch FC",
+      "away_team": "Mamelodi Sundowns FC",
+      "kickoff_datetime_utc": "2026-12-20T13:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459048+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 50.8,
+      "calibrated_current": 60.02555556242029,
+      "research_identity": {
+        "league_id": "l_1Kknkl",
+        "season": "2026/2027",
+        "home_team_id": "t_04jhPe",
+        "away_team_id": "t_0BRF5N"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 93,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 12,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        0.9849451115132328,
+        1.7403182218113813
+      ],
+      "lambda_recent": [
+        0.9517323723928569,
+        1.5516169909087367
+      ],
+      "league_rate": 43.01075268817204,
+      "smoothed_poisson": 51.66,
+      "recent_poisson": 48.38,
+      "dc_recent": 48.77
+    },
+    "[\"m_0c4hgI\",\"BTTS\"]": {
+      "match_id": "m_0c4hgI",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Eredivisie",
+      "home_team": "Feyenoord",
+      "away_team": "FC Twente",
+      "kickoff_datetime_utc": "2026-12-20T13:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459099+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 57.35,
+      "calibrated_current": 61.53446878871583,
+      "research_identity": {
+        "league_id": "l_4H43wr",
+        "season": "2026/2027",
+        "home_team_id": "t_4KvHFN",
+        "away_team_id": "t_0Q0ym3"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 143,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.4532689058173192,
+        1.901107075266115
+      ],
+      "lambda_recent": [
+        1.477639837896118,
+        1.9799096919965362
+      ],
+      "league_rate": 67.13286713286713,
+      "smoothed_poisson": 65.17,
+      "recent_poisson": 66.52,
+      "dc_recent": 66.82
+    },
+    "[\"m_0bnQWP\",\"BTTS\"]": {
+      "match_id": "m_0bnQWP",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier Soccer League",
+      "home_team": "Richards Bay",
+      "away_team": "Siwelele",
+      "kickoff_datetime_utc": "2026-12-20T13:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459150+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 64.88,
+      "calibrated_current": 63.24196898437406,
+      "research_identity": {
+        "league_id": "l_1Kknkl",
+        "season": "2026/2027",
+        "home_team_id": "t_2vvYZQ",
+        "away_team_id": "t_3Ikkht"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 93,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.5552332190748481,
+        1.3668297468053607
+      ],
+      "lambda_recent": [
+        1.303172577104623,
+        1.2223115793488695
+      ],
+      "league_rate": 43.01075268817204,
+      "smoothed_poisson": 58.78,
+      "recent_poisson": 51.38,
+      "dc_recent": 51.79
+    },
+    "[\"m_1w1Q8B\",\"BTTS\"]": {
+      "match_id": "m_1w1Q8B",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier Soccer League",
+      "home_team": "TS Galaxy",
+      "away_team": "Milford FC",
+      "kickoff_datetime_utc": "2026-12-20T13:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459197+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 4.64,
+      "calibrated_current": 49.01011965175904,
+      "research_identity": {
+        "league_id": "l_1Kknkl",
+        "season": "2026/2027",
+        "home_team_id": "t_18PHQT",
+        "away_team_id": "t_2yrKQA"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 93,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 13,
+        "home_venue_matches": 5,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.6892211564690582,
+        0.5483955450366215
+      ],
+      "lambda_recent": [
+        0.7802541859051969,
+        0.6404769865422973
+      ],
+      "league_rate": 43.01075268817204,
+      "smoothed_poisson": 21.02,
+      "recent_poisson": 25.62,
+      "dc_recent": 26.01
+    },
+    "[\"m_1fjxZw\",\"BTTS\"]": {
+      "match_id": "m_1fjxZw",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Eredivisie",
+      "home_team": "Cambuur",
+      "away_team": "FC Groningen",
+      "kickoff_datetime_utc": "2026-12-20T13:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459285+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 87.59,
+      "calibrated_current": 68.18096282580832,
+      "research_identity": {
+        "league_id": "l_4H43wr",
+        "season": "2026/2027",
+        "home_team_id": "t_0xzKwf",
+        "away_team_id": "t_0XuoVw"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 143,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        2.137723260800857,
+        2.8085982319196803
+      ],
+      "lambda_recent": [
+        2.1068338219669935,
+        2.4661715478917725
+      ],
+      "league_rate": 67.13286713286713,
+      "smoothed_poisson": 82.89,
+      "recent_poisson": 80.38,
+      "dc_recent": 80.55
+    },
+    "[\"m_1RCfln\",\"BTTS\"]": {
+      "match_id": "m_1RCfln",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie A",
+      "home_team": "Venezia",
+      "away_team": "Monza",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459342+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 53.93,
+      "calibrated_current": 60.74917602011739,
+      "research_identity": {
+        "league_id": "l_0ALvwF",
+        "season": "2026/2027",
+        "home_team_id": "t_3TALFY",
+        "away_team_id": "t_1pp2Qa"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 152,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.594003036437247,
+        1.3581360232457804
+      ],
+      "lambda_recent": [
+        1.6469436961596577,
+        1.2720410423774724
+      ],
+      "league_rate": 54.60526315789474,
+      "smoothed_poisson": 59.2,
+      "recent_poisson": 58.11,
+      "dc_recent": 58.47
+    },
+    "[\"m_2vDAcL\",\"BTTS\"]": {
+      "match_id": "m_2vDAcL",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Sunderland",
+      "away_team": "Crystal Palace",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459396+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 37.38,
+      "calibrated_current": 56.87682658884724,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_2xPV6y",
+        "away_team_id": "t_4bz4EP"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 150,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.2994145941087998,
+        1.1158767576509512
+      ],
+      "lambda_recent": [
+        1.4657276823738392,
+        1.2362168709732297
+      ],
+      "league_rate": 51.333333333333336,
+      "smoothed_poisson": 48.9,
+      "recent_poisson": 54.57,
+      "dc_recent": 54.96
+    },
+    "[\"m_05rh5S\",\"BTTS\"]": {
+      "match_id": "m_05rh5S",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Nottingham Forest",
+      "away_team": "Everton",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459447+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 23.27,
+      "calibrated_current": 53.50564239525324,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_0msSwp",
+        "away_team_id": "t_21IR9d"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 150,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.1797086955724292,
+        0.7693744830438379
+      ],
+      "lambda_recent": [
+        1.4313275252037811,
+        0.8553071441051494
+      ],
+      "league_rate": 51.333333333333336,
+      "smoothed_poisson": 37.17,
+      "recent_poisson": 43.75,
+      "dc_recent": 44.14
+    },
+    "[\"m_154c6h\",\"BTTS\"]": {
+      "match_id": "m_154c6h",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Ipswich Town",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459498+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 31.36,
+      "calibrated_current": 55.444451475951105,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_3eV7Ev",
+        "away_team_id": "t_2C9laO"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 150,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.736057325483291,
+        0.7707227047146401
+      ],
+      "lambda_recent": [
+        2.30698481957615,
+        0.8374023676951777
+      ],
+      "league_rate": 51.333333333333336,
+      "smoothed_poisson": 50.25,
+      "recent_poisson": 51.07,
+      "dc_recent": 51.34
+    },
+    "[\"m_2KOXMo\",\"BTTS\"]": {
+      "match_id": "m_2KOXMo",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "HNL",
+      "home_team": "Dinamo Zagreb",
+      "away_team": "Hajduk Split",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459562+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 52.9,
+      "calibrated_current": 60.511555568803864,
+      "research_identity": {
+        "league_id": "l_2tFk9k",
+        "season": "2026/2027",
+        "home_team_id": "t_1n1mzJ",
+        "away_team_id": "t_1XmH0P"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 84,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        2.2100431192738883,
+        1.135475358466509
+      ],
+      "lambda_recent": [
+        2.215922077158537,
+        1.2294383146461902
+      ],
+      "league_rate": 53.57142857142857,
+      "smoothed_poisson": 60.43,
+      "recent_poisson": 63.04,
+      "dc_recent": 63.32
+    },
+    "[\"m_2awW1J\",\"BTTS\"]": {
+      "match_id": "m_2awW1J",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie B",
+      "home_team": "Catanzaro",
+      "away_team": "Arezzo",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459613+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 59.01,
+      "calibrated_current": 61.91350620170491,
+      "research_identity": {
+        "league_id": "l_0jy5yE",
+        "season": "2026/2027",
+        "home_team_id": "t_2GekAE",
+        "away_team_id": "t_3tnY32"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 171,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 7,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.8237437912141463,
+        1.2242652630967255
+      ],
+      "lambda_recent": [
+        1.8370900052771604,
+        1.1471843871916179
+      ],
+      "league_rate": 59.06432748538012,
+      "smoothed_poisson": 59.21,
+      "recent_poisson": 57.38,
+      "dc_recent": 57.72
+    },
+    "[\"m_4Hn4tL\",\"BTTS\"]": {
+      "match_id": "m_4Hn4tL",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie A",
+      "home_team": "Torino",
+      "away_team": "Cagliari",
+      "kickoff_datetime_utc": "2026-12-20T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459724+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 56.24,
+      "calibrated_current": 61.28022943417086,
+      "research_identity": {
+        "league_id": "l_0ALvwF",
+        "season": "2026/2027",
+        "home_team_id": "t_1fXtzU",
+        "away_team_id": "t_3V0mmv"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 152,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.6194504048582994,
+        1.3676823502829056
+      ],
+      "lambda_recent": [
+        1.7684955524713268,
+        1.3470389124536601
+      ],
+      "league_rate": 54.60526315789474,
+      "smoothed_poisson": 59.77,
+      "recent_poisson": 61.38,
+      "dc_recent": 61.71
+    },
+    "[\"m_3ujtw7\",\"BTTS\"]": {
+      "match_id": "m_3ujtw7",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Bundesliga",
+      "home_team": "Freiburg",
+      "away_team": "VfB Stuttgart",
+      "kickoff_datetime_utc": "2026-12-20T14:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459774+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 57.78,
+      "calibrated_current": 61.63278970771287,
+      "research_identity": {
+        "league_id": "l_1Isor4",
+        "season": "2026/2027",
+        "home_team_id": "t_40kQKX",
+        "away_team_id": "t_0iJNOA"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 118,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        2.3248122837570624,
+        1.2644523070289633
+      ],
+      "lambda_recent": [
+        2.1381873439344923,
+        1.341598250028088
+      ],
+      "league_rate": 61.016949152542374,
+      "smoothed_poisson": 64.74,
+      "recent_poisson": 65.15,
+      "dc_recent": 65.43
+    },
+    "[\"m_2agfK6\",\"BTTS\"]": {
+      "match_id": "m_2agfK6",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premiership",
+      "home_team": "Rangers",
+      "away_team": "Heart of Midlothian",
+      "kickoff_datetime_utc": "2026-12-20T14:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459830+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 66.09,
+      "calibrated_current": 63.51340162576242,
+      "research_identity": {
+        "league_id": "l_1LMdEO",
+        "season": "2026/2027",
+        "home_team_id": "t_0TPUj3",
+        "away_team_id": "t_2UPrdj"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 104,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.03647650837,
+        1.5569845798594533
+      ],
+      "lambda_recent": [
+        1.9487155738452901,
+        1.7717677606108722
+      ],
+      "league_rate": 58.65384615384615,
+      "smoothed_poisson": 68.62,
+      "recent_poisson": 71.17,
+      "dc_recent": 71.44
+    },
+    "[\"m_2sAeLs\",\"BTTS\"]": {
+      "match_id": "m_2sAeLs",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Challenger Pro League",
+      "home_team": "Sporting Hasselt",
+      "away_team": "KSC Lokeren",
+      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459864+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 59.31,
+      "calibrated_current": 61.98185382135609,
+      "research_identity": {
+        "league_id": "l_1pQOHK",
+        "season": "2026/2027",
+        "home_team_id": "t_02U64L",
+        "away_team_id": "t_30c0tV"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 100,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.7388081600695957,
+        1.4114395214012587
+      ],
+      "lambda_recent": [
+        2.004215011019423,
+        1.304644627644247
+      ],
+      "league_rate": 57.0,
+      "smoothed_poisson": 62.33,
+      "recent_poisson": 63.05,
+      "dc_recent": 63.36
+    },
+    "[\"m_2YeH0O\",\"BTTS\"]": {
+      "match_id": "m_2YeH0O",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League 1",
+      "home_team": "Olympiacos",
+      "away_team": "Panetolikos",
+      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459916+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 18.39,
+      "calibrated_current": 52.33059946482218,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_3rpdJh",
+        "away_team_id": "t_0rCy1r"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 97,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 14,
+        "home_venue_matches": 6,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        2.6560634600238564,
+        0.553319889858638
+      ],
+      "lambda_recent": [
+        2.697770087542738,
+        0.6580862524509231
+      ],
+      "league_rate": 49.48453608247423,
+      "smoothed_poisson": 39.51,
+      "recent_poisson": 44.97,
+      "dc_recent": 45.17
+    },
+    "[\"m_0gZON3\",\"BTTS\"]": {
+      "match_id": "m_0gZON3",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "First Division A",
+      "home_team": "St.Truiden",
+      "away_team": "Kortrijk",
+      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.459967+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 33.95,
+      "calibrated_current": 56.06195802538147,
+      "research_identity": {
+        "league_id": "l_2L6d1F",
+        "season": "2026/2027",
+        "home_team_id": "t_11R95l",
+        "away_team_id": "t_3F5Qx8"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 127,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.9530991979209835,
+        0.9401811934621225
+      ],
+      "lambda_recent": [
+        1.9645412997904708,
+        1.1586032525752041
+      ],
+      "league_rate": 48.818897637795274,
+      "smoothed_poisson": 52.3,
+      "recent_poisson": 58.99,
+      "dc_recent": 59.31
+    },
+    "[\"m_3qKu0P\",\"BTTS\"]": {
+      "match_id": "m_3qKu0P",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga I",
+      "home_team": "UTA Arad",
+      "away_team": "Universitatea Cluj",
+      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460021+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 55.13,
+      "calibrated_current": 61.02537400767913,
+      "research_identity": {
+        "league_id": "l_0kSJLz",
+        "season": "2026/2027",
+        "home_team_id": "t_3GrTFG",
+        "away_team_id": "t_307T8v"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 153,
+      "history_samples": {
+        "home_team_matches": 19,
+        "away_team_matches": 19,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.2139591618264385,
+        1.5732942771688387
+      ],
+      "lambda_recent": [
+        1.2219073814125063,
+        1.779850698898171
+      ],
+      "league_rate": 46.40522875816993,
+      "smoothed_poisson": 55.72,
+      "recent_poisson": 58.64,
+      "dc_recent": 58.98
+    },
+    "[\"m_3bE7Bo\",\"BTTS\"]": {
+      "match_id": "m_3bE7Bo",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "Tenerife",
+      "away_team": "Real Oviedo",
+      "kickoff_datetime_utc": "2026-12-20T15:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460074+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 27.95,
+      "calibrated_current": 54.62890089751462,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_0xIzhj",
+        "away_team_id": "t_3x8HUq"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 18,
+        "home_venue_matches": 8,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.27057297866484,
+        0.8282501910902925
+      ],
+      "lambda_recent": [
+        1.3519722979177495,
+        0.8522153636941712
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 40.51,
+      "recent_poisson": 42.51,
+      "dc_recent": 42.92
+    },
+    "[\"m_2loTaH\",\"BTTS\"]": {
+      "match_id": "m_2loTaH",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Celta Vigo",
+      "away_team": "Atlético Madrid",
+      "kickoff_datetime_utc": "2026-12-20T15:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460123+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 40.78,
+      "calibrated_current": 57.6809111877303,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_4aQcO7",
+        "away_team_id": "t_3NIiXl"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.0495806709368178,
+        1.463484578427107
+      ],
+      "lambda_recent": [
+        1.1199307126066482,
+        1.474206165202006
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 49.95,
+      "recent_poisson": 51.94,
+      "dc_recent": 52.34
+    },
+    "[\"m_2yW38R\",\"BTTS\"]": {
+      "match_id": "m_2yW38R",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Nacional",
+      "away_team": "Moreirense",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460173+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 59.66,
+      "calibrated_current": 62.061532694107704,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_2JgxI7",
+        "away_team_id": "t_0t0HHy"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 13,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.3953227234854595,
+        1.5603438843563842
+      ],
+      "lambda_recent": [
+        1.3594218864324368,
+        1.6184482435525895
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 59.42,
+      "recent_poisson": 59.59,
+      "dc_recent": 59.95
+    },
+    "[\"m_090fOB\",\"BTTS\"]": {
+      "match_id": "m_090fOB",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League 1",
+      "home_team": "Panathinaikos",
+      "away_team": "Iraklis",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460219+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 23.33,
+      "calibrated_current": 53.5200681414021,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_3ImeRW",
+        "away_team_id": "t_3oOBuY"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 97,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.63226012343899,
+        0.6181105686624371
+      ],
+      "lambda_recent": [
+        2.5062687236391126,
+        0.672232912777355
+      ],
+      "league_rate": 49.48453608247423,
+      "smoothed_poisson": 42.79,
+      "recent_poisson": 44.95,
+      "dc_recent": 45.18
+    },
+    "[\"m_4L6qgY\",\"BTTS\"]": {
+      "match_id": "m_4L6qgY",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League",
+      "home_team": "Servette",
+      "away_team": "Young Boys",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460270+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 27.78,
+      "calibrated_current": 54.58817415643864,
+      "research_identity": {
+        "league_id": "l_4d6Bwl",
+        "season": "2026/2027",
+        "home_team_id": "t_2wHnOW",
+        "away_team_id": "t_4BMKXx"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 102,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        0.9551560329174773,
+        1.4861537406786274
+      ],
+      "lambda_recent": [
+        1.0819011495102338,
+        1.3846826970141644
+      ],
+      "league_rate": 69.6078431372549,
+      "smoothed_poisson": 47.61,
+      "recent_poisson": 49.55,
+      "dc_recent": 49.96
+    },
+    "[\"m_13NLCl\",\"BTTS\"]": {
+      "match_id": "m_13NLCl",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League",
+      "home_team": "Thun",
+      "away_team": "Sion",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460304+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 70.78,
+      "calibrated_current": 64.5572601150303,
+      "research_identity": {
+        "league_id": "l_4d6Bwl",
+        "season": "2026/2027",
+        "home_team_id": "t_3yN3O4",
+        "away_team_id": "t_1zYSCB"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 102,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.5032892741393555,
+        2.7122161398179503
+      ],
+      "lambda_recent": [
+        1.6801715585488468,
+        2.353709584253853
+      ],
+      "league_rate": 69.6078431372549,
+      "smoothed_poisson": 72.6,
+      "recent_poisson": 73.63,
+      "dc_recent": 73.86
+    },
+    "[\"m_4A9TFu\",\"BTTS\"]": {
+      "match_id": "m_4A9TFu",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "3. Liga",
+      "home_team": "Verl",
+      "away_team": "Havelse",
+      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460357+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 46.83,
+      "calibrated_current": 59.101441585702105,
+      "research_identity": {
+        "league_id": "l_47077Y",
+        "season": "2026/2027",
+        "home_team_id": "t_1mhiTP",
+        "away_team_id": "t_18sL2o"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 171,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.0897708775599164,
+        1.1616630476811574
+      ],
+      "lambda_recent": [
+        2.0879338529577094,
+        1.221580182951902
+      ],
+      "league_rate": 60.8187134502924,
+      "smoothed_poisson": 60.2,
+      "recent_poisson": 61.78,
+      "dc_recent": 62.08
+    },
+    "[\"m_2xwpLs\",\"BTTS\"]": {
+      "match_id": "m_2xwpLs",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Eredivisie",
+      "home_team": "Go Ahead Eagles",
+      "away_team": "Ajax",
+      "kickoff_datetime_utc": "2026-12-20T15:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460411+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 67.2,
+      "calibrated_current": 63.761648884736076,
+      "research_identity": {
+        "league_id": "l_4H43wr",
+        "season": "2026/2027",
+        "home_team_id": "t_0maIeN",
+        "away_team_id": "t_3t08JG"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 143,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.6053525176185681,
+        2.280643142365542
+      ],
+      "lambda_recent": [
+        1.6817614251141928,
+        2.165032562987596
+      ],
+      "league_rate": 67.13286713286713,
+      "smoothed_poisson": 71.75,
+      "recent_poisson": 72.06,
+      "dc_recent": 72.3
+    },
+    "[\"m_3LHRt1\",\"BTTS\"]": {
+      "match_id": "m_3LHRt1",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super Lig",
+      "home_team": "Beşiktaş",
+      "away_team": "Rizespor",
+      "kickoff_datetime_utc": "2026-12-20T16:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460482+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 45.18,
+      "calibrated_current": 58.71542351043888,
+      "research_identity": {
+        "league_id": "l_0S1uaf",
+        "season": "2026/2027",
+        "home_team_id": "t_0QAIlC",
+        "away_team_id": "t_1BOam4"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 137,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.8736860946085434,
+        1.0471826266504864
+      ],
+      "lambda_recent": [
+        1.9792173773876687,
+        1.146505199604453
+      ],
+      "league_rate": 48.90510948905109,
+      "smoothed_poisson": 54.94,
+      "recent_poisson": 58.8,
+      "dc_recent": 59.12
+    },
+    "[\"m_0OBXP1\",\"BTTS\"]": {
+      "match_id": "m_0OBXP1",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie B",
+      "home_team": "Palermo",
+      "away_team": "Virtus Entella",
+      "kickoff_datetime_utc": "2026-12-20T16:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460583+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 40.03,
+      "calibrated_current": 57.50387351603846,
+      "research_identity": {
+        "league_id": "l_0jy5yE",
+        "season": "2026/2027",
+        "home_team_id": "t_3ZOp3T",
+        "away_team_id": "t_35OKws"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 171,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.0132824801446687,
+        0.8330870789697095
+      ],
+      "lambda_recent": [
+        2.1092937708374624,
+        0.8700385945317849
+      ],
+      "league_rate": 59.06432748538012,
+      "smoothed_poisson": 48.98,
+      "recent_poisson": 51.06,
+      "dc_recent": 51.36
+    },
+    "[\"m_1qud6t\",\"BTTS\"]": {
+      "match_id": "m_1qud6t",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Bundesliga",
+      "home_team": "Union Berlin",
+      "away_team": "Hoffenheim",
+      "kickoff_datetime_utc": "2026-12-20T16:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460635+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 47.77,
+      "calibrated_current": 59.32085745319989,
+      "research_identity": {
+        "league_id": "l_1Isor4",
+        "season": "2026/2027",
+        "home_team_id": "t_1VWvPZ",
+        "away_team_id": "t_3xyER9"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 118,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.4339624545748038,
+        1.4763661734766493
+      ],
+      "lambda_recent": [
+        1.4479742027623488,
+        1.4315188037716384
+      ],
+      "league_rate": 61.016949152542374,
+      "smoothed_poisson": 58.76,
+      "recent_poisson": 58.22,
+      "dc_recent": 58.59
+    },
+    "[\"m_1OS20v\",\"BTTS\"]": {
+      "match_id": "m_1OS20v",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League 1",
+      "home_team": "OFI Crete",
+      "away_team": "Kalamata",
+      "kickoff_datetime_utc": "2026-12-20T16:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.460726+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 27.15,
+      "calibrated_current": 54.43719252073625,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_0G7jPq",
+        "away_team_id": "t_4W1Y7O"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 97,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.7809818906023687,
+        0.7306125034950016
+      ],
+      "lambda_recent": [
+        1.7390170360092665,
+        0.7946422061081632
+      ],
+      "league_rate": 49.48453608247423,
+      "smoothed_poisson": 43.11,
+      "recent_poisson": 45.19,
+      "dc_recent": 45.54
+    },
+    "[\"m_16T36B\",\"BTTS\"]": {
+      "match_id": "m_16T36B",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Arsenal",
+      "away_team": "Manchester United",
+      "kickoff_datetime_utc": "2026-12-20T16:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.461711+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 30.63,
+      "calibrated_current": 55.27009268805705,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_1gkhxH",
+        "away_team_id": "t_2I313i"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 150,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.3312230842595647,
+        0.7062427626137303
+      ],
+      "lambda_recent": [
+        2.276056452309898,
+        0.8119417867457275
+      ],
+      "league_rate": 51.333333333333336,
+      "smoothed_poisson": 45.73,
+      "recent_poisson": 49.89,
+      "dc_recent": 50.16
+    },
+    "[\"m_3NwpXx\",\"BTTS\"]": {
+      "match_id": "m_3NwpXx",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie A",
+      "home_team": "Genoa",
+      "away_team": "Udinese",
+      "kickoff_datetime_utc": "2026-12-20T17:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.461801+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 59.63,
+      "calibrated_current": 62.05470561774773,
+      "research_identity": {
+        "league_id": "l_0ALvwF",
+        "season": "2026/2027",
+        "home_team_id": "t_24sV8w",
+        "away_team_id": "t_2ur07g"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 152,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.7123534497300943,
+        1.3857996756181208
+      ],
+      "lambda_recent": [
+        1.765189114110687,
+        1.2439564880627259
+      ],
+      "league_rate": 54.60526315789474,
+      "smoothed_poisson": 61.46,
+      "recent_poisson": 58.99,
+      "dc_recent": 59.34
+    },
+    "[\"m_35cbav\",\"BTTS\"]": {
+      "match_id": "m_35cbav",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "Sporting Gijón",
+      "away_team": "Leganés",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.461859+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 34.8,
+      "calibrated_current": 56.264215818149246,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_3uKyHi",
+        "away_team_id": "t_15AmuZ"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 18,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.2020885821292286,
+        0.965129355667682
+      ],
+      "lambda_recent": [
+        1.3274474342897042,
+        1.0819970400827217
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 43.3,
+      "recent_poisson": 48.58,
+      "dc_recent": 48.99
+    },
+    "[\"m_0JhxbP\",\"BTTS\"]": {
+      "match_id": "m_0JhxbP",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "FC Andorra",
+      "away_team": "Cádiz",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.461909+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 73.67,
+      "calibrated_current": 65.19372706463665,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_4HU7yw",
+        "away_team_id": "t_3Z6Ymw"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 18,
+        "home_venue_matches": 9,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.6736134578577784,
+        1.7843035026436043
+      ],
+      "lambda_recent": [
+        1.5759172189351782,
+        1.6249086332518352
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 67.6,
+      "recent_poisson": 63.7,
+      "dc_recent": 64.03
+    },
+    "[\"m_3upOb8\",\"BTTS\"]": {
+      "match_id": "m_3upOb8",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "First Division A",
+      "home_team": "Union St.Gilloise",
+      "away_team": "Club Brugge",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.461962+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 55.19,
+      "calibrated_current": 61.03916552090573,
+      "research_identity": {
+        "league_id": "l_2L6d1F",
+        "season": "2026/2027",
+        "home_team_id": "t_3pK6v1",
+        "away_team_id": "t_1mTmMO"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 127,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.8758245950335566,
+        1.4247741887235605
+      ],
+      "lambda_recent": [
+        1.9964960674768006,
+        1.5749793761440016
+      ],
+      "league_rate": 48.818897637795274,
+      "smoothed_poisson": 64.31,
+      "recent_poisson": 68.53,
+      "dc_recent": 68.81
+    },
+    "[\"m_1mE2K8\",\"BTTS\"]": {
+      "match_id": "m_1mE2K8",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League 1",
+      "home_team": "Aris Thessaloniki",
+      "away_team": "AEK Athens",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462019+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 41.21,
+      "calibrated_current": 57.78232420024004,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_48GNlO",
+        "away_team_id": "t_2jeqmO"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 97,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.2795065847893607,
+        1.1698525799411459
+      ],
+      "lambda_recent": [
+        1.3060961848537698,
+        1.2327451372981322
+      ],
+      "league_rate": 49.48453608247423,
+      "smoothed_poisson": 49.78,
+      "recent_poisson": 51.66,
+      "dc_recent": 52.07
+    },
+    "[\"m_2hhg1S\",\"BTTS\"]": {
+      "match_id": "m_2hhg1S",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Getafe",
+      "away_team": "Levante",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462069+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 19.92,
+      "calibrated_current": 52.69934376522215,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_3i7zAH",
+        "away_team_id": "t_0NnBSa"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.1230280647751645,
+        0.7913225066187047
+      ],
+      "lambda_recent": [
+        1.1890542757945726,
+        1.05282239801839
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 36.89,
+      "recent_poisson": 45.28,
+      "dc_recent": 45.71
+    },
+    "[\"m_0s01wq\",\"BTTS\"]": {
+      "match_id": "m_0s01wq",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Deportivo Alavés",
+      "away_team": "Elche",
+      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462125+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 49.06,
+      "calibrated_current": 59.62136469657906,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_1cpTpB",
+        "away_team_id": "t_2PLTQW"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.5046511214494054,
+        1.2126140797670417
+      ],
+      "lambda_recent": [
+        1.515249803755383,
+        1.2574181337223822
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 54.65,
+      "recent_poisson": 55.84,
+      "dc_recent": 56.22
+    },
+    "[\"m_2B4Qrr\",\"BTTS\"]": {
+      "match_id": "m_2B4Qrr",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Estrela da Amadora",
+      "away_team": "Marítimo",
+      "kickoff_datetime_utc": "2026-12-20T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462174+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 66.27,
+      "calibrated_current": 63.55370719886121,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_4JHbKY",
+        "away_team_id": "t_191XJT"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 12,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.8286825238797795,
+        1.4044370728929474
+      ],
+      "lambda_recent": [
+        1.7691978788099216,
+        1.3908410449503499
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 63.33,
+      "recent_poisson": 62.31,
+      "dc_recent": 62.64
+    },
+    "[\"m_1n6oYA\",\"BTTS\"]": {
+      "match_id": "m_1n6oYA",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga I",
+      "home_team": "Dinamo Bucureşti",
+      "away_team": "Rapid Bucureşti",
+      "kickoff_datetime_utc": "2026-12-20T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462222+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 36.52,
+      "calibrated_current": 56.67284716086589,
+      "research_identity": {
+        "league_id": "l_0kSJLz",
+        "season": "2026/2027",
+        "home_team_id": "t_1d3str",
+        "away_team_id": "t_1zLfCo"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 153,
+      "history_samples": {
+        "home_team_matches": 19,
+        "away_team_matches": 19,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.8433255731732088,
+        0.8647273123443994
+      ],
+      "lambda_recent": [
+        1.7428886199115319,
+        0.9343013651822007
+      ],
+      "league_rate": 46.40522875816993,
+      "smoothed_poisson": 48.72,
+      "recent_poisson": 50.09,
+      "dc_recent": 50.45
+    },
+    "[\"m_2jFKXx\",\"BTTS\"]": {
+      "match_id": "m_2jFKXx",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "First Division A",
+      "home_team": "Westerlo",
+      "away_team": "Gent",
+      "kickoff_datetime_utc": "2026-12-20T18:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462274+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 75.92,
+      "calibrated_current": 65.6855313183644,
+      "research_identity": {
+        "league_id": "l_2L6d1F",
+        "season": "2026/2027",
+        "home_team_id": "t_0wF6Y2",
+        "away_team_id": "t_3CeUfH"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 127,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.706104966104463,
+        2.2548615350470893
+      ],
+      "lambda_recent": [
+        1.777560521834529,
+        1.8893400664992561
+      ],
+      "league_rate": 48.818897637795274,
+      "smoothed_poisson": 73.26,
+      "recent_poisson": 70.53,
+      "dc_recent": 70.81
+    },
+    "[\"m_4QtsSs\",\"BTTS\"]": {
+      "match_id": "m_4QtsSs",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Challenger Pro League",
+      "home_team": "K. Lierse SK",
+      "away_team": "Genk U23",
+      "kickoff_datetime_utc": "2026-12-20T18:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462326+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 48.83,
+      "calibrated_current": 59.56783803678599,
+      "research_identity": {
+        "league_id": "l_1pQOHK",
+        "season": "2026/2027",
+        "home_team_id": "t_26f7I5",
+        "away_team_id": "t_48QCy0"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 100,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        2.273771187472814,
+        1.0732416430245468
+      ],
+      "lambda_recent": [
+        2.246407015653186,
+        1.1465393493792428
+      ],
+      "league_rate": 57.0,
+      "smoothed_poisson": 59.04,
+      "recent_poisson": 61.01,
+      "dc_recent": 61.29
+    },
+    "[\"m_3xoSXi\",\"BTTS\"]": {
+      "match_id": "m_3xoSXi",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Ligat ha'Al",
+      "home_team": "Hapoel Beer Sheva",
+      "away_team": "Hapoel Ramat Gan",
+      "kickoff_datetime_utc": "2026-12-20T18:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462374+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 33.63,
+      "calibrated_current": 55.985761342535845,
+      "research_identity": {
+        "league_id": "l_16Sq13",
+        "season": "2026/2027",
+        "home_team_id": "t_3A3W9Z",
+        "away_team_id": "t_2bVYts"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 99,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.306104464675928,
+        0.9715986734785876
+      ],
+      "lambda_recent": [
+        1.2053845221753117,
+        0.991012849890849
+      ],
+      "league_rate": 52.525252525252526,
+      "smoothed_poisson": 45.32,
+      "recent_poisson": 44.04,
+      "dc_recent": 44.47
+    },
+    "[\"m_4HGRNS\",\"BTTS\"]": {
+      "match_id": "m_4HGRNS",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Bundesliga",
+      "home_team": "Schalke 04",
+      "away_team": "Borussia Mönchengladbach",
+      "kickoff_datetime_utc": "2026-12-20T18:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462425+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 0.0,
+      "calibrated_current": 47.89011896239379,
+      "research_identity": {
+        "league_id": "l_1Isor4",
+        "season": "2026/2027",
+        "home_team_id": "t_2yQXrt",
+        "away_team_id": "t_2g37DO"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 118,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.1886877247046739,
+        0.9530177101688727
+      ],
+      "lambda_recent": [
+        1.3923847142580623,
+        1.1274293374799613
+      ],
+      "league_rate": 61.016949152542374,
+      "smoothed_poisson": 42.73,
+      "recent_poisson": 50.81,
+      "dc_recent": 51.22
+    },
+    "[\"m_0aHuLC\",\"BTTS\"]": {
+      "match_id": "m_0aHuLC",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "3. Liga",
+      "home_team": "Fortuna Düsseldorf",
+      "away_team": "Rot-Weiss Essen",
+      "kickoff_datetime_utc": "2026-12-20T18:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462472+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 38.8,
+      "calibrated_current": 57.213116593581034,
+      "research_identity": {
+        "league_id": "l_47077Y",
+        "season": "2026/2027",
+        "home_team_id": "t_1p1e9t",
+        "away_team_id": "t_0Ds1wD"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 171,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.1255121110295958,
+        1.2832226243955378
+      ],
+      "lambda_recent": [
+        1.1290542685169855,
+        1.280748108687041
+      ],
+      "league_rate": 60.8187134502924,
+      "smoothed_poisson": 48.83,
+      "recent_poisson": 48.87,
+      "dc_recent": 49.28
+    },
+    "[\"m_01li3J\",\"BTTS\"]": {
+      "match_id": "m_01li3J",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Eredivisie",
+      "home_team": "PSV Eindhoven",
+      "away_team": "PEC Zwolle",
+      "kickoff_datetime_utc": "2026-12-20T19:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462527+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 36.93,
+      "calibrated_current": 56.77012181447022,
+      "research_identity": {
+        "league_id": "l_4H43wr",
+        "season": "2026/2027",
+        "home_team_id": "t_1jOgDP",
+        "away_team_id": "t_0IKBux"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 143,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        2.4995747006199887,
+        0.9421063107410447
+      ],
+      "lambda_recent": [
+        2.2963408150786155,
+        1.0590947902380434
+      ],
+      "league_rate": 67.13286713286713,
+      "smoothed_poisson": 56.01,
+      "recent_poisson": 58.75,
+      "dc_recent": 59.02
+    },
+    "[\"m_3JvQpY\",\"BTTS\"]": {
+      "match_id": "m_3JvQpY",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Serie A",
+      "home_team": "Atalanta",
+      "away_team": "Napoli",
+      "kickoff_datetime_utc": "2026-12-20T19:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462578+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 63.58,
+      "calibrated_current": 62.94940931276817,
+      "research_identity": {
+        "league_id": "l_0ALvwF",
+        "season": "2026/2027",
+        "home_team_id": "t_0r0zEG",
+        "away_team_id": "t_2toJRF"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 152,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.65141635037112,
+        1.6026578266414095
+      ],
+      "lambda_recent": [
+        1.7238673214224984,
+        1.5573891205769312
+      ],
+      "league_rate": 54.60526315789474,
+      "smoothed_poisson": 64.55,
+      "recent_poisson": 64.85,
+      "dc_recent": 65.17
+    },
+    "[\"m_1mYzB9\",\"BTTS\"]": {
+      "match_id": "m_1mYzB9",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Deportivo A Coruña",
+      "away_team": "Real Madrid",
+      "kickoff_datetime_utc": "2026-12-20T20:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462625+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 45.17,
+      "calibrated_current": 58.713080686077475,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_2xafLl",
+        "away_team_id": "t_4NZcri"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 17,
+        "home_venue_matches": 8,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        0.9883249779605926,
+        1.9230548702042958
+      ],
+      "lambda_recent": [
+        1.0258298649880215,
+        2.0303504660664693
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 53.6,
+      "recent_poisson": 55.73,
+      "dc_recent": 56.04
+    },
+    "[\"m_20iSAz\",\"BTTS\"]": {
+      "match_id": "m_20iSAz",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "Castellón",
+      "away_team": "Granada",
+      "kickoff_datetime_utc": "2026-12-20T20:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462717+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 9.9,
+      "calibrated_current": 50.28091781739641,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_3WOEdk",
+        "away_team_id": "t_4Isjdl"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 18,
+        "home_venue_matches": 8,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.6206112780703525,
+        0.5703493149394163
+      ],
+      "lambda_recent": [
+        1.5560923916441782,
+        0.6483772943087326
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 34.87,
+      "recent_poisson": 37.65,
+      "dc_recent": 38.0
+    },
+    "[\"m_4E246K\",\"BTTS\"]": {
+      "match_id": "m_4E246K",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Santa Clara",
+      "away_team": "Vitória de Guimarães",
+      "kickoff_datetime_utc": "2026-12-20T20:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462767+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 26.36,
+      "calibrated_current": 54.24775134596319,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_2TePe3",
+        "away_team_id": "t_2S7UQI"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 13,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.4671987220756182,
+        0.8127402980857527
+      ],
+      "lambda_recent": [
+        1.3049770823471372,
+        0.953164908089494
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 42.81,
+      "recent_poisson": 44.78,
+      "dc_recent": 45.2
+    },
+    "[\"m_320eqo\",\"BTTS\"]": {
+      "match_id": "m_320eqo",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al-Orobah FC",
+      "away_team": "Al-Wehda",
+      "kickoff_datetime_utc": "2026-12-21T12:25:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462848+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 19.12,
+      "calibrated_current": 52.506570461938395,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_3Fgh9T",
+        "away_team_id": "t_4caGT5"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.7743332208863092,
+        0.9558012548596677
+      ],
+      "lambda_recent": [
+        0.9423590281263824,
+        1.0717598414124978
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 33.17,
+      "recent_poisson": 40.13,
+      "dc_recent": 40.56
+    },
+    "[\"m_22t87U\",\"BTTS\"]": {
+      "match_id": "m_22t87U",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al-Ula FC",
+      "away_team": "Al Taee",
+      "kickoff_datetime_utc": "2026-12-21T12:35:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462887+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 24.71,
+      "calibrated_current": 53.85169292888165,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_4dhty4",
+        "away_team_id": "t_4bA8v1"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        4.002887580968614,
+        0.692931224620568
+      ],
+      "lambda_recent": [
+        3.4821393361828403,
+        0.722950176923446
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 49.08,
+      "recent_poisson": 49.89,
+      "dc_recent": 50.01
+    },
+    "[\"m_2IMQjn\",\"BTTS\"]": {
+      "match_id": "m_2IMQjn",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al Jeel",
+      "away_team": "Al Bukayriyah",
+      "kickoff_datetime_utc": "2026-12-21T14:35:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.462994+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 46.72,
+      "calibrated_current": 59.075741369000454,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_48iq70",
+        "away_team_id": "t_0vCP0a"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 15,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.6226804701404434,
+        1.0753557216532674
+      ],
+      "lambda_recent": [
+        1.7703278301299559,
+        1.1817041786540832
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 52.88,
+      "recent_poisson": 57.52,
+      "dc_recent": 57.87
+    },
+    "[\"m_3iFHfS\",\"BTTS\"]": {
+      "match_id": "m_3iFHfS",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi Pro League",
+      "home_team": "Al Riyadh",
+      "away_team": "Al Hilal",
+      "kickoff_datetime_utc": "2026-12-21T14:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463028+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 43.05,
+      "calibrated_current": 58.21552687799071,
+      "research_identity": {
+        "league_id": "l_0Lpz1f",
+        "season": "2026/2027",
+        "home_team_id": "t_1nhtp3",
+        "away_team_id": "t_2r8ytM"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 142,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.9089262382363563,
+        3.891151179068858
+      ],
+      "lambda_recent": [
+        1.108501752599306,
+        3.372814626837082
+      ],
+      "league_rate": 57.04225352112676,
+      "smoothed_poisson": 58.49,
+      "recent_poisson": 64.7,
+      "dc_recent": 64.83
+    },
+    "[\"m_3fcm3L\",\"BTTS\"]": {
+      "match_id": "m_3fcm3L",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi Pro League",
+      "home_team": "Al Ittihad",
+      "away_team": "Al Shabab",
+      "kickoff_datetime_utc": "2026-12-21T17:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463083+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 32.65,
+      "calibrated_current": 55.75223496495503,
+      "research_identity": {
+        "league_id": "l_0Lpz1f",
+        "season": "2026/2027",
+        "home_team_id": "t_4BG5Jn",
+        "away_team_id": "t_2gdTKw"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 142,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.3269180586052995,
+        0.9877288680751175
+      ],
+      "lambda_recent": [
+        1.347180714704972,
+        1.0675828546989197
+      ],
+      "league_rate": 57.04225352112676,
+      "smoothed_poisson": 46.11,
+      "recent_poisson": 48.56,
+      "dc_recent": 48.97
+    },
+    "[\"m_4JUBf1\",\"BTTS\"]": {
+      "match_id": "m_4JUBf1",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super Lig",
+      "home_team": "Trabzonspor",
+      "away_team": "Kocaelispor",
+      "kickoff_datetime_utc": "2026-12-21T17:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463131+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 9.65,
+      "calibrated_current": 50.22051390256031,
+      "research_identity": {
+        "league_id": "l_0S1uaf",
+        "season": "2026/2027",
+        "home_team_id": "t_3DwdkH",
+        "away_team_id": "t_1rIGha"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 137,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.8209542477730731,
+        0.6174330950555343
+      ],
+      "lambda_recent": [
+        1.702434252829884,
+        0.7743966635803519
+      ],
+      "league_rate": 48.90510948905109,
+      "smoothed_poisson": 38.61,
+      "recent_poisson": 44.08,
+      "dc_recent": 44.43
+    },
+    "[\"m_4Zj4pC\",\"BTTS\"]": {
+      "match_id": "m_4Zj4pC",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga I",
+      "home_team": "Universitatea Craiova",
+      "away_team": "Oţelul Galați",
+      "kickoff_datetime_utc": "2026-12-21T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463235+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 31.04,
+      "calibrated_current": 55.3680364624629,
+      "research_identity": {
+        "league_id": "l_0kSJLz",
+        "season": "2026/2027",
+        "home_team_id": "t_2SZyGH",
+        "away_team_id": "t_0VlZPz"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 153,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 19,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        3.142363784907903,
+        0.6849632757111127
+      ],
+      "lambda_recent": [
+        2.7650893680885593,
+        0.8151258672515537
+      ],
+      "league_rate": 46.40522875816993,
+      "smoothed_poisson": 47.45,
+      "recent_poisson": 52.23,
+      "dc_recent": 52.43
+    },
+    "[\"m_3sJ3mI\",\"BTTS\"]": {
+      "match_id": "m_3sJ3mI",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Ligat ha'Al",
+      "home_team": "Maccabi Haifa",
+      "away_team": "Maccabi Tel Aviv",
+      "kickoff_datetime_utc": "2026-12-21T18:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463287+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 67.01,
+      "calibrated_current": 63.719207724045276,
+      "research_identity": {
+        "league_id": "l_16Sq13",
+        "season": "2026/2027",
+        "home_team_id": "t_3EwBw0",
+        "away_team_id": "t_2saIo8"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 99,
+      "history_samples": {
+        "home_team_matches": 14,
+        "away_team_matches": 14,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.275511635069705,
+        3.414238918106687
+      ],
+      "lambda_recent": [
+        1.2354506111877819,
+        2.9203926574189674
+      ],
+      "league_rate": 52.525252525252526,
+      "smoothed_poisson": 69.7,
+      "recent_poisson": 67.11,
+      "dc_recent": 67.29
+    },
+    "[\"m_1iLjw3\",\"BTTS\"]": {
+      "match_id": "m_1iLjw3",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Rio Ave",
+      "away_team": "Benfica",
+      "kickoff_datetime_utc": "2026-12-21T18:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463363+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 50.61,
+      "calibrated_current": 59.98148504926194,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_1r1ant",
+        "away_team_id": "t_0Mzm1V"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.9673169531762348,
+        3.8303535622604246
+      ],
+      "lambda_recent": [
+        1.0907148189171496,
+        3.0052648683676115
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 60.64,
+      "recent_poisson": 63.11,
+      "dc_recent": 63.29
+    },
+    "[\"m_2jtMWs\",\"BTTS\"]": {
+      "match_id": "m_2jtMWs",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga2",
+      "home_team": "Celta Fortuna",
+      "away_team": "Eldense",
+      "kickoff_datetime_utc": "2026-12-21T19:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463425+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 41.8,
+      "calibrated_current": 57.92136540446349,
+      "research_identity": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "home_team_id": "t_4YXkkv",
+        "away_team_id": "t_0gbI47"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 197,
+      "history_samples": {
+        "home_team_matches": 18,
+        "away_team_matches": 18,
+        "home_venue_matches": 9,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.5582380427849665,
+        0.9940214672920615
+      ],
+      "lambda_recent": [
+        1.4879621946620096,
+        1.005877210600107
+      ],
+      "league_rate": 51.26903553299493,
+      "smoothed_poisson": 49.73,
+      "recent_poisson": 49.1,
+      "dc_recent": 49.5
+    },
+    "[\"m_00dgg0\",\"BTTS\"]": {
+      "match_id": "m_00dgg0",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "LaLiga",
+      "home_team": "Athletic Club",
+      "away_team": "Real Betis",
+      "kickoff_datetime_utc": "2026-12-21T20:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463485+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 52.47,
+      "calibrated_current": 60.41220691697631,
+      "research_identity": {
+        "league_id": "l_0ErfuF",
+        "season": "2026/2027",
+        "home_team_id": "t_3kZPrE",
+        "away_team_id": "t_0HSzvM"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 162,
+      "history_samples": {
+        "home_team_matches": 16,
+        "away_team_matches": 16,
+        "home_venue_matches": 8,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        1.5483886065440127,
+        1.2965765364085435
+      ],
+      "lambda_recent": [
+        1.588421091509399,
+        1.4102337683289121
+      ],
+      "league_rate": 58.02469135802469,
+      "smoothed_poisson": 57.21,
+      "recent_poisson": 60.15,
+      "dc_recent": 60.51
+    },
+    "[\"m_1K4kuY\",\"BTTS\"]": {
+      "match_id": "m_1K4kuY",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "kickoff_datetime_utc": "2026-12-21T20:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463565+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 87.95,
+      "calibrated_current": 68.25639795344514,
+      "research_identity": {
+        "league_id": "l_4WFCIZ",
+        "season": "2026/2027",
+        "home_team_id": "t_4R934X",
+        "away_team_id": "t_4RqKpo"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 150,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        2.1832050364990274,
+        2.2036724565756822
+      ],
+      "lambda_recent": [
+        1.9474346722317435,
+        2.1862397842103056
+      ],
+      "league_rate": 51.333333333333336,
+      "smoothed_poisson": 78.94,
+      "recent_poisson": 76.1,
+      "dc_recent": 76.32
+    },
+    "[\"m_1UlitO\",\"BTTS\"]": {
+      "match_id": "m_1UlitO",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Famalicão",
+      "away_team": "FC Porto",
+      "kickoff_datetime_utc": "2026-12-21T20:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463624+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 40.2,
+      "calibrated_current": 57.544019099157204,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_3cfbYN",
+        "away_team_id": "t_0dVrhE"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.9070161334535485,
+        1.8637022600692235
+      ],
+      "lambda_recent": [
+        1.15050699809177,
+        1.6915030530041724
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 50.38,
+      "recent_poisson": 55.76,
+      "dc_recent": 56.12
+    },
+    "[\"m_45Xdks\",\"BTTS\"]": {
+      "match_id": "m_45Xdks",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Rayong FC",
+      "away_team": "Sisaket United",
+      "kickoff_datetime_utc": "2026-12-22T11:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463711+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 52.59,
+      "calibrated_current": 60.439940807071665,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_0fOfsu",
+        "away_team_id": "t_1BrhMT"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.495974045297063,
+        1.3182316873571018
+      ],
+      "lambda_recent": [
+        1.5583019155451785,
+        1.3810102755370062
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 56.83,
+      "recent_poisson": 59.11,
+      "dc_recent": 59.47
+    },
+    "[\"m_2BSufN\",\"BTTS\"]": {
+      "match_id": "m_2BSufN",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Bangkok United",
+      "away_team": "Chiangrai United",
+      "kickoff_datetime_utc": "2026-12-22T12:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463812+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 66.23,
+      "calibrated_current": 63.54475204538893,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_1vSRd6",
+        "away_team_id": "t_2Xhmnp"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 11,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.8872647317221785,
+        1.447587840041953
+      ],
+      "lambda_recent": [
+        1.7995221561671064,
+        1.5193922820702621
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 64.9,
+      "recent_poisson": 65.2,
+      "dc_recent": 65.51
+    },
+    "[\"m_3nRLMa\",\"BTTS\"]": {
+      "match_id": "m_3nRLMa",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al-Zulfi",
+      "away_team": "Al Akhdoud",
+      "kickoff_datetime_utc": "2026-12-22T12:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463861+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 22.57,
+      "calibrated_current": 53.33729931342249,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_1oC4UP",
+        "away_team_id": "t_2OHCH1"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 9
+      },
+      "lambda_regular": [
+        1.527104758114191,
+        0.7531756183908664
+      ],
+      "lambda_recent": [
+        1.5737469169585003,
+        0.8886460152251782
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 41.42,
+      "recent_poisson": 46.68,
+      "dc_recent": 47.06
+    },
+    "[\"m_013hBT\",\"BTTS\"]": {
+      "match_id": "m_013hBT",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al-Raed",
+      "away_team": "Al-Jandal",
+      "kickoff_datetime_utc": "2026-12-22T12:15:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463895+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 43.11,
+      "calibrated_current": 58.229632113862294,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_3G5ONu",
+        "away_team_id": "t_2oLuPG"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 14,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.7453112342328758,
+        0.9473584207214788
+      ],
+      "lambda_recent": [
+        1.681883157323203,
+        1.0136509102079356
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 50.53,
+      "recent_poisson": 51.86,
+      "dc_recent": 52.23
+    },
+    "[\"m_3tYMXU\",\"BTTS\"]": {
+      "match_id": "m_3tYMXU",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Indian Super League",
+      "home_team": "FC Goa",
+      "away_team": "Mohun Bagan SG",
+      "kickoff_datetime_utc": "2026-12-22T14:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463929+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 51.81,
+      "calibrated_current": 60.259551211647754,
+      "research_identity": {
+        "league_id": "l_1qpFVw",
+        "season": "2026/2027",
+        "home_team_id": "t_2KWKFi",
+        "away_team_id": "t_3p0lpu"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 57,
+      "history_samples": {
+        "home_team_matches": 9,
+        "away_team_matches": 10,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.2729423132053381,
+        1.4497737472645673
+      ],
+      "lambda_recent": [
+        1.3376089014618044,
+        1.4969138159094066
+      ],
+      "league_rate": 56.14035087719298,
+      "smoothed_poisson": 55.11,
+      "recent_poisson": 57.25,
+      "dc_recent": 57.62
+    },
+    "[\"m_3QzPzA\",\"BTTS\"]": {
+      "match_id": "m_3QzPzA",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Asyut Petroleum",
+      "away_team": "Al Sharkeyah-ENPPI",
+      "kickoff_datetime_utc": "2026-12-22T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.463982+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 35.87,
+      "calibrated_current": 56.51852608359144,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_2bmeVV",
+        "away_team_id": "t_3tVCWY"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        0.9029539551357731,
+        1.6067568264462808
+      ],
+      "lambda_recent": [
+        0.9755050231573408,
+        1.570186337669962
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 47.54,
+      "recent_poisson": 49.34,
+      "dc_recent": 49.73
+    },
+    "[\"m_3qCVJg\",\"BTTS\"]": {
+      "match_id": "m_3qCVJg",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Abo Qir Semad",
+      "away_team": "Wadi Degla FC",
+      "kickoff_datetime_utc": "2026-12-22T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464028+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 42.89,
+      "calibrated_current": 58.177906350702415,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_4fkhYR",
+        "away_team_id": "t_3alVVc"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        1.0458874458874456,
+        1.2860909090909094
+      ],
+      "lambda_recent": [
+        1.0845926098158658,
+        1.163576756332776
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 46.94,
+      "recent_poisson": 45.52,
+      "dc_recent": 45.95
+    },
+    "[\"m_4V4c3A\",\"BTTS\"]": {
+      "match_id": "m_4V4c3A",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Jeddah",
+      "away_team": "Al Anwar",
+      "kickoff_datetime_utc": "2026-12-22T15:25:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464106+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 18.98,
+      "calibrated_current": 52.47282728842602,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_0gKA22",
+        "away_team_id": "t_2JfNRc"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.6555540665653217,
+        1.2829763839032684
+      ],
+      "lambda_recent": [
+        0.7809080226477904,
+        1.3737890050767494
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 34.75,
+      "recent_poisson": 40.48,
+      "dc_recent": 40.88
+    },
+    "[\"m_3AGcms\",\"BTTS\"]": {
+      "match_id": "m_3AGcms",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier Soccer League",
+      "home_team": "Orlando Pirates",
+      "away_team": "Polokwane City",
+      "kickoff_datetime_utc": "2026-12-22T17:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464143+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 11.63,
+      "calibrated_current": 50.69888090516845,
+      "research_identity": {
+        "league_id": "l_1Kknkl",
+        "season": "2026/2027",
+        "home_team_id": "t_0rMbPz",
+        "away_team_id": "t_1Q6bjD"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 93,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 12,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        2.345417163879209,
+        0.4941620953291682
+      ],
+      "lambda_recent": [
+        2.1308279601566937,
+        0.593642664099414
+      ],
+      "league_rate": 43.01075268817204,
+      "smoothed_poisson": 35.26,
+      "recent_poisson": 39.45,
+      "dc_recent": 39.72
+    },
+    "[\"m_4LujxM\",\"BTTS\"]": {
+      "match_id": "m_4LujxM",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "National Bank",
+      "away_team": "Olympic El Qanah FC",
+      "kickoff_datetime_utc": "2026-12-22T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464201+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 57.85,
+      "calibrated_current": 61.64878646427117,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_3gmGNR",
+        "away_team_id": "t_4Ce3fA"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.7131833923652104,
+        1.0838899173553722
+      ],
+      "lambda_recent": [
+        1.6258404046935453,
+        0.9817981381774192
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 54.24,
+      "recent_poisson": 50.23,
+      "dc_recent": 50.61
+    },
+    "[\"m_4eUipu\",\"BTTS\"]": {
+      "match_id": "m_4eUipu",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Ghazl Al Mahalla",
+      "away_team": "Al Mokawloon Al Arab",
+      "kickoff_datetime_utc": "2026-12-22T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464272+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 21.31,
+      "calibrated_current": 53.03409271605902,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_3PpnBM",
+        "away_team_id": "t_0jpRhC"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        0.6753418482344101,
+        1.1700308630503382
+      ],
+      "lambda_recent": [
+        0.8450523771892168,
+        1.124257198039894
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 33.86,
+      "recent_poisson": 38.51,
+      "dc_recent": 38.94
+    },
+    "[\"m_4LWU5f\",\"BTTS\"]": {
+      "match_id": "m_4LWU5f",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "kickoff_datetime_utc": "2026-12-22T18:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464328+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 50.91,
+      "calibrated_current": 60.05106265885751,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_2kXart",
+        "away_team_id": "t_4gF23N"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.4093290475036686,
+        1.2393960042227747
+      ],
+      "lambda_recent": [
+        1.5628313174252733,
+        1.2875124684723238
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 53.69,
+      "recent_poisson": 57.23,
+      "dc_recent": 57.6
+    },
+    "[\"m_4BgnxB\",\"BTTS\"]": {
+      "match_id": "m_4BgnxB",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "League One",
+      "home_team": "Mansfield Town",
+      "away_team": "Leyton Orient",
+      "kickoff_datetime_utc": "2026-12-22T19:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464382+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 34.11,
+      "calibrated_current": 56.10004567647031,
+      "research_identity": {
+        "league_id": "l_0ahLw8",
+        "season": "2026/2027",
+        "home_team_id": "t_29exHC",
+        "away_team_id": "t_0Ncg3N"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 220,
+      "history_samples": {
+        "home_team_matches": 17,
+        "away_team_matches": 17,
+        "home_venue_matches": 9,
+        "away_venue_matches": 8
+      },
+      "lambda_regular": [
+        0.9150806991173962,
+        1.3002070882853802
+      ],
+      "lambda_recent": [
+        0.9456481468502358,
+        1.2139594389708546
+      ],
+      "league_rate": 57.72727272727273,
+      "smoothed_poisson": 43.62,
+      "recent_poisson": 42.99,
+      "dc_recent": 43.42
+    },
+    "[\"m_3DNHoi\",\"BTTS\"]": {
+      "match_id": "m_3DNHoi",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Liga Portugal",
+      "home_team": "Sporting CP",
+      "away_team": "Estoril",
+      "kickoff_datetime_utc": "2026-12-22T20:45:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464429+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 36.36,
+      "calibrated_current": 56.63487232226947,
+      "research_identity": {
+        "league_id": "l_4QexZg",
+        "season": "2026/2027",
+        "home_team_id": "t_1TAfIz",
+        "away_team_id": "t_0V3djZ"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 117,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 12,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        2.648154806409523,
+        0.8667887829342376
+      ],
+      "lambda_recent": [
+        2.3629512094791427,
+        1.0328797639058176
+      ],
+      "league_rate": 50.427350427350426,
+      "smoothed_poisson": 53.87,
+      "recent_poisson": 58.34,
+      "dc_recent": 58.6
+    },
+    "[\"m_0YnEav\",\"BTTS\"]": {
+      "match_id": "m_0YnEav",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Rasisalai United",
+      "away_team": "Prachuap FC",
+      "kickoff_datetime_utc": "2026-12-23T11:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464478+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 28.84,
+      "calibrated_current": 54.84201502869573,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_4dyXsc",
+        "away_team_id": "t_2ExCDn"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        0.7987219285395455,
+        2.2642089066368274
+      ],
+      "lambda_recent": [
+        0.9180220479350328,
+        2.20323073087256
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 49.29,
+      "recent_poisson": 53.43,
+      "dc_recent": 53.72
+    },
+    "[\"m_1fgbMr\",\"BTTS\"]": {
+      "match_id": "m_1fgbMr",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Sukhothai FC",
+      "away_team": "BG Pathum United",
+      "kickoff_datetime_utc": "2026-12-23T11:30:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464528+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 39.68,
+      "calibrated_current": 57.42118972690534,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_0g2fDL",
+        "away_team_id": "t_2yvnep"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 10,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.3014662204333383,
+        1.2053090617915594
+      ],
+      "lambda_recent": [
+        1.2740463945132132,
+        1.239794935275195
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 50.98,
+      "recent_poisson": 51.18,
+      "dc_recent": 51.59
+    },
+    "[\"m_0wpbSZ\",\"BTTS\"]": {
+      "match_id": "m_0wpbSZ",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Uthai Thani FC",
+      "away_team": "Buriram United",
+      "kickoff_datetime_utc": "2026-12-23T12:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464576+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 47.88,
+      "calibrated_current": 59.34650966768517,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_328Q69",
+        "away_team_id": "t_1VSOhv"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 10,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.1123135543528038,
+        2.087769458727072
+      ],
+      "lambda_recent": [
+        1.1882239113344242,
+        1.9721488480271594
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 58.8,
+      "recent_poisson": 59.85,
+      "dc_recent": 60.17
+    },
+    "[\"m_1ttc3B\",\"BTTS\"]": {
+      "match_id": "m_1ttc3B",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al Najma",
+      "away_team": "Al-Saqer FC",
+      "kickoff_datetime_utc": "2026-12-23T12:20:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464625+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 60.73,
+      "calibrated_current": 62.30471773707597,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_1vUJwA",
+        "away_team_id": "t_4AlgBH"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.7818888181085315,
+        1.2192854674124105
+      ],
+      "lambda_recent": [
+        1.9227446854396704,
+        1.2431882175874545
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 58.6,
+      "recent_poisson": 60.75,
+      "dc_recent": 61.07
+    },
+    "[\"m_1hJHaZ\",\"BTTS\"]": {
+      "match_id": "m_1hJHaZ",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Al Jabalain",
+      "away_team": "Al-Adalah",
+      "kickoff_datetime_utc": "2026-12-23T12:25:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464698+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 24.68,
+      "calibrated_current": 53.844487210609785,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_0WVBwV",
+        "away_team_id": "t_17r1N0"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 7,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        1.5849349060714946,
+        0.7857250300003148
+      ],
+      "lambda_recent": [
+        1.7638664486512878,
+        0.9382906155807037
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 43.27,
+      "recent_poisson": 50.44,
+      "dc_recent": 50.79
+    },
+    "[\"m_4XqE9G\",\"BTTS\"]": {
+      "match_id": "m_4XqE9G",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Pro League",
+      "home_team": "Hatta",
+      "away_team": "Dubai United",
+      "kickoff_datetime_utc": "2026-12-23T12:50:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464785+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 72.37,
+      "calibrated_current": 64.90808191255948,
+      "research_identity": {
+        "league_id": "l_0aEfof",
+        "season": "2026/2027",
+        "home_team_id": "t_1EVoRS",
+        "away_team_id": "t_0MrlIc"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 71,
+      "history_samples": {
+        "home_team_matches": 10,
+        "away_team_matches": 10,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.974286746117732,
+        1.848188709114189
+      ],
+      "lambda_recent": [
+        1.9933352415679562,
+        1.6275736259936207
+      ],
+      "league_rate": 61.971830985915496,
+      "smoothed_poisson": 72.55,
+      "recent_poisson": 69.41,
+      "dc_recent": 69.69
+    },
+    "[\"m_4M2adf\",\"BTTS\"]": {
+      "match_id": "m_4M2adf",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Saudi First Division",
+      "home_team": "Hajer",
+      "away_team": "Damac FC",
+      "kickoff_datetime_utc": "2026-12-23T14:35:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464836+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 43.52,
+      "calibrated_current": 58.325981748821256,
+      "research_identity": {
+        "league_id": "l_3CB6qX",
+        "season": "2026/2027",
+        "home_team_id": "t_0bTAI2",
+        "away_team_id": "t_20ijfN"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 134,
+      "history_samples": {
+        "home_team_matches": 15,
+        "away_team_matches": 15,
+        "home_venue_matches": 8,
+        "away_venue_matches": 7
+      },
+      "lambda_regular": [
+        0.9613773121571629,
+        1.5786377266539746
+      ],
+      "lambda_recent": [
+        1.068930637931741,
+        1.4411140647001157
+      ],
+      "league_rate": 51.492537313432834,
+      "smoothed_poisson": 49.02,
+      "recent_poisson": 50.12,
+      "dc_recent": 50.52
+    },
+    "[\"m_2v22c3\",\"BTTS\"]": {
+      "match_id": "m_2v22c3",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Al Masry SC",
+      "away_team": "El Gouna FC",
+      "kickoff_datetime_utc": "2026-12-23T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464870+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 30.83,
+      "calibrated_current": 55.31787529652059,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_3MOerq",
+        "away_team_id": "t_3n5kbU"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        1.2776465958284138,
+        0.8113553719008266
+      ],
+      "lambda_recent": [
+        1.4343820309425823,
+        0.8929118435393518
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 40.09,
+      "recent_poisson": 44.98,
+      "dc_recent": 45.38
+    },
+    "[\"m_2cYh1a\",\"BTTS\"]": {
+      "match_id": "m_2cYh1a",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Pro League",
+      "home_team": "Ajman",
+      "away_team": "Al Wasl",
+      "kickoff_datetime_utc": "2026-12-23T15:35:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.464918+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 63.25,
+      "calibrated_current": 62.874991686398275,
+      "research_identity": {
+        "league_id": "l_0aEfof",
+        "season": "2026/2027",
+        "home_team_id": "t_06otQF",
+        "away_team_id": "t_4VQf4g"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 71,
+      "history_samples": {
+        "home_team_matches": 10,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        1.3850487540628387,
+        2.1473239436619718
+      ],
+      "lambda_recent": [
+        1.39145594066556,
+        1.8436550376143526
+      ],
+      "league_rate": 61.971830985915496,
+      "smoothed_poisson": 66.21,
+      "recent_poisson": 63.24,
+      "dc_recent": 63.56
+    },
+    "[\"m_3a16Vx\",\"BTTS\"]": {
+      "match_id": "m_3a16Vx",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Smouha SC",
+      "away_team": "Pyramids FC",
+      "kickoff_datetime_utc": "2026-12-23T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465016+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 11.35,
+      "calibrated_current": 50.63123879108304,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_072VfF",
+        "away_team_id": "t_0ypWPG"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        0.5350838252656435,
+        1.3668528264462814
+      ],
+      "lambda_recent": [
+        0.682843260001231,
+        1.3013774564890992
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 30.88,
+      "recent_poisson": 36.02,
+      "dc_recent": 36.41
+    },
+    "[\"m_3HrYG2\",\"BTTS\"]": {
+      "match_id": "m_3HrYG2",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Zamalek SC",
+      "away_team": "Tala'ea El Gaish",
+      "kickoff_datetime_utc": "2026-12-23T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465068+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 33.67,
+      "calibrated_current": 55.99528747816428,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_1Qicvt",
+        "away_team_id": "t_39mBDm"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        1.2857851239669422,
+        0.8272004628099173
+      ],
+      "lambda_recent": [
+        1.2105231692635012,
+        0.8435558426367199
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 40.72,
+      "recent_poisson": 40.0,
+      "dc_recent": 40.42
+    },
+    "[\"m_3Jc0og\",\"BTTS\"]": {
+      "match_id": "m_3Jc0og",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Super League 1",
+      "home_team": "Olympiacos",
+      "away_team": "AEK Athens",
+      "kickoff_datetime_utc": "2026-12-23T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465119+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 35.67,
+      "calibrated_current": 56.47101710295437,
+      "research_identity": {
+        "league_id": "l_3xwVF2",
+        "season": "2026/2027",
+        "home_team_id": "t_3rpdJh",
+        "away_team_id": "t_2jeqmO"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 97,
+      "history_samples": {
+        "home_team_matches": 13,
+        "away_team_matches": 13,
+        "home_venue_matches": 6,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.4763219116112989,
+        0.9641135154147634
+      ],
+      "lambda_recent": [
+        1.590813426311718,
+        1.0933162408580628
+      ],
+      "league_rate": 49.48453608247423,
+      "smoothed_poisson": 47.73,
+      "recent_poisson": 52.94,
+      "dc_recent": 53.32
+    },
+    "[\"m_05wJbY\",\"BTTS\"]": {
+      "match_id": "m_05wJbY",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Pattani FC",
+      "away_team": "Chonburi FC",
+      "kickoff_datetime_utc": "2026-12-24T11:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465164+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 41.94,
+      "calibrated_current": 57.95433987987185,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_2xyWba",
+        "away_team_id": "t_4CxLl1"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 12,
+        "home_venue_matches": 7,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.0582354593172785,
+        1.6698192701459125
+      ],
+      "lambda_recent": [
+        1.2053163555906856,
+        1.804162248856965
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 53.0,
+      "recent_poisson": 58.51,
+      "dc_recent": 58.85
+    },
+    "[\"m_39uteL\",\"BTTS\"]": {
+      "match_id": "m_39uteL",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Lamphun Warrior",
+      "away_team": "Ratchaburi FC",
+      "kickoff_datetime_utc": "2026-12-24T12:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465218+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 68.13,
+      "calibrated_current": 63.96907678583174,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_1rP181",
+        "away_team_id": "t_2AiWxB"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 91,
+      "history_samples": {
+        "home_team_matches": 12,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        1.5473122622058795,
+        1.7494576430868403
+      ],
+      "lambda_recent": [
+        1.624690997409421,
+        1.6133219970129296
+      ],
+      "league_rate": 63.73626373626374,
+      "smoothed_poisson": 65.03,
+      "recent_poisson": 64.3,
+      "dc_recent": 64.63
+    },
+    "[\"m_0T9bIL\",\"BTTS\"]": {
+      "match_id": "m_0T9bIL",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Al Ittihad Alexandria",
+      "away_team": "ZED FC",
+      "kickoff_datetime_utc": "2026-12-24T15:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465304+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 37.97,
+      "calibrated_current": 57.01663158062059,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_4Ir0oi",
+        "away_team_id": "t_2mSe65"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        0.9982396694214876,
+        1.091719008264463
+      ],
+      "lambda_recent": [
+        1.0577580142257037,
+        1.168157640959397
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 41.95,
+      "recent_poisson": 44.98,
+      "dc_recent": 45.41
+    },
+    "[\"m_41OFPd\",\"BTTS\"]": {
+      "match_id": "m_41OFPd",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Ceramica Cleopatra",
+      "away_team": "Al Ahly SC",
+      "kickoff_datetime_utc": "2026-12-24T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465400+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 20.61,
+      "calibrated_current": 52.86554633142694,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_06Sz7f",
+        "away_team_id": "t_4MYXjE"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 6,
+        "away_venue_matches": 5
+      },
+      "lambda_regular": [
+        0.9031877213695395,
+        0.9502644628099176
+      ],
+      "lambda_recent": [
+        0.9586760559173245,
+        0.981933230380526
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 36.48,
+      "recent_poisson": 38.56,
+      "dc_recent": 39.0
+    },
+    "[\"m_2lxSE2\",\"BTTS\"]": {
+      "match_id": "m_2lxSE2",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Premier League",
+      "home_team": "Suez Petrojet",
+      "away_team": "Modern Sport FC",
+      "kickoff_datetime_utc": "2026-12-24T18:00:00+00:00",
+      "observed_at": "2026-12-19T21:48:19.465445+00:00",
+      "scan_generated_at": "2026-12-19T21:48:19.465561+00:00",
+      "captured_at": "2026-12-19T21:48:39.935659+00:00",
+      "source_commit": "2a08af0d8eed7969be404eb7c293b617599945cb",
+      "current": 66.82,
+      "calibrated_current": 63.676745173628255,
+      "research_identity": {
+        "league_id": "l_46aZMC",
+        "season": "2026/2027",
+        "home_team_id": "t_4fTQXk",
+        "away_team_id": "t_2oYlqE"
+      },
+      "archive_commit": "60741c712ff8ae891a82d1ba90b4cb37cf61b70a",
+      "history_generated_at": "2026-12-19T02:50:38.182458+00:00",
+      "archive_cutoff_utc": "2026-12-18",
+      "archive_league_matches": 110,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 11,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.2857851239669422,
+        1.6067568264462808
+      ],
+      "lambda_recent": [
+        1.1367514468047055,
+        1.543349523587549
+      ],
+      "league_rate": 48.18181818181818,
+      "smoothed_poisson": 57.85,
+      "recent_poisson": 53.4,
+      "dc_recent": 53.79
+    }
+  }
 }

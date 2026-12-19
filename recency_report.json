@@ -1,14 +1,14 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-19T21:47:55.243532+00:00",
+  "updated_at": "2026-12-19T21:48:39.935659+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
   "rho_recent": -0.032,
   "capture": {
-    "new": 0,
+    "new": 110,
     "excluded": {
-      "missing_stable_identity": 115
+      "unmatched_or_ambiguous_league_archive": 5
     },
     "archive_exclusions": {
       "outside_domestic_whitelist": 609
@@ -21,10 +21,12 @@
     }
   },
   "market": "BTTS",
-  "captured": 0,
+  "captured": 110,
   "decided": 0,
-  "unresolved": 0,
-  "resolution": {},
+  "unresolved": 110,
+  "resolution": {
+    "awaiting_result": 110
+  },
   "models": {
     "current": {
       "evaluated": 0,
@@ -37,8 +39,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 5,
+      "selected_unresolved": 5
     },
     "league_rate": {
       "evaluated": 0,
@@ -65,8 +67,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 3,
+      "selected_unresolved": 3
     },
     "recent_poisson": {
       "evaluated": 0,
@@ -79,8 +81,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 3,
+      "selected_unresolved": 3
     },
     "dc_recent": {
       "evaluated": 0,
@@ -93,8 +95,8 @@
       "brier": null,
       "log_loss": null,
       "calibration_bins": [],
-      "selected_total": 0,
-      "selected_unresolved": 0
+      "selected_total": 3,
+      "selected_unresolved": 3
     },
     "calibrated_current": {
       "evaluated": 0,
