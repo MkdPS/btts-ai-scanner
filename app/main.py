@@ -42,6 +42,7 @@ from .data_normalizer import normalize_match_bundle
 from .config import settings
 from .scan_service import run_global_scan, get_latest_scan, history_status
 from .recurrence_engine import build_global_recurrence, build_recurrence_fixtures
+from .directional_recurrence import build_directional_watchlist
 
 from .pitchapi import (
     extract_matches,
@@ -711,6 +712,11 @@ async def global_recurrence_fixtures(
             errors.append({"date": fixture_date, "error": str(exc)})
 
     result = build_recurrence_fixtures(fixtures, cache, market, window, metric)
+    # Separate directional watchlist. The historical 70/100 descriptive radar
+    # remains unchanged; no official selections or live results are mixed.
+    result["directional_watchlist"] = build_directional_watchlist(
+        fixtures, cache, window, datetime.now(timezone.utc), market
+    )
     result["date_from_utc"] = now.date().isoformat()
     result["date_to_utc"] = (now.date() + timedelta(days=6)).isoformat()
     result["source"] = "PitchAPI + historical event cache"

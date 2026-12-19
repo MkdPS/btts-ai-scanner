@@ -459,7 +459,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
   <button class="tab active" data-filter="ALL">Toutes</button>
   <button class="tab" data-filter="BTTS">BTTS</button>
   <button class="tab" data-filter="First Half Goal">But 1ère mi-temps</button>
-  <button class="tab" data-filter="Late Goal">Late Goal</button>
+  <button class="tab" data-filter="Late Goal">Late Goal live (ancienne méthode)</button>
   <button class="tab" data-filter="Late Goal Timing">Timing live</button>
  </div>
  <span class="count" aria-live="polite">Actualisation automatique · 60 s</span>
@@ -471,7 +471,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
 </section>
 <div class="navcaption"><span>ESPACE DE TRAVAIL</span><span>Choisis une vue pour explorer les analyses</span></div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Récurrences mondiales</button><button data-view="teamgoal">But équipe +0,5 · Test</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Concordances pré-match</button><button data-view="teamgoal">But équipe +0,5 · Test</button>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -509,7 +509,10 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
   <select id="recurrenceMetric" aria-label="Indicateur"><option value="scored_rate">L'équipe marque</option><option value="conceded_rate">L'équipe encaisse</option><option value="involvement_rate">Au moins un but dans le match</option></select>
   <select id="recurrenceWindow" aria-label="Fenêtre"><option value="10">10 derniers matchs</option><option value="20">20 derniers matchs</option></select>
  </div>
- <div class="sectionhead" style="margin-top:22px"><h3>🔎 Prochains matchs à surveiller</h3><span class="count" id="recurrenceFixtureCount">En attente</span></div>
+ <div class="sectionhead" style="margin-top:22px"><h3>Concordances directionnelles avant match · ≥ 75 % + ≥ 75 %</h3><span class="count" id="directionalCount">Chargement…</span></div>
+ <p class="perfnote">L’équipe ciblée a marqué et son adversaire a encaissé dans la période choisie, chacun dans au moins 75 % de ses 10 ou 20 derniers matchs de championnat intégralement vérifiés. Domicile/extérieur : confirmation séparée si au moins 5 matchs par équipe à leur lieu respectif. Surveillance expérimentale, sans probabilité prédictive ni sélection officielle.</p>
+ <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match · championnat</th><th>Équipe ciblée</th><th>Marque</th><th>Adversaire encaisse</th><th>Confirmation lieu</th></tr></thead><tbody id="directionalRows"><tr><td colspan="6">Chargement des concordances…</td></tr></tbody></table></div>
+ <div class="sectionhead" style="margin-top:22px"><h3>🔎 Radar descriptif général</h3><span class="count" id="recurrenceFixtureCount">En attente</span></div>
  <p class="perfnote">Confrontation des tendances récentes des deux équipes, avec priorité aux matchs joués dans leur configuration domicile/extérieur habituelle. Seuls les indices de concordance ≥ 70/100 sont affichés. Cet indice reste descriptif : ce n'est ni une probabilité ni une sélection de pari.</p>
  <div class="historyscroll"><table class="historytable"><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Championnat</th><th>Concordance</th><th>Signal dominant</th><th>Échantillons</th></tr></thead><tbody id="recurrenceFixtureRows"><tr><td colspan="6">Chargement des prochains matchs…</td></tr></tbody></table></div>
  <div class="sectionhead" style="margin-top:24px"><h3>Classement des équipes récurrentes</h3><span class="count">Taux historiques</span></div>
@@ -900,7 +903,7 @@ function setView(view){
  document.querySelectorAll(".performance").forEach(el=>el.classList.toggle("view-hidden",view!=="performance"));
  document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
  if(view==="history")renderHistory();
- if(view==="recurrence"){if(recurrenceData)renderRecurrence();else loadRecurrence();}
+ if(view==="recurrence"){if(recurrenceData){renderRecurrence();loadRecurrenceFixtures();}else loadRecurrence();}
 }
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
 ["recurrenceMarket","recurrenceMetric","recurrenceWindow"].forEach(id=>$(id).addEventListener("change",()=>{if(recurrenceData){renderRecurrence();loadRecurrenceFixtures();}}));
@@ -970,7 +973,10 @@ function renderRecurrence(){
  });
  $("recurrenceNote").textContent="Seuil appliqué : ≥ "+threshold+"/100. "+(window==="10"?"Récurrence récente sur 10 matchs valides ; la dernière colonne indique si le taux est aussi confirmé sur 20 matchs valides.":"Récurrence confirmée sur 20 matchs valides.")+" Indicateur : l'équipe "+metricLabels[metric]+". Minimum de couverture : "+safelyMin(window)+" matchs vérifiés. Championnats uniquement ; coupes et compétitions internationales exclues ("+(recurrenceData.excluded_cup_or_international_competitions??0)+"). Cache : "+(recurrenceData.generated_at?new Date(recurrenceData.generated_at).toLocaleString("fr-FR"):"date inconnue")+". Classement descriptif indépendant des scores des scanners.";
 }
+let recurrenceRequest=0;
 async function loadRecurrenceFixtures(){
+ const request=++recurrenceRequest;
+ $("directionalRows").textContent="";$("directionalCount").textContent="Actualisation…";
  const body=$("recurrenceFixtureRows");
  $("recurrenceFixtureCount").textContent="Actualisation…";
  body.textContent="";
@@ -979,12 +985,40 @@ async function loadRecurrenceFixtures(){
   const params=new URLSearchParams({market,window,metric});
   const response=await fetch("/api/recurrence/fixtures?"+params.toString(),{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
-  recurrenceFixturesData=await response.json();
+  const fresh=await response.json();
+  if(request!==recurrenceRequest)return;
+  recurrenceFixturesData=fresh;
   renderRecurrenceFixtures();
+  renderDirectionalWatchlist(fresh.directional_watchlist);
  }catch(error){
+  if(request!==recurrenceRequest)return;
+  renderDirectionalWatchlist(null);
   const row=node("tr"),cell=node("td","","Radar des prochains matchs temporairement indisponible : "+String(error.message||error));cell.colSpan=6;row.appendChild(cell);body.appendChild(row);
   $("recurrenceFixtureCount").textContent="Indisponible";
  }
+}
+function renderDirectionalWatchlist(data){
+ const body=$("directionalRows");body.textContent="";
+ const empty=message=>{const tr=node("tr"),td=node("td","",message);td.colSpan=6;tr.appendChild(td);body.appendChild(tr);};
+ if(!data||data.status!=="ok"){
+  $("directionalCount").textContent="Indisponible";
+  empty("Cache historique absent, trop ancien ou calendrier indisponible. Aucun signal n’est calculé.");return;
+ }
+ const rows=data.candidates||[];
+ $("directionalCount").textContent=data.matches_count+" matchs · "+rows.length+" signaux directionnels · "+data.eligible_fixtures+" matchs documentés";
+ if(!rows.length){empty("Aucune double récurrence ≥ 75 % sur la fenêtre et la période choisies. Le seuil reste inchangé.");return;}
+ const pct=v=>v==null?"—":Number(v).toFixed(1)+" %";
+ rows.forEach(item=>{
+  const tr=node("tr");
+  const t=item.team.all,o=item.opponent.all,tv=item.team.venue,ov=item.opponent.venue;
+  const venue=item.team_venue_scored_rate==null||item.opponent_venue_conceded_rate==null?
+   "Échantillon insuffisant ("+tv.matches+"/"+ov.matches+")":
+   pct(item.team_venue_scored_rate)+" ("+tv.scored+"/"+tv.matches+") · "+pct(item.opponent_venue_conceded_rate)+" ("+ov.conceded+"/"+ov.matches+")"+(item.rules.venue_concordance?" · Confirmée":" · Non confirmée");
+  const kickoff=new Date(item.kickoff_datetime_utc).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"});
+  [kickoff,(item.home_team||"—")+" – "+(item.away_team||"—")+" · "+(item.league||"—"),item.team_name||"—",
+   pct(item.team_scored_rate)+" ("+t.scored+"/"+t.matches+")",pct(item.opponent_conceded_rate)+" ("+o.conceded+"/"+o.matches+")",venue].forEach(value=>tr.appendChild(node("td","",value)));
+  body.appendChild(tr);
+ });
 }
 function renderRecurrenceFixtures(){
  const body=$("recurrenceFixtureRows");body.textContent="";
@@ -1148,11 +1182,11 @@ function renderInsights(){
  ];
  root.appendChild(insightCard("2 · But en première mi-temps","Échantillon à construire",fhBody,fhN<30?"warn":"info"));
  const lateBody=[
-  "Le Late Goal est une stratégie <strong>live à partir de la 75e minute</strong> ; le backtest pré-match ne serait pas une évaluation équivalente.",
+  "La nouvelle recherche Late Goal est une concordance <strong>pré-match</strong> : équipe qui marque et adversaire qui encaisse à partir de la 75e minute. Le journal historique live reste distinct.",
   "<strong>"+(late.status||"Non évalué")+"</strong> : "+(late.reason||"Les instantanés live horodatés doivent être disponibles pour valider la stratégie."),
-  "Action : enregistrer à chaque observation la minute, le score, les indicateurs disponibles, le score IA, la décision ≥75 ou non, puis le résultat final. Sans ces snapshots, aucune conclusion de performance ne doit être publiée."
+  "Consulter « Concordances pré-match » : double récurrence ≥ 75 %, sur 10 ou 20 matchs vérifiés. Le résultat historique de la méthode live ne valide pas cette nouvelle approche."
  ];
- root.appendChild(insightCard("3 · Late Goal — mesure en direct","Pas de conclusion prématurée",lateBody,"warn"));
+ root.appendChild(insightCard("3 · Late Goal — surveillance pré-match","Pas de conclusion prématurée",lateBody,"warn"));
  const skipped=Object.entries(backtestData.skipped_reasons||{}).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,4);
  const skipCard=node("article","insightcard");skipCard.appendChild(node("h4","","4 · Qualité et couverture des données"));
  skipCard.appendChild(node("span","insightstatus info","Pourquoi des matchs sont écartés ?"));
@@ -1179,7 +1213,7 @@ function renderInsights(){
  const policy=insightCard("5 · Décision d'amélioration","Aucun changement automatique",[
   "Priorité BTTS : mesurer et corriger la calibration des scores, pas augmenter artificiellement les notes.",
   "Priorité première mi-temps : accumuler un échantillon prospectif plus large et analyser les facteurs associés aux buts avant la pause.",
-  "Priorité Late Goal : construire un historique de snapshots live avant tout backtest.",
+  "Priorité Late Goal : tester les concordances directionnelles avant match et distinguer le but de l’équipe ciblée de tout but dans le match.",
   "Sensibilité des coefficients : "+(weightNotes.join(" · ")||"non disponible")+". <strong>Aucun coefficient n'est modifié</strong> tant qu'un test indépendant ne démontre pas une amélioration."
  ],"");
  root.appendChild(policy);

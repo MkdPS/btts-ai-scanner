@@ -16,6 +16,7 @@ from .late_goal_timing_engine import TeamStats as TimingTeamStats, calculate_lat
 from .historical_stats import btts_inputs, btts_sample_size_ok, first_half_inputs, late_goal_inputs
 from .pitchapi import extract_matches, get_pitchapi_date, get_pitchapi_match_live
 from .recurrence_engine import _is_league_competition
+from .directional_recurrence import build_directional_watchlist
 from .model_versions import MODEL_VERSIONS
 from .prospective_audit import timestamp
 
@@ -27,7 +28,8 @@ SCAN_NOTE = (
     "BTTS est une estimation en pourcentage. First Half Goal est une note sur 100 "
     "calculée avant match uniquement lorsque l'historique saisonnier des événements "
     "est complet. Late Goal est une note sur 100 strictement en direct à partir de "
-    "la 75e minute; il n'est jamais évalué avant match. Late Goal Timing est un "
+    "la 75e minute; ce moteur historique n'est jamais évalué avant match. "
+    "Les nouvelles concordances directionnelles (1ère MT et 75+) sont pré-match, distinctes des sélections officielles. Late Goal Timing est un "
     "modèle expérimental en direct qui exige le temps additionnel officiel après "
     "90 minutes. Les scans sont espacés de 30 minutes: les fenêtres live courtes "
     "peuvent donc être manquées et le scanner ne constitue pas une surveillance "
@@ -748,6 +750,11 @@ async def run_global_scan() -> dict:
         "selections_count": len(selections),
         "below_threshold_count": len(below_threshold),
         "scanner_summary": scanner_summary,
+        "directional_watchlists": {
+            market: {str(window): build_directional_watchlist(matches, cache, window, completed_at, market)
+                     for window in (10, 20)}
+            for market in ("first_half", "late_goal")
+        },
         "selections": selections,
         "below_threshold": below_threshold,
         "all_matches": results,
