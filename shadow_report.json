@@ -1,20 +1,23 @@
 {
   "protocol": "calibration-shadow-v1",
-  "updated_at": "2026-12-19T21:36:10.351677+00:00",
+  "updated_at": "2026-12-19T21:37:50.424732+00:00",
   "threshold": 75,
   "training_cutoff": "2026-10-31",
   "historical_report_commit": "fd70466623e3e83c4a7dd829ae3cc23687598254",
   "capture": {
-    "new": 0,
-    "excluded": {},
-    "status": "awaiting_first_run"
+    "new": 223,
+    "excluded": {
+      "already_settled_or_kickoff_conflict": 2
+    }
   },
   "markets": {
     "BTTS": {
-      "captured": 0,
+      "captured": 115,
       "decided": 0,
-      "unresolved": 0,
-      "resolution": {},
+      "unresolved": 115,
+      "resolution": {
+        "awaiting_result": 115
+      },
       "models": {
         "current": {
           "evaluated": 0,
@@ -27,8 +30,8 @@
           "brier": null,
           "log_loss": null,
           "calibration_bins": [],
-          "selected_total": 0,
-          "selected_unresolved": 0
+          "selected_total": 5,
+          "selected_unresolved": 5
         },
         "calibrated_current": {
           "evaluated": 0,
@@ -47,10 +50,12 @@
       }
     },
     "First Half Goal": {
-      "captured": 0,
+      "captured": 108,
       "decided": 0,
-      "unresolved": 0,
-      "resolution": {},
+      "unresolved": 108,
+      "resolution": {
+        "awaiting_result": 108
+      },
       "models": {
         "current": {
           "evaluated": 0,
@@ -77,8 +82,8 @@
           "brier": null,
           "log_loss": null,
           "calibration_bins": [],
-          "selected_total": 0,
-          "selected_unresolved": 0
+          "selected_total": 33,
+          "selected_unresolved": 33
         }
       }
     }
