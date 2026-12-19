@@ -100,6 +100,27 @@ def experimental_ldem():
 def experimental_team_goal():
     return load_team_goal_report()
 
+@app.get("/research/team-goal-a", response_class=HTMLResponse)
+async def team_goal_a_dashboard():
+    """Independent version A; no production scanner or odds writes."""
+    return HTMLResponse(
+        Path(__file__).with_name("team_goal_a.html").read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/experimental/team-goal-a")
+def experimental_team_goal_a():
+    path = Path(__file__).resolve().parents[1] / "experiments" / "team_goal_a" / "report.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("version") != "team-goal-A-1" or report.get("mode") != "experimental" or report.get("production_selections") != 0:
+            raise ValueError("invalid version A report")
+        return report
+    except (OSError, ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=503, detail="Rapport version A indisponible")
+
+
 
 @app.get("/api/status")
 async def api_status():

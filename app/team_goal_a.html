@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version A — Laboratoire | Football AI Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1420;--card:#151e2c;--line:#253246;--txt:#e8eef5;--muted:#a9b6c8;--accent:#65d5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;padding:24px;margin:auto}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:18px 0 8px}h2{font-size:1.18rem;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{padding:14px;background:var(--bg);border-radius:10px}.num{font-size:1.8rem;font-weight:650;display:block;font-variant-numeric:tabular-nums}.tag{display:inline-block;font-size:.82rem;padding:4px 10px;border:1px solid #6b5c35;color:#f8d78b;border-radius:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}ul{padding-left:22px;margin:0}li{margin:6px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}p{margin:8px 0}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+</style>
+</head>
+<body><main>
+<a href="/research">← Laboratoire</a>
+<h1>+0,5 but TOP — version A</h1>
+<p class="muted">Recherche indépendante. Aucun signal ajouté aux sélections principales.</p>
+<div class="panel">
+  <span class="tag" id="status" role="status">Chargement…</span>
+  <h2 style="margin-top:12px">Validation stricte</h2>
+  <div class="grid" id="strict"></div>
+  <p class="muted">Qualification structurelle et enjeu pré-match à documenter. Une absence de données n'est ni un échec ni une réussite.</p>
+</div>
+<div class="panel">
+  <h2>Couverture de l'audit historique</h2>
+  <div class="grid" id="coverage"></div>
+  <p class="muted">Cinq saisons antérieures à chaque saison testée. Les sources insuffisantes sont exclues.</p>
+  <details><summary>Fenêtres contrôlées</summary><div class="scroll"><table><thead><tr><th>Championnat</th><th>Saison</th><th>Statut</th><th>Matchs</th></tr></thead><tbody id="windows"></tbody></table></div></details>
+</div>
+<div class="panel">
+  <h2>Pré-audit — dossiers à vérifier</h2>
+  <div class="grid" id="proxy"></div>
+  <p class="muted">Le pré-audit utilise des rangs et des écarts de points approximatifs, pas les qualifications et enjeux officiels. Ces dossiers ne sont pas des sélections validées ; leur taux de réussite n'est pas présenté comme celui de la méthode A.</p>
+  <div class="scroll"><table><thead><tr><th>Configuration</th><th>Dossiers proxy</th><th>Dossiers stricts</th></tr></thead><tbody id="groups"></tbody></table></div>
+</div>
+<div class="panel">
+  <h2>Règles de la version A</h2>
+  <ul><li>Statut structurel sur cinq saisons, confirmé au moins quatre fois.</li><li>TOP 1, 2 et 3 à domicile ; TOP 1 et 2 à l'extérieur.</li><li>Nul ou défaite au match de championnat précédent, au lieu opposé.</li><li>Adversaire structurellement inférieur, même s'il surperforme la saison actuelle.</li><li>Enjeu obligatoire : titre, Europe ou maintien (y compris un TOP en difficulté).</li><li>But de l'équipe ciblée à mesurer ; première mi-temps suivie sans filtre additionnel.</li></ul>
+</div>
+<div class="panel">
+  <h2>Cas illustratif — Séville / Osasuna</h2>
+  <p>28 janvier 2024 : Séville, 17e et menacé de relégation, reçoit Osasuna après une défaite à Gérone. Le club marque à la 24e minute. Ce cas découvert a posteriori n'est pas une validation en aveugle.</p>
+  <p><a href="https://sevillafc.es/actualidad/noticias/previa-sevilla-osasuna-laliga-2324" target="_blank" rel="noopener noreferrer">Avant-match officiel</a> · <a href="https://www.laliga.com/partido/temporada-2023-2024-laliga-easports-sevilla-fc-ca-osasuna-22" target="_blank" rel="noopener noreferrer">Résultat officiel</a></p>
+</div>
+<p class="muted"><a href="/api/experimental/team-goal-a">Rapport technique détaillé (JSON)</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const leagues={"en.1":"Angleterre","de.1":"Allemagne","es.1":"Espagne","it.1":"Italie","fr.1":"France"};
+const fmt=new Intl.NumberFormat("fr-FR");
+function cell(row,value){const td=document.createElement("td");td.textContent=value;row.appendChild(td)}
+function metric(parent,label,value){const box=document.createElement("div");box.className="stat";const v=document.createElement("span");v.className="num";v.textContent=value===null||value===undefined?"—":value;const l=document.createElement("span");l.className="muted";l.textContent=label;box.append(v,l);$(parent).appendChild(box)}
+async function load(){
+ try{
+  const result=await fetch("/api/experimental/team-goal-a",{cache:"no-store"});
+  if(!result.ok)throw Error("HTTP "+result.status);
+  const d=await result.json(), s=d.strict.cohort,p=d.proxy_audit.cohort;
+  if(d.version!=="team-goal-A-1"||d.mode!=="experimental"||d.production_selections!==0)throw Error("rapport incompatible");
+  $("status").textContent=s.n===0?"Non validé — preuve officielle manquante":"Historique documenté — non prospectif";
+  metric("strict","Dossiers stricts",fmt.format(s.n));metric("strict","Taux historique",s.rate_pct===null?"Non mesuré":fmt.format(s.rate_pct)+" %");metric("strict","Sélections de production","0");
+  const valid=d.evaluation_windows.filter(x=>x.status==="audited");
+  metric("coverage","Fenêtres exploitées",fmt.format(valid.length));metric("coverage","Matchs examinés",fmt.format(valid.reduce((a,x)=>a+x.matches,0)));metric("coverage","Fenêtres écartées",fmt.format(d.evaluation_windows.length-valid.length));
+  metric("proxy","Dossiers proxy après nul/défaite",fmt.format(p.n));metric("proxy","Contrôles après victoire",fmt.format(d.proxy_audit.controls_previous_win.n));metric("proxy","Minutes de but disponibles","Non");
+  for(const w of d.evaluation_windows){const r=document.createElement("tr");cell(r,leagues[w.league]||w.league);cell(r,w.season+"/"+String(w.season+1).slice(-2));cell(r,w.status==="audited"?"Auditée":"Historique incomplet");cell(r,w.matches??"—");$("windows").appendChild(r)}
+  for(const [g,v] of Object.entries(d.proxy_audit.groups)){const r=document.createElement("tr");cell(r,g.replace("TOP","TOP ").replace("_home"," · domicile").replace("_away"," · extérieur"));cell(r,v.n);cell(r,d.strict.groups[g].n);$("groups").appendChild(r)}
+ }catch(e){$("status").textContent="Rapport indisponible — aucune donnée estimée."}
+}
+load();
+</script>
+</body></html>
