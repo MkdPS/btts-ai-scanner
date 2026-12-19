@@ -1,0 +1,54 @@
+name: Independent model calibration shadow
+on:
+  workflow_run:
+    workflows: ["Global football scanner"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/model-validation-shadow.yml"
+      - "experiments/model_validation/shadow.py"
+permissions:
+  contents: write
+concurrency:
+  group: independent-model-validation-shadow
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: model-validation-results
+          path: .model-validation-results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read immutable scanner result revision and capture research observations
+        run: |
+          git fetch --depth 1 origin scanner-results
+          SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
+          git show "${SOURCE_COMMIT}:latest_scan.json" > /tmp/shadow-scan.json
+          git show "${SOURCE_COMMIT}:performance.json" > /tmp/shadow-performance.json
+          PYTHONPATH=. python experiments/model_validation/shadow.py \
+            --scan /tmp/shadow-scan.json --ledger /tmp/shadow-performance.json \
+            --state .model-validation-results/shadow_state.json \
+            --report .model-validation-results/shadow_report.json \
+            --source-commit "$SOURCE_COMMIT"
+      - name: Publish only independent research state and report
+        working-directory: .model-validation-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shadow_state.json shadow_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update independent calibration shadow"
+            git push origin HEAD:refs/heads/model-validation-results
+          fi
