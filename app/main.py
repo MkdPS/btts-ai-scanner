@@ -75,9 +75,18 @@ app = FastAPI(
 @app.get("/", response_class=HTMLResponse)
 async def root():
     """Serve the user-facing dashboard."""
-    dashboard_path = Path(__file__).with_name("dashboard.html")
+    dashboard_path = Path(__file__).with_name("simple_dashboard.html")
     return HTMLResponse(
         dashboard_path.read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/research", response_class=HTMLResponse)
+async def research_dashboard():
+    """Retain the detailed research workspace outside the simplified home."""
+    return HTMLResponse(
+        Path(__file__).with_name("dashboard.html").read_text(encoding="utf-8"),
         headers={"Cache-Control": "no-store"},
     )
 
