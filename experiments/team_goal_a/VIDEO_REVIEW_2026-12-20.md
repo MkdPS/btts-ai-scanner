@@ -1,6 +1,6 @@
-# Revue documentaire des 15 vidéos publiques — 20 décembre 2026
+# Revue documentaire des 17 vidéos publiques — 20 décembre 2026
 
-**Statut :** recherche et spécification, pas un nouveau modèle validé. 15 transcriptions horodatées YouTube en français (2 702 segments, environ 340 minutes) accessibles. Analyse par extraction ciblée et lecture des passages pertinents, pas d'écoute directe ni d'audit des résultats commerciaux. Les titres annonçant des gains ou une certitude ne sont pas des preuves statistiques. Les exemples des vidéos ne sont pas un échantillon de validation indépendant.
+**Statut :** recherche et spécification, pas un nouveau modèle validé. Corpus initial : 15 transcriptions horodatées YouTube en français (2 702 segments, environ 340 minutes) accessibles. Analyse par extraction ciblée et lecture des passages pertinents, pas d'écoute directe ni d'audit des résultats commerciaux. Les titres annonçant des gains ou une certitude ne sont pas des preuves statistiques. Les exemples des vidéos ne sont pas un échantillon de validation indépendant.
 
 ## Décisions utilisateur déjà confirmées
 
@@ -70,3 +70,40 @@ Mesurer séparément attaque A vs fragilité B, attaque B vs fragilité A. LDEM 
 | https://www.youtube.com/watch?v=dvsy0G6Rqeg | 2:11–4:47 Tammeka/Harju, contexte des buts; 7:37–10:59 potentiel de but même pour équipe en difficulté. |
 
 Les transcriptions automatiques déforment parfois les noms et termes; les exemples doivent être vérifiés indépendamment avant toute utilisation comme données de match. Aucun gain affiché dans les vidéos n'a été vérifié. Aucun changement de code, registre ou données n'est effectué par cette note.
+
+
+## Complément — deux vidéos supplémentaires (20 décembre 2026)
+
+**Corpus total : 17 vidéos publiques**, environ 379 minutes. Deux transcriptions automatiques intégralement lues en complément des extractions précédentes (304 segments supplémentaires); pas d'écoute directe. Les exemples ci-dessous reflètent le récit du formateur, non une vérification indépendante des feuilles de match.
+
+### Vidéo 16 — [Analyse en début de saison, avec peu de statistiques](https://www.youtube.com/watch?v=mk6QtSvoqQE)
+
+- **1:22–3:28, Alavés–Atlético Madrid :** disparité structurelle et retard sur l'objectif habituel, même après seulement deux journées. Enjeu apprécié relativement au projet du club, à ses concurrents et à la menace de perdre des places, et non au seul rang actuel.
+- **3:37–6:51 :** Alavés a concédé à domicile contre Levante, jugé moins fort que l'Atlético. L'Atlético avait marqué lors de ses deux premiers matchs malgré un nul et une défaite. Le choix du marché but d'équipe est distinct de la victoire. Il s'agit de preuves contextuelles, pas d'une récurrence statistiquement établie sur deux observations.
+- **9:52–10:39 :** le formateur rapporte un 1–1 avec ouverture du score de l'Atlético à la 7e minute, sans pari effectivement pris, faute de cote atteinte. Distinguer une prévision d'événement réussie d'un pari réellement exécuté (le second n'a pas eu lieu dans cet exemple).
+- **Protocole proposé :** ajouter une branche expérimentale « début de saison », avec antécédents de championnat des saisons précédentes, historique de niveau connu avant le match, continuité/ changements d'effectif si sources fiables, effectifs d'échantillons séparés et estimation prudente (rétrécissement vers taux de ligue / équipe documenté). Ne pas transformer une observation unique en preuve de fragilité récurrente. Comparer les journées 1–5 et les suivantes hors échantillon, conserver A stricte, refuser les dossiers insuffisants. Les bornes 1–5 et le rétrécissement sont des hypothèses techniques, non des seuils donnés par le formateur.
+
+### Vidéo 17 — [Analyse BTTS, Villarreal–Gérone](https://www.youtube.com/watch?v=at9y-CbFO20)
+
+**Élément nouveau confirmé :** cette vidéo traite expressément des deux équipes qui marquent. Elle complète la revue initiale, où le transfert des signaux au BTTS n'était qu'une hypothèse.
+
+- **1:11–3:20 :** vérifier séparément les résultats et buts pour chaque équipe; le favori est mal en point mais son adversaire, en réussite offensive, concède aussi face à des équipes moins fortes.
+- **3:29–5:38 :** statut habituel et situation actuelle distincts. Le favori historique Villarreal est en retard sur son objectif européen et proche de la zone rouge; Gérone affiche une forme supérieure. Le formateur interprète une pression asymétrique et des espaces possibles. Cette interprétation est une hypothèse contextuelle, aucun état psychologique ni espace tactique ne doit être inféré comme fait à partir du classement seul.
+- **5:45–10:34 :** contre-performance à l'extérieur puis retour du favori à domicile; buts concédés face à diverses équipes, dont des adversaires eux-mêmes peu performants; ouverture du score adverse, réaction, puis parfois but décisif encaissé; timing tardif de certains buts du favori. Ne pas traiter des buts tardifs comme preuve causale d'une faiblesse.
+- **11:10–13:46 :** capacité de l'outsider à marquer face à des équipes comparables/supérieures, réagir après avoir été mené et reprendre l'avantage. Le formateur accorde moins de poids aux buts sur penalty lorsqu'il apprécie la capacité à marquer dans le jeu; calculer buts officiels et buts hors penalty séparément, sans enlever les penalties au résultat du marché. Les CSC doivent aussi être distingués des buts offensifs produits. 
+- **13:46–16:06 :** Gérone concède également, y compris en menant largement; Villarreal possède un enjeu et concède; la sélection BTTS exige quatre confirmations (attaque du favori, défense friable de l'outsider, attaque de l'outsider, défense friable du favori) plus disparité/enjeu. Le cas illustre un favori structurel à domicile et une contre-performance extérieure, et non une preuve que le cadre LDEM strict déjà retenu (favori TOP1/2 extérieur) doit être changé.
+- **17:07–18:24 :** résultat positif rapporté; le formateur sépare qualité de l'analyse et décision de mise selon la cote. Un exemple choisi ne prouve ni l'efficacité globale ni la rentabilité. Ne pas importer son seuil de cote dans le scanner sans validation.
+
+### Traduction en variables vérifiables — version expérimentale uniquement
+
+| Signal | +0,5 équipe | BTTS/LDEM |
+|---|---|---|
+| Niveau de long terme et statut actuel | Disparité documentée sur 4/5 saisons; conserver TOP1–4 domicile, TOP1/2 extérieur | Mesurer structure vs forme actuelle des deux équipes; garder LDEM existante |
+| Attaque face à opposition comparable | Référence et fréquence de buts, fenêtre préfixée | Références A et B indépendantes, à domicile/extérieur |
+| Faiblesses défensives | Concessions répétées de l'adversaire et qualité offensive de ses précédents adversaires connue avant leurs rencontres | Deux fragilités indépendantes; forme offensive des précédents adversaires, pas seulement statut |
+| Réaction et scénario | But après avoir été mené, ouverture, reprise d'avantage | Les quatre directions restent nécessaires; mesurer réactions et conservation du score pour chaque club |
+| Type de but | Fréquences de buts officiels et hors penalty/CSC séparées si vérifiables | Idem, sans modifier la règle de règlement BTTS |
+| Enjeu / classement | Enjeu daté, retard sur projet ou statut, places accessibles et menaces | Pression sur le favori et état de l'outsider, hypothèses testées séparément |
+| Début de saison | Cohorte à faible effectif, données antérieures datées; prudence accrue | Même restriction et couverture, pas de dérogation automatique |
+
+Ajouter un test prospectif BTTS **concordance à quatre branches** confronté au modèle actuel et au LDEM initial; ne pas relâcher les règles LDEM par analogie avec une seule vidéo. Tester une variante distincte avec favori à domicile si le protocole est préenregistré. Comparer taux constaté, nombre de sélections, couverture, calibration (s'il existe une probabilité), incertitude et résultats par ligue, lieu, niveau et mois de saison. Pour +0,5, séparer marqueur ≥1 au match entier et en première période, sans conditionner au résultat final. Distinguer sélection pré-match de mise effectivement possible : ne jamais compter un pari non exécuté comme gain réel. Aucune modification du moteur, des seuils, du registre de sélections ou des historiques archiviés dans cette mise à jour documentaire.
