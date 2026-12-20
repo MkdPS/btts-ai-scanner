@@ -91,6 +91,23 @@ async def research_dashboard():
     )
 
 
+@app.get("/research/ldem", response_class=HTMLResponse)
+async def academy_ldem_dashboard():
+    return HTMLResponse(
+        Path(__file__).with_name("academy_ldem.html").read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/experimental/academy")
+def academy_research():
+    from .academy_report import load_report
+    try:
+        return load_report()
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        raise HTTPException(status_code=503, detail="Audit Academy v2 indisponible")
+
+
 @app.get("/api/experimental/ldem")
 def experimental_ldem():
     return load_ldem_report()

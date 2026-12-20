@@ -14,7 +14,7 @@ class SimpleDashboardTests(unittest.TestCase):
         self.assertIn('data-view="history"',HTML)
         self.assertEqual(HTML.count('data-view="'),2)
         self.assertEqual(HTML.count('href="/research/team-goal-a"'),1)
-        self.assertIn('href="/research#ldemView"', HTML)
+        self.assertIn('href="/research/ldem"', HTML)
         self.assertIn('location.hash==="#historique"',HTML)
         self.assertIn('with_name("simple_dashboard.html")',MAIN)
         self.assertIn('@app.get("/research"',MAIN)

@@ -10,9 +10,19 @@ nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:
 </style>
 </head>
 <body><main>
-<nav aria-label="Navigation"><a href="/">Sélections</a><a href="/#historique">Historique</a><a href="/research/team-goal-a" aria-current="page">+0,5 TOP <small>Test</small></a></nav>
+<nav aria-label="Navigation"><a href="/">Sélections</a><a href="/#historique">Historique</a><a href="/research/team-goal-a" aria-current="page">+0,5 TOP <small>Test</small></a><a href="/research/ldem">LDEM <small>Test</small></a></nav>
 <h1>+0,5 but TOP — version A</h1>
 <p class="muted">Recherche indépendante. Aucun signal ajouté aux sélections principales.</p>
+<div class="panel"><h2>Protocole Academy v2</h2>
+<p>Règles documentées : statut sur 4 saisons parmi 5, TOP1–4 à domicile, TOP1–2 à l’extérieur, contre-performance au lieu opposé, disparité, enjeu et faiblesse défensive documentés. TOP4 désigne le maintien récurrent, pas tous les clubs non européens.</p>
+<p class="muted" id="academyTop">Chargement du nouvel audit descriptif…</p>
+<p><a href="/research/ldem#topAudit">Voir l’audit des deux méthodes</a></p></div>
+<script>
+fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{
+ const c=r.team_goal.proxy;
+ document.getElementById('academyTop').textContent= c.n+' dossiers proxy : '+c.won+' réussites / '+c.lost+' échec(s). '+(c.rate_pct??'—')+' % descriptifs, non validés. '+r.team_goal.strict.n+' dossiers stricts dans cet audit.';
+}).catch(()=>{document.getElementById('academyTop').textContent='Audit v2 temporairement indisponible.'});
+</script>
 <div class="panel">
   <h2>Sélections expérimentales pré-match</h2>
   <div class="grid" id="prospectiveMetrics"></div>

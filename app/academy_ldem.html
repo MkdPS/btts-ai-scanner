@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LDEM | Football AI Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1420;--card:#151e2c;--line:#253246;--txt:#e8eef5;--muted:#a9b6c8;--accent:#65d5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;padding:24px;margin:auto}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#101721}nav a{flex:1;text-align:center;padding:11px 6px;border-radius:9px;font-weight:650;color:var(--muted);font-size:14px}nav a[aria-current=page]{background:#263b39;color:#b9fae6}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:18px 0 8px}h2{font-size:1.18rem;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{padding:14px;background:var(--bg);border-radius:10px}.num{font-size:1.75rem;font-weight:650;display:block;font-variant-numeric:tabular-nums}.tag{display:inline-block;font-size:.82rem;padding:4px 10px;border:1px solid #6b5c35;color:#f8d78b;border-radius:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}summary{cursor:pointer;color:var(--accent)}p{margin:8px 0}.pick{padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}@media(max-width:480px){main{padding:16px}nav a{font-size:12px}.panel{padding:14px}}
+</style></head>
+<body><main>
+<nav aria-label="Navigation"><a href="/">Sélections</a><a href="/#historique">Historique</a><a href="/research/team-goal-a">+0,5 TOP</a><a href="/research/ldem" aria-current="page">LDEM</a></nav>
+<h1>LDEM — méthode du formateur</h1>
+<span class="tag">Version corrigée · Recherche</span>
+<div class="panel"><h2>Sélections documentées</h2>
+<p id="selection" role="status">Chargement…</p>
+<p class="muted">Un dossier incomplet reste à vérifier. Aucun dossier partiel ne devient une sélection.</p>
+<details><summary>Dossiers à examiner (archive prospective partielle)</summary>
+<p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
+<div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
+<p class="muted">Résultats rétrospectifs partiels, pas le taux de réussite du LDEM complet. Les statuts TOP, enjeux et comportements doivent être prouvés.</p>
+<div class="scroll"><table><thead><tr><th>Critères</th><th>Matchs</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<details><summary>Résultats par saison</summary><div class="scroll"><table><thead><tr><th>Saison</th><th>Matchs</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="seasons"></tbody></table></div></details></div>
+<div class="panel"><h2>Critères obligatoires</h2>
+<ul><li>Favori TOP1/2 à l'extérieur après nul ou défaite à domicile.</li><li>Disparité et enjeu sportif documentés.</li><li>But encaissé dans chacun des deux derniers déplacements du favori; capacité à marquer.</li><li>Outsider : plus de victoires que de défaites, au moins 7 buts en 5 matchs, un but dans chacun des deux derniers matchs à domicile.</li><li>Comportement offensif et répartition des buts documentés.</li></ul>
+<p class="muted">Pas de seuil chiffré inventé pour le comportement. Les références face à des équipes comparables, la réaction après un but encaissé et la défense de l'outsider restent des pistes distinctes à évaluer.</p></div>
+<div class="panel" id="topAudit"><h2>+0,5 TOP — audit comparatif indépendant</h2><div class="grid" id="topMetrics"></div>
+<div class="scroll"><table><thead><tr><th>Contre-performances</th><th>Dossiers proxy</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="streaks"></tbody></table></div>
+<p class="muted">La comparaison des séries ne change pas la règle utilisateur (un nul ou une défaite au lieu opposé). TOP4 n'est pas couvert par le proxy historique.</p>
+<a href="/research/team-goal-a">Accéder aux sélections TOP expérimentales</a></div>
+<div class="panel"><details><summary>Couverture et limites</summary><p id="coverage" class="muted"></p><ul id="limits"></ul></details>
+<p><a href="/api/experimental/academy">Données de l'audit (JSON)</a> · <a href="/research#ldemView">Archive LDEM v1</a></p></div>
+</main><script>
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==null&&txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const by=id=>document.getElementById(id);
+const pct=x=>x===null?'—':Number(x).toLocaleString('fr-FR')+' %';
+const stat=(id,label,value)=>{const s=el('div',null,'stat');s.append(el('span',value,'num'),el('span',label,'muted'));by(id).append(s)};
+const tr=(id,label,m)=>{const t=el('tr');for(const v of [label,m.n,m.won,m.lost,pct(m.rate_pct)])t.append(el('td',v));by(id).append(t)};
+const date=x=>new Date(x).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'});
+async function load(){
+ const response=await fetch('/api/experimental/academy',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+ const r=await response.json(),l=r.ldem,t=r.team_goal,q=r.ldem_review_queue;
+ by('selection').textContent='Aucun dossier complet validé dans cet audit. Validation prospective v2 non disponible.';
+ stat('metrics','Matchs audités',r.counts.matches);
+ stat('metrics','Dossiers factuels corrigés',l.corrected_facts.n);
+ stat('metrics','Taux factuel partiel',pct(l.corrected_facts.rate_pct));
+ tr('comparison','Fenêtre factuelle complète',l.complete_factual_window);
+ tr('comparison','Ancienne checklist (archive)',l.previous_v1_facts);
+ tr('comparison','Checklist corrigée (5 critères)',l.corrected_facts);
+ tr('comparison','+ structure proxy',l.corrected_plus_proxy_structure);
+ tr('comparison','+ enjeu proxy',l.corrected_plus_proxy_stakes);
+ tr('comparison','LDEM strict (non évaluable)',l.strict);
+ for(const [year,v] of Object.entries(r.by_season))tr('seasons',year+'/'+(Number(year)+1),v.ldem.corrected_facts);
+ by('queueStatus').textContent=q.status==='partial_archive_only'?'Dossiers v1 filtrés selon les cinq critères corrigés; aucune preuve complète. Archive du '+date(q.source_updated_at)+'. À revérifier avant le match.':'Archive prospective indisponible ou trop ancienne.';
+ for(const m of q.rows){const box=el('div',null,'pick');box.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Favori : dernier match à domicile sans victoire. Outsider : '+m.outsider_goals_last_five+' buts sur 5 matchs.'));by('queue').append(box)}
+ if(!q.rows.length)by('queue').append(el('p','Aucun dossier factuel affichable.'));
+ stat('topMetrics','Dossiers proxy',t.proxy.n);stat('topMetrics','Réussites proxy',t.proxy.won);stat('topMetrics','Taux proxy',pct(t.proxy.rate_pct));
+ for(const [k,v] of Object.entries(t.streak))tr('streaks',k,v);
+ by('coverage').textContent=r.windows.filter(w=>w.status==='audited').length+' fenêtres championnat-saison complètes. Historique antérieur de cinq saisons.';
+ for(const s of r.limitations)by('limits').append(el('li',s));
+}
+load().catch(()=>{by('selection').textContent='Audit indisponible. Aucun résultat supposé.'});
+</script></body></html>
