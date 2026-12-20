@@ -1,9 +1,9 @@
 {
   "protocol": "ldem-prospective-v1",
-  "updated_at": "2026-12-20T14:51:06.921413+00:00",
+  "updated_at": "2026-12-20T15:34:03.422292+00:00",
   "threshold": 75,
   "capture": {
-    "new": 57,
+    "new": 0,
     "new_context": 0,
     "excluded": {
       "archive_mismatch_or_ambiguous_league": 3
@@ -12,41 +12,46 @@
       "outside_domestic_whitelist": 613
     },
     "source_admission": {
-      "new": 136,
+      "new": 129,
       "excluded": {
-        "not_verified_prematch_or_too_late": 4,
         "already_settled_or_kickoff_conflict": 1
       }
     }
   },
   "captured": 167,
-  "decided": 6,
-  "unresolved": 161,
+  "decided": 16,
+  "unresolved": 151,
   "resolution": {
-    "settled": 6,
-    "awaiting_verified_result": 24,
-    "awaiting_result": 137
+    "settled": 16,
+    "awaiting_verified_result": 25,
+    "awaiting_result": 126
   },
   "context_missing": 21,
   "fully_documented_reviews": 0,
   "models": {
     "poisson": {
-      "selected": 0,
-      "won": 0,
-      "lost": 0,
-      "hit_rate": null,
-      "wilson_95": null,
+      "selected": 2,
+      "won": 1,
+      "lost": 1,
+      "hit_rate": 50.0,
+      "wilson_95": [
+        9.45,
+        90.55
+      ],
       "total_signals": 7,
-      "pending": 7
+      "pending": 5
     },
     "observable_checklist_only": {
-      "selected": 0,
-      "won": 0,
+      "selected": 2,
+      "won": 2,
       "lost": 0,
-      "hit_rate": null,
-      "wilson_95": null,
+      "hit_rate": 100.0,
+      "wilson_95": [
+        34.24,
+        100.0
+      ],
       "total_signals": 21,
-      "pending": 21
+      "pending": 19
     },
     "poisson_and_observable_checklist": {
       "selected": 0,
@@ -111,178 +116,6 @@
     }
   },
   "upcoming_to_document": [
-    {
-      "match_id": "m_2YeH0O",
-      "home_team": "Olympiacos",
-      "away_team": "Panetolikos",
-      "league": "Super League 1",
-      "kickoff_datetime_utc": "2026-12-20T15:00:00+00:00",
-      "poisson": 18.39,
-      "research_identity": {
-        "league_id": "l_3xwVF2",
-        "season": "2026/2027",
-        "home_team_id": "t_3rpdJh",
-        "away_team_id": "t_0rCy1r"
-      },
-      "evidence": {
-        "away_last_match": [
-          "2026-12-12",
-          false,
-          1,
-          2
-        ],
-        "away_last_two_away": [
-          [
-            "2026-11-28",
-            false,
-            0,
-            3
-          ],
-          [
-            "2026-12-12",
-            false,
-            1,
-            2
-          ]
-        ],
-        "home_last_five": [
-          [
-            "2026-10-31",
-            false,
-            3,
-            2
-          ],
-          [
-            "2026-11-08",
-            true,
-            1,
-            1
-          ],
-          [
-            "2026-11-22",
-            true,
-            6,
-            2
-          ],
-          [
-            "2026-11-29",
-            false,
-            2,
-            0
-          ],
-          [
-            "2026-12-13",
-            false,
-            2,
-            1
-          ]
-        ],
-        "home_last_two_home": [
-          [
-            "2026-11-08",
-            true,
-            1,
-            1
-          ],
-          [
-            "2026-11-22",
-            true,
-            6,
-            2
-          ]
-        ],
-        "home_goals_last_five": 14,
-        "home_matches_scored_last_five": 5,
-        "home_wins_last_five": 4,
-        "home_losses_last_five": 0
-      }
-    },
-    {
-      "match_id": "m_090fOB",
-      "home_team": "Panathinaikos",
-      "away_team": "Iraklis",
-      "league": "Super League 1",
-      "kickoff_datetime_utc": "2026-12-20T15:30:00+00:00",
-      "poisson": 23.33,
-      "research_identity": {
-        "league_id": "l_3xwVF2",
-        "season": "2026/2027",
-        "home_team_id": "t_3ImeRW",
-        "away_team_id": "t_3oOBuY"
-      },
-      "evidence": {
-        "away_last_match": [
-          "2026-12-12",
-          true,
-          1,
-          2
-        ],
-        "away_last_two_away": [
-          [
-            "2026-11-22",
-            false,
-            2,
-            6
-          ],
-          [
-            "2026-12-06",
-            false,
-            0,
-            2
-          ]
-        ],
-        "home_last_five": [
-          [
-            "2026-11-08",
-            false,
-            2,
-            1
-          ],
-          [
-            "2026-11-22",
-            true,
-            2,
-            0
-          ],
-          [
-            "2026-11-29",
-            false,
-            4,
-            0
-          ],
-          [
-            "2026-12-06",
-            true,
-            2,
-            0
-          ],
-          [
-            "2026-12-13",
-            false,
-            2,
-            1
-          ]
-        ],
-        "home_last_two_home": [
-          [
-            "2026-11-22",
-            true,
-            2,
-            0
-          ],
-          [
-            "2026-12-06",
-            true,
-            2,
-            0
-          ]
-        ],
-        "home_goals_last_five": 12,
-        "home_matches_scored_last_five": 5,
-        "home_wins_last_five": 5,
-        "home_losses_last_five": 0
-      }
-    },
     {
       "match_id": "m_0OBXP1",
       "home_team": "Palermo",
