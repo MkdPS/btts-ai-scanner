@@ -7,6 +7,7 @@ on:
       - "app/model_versions.py"
       - "app/scan_service.py"
       - "app/dashboard.html"
+      - "app/simple_dashboard.html"
       - "app/main.py"
       - "app/engine.py"
       - "app/first_half_engine.py"
@@ -70,7 +71,9 @@ jobs:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
         run: |
           for attempt in $(seq 1 30); do
-            if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o dashboard.html \
+            if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o home.html \
+              && grep -q 'ACTIVE_METHODS' home.html \
+              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/research" -o dashboard.html \
               && grep -q 'backtestgrid' dashboard.html \
               && grep -q 'recurrenceFixtureRows' dashboard.html \
               && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
@@ -169,3 +172,4 @@ jobs:
             echo "Could not publish scanner-results after 5 attempts."
             exit 1
           fi
+
