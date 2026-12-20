@@ -19,7 +19,8 @@ nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:
 <p><a href="/research/ldem#topAudit">Voir l’audit des deux méthodes</a></p>
 <details><summary>Recherche séparée · divisions 2</summary><p id="d2Top" class="muted">Chargement…</p><p class="muted">Audit historique proxy : ne valide pas les catégories structurelles de la nouvelle méthode D2.</p></details>
 <details><summary>Preuves structurelles · Braga / Viseu</summary><p class="muted" id="structuralDoc">Chargement des sources…</p><div id="financialDoc"></div><p><a href="/api/experimental/academy">Sources et chiffres comptables (JSON)</a></p></details></div>
-<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p>TOP1 titre, TOP2 montée directe, TOP3 barrages, TOP4 maintien. Quatre saisons sur cinq, transitions entre divisions et moyens documentés. Les règles domicile/extérieur ne changent pas.</p><p class="muted" id="d2SelectionStatus" role="status">Chargement…</p><div class="grid" id="d2Metrics"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p id="d2QueueStatus" class="muted"></p><div id="d2Queue"></div></details></div>
+<div class="panel"><h2>Academy corrigée · D1</h2><p id="topV2Status" class="muted">Chargement…</p><div class="grid" id="topV2Metrics"></div><div id="topV2Upcoming"></div><details><summary>Historique strict D1</summary><div id="topV2History"></div></details><details><summary>Dossiers pré-match à documenter</summary><p id="topV2Queue" class="muted"></p></details></div>
+<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p>TOP1 titre, TOP2 montée directe, TOP3 barrages, TOP4 maintien. Quatre saisons sur cinq, transitions entre divisions et moyens documentés. Les règles domicile/extérieur ne changent pas.</p><p class="muted" id="d2SelectionStatus" role="status">Chargement…</p><div class="grid" id="d2Metrics"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p id="d2QueueStatus" class="muted"></p><div id="d2Queue"></div></details><details><summary>Audit documentaire D2</summary><p class="muted" id="d2DocAudit"></p><a href="/api/experimental/academy">Inventaire détaillé et sources (JSON)</a></details><p class="muted" id="sampleReadiness"></p></div>
 <script>
 fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{
  const c=r.team_goal.proxy;
@@ -29,6 +30,18 @@ fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
  const p=r.d2_prospective,d=p?.report?.methods?.team_goal,by=id=>document.getElementById(id);
  const node=(tag,value,cls)=>{const a=document.createElement(tag);a.textContent=value??'';if(cls)a.className=cls;return a};
  const time=x=>new Date(x).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'});
+ const top=r.top_prospective_v2, tr=top?.report;
+ by('topV2Status').textContent=top?.status==='ok'?'Registre strict indépendant, aucun résultat ancien reclassé.':'Registre corrigé indisponible ou ancien.';
+ if(tr&&top.status==='ok'){
+   for(const [label,value] of [['Gagnés / perdus',tr.strict.won+' / '+tr.strict.lost],['Taux strict',tr.strict.hit_rate===null?'Non mesuré':tr.strict.hit_rate+' %'],['En attente',tr.strict.pending]]){const box=node('div',null,'stat');box.append(node('span',value,'num'),node('span',label,'muted'));by('topV2Metrics').append(box);}
+   for(const m of tr.rows){const box=node('div',null,'pick');box.append(node('strong',m.home_team+' — '+m.away_team),node('p',time(m.kickoff_datetime_utc)+' · '+m.league,'muted'),node('p',(m.side==='home'?m.home_team:m.away_team)+' marque · '+m.target_level+' · '+(m.outcome===true?'Gagné':m.outcome===false?'Perdu':'En attente')));by(m.outcome===null&&new Date(m.kickoff_datetime_utc)>new Date()?'topV2Upcoming':'topV2History').append(box);}
+   if(!tr.rows.length)by('topV2Upcoming').append(node('p','Aucun dossier D1 strictement documenté.'));
+ }
+ by('topV2Queue').textContent=top?.queue_status==='ok'?tr.review_queue.rows.filter(x=>new Date(x.kickoff_datetime_utc)>new Date()).length+' dossiers factuels à examiner. Aucune sélection déduite.':'Radar ancien ou indisponible.';
+ const doc=r.d2_documentary?.summary;
+ if(doc)by('d2DocAudit').textContent='Inventaire du '+doc.review_date+' : '+doc.clubs+' clubs, '+doc.season_records+' saisons-club, '+doc.ranks_documented+' rangs retrouvés. '+doc.dossiers.team_goal+' dossiers +0,5 historiques de la file. '+doc.clubs_with_partial_finance+' clubs avec documents comptables partiels, '+doc.clubs_with_partial_ambition+' avec ambition partiellement sourcée. Aucun TOP validé par cet inventaire.';
+ const ready=r.validation_readiness?.cohorts;
+ if(ready){const fmt=v=>v.resolved===null?'indisponible':v.resolved+' résultat(s) strict(s)';by('sampleReadiness').textContent='Suivi statistique : D1 '+fmt(ready.team_goal_d1)+' · D2 '+fmt(ready.team_goal_d2)+'. Premier bilan indicatif à 100 résultats par cohorte, revue à 300. Rentabilité non démontrée.';}
  by('d2SelectionStatus').textContent=p?.status==='ok'?'Suivi prospectif indépendant · aucun signal de production.':'Registre D2 en attente ou ancien.';
  if(d&&p.status==='ok'){
    for(const [label,value] of [['Gagnés / perdus',d.strict.won+' / '+d.strict.lost],['Taux strict',d.strict.hit_rate===null?'Non mesuré':d.strict.hit_rate+' %'],['En attente',d.strict.pending]]){const box=node('div',null,'stat');box.append(node('span',value,'num'),node('span',label,'muted'));by('d2Metrics').append(box);}
@@ -50,7 +63,7 @@ fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
 }).catch(()=>{document.getElementById('academyTop').textContent='Audit v2 temporairement indisponible.'});
 </script>
 <div class="panel">
-  <h2>Sélections expérimentales pré-match · D1</h2>
+  <h2>Archive expérimentale A-1 / TOP4 · D1</h2>
   <div class="grid" id="prospectiveMetrics"></div>
   <p class="muted" id="prospectiveStatus" role="status">Chargement des sélections…</p>
   <div id="prospectiveUpcoming"></div>

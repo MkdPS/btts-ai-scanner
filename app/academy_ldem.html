@@ -15,7 +15,7 @@
 <details><summary>Historique prospectif v2 · D1</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
 <details><summary>Dossiers à documenter · 7 jours</summary><p id="radarStatus" class="muted"></p><div id="radar"></div>
 <div id="radarExcluded"></div><div id="radarHolds"></div><div id="radarScope"></div></details>
-<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p id="d2Status" role="status">Chargement…</p><div class="grid" id="d2Stats"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p class="muted" id="d2QueueStatus"></p><div id="d2Queue"></div></details></div>
+<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p id="d2Status" role="status">Chargement…</p><div class="grid" id="d2Stats"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p class="muted" id="d2QueueStatus"></p><div id="d2Queue"></div></details><details><summary>Audit documentaire D2</summary><p class="muted" id="d2DocAudit"></p><a href="/api/experimental/academy">Inventaire détaillé et sources (JSON)</a></details><p class="muted" id="sampleReadiness"></p></div>
 <details><summary>Archive des dossiers v1 partiels (historique)</summary>
 <p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
 <div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
@@ -81,6 +81,10 @@ async function load(){
  tr('comparison','+ structure proxy',l.corrected_plus_proxy_structure);
  tr('comparison','+ enjeu proxy',l.corrected_plus_proxy_stakes);
  tr('comparison','LDEM strict (non évaluable)',l.strict);
+ const doc=r.d2_documentary?.summary;
+ if(doc)by('d2DocAudit').textContent='Inventaire du '+doc.review_date+' : '+doc.clubs+' clubs, '+doc.season_records+' saisons-club, '+doc.ranks_documented+' rangs retrouvés. '+doc.dossiers.ldem+' dossiers LDEM de la file archivée. '+doc.clubs_with_partial_finance+' clubs avec documents comptables partiels, '+doc.clubs_with_partial_ambition+' avec ambition partiellement sourcée. Aucun TOP validé par cet inventaire.';
+ const ready=r.validation_readiness?.cohorts;
+ if(ready){const fmt=v=>v.resolved===null?'indisponible':v.resolved+' résultat(s) strict(s)';by('sampleReadiness').textContent='Suivi statistique : D1 '+fmt(ready.ldem_d1)+' · D2 '+fmt(ready.ldem_d2)+'. Premier bilan indicatif à 100 résultats par cohorte, revue à 300. Rentabilité non démontrée.';}
  const p=r.d2_prospective,d=p?.report?.methods?.ldem;
  by('d2Status').textContent=p?.status==='ok'?'TOP1 titre, TOP2 montée directe, TOP3 barrages, TOP4 maintien · validation sur 4 saisons parmi 5.':'Registre D2 en attente ou ancien. Aucun résultat supposé.';
  if(d&&p.status==='ok'){

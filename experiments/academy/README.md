@@ -234,3 +234,52 @@ LDEM and +0.5 mandatory claims remain identical to D1; stake kinds restricted
 to title/promotion/survival, with `promotion_route` direct/playoff for promotion.
 Never infer a positive claim from the format or from automated rank proxies.
 The registry is empty at launch until all independently dated sources exist.
+
+## Documentary inventory and validation milestones (20 December 2026)
+
+`d2_documentary_registry.json` is a dated, **non-classifying** intake from the
+21:24 UTC D2 report: 26 clubs, 130 completed season memberships, 129 sourced
+ranks (one tied Serie C rank unresolved). Historical tables are predominantly
+secondary archives; they cannot certify a TOP label. 13 distinct fixtures / 23
+method-side dossiers: 12 exact calendars corroborated by official sources
+(7 dated, 5 dynamic); Lincoln–West Brom date official, kickoff from a secondary
+source only. Four clubs have partial accounting data, two have partial ambition
+statements. The measures are separately labelled: turnover, staff costs, player
+salary costs, accounting scope and period. They are **not** five-year comparable
+budgets or contemporaneous match stakes. All cases still require context and
+same-day factual recheck. Neither this inventory nor its API summary is a strict
+review. `d2_documentary.py` validates identity, chronology, checklist and scope;
+it cannot verify the truth of an external statement. No outcomes are included.
+
+The D1 documentary worklist for +0.5 has four pre-match contextual sources out
+of 73 cases, including Fulham–Liverpool and Tottenham–Nottingham Forest in
+April 2024. The extra context is retrospective and not independently blinded;
+legacy rates and historical results are not changed.
+
+`team_goal_prospective.py` creates the distinct corrected D1 +0.5 prospective
+cohort (`academy-top-v2-state.json`, `academy-top-v2-report.json`, and
+`academy-top-v2-reviews.json`) in `ldem-validation-results`. It reuses the
+Academy v2 historical-classification and claim gates, never migrates A-1/TOP4
+observations. The factual queue is a worklist; every row requires fixture and
+D1 competition evidence, even for an unmapped league, and explicit seasonal
+sporting, financial and ambition evidence for **both** clubs. The published
+review schema is `{"protocol":"academy-team-goal-prospective-v2","reviews":{}}`;
+keys are exact `review_key` arrays `[match_id,"team_goal",side]` serialized as
+JSON. A review has `protocol`, `method`, `side`, `match_id`, `research_identity`,
+`kickoff_datetime_utc`, actual `reviewed_at`, exact current `checklist`,
+`fixture_evidence` (usual dated evidence fields, `confirmed:true`, `division:1`,
+`competition_type:"league"`, exact kickoff and research identity), `seasonal`
+(five `protocol.classify` season records for each club), and `claims` (four
+positive, outcome-blind, dated `TOP_CONTEXT` criteria in `protocol.claim`, with
+stake gain/defend, concrete consequence and D1-compatible kind). Review and
+freeze on kickoff UTC day with at least 10 minutes' lead; registry is empty at
+launch. No scope or documentary assumptions replace evidence. Official fixture
+holds are excluded. Because the shared reconstruction requires sufficient LDEM
+history, +0.5 coverage remains conservative. Historical A-1 is not erased.
+
+`readiness.py` reports strict D1/D2 +0.5/LDEM separately, distinguishing zero
+resolved observations from unavailable or stale sources. 100 resolved cases
+per cohort is an indicative first review, 300 a more substantial review, not
+an automatic pass or profitability proof. Wilson 95% intervals are descriptive
+under independence; repeated teams need clustering / temporal validation.
+No external odds, return estimates or selection thresholds are introduced.

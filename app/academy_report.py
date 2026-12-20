@@ -64,6 +64,11 @@ def load_report():
     r["structural_documentation"]=load_registry()
     r["lower_tier_research"]=lower_tier_report()
     r["d2_prospective"]=load_d2_prospective()
+    from experiments.academy.d2_documentary import load_registry as load_d2_documentary
+    from experiments.academy.readiness import build as build_readiness
+    r["d2_documentary"]=load_d2_documentary()
+    r["top_prospective_v2"]=load_top_prospective_v2()
+    r["validation_readiness"]=build_readiness(r["ldem_prospective_v2"],r["d2_prospective"],r["top_prospective_v2"])
     return r
 
 def lower_tier_report():
@@ -154,3 +159,38 @@ def load_d2_prospective():
             if d2_report_status(raw)['report'] is not None:_d2_cache=(tick,raw)
         except (httpx.HTTPError,ValueError,ImportError):pass
     return d2_report_status(_d2_cache[1])
+
+
+TOP_V2_URL="https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/ldem-validation-results/academy-top-v2-report.json"
+_top_v2_cache=(0.,None)
+
+
+def top_v2_report_status(raw, now=None):
+    from datetime import timedelta
+    from experiments.academy.team_goal_prospective import PROTOCOL
+    now=now or datetime.now(timezone.utc)
+    if not isinstance(raw,dict) or raw.get('protocol')!=PROTOCOL or raw.get('production_selections')!=0:
+        return {'status':'unavailable','queue_status':'unavailable','report':None}
+    try:
+        q=raw['review_queue'];u=datetime.fromisoformat(raw['updated_at'].replace('Z','+00:00'))
+        if not isinstance(raw['strict'],dict) or not isinstance(raw['rows'],list) or not isinstance(q['rows'],list):raise ValueError('invalid report')
+        fresh=timedelta(0)<=now-u<=timedelta(hours=2)
+        scan=datetime.fromisoformat(q['scan_generated_at'].replace('Z','+00:00'))
+        hist=datetime.fromisoformat(q['history_generated_at'].replace('Z','+00:00'))
+        qfresh=fresh and q['status']=='fresh' and hist.date()==now.date() and hist<=scan<=u<=now and now-scan<=timedelta(minutes=45)
+        return {'status':'ok' if fresh else 'stale','queue_status':'ok' if qfresh else 'stale','report':raw}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return {'status':'unavailable','queue_status':'unavailable','report':None}
+
+
+def load_top_prospective_v2():
+    import time,httpx
+    global _top_v2_cache
+    tick=time.monotonic()
+    if tick-_top_v2_cache[0]>60 or _top_v2_cache[1] is None:
+        try:
+            response=httpx.get(TOP_V2_URL,timeout=5.,headers={'Cache-Control':'no-cache'})
+            response.raise_for_status();raw=response.json()
+            if top_v2_report_status(raw)['report'] is not None:_top_v2_cache=(tick,raw)
+        except (httpx.HTTPError,ValueError,ImportError):pass
+    return top_v2_report_status(_top_v2_cache[1])

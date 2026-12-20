@@ -61,6 +61,19 @@ jobs:
             --report .ldem-validation-results/academy-d2-report.json \
             --reviews .ldem-validation-results/academy-d2-reviews.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Freeze corrected D1 team-goal observations
+        id: topv2
+        continue-on-error: true
+        run: |
+          ARCHIVE_COMMIT=$(git rev-parse HEAD)
+          SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
+          PYTHONPATH=. python -m experiments.academy.team_goal_prospective \
+            --scan /tmp/ldem-scan.json --ledger /tmp/ldem-performance.json \
+            --archive data/matches_archive.json --cache data/history.json \
+            --state .ldem-validation-results/academy-top-v2-state.json \
+            --report .ldem-validation-results/academy-top-v2-report.json \
+            --reviews .ldem-validation-results/academy-top-v2-reviews.json \
+            --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
       - name: Publish independent Academy research
         working-directory: .ldem-validation-results
         run: |
@@ -70,10 +83,13 @@ jobs:
           if [ "${{ steps.d2.outcome }}" = "success" ]; then
             git add academy-d2-state.json academy-d2-report.json academy-d2-reviews.json
           fi
+          if [ "${{ steps.topv2.outcome }}" = "success" ]; then
+            git add academy-top-v2-state.json academy-top-v2-report.json academy-top-v2-reviews.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Update independent Academy D1 and D2 observations"
             git push origin HEAD:refs/heads/ldem-validation-results
           fi
       - name: Signal D2 collector failure without losing D1 results
-        if: steps.d2.outcome == 'failure'
+        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure'
         run: exit 1
