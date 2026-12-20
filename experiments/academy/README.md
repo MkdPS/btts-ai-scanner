@@ -178,3 +178,59 @@ selected cohorts. +0.5 opposite venue after loss/draw: 10,217/14,246 versus
 No strict selections and no modification of the original D1 or BTTS scanners.
 
 Reproduce: `python -m experiments.academy.lower_tier --sources sources --output experiments/academy/lower_tier_report.json`.
+
+## Approved D2 promotion protocol (20 December 2026)
+
+User-approved categories, **distinct from the D1 categories**: TOP1 title,
+TOP2 direct promotion, TOP3 promotion playoffs, TOP4 maintenance (OTHER for
+clubs without the positively documented target status; unknown if evidence is
+missing). Relegation from D1 is a TOP1/2 hypothesis if resources, facilities,
+squad, staff, experience and ambition corroborate it; promotion from D3 starts
+as TOP4 unless evidence supports a stronger level. Neither is an unconditional
+strict classification. Retain four qualifying seasons out of the five completed
+seasons, even across promotions/relegations. Cross-division history has to be
+mapped to the *target D2* with explicit sporting, financial and ambition evidence;
+D1 membership alone or a single promotion does not meet the four-season rule.
+Current structural evidence corroborates the recurring level, not current rank.
+Stake must concern title, direct promotion, promotion playoffs or survival;
+season-specific promotion/playoff rules must be verified, not hardcoded from
+an earlier season. Same venue/setback, disparity and context requirements as D1.
+TOP4 at home only, with positive maintenance and actual disparity evidence.
+The existing descriptive historical proxy figures are unchanged and do not
+become strict results. Only the five mapped major-country second divisions are
+currently enabled; D3/D4 are still excluded. No production selections.
+
+`promotion.py` is the structural evidence gate. `d2_prospective.py` creates
+independent LDEM/+0.5 D2 worklists and a new append-only prospective register on
+`ldem-validation-results`: `academy-d2-state.json`, `academy-d2-report.json`,
+`academy-d2-reviews.json`. Existing Academy v2, A-1, TOP4 and v1 files/history are
+not reclassified. Both methods share the verified scanner history reconstruction
+(no BTTS score threshold). The shared-history gate currently requires enough
+prior matches for the LDEM evidence window, so +0.5 coverage is conservative.
+Candidate facts are not selections. Same-UTC-day current history and review,
+10-minute lead, exact fixture ID/time/teams and unchanged complete checklist are
+required before freezing. Missing/conflicting evidence or results stay unknown.
+Final-score journal settlement measures both teams scored for LDEM or only the
+specified team scored for +0.5. No minute model or ROI claim.
+
+### D2 review schema
+
+Registry `{"protocol":"academy-d2-promotion-v1","reviews":{}}`. Keys are the
+literal `review_key` displayed in the worklist (JSON array of fixture ID,
+method and team side). Each review must contain `protocol`, `method` (`ldem`
+ or `team_goal`), `side`, `match_id`, `research_identity`, `kickoff_datetime_utc`,
+actual `reviewed_at`, the exact complete `checklist` from the current D2 queue,
+`fixture_evidence` (dated evidence fields, `confirmed:true`, exact kickoff and
+research identity), `seasonal` (five records per team as in `protocol.classify`,
+plus `protocol`, `source_division` integer, `division_evidence`,
+`equivalence_evidence` and `rules_evidence` if source division is 2), `profiles`
+(keyed by stable team IDs, each with usual dated evidence fields, `protocol`,
+`team`, target `league`, current `season`, `previous_division`, `corroborated_level`,
+`budget_evidence`, `ambition_evidence`, `rules_evidence`, `transition_evidence`,
+and `transition_level_evidence` when last division was not D2). All evidence
+objects carry actual `source_url`, `published_date`, `reviewer`, `reason`, as
+in the existing protocol. All claims bind to exact fixture, team, date, league;
+LDEM and +0.5 mandatory claims remain identical to D1; stake kinds restricted
+to title/promotion/survival, with `promotion_route` direct/playoff for promotion.
+Never infer a positive claim from the format or from automated rank proxies.
+The registry is empty at launch until all independently dated sources exist.

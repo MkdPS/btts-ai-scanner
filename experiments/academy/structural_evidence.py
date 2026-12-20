@@ -50,7 +50,7 @@ def scope_pending(identity):
     code=DIVISIONS.get(identity.get('league_id'))
     if code and code.split('.')[1]!='1':
         return {'status':'division_protocol_pending','division':code,'note':
-                'Dossier de division inférieure : le référentiel TOP titre/Ligue des champions de D1 ne s’applique pas directement. Une version promotion distincte reste à valider.'}
+                ('Dossier D2 : méthode promotion approuvée, registre prospectif distinct.' if code.endswith('.2') else 'Dossier D3/D4 : hors protocole D1 et D2.')}
     return None
 
 

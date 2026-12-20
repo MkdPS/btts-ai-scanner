@@ -63,6 +63,7 @@ def load_report():
     from experiments.academy.structural_evidence import load_registry
     r["structural_documentation"]=load_registry()
     r["lower_tier_research"]=lower_tier_report()
+    r["d2_prospective"]=load_d2_prospective()
     return r
 
 def lower_tier_report():
@@ -117,3 +118,39 @@ def review_queue_status(raw,now=None):
     except (ValueError,TypeError,KeyError,AttributeError):
         return "unavailable"
     return "ok"
+
+
+D2_URL="https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/ldem-validation-results/academy-d2-report.json"
+_d2_cache=(0.,None)
+
+
+def d2_report_status(raw, now=None):
+    from datetime import timedelta
+    from experiments.academy.promotion import PROTOCOL
+    now=now or datetime.now(timezone.utc)
+    if not isinstance(raw,dict) or raw.get('protocol')!=PROTOCOL or raw.get('production_selections')!=0:
+        return {'status':'unavailable','queue_status':'unavailable','report':None}
+    try:
+        methods=raw['methods'];q=raw['review_queue'];updated=datetime.fromisoformat(raw['updated_at'].replace('Z','+00:00'))
+        if any(not isinstance(methods[m]['strict'],dict) or not isinstance(methods[m]['rows'],list) or not isinstance(q['queue'][m],list) for m in ('ldem','team_goal')):
+            raise ValueError('invalid report')
+        fresh=timedelta(0)<=now-updated<=timedelta(hours=2)
+        scan=datetime.fromisoformat(q['scan_generated_at'].replace('Z','+00:00'))
+        hist=datetime.fromisoformat(q['history_generated_at'].replace('Z','+00:00'))
+        qfresh=fresh and q['status']=='fresh' and hist.date()==now.date() and hist<=scan<=updated<=now and now-scan<=timedelta(minutes=45)
+        return {'status':'ok' if fresh else 'stale','queue_status':'ok' if qfresh else 'stale','report':raw}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return {'status':'unavailable','queue_status':'unavailable','report':None}
+
+
+def load_d2_prospective():
+    import time,httpx
+    global _d2_cache
+    tick=time.monotonic()
+    if tick-_d2_cache[0]>60 or _d2_cache[1] is None:
+        try:
+            response=httpx.get(D2_URL,timeout=5.,headers={'Cache-Control':'no-cache'})
+            response.raise_for_status();raw=response.json()
+            if d2_report_status(raw)['report'] is not None:_d2_cache=(tick,raw)
+        except (httpx.HTTPError,ValueError,ImportError):pass
+    return d2_report_status(_d2_cache[1])

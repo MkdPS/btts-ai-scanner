@@ -12,9 +12,10 @@
 <p id="selection" role="status">Chargement…</p>
 <div class="grid" id="liveMetrics"></div><div id="strictUpcoming"></div>
 <p class="muted">Un dossier incomplet reste à vérifier. Aucun dossier partiel ne devient une sélection.</p>
-<details><summary>Historique prospectif v2</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
+<details><summary>Historique prospectif v2 · D1</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
 <details><summary>Dossiers à documenter · 7 jours</summary><p id="radarStatus" class="muted"></p><div id="radar"></div>
 <div id="radarExcluded"></div><div id="radarHolds"></div><div id="radarScope"></div></details>
+<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p id="d2Status" role="status">Chargement…</p><div class="grid" id="d2Stats"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p class="muted" id="d2QueueStatus"></p><div id="d2Queue"></div></details></div>
 <details><summary>Archive des dossiers v1 partiels (historique)</summary>
 <p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
 <div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
@@ -68,7 +69,7 @@ async function load(){
    for(const m of upcoming){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Checklist factuelle satisfaite sur les données du jour. '+m.evidence.home_goals_last_five+' buts de l’équipe à domicile sur 5 matchs.'),el('p','À vérifier : statut TOP1/2 extérieur, disparité, enjeu et comportement offensif.','muted'));by('radar').append(b)}
    for(const m of excluded){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · Exclu du LDEM','muted'),el('p',m.structural_evidence.note));by('radarExcluded').append(b)}
    for(const m of holds){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · Date initiale · Reporté','muted'),el('p',m.fixture_evidence.note));if(m.structural_evidence)b.append(el('p',m.structural_evidence.note,'muted'));by('radarHolds').append(b)}
-   if(pending.length){const d=el('details');d.append(el('summary',pending.length+' dossiers en divisions inférieures — protocole promotion non validé'));for(const m of pending){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p',m.scope_evidence.note));d.append(b)}by('radarScope').append(d)}
+   if(pending.length){const d=el('details');d.append(el('summary',pending.length+' dossiers hors protocole D1 — suivi D2 séparé, D3/D4 non couvertes'));for(const m of pending){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p',m.scope_evidence.note));d.append(b)}by('radarScope').append(d)}
    if(!upcoming.length&&!excluded.length&&!holds.length&&!pending.length)by('radar').append(el('p','Aucun dossier factuel sur cette fenêtre.'));
  }else by('radarStatus').textContent='Radar temporairement indisponible ou données trop anciennes. Aucun dossier supposé.';
  stat('metrics','Matchs audités',r.counts.matches);
@@ -80,6 +81,17 @@ async function load(){
  tr('comparison','+ structure proxy',l.corrected_plus_proxy_structure);
  tr('comparison','+ enjeu proxy',l.corrected_plus_proxy_stakes);
  tr('comparison','LDEM strict (non évaluable)',l.strict);
+ const p=r.d2_prospective,d=p?.report?.methods?.ldem;
+ by('d2Status').textContent=p?.status==='ok'?'TOP1 titre, TOP2 montée directe, TOP3 barrages, TOP4 maintien · validation sur 4 saisons parmi 5.':'Registre D2 en attente ou ancien. Aucun résultat supposé.';
+ if(d&&p.status==='ok'){
+   stat('d2Stats','Gagnés / perdus',d.strict.won+' / '+d.strict.lost);stat('d2Stats','Taux strict',pct(d.strict.hit_rate));stat('d2Stats','En attente',d.strict.pending);
+   for(const m of d.rows){const box=el('div',null,'pick');box.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league+' · '+m.target_level),el('p',m.outcome===true?'Gagné':m.outcome===false?'Perdu':'En attente'));by(m.outcome===null&&new Date(m.kickoff_datetime_utc)>new Date()?'d2Upcoming':'d2History').append(box);}
+   if(!d.rows.length)by('d2Upcoming').append(el('p','Aucun dossier D2 strictement documenté.'));
+ }
+ if(p?.queue_status==='ok'){
+   const pending=p.report.review_queue.queue.ldem.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());by('d2QueueStatus').textContent=pending.length+' dossiers factuels · sources du '+date(p.report.review_queue.scan_generated_at)+' · ne sont pas des sélections.';
+   for(const m of pending){const box=el('div',null,'pick');box.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Statut promotion, contexte et enjeu à documenter.'));by('d2Queue').append(box);}
+ }else by('d2QueueStatus').textContent='Source D2 indisponible ou ancienne.';
  const d2=r.lower_tier_research;
  if(d2){by('d2Coverage').textContent=d2.windows.filter(w=>w.status==='audited').length+' saisons de D2 complètes, '+d2.ldem.all_matches.n.toLocaleString('fr-FR')+' matchs, analyse descriptive séparée.';
    tr('d2Ldem','Fenêtre factuelle complète',d2.ldem.complete_window);

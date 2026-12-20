@@ -17,14 +17,28 @@ nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:
 <p>Règles documentées : statut sur 4 saisons parmi 5, TOP1–4 à domicile, TOP1–2 à l’extérieur, contre-performance au lieu opposé, disparité, enjeu et faiblesse défensive documentés. TOP4 désigne le maintien récurrent, pas tous les clubs non européens.</p>
 <p class="muted" id="academyTop">Chargement du nouvel audit descriptif…</p>
 <p><a href="/research/ldem#topAudit">Voir l’audit des deux méthodes</a></p>
-<details><summary>Recherche séparée · divisions 2</summary><p id="d2Top" class="muted">Chargement…</p><p class="muted">Version expérimentale : promotion ou barrages récurrents, présence en D1, cinq saisons antérieures. Aucun changement de la version A, aucun signal de production.</p></details>
+<details><summary>Recherche séparée · divisions 2</summary><p id="d2Top" class="muted">Chargement…</p><p class="muted">Audit historique proxy : ne valide pas les catégories structurelles de la nouvelle méthode D2.</p></details>
 <details><summary>Preuves structurelles · Braga / Viseu</summary><p class="muted" id="structuralDoc">Chargement des sources…</p><div id="financialDoc"></div><p><a href="/api/experimental/academy">Sources et chiffres comptables (JSON)</a></p></details></div>
+<div class="panel"><h2>Deuxièmes divisions · méthode promotion</h2><p>TOP1 titre, TOP2 montée directe, TOP3 barrages, TOP4 maintien. Quatre saisons sur cinq, transitions entre divisions et moyens documentés. Les règles domicile/extérieur ne changent pas.</p><p class="muted" id="d2SelectionStatus" role="status">Chargement…</p><div class="grid" id="d2Metrics"></div><div id="d2Upcoming"></div><details><summary>Historique D2</summary><div id="d2History"></div></details><details><summary>Dossiers D2 à documenter · 7 jours</summary><p id="d2QueueStatus" class="muted"></p><div id="d2Queue"></div></details></div>
 <script>
 fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{
  const c=r.team_goal.proxy;
  document.getElementById('academyTop').textContent= c.n+' dossiers proxy : '+c.won+' réussites / '+c.lost+' échec(s). '+(c.rate_pct??'—')+' % descriptifs, non validés. '+r.team_goal.strict.n+' dossiers stricts dans cet audit.';
  const d2=r.lower_tier_research?.team_goal;
  if(d2){const a=d2.opposite_venue_after_win,b=d2.opposite_venue_after_setback,c=d2.promotion_proxy_after_setback,s=d2.promotion_proxy_stake_after_setback;document.getElementById('d2Top').textContent='Lieu opposé : après victoire '+a.won+'/'+a.n+' ('+a.rate_pct+' %) ; après nul/défaite '+b.won+'/'+b.n+' ('+b.rate_pct+' %). Avec disparité promotion proxy : '+c.won+'/'+c.n+' ; plus enjeu proxy : '+s.won+'/'+s.n+'. Échantillons trop faibles pour valider la version complète.';}
+ const p=r.d2_prospective,d=p?.report?.methods?.team_goal,by=id=>document.getElementById(id);
+ const node=(tag,value,cls)=>{const a=document.createElement(tag);a.textContent=value??'';if(cls)a.className=cls;return a};
+ const time=x=>new Date(x).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'});
+ by('d2SelectionStatus').textContent=p?.status==='ok'?'Suivi prospectif indépendant · aucun signal de production.':'Registre D2 en attente ou ancien.';
+ if(d&&p.status==='ok'){
+   for(const [label,value] of [['Gagnés / perdus',d.strict.won+' / '+d.strict.lost],['Taux strict',d.strict.hit_rate===null?'Non mesuré':d.strict.hit_rate+' %'],['En attente',d.strict.pending]]){const box=node('div',null,'stat');box.append(node('span',value,'num'),node('span',label,'muted'));by('d2Metrics').append(box);}
+   for(const m of d.rows){const box=node('div',null,'pick');box.append(node('strong',m.home_team+' — '+m.away_team),node('p',time(m.kickoff_datetime_utc)+' · '+m.league,'muted'),node('p',(m.side==='home'?m.home_team:m.away_team)+' marque · '+m.target_level+' · '+(m.outcome===true?'Gagné':m.outcome===false?'Perdu':'En attente')));by(m.outcome===null&&new Date(m.kickoff_datetime_utc)>new Date()?'d2Upcoming':'d2History').append(box);}
+   if(!d.rows.length)by('d2Upcoming').append(node('p','Aucun dossier D2 strictement documenté.'));
+ }
+ if(p?.queue_status==='ok'){
+   const q=p.report.review_queue.queue.team_goal.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());by('d2QueueStatus').textContent=q.length+' dossiers factuels · sources du '+time(p.report.review_queue.scan_generated_at)+' · ne sont pas des sélections.';
+   for(const m of q){const box=node('div',null,'pick');box.append(node('strong',m.home_team+' — '+m.away_team),node('p',time(m.kickoff_datetime_utc)+' · '+m.league,'muted'),node('p','Équipe à examiner : '+(m.side==='home'?m.home_team:m.away_team)+' · structure et enjeu à documenter.'));by('d2Queue').append(box);}
+ }else by('d2QueueStatus').textContent='Source D2 indisponible ou ancienne.';
  const dossiers=r.structural_documentation?.financial_dossiers||[];
  const list=document.getElementById('financialDoc');
  for (const d of dossiers){
@@ -36,7 +50,7 @@ fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
 }).catch(()=>{document.getElementById('academyTop').textContent='Audit v2 temporairement indisponible.'});
 </script>
 <div class="panel">
-  <h2>Sélections expérimentales pré-match</h2>
+  <h2>Sélections expérimentales pré-match · D1</h2>
   <div class="grid" id="prospectiveMetrics"></div>
   <p class="muted" id="prospectiveStatus" role="status">Chargement des sélections…</p>
   <div id="prospectiveUpcoming"></div>
