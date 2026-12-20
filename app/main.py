@@ -41,7 +41,7 @@ from .late_goal_timing_engine import (
 
 from .data_normalizer import normalize_match_bundle
 from .config import settings
-from .scan_service import run_global_scan, get_latest_scan, history_status
+from .scan_service import run_global_scan, get_latest_scan, history_status, ACTIVE_SCANNERS, PAUSED_SCANNERS
 from .recurrence_engine import build_global_recurrence, build_recurrence_fixtures
 from .directional_recurrence import build_directional_watchlist
 
@@ -167,7 +167,9 @@ async def api_status():
     return {
         "service": "Global Football Scanner",
         "status": "online",
-        "scanners": ["BTTS", "First Half Goal", "Late Goal", "Late Goal Timing"],
+        "scanners": sorted(ACTIVE_SCANNERS),
+        "paused_scanners": sorted(PAUSED_SCANNERS),
+        "experimental_methods": ["+0,5 TOP", "BTTS LDEM"],
         "independent_modules": ["Global Team Recurrence"],
         "results_endpoint": "/api/scan/results",
     }
@@ -799,4 +801,5 @@ async def global_recurrence_fixtures(
     result["history_generated_at"] = cache.get("generated_at")
     result["errors"] = errors
     return result
+
 
