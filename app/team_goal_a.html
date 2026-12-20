@@ -47,8 +47,15 @@ nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:
   <div class="scroll"><table><thead><tr><th>Configuration</th><th>Dossiers proxy</th><th>Dossiers stricts</th></tr></thead><tbody id="groups"></tbody></table></div>
 </div>
 <div class="panel">
+  <h2>Approche contextuelle · expérimentale</h2>
+  <div class="grid" id="contextMetrics"></div>
+  <p class="muted" id="contextStatus" role="status">Chargement de l'audit…</p>
+  <details><summary>Comparer les critères (+0,5 et BTTS)</summary><div class="scroll"><table><thead><tr><th>Critère</th><th>Cas confirmés</th><th>Gagnés</th><th>Non documentés</th></tr></thead><tbody id="contextRows"></tbody></table></div>
+  <p class="muted">Archives avec score final et parfois mi-temps. Les séquences de buts ne sont pas disponibles ici. Dossiers proxy, pas des TOP ni enjeux officiels attestés ; le test BTTS n'est pas le backtest LDEM. Fenêtre de 10 matchs, lieu correspondant, 3 observations minimum par critère, seuil expérimental 70 % (non validé). Aucun changement des sélections de production.</p></details>
+</div>
+<div class="panel">
   <h2>Règles de la version A</h2>
-  <ul><li>Statut structurel sur cinq saisons, confirmé au moins quatre fois.</li><li>TOP 1, 2 et 3 à domicile ; TOP 1 et 2 à l'extérieur.</li><li>Nul ou défaite au match de championnat précédent, au lieu opposé.</li><li>Adversaire structurellement inférieur, même s'il surperforme la saison actuelle.</li><li>Enjeu obligatoire : titre, Europe ou maintien (y compris un TOP en difficulté).</li><li>But de l'équipe ciblée à mesurer ; première mi-temps suivie sans filtre additionnel.</li></ul>
+  <ul><li>Statut structurel sur cinq saisons, confirmé au moins quatre fois.</li><li>Version A initiale : TOP 1, 2 et 3 à domicile ; TOP 1 et 2 à l’extérieur. Extension TOP 4 à domicile : maintien attesté 4/5 saisons et supériorité structurelle documentée, résultats séparés.</li><li>Nul ou défaite au match de championnat précédent, au lieu opposé.</li><li>Adversaire structurellement inférieur, même s'il surperforme la saison actuelle.</li><li>Enjeu obligatoire : titre, Europe ou maintien (y compris un TOP en difficulté).</li><li>But de l'équipe ciblée à mesurer ; première mi-temps suivie sans filtre additionnel.</li></ul>
 </div>
 <div class="panel">
   <h2>Cas illustratif — Séville / Osasuna</h2>
@@ -100,7 +107,7 @@ function renderProspective(r,parent){
  const div=document.createElement("article");div.className="pick result-"+r.status;
  para(div,r.country+" · "+r.league+" · "+dateParis.format(new Date(r.kickoff_utc))+" (Paris)","muted");
  const h=document.createElement("h3");h.textContent=r.home+" — "+r.away;div.append(h);
- para(div,r.target+" marque au moins un but · TOP "+r.top_level,"accent");
+ para(div,r.target+" marque au moins un but · TOP "+r.top_level+(r.method_version==="team-goal-A-top4-1"?" · extension TOP4":""),"accent");
  const labels={upcoming:"À venir · expérimental",pending:"Résultat en attente de vérification",won:"Gagné",lost:"Perdu"};
  para(div,labels[r.status]||"Statut inconnu"); 
  if(r.result)para(div,"Buts de l'équipe ciblée : "+r.result.target_goals+" · 1re MT : "+(r.result.target_ht_goals??"inconnue"));
@@ -108,11 +115,21 @@ function renderProspective(r,parent){
  para(div,r.stake.reason,"muted");para(div,r.defence.reason,"muted");
  const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Critères et sources";details.append(summary);
  para(details,r.reason);
+ if(r.disparity)para(details,r.disparity.reason,"muted");
+ if(r.context){
+   const w=r.context.windows["10"],t=w.target.metrics,o=w.opponent.metrics;
+   const rate=m=>m.n?m.yes+"/"+m.n+" ("+fmt.format(m.rate_pct)+" %)":"Non documenté";
+   para(details,"Contexte 10 matchs · même lieu");
+   for(const [label,m] of [["Référence offensive",t.reference],["Réaction après premier but encaissé",t.reaction],["Égalisation",t.equalized],["But en première mi-temps",t.first_half_scored],["Fragilité adverse comparable",o.conceded_comparable_or_weaker],["Avantage perdu par l'adversaire",o.lead_lost]])para(details,label+" : "+rate(m),"muted");
+ }else para(details,"Analyse contextuelle détaillée : données non documentées à la présélection.","muted");
+
  const table=document.createElement("table"), body=document.createElement("tbody");
  for(let i=0;i<5;i++){const t=r.target_history[i],o=r.opponent_history[i];const tr=document.createElement("tr");cell(tr,t.season+"/"+String(t.season+1).slice(-2));cell(tr,"D"+t.division+" · "+t.rank+"e · "+t.right.toUpperCase());cell(tr,"D"+o.division+" · "+o.rank+"e");body.append(tr)}
  table.append(body);const wrap=document.createElement("div");wrap.className="scroll";wrap.append(table);details.append(wrap);
  const sources=document.createElement("p");sources.className="source-list";
  const urls=[["Calendrier",r.fixture_source],["Dernier match",r.previous.source],["Enjeu",r.stake.source],["Défense",r.defence.source],...r.target_history.map(t=>["TOP "+t.season,t.source]),...r.opponent_history.map(t=>["Adversaire "+t.season,t.source])];
+ if(r.disparity)urls.push(["Disparité",r.disparity.source]);
+ if(r.context_history)for(const m of [...r.context_history.target,...r.context_history.opponent])urls.push(["Contexte "+m.day,m.source]);
  if(r.result)urls.push(["Résultat officiel",r.result.source]);
  urls.forEach(([label,url],i)=>{if(i)sources.append(" · ");sources.append(sourceLink(url,label))});details.append(sources);div.append(details);parent.append(div);
 }
@@ -122,13 +139,29 @@ async function loadProspective(){
   if(!result.ok)throw Error("registre indisponible");
   const d=await result.json();
   if(d.schema!=="team-goal-a-prospective-v1"||d.mode!=="experimental_source_review"||d.production_selections!==0)throw Error("registre incompatible");
-  metric("prospectiveMetrics","À venir",fmt.format(d.upcoming));metric("prospectiveMetrics","Gagnés / perdus",d.won+" / "+d.lost);metric("prospectiveMetrics","Taux expérimental",d.rate_pct===null?"Non mesuré":fmt.format(d.rate_pct)+" %");
+  metric("prospectiveMetrics","À venir",fmt.format(d.upcoming));metric("prospectiveMetrics","A initiale · gagnés / perdus",d.won+" / "+d.lost);metric("prospectiveMetrics","A initiale · taux",d.rate_pct===null?"Non mesuré":fmt.format(d.rate_pct)+" %");
+  const x=d.cohorts?.["team-goal-A-top4-1"];if(x)metric("prospectiveMetrics","TOP4 · gagnés / perdus",x.won+" / "+x.lost+(x.rate_pct===null?" · non mesuré":" · "+fmt.format(x.rate_pct)+" %"));
   $("prospectiveStatus").textContent="Observations pré-match sourcées, distinctes du backtest et des autres scanners. Aucun taux prédit.";
   for(const r of d.entries)renderProspective(r,$(r.status==="upcoming"?"prospectiveUpcoming":"prospectiveHistory"));
   if(!d.upcoming)para($("prospectiveUpcoming"),"Aucune sélection expérimentale vérifiée à venir.","muted");
   if(!d.entries.some(r=>r.status!=="upcoming"))para($("prospectiveHistory"),"Aucun résultat expérimental à ce jour.","muted");
  }catch(e){$("prospectiveStatus").textContent="Registre prospectif indisponible ; aucune sélection estimée."}
 }
-load();loadDocumentary();loadProspective();
+async function loadContext(){
+ try{
+  const result=await fetch("/api/experimental/context",{cache:"no-store"});
+  if(!result.ok)throw Error("audit indisponible");
+  const d=await result.json();
+  if(d.schema!=="context-audit-v1"||d.mode!=="descriptive_proxy"||d.production_selections!==0)throw Error("rapport incompatible");
+  const matches=d.coverage.reduce((n,x)=>n+x.matches,0);
+  metric("contextMetrics","Matchs examinés",fmt.format(matches));
+  metric("contextMetrics","+0,5 · dossiers proxy",fmt.format(d.team_goal.baseline.n));
+  metric("contextMetrics","BTTS · cas comparables",fmt.format(d.btts.baseline.n));
+  const rows=[["Référence offensive",d.team_goal.variants.reference],["Fragilité adverse",d.team_goal.variants.defence],["Référence + fragilité",d.team_goal.variants.combined],["BTTS · quatre concordances",d.btts.variants.four]];
+  for(const [label,cohort] of rows){const tr=document.createElement("tr");cell(tr,label);cell(tr,cohort.confirmed.n);cell(tr,cohort.confirmed.n?cohort.confirmed.won+"/"+cohort.confirmed.n:"—");cell(tr,cohort.insufficient.n);$("contextRows").append(tr)}
+  $("contextStatus").textContent="Qualité des données insuffisante pour valider les nouveaux filtres. Les résultats restent séparés de la méthode initiale.";
+ }catch(e){$("contextStatus").textContent="Audit indisponible ; aucune estimation."}
+}
+load();loadDocumentary();loadProspective();loadContext();
 </script>
 </body></html>
