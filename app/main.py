@@ -135,6 +135,19 @@ def experimental_team_goal_a_documentary():
         raise HTTPException(status_code=503, detail="Registre documentaire indisponible")
 
 
+@app.get("/api/experimental/context")
+def experimental_context():
+    """Frozen contextual audit; not a prediction or selection feed."""
+    path = Path(__file__).resolve().parents[1] / "experiments" / "team_goal_a" / "context_report.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("schema") != "context-audit-v1" or report.get("mode") != "descriptive_proxy" or report.get("production_selections") != 0:
+            raise ValueError("invalid contextual audit")
+        return report
+    except (OSError, ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=503, detail="Audit contextuel indisponible")
+
+
 @app.get("/api/experimental/team-goal-a/prospective")
 async def experimental_team_goal_a_prospective():
     """Source-reviewed prospective observations; independent of production."""
@@ -786,3 +799,4 @@ async def global_recurrence_fixtures(
     result["history_generated_at"] = cache.get("generated_at")
     result["errors"] = errors
     return result
+
