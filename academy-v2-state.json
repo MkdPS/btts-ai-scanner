@@ -1,4 +1,116 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "observations": {}
+  "observations": {
+    "[\"m_4E246K\",\"BTTS\"]": {
+      "source": {
+        "match_id": "m_4E246K",
+        "market": "BTTS",
+        "model_version": "btts-poisson-venue-v1",
+        "league": "Liga Portugal",
+        "home_team": "Santa Clara",
+        "away_team": "Vitória de Guimarães",
+        "kickoff_datetime_utc": "2026-12-20T20:30:00+00:00",
+        "observed_at": "2026-12-20T19:57:11.628248+00:00",
+        "scan_generated_at": "2026-12-20T19:57:11.638531+00:00",
+        "captured_at": "2026-12-20T20:01:24.125437+00:00",
+        "source_commit": "b9c861f7e8d0010f2e198e5e3f53435dcb7edde2",
+        "current": 26.62,
+        "calibrated_current": 54.310112908962225,
+        "research_identity": {
+          "league_id": "l_4QexZg",
+          "season": "2026/2027",
+          "home_team_id": "t_2TePe3",
+          "away_team_id": "t_2S7UQI"
+        },
+        "archive_commit": "53c7c34c8310ae2255cb241e05f54136b7fe2f8e",
+        "history_generated_at": "2026-12-20T02:47:58.265874+00:00",
+        "archive_cutoff_utc": "2026-12-19",
+        "checklist": {
+          "flags": {
+            "away_last_nonwin": false,
+            "away_conceded_last_two_away": false,
+            "home_wins_gt_losses_last_five": false,
+            "home_seven_goals_last_five": true,
+            "home_scored_last_two_home": true
+          },
+          "passes": false,
+          "evidence": {
+            "away_last_match": [
+              "2026-12-13",
+              true,
+              2,
+              1
+            ],
+            "away_last_two_away": [
+              [
+                "2026-11-02",
+                false,
+                0,
+                0
+              ],
+              [
+                "2026-12-06",
+                false,
+                0,
+                0
+              ]
+            ],
+            "home_last_five": [
+              [
+                "2026-11-01",
+                false,
+                2,
+                0
+              ],
+              [
+                "2026-11-08",
+                true,
+                1,
+                2
+              ],
+              [
+                "2026-11-28",
+                false,
+                2,
+                0
+              ],
+              [
+                "2026-12-05",
+                true,
+                2,
+                2
+              ],
+              [
+                "2026-12-12",
+                false,
+                0,
+                2
+              ]
+            ],
+            "home_last_two_home": [
+              [
+                "2026-11-08",
+                true,
+                1,
+                2
+              ],
+              [
+                "2026-12-05",
+                true,
+                2,
+                2
+              ]
+            ],
+            "home_goals_last_five": 7,
+            "home_matches_scored_last_five": 4,
+            "home_wins_last_five": 2,
+            "home_losses_last_five": 2
+          }
+        },
+        "context": null
+      },
+      "factual_pass": false,
+      "context": null
+    }
+  }
 }
