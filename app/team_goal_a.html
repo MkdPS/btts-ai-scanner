@@ -6,12 +6,20 @@
 <style>
 :root{color-scheme:dark;--bg:#0e1420;--card:#151e2c;--line:#253246;--txt:#e8eef5;--muted:#a9b6c8;--accent:#65d5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;padding:24px;margin:auto}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:18px 0 8px}h2{font-size:1.18rem;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{padding:14px;background:var(--bg);border-radius:10px}.num{font-size:1.8rem;font-weight:650;display:block;font-variant-numeric:tabular-nums}.tag{display:inline-block;font-size:.82rem;padding:4px 10px;border:1px solid #6b5c35;color:#f8d78b;border-radius:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}ul{padding-left:22px;margin:0}li{margin:6px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}p{margin:8px 0}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
 nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#101721}nav a{flex:1;text-align:center;padding:11px 6px;border-radius:9px;font-weight:650;color:var(--muted);font-size:14px}nav a[aria-current="page"]{background:#263b39;color:#b9fae6}nav a small{font-size:10px;color:#f8d78b}nav a:hover{color:var(--txt);text-decoration:none}@media(max-width:480px){main{padding:16px}nav a{font-size:12px}.panel{padding:14px}}
+.pick{padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--bg)}.pick h3{margin:4px 0;font-size:1.15rem}.pick .accent{color:var(--accent);font-weight:650}.pick .source-list{font-size:.86rem}.pick .muted{font-size:.9rem}.pick.result-won{border-color:#387e69}.pick.result-lost{border-color:#815051}
 </style>
 </head>
 <body><main>
 <nav aria-label="Navigation"><a href="/">Sélections</a><a href="/#historique">Historique</a><a href="/research/team-goal-a" aria-current="page">+0,5 TOP <small>Test</small></a></nav>
 <h1>+0,5 but TOP — version A</h1>
 <p class="muted">Recherche indépendante. Aucun signal ajouté aux sélections principales.</p>
+<div class="panel">
+  <h2>Sélections expérimentales pré-match</h2>
+  <div class="grid" id="prospectiveMetrics"></div>
+  <p class="muted" id="prospectiveStatus" role="status">Chargement des sélections…</p>
+  <div id="prospectiveUpcoming"></div>
+  <details><summary>Historique expérimental</summary><div id="prospectiveHistory"></div></details>
+</div>
 <div class="panel">
   <span class="tag" id="status" role="status">Chargement…</span>
   <h2 style="margin-top:12px">Validation stricte</h2>
@@ -86,6 +94,41 @@ async function loadDocumentary(){
   for(const e of d.contexts){const li=document.createElement("li");const title=document.createElement("strong");title.textContent=e.day+" · "+e.home+" – "+e.away;li.append(title,document.createElement("br"),e.reason+" ",sourceLink(e.source_url,"Source du "+e.published_date));$("docContexts").append(li)}
  }catch(e){$("docStatus").textContent="Registre indisponible ; aucune donnée estimée."}
 }
-load();loadDocumentary();
+const dateParis=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",dateStyle:"medium",timeStyle:"short"});
+function para(parent,value,className=""){const p=document.createElement("p");p.textContent=value;if(className)p.className=className;parent.append(p);return p}
+function renderProspective(r,parent){
+ const div=document.createElement("article");div.className="pick result-"+r.status;
+ para(div,r.country+" · "+r.league+" · "+dateParis.format(new Date(r.kickoff_utc))+" (Paris)","muted");
+ const h=document.createElement("h3");h.textContent=r.home+" — "+r.away;div.append(h);
+ para(div,r.target+" marque au moins un but · TOP "+r.top_level,"accent");
+ const labels={upcoming:"À venir · expérimental",pending:"Résultat en attente de vérification",won:"Gagné",lost:"Perdu"};
+ para(div,labels[r.status]||"Statut inconnu"); 
+ if(r.result)para(div,"Buts de l'équipe ciblée : "+r.result.target_goals+" · 1re MT : "+(r.result.target_ht_goals??"inconnue"));
+ para(div,"Précédent championnat : "+r.previous.opponent+" · "+r.previous.scored+"–"+r.previous.conceded+" ("+(r.previous.side==="away"?"extérieur":"domicile")+")","muted");
+ para(div,r.stake.reason,"muted");para(div,r.defence.reason,"muted");
+ const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Critères et sources";details.append(summary);
+ para(details,r.reason);
+ const table=document.createElement("table"), body=document.createElement("tbody");
+ for(let i=0;i<5;i++){const t=r.target_history[i],o=r.opponent_history[i];const tr=document.createElement("tr");cell(tr,t.season+"/"+String(t.season+1).slice(-2));cell(tr,"D"+t.division+" · "+t.rank+"e · "+t.right.toUpperCase());cell(tr,"D"+o.division+" · "+o.rank+"e");body.append(tr)}
+ table.append(body);const wrap=document.createElement("div");wrap.className="scroll";wrap.append(table);details.append(wrap);
+ const sources=document.createElement("p");sources.className="source-list";
+ const urls=[["Calendrier",r.fixture_source],["Dernier match",r.previous.source],["Enjeu",r.stake.source],["Défense",r.defence.source],...r.target_history.map(t=>["TOP "+t.season,t.source]),...r.opponent_history.map(t=>["Adversaire "+t.season,t.source])];
+ if(r.result)urls.push(["Résultat officiel",r.result.source]);
+ urls.forEach(([label,url],i)=>{if(i)sources.append(" · ");sources.append(sourceLink(url,label))});details.append(sources);div.append(details);parent.append(div);
+}
+async function loadProspective(){
+ try{
+  const result=await fetch("/api/experimental/team-goal-a/prospective",{cache:"no-store"});
+  if(!result.ok)throw Error("registre indisponible");
+  const d=await result.json();
+  if(d.schema!=="team-goal-a-prospective-v1"||d.mode!=="experimental_source_review"||d.production_selections!==0)throw Error("registre incompatible");
+  metric("prospectiveMetrics","À venir",fmt.format(d.upcoming));metric("prospectiveMetrics","Gagnés / perdus",d.won+" / "+d.lost);metric("prospectiveMetrics","Taux expérimental",d.rate_pct===null?"Non mesuré":fmt.format(d.rate_pct)+" %");
+  $("prospectiveStatus").textContent="Observations pré-match sourcées, distinctes du backtest et des autres scanners. Aucun taux prédit.";
+  for(const r of d.entries)renderProspective(r,$(r.status==="upcoming"?"prospectiveUpcoming":"prospectiveHistory"));
+  if(!d.upcoming)para($("prospectiveUpcoming"),"Aucune sélection expérimentale vérifiée à venir.","muted");
+  if(!d.entries.some(r=>r.status!=="upcoming"))para($("prospectiveHistory"),"Aucun résultat expérimental à ce jour.","muted");
+ }catch(e){$("prospectiveStatus").textContent="Registre prospectif indisponible ; aucune sélection estimée."}
+}
+load();loadDocumentary();loadProspective();
 </script>
 </body></html>

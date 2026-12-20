@@ -149,3 +149,30 @@ Le registre n'alimente aucun scanner de production. Les statistiques strictes
 restent distinctes du pré-audit. Étape suivante : revue indépendante des
 dossiers, avec preuve du statut, de la disparité et de l'enjeu avant
 rapprochement avec les résultats, puis validation prospective.
+
+### Suivi prospectif
+
+Le registre distinct `top-a-results/prospective.json` est lu par l'API
+`/api/experimental/team-goal-a/prospective`. Chaque nouvelle observation est
+ajoutée avant coup d'envoi après vérification humaine ou documentaire des
+sources, avec la date de saisie, les cinq saisons précédentes, le statut,
+la disparité, le précédent match opposé, l'enjeu pré-match et la récurrence
+défensive. `prospective.py` contrôle la cohérence du dossier, pas l'exactitude
+des pages distantes. Le registre n'est pas un modèle de probabilité ni un
+backtest et n'alimente aucun scanner de production.
+
+La version A top-flight conserve le TOP 3 exclusivement à domicile.
+Les divisions inférieures, où les qualifications européennes ne sont pas
+applicables, nécessitent une variante séparée. Un classement actualisé
+doit être revérifié avant le match. Après coup d'envoi sans résultat
+officiel, le dossier passe en attente, jamais automatiquement en perte.
+
+Une observation proposée par l'utilisateur et vérifiée sur sources est
+conservée comme telle ; elle ne constitue pas un test prospectif indépendant
+du processus automatique. Résultat à renseigner uniquement après la fin
+du match avec source et date de vérification. Pour reproduire la validation
+du premier dossier :
+
+```sh
+python -m experiments.team_goal_a.prospective tests/fixtures/team_goal_a_first_observation.json
+```
