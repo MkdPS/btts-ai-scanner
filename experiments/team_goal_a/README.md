@@ -123,3 +123,29 @@ jamais transformés en défaite ; bornes basse et haute. Aucune minute précise 
 buts des archives sauf cas vérifié manuellement. Sans historique des cotes,
 pas de ROI. Corrélation des équipes et saisons ; faible échantillon, recherche
 descriptives. Objectif de 1 000 confrontations strictement documentées non atteint.
+
+### Registre documentaire indépendant (Premier League)
+
+`qualification_registry.json` consigne les droits européens par classement
+2018/19–2025/26 avec liens officiels. Les voies de coupe seules restent distinctes.
+Le titre est attesté positivement, jamais déduit de l'absence de source.
+`documentary.py` produit une file historique 2023/24–2024/25 sans résultat
+du match cible, à partir de cinq saisons précédentes et du précédent match de
+championnat. Les niveaux documentaires ne sont pas des TOP définitifs.
+`context_evidence.json` contient uniquement des enjeux sourcés avant la date
+du match. Ces dossiers sont rétrospectifs et non validés en aveugle.
+
+Reproduction avec les archives déjà téléchargées par `fetch_sources.py` :
+
+```sh
+python -m experiments.team_goal_a.documentary --sources sources \
+  --registry experiments/team_goal_a/qualification_registry.json \
+  --stakes experiments/team_goal_a/context_evidence.json \
+  --queue experiments/team_goal_a/review_queue.json \
+  --summary experiments/team_goal_a/documentary_report.json
+```
+
+Le registre n'alimente aucun scanner de production. Les statistiques strictes
+restent distinctes du pré-audit. Étape suivante : revue indépendante des
+dossiers, avec preuve du statut, de la disparité et de l'enjeu avant
+rapprochement avec les résultats, puis validation prospective.

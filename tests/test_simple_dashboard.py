@@ -9,10 +9,12 @@ HTML=(ROOT/"app/simple_dashboard.html").read_text(encoding="utf-8")
 MAIN=(ROOT/"app/main.py").read_text(encoding="utf-8")
 
 class SimpleDashboardTests(unittest.TestCase):
-    def test_only_two_navigation_views_and_preserve_research(self):
+    def test_two_primary_views_plus_independent_research_tab(self):
         self.assertIn('data-view="selections"',HTML)
         self.assertIn('data-view="history"',HTML)
         self.assertEqual(HTML.count('data-view="'),2)
+        self.assertEqual(HTML.count('href="/research/team-goal-a"'),1)
+        self.assertIn('location.hash==="#historique"',HTML)
         self.assertIn('with_name("simple_dashboard.html")',MAIN)
         self.assertIn('@app.get("/research"',MAIN)
         self.assertIn('href="/research"', HTML)
