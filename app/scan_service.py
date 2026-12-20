@@ -1,4 +1,4 @@
-"""Run the three scanners using the prebuilt historical cache."""
+"""Run active scanners using the prebuilt historical cache."""
 from __future__ import annotations
 
 import json
@@ -23,6 +23,10 @@ from .prospective_audit import timestamp
 
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
 THRESHOLD = 75.0
+# Temporary research focus, 20 Dec 2026. Preserve engines, event cache and
+# historical settlements; do not make new timing selections/evaluations.
+ACTIVE_SCANNERS = frozenset({"BTTS"})
+PAUSED_SCANNERS = frozenset({"First Half Goal", "Late Goal", "Late Goal Timing"})
 SCAN_NOTE = (
     "Prévisions calculées sur les 7 dates UTC à partir d'aujourd'hui. "
     "BTTS est une estimation en pourcentage. First Half Goal est une note sur 100 "
@@ -342,7 +346,7 @@ async def run_global_scan() -> dict:
 
     live_matches = [match for match in matches if _is_live(_status(match))]
     live_snapshot_ids = set()
-    if live_matches:
+    if live_matches and ACTIVE_SCANNERS & {"Late Goal", "Late Goal Timing"}:
         # Rotate the 55 snapshot slots between runs; Free allows 60/minute.
         slot = int(now.timestamp() // 1800)
         start = (slot * 55) % len(live_matches)
@@ -464,7 +468,7 @@ async def run_global_scan() -> dict:
         live_observed_at = fixture_received_at.get(str(match.get('id')))
         minute, stoppage_elapsed, stoppage_total = _live_clock(None, match)
         needs_stoppage_clock = minute is not None and minute >= 90 and stoppage_total is None
-        if _is_live(status) and (minute is None or needs_stoppage_clock) and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
+        if ACTIVE_SCANNERS & {"Late Goal", "Late Goal Timing"} and _is_live(status) and (minute is None or needs_stoppage_clock) and live_calls < 55 and str(match.get("id")) in live_snapshot_ids:
             try:
                 live_payload = await get_pitchapi_match_live(str(match.get("id")))
                 live_observed_at = datetime.now(timezone.utc).isoformat()
@@ -483,7 +487,7 @@ async def run_global_scan() -> dict:
 
         # The target is a goal in the entire first half, not a future live goal.
         # Scoring after kickoff could count a goal already scored.
-        first_half_candidate = _is_prematch_candidate(status, kickoff, datetime.now(timezone.utc))
+        first_half_candidate = "First Half Goal" in ACTIVE_SCANNERS and _is_prematch_candidate(status, kickoff, datetime.now(timezone.utc))
         if first_half_candidate:
             if history.get("events_complete") is not True:
                 first_half_blocked_incomplete_history += 1
@@ -520,7 +524,7 @@ async def run_global_scan() -> dict:
         # Late Goal is a live-only strategy. Upcoming fixtures are never
         # scored here; historical pre-match estimates belong to a different
         # strategy and must not be mixed with live 75+ opportunities.
-        late_goal_is_live_candidate = _is_late_goal_candidate(status, minute)
+        late_goal_is_live_candidate = "Late Goal" in ACTIVE_SCANNERS and _is_late_goal_candidate(status, minute)
         if late_goal_is_live_candidate:
             if history.get("events_complete") is not True:
                 late_goal_blocked_incomplete_history += 1
@@ -556,7 +560,7 @@ async def run_global_scan() -> dict:
 
 
         # Fourth strategy: experimental live timing, independent from Late Goal.
-        timing_candidate = _is_live(status) and minute is not None and minute >= 75
+        timing_candidate = "Late Goal Timing" in ACTIVE_SCANNERS and _is_live(status) and minute is not None and minute >= 75
         if timing_candidate:
             if history.get("events_complete") is not True:
                 timing_blocked_incomplete_history += 1
@@ -648,6 +652,7 @@ async def run_global_scan() -> dict:
             if scanner_name in item["scanners"]
         ]
         scanner_summary[scanner_name] = {
+            "state": "active" if scanner_name in ACTIVE_SCANNERS else "paused",
             "evaluated": len(evaluated),
             "selected": sum(1 for result in evaluated if result.get("selected")),
             "below_threshold": sum(1 for result in evaluated if not result.get("selected")),
@@ -726,12 +731,17 @@ async def run_global_scan() -> dict:
                 "Des matchs étaient éligibles en direct, mais les statistiques historiques nécessaires étaient incomplètes."
             )
 
+    for scanner_name in PAUSED_SCANNERS:
+        scanner_summary[scanner_name]["evaluation_note"] = "En pause : aucune nouvelle évaluation ni sélection; historique conservé."
+
     # Keep the provider's kickoff date/time separate from the UTC scan date.
     for item in results:
         item["scan_date_utc"] = date
 
     LATEST_SCAN = {
         "status": "ok",
+        "active_scanners": sorted(ACTIVE_SCANNERS),
+        "paused_scanners": sorted(PAUSED_SCANNERS),
         "generated_at": completed_at.isoformat(),
         "scan_started_at": now.isoformat(),
         "prematch_blocked_kickoff": prematch_blocked_kickoff,
@@ -767,7 +777,8 @@ async def run_global_scan() -> dict:
         "threshold": THRESHOLD,
         "xg_used": False,
         "live_snapshots_used": live_calls,
-        "note": SCAN_NOTE,
+        "note": "BTTS initial actif; méthodes timing en pause temporaire. " + SCAN_NOTE,
     }
     LATEST_SCAN_FETCHED_AT = time.monotonic()
     return LATEST_SCAN
+
