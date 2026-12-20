@@ -1,6 +1,6 @@
 {
   "protocol": "ldem-prospective-v1",
-  "updated_at": "2026-12-20T16:52:32.038744+00:00",
+  "updated_at": "2026-12-20T18:44:58.414007+00:00",
   "threshold": 75,
   "capture": {
     "new": 0,
@@ -12,20 +12,19 @@
       "outside_domestic_whitelist": 613
     },
     "source_admission": {
-      "new": 121,
+      "new": 108,
       "excluded": {
-        "not_verified_prematch_or_too_late": 1,
         "already_settled_or_kickoff_conflict": 1
       }
     }
   },
   "captured": 167,
-  "decided": 27,
-  "unresolved": 140,
+  "decided": 42,
+  "unresolved": 125,
   "resolution": {
-    "settled": 27,
-    "awaiting_verified_result": 20,
-    "awaiting_result": 120
+    "settled": 42,
+    "awaiting_verified_result": 19,
+    "awaiting_result": 106
   },
   "context_missing": 21,
   "fully_documented_reviews": 0,
@@ -43,16 +42,16 @@
       "pending": 4
     },
     "observable_checklist_only": {
-      "selected": 2,
-      "won": 2,
-      "lost": 0,
-      "hit_rate": 100.0,
+      "selected": 4,
+      "won": 3,
+      "lost": 1,
+      "hit_rate": 75.0,
       "wilson_95": [
-        34.24,
-        100.0
+        30.06,
+        95.44
       ],
       "total_signals": 21,
-      "pending": 19
+      "pending": 17
     },
     "poisson_and_observable_checklist": {
       "selected": 0,
@@ -117,92 +116,6 @@
     }
   },
   "upcoming_to_document": [
-    {
-      "match_id": "m_0s01wq",
-      "home_team": "Deportivo Alavés",
-      "away_team": "Elche",
-      "league": "LaLiga",
-      "kickoff_datetime_utc": "2026-12-20T17:30:00+00:00",
-      "poisson": 49.06,
-      "research_identity": {
-        "league_id": "l_0ErfuF",
-        "season": "2026/2027",
-        "home_team_id": "t_1cpTpB",
-        "away_team_id": "t_2PLTQW"
-      },
-      "evidence": {
-        "away_last_match": [
-          "2026-12-11",
-          true,
-          0,
-          0
-        ],
-        "away_last_two_away": [
-          [
-            "2026-11-23",
-            false,
-            1,
-            1
-          ],
-          [
-            "2026-12-06",
-            false,
-            0,
-            2
-          ]
-        ],
-        "home_last_five": [
-          [
-            "2026-11-06",
-            false,
-            0,
-            0
-          ],
-          [
-            "2026-11-21",
-            true,
-            3,
-            1
-          ],
-          [
-            "2026-11-28",
-            false,
-            2,
-            1
-          ],
-          [
-            "2026-12-04",
-            true,
-            2,
-            2
-          ],
-          [
-            "2026-12-12",
-            false,
-            3,
-            3
-          ]
-        ],
-        "home_last_two_home": [
-          [
-            "2026-11-21",
-            true,
-            3,
-            1
-          ],
-          [
-            "2026-12-04",
-            true,
-            2,
-            2
-          ]
-        ],
-        "home_goals_last_five": 10,
-        "home_matches_scored_last_five": 4,
-        "home_wins_last_five": 2,
-        "home_losses_last_five": 0
-      }
-    },
     {
       "match_id": "m_3tYMXU",
       "home_team": "FC Goa",
