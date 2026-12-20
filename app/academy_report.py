@@ -58,6 +58,9 @@ def load_report():
     except (ImportError,ValueError,TypeError,KeyError,AttributeError):
         r["ldem_review_queue"]={"status":"unavailable","rows":[],"strict_validated":None}
     r["ldem_prospective_v2"]=load_prospective_v2()
+    # Documentary facts, separate from algorithmic admission and results.
+    from experiments.academy.structural_evidence import load_registry
+    r["structural_documentation"]=load_registry()
     return r
 
 V2_URL="https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/ldem-validation-results/academy-v2-report.json"
@@ -86,4 +89,23 @@ def load_prospective_v2():
         updated=datetime.fromisoformat(raw["updated_at"].replace("Z","+00:00"))
         fresh=timedelta(0)<=datetime.now(timezone.utc)-updated<=timedelta(hours=2)
     except (ValueError,TypeError,AttributeError):fresh=False
-    return {"status":"ok" if fresh else "stale","report":raw}
+    return {"status":"ok" if fresh else "stale","report":raw,
+            "queue_status":review_queue_status(raw)}
+
+
+def review_queue_status(raw,now=None):
+    """A new report alone is not proof of fresh scanner data."""
+    from datetime import timedelta
+    now=now or datetime.now(timezone.utc)
+    q=raw.get("review_queue")
+    if not isinstance(q,dict) or q.get("status")!="fresh" or not all(isinstance(q.get(k),list) for k in ("rows","documented_exclusions")):
+        return "unavailable"
+    try:
+        scan=datetime.fromisoformat(q["scan_generated_at"].replace("Z","+00:00"))
+        history=datetime.fromisoformat(q["history_generated_at"].replace("Z","+00:00"))
+        report=datetime.fromisoformat(raw["updated_at"].replace("Z","+00:00"))
+        if history.date()!=now.date() or not history<=scan<=report<=now or now-scan>timedelta(minutes=45):
+            return "stale"
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return "unavailable"
+    return "ok"

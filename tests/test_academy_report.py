@@ -35,3 +35,13 @@ class AcademyIntegrationTest(unittest.TestCase):
         self.assertIn(b"Version corrig",asyncio.run(academy_ldem_dashboard()).body)
         with patch("app.ldem_report.load_report",return_value={"prospective_status":"stale"}), patch("app.academy_report.load_prospective_v2",return_value={"status":"waiting","report":None}):
             self.assertEqual(academy_research()["ldem_review_queue"]["status"],"unavailable")
+
+    def test_queue_source_clock(self):
+        from app.academy_report import review_queue_status
+        from datetime import timedelta
+        now=datetime(2026,12,20,20,tzinfo=timezone.utc)
+        r={'updated_at':'2026-12-20T19:58:00Z','review_queue':{'status':'fresh','rows':[],
+            'documented_exclusions':[],'scan_generated_at':'2026-12-20T19:55:00Z','history_generated_at':'2026-12-20T02:00:00Z'}}
+        self.assertEqual(review_queue_status(r,now),'ok')
+        self.assertEqual(review_queue_status(r,now+timedelta(minutes=46)),'stale')
+        r['review_queue']['status']='unavailable';self.assertEqual(review_queue_status(r,now),'unavailable')

@@ -13,6 +13,8 @@
 <div class="grid" id="liveMetrics"></div><div id="strictUpcoming"></div>
 <p class="muted">Un dossier incomplet reste à vérifier. Aucun dossier partiel ne devient une sélection.</p>
 <details><summary>Historique prospectif v2</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
+<details><summary>Dossiers à documenter · 7 jours</summary><p id="radarStatus" class="muted"></p><div id="radar"></div>
+<div id="radarExcluded"></div></details>
 <details><summary>Archive des dossiers v1 partiels (historique)</summary>
 <p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
 <div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
@@ -55,6 +57,15 @@ async function load(){
      }
    }
  }else{by('liveStatus').textContent='Registre actuellement indisponible.';}
+ const radar=live&&live.review_queue;
+ if(v&&v.queue_status==='ok'&&radar){
+   const upcoming=radar.rows.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
+   const excluded=radar.documented_exclusions.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
+   by('radarStatus').textContent=upcoming.length+' dossier(s) partiel(s) · '+excluded.length+' exclusion(s) structurelle(s). Source du '+date(radar.scan_generated_at)+'. Nouvelle vérification avant le match obligatoire.';
+   for(const m of upcoming){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Checklist factuelle satisfaite sur les données du jour. '+m.evidence.home_goals_last_five+' buts de l’équipe à domicile sur 5 matchs.'),el('p','À vérifier : statut TOP1/2 extérieur, disparité, enjeu et comportement offensif.','muted'));by('radar').append(b)}
+   for(const m of excluded){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · Exclu du LDEM','muted'),el('p',m.structural_evidence.note));by('radarExcluded').append(b)}
+   if(!upcoming.length&&!excluded.length)by('radar').append(el('p','Aucun dossier factuel sur cette fenêtre.'));
+ }else by('radarStatus').textContent='Radar temporairement indisponible ou données trop anciennes. Aucun dossier supposé.';
  stat('metrics','Matchs audités',r.counts.matches);
  stat('metrics','Dossiers factuels corrigés',l.corrected_facts.n);
  stat('metrics','Taux factuel partiel',pct(l.corrected_facts.rate_pct));

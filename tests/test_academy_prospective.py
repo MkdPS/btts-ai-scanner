@@ -74,3 +74,31 @@ class ProspectiveV2Tests(unittest.TestCase):
         self.assertEqual(enroll(empty_state(),data)["excluded"]["not_same_utc_day_or_history_not_today"],1)
         data=inputs();data[0]["history_generated_at"]=data[3]["generated_at"]="2026-12-20T02:00:00Z"
         self.assertEqual(enroll(empty_state(),data)["excluded"]["not_same_utc_day_or_history_not_today"],1)
+
+    def test_queue_is_not_prospective_selection_and_not_stale(self):
+        data=inputs();data[0]['all_matches'][0]['kickoff_datetime_utc']='2026-12-22T12:00:00Z'
+        state=empty_state();summary=enroll(state,data)
+        q=summary['review_queue'];self.assertEqual(q['status'],'fresh')
+        self.assertEqual(len(q['rows']),1)
+        self.assertEqual(q['rows'][0]['status'],'needs_context_and_recheck')
+        self.assertEqual(state['observations'],{})
+        r=report(state,data[1],NOW,summary)
+        self.assertEqual(r['strict']['total'],0)
+        self.assertEqual(r['review_queue'],q)
+        # Venue correction applies to the preparation queue as well.
+        data=inputs(False);data[0]['all_matches'][0]['kickoff_datetime_utc']='2026-12-22T12:00:00Z'
+        self.assertEqual(enroll(empty_state(),data)['review_queue']['rows'],[])
+        data=inputs();data[0]['all_matches'][0]['kickoff_datetime_utc']='2026-12-29T12:00:00Z'
+        self.assertEqual(enroll(empty_state(),data)['review_queue']['rows'],[])
+        data=inputs();data[0]['history_generated_at']=data[3]['generated_at']='2026-12-20T02:00:00Z'
+        self.assertEqual(enroll(empty_state(),data)['review_queue']['status'],'unavailable')
+
+    def test_documented_contradiction_cannot_be_contextually_admitted(self):
+        from unittest.mock import patch
+        data=inputs();state=empty_state();enroll(state,data)
+        row=next(iter(state['observations'].values()))['source'];rev=source_review(row)
+        with patch('experiments.academy.prospective.negative_top_evidence',return_value={'status':'documented_non_top12'}):
+            summary=enroll(state,data,{'new':rev})
+        self.assertEqual(summary['new_context'],0)
+        self.assertEqual(summary['review_queue']['rows'],[])
+        self.assertEqual(len(summary['review_queue']['documented_exclusions']),1)

@@ -103,3 +103,32 @@ ambition evidence, and exact fixture/criterion claims, including stake type and
 consequence. No invented positive evidence.
 The previously scheduled LDEM workflow now exclusively publishes v2 state and
 report in separate files on ldem-validation-results, retaining v1 files unchanged.
+
+## Rolling evidence worklist (not selections)
+
+The v2 collector also rebuilds a seven-day rolling LDEM worklist from the same
+fresh verified source inputs, with the corrected factual checklist. Entries
+are never imported into the prospective cohort merely because they appear in
+this worklist. Same-day rechecking, fresh scan/history, stable fixture identity
+and all independently reviewed context remain necessary for strict admission.
+The UI hides the worklist if scanner input is older than 45 minutes or the
+history is not from the current UTC day. No prior worklist is reused.
+
+`structural_evidence.json` starts a negative documentary registry: official
+Liga Portugal historical tables show Académico de Viseu in D2 for all five
+preceding seasons, 2021/22–2025/26. It cannot be an established TOP1/2 in the
+Portuguese top flight under the protocol. This does not assign TOP4 or infer
+match outcome. A stable league/team/season mapping is required; the cited
+league sources and target fixture were checked independently on 20 Dec 2026.
+The JSON validation is not automated verification of source content. Additional
+clubs and leagues remain unknown until their evidence is checked.
+
+First financial documentary dossier: SC Braga's full SAD personnel expense
+figures for 2021/22–2025/26 (2022/23 and 2024/25 official financial statements;
+2025/26 copy of the financial statement hosted by Publicnow). This is actual
+personnel expense, not the forecast budget or player payroll alone. The club's
+2023/24 annual report documents its Champions League goal. Viseu's five annual
+accounts were located on the official club site but amounts were not extracted
+and remain null. No financial ratio or strict classification inferred from
+these incomplete comparative data. The evidence is accessible under the
+collapsed structural documentation on `/research/team-goal-a` and in the API.

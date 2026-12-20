@@ -16,6 +16,7 @@ from experiments.model_validation import ldem_shadow, shadow
 from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim
+from .structural_evidence import load_registry, negative_top_evidence
 
 PROTOCOL="academy-ldem-prospective-v2"
 START=datetime(2026,12,20,20,0,tzinfo=timezone.utc)
@@ -92,23 +93,44 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
     fresh=ldem_shadow.empty_state()
     source=ldem_shadow.capture(fresh,scan,ledger,archive,cache,{"reviews":{}},source_commit,archive_commit,now)
     excluded=Counter();new=contexts=0
+    registry=load_registry(); queue=[]; contradictions=[]
     for key,row in fresh["observations"].items():
         kick=timestamp(row["kickoff_datetime_utc"]);generated=timestamp(row["history_generated_at"])
+        facts=corrected(row)
+        # A rolling worklist, not a frozen cohort. Upcoming results may change
+        # its checklist. Use only a fresh verified reconstruction and today's
+        # history, never import prior queue entries or stale history.
+        negative=negative_top_evidence(row['research_identity'],registry,now.date().isoformat())
+        if facts and generated.date()==now.date() and now<kick<now+timedelta(days=7):
+            dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc',
+                'research_identity','history_generated_at','archive_cutoff_utc','source_commit','archive_commit')}
+            dossier.update(evidence=row['checklist']['evidence'],status='needs_context_and_recheck',
+                missing=['TOP1/2 sur cinq saisons',*CONTEXT],
+                source_observed_at=row['observed_at'])
+            if negative:
+                dossier.update(status='documented_non_top12',structural_evidence=negative)
+                contradictions.append(dossier)
+            else:queue.append(dossier)
         if kick.date()!=now.date() or generated.date()!=now.date():
             excluded["not_same_utc_day_or_history_not_today"]+=1;continue
-        facts=corrected(row)
         if key not in state["observations"]:
             state["observations"][key]={"source":row,"factual_pass":facts,"context":None}
             new+=1
         stored=state["observations"][key]; original=stored["source"]
         # A late review may be admitted only against a fresh unchanged input.
-        if (stored["context"] is None and stored["factual_pass"] and facts
+        if (not negative and stored["context"] is None and stored["factual_pass"] and facts
             and all(original[k]==row[k] for k in ("research_identity","kickoff_datetime_utc","checklist"))):
             admitted=context(row,reviews,now)
             if admitted:
                 stored["context"]=admitted;contexts+=1
     validate(state)
-    return {"new":new,"new_context":contexts,"excluded":dict(excluded),"source":source}
+    return {"new":new,"new_context":contexts,"excluded":dict(excluded),"source":source,
+            "review_queue":{"rows":sorted([r for r in queue if not any(v["context"] is not None
+                and v["source"]["match_id"]==r["match_id"] for v in state["observations"].values())],key=lambda r:r['kickoff_datetime_utc']),
+            "documented_exclusions":sorted(contradictions,key=lambda r:r['kickoff_datetime_utc']),
+            "status":"fresh" if fresh['observations'] and any(timestamp(r['history_generated_at']).date()==now.date()
+                for r in fresh['observations'].values()) else "unavailable", "horizon_days":7,
+                "scan_generated_at":scan.get("generated_at"),"history_generated_at":scan.get("history_generated_at")}}
 
 
 def report(state,ledger,now,capture_summary):
@@ -126,7 +148,8 @@ def report(state,ledger,now,capture_summary):
         subset=[r for r in rows if predicate(r)]
         return dict(basic_stats([r for r in subset if r["outcome"] is not None]),
                     total=len(subset),pending=sum(r["outcome"] is None for r in subset))
-    return dict(protocol=PROTOCOL,updated_at=now.isoformat(),capture=capture_summary,
+    return dict(protocol=PROTOCOL,updated_at=now.isoformat(),capture={k:v for k,v in capture_summary.items() if k!="review_queue"},
+                review_queue=capture_summary.get("review_queue",{"status":"unavailable","rows":[],"documented_exclusions":[]}),
                 total_observations=len(rows),baseline=stats(lambda r:True),
                 factual=stats(lambda r:r["factual_pass"]),strict=stats(lambda r:r["strict_reviewed"]),
                 # All rows are measurements, not official production selections.
