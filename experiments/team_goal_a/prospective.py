@@ -13,6 +13,7 @@ BRANCH_URL = "https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/top-a-resu
 STAKE_KINDS = {"title", "champions_league", "europa", "conference", "survival", "europe"}
 RIGHTS = {"ucl", "uel", "uecl", "none"}
 METHOD = "team-goal-A-1"
+TOP4_METHOD = "team-goal-A-top4-1"
 
 
 def instant(value):
@@ -72,6 +73,82 @@ def structural_level(rows):
     return None
 
 
+def verified_maintenance(rows, observed):
+    """Positive evidence, not the legacy rank-band 4."""
+    count = 0
+    for r in rows:
+        if r.get("maintenance_attested") is True:
+            if r["division"] != 1 or r["right"] != "none" or r["title_attested"]:
+                raise ValueError("invalid maintenance evidence")
+            text(r["maintenance_reason"]); source(r["maintenance_source"])
+            if date.fromisoformat(r["maintenance_as_of"]) > observed.date():
+                raise ValueError("future maintenance evidence")
+            count += 1
+    return count >= 4
+
+
+def context_snapshot(row):
+    """Optional pre-observation source dossier. Missing data stay unmeasured.
+
+    No contextual filter changes eligibility or historical A-1 settlement.
+    Each previous match must have been completed before the observation day.
+    The review must certify returned scores, identity and level source.
+    """
+    from .context_features import Goal, Observation, profile, known_level, sequence, four_directions
+    ctx = row.get("context_history")
+    if ctx is None:
+        return None
+    observed = instant(row["observed_at"])
+    cutoff = observed.date()
+    if instant(ctx["verified_at"]) > observed:
+        raise ValueError("context after observation")
+    def parse(values):
+        if not isinstance(values,list) or len(values)>20:
+            raise ValueError("max 20 source-reviewed league matches")
+        out=[]
+        for m in values:
+            day=date.fromisoformat(m["day"])
+            if day>=cutoff or m["competition_type"]!="league" or m["status"]!="finished":
+                raise ValueError("context not strictly historical league")
+            source(m["source"]); text(m["match_id"]);text(m["opponent"])
+            if m["venue"] not in ("home","away"):
+                raise ValueError("invalid historical venue")
+            level=m.get("opponent_level")
+            if level is not None:
+                if not known_level(level):raise ValueError("invalid opponent level")
+                source(m["level_source"])
+                if date.fromisoformat(m["level_as_of"])>=day:
+                    raise ValueError("future opponent level")
+            g=number(m["scored"]); c=number(m["conceded"])
+            hs=m.get("ht_scored");hc=m.get("ht_conceded")
+            if hs is not None and number(hs)>g or hc is not None and number(hc)>c:
+                raise ValueError("invalid halftime")
+            events=m.get("goals")
+            if events is not None:
+                source(m["event_source"])
+                if m.get("goal_order_verified") is not True:
+                    raise ValueError("goal sequence must be sourced")
+                events=tuple(Goal(e["side"],e["period"],e["minute"],e.get("kind","unknown")) for e in events)
+            o=Observation(m["match_id"],day,m["venue"],m["opponent"],level,g,c,hs,hc,events)
+            if events is not None and sequence(o) is None:
+                raise ValueError("context goal sequence does not reconcile")
+            out.append(o)
+        if len({m.match_id for m in out})!=len(out) or len({m.day for m in out})!=len(out):
+            raise ValueError("duplicate historical observation")
+        return out
+    t,o=parse(ctx["target"]),parse(ctx["opponent"])
+    target_level=row["top_level"]
+    opponent_level=structural_level(row["opponent_history"])
+    side=row["side"]; other="away" if side=="home" else "home"
+    windows={}
+    for w in (5,10,20):
+        tp=profile(t,cutoff,opponent_level,w,side)
+        op=profile(o,cutoff,target_level,w,other)
+        windows[str(w)]=dict(target=tp,opponent=op,directions=four_directions(tp,op))
+    return dict(version="context-v1",windows=windows,verified_at=ctx["verified_at"],
+                note="Indicateurs descriptifs pré-match, sans score prédictif.")
+
+
 def validate_entry(row):
     for k in ("id","league","country","home","away","target","opponent","reason"):
         text(row[k])
@@ -91,10 +168,28 @@ def validate_entry(row):
     target_hist = history(row["target_history"],year,observed)
     opp_hist = history(row["opponent_history"],year,observed)
     t,o = structural_level(target_hist),structural_level(opp_hist)
-    if t not in (1,2,3) or row["top_level"] != t or o is None or o <= t:
-        raise ValueError("status / disparity unsupported")
-    if row["side"] == "away" and t == 3:
-        raise ValueError("TOP3 away excluded")
+    method = row.get("method_version", METHOD)
+    if method == METHOD:
+        if t not in (1,2,3) or row["top_level"] != t or o is None or o <= t:
+            raise ValueError("status / disparity unsupported")
+        if row["side"] == "away" and t == 3:
+            raise ValueError("TOP3 away excluded")
+    elif method == TOP4_METHOD:
+        # Distinct experimental cohort, never infer maintenance from rank band.
+        if (row["side"]!="home" or row["top_level"]!=4 or t!=4 or o!=4
+            or not verified_maintenance(target_hist,observed)):
+            raise ValueError("TOP4 maintenance / home unsupported")
+        disparity=row["disparity"]
+        text(disparity["reason"]); source(disparity["source"])
+        if date.fromisoformat(disparity["as_of"])>observed.date():
+            raise ValueError("future disparity")
+        stronger=sum(a["division"]<b["division"] or
+            (a["division"]==b["division"] and a["rank"]<b["rank"])
+            for a,b in zip(target_hist,opp_hist))
+        if stronger<4:
+            raise ValueError("TOP4 structural advantage not established in four seasons")
+    else:
+        raise ValueError("unsupported method version")
     previous = row["previous"]
     if previous["competition_type"] != "league" or previous["side"] not in ("home","away") or previous["side"] == row["side"]:
         raise ValueError("opposite venue previous league match required")
@@ -128,6 +223,7 @@ def validate_entry(row):
         g,c = number(result["target_goals"]),number(result["opponent_goals"])
         if result.get("target_ht_goals") is not None and number(result["target_ht_goals"]) > g:
             raise ValueError("invalid HT result")
+    context_snapshot(row)
     return row
 
 
@@ -149,13 +245,20 @@ def build_report(register, now=None):
         if result and instant(result["observed_at"]) > now:
             raise ValueError("result recorded in future")
         status = "won" if result and result["target_goals"] > 0 else "lost" if result else "upcoming" if instant(row["kickoff_utc"]) > now else "pending"
-        output.append(dict(row,status=status))
+        context=context_snapshot(row)
+        output.append(dict(row,status=status,method_version=row.get("method_version",METHOD),context=context))
     output.sort(key=lambda x: instant(x["kickoff_utc"]))
-    wins=sum(r["status"]=="won" for r in output); losses=sum(r["status"]=="lost" for r in output)
+    def cohort(method):
+        items=[r for r in output if r["method_version"]==method]
+        wins=sum(r["status"]=="won" for r in items); losses=sum(r["status"]=="lost" for r in items)
+        return dict(n=len(items),upcoming=sum(r["status"]=="upcoming" for r in items),
+                    pending=sum(r["status"]=="pending" for r in items),won=wins,lost=losses,
+                    rate_pct=round(100*wins/(wins+losses),2) if wins+losses else None)
+    a1=cohort(METHOD); top4=cohort(TOP4_METHOD)
     return dict(schema=SCHEMA,method=METHOD,mode="experimental_source_review",production_selections=0,
-        entries=output,upcoming=sum(r["status"]=="upcoming" for r in output),
-        pending=sum(r["status"]=="pending" for r in output),won=wins,lost=losses,
-        rate_pct=round(100*wins/(wins+losses),2) if wins+losses else None,
+        entries=output,upcoming=a1["upcoming"]+top4["upcoming"],
+        pending=a1["pending"]+top4["pending"],won=a1["won"],lost=a1["lost"],
+        rate_pct=a1["rate_pct"],cohorts={METHOD:a1,TOP4_METHOD:top4},
         note="Sélections expérimentales enregistrées avant match, vérifiées sur sources. Aucun taux prédit; aucun pari automatique.")
 
 
