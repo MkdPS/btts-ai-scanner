@@ -227,7 +227,7 @@ plus `protocol`, `source_division` integer, `division_evidence`,
 (keyed by stable team IDs, each with usual dated evidence fields, `protocol`,
 `team`, target `league`, current `season`, `previous_division`, `corroborated_level`,
 `budget_evidence`, `ambition_evidence`, `rules_evidence`, `transition_evidence`,
-and `transition_level_evidence` when last division was not D2). All evidence
+and `transition_level_evidence` when last division was not D2. TOP1/2/3 also require `promotion_eligible:true` and dated `eligibility_evidence` documenting actual eligibility under the season rules; reserve/dependent sides may be barred, e.g. Spanish federation regulations (https://rfef.es/sites/default/files/2025-11/20251112_Reglamento_de_Competiciones_2025.pdf). This is not a blanket TOP4 assignment.). All evidence
 objects carry actual `source_url`, `published_date`, `reviewer`, `reason`, as
 in the existing protocol. All claims bind to exact fixture, team, date, league;
 LDEM and +0.5 mandatory claims remain identical to D1; stake kinds restricted

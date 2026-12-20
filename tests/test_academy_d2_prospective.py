@@ -18,7 +18,7 @@ def dossier(row,method='ldem',side='away',target_level='TOP2',opponent_level='TO
     t,o=('h','a') if side=='home' else ('a','h');profiles={};seasonal=[]
     for team,level,previous in ((t,target_level,1),(o,opponent_level,3)):
         profiles[team]=dict(base,protocol=PROTOCOL,team=team,league=L,season=2026,previous_division=previous,corroborated_level=level,
-            budget_evidence=base,ambition_evidence=base,rules_evidence=base,transition_evidence=base,transition_level_evidence=base)
+            budget_evidence=base,ambition_evidence=base,rules_evidence=base,transition_evidence=base,transition_level_evidence=base,promotion_eligible=True,eligibility_evidence=base)
         for y in range(2021,2026):
             seasonal.append(dict(base,protocol=PROTOCOL,team=team,league=L,season=y,level=level,completed_season=True,
                 source_division=previous if y==2025 else 2,division_evidence=base,equivalence_evidence=base,rules_evidence=base,
@@ -36,7 +36,7 @@ class PromotionTest(unittest.TestCase):
         self.assertEqual(indicative_level(1),['TOP1','TOP2']);self.assertEqual(indicative_level(3),['TOP4'])
         self.assertIsNone(classify_d2([],{},'a',L,2026,'2026-12-21'))
         d=inputs(league=L);r=dossier(get_row(d));self.assertEqual(classify_d2(r['seasonal'],r['profiles']['a'],'a',L,2026,'2026-12-21'),'TOP2')
-        for field in ('transition_level_evidence','budget_evidence','ambition_evidence','rules_evidence'):
+        for field in ('transition_level_evidence','budget_evidence','ambition_evidence','rules_evidence','eligibility_evidence','promotion_eligible'):
             b=copy.deepcopy(r);b['profiles']['a'].pop(field)
             self.assertIsNone(classify_d2(b['seasonal'],b['profiles']['a'],'a',L,2026,'2026-12-21'))
         b=copy.deepcopy(r);b['seasonal'][4].pop('equivalence_evidence');self.assertIsNone(classify_d2(b['seasonal'],b['profiles']['a'],'a',L,2026,'2026-12-21'))

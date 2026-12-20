@@ -64,6 +64,11 @@ def classify_d2(rows, profile, team, league, year, cutoff):
         return None
     if previous != 2 and not evidence_ok(profile.get('transition_level_evidence'), cutoff):
         return None
+    # The promotion objective has to be legally/sportingly attainable. Reserve
+    # sides may be ineligible under their federation's season-specific rules.
+    if level in ('TOP1','TOP2','TOP3') and (profile.get('promotion_eligible') is not True
+        or not evidence_ok(profile.get('eligibility_evidence'),cutoff)):
+        return None
     return level
 
 
