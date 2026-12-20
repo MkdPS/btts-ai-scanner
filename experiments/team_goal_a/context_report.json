@@ -1,0 +1,899 @@
+{
+  "schema": "context-audit-v1",
+  "mode": "descriptive_proxy",
+  "production_selections": 0,
+  "protocol": {
+    "window": 10,
+    "minimum_sample_per_branch": 3,
+    "rate_threshold_pct": 70,
+    "same_venue": true,
+    "day_cutoff": "strictly_before",
+    "fit": "none",
+    "event_sequence": "unavailable"
+  },
+  "coverage": [
+    {
+      "league": "en.1",
+      "season": 2021,
+      "matches": 380
+    },
+    {
+      "league": "en.1",
+      "season": 2022,
+      "matches": 380
+    },
+    {
+      "league": "en.1",
+      "season": 2023,
+      "matches": 380
+    },
+    {
+      "league": "en.1",
+      "season": 2024,
+      "matches": 380
+    },
+    {
+      "league": "de.1",
+      "season": 2021,
+      "matches": 306
+    },
+    {
+      "league": "de.1",
+      "season": 2022,
+      "matches": 306
+    },
+    {
+      "league": "de.1",
+      "season": 2023,
+      "matches": 306
+    },
+    {
+      "league": "de.1",
+      "season": 2024,
+      "matches": 306
+    },
+    {
+      "league": "es.1",
+      "season": 2021,
+      "matches": 380
+    },
+    {
+      "league": "es.1",
+      "season": 2022,
+      "matches": 380
+    },
+    {
+      "league": "es.1",
+      "season": 2023,
+      "matches": 380
+    },
+    {
+      "league": "es.1",
+      "season": 2024,
+      "matches": 380
+    },
+    {
+      "league": "it.1",
+      "season": 2021,
+      "matches": 380
+    },
+    {
+      "league": "it.1",
+      "season": 2022,
+      "matches": 380
+    },
+    {
+      "league": "it.1",
+      "season": 2023,
+      "matches": 380
+    }
+  ],
+  "team_goal": {
+    "baseline": {
+      "n": 18,
+      "won": 17,
+      "lost": 1,
+      "rate_pct": 94.44,
+      "wilson95_pct": [
+        74.24,
+        99.01
+      ],
+      "first_half_known": 18,
+      "first_half_yes": 14,
+      "first_half_rate_pct": 77.78
+    },
+    "variants": {
+      "reference": {
+        "confirmed": {
+          "n": 5,
+          "won": 4,
+          "lost": 1,
+          "rate_pct": 80.0,
+          "wilson95_pct": [
+            37.55,
+            96.38
+          ],
+          "first_half_known": 5,
+          "first_half_yes": 3,
+          "first_half_rate_pct": 60.0
+        },
+        "not_confirmed": {
+          "n": 2,
+          "won": 2,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            34.24,
+            100
+          ],
+          "first_half_known": 2,
+          "first_half_yes": 2,
+          "first_half_rate_pct": 100.0
+        },
+        "insufficient": {
+          "n": 11,
+          "won": 11,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            74.12,
+            100
+          ],
+          "first_half_known": 11,
+          "first_half_yes": 9,
+          "first_half_rate_pct": 81.82
+        }
+      },
+      "defence": {
+        "confirmed": {
+          "n": 4,
+          "won": 3,
+          "lost": 1,
+          "rate_pct": 75.0,
+          "wilson95_pct": [
+            30.06,
+            95.44
+          ],
+          "first_half_known": 4,
+          "first_half_yes": 1,
+          "first_half_rate_pct": 25.0
+        },
+        "not_confirmed": {
+          "n": 1,
+          "won": 1,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            20.65,
+            100
+          ],
+          "first_half_known": 1,
+          "first_half_yes": 1,
+          "first_half_rate_pct": 100.0
+        },
+        "insufficient": {
+          "n": 13,
+          "won": 13,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            77.19,
+            100
+          ],
+          "first_half_known": 13,
+          "first_half_yes": 12,
+          "first_half_rate_pct": 92.31
+        }
+      },
+      "combined": {
+        "confirmed": {
+          "n": 2,
+          "won": 1,
+          "lost": 1,
+          "rate_pct": 50.0,
+          "wilson95_pct": [
+            9.45,
+            90.55
+          ],
+          "first_half_known": 2,
+          "first_half_yes": 0,
+          "first_half_rate_pct": 0.0
+        },
+        "not_confirmed": {
+          "n": 0,
+          "won": 0,
+          "lost": 0,
+          "rate_pct": null,
+          "wilson95_pct": null,
+          "first_half_known": 0,
+          "first_half_yes": 0,
+          "first_half_rate_pct": null
+        },
+        "insufficient": {
+          "n": 16,
+          "won": 16,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            80.64,
+            100
+          ],
+          "first_half_known": 16,
+          "first_half_yes": 14,
+          "first_half_rate_pct": 87.5
+        }
+      },
+      "simple_scoring": {
+        "confirmed": {
+          "n": 14,
+          "won": 13,
+          "lost": 1,
+          "rate_pct": 92.86,
+          "wilson95_pct": [
+            68.53,
+            98.73
+          ],
+          "first_half_known": 14,
+          "first_half_yes": 10,
+          "first_half_rate_pct": 71.43
+        },
+        "not_confirmed": {
+          "n": 4,
+          "won": 4,
+          "lost": 0,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            51.01,
+            100
+          ],
+          "first_half_known": 4,
+          "first_half_yes": 4,
+          "first_half_rate_pct": 100.0
+        },
+        "insufficient": {
+          "n": 0,
+          "won": 0,
+          "lost": 0,
+          "rate_pct": null,
+          "wilson95_pct": null,
+          "first_half_known": 0,
+          "first_half_yes": 0,
+          "first_half_rate_pct": null
+        }
+      }
+    }
+  },
+  "btts": {
+    "baseline": {
+      "n": 336,
+      "won": 165,
+      "lost": 171,
+      "rate_pct": 49.11,
+      "wilson95_pct": [
+        43.8,
+        54.43
+      ],
+      "first_half_known": 0,
+      "first_half_yes": 0,
+      "first_half_rate_pct": null
+    },
+    "variants": {
+      "four": {
+        "confirmed": {
+          "n": 0,
+          "won": 0,
+          "lost": 0,
+          "rate_pct": null,
+          "wilson95_pct": null,
+          "first_half_known": 0,
+          "first_half_yes": 0,
+          "first_half_rate_pct": null
+        },
+        "not_confirmed": {
+          "n": 0,
+          "won": 0,
+          "lost": 0,
+          "rate_pct": null,
+          "wilson95_pct": null,
+          "first_half_known": 0,
+          "first_half_yes": 0,
+          "first_half_rate_pct": null
+        },
+        "insufficient": {
+          "n": 336,
+          "won": 165,
+          "lost": 171,
+          "rate_pct": 49.11,
+          "wilson95_pct": [
+            43.8,
+            54.43
+          ],
+          "first_half_known": 0,
+          "first_half_yes": 0,
+          "first_half_rate_pct": null
+        }
+      }
+    }
+  },
+  "btts_by_phase": {
+    "early": {
+      "baseline": {
+        "n": 48,
+        "won": 22,
+        "lost": 26,
+        "rate_pct": 45.83,
+        "wilson95_pct": [
+          32.58,
+          59.71
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 48,
+            "won": 22,
+            "lost": 26,
+            "rate_pct": 45.83,
+            "wilson95_pct": [
+              32.58,
+              59.71
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "later": {
+      "baseline": {
+        "n": 288,
+        "won": 143,
+        "lost": 145,
+        "rate_pct": 49.65,
+        "wilson95_pct": [
+          43.92,
+          55.39
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 288,
+            "won": 143,
+            "lost": 145,
+            "rate_pct": 49.65,
+            "wilson95_pct": [
+              43.92,
+              55.39
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    }
+  },
+  "btts_by_league": {
+    "en.1": {
+      "baseline": {
+        "n": 70,
+        "won": 33,
+        "lost": 37,
+        "rate_pct": 47.14,
+        "wilson95_pct": [
+          35.9,
+          58.68
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 70,
+            "won": 33,
+            "lost": 37,
+            "rate_pct": 47.14,
+            "wilson95_pct": [
+              35.9,
+              58.68
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "de.1": {
+      "baseline": {
+        "n": 86,
+        "won": 54,
+        "lost": 32,
+        "rate_pct": 62.79,
+        "wilson95_pct": [
+          52.23,
+          72.25
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 86,
+            "won": 54,
+            "lost": 32,
+            "rate_pct": 62.79,
+            "wilson95_pct": [
+              52.23,
+              72.25
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "es.1": {
+      "baseline": {
+        "n": 76,
+        "won": 28,
+        "lost": 48,
+        "rate_pct": 36.84,
+        "wilson95_pct": [
+          26.88,
+          48.08
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 76,
+            "won": 28,
+            "lost": 48,
+            "rate_pct": 36.84,
+            "wilson95_pct": [
+              26.88,
+              48.08
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "it.1": {
+      "baseline": {
+        "n": 104,
+        "won": 50,
+        "lost": 54,
+        "rate_pct": 48.08,
+        "wilson95_pct": [
+          38.72,
+          57.58
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 104,
+            "won": 50,
+            "lost": 54,
+            "rate_pct": 48.08,
+            "wilson95_pct": [
+              38.72,
+              57.58
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "fr.1": {
+      "baseline": {
+        "n": 0,
+        "won": 0,
+        "lost": 0,
+        "rate_pct": null,
+        "wilson95_pct": null,
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    }
+  },
+  "btts_by_season": {
+    "2021": {
+      "baseline": {
+        "n": 104,
+        "won": 46,
+        "lost": 58,
+        "rate_pct": 44.23,
+        "wilson95_pct": [
+          35.06,
+          53.81
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 104,
+            "won": 46,
+            "lost": 58,
+            "rate_pct": 44.23,
+            "wilson95_pct": [
+              35.06,
+              53.81
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "2022": {
+      "baseline": {
+        "n": 84,
+        "won": 41,
+        "lost": 43,
+        "rate_pct": 48.81,
+        "wilson95_pct": [
+          38.41,
+          59.32
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 84,
+            "won": 41,
+            "lost": 43,
+            "rate_pct": 48.81,
+            "wilson95_pct": [
+              38.41,
+              59.32
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "2023": {
+      "baseline": {
+        "n": 92,
+        "won": 44,
+        "lost": 48,
+        "rate_pct": 47.83,
+        "wilson95_pct": [
+          37.91,
+          57.91
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 92,
+            "won": 44,
+            "lost": 48,
+            "rate_pct": 47.83,
+            "wilson95_pct": [
+              37.91,
+              57.91
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    },
+    "2024": {
+      "baseline": {
+        "n": 56,
+        "won": 34,
+        "lost": 22,
+        "rate_pct": 60.71,
+        "wilson95_pct": [
+          47.63,
+          72.42
+        ],
+        "first_half_known": 0,
+        "first_half_yes": 0,
+        "first_half_rate_pct": null
+      },
+      "variants": {
+        "four": {
+          "confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "not_confirmed": {
+            "n": 0,
+            "won": 0,
+            "lost": 0,
+            "rate_pct": null,
+            "wilson95_pct": null,
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          },
+          "insufficient": {
+            "n": 56,
+            "won": 34,
+            "lost": 22,
+            "rate_pct": 60.71,
+            "wilson95_pct": [
+              47.63,
+              72.42
+            ],
+            "first_half_known": 0,
+            "first_half_yes": 0,
+            "first_half_rate_pct": null
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Rangs proxy, pas TOP officiels; niveau historique et enjeux officiels non prouvés.",
+    "BTTS : confrontations de niveaux proxy différents, pas LDEM ni scanner BTTS actuel.",
+    "Fenêtre de saison uniquement; début de saison souvent insuffisant.",
+    "Événements ordonnés absents; réaction, type de but et late goal non mesurés.",
+    "Seuil expérimental fixé pour décrire, non optimisé; résultats non indépendants et non prospectifs.",
+    "Intervalles Wilson descriptifs, sans correction de dépendance entre clubs.",
+    "Aucune mise ni cote : aucune rentabilité mesurable."
+  ]
+}
