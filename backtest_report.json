@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-19T02:51:27.491777+00:00",
+  "generated_at": "2026-12-20T02:49:08.244337+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -15,25 +15,25 @@
     }
   },
   "max_matches": 3000,
-  "matches_in_archive_window": 11362,
+  "matches_in_archive_window": 11657,
   "max_matches_per_league": 3000,
   "leagues_tested": 65,
   "markets": {
     "BTTS": {
-      "evaluated": 5562,
-      "selected": 233,
-      "won": 141,
-      "lost": 92,
-      "success_rate": 60.52,
+      "evaluated": 5850,
+      "selected": 242,
+      "won": 142,
+      "lost": 100,
+      "success_rate": 58.68,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5379,
-      "selected": 4,
-      "won": 3,
+      "evaluated": 5682,
+      "selected": 5,
+      "won": 4,
       "lost": 1,
-      "success_rate": 75.0,
+      "success_rate": 80.0,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     }
@@ -46,89 +46,89 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.27308,
+    "brier_score": 0.2729,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3229,
-        "mean_predicted_percent": 35.13,
-        "observed_percent": 54.85
+        "sample": 3401,
+        "mean_predicted_percent": 35.29,
+        "observed_percent": 54.72
       },
       {
         "range": "50-60",
-        "sample": 1109,
-        "mean_predicted_percent": 54.72,
-        "observed_percent": 59.06
+        "sample": 1169,
+        "mean_predicted_percent": 54.65,
+        "observed_percent": 58.85
       },
       {
         "range": "60-70",
-        "sample": 760,
-        "mean_predicted_percent": 64.43,
-        "observed_percent": 61.84
+        "sample": 803,
+        "mean_predicted_percent": 64.44,
+        "observed_percent": 61.77
       },
       {
         "range": "70-75",
-        "sample": 231,
-        "mean_predicted_percent": 72.39,
-        "observed_percent": 60.17
+        "sample": 235,
+        "mean_predicted_percent": 72.36,
+        "observed_percent": 61.28
       },
       {
         "range": "75-80",
-        "sample": 134,
-        "mean_predicted_percent": 77.23,
-        "observed_percent": 56.72
+        "sample": 141,
+        "mean_predicted_percent": 77.22,
+        "observed_percent": 53.19
       },
       {
         "range": "80-90",
-        "sample": 91,
-        "mean_predicted_percent": 83.45,
-        "observed_percent": 63.74
+        "sample": 92,
+        "mean_predicted_percent": 83.33,
+        "observed_percent": 65.22
       },
       {
         "range": "90-100",
-        "sample": 8,
-        "mean_predicted_percent": 92.06,
-        "observed_percent": 87.5
+        "sample": 9,
+        "mean_predicted_percent": 91.9,
+        "observed_percent": 77.78
       }
     ]
   },
   "threshold_analysis": {
     "BTTS": {
       "75": {
-        "selected": 233,
-        "won": 141,
-        "lost": 92,
-        "success_rate": 60.52,
+        "selected": 242,
+        "won": 142,
+        "lost": 100,
+        "success_rate": 58.68,
         "minimum_sample_met": true
       },
       "80": {
-        "selected": 99,
-        "won": 65,
+        "selected": 101,
+        "won": 67,
         "lost": 34,
-        "success_rate": 65.66,
+        "success_rate": 66.34,
         "minimum_sample_met": true
       },
       "85": {
         "selected": 32,
-        "won": 22,
-        "lost": 10,
-        "success_rate": 68.75,
+        "won": 21,
+        "lost": 11,
+        "success_rate": 65.62,
         "minimum_sample_met": true
       },
       "90": {
-        "selected": 8,
+        "selected": 9,
         "won": 7,
-        "lost": 1,
-        "success_rate": 87.5,
+        "lost": 2,
+        "success_rate": 77.78,
         "minimum_sample_met": false
       }
     },
     "First Half Goal": {
       "75": {
-        "selected": 4,
-        "won": 3,
+        "selected": 5,
+        "won": 4,
         "lost": 1,
-        "success_rate": 75.0,
+        "success_rate": 80.0,
         "minimum_sample_met": false
       },
       "80": {
@@ -157,10 +157,10 @@
   "weight_sensitivity": {
     "First Half Goal": {
       "baseline_30_25_20_15_10": {
-        "selected": 4,
-        "won": 3,
+        "selected": 5,
+        "won": 4,
         "lost": 1,
-        "success_rate": 75.0,
+        "success_rate": 80.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 30,
@@ -171,10 +171,10 @@
         }
       },
       "frequency_35_25_20_10_10": {
-        "selected": 3,
-        "won": 2,
+        "selected": 4,
+        "won": 3,
         "lost": 1,
-        "success_rate": 66.67,
+        "success_rate": 75.0,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 35,
@@ -199,10 +199,10 @@
         }
       },
       "form_25_25_20_20_10": {
-        "selected": 6,
-        "won": 4,
+        "selected": 7,
+        "won": 5,
         "lost": 2,
-        "success_rate": 66.67,
+        "success_rate": 71.43,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -213,10 +213,10 @@
         }
       },
       "venue_25_25_25_15_10": {
-        "selected": 5,
-        "won": 3,
+        "selected": 6,
+        "won": 4,
         "lost": 2,
-        "success_rate": 60.0,
+        "success_rate": 66.67,
         "minimum_sample_met": false,
         "weights_percent": {
           "frequency": 25,
@@ -229,12 +229,12 @@
     }
   },
   "skipped_reasons": {
-    "fewer_than_8_prior_matches_in_league": 591,
+    "fewer_than_8_prior_matches_in_league": 590,
     "team_history_missing": 59,
-    "BTTS_insufficient_team_or_venue_sample": 5150,
-    "First Half Goal_insufficient_event_sample": 5192,
-    "event_history_missing_or_inconsistent_for_target": 116,
-    "First Half Goal_missing_rates": 25
+    "BTTS_insufficient_team_or_venue_sample": 5158,
+    "First Half Goal_insufficient_event_sample": 5200,
+    "event_history_missing_or_inconsistent_for_target": 114,
+    "First Half Goal_missing_rates": 12
   },
   "predictions": [
     {
@@ -251,7 +251,7 @@
       "match_id": "m_4YA1pq",
       "league": "Serie A",
       "home_team": "Chapecoense",
-      "away_team": "Botafogo",
+      "away_team": "Botafogo RJ",
       "scanner": "BTTS",
       "score": 82.01,
       "outcome": "won",
@@ -260,12 +260,22 @@
     {
       "match_id": "m_03oXe0",
       "league": "Serie A",
-      "home_team": "Atlético-MG",
-      "away_team": "Botafogo",
+      "home_team": "Atletico MG",
+      "away_team": "Botafogo RJ",
       "scanner": "BTTS",
       "score": 82.29,
       "outcome": "won",
       "kickoff": "2026-05-10"
+    },
+    {
+      "match_id": "m_3C4jwA",
+      "league": "Serie A",
+      "home_team": "Botafogo RJ",
+      "away_team": "Santos FC",
+      "scanner": "BTTS",
+      "score": 80.27,
+      "outcome": "won",
+      "kickoff": "2026-07-16"
     },
     {
       "match_id": "m_4g7i2n",
@@ -273,7 +283,7 @@
       "home_team": "Chapecoense",
       "away_team": "Cruzeiro",
       "scanner": "BTTS",
-      "score": 77.42,
+      "score": 75.39,
       "outcome": "won",
       "kickoff": "2026-11-22"
     },
@@ -988,12 +998,22 @@
       "kickoff": "2026-10-17"
     },
     {
+      "match_id": "m_0dBY8E",
+      "league": "Eliteserien",
+      "home_team": "Sarpsborg 08",
+      "away_team": "Viking",
+      "scanner": "First Half Goal",
+      "score": 76.75,
+      "outcome": "won",
+      "kickoff": "2026-07-12"
+    },
+    {
       "match_id": "m_1tkybL",
       "league": "Eliteserien",
       "home_team": "Aalesund",
       "away_team": "Start",
       "scanner": "BTTS",
-      "score": 78.27,
+      "score": 81.9,
       "outcome": "lost",
       "kickoff": "2026-09-04"
     },
@@ -1003,9 +1023,19 @@
       "home_team": "Lillestrøm",
       "away_team": "Vålerenga",
       "scanner": "BTTS",
-      "score": 78.03,
+      "score": 75.78,
       "outcome": "lost",
       "kickoff": "2026-09-12"
+    },
+    {
+      "match_id": "m_3DoETr",
+      "league": "Eliteserien",
+      "home_team": "Vålerenga",
+      "away_team": "Tromsø",
+      "scanner": "BTTS",
+      "score": 75.62,
+      "outcome": "lost",
+      "kickoff": "2026-11-01"
     },
     {
       "match_id": "m_39cwtr",
@@ -1013,19 +1043,9 @@
       "home_team": "Rosenborg",
       "away_team": "Molde",
       "scanner": "BTTS",
-      "score": 79.42,
+      "score": 75.82,
       "outcome": "won",
       "kickoff": "2026-11-28"
-    },
-    {
-      "match_id": "m_1xJ01H",
-      "league": "Eliteserien",
-      "home_team": "Aalesund",
-      "away_team": "Bodø/Glimt",
-      "scanner": "BTTS",
-      "score": 76.01,
-      "outcome": "won",
-      "kickoff": "2026-12-05"
     },
     {
       "match_id": "m_2ZluUc",
@@ -1078,14 +1098,24 @@
       "kickoff": "2026-12-01"
     },
     {
-      "match_id": "m_38tv9r",
+      "match_id": "m_1hYIvk",
       "league": "Allsvenskan",
-      "home_team": "Västerås SK",
-      "away_team": "Sirius",
+      "home_team": "Malmö FF",
+      "away_team": "IFK Göteborg",
       "scanner": "BTTS",
-      "score": 78.81,
+      "score": 90.61,
       "outcome": "lost",
-      "kickoff": "2026-09-05"
+      "kickoff": "2026-07-12"
+    },
+    {
+      "match_id": "m_1zqCol",
+      "league": "Allsvenskan",
+      "home_team": "Häcken",
+      "away_team": "AIK",
+      "scanner": "BTTS",
+      "score": 76.08,
+      "outcome": "lost",
+      "kickoff": "2026-07-27"
     },
     {
       "match_id": "m_4cXx2u",
@@ -1093,7 +1123,7 @@
       "home_team": "Malmö FF",
       "away_team": "AIK",
       "scanner": "BTTS",
-      "score": 82.33,
+      "score": 79.01,
       "outcome": "lost",
       "kickoff": "2026-09-07"
     },
@@ -1103,9 +1133,19 @@
       "home_team": "AIK",
       "away_team": "IFK Göteborg",
       "scanner": "BTTS",
-      "score": 86.41,
+      "score": 83.35,
       "outcome": "won",
       "kickoff": "2026-10-17"
+    },
+    {
+      "match_id": "m_2SpOAH",
+      "league": "Allsvenskan",
+      "home_team": "Örgryte",
+      "away_team": "Västerås SK",
+      "scanner": "BTTS",
+      "score": 75.47,
+      "outcome": "lost",
+      "kickoff": "2026-11-07"
     },
     {
       "match_id": "m_1IYw86",
@@ -1113,7 +1153,7 @@
       "home_team": "Malmö FF",
       "away_team": "Brommapojkarna",
       "scanner": "BTTS",
-      "score": 82.77,
+      "score": 80.6,
       "outcome": "won",
       "kickoff": "2026-11-29"
     },
@@ -1496,6 +1536,36 @@
       "score": 75.13,
       "outcome": "lost",
       "kickoff": "2026-11-02"
+    },
+    {
+      "match_id": "m_1dheAH",
+      "league": "Premier League",
+      "home_team": "Zenit St. Petersburg",
+      "away_team": "Dynamo Makhachkala",
+      "scanner": "BTTS",
+      "score": 79.5,
+      "outcome": "lost",
+      "kickoff": "2026-10-25"
+    },
+    {
+      "match_id": "m_3Pu66U",
+      "league": "Premier League",
+      "home_team": "Rodina",
+      "away_team": "Lokomotiv Moscow",
+      "scanner": "BTTS",
+      "score": 77.39,
+      "outcome": "lost",
+      "kickoff": "2026-11-22"
+    },
+    {
+      "match_id": "m_0DONMD",
+      "league": "Premier League",
+      "home_team": "Rodina",
+      "away_team": "CSKA Moscow",
+      "scanner": "BTTS",
+      "score": 80.43,
+      "outcome": "won",
+      "kickoff": "2026-12-05"
     },
     {
       "match_id": "m_4fdeQB",
@@ -2078,6 +2148,26 @@
       "kickoff": "2026-12-12"
     },
     {
+      "match_id": "m_1utErr",
+      "league": "2. Bundesliga",
+      "home_team": "Eintracht Braunschweig",
+      "away_team": "Energie Cottbus",
+      "scanner": "BTTS",
+      "score": 77.17,
+      "outcome": "lost",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_2KcuPO",
+      "league": "2. Bundesliga",
+      "home_team": "Magdeburg",
+      "away_team": "1. FC Nürnberg",
+      "scanner": "BTTS",
+      "score": 78.8,
+      "outcome": "won",
+      "kickoff": "2026-12-11"
+    },
+    {
       "match_id": "m_4LgaOA",
       "league": "J3 League",
       "home_team": "Tochigi",
@@ -2178,14 +2268,24 @@
       "kickoff": "2026-12-12"
     },
     {
-      "match_id": "m_0DONMD",
-      "league": "Premier League",
-      "home_team": "Rodina",
-      "away_team": "CSKA Moscow",
+      "match_id": "m_16XH1c",
+      "league": "Ligue 2",
+      "home_team": "Dijon",
+      "away_team": "Red Star",
       "scanner": "BTTS",
-      "score": 76.59,
-      "outcome": "won",
-      "kickoff": "2026-12-05"
+      "score": 77.03,
+      "outcome": "lost",
+      "kickoff": "2026-11-06"
+    },
+    {
+      "match_id": "m_3S7nsk",
+      "league": "Ligue 2",
+      "home_team": "Reims",
+      "away_team": "Saint-Étienne",
+      "scanner": "BTTS",
+      "score": 78.95,
+      "outcome": "lost",
+      "kickoff": "2026-11-21"
     },
     {
       "match_id": "m_01wwTB",
@@ -2206,16 +2306,6 @@
       "score": 77.01,
       "outcome": "won",
       "kickoff": "2026-12-16"
-    },
-    {
-      "match_id": "m_1utErr",
-      "league": "2. Bundesliga",
-      "home_team": "Eintracht Braunschweig",
-      "away_team": "Energie Cottbus",
-      "scanner": "BTTS",
-      "score": 77.92,
-      "outcome": "lost",
-      "kickoff": "2026-11-06"
     },
     {
       "match_id": "m_0lBAf7",
@@ -2248,6 +2338,16 @@
       "kickoff": "2026-11-28"
     },
     {
+      "match_id": "m_3GB0Mh",
+      "league": "Championship",
+      "home_team": "Birmingham City",
+      "away_team": "West Ham United",
+      "scanner": "BTTS",
+      "score": 79.93,
+      "outcome": "lost",
+      "kickoff": "2026-12-19"
+    },
+    {
       "match_id": "m_0SnT62",
       "league": "LaLiga2",
       "home_team": "Celta Fortuna",
@@ -2266,26 +2366,6 @@
       "score": 77.26,
       "outcome": "lost",
       "kickoff": "2026-12-05"
-    },
-    {
-      "match_id": "m_16XH1c",
-      "league": "Ligue 2",
-      "home_team": "Dijon",
-      "away_team": "Red Star",
-      "scanner": "BTTS",
-      "score": 82.8,
-      "outcome": "lost",
-      "kickoff": "2026-11-06"
-    },
-    {
-      "match_id": "m_3S7nsk",
-      "league": "Ligue 2",
-      "home_team": "Reims",
-      "away_team": "Saint-Étienne",
-      "scanner": "BTTS",
-      "score": 75.65,
-      "outcome": "lost",
-      "kickoff": "2026-11-21"
     },
     {
       "match_id": "m_3tsGl4",
@@ -2338,6 +2418,16 @@
       "kickoff": "2026-12-02"
     },
     {
+      "match_id": "m_1EKkEJ",
+      "league": "LaLiga",
+      "home_team": "Barcelona",
+      "away_team": "Real Sociedad",
+      "scanner": "BTTS",
+      "score": 79.53,
+      "outcome": "lost",
+      "kickoff": "2026-12-19"
+    },
+    {
       "match_id": "m_3zexeG",
       "league": "League One",
       "home_team": "Peterborough United",
@@ -2376,6 +2466,16 @@
       "score": 84.11,
       "outcome": "lost",
       "kickoff": "2026-12-01"
+    },
+    {
+      "match_id": "m_1Fc0IT",
+      "league": "League One",
+      "home_team": "Wycombe Wanderers",
+      "away_team": "Doncaster Rovers",
+      "scanner": "BTTS",
+      "score": 75.88,
+      "outcome": "lost",
+      "kickoff": "2026-12-19"
     },
     {
       "match_id": "m_4Agzba",
