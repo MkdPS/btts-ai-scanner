@@ -1,28 +1,33 @@
 {
   "protocol": "ldem-prospective-v1",
-  "updated_at": "2026-12-20T14:45:49.153354+00:00",
+  "updated_at": "2026-12-20T14:51:06.921413+00:00",
   "threshold": 75,
   "capture": {
-    "new": 0,
+    "new": 57,
     "new_context": 0,
     "excluded": {
-      "history_revision_mismatch_or_stale": 1
+      "archive_mismatch_or_ambiguous_league": 3
+    },
+    "archive_exclusions": {
+      "outside_domestic_whitelist": 613
     },
     "source_admission": {
-      "new": 0,
+      "new": 136,
       "excluded": {
-        "stale_or_invalid_scan": 1
+        "not_verified_prematch_or_too_late": 4,
+        "already_settled_or_kickoff_conflict": 1
       }
     }
   },
-  "captured": 110,
-  "decided": 0,
-  "unresolved": 110,
+  "captured": 167,
+  "decided": 6,
+  "unresolved": 161,
   "resolution": {
-    "awaiting_verified_result": 30,
-    "awaiting_result": 80
+    "settled": 6,
+    "awaiting_verified_result": 24,
+    "awaiting_result": 137
   },
-  "context_missing": 11,
+  "context_missing": 21,
   "fully_documented_reviews": 0,
   "models": {
     "poisson": {
@@ -31,8 +36,8 @@
       "lost": 0,
       "hit_rate": null,
       "wilson_95": null,
-      "total_signals": 5,
-      "pending": 5
+      "total_signals": 7,
+      "pending": 7
     },
     "observable_checklist_only": {
       "selected": 0,
@@ -40,8 +45,8 @@
       "lost": 0,
       "hit_rate": null,
       "wilson_95": null,
-      "total_signals": 11,
-      "pending": 11
+      "total_signals": 21,
+      "pending": 21
     },
     "poisson_and_observable_checklist": {
       "selected": 0,
@@ -878,6 +883,866 @@
         "home_matches_scored_last_five": 5,
         "home_wins_last_five": 1,
         "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_1MJfvY",
+      "home_team": "Prachuap FC",
+      "away_team": "Ayutthaya United FC",
+      "league": "Thai League 1",
+      "kickoff_datetime_utc": "2026-12-26T11:30:00+00:00",
+      "poisson": 27.48,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_2ExCDn",
+        "away_team_id": "t_49IcgA"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-12",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-22",
+            false,
+            1,
+            2
+          ],
+          [
+            "2026-12-06",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-21",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-11-29",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-07",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            3,
+            2
+          ],
+          [
+            "2026-12-19",
+            true,
+            4,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-07",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-19",
+            true,
+            4,
+            0
+          ]
+        ],
+        "home_goals_last_five": 10,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_2VMe0E",
+      "home_team": "Port FC",
+      "away_team": "Uthai Thani FC",
+      "league": "Thai League 1",
+      "kickoff_datetime_utc": "2026-12-26T12:00:00+00:00",
+      "poisson": 59.3,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_3sAPYE",
+        "away_team_id": "t_328Q69"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          false,
+          0,
+          4
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-06",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-12-19",
+            false,
+            0,
+            4
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-10-24",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-11-07",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-11-29",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-29",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_goals_last_five": 9,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_2JCyqT",
+      "home_team": "Club Brugge",
+      "away_team": "Sporting Charleroi",
+      "league": "First Division A",
+      "kickoff_datetime_utc": "2026-12-26T12:30:00+00:00",
+      "poisson": 40.77,
+      "research_identity": {
+        "league_id": "l_2L6d1F",
+        "season": "2026/2027",
+        "home_team_id": "t_1mTmMO",
+        "away_team_id": "t_3UiOcj"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          2,
+          3
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-07",
+            false,
+            5,
+            1
+          ],
+          [
+            "2026-12-13",
+            false,
+            0,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-10-30",
+            false,
+            4,
+            2
+          ],
+          [
+            "2026-11-08",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-11-21",
+            false,
+            5,
+            1
+          ],
+          [
+            "2026-11-29",
+            false,
+            1,
+            3
+          ],
+          [
+            "2026-12-13",
+            true,
+            2,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-08",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-13",
+            true,
+            2,
+            1
+          ]
+        ],
+        "home_goals_last_five": 13,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_02tXp3",
+      "home_team": "Bolton Wanderers",
+      "away_team": "Burnley",
+      "league": "Championship",
+      "kickoff_datetime_utc": "2026-12-26T12:30:00+00:00",
+      "poisson": 74.89,
+      "research_identity": {
+        "league_id": "l_4DWyTT",
+        "season": "2026/2027",
+        "home_team_id": "t_3x7xvo",
+        "away_team_id": "t_0VMURm"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          3,
+          3
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-09",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            0,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-28",
+            false,
+            4,
+            2
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-08",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-12-11",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-12-19",
+            false,
+            2,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-05",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-11",
+            true,
+            1,
+            0
+          ]
+        ],
+        "home_goals_last_five": 12,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 4,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_2LgRVo",
+      "home_team": "Oxford United",
+      "away_team": "Plymouth Argyle",
+      "league": "League One",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 55.11,
+      "research_identity": {
+        "league_id": "l_0ahLw8",
+        "season": "2026/2027",
+        "home_team_id": "t_2Z7uep",
+        "away_team_id": "t_11QrIs"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          2,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-28",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            0,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-12-01",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-12-05",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-15",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-19",
+            false,
+            1,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-01",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            3,
+            1
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_07jI9H",
+      "home_team": "Chesterfield",
+      "away_team": "Northampton Town",
+      "league": "League Two",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 34.68,
+      "research_identity": {
+        "league_id": "l_1W6idJ",
+        "season": "2026/2027",
+        "home_team_id": "t_17iCXp",
+        "away_team_id": "t_0hW6nH"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          2,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-28",
+            false,
+            0,
+            3
+          ],
+          [
+            "2026-12-12",
+            false,
+            0,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-21",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-11-28",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-12-01",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-12-19",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-01",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            0
+          ]
+        ],
+        "home_goals_last_five": 9,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 4,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_4MdQXL",
+      "home_team": "Wolverhampton Wanderers",
+      "away_team": "Swansea City",
+      "league": "Championship",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 58.42,
+      "research_identity": {
+        "league_id": "l_4DWyTT",
+        "season": "2026/2027",
+        "home_team_id": "t_18kSmS",
+        "away_team_id": "t_2SNuEh"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-05",
+            false,
+            4,
+            2
+          ],
+          [
+            "2026-12-12",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-28",
+            false,
+            0,
+            0
+          ],
+          [
+            "2026-12-05",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-12-08",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-19",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-05",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            1
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_1zmZkB",
+      "home_team": "Doncaster Rovers",
+      "away_team": "Wigan Athletic",
+      "league": "League One",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 39.1,
+      "research_identity": {
+        "league_id": "l_0ahLw8",
+        "season": "2026/2027",
+        "home_team_id": "t_1lDKBV",
+        "away_team_id": "t_3Wq4Az"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-01",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            3,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-26",
+            true,
+            2,
+            3
+          ],
+          [
+            "2026-12-01",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-15",
+            true,
+            1,
+            0
+          ],
+          [
+            "2026-12-19",
+            false,
+            1,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-12",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-15",
+            true,
+            1,
+            0
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_27DKdD",
+      "home_team": "Cardiff City",
+      "away_team": "Millwall",
+      "league": "Championship",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 73.11,
+      "research_identity": {
+        "league_id": "l_4DWyTT",
+        "season": "2026/2027",
+        "home_team_id": "t_1RYJBe",
+        "away_team_id": "t_4KTkpO"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-05",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-29",
+            false,
+            0,
+            3
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ],
+          [
+            "2026-12-08",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-12-19",
+            false,
+            4,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ],
+          [
+            "2026-12-12",
+            true,
+            4,
+            1
+          ]
+        ],
+        "home_goals_last_five": 12,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_3587fo",
+      "home_team": "Luton Town",
+      "away_team": "Bromley",
+      "league": "League One",
+      "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+      "poisson": 66.84,
+      "research_identity": {
+        "league_id": "l_0ahLw8",
+        "season": "2026/2027",
+        "home_team_id": "t_0VUAcK",
+        "away_team_id": "t_4P2bHz"
+      },
+      "evidence": {
+        "away_last_match": [
+          "2026-12-19",
+          true,
+          0,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-01",
+            false,
+            2,
+            2
+          ],
+          [
+            "2026-12-12",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-21",
+            false,
+            2,
+            1
+          ],
+          [
+            "2026-11-28",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-01",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            3
+          ],
+          [
+            "2026-12-19",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-28",
+            true,
+            2,
+            2
+          ],
+          [
+            "2026-12-12",
+            true,
+            1,
+            3
+          ]
+        ],
+        "home_goals_last_five": 8,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 1
       }
     }
   ],
