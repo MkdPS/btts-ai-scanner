@@ -1,6 +1,6 @@
 {
   "protocol": "ldem-prospective-v1",
-  "updated_at": "2026-12-20T18:44:58.414007+00:00",
+  "updated_at": "2026-12-20T19:57:33.113165+00:00",
   "threshold": 75,
   "capture": {
     "new": 0,
@@ -12,19 +12,20 @@
       "outside_domestic_whitelist": 613
     },
     "source_admission": {
-      "new": 108,
+      "new": 104,
       "excluded": {
+        "not_verified_prematch_or_too_late": 2,
         "already_settled_or_kickoff_conflict": 1
       }
     }
   },
   "captured": 167,
-  "decided": 42,
-  "unresolved": 125,
+  "decided": 47,
+  "unresolved": 120,
   "resolution": {
-    "settled": 42,
-    "awaiting_verified_result": 19,
-    "awaiting_result": 106
+    "settled": 47,
+    "awaiting_verified_result": 16,
+    "awaiting_result": 104
   },
   "context_missing": 21,
   "fully_documented_reviews": 0,
@@ -42,16 +43,16 @@
       "pending": 4
     },
     "observable_checklist_only": {
-      "selected": 4,
-      "won": 3,
-      "lost": 1,
-      "hit_rate": 75.0,
+      "selected": 6,
+      "won": 4,
+      "lost": 2,
+      "hit_rate": 66.67,
       "wilson_95": [
-        30.06,
-        95.44
+        30.0,
+        90.32
       ],
       "total_signals": 21,
-      "pending": 17
+      "pending": 15
     },
     "poisson_and_observable_checklist": {
       "selected": 0,
