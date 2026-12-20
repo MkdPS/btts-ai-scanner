@@ -74,8 +74,7 @@ Intervals nominal, not adjusted for repeated clubs and model selection.
 ## Public views
 
 `/research/ldem`: corrected LDEM, independent historical comparison, partial
-archive queue, links to original version and TOP. The old prospective collection
-continues only as a frozen data source, not a new strict v2 selection mechanism.
+archive queue, links to original version and TOP. The old prospective collection is frozen as an archive; the corrected v2 collector starts independently.
 `/research/team-goal-a`: prior TOP selection/research preserved; new protocol card.
 `/api/experimental/academy`: frozen v2 report with read-only queue (stale/missing
 source => unknown); no API to place wagers or modify production selections.
@@ -87,7 +86,20 @@ The previous BTTS and paused scanners are unchanged.
    title challenge, UEFA access rules, maintenance) over the five prior seasons.
 2. Collect pre-match facts on stakes, opponent suitability and behaviour. Ensure
    results hidden from reviewers; record review time and source before kickoff.
-3. Build a separately versioned prospective v2 admission/settlement ledger with
-   refreshed histories and official final results; no auto-promotion from proxy.
+3. Populate the separately versioned prospective v2 review registry with verified contextual evidence; no auto-promotion from proxy.
 4. Only after enough independent prospective observations compare variants,
    calibration where appropriate, and observed outcomes including failures.
+
+## Prospective v2 collector
+
+`prospective.py` starts with a new empty registry, never imports v1 observations.
+Uses fresh exact-input archive and scan admission from the old collector in memory,
+only same-UTC-day fixtures and history synchronization, ten-minute minimum lead.
+The LDEM v2 factual criteria and five-season review gate are independently applied.
+Settlement uses existing verified final-score ledger. Strict reviews are still empty;
+review format requires match ID, research identity, kickoff, actual reviewed_at,
+five completed season rows (team = stable provider ID) with cited budget and
+ambition evidence, and exact fixture/criterion claims, including stake type and
+consequence. No invented positive evidence.
+The previously scheduled LDEM workflow now exclusively publishes v2 state and
+report in separate files on ldem-validation-results, retaining v1 files unchanged.

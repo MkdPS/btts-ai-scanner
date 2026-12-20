@@ -10,8 +10,10 @@
 <span class="tag">Version corrigée · Recherche</span>
 <div class="panel"><h2>Sélections documentées</h2>
 <p id="selection" role="status">Chargement…</p>
+<div class="grid" id="liveMetrics"></div><div id="strictUpcoming"></div>
 <p class="muted">Un dossier incomplet reste à vérifier. Aucun dossier partiel ne devient une sélection.</p>
-<details><summary>Dossiers à examiner (archive prospective partielle)</summary>
+<details><summary>Historique prospectif v2</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
+<details><summary>Archive des dossiers v1 partiels (historique)</summary>
 <p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
 <div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
 <p class="muted">Résultats rétrospectifs partiels, pas le taux de réussite du LDEM complet. Les statuts TOP, enjeux et comportements doivent être prouvés.</p>
@@ -36,7 +38,23 @@ const date=x=>new Date(x).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateSt
 async function load(){
  const response=await fetch('/api/experimental/academy',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
  const r=await response.json(),l=r.ldem,t=r.team_goal,q=r.ldem_review_queue;
- by('selection').textContent='Aucun dossier complet validé dans cet audit. Validation prospective v2 non disponible.';
+ const v=r.ldem_prospective_v2,live=v&&v.report;
+ by('selection').textContent=v&&v.status==='ok'?'Suivi prospectif v2 · dossiers stricts documentés : '+live.strict.total:'Suivi prospectif v2 en attente ou ancien. Aucun dossier nouveau supposé.';
+ if(live){
+   stat('liveMetrics','V2 strict · gagnés / perdus',live.strict.won+' / '+live.strict.lost);
+   stat('liveMetrics','V2 strict · taux',pct(live.strict.hit_rate));
+   stat('liveMetrics','V2 strict · en attente',live.strict.pending);
+   by('liveStatus').textContent=v.status==='ok'?'Dernier rapport : '+date(live.updated_at)+'. Aucun chiffre v1 mélangé.':'Registre en attente ou ancien ; aucune sélection à jour confirmée.';
+   if(v.status==='ok'){
+     for(const m of live.rows){
+       const box=el('div',null,'pick');
+       const state=m.outcome===true?'Gagné':m.outcome===false?'Perdu':'En attente';
+       box.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p',(m.strict_reviewed?'Dossier strict documenté':'Checklist factuelle seulement')+' · '+state));
+       if(m.strict_reviewed&&new Date(m.kickoff_datetime_utc)>new Date()&&m.outcome===null)by('strictUpcoming').append(box);
+       else by('liveHistory').append(box);
+     }
+   }
+ }else{by('liveStatus').textContent='Registre actuellement indisponible.';}
  stat('metrics','Matchs audités',r.counts.matches);
  stat('metrics','Dossiers factuels corrigés',l.corrected_facts.n);
  stat('metrics','Taux factuel partiel',pct(l.corrected_facts.rate_pct));

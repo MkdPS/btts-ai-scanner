@@ -53,5 +53,37 @@ def historical_report():
 def load_report():
     from .ldem_report import load_report as legacy_report
     r=historical_report()
-    r["ldem_review_queue"]=corrected_review_queue(legacy_report())
+    try:
+        r["ldem_review_queue"]=corrected_review_queue(legacy_report())
+    except (ImportError,ValueError,TypeError,KeyError,AttributeError):
+        r["ldem_review_queue"]={"status":"unavailable","rows":[],"strict_validated":None}
+    r["ldem_prospective_v2"]=load_prospective_v2()
     return r
+
+V2_URL="https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/ldem-validation-results/academy-v2-report.json"
+_v2_cache=(0.,None)
+
+def load_prospective_v2():
+    import time
+    import httpx
+    global _v2_cache
+    tick=time.monotonic()
+    if tick-_v2_cache[0]>60 or _v2_cache[1] is None:
+        try:
+            response=httpx.get(V2_URL,timeout=5.,headers={"Cache-Control":"no-cache"})
+            response.raise_for_status()
+            raw=response.json()
+            if isinstance(raw,dict) and raw.get("protocol")=="academy-ldem-prospective-v2" and all(
+                isinstance(raw.get(k),dict) for k in ("baseline","factual","strict")) and isinstance(raw.get("rows"),list):
+                _v2_cache=(tick,raw)
+        except (httpx.HTTPError,ValueError,ImportError):
+            pass
+    raw=_v2_cache[1]
+    if raw is None:return {"status":"unavailable","report":None}
+    if not raw.get("updated_at"):return {"status":"waiting","report":raw}
+    try:
+        from datetime import timedelta
+        updated=datetime.fromisoformat(raw["updated_at"].replace("Z","+00:00"))
+        fresh=timedelta(0)<=datetime.now(timezone.utc)-updated<=timedelta(hours=2)
+    except (ValueError,TypeError,AttributeError):fresh=False
+    return {"status":"ok" if fresh else "stale","report":raw}

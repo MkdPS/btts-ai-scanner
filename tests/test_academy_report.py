@@ -33,5 +33,5 @@ class AcademyIntegrationTest(unittest.TestCase):
         self.assertIn("/api/experimental/academy",app.openapi()["paths"])
         self.assertIn("/research/ldem",app.openapi()["paths"])
         self.assertIn(b"Version corrig",asyncio.run(academy_ldem_dashboard()).body)
-        with patch("app.ldem_report.load_report",return_value={"prospective_status":"stale"}):
+        with patch("app.ldem_report.load_report",return_value={"prospective_status":"stale"}), patch("app.academy_report.load_prospective_v2",return_value={"status":"waiting","report":None}):
             self.assertEqual(academy_research()["ldem_review_queue"]["status"],"unavailable")
