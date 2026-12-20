@@ -395,6 +395,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
 }
 
 .return-home-link{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;color:inherit;text-decoration:none;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap}.return-home-link:hover,.return-home-link:focus-visible{text-decoration:underline}.return-home-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.navviews .top-a-link{display:inline-flex;align-items:center;color:#b9fae6;text-decoration:none;font-size:11px;font-weight:650;padding:9px 13px;white-space:nowrap;border:1px solid rgba(66,214,162,.34);border-radius:9px}.navviews .top-a-link:hover{background:#17664f}.navviews .top-a-link:focus-visible{outline:2px solid #65d5b3}
 </style>
 </head>
 <body>
@@ -483,7 +484,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
 </section>
 <div class="navcaption"><span>ESPACE DE TRAVAIL</span><span>Choisis une vue pour explorer les analyses</span></div>
 <nav class="navviews" aria-label="Navigation principale">
- <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Concordances pré-match</button><button data-view="teamgoal">But équipe +0,5 · Test</button>
+ <button class="active" data-view="scanner">Scanner</button><button data-view="history">Historique détaillé</button><button data-view="performance">Performances</button><button data-view="recurrence">Concordances pré-match</button><button data-view="teamgoal">But équipe +0,5 · ancien test</button><a class="top-a-link" href="/research/team-goal-a">+0,5 TOP · Test</a>
 </nav>
 <div id="scannerView">
  <div class="filters" aria-label="Filtres des sélections">
@@ -533,7 +534,7 @@ button:focus-visible,.tab:focus-visible,.navviews button:focus-visible,
  <button class="refresh" id="recurrenceRefresh" type="button">↻ Actualiser les récurrences</button>
 </section>
 <section class="history view-hidden" id="teamGoalView">
- <p class="perfnote"><a href="/research/team-goal-a" style="color:inherit;text-decoration:underline">Ouvrir la version A — TOP 1, 2, 3 (recherche structurelle)</a></p>
+
  <div class="sectionhead"><h3>But Équipe AI +0,5 — expérimentation</h3><span class="count" id="tgStatus">Chargement…</span></div>
  <p class="perfnote">Une équipe identifiée marque au moins un but en temps réglementaire. Module indépendant, aucune sélection dans le scanner principal. Score ≥ 75/100, non calibré ; tous les critères contextuels doivent être documentés avant le match.</p>
  <div class="perfgrid" id="tgSummary"></div>

@@ -122,6 +122,19 @@ def experimental_team_goal_a():
 
 
 
+@app.get("/api/experimental/team-goal-a/documentary")
+def experimental_team_goal_a_documentary():
+    """Frozen research evidence, never read by the production scanner."""
+    path = Path(__file__).resolve().parents[1] / "experiments" / "team_goal_a" / "documentary_report.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("schema") != "team-goal-a-documentary-report-v1" or report.get("mode") != "documentary_only" or report.get("production_selections") != 0 or report.get("strict_added") != 0:
+            raise ValueError("invalid documentary report")
+        return report
+    except (OSError, ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=503, detail="Registre documentaire indisponible")
+
+
 @app.get("/api/status")
 async def api_status():
     return {

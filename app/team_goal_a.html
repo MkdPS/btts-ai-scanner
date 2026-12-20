@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Version A — Laboratoire | Football AI Scanner</title>
+<title>+0,5 TOP | Football AI Scanner</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1420;--card:#151e2c;--line:#253246;--txt:#e8eef5;--muted:#a9b6c8;--accent:#65d5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;padding:24px;margin:auto}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.16;margin:18px 0 8px}h2{font-size:1.18rem;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{padding:14px;background:var(--bg);border-radius:10px}.num{font-size:1.8rem;font-weight:650;display:block;font-variant-numeric:tabular-nums}.tag{display:inline-block;font-size:.82rem;padding:4px 10px;border:1px solid #6b5c35;color:#f8d78b;border-radius:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}ul{padding-left:22px;margin:0}li{margin:6px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}p{margin:8px 0}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#101721}nav a{flex:1;text-align:center;padding:11px 6px;border-radius:9px;font-weight:650;color:var(--muted);font-size:14px}nav a[aria-current="page"]{background:#263b39;color:#b9fae6}nav a small{font-size:10px;color:#f8d78b}nav a:hover{color:var(--txt);text-decoration:none}@media(max-width:480px){main{padding:16px}nav a{font-size:12px}.panel{padding:14px}}
 </style>
 </head>
 <body><main>
-<a href="/research">← Laboratoire</a>
+<nav aria-label="Navigation"><a href="/">Sélections</a><a href="/#historique">Historique</a><a href="/research/team-goal-a" aria-current="page">+0,5 TOP <small>Test</small></a></nav>
 <h1>+0,5 but TOP — version A</h1>
 <p class="muted">Recherche indépendante. Aucun signal ajouté aux sélections principales.</p>
 <div class="panel">
@@ -16,6 +17,14 @@
   <h2 style="margin-top:12px">Validation stricte</h2>
   <div class="grid" id="strict"></div>
   <p class="muted">Qualification structurelle et enjeu pré-match à documenter. Une absence de données n'est ni un échec ni une réussite.</p>
+</div>
+<div class="panel">
+  <h2>Historique des preuves — Premier League</h2>
+  <div class="grid" id="documentary"></div>
+  <p class="muted" id="docStatus" role="status">Chargement du registre…</p>
+  <details><summary>Qualifications documentées par saison</summary><div class="scroll"><table><thead><tr><th>Saison</th><th>Ligue des champions</th><th>Europa</th><th>Conférence</th><th>Sources</th></tr></thead><tbody id="docSeasons"></tbody></table></div></details>
+  <details><summary>Enjeux pré-match documentés</summary><ul id="docContexts"></ul></details>
+  <p><a href="/api/experimental/team-goal-a/documentary">Registre des preuves (JSON)</a></p>
 </div>
 <div class="panel">
   <h2>Couverture de l'audit historique</h2>
@@ -38,7 +47,7 @@
   <p>28 janvier 2024 : Séville, 17e et menacé de relégation, reçoit Osasuna après une défaite à Gérone. Le club marque à la 24e minute. Ce cas découvert a posteriori n'est pas une validation en aveugle.</p>
   <p><a href="https://sevillafc.es/actualidad/noticias/previa-sevilla-osasuna-laliga-2324" target="_blank" rel="noopener noreferrer">Avant-match officiel</a> · <a href="https://www.laliga.com/partido/temporada-2023-2024-laliga-easports-sevilla-fc-ca-osasuna-22" target="_blank" rel="noopener noreferrer">Résultat officiel</a></p>
 </div>
-<p class="muted"><a href="/api/experimental/team-goal-a">Rapport technique détaillé (JSON)</a></p>
+<p class="muted"><a href="/research">Laboratoire de recherche</a> · <a href="/api/experimental/team-goal-a">Rapport technique détaillé (JSON)</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -61,6 +70,22 @@ async function load(){
   for(const [g,v] of Object.entries(d.proxy_audit.groups)){const r=document.createElement("tr");cell(r,g.replace("TOP","TOP ").replace("_home"," · domicile").replace("_away"," · extérieur"));cell(r,v.n);cell(r,d.strict.groups[g].n);$("groups").appendChild(r)}
  }catch(e){$("status").textContent="Rapport indisponible — aucune donnée estimée."}
 }
-load();
+function sourceLink(url,label){
+  const u=new URL(url);if(u.protocol!=="https:")throw Error("source non HTTPS");
+  const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;
+}
+async function loadDocumentary(){
+ try{
+  const result=await fetch("/api/experimental/team-goal-a/documentary",{cache:"no-store"});
+  if(!result.ok)throw Error("rapport indisponible");
+  const d=await result.json();
+  if(d.schema!=="team-goal-a-documentary-report-v1"||d.mode!=="documentary_only"||d.production_selections!==0||d.strict_added!==0)throw Error("rapport incompatible");
+  metric("documentary","Saisons documentées",fmt.format(d.season_count));metric("documentary","Qualifications via championnat",fmt.format(d.league_rights_count));metric("documentary","Dossiers historiques à examiner",fmt.format(d.review_queue_count));metric("documentary","Enjeux pré-match sourcés",fmt.format(d.context_documented_count));
+  $("docStatus").textContent=fmt.format(d.context_pending_count)+" enjeux restant à vérifier. Les dossiers 2023/24 et 2024/25 ne sont pas validés en aveugle ; aucune sélection ni probabilité n'en est déduite.";
+  for(const s of d.seasons){const r=document.createElement("tr");cell(r,s.season+"/"+String(s.season+1).slice(-2));cell(r,s.ucl);cell(r,s.uel);cell(r,s.uecl);const td=document.createElement("td");s.sources.forEach((url,i)=>{if(i)td.append(" · ");td.append(sourceLink(url,"Source "+(i+1)))});r.append(td);$("docSeasons").append(r)}
+  for(const e of d.contexts){const li=document.createElement("li");const title=document.createElement("strong");title.textContent=e.day+" · "+e.home+" – "+e.away;li.append(title,document.createElement("br"),e.reason+" ",sourceLink(e.source_url,"Source du "+e.published_date));$("docContexts").append(li)}
+ }catch(e){$("docStatus").textContent="Registre indisponible ; aucune donnée estimée."}
+}
+load();loadDocumentary();
 </script>
 </body></html>
