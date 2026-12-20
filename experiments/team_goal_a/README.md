@@ -176,3 +176,61 @@ du premier dossier :
 ```sh
 python -m experiments.team_goal_a.prospective tests/fixtures/team_goal_a_first_observation.json
 ```
+
+### Contexte v1 — extension expérimentale (20/12/2026)
+
+Revue des 17 vidéos : `VIDEO_REVIEW_2026-12-20.md`.
+`context_features.py` produit des fréquences avec numérateur et dénominateur
+sur fenêtres 5/10/20, même lieu dans la fenêtre. Match de référence,
+concessions contre adversaires comparables ou inférieurs, première période,
+séquences (ouverture, réaction, égalisation, perte et reprise d'avantage),
+buts après 75e et buts hors penalty/CSC. Les séquences doivent être vérifiées,
+ordonnées, réconciliées avec le score final. Aucun événement manquant n'est
+une absence de but. Les niveaux passés nécessitent des preuves antérieures.
+Pas d'inférence psychologique ni de probabilité attribuée.
+
+Le rapport `context_report.json` est exclusivement descriptif ; le pré-audit
+des 18 dossiers A-1 rangs proxy et un échantillon BTTS distinct sont rejoués
+chronologiquement (pas d'issue du jour dans les variables) :
+
+```sh
+python -m experiments.team_goal_a.context_audit --sources sources \
+  --baseline experiments/team_goal_a/report.json \
+  --output experiments/team_goal_a/context_report.json
+```
+
+Dix matchs, lieu correspondant, trois observations par critère et 70 % pour
+le test technique (pas une règle enseignée, non optimisée). L'audit ne
+valide pas ces seuils. Les résultats BTTS ne sont ni ceux du LDEM ni ceux du
+scanner initial. Les séquences ne sont pas disponibles dans ces archives.
+API `/api/experimental/context` et détails sur la page +0,5 TOP.
+
+**Nouveau dossier prospectif :** `context_history` reste facultatif, à figer
+avant l'observation ; format : `verified_at` (ISO avec fuseau), listes
+`target` et `opponent` de 0 à 20 derniers matchs de championnat vérifiés
+avant le jour de l'observation. Chaque objet : `match_id`, `day` (ISO date),
+`venue` home/away, `opponent`, `competition_type` league, `status` finished,
+`scored`, `conceded`, `source` HTTPS ; facultatifs `ht_scored`, `ht_conceded`,
+`opponent_level` 1–4 (si connu : `level_source`, `level_as_of` strictement
+avant le match historique). `goals` uniquement si séquence intégrale vérifiée :
+liste ordonnée d'objets `side` team/opponent (équipe à laquelle le but est
+officiellement crédité), `period` 1/2, `minute` minute absolue avec temps
+additionnel, `kind` open_play/penalty/own_goal/other/unknown et
+`event_source` HTTPS, `goal_order_verified: true`. Ne pas déduire le score
+intermédiaire du score final. Laisser le champ absent si non disponible.
+Le code vérifie la structure, pas le contenu distant des sources.
+Aucun critère expérimental ne bloque un dossier A initial valide.
+
+**Extension TOP4** (cohorte distincte `method_version: team-goal-A-top4-1`).
+Exclusivement à domicile après contre-performance au lieu opposé. En plus
+des critères A : maintien attesté pour au moins quatre saisons de D1 sur
+cinq (`maintenance_attested: true`, `maintenance_reason`,
+`maintenance_source`, `maintenance_as_of` sur chaque saison attestée).
+La catégorie historique 4 non européenne ne prouve pas le maintien.
+Adversaire de catégorie historique inférieure/non européenne 4 ; supériorité
+documentée (division supérieure ou meilleur rang dans la même division
+pour au moins quatre saisons, seuil conservateur expérimental), avec objet
+`disparity` contenant `reason`, `source` et `as_of`. Si la comparaison
+n'est pas démontrée : pas de dossier. Le registre A-1 reste compatible ;
+les taux des deux cohortes ne sont jamais fusionnés. Ne jamais modifier
+un dossier ancien pour lui attribuer les nouvelles conditions a posteriori.
