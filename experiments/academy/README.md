@@ -283,3 +283,5 @@ per cohort is an indicative first review, 300 a more substantial review, not
 an automatic pass or profitability proof. Wilson 95% intervals are descriptive
 under independence; repeated teams need clustering / temporal validation.
 No external odds, return estimates or selection thresholds are introduced.
+
+Scope correction: the Saudi Yelo First Division is the second tier (official SPL, 1 August 2024: https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight); provider ID `l_3CB6qX` is excluded from prospective D1 and is not added to the five approved D2 leagues. Unmapped candidate leagues have an explicit `requires_official_d1_verification` status; identity and real division must be reviewed.

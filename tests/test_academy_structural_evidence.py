@@ -40,3 +40,4 @@ class DocumentaryEvidenceTest(unittest.TestCase):
         self.assertEqual(scope_pending({'league_id':'l_4DWyTT'})['division'],'en.2')
         self.assertEqual(scope_pending({'league_id':'l_0ahLw8'})['division'],'en.3')
         self.assertIsNone(scope_pending({'league_id':'l_4WFCIZ'}))
+        self.assertEqual(scope_pending({'league_id':'l_3CB6qX'})['division'],'sa.2')

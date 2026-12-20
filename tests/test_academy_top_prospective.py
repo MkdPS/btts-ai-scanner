@@ -37,7 +37,7 @@ class TopV2Test(unittest.TestCase):
         b=copy.deepcopy(r);b['seasonal'][0].pop('budget_evidence');self.assertIsNone(context(row,'away',b,NOW))
         self.assertIsNone(context(row,'away',dossier(row,level='TOP3'),NOW))
         self.assertIsNone(context(row,'away',r,NOW+timedelta(hours=1,minutes=55)))
-        for l in ('l_4DWyTT','l_0ahLw8','l_1W6idJ'):self.assertEqual(enroll(empty(),inputs(league=l))['coverage'],0)
+        for l in ('l_4DWyTT','l_0ahLw8','l_1W6idJ','l_3CB6qX'):self.assertEqual(enroll(empty(),inputs(league=l))['coverage'],0)
     def test_early_or_stale(self):
         d=inputs(league=L);s=empty();q=enroll(s,d);r=report(s,d[1],NOW,q)
         self.assertEqual(top_v2_report_status(r,NOW)['queue_status'],'ok')

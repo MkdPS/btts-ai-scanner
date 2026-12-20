@@ -47,6 +47,13 @@ def scope_pending(identity):
     Never infer a division from the human-readable league label. Other leagues
     remain subject to the existing strict documentary review gate.
     """
+    # Saudi First Division is the second tier, despite the provider's label.
+    # Exclude it from D1; do not extend the approved five-country D2 cohort.
+    if identity.get('league_id')=='l_3CB6qX':
+        return {'status':'division_protocol_pending','division':'sa.2',
+                'source_url':'https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight',
+                'published_date':'2024-08-01',
+                'note':'Yelo First Division : deuxième niveau saoudien officiel, hors périmètre des cinq D2 approuvées.'}
     code=DIVISIONS.get(identity.get('league_id'))
     if code and code.split('.')[1]!='1':
         return {'status':'division_protocol_pending','division':code,'note':

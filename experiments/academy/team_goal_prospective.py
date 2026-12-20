@@ -12,6 +12,7 @@ from experiments.model_validation import ldem_shadow, shadow
 from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim, evidence_ok, LEVELS
+from app.team_goal_evidence import DIVISIONS
 from .structural_evidence import load_registry, fixture_hold, scope_pending
 from .d2_prospective import factual_candidates, final_score, TOP_CONTEXT, key
 
@@ -78,7 +79,7 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             if method!=METHOD:continue
             k=key(row,METHOD,side)
             if k in state['observations']:continue
-            dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':k,'method':METHOD,'side':side,'status':'needs_context_and_recheck'}
+            dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':k,'method':METHOD,'side':side,'status':'needs_context_and_recheck','division_status':'mapped_d1' if ident['league_id'] in DIVISIONS else 'requires_official_d1_verification'}
             if hold:
                 holds.append(dossier|{'status':'official_fixture_hold','fixture_evidence':hold});continue
             c=context(row,side,reviews['reviews'].get(k),now) if kick.date()==now.date() and now>=START else None
