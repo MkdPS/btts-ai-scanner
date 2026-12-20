@@ -17,11 +17,14 @@ nav{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:
 <p>Règles documentées : statut sur 4 saisons parmi 5, TOP1–4 à domicile, TOP1–2 à l’extérieur, contre-performance au lieu opposé, disparité, enjeu et faiblesse défensive documentés. TOP4 désigne le maintien récurrent, pas tous les clubs non européens.</p>
 <p class="muted" id="academyTop">Chargement du nouvel audit descriptif…</p>
 <p><a href="/research/ldem#topAudit">Voir l’audit des deux méthodes</a></p>
+<details><summary>Recherche séparée · divisions 2</summary><p id="d2Top" class="muted">Chargement…</p><p class="muted">Version expérimentale : promotion ou barrages récurrents, présence en D1, cinq saisons antérieures. Aucun changement de la version A, aucun signal de production.</p></details>
 <details><summary>Preuves structurelles · Braga / Viseu</summary><p class="muted" id="structuralDoc">Chargement des sources…</p><div id="financialDoc"></div><p><a href="/api/experimental/academy">Sources et chiffres comptables (JSON)</a></p></details></div>
 <script>
 fetch('/api/experimental/academy',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{
  const c=r.team_goal.proxy;
  document.getElementById('academyTop').textContent= c.n+' dossiers proxy : '+c.won+' réussites / '+c.lost+' échec(s). '+(c.rate_pct??'—')+' % descriptifs, non validés. '+r.team_goal.strict.n+' dossiers stricts dans cet audit.';
+ const d2=r.lower_tier_research?.team_goal;
+ if(d2){const a=d2.opposite_venue_after_win,b=d2.opposite_venue_after_setback,c=d2.promotion_proxy_after_setback,s=d2.promotion_proxy_stake_after_setback;document.getElementById('d2Top').textContent='Lieu opposé : après victoire '+a.won+'/'+a.n+' ('+a.rate_pct+' %) ; après nul/défaite '+b.won+'/'+b.n+' ('+b.rate_pct+' %). Avec disparité promotion proxy : '+c.won+'/'+c.n+' ; plus enjeu proxy : '+s.won+'/'+s.n+'. Échantillons trop faibles pour valider la version complète.';}
  const dossiers=r.structural_documentation?.financial_dossiers||[];
  const list=document.getElementById('financialDoc');
  for (const d of dossiers){

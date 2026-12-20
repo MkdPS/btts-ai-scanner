@@ -14,3 +14,29 @@ class DocumentaryEvidenceTest(unittest.TestCase):
         self.assertIsNone(negative_top_evidence(identity,bad,'2026-12-20'))
         bad=copy.deepcopy(r);bad['records'][0]['records'].pop()
         self.assertIsNone(negative_top_evidence(identity,bad,'2026-12-20'))
+
+    def test_partial_witnesses_refute_four_of_five_without_positive_classification(self):
+        r=load_registry()
+        for dossier in r['records'][1:]:
+            idn={'league_id':dossier['league_id'],'away_team_id':dossier['team_id'],'season':'2026/2027'}
+            out=negative_top_evidence(idn,r,'2026-12-20')
+            self.assertEqual(out['incompatible_seasons'],2)
+            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'].pop()
+            self.assertIsNone(negative_top_evidence(idn,b,'2026-12-20'))
+            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][1]['season']=record['witnesses'][0]['season']
+            self.assertIsNone(negative_top_evidence(idn,b,'2026-12-20'))
+            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][0]['source_url']='https://www.ligaportugal.pt/other'
+            self.assertIsNone(negative_top_evidence(idn,b,'2026-12-20'))
+
+    def test_postponement_exact_identity_time_and_review_date(self):
+        from datetime import datetime,timezone
+        from experiments.academy.structural_evidence import fixture_hold,scope_pending
+        r=load_registry();row=r['fixture_holds'][0]
+        now=datetime(2026,12,20,20,tzinfo=timezone.utc)
+        self.assertEqual(fixture_hold(row,r,now)['status'],'postponed')
+        self.assertIsNone(fixture_hold(dict(row,kickoff_datetime_utc='2026-12-23T17:30:00Z'),r,now))
+        self.assertIsNone(fixture_hold(dict(row,match_id='different'),r,now))
+        self.assertIsNone(fixture_hold(row,r,datetime(2026,12,19,20,tzinfo=timezone.utc)))
+        self.assertEqual(scope_pending({'league_id':'l_4DWyTT'})['division'],'en.2')
+        self.assertEqual(scope_pending({'league_id':'l_0ahLw8'})['division'],'en.3')
+        self.assertIsNone(scope_pending({'league_id':'l_4WFCIZ'}))

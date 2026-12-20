@@ -16,7 +16,7 @@ from experiments.model_validation import ldem_shadow, shadow
 from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim
-from .structural_evidence import load_registry, negative_top_evidence
+from .structural_evidence import load_registry, negative_top_evidence, fixture_hold, scope_pending
 
 PROTOCOL="academy-ldem-prospective-v2"
 START=datetime(2026,12,20,20,0,tzinfo=timezone.utc)
@@ -93,7 +93,7 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
     fresh=ldem_shadow.empty_state()
     source=ldem_shadow.capture(fresh,scan,ledger,archive,cache,{"reviews":{}},source_commit,archive_commit,now)
     excluded=Counter();new=contexts=0
-    registry=load_registry(); queue=[]; contradictions=[]
+    registry=load_registry(); queue=[]; contradictions=[]; holds=[]; scope=[]
     for key,row in fresh["observations"].items():
         kick=timestamp(row["kickoff_datetime_utc"]);generated=timestamp(row["history_generated_at"])
         facts=corrected(row)
@@ -101,16 +101,26 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
         # its checklist. Use only a fresh verified reconstruction and today's
         # history, never import prior queue entries or stale history.
         negative=negative_top_evidence(row['research_identity'],registry,now.date().isoformat())
+        hold=fixture_hold(row,registry,now)
+        pending_scope=scope_pending(row['research_identity'])
         if facts and generated.date()==now.date() and now<kick<now+timedelta(days=7):
             dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc',
                 'research_identity','history_generated_at','archive_cutoff_utc','source_commit','archive_commit')}
             dossier.update(evidence=row['checklist']['evidence'],status='needs_context_and_recheck',
                 missing=['TOP1/2 sur cinq saisons',*CONTEXT],
                 source_observed_at=row['observed_at'])
-            if negative:
+            if hold:
+                dossier.update(status='official_fixture_hold',fixture_evidence=hold,structural_evidence=negative)
+                holds.append(dossier)
+            elif negative:
                 dossier.update(status='documented_non_top12',structural_evidence=negative)
                 contradictions.append(dossier)
+            elif pending_scope:
+                dossier.update(status='division_protocol_pending',scope_evidence=pending_scope)
+                scope.append(dossier)
             else:queue.append(dossier)
+        if hold:
+            excluded['official_fixture_hold']+=1;continue
         if kick.date()!=now.date() or generated.date()!=now.date():
             excluded["not_same_utc_day_or_history_not_today"]+=1;continue
         if key not in state["observations"]:
@@ -118,7 +128,7 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             new+=1
         stored=state["observations"][key]; original=stored["source"]
         # A late review may be admitted only against a fresh unchanged input.
-        if (not negative and stored["context"] is None and stored["factual_pass"] and facts
+        if (not negative and not pending_scope and stored["context"] is None and stored["factual_pass"] and facts
             and all(original[k]==row[k] for k in ("research_identity","kickoff_datetime_utc","checklist"))):
             admitted=context(row,reviews,now)
             if admitted:
@@ -128,6 +138,8 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             "review_queue":{"rows":sorted([r for r in queue if not any(v["context"] is not None
                 and v["source"]["match_id"]==r["match_id"] for v in state["observations"].values())],key=lambda r:r['kickoff_datetime_utc']),
             "documented_exclusions":sorted(contradictions,key=lambda r:r['kickoff_datetime_utc']),
+            "fixture_holds":sorted(holds,key=lambda r:r['kickoff_datetime_utc']),
+            "division_pending":sorted(scope,key=lambda r:r['kickoff_datetime_utc']),
             "status":"fresh" if fresh['observations'] and any(timestamp(r['history_generated_at']).date()==now.date()
                 for r in fresh['observations'].values()) else "unavailable", "horizon_days":7,
                 "scan_generated_at":scan.get("generated_at"),"history_generated_at":scan.get("history_generated_at")}}

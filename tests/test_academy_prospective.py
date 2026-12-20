@@ -9,12 +9,14 @@ from experiments.academy.prospective import empty_state,capture,report,validate
 
 NOW=datetime(2026,12,21,10,tzinfo=timezone.utc)
 
-def inputs(at_home=True):
+def inputs(at_home=True, league="l_1Isor4"):
     scan,ledger,games,cache=fixture()
+    for g in games:g["league_id"]=league
+    scan["all_matches"][0]["research_identity"]["league_id"]=league
     if at_home:games=games[:-1]
     hist=build_team_history(games,{})
     history_time="2026-12-21T02:00:00Z"
-    cache={"generated_at":history_time,"leagues":{"l_3hvsne":dict(hist,league_id="l_3hvsne",season="2026/2027")}}
+    cache={"generated_at":history_time,"leagues":{league:dict(hist,league_id=league,season="2026/2027")}}
     h,a=hist["teams"]["h"],hist["teams"]["a"]
     inp=btts_inputs(h,a,hist["league_average_goals_per_team_match"]);score=btts_probability(**inp)
     scan.update(scan_started_at="2026-12-21T09:55:00Z",generated_at="2026-12-21T09:56:00Z",history_generated_at=history_time)
@@ -102,3 +104,22 @@ class ProspectiveV2Tests(unittest.TestCase):
         self.assertEqual(summary['new_context'],0)
         self.assertEqual(summary['review_queue']['rows'],[])
         self.assertEqual(len(summary['review_queue']['documented_exclusions']),1)
+
+    def test_held_fixture_cannot_freeze_or_admit(self):
+        from unittest.mock import patch
+        data=inputs();state=empty_state()
+        with patch('experiments.academy.prospective.fixture_hold',return_value={'status':'postponed','note':'synthetic hold'}):
+            summary=enroll(state,data)
+        self.assertEqual(state['observations'],{})
+        self.assertEqual(summary['excluded']['official_fixture_hold'],1)
+        self.assertEqual(len(summary['review_queue']['fixture_holds']),1)
+        self.assertEqual(summary['review_queue']['rows'],[])
+        self.assertEqual(report(state,data[1],NOW,summary)['strict']['total'],0)
+
+    def test_lower_tier_no_strict_conversion(self):
+        data=inputs(league='l_4DWyTT');state=empty_state();summary=enroll(state,data)
+        self.assertEqual(len(summary['review_queue']['division_pending']),1)
+        self.assertEqual(summary['review_queue']['rows'],[])
+        row=next(iter(state['observations'].values()))['source']
+        self.assertEqual(enroll(state,data,{'new':source_review(row)})['new_context'],0)
+        self.assertEqual(report(state,data[1],NOW,summary)['strict']['total'],0)

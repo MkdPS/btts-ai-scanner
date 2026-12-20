@@ -14,12 +14,13 @@
 <p class="muted">Un dossier incomplet reste à vérifier. Aucun dossier partiel ne devient une sélection.</p>
 <details><summary>Historique prospectif v2</summary><p id="liveStatus" class="muted"></p><div id="liveHistory"></div></details>
 <details><summary>Dossiers à documenter · 7 jours</summary><p id="radarStatus" class="muted"></p><div id="radar"></div>
-<div id="radarExcluded"></div></details>
+<div id="radarExcluded"></div><div id="radarHolds"></div><div id="radarScope"></div></details>
 <details><summary>Archive des dossiers v1 partiels (historique)</summary>
 <p class="muted" id="queueStatus"></p><div id="queue"></div></details></div>
 <div class="panel"><h2>Historique · checklist factuelle</h2><div class="grid" id="metrics"></div>
 <p class="muted">Résultats rétrospectifs partiels, pas le taux de réussite du LDEM complet. Les statuts TOP, enjeux et comportements doivent être prouvés.</p>
 <div class="scroll"><table><thead><tr><th>Critères</th><th>Matchs</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<details><summary>Recherche séparée · divisions 2</summary><p class="muted" id="d2Coverage"></p><div class="scroll"><table><thead><tr><th>Échantillon D2</th><th>Matchs</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="d2Ldem"></tbody></table></div><p class="muted">Règles de promotion proxy uniquement en Angleterre et Allemagne. Les chiffres ne valident pas la méthode complète ni la rentabilité.</p></details>
 <details><summary>Résultats par saison</summary><div class="scroll"><table><thead><tr><th>Saison</th><th>Matchs</th><th>Réussites</th><th>Échecs</th><th>Taux</th></tr></thead><tbody id="seasons"></tbody></table></div></details></div>
 <div class="panel"><h2>Critères obligatoires</h2>
 <ul><li>Favori TOP1/2 à l'extérieur après nul ou défaite à domicile.</li><li>Disparité et enjeu sportif documentés.</li><li>But encaissé dans chacun des deux derniers déplacements du favori; capacité à marquer.</li><li>Outsider : plus de victoires que de défaites, au moins 7 buts en 5 matchs, un but dans chacun des deux derniers matchs à domicile.</li><li>Comportement offensif et répartition des buts documentés.</li></ul>
@@ -61,10 +62,14 @@ async function load(){
  if(v&&v.queue_status==='ok'&&radar){
    const upcoming=radar.rows.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
    const excluded=radar.documented_exclusions.filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
-   by('radarStatus').textContent=upcoming.length+' dossier(s) partiel(s) · '+excluded.length+' exclusion(s) structurelle(s). Source du '+date(radar.scan_generated_at)+'. Nouvelle vérification avant le match obligatoire.';
+   const holds=(radar.fixture_holds||[]).filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
+   const pending=(radar.division_pending||[]).filter(m=>new Date(m.kickoff_datetime_utc)>new Date());
+   by('radarStatus').textContent=upcoming.length+' dossier(s) à documenter · '+excluded.length+' exclusion(s) structurelle(s) · '+holds.length+' report(s) officiel(s) · '+pending.length+' dossier(s) en divisions inférieures. Source du '+date(radar.scan_generated_at)+'. Nouvelle vérification avant le match obligatoire.';
    for(const m of upcoming){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Checklist factuelle satisfaite sur les données du jour. '+m.evidence.home_goals_last_five+' buts de l’équipe à domicile sur 5 matchs.'),el('p','À vérifier : statut TOP1/2 extérieur, disparité, enjeu et comportement offensif.','muted'));by('radar').append(b)}
    for(const m of excluded){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · Exclu du LDEM','muted'),el('p',m.structural_evidence.note));by('radarExcluded').append(b)}
-   if(!upcoming.length&&!excluded.length)by('radar').append(el('p','Aucun dossier factuel sur cette fenêtre.'));
+   for(const m of holds){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · Date initiale · Reporté','muted'),el('p',m.fixture_evidence.note));if(m.structural_evidence)b.append(el('p',m.structural_evidence.note,'muted'));by('radarHolds').append(b)}
+   if(pending.length){const d=el('details');d.append(el('summary',pending.length+' dossiers en divisions inférieures — protocole promotion non validé'));for(const m of pending){const b=el('div',null,'pick');b.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p',m.scope_evidence.note));d.append(b)}by('radarScope').append(d)}
+   if(!upcoming.length&&!excluded.length&&!holds.length&&!pending.length)by('radar').append(el('p','Aucun dossier factuel sur cette fenêtre.'));
  }else by('radarStatus').textContent='Radar temporairement indisponible ou données trop anciennes. Aucun dossier supposé.';
  stat('metrics','Matchs audités',r.counts.matches);
  stat('metrics','Dossiers factuels corrigés',l.corrected_facts.n);
@@ -75,6 +80,14 @@ async function load(){
  tr('comparison','+ structure proxy',l.corrected_plus_proxy_structure);
  tr('comparison','+ enjeu proxy',l.corrected_plus_proxy_stakes);
  tr('comparison','LDEM strict (non évaluable)',l.strict);
+ const d2=r.lower_tier_research;
+ if(d2){by('d2Coverage').textContent=d2.windows.filter(w=>w.status==='audited').length+' saisons de D2 complètes, '+d2.ldem.all_matches.n.toLocaleString('fr-FR')+' matchs, analyse descriptive séparée.';
+   tr('d2Ldem','Fenêtre factuelle complète',d2.ldem.complete_window);
+   tr('d2Ldem','Checklist factuelle',d2.ldem.factual);
+   tr('d2Ldem','Factuel + historique promotion connu',d2.ldem.factual_with_known_proxy_levels);
+   tr('d2Ldem','+ disparité promotion proxy',d2.ldem.factual_plus_promotion_proxy);
+   tr('d2Ldem','+ enjeu proxy',d2.ldem.factual_plus_proxy_stake);
+ }
  for(const [year,v] of Object.entries(r.by_season))tr('seasons',year+'/'+(Number(year)+1),v.ldem.corrected_facts);
  by('queueStatus').textContent=q.status==='partial_archive_only'?'Dossiers v1 filtrés selon les cinq critères corrigés; aucune preuve complète. Archive du '+date(q.source_updated_at)+'. À revérifier avant le match.':'Archive prospective indisponible ou trop ancienne.';
  for(const m of q.rows){const box=el('div',null,'pick');box.append(el('strong',m.home_team+' — '+m.away_team),el('p',date(m.kickoff_datetime_utc)+' · '+m.league,'muted'),el('p','Favori : dernier match à domicile sans victoire. Outsider : '+m.outsider_goals_last_five+' buts sur 5 matchs.'));by('queue').append(box)}

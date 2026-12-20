@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 
 REPORT = Path(__file__).resolve().parents[1] / "experiments" / "academy" / "report.json"
+LOWER_TIER_REPORT = REPORT.with_name("lower_tier_report.json")
 
 
 def corrected_review_queue(legacy, now=None):
@@ -61,7 +62,14 @@ def load_report():
     # Documentary facts, separate from algorithmic admission and results.
     from experiments.academy.structural_evidence import load_registry
     r["structural_documentation"]=load_registry()
+    r["lower_tier_research"]=lower_tier_report()
     return r
+
+def lower_tier_report():
+    report=json.loads(LOWER_TIER_REPORT.read_text(encoding="utf-8"))
+    if report.get("schema")!="academy-lower-tier-research-v1" or report.get("mode")!="descriptive_only" or report.get("production_selections")!=0 or report.get("strict_selections")!=0:
+        raise ValueError("Invalid lower-tier descriptive research")
+    return report
 
 V2_URL="https://raw.githubusercontent.com/MkdPS/btts-ai-scanner/ldem-validation-results/academy-v2-report.json"
 _v2_cache=(0.,None)

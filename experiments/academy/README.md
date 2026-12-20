@@ -132,3 +132,49 @@ accounts were located on the official club site but amounts were not extracted
 and remain null. No financial ratio or strict classification inferred from
 these incomplete comparative data. The evidence is accessible under the
 collapsed structural documentation on `/research/team-goal-a` and in the API.
+
+## Documentary review of the next LDEM fixtures (20 December 2026)
+
+The 12 factual worklist cases were triaged. Five away clubs have source-backed
+contradictions: Viseu (five D2 seasons), Polokwane (two D2 seasons), El Gouna
+(relegation and D2), Ayutthaya (two D2 seasons), Charleroi (two Conference-only
+Europe playoff campaigns, out of the title/UCL domestic route). Two distinct
+incompatible seasons are sufficient to refute a 4/5 *positive* requirement;
+this never assigns TOP4 or evaluates current form. Published sources, exact
+provider league/team/season mapping, and review date are preserved. The PSL
+also lists Orlando Pirates–Polokwane as postponed: an exact-fixture hold avoids
+creating a new observation before the original kickoff. This override does not
+settle, backdate or otherwise modify the production provider or historical data;
+a new kickoff needs fresh verification. The Polokwane hold overlaps the
+structural exclusion and is counted only once in the displayed worklist.
+
+The seven remaining cases are mapped English D2/D3/D4 fixtures. They are
+retained in a distinct research worklist, not admitted by the D1 title/European
+status protocol. Lower-tier strict classification is not inferred. Other
+competitions still require full positive documentary proof.
+
+## Lower-tier independent research
+
+`lower_tier.py` audits complete regular D2 schedules for the five major nations,
+validating expected league size and all fixture pairs, keeping same-day matches
+out of inputs. 32 complete seasons, 13,160 matches; 11,499 complete factual
+windows (5,932 BTTS: 51.59%). Corrected facts alone: 366/719 (50.90%).
+
+The promotion proxy is tested separately for England and Germany only:
+D1 membership or a D2 promotion/playoff-zone finish in at least 4/5 prior
+complete seasons; weaker opponent outside D2 promotion zone 4/5. This is a
+proxy, not an official structural classification or budget/ambitions evidence.
+Historical England D2 top six and Germany D2 top three reflect the respective
+promotion formats; **2026/27 English Championship playoff expansion is not
+applied retroactively**. Current promotion boundaries need season-specific
+rules. Ambiguous point ties, absent clubs/seasons and lower-tier membership
+outside D1/D2 remain unknown. Descriptive stake proxy uses 3 points of the
+promotion boundaries after the halfway point; no proof of actual match stakes.
+On the known structural-proxy subset the corrected LDEM facts yield 15/20;
+with proxy disparity 1/2, plus proxy stakes 1/1. No inference from these small,
+selected cohorts. +0.5 opposite venue after loss/draw: 10,217/14,246 versus
+5,529/7,753 after victory. Proxy disparity after setback: 21/31, including
+3/4 with proxy stakes. These are exploratory descriptive rates, not predictions.
+No strict selections and no modification of the original D1 or BTTS scanners.
+
+Reproduce: `python -m experiments.academy.lower_tier --sources sources --output experiments/academy/lower_tier_report.json`.
