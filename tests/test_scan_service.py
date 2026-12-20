@@ -187,6 +187,11 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
             result = await run_global_scan()
 
         self.assertEqual(result["selections_count"], 1)
+        self.assertEqual(result["active_scanners"], ["BTTS"])
+        self.assertEqual(set(result["paused_scanners"]), {"First Half Goal","Late Goal","Late Goal Timing"})
+        for name in result["paused_scanners"]:
+            self.assertEqual(result["scanner_summary"][name]["state"],"paused")
+            self.assertEqual(result["scanner_summary"][name]["evaluated"],0)
         self.assertEqual(result["selections"][0]["scanners"]["BTTS"]["score"], 80.0)
         self.assertEqual(result["selections"][0]["research_identity"], {
             "league_id": "league-1", "season": "2026/2027",
@@ -227,3 +232,4 @@ class BttsScanRegressionTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
