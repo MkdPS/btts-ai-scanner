@@ -14,6 +14,7 @@ class SimpleDashboardTests(unittest.TestCase):
         self.assertIn('data-view="history"',HTML)
         self.assertEqual(HTML.count('data-view="'),2)
         self.assertEqual(HTML.count('href="/research/team-goal-a"'),1)
+        self.assertIn('href="/research#ldemView"', HTML)
         self.assertIn('location.hash==="#historique"',HTML)
         self.assertIn('with_name("simple_dashboard.html")',MAIN)
         self.assertIn('@app.get("/research"',MAIN)
@@ -31,7 +32,7 @@ class SimpleDashboardTests(unittest.TestCase):
         script=HTML.split("<script>",1)[1].split("</script>",1)[0].split("let scan=null",1)[0]
         checks=r'''
 const assert=require("node:assert/strict");
-const fixture={match_id:"a",kickoff_datetime_utc:"2026-12-19T23:30:00Z",selected_at:"2026-12-18T12:00:00Z",scanners:{BTTS:{selected:true,score:75}, "First Half Goal":{selected:false,score:88},"Late Goal":{selected:true,score:72}}};
+const fixture={match_id:"a",kickoff_datetime_utc:"2026-12-19T23:30:00Z",selected_at:"2026-12-18T12:00:00Z",scanners:{BTTS:{selected:true,score:75}, "First Half Goal":{selected:false,score:88},"Late Goal":{selected:true,score:82}}};
 const selected=selectionRows({status:"ok",selections:[fixture]});
 assert.equal(selected.length,1);
 assert.equal(selected[0].scanner,"BTTS");
@@ -54,3 +55,4 @@ assert.deepEqual(sorted.map(r=>r.match_id),["b","a","c"]);
 assert.deepEqual(sortRows(sorted,true).map(r=>r.match_id),["a","b","c"]);
 '''
         subprocess.run(["node","-e",script+checks],check=True)
+
