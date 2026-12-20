@@ -135,6 +135,20 @@ def experimental_team_goal_a_documentary():
         raise HTTPException(status_code=503, detail="Registre documentaire indisponible")
 
 
+@app.get("/api/experimental/team-goal-a/prospective")
+async def experimental_team_goal_a_prospective():
+    """Source-reviewed prospective observations; independent of production."""
+    import httpx
+    from experiments.team_goal_a.prospective import BRANCH_URL, build_report
+    try:
+        async with httpx.AsyncClient(timeout=10.0, follow_redirects=False) as client:
+            response = await client.get(BRANCH_URL)
+            response.raise_for_status()
+            return build_report(response.json())
+    except (httpx.HTTPError, ValueError, TypeError, AttributeError, KeyError):
+        raise HTTPException(status_code=503, detail="Registre prospectif indisponible ou invalide")
+
+
 @app.get("/api/status")
 async def api_status():
     return {
