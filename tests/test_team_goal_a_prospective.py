@@ -50,3 +50,37 @@ class ProspectiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):build_report(self.data,self.before)
         self.row["result"]["status"]="live"
         with self.assertRaises(ValueError):build_report(self.data,self.after)
+
+class ContextExtensionTests(unittest.TestCase):
+    setUp = ProspectiveTests.setUp
+    def top4(self):
+        r=copy.deepcopy(self.row)
+        r["method_version"]="team-goal-A-top4-1"
+        r["top_level"]=4
+        for t in r["target_history"]:
+            t.update(right="none",rank=15,maintenance_attested=True,
+                maintenance_reason="synthetic test only",maintenance_source="https://example.org/test",
+                maintenance_as_of="2026-12-19")
+        r["disparity"]=dict(reason="synthetic test only",source="https://example.org/test",as_of="2026-12-19")
+        return r
+    def test_top4_distinct_cohort(self):
+        r=self.top4();r["id"]="test-top4";r["home"]=r["target"]="Synthetic club"
+        self.data["entries"].append(r)
+        report=build_report(self.data,self.before)
+        self.assertEqual(report["cohorts"]["team-goal-A-1"]["n"],1)
+        self.assertEqual(report["cohorts"]["team-goal-A-top4-1"]["n"],1)
+    def test_top4_without_maintenance_or_away_rejected(self):
+        r=self.top4();r["target_history"][0].pop("maintenance_attested")
+        r["target_history"][1].pop("maintenance_attested")
+        with self.assertRaises(ValueError):validate_entry(r)
+        r=self.top4();r["side"]="away";r["home"],r["away"]=r["away"],r["home"]
+        r["previous"]["side"]="home"
+        with self.assertRaises(ValueError):validate_entry(r)
+    def test_context_prior_and_missing_data(self):
+        self.row["context_history"]=dict(verified_at="2026-12-20T12:00:00Z",target=[],opponent=[])
+        report=build_report(self.data,self.before)
+        p=report["entries"][0]["context"]["windows"]["10"]["target"]
+        self.assertEqual(p["metrics"]["reference"]["n"],0)
+        self.assertIsNone(p["metrics"]["reaction"]["rate_pct"])
+        self.row["context_history"]["verified_at"]="2026-12-21T12:00:00Z"
+        with self.assertRaises(ValueError):validate_entry(self.row)
