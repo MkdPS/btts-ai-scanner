@@ -246,8 +246,10 @@ method-side dossiers: 18 exact calendars corroborated by official sources
 source only. The new six Serie B fixtures use explicit local-time team calendar
 pages (some home-page attributes expose UTC). RFEF's dated referee appointment
 confirms Celta Fortuna–Eldense: 20:30 CET on 21 December; Celta's own July statement
-describes its developmental objective, not promotion. Current reserve eligibility
-rules need confirmation. Cross-checks resolve an erroneous 99-point tally for
+describes its developmental objective, not promotion. RFEF Circular 84, dated 30 June 2026, article 16, confirms Spanish reserve teams
+may win the D2 title but cannot earn D1 promotion or contest promotion playoffs.
+Celta Fortuna is explicitly identified as the reserve by its club; no promotion
+stake, no inferred TOP class. Other countries require their own regulations. Cross-checks resolve an erroneous 99-point tally for
 Cesena in 2023/24 to 96 from its own club; Carrarese and Vicenza tie-break source
 discrepancies are explicitly noted.
 
