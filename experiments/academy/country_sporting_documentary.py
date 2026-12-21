@@ -8,7 +8,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).parent
 FILES = {"ES": "spain", "IT": "italy", "FR": "france",
          "PT": "portugal", "BE": "belgium", "NL": "netherlands",
-         "AT": "austria", "CH": "switzerland", "SC": "scotland"}
+         "AT": "austria", "CH": "switzerland", "SC": "scotland",
+         "DK": "denmark", "TR": "turkey", "GR": "greece"}
 PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.laliga.com", "www.realmadrid.com", "assets.realmadrid.com",
            "www.figc.it", "files.figc.it", "www.legab.it", "www.legaseriea.it",
@@ -19,7 +20,9 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
            "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
-           "clublogin.spfl.co.uk", "cdn.celticfc.com"}
+           "clublogin.spfl.co.uk", "cdn.celticfc.com",
+           "www.dbu.dk", "dbu.dk", "www.tff.org", "www.sl2.gr",
+           "www.fcm.dk", "parken.dk", "www.gskallithea.gr"}
 SECONDARY = {"www.lequipe.fr", "www.transfermarkt.com", "www.sportsmole.co.uk", "www.rsssf.org", "rsssf.org",
              "www.topscorersfootball.com", "futebol365.pt"}
 FIELDS = ("played", "wins", "draws", "losses", "goals_for", "goals_against", "points")
@@ -54,16 +57,24 @@ def count(country, year, division):
         return 12 if division == 1 and year >= 2023 else 10
     if country == "SC":
         return 12 if division == 1 else 10
+    if country == "DK":
+        return 12
+    if country == "TR":
+        return {2021: (20, 19), 2022: (19, 19), 2023: (20, 18),
+                2024: (19, 20), 2025: (18, 20)}[year][division-1]
+    if country == "GR":
+        return 14 if division == 1 else {2021: 17, 2022: 15, 2023: 12, 2024: 10, 2025: 10}[year]
     return 18 if (division == 1 and year >= 2023) or (division == 2 and year >= 2024) else 20
 
 
-def row_ok(row, expected, source):
+def row_ok(row, expected, source, *, signed_points=False):
     require(set(row) <= {"rank", "club", *FIELDS, "points_adjustment",
                         "season_start", "division", "group", "source_url", "source_type"},
             "unexpected row field; no qualitative labels")
     require(isinstance(row["club"], str) and row["club"].strip()
             and type(row["rank"]) is int and row["rank"] > 0, "identity/rank")
-    require(all(type(row[k]) is int and row[k] >= 0 for k in FIELDS), "nonnegative integer")
+    require(all(type(row[k]) is int and (row[k] >= 0 or (k == "points" and signed_points))
+                for k in FIELDS), "invalid integer")
     require(row["played"] == expected == row["wins"] + row["draws"] + row["losses"],
             "invalid match count")
     adjustment = row.get("points_adjustment")
@@ -72,6 +83,9 @@ def row_ok(row, expected, source):
         require(adjustment and type(adjustment["value"]) is int and adjustment["value"] == delta
                 and adjustment["note"], "undocumented points discrepancy")
         kind = adjustment["source_type"]
+        require(adjustment.get("cause_status") in (None, "official_amount_only")
+                and (adjustment.get("cause_status") is None or kind == "official"),
+                "invalid adjustment cause status")
         require(kind in ("official", "secondary_unconfirmed_cause") and
                 source_ok(adjustment["source_url"], PRIMARY if kind == "official" else SECONDARY)
                 and (kind != "secondary_unconfirmed_cause" or adjustment["source_url"] == source),
@@ -95,8 +109,12 @@ def summarize(registry):
     official = rank_confirmed = adjustments = unclear_adjustments = 0
     for s in registry["seasons"]:
         y, div = s["season_start"], s["division"]
-        require(y in years and div in (1, 2) and (y, div) not in tables, "unexpected/duplicate season")
-        tables.add((y, div))
+        group = s.get("group")
+        require((group in ("North", "South")) if c == "GR" and div == 2 else group is None,
+                "invalid competition group")
+        key = (y, div, group)
+        require(y in years and div in (1, 2) and key not in tables, "unexpected/duplicate season")
+        tables.add(key)
         kind = s["source_type"]
         require(kind in ("official_final_table", "secondary_final_table")
                 and source_ok(s["source_url"], PRIMARY if kind == "official_final_table" else SECONDARY),
@@ -125,6 +143,9 @@ def summarize(registry):
         if c in ("AT", "CH", "SC"):
             stage = "regular_stage" if div == 1 and (c != "CH" or y >= 2023) else "regular_season"
             require(s.get("stage") == stage, "wrong competition stage")
+        if c in ("DK", "TR", "GR"):
+            stage = "regular_stage" if c == "DK" or (c == "GR" and (div == 1 or y >= 2023)) else "regular_season"
+            require(s.get("stage") == stage, "wrong competition stage")
         expected = 4*(n-1) if c == "BE" and div == 2 and y == 2021 else 2*(n-1)
         if c in ("CH", "SC"):
             expected = 33 if n == 12 else 36
@@ -145,24 +166,39 @@ def summarize(registry):
         ordered = rows[:-len(tail)] if tail else rows
         require([r["rank"] for r in rows] == list(range(1, n + 1)), "incomplete final table")
         for r in rows:
-            row_ok(r, expected, s["source_url"])
+            row_ok(r, expected, s["source_url"], signed_points=c in ("TR", "GR"))
             key = (y, r["club"])
             require(key not in memberships, "duplicated season-club")
             memberships.add(key)
             clubs[r["club"]] += 1
             if r.get("points_adjustment"):
                 adjustments += 1
-                unclear_adjustments += r["points_adjustment"]["source_type"] == "secondary_unconfirmed_cause"
-        require(sum(r["wins"] for r in rows) == sum(r["losses"] for r in rows)
-                and sum(r["goals_for"] for r in rows) == sum(r["goals_against"] for r in rows)
+                unclear_adjustments += (r["points_adjustment"]["source_type"] == "secondary_unconfirmed_cause"
+                                       or r["points_adjustment"].get("cause_status") == "official_amount_only")
+        # The 2022/23 Turkish D2 has a specific federation-confirmed double 0-3 defeat.
+        # Do not relax balance checks for any other table or infer actual goal events.
+        double = s.get("double_forfeit")
+        if c == "TR" and (y, div) == (2022, 2):
+            require(double and double["clubs"] == ["Göztepe", "Altay"]
+                    and set(double["clubs"]) <= {r["club"] for r in rows}
+                    and double["source_url"] == "https://www.tff.org/default.aspx?ftxtID=39223&pageID=285"
+                    and double["published_date"] == "2022-12-09" and double["note"]
+                    and kind == "official_final_table", "missing official double forfeit")
+        else:
+            require(double is None, "unexpected double forfeit")
+        require(sum(r["wins"] - r["losses"] for r in rows) == (-2 if double else 0)
+                and sum(r["goals_for"] - r["goals_against"] for r in rows) == (-6 if double else 0)
                 and sum(r["draws"] for r in rows) % 2 == 0
                 and all(a["points"] >= b["points"] for a,b in zip(ordered, ordered[1:])),
                 "unbalanced table")
-    require(tables == {(y,d) for y in years for d in (1,2)}, "missing top-tier table")
+    expected_tables = {(y, d, g) for y in years for d in (1, 2)
+                       for g in (("North", "South") if c == "GR" and d == 2 else (None,))}
+    require(tables == expected_tables, "missing top-tier table")
     withdrawals = registry.get("withdrawals", [])
-    require(len(withdrawals) == (1 if c in ("BE", "AT") else 0), "unexpected withdrawal")
+    require(len(withdrawals) == (1 if c in ("BE", "AT", "TR") else 0), "unexpected withdrawal")
     for w in withdrawals:
-        excluded = {"BE": (2024, 2, "Deinze"), "AT": (2025, 2, "SV Stripfing/Weiden")}
+        excluded = {"BE": (2024, 2, "Deinze"), "AT": (2025, 2, "SV Stripfing/Weiden"),
+                    "TR": (2023, 2, "Yeni Malatyaspor")}
         require((w["season_start"], w["division"], w["club"]) == excluded.get(c)
                 and (w["season_start"], w["club"]) not in memberships and w["club"] in clubs
                 and source_ok(w["source_url"], PRIMARY) and w["note"]

@@ -504,3 +504,55 @@ budgets, competition-specific end-stage ranks, and prospective match-context
 evidence still require documentation. No production, selection, historical
 outcome or protocol rules changed. No profitability claim or strict
 classification follows from these tables.
+
+
+### Denmark, Turkey and Greece documentary expansion (2026-12-21)
+
+The remaining three countries from the initial expansion list contribute 35
+regular-season/stage tables across five complete seasons (2021/22–2025/26),
+510 club-season rows across 148 documented identities. Of those identities,
+67 appear in D1 or D2 in all five seasons; 230 club-seasons still lack
+classified D1/D2 or supplemental lower-tier evidence. These are historical
+inputs only, not validated TOP levels or selection probabilities.
+
+- Denmark: 120 rows, 31 identities, 18 five-season top-two-tier histories.
+  All ten tables are first-party DBU standings; the numeric rank, P/W/D/L,
+  goals for/against and points agree with the corresponding RSSSF rows.
+  Both D1/D2 use 22-match pre-split tables. The definitive title and
+  promotion/relegation standings are separate. FC Midtjylland's annual
+  report archive is a financial source lead; the dated October 2025 club
+  statement is partial ambition evidence, not proof for five seasons.
+  Parken's consolidated business cannot be used as a comparable football
+  budget without isolating the football segment.
+- Turkey: 192 rows, 50 identities, 27 five-season top-two-tier histories.
+  All ten tables are official TFF homologated PDF tables; use their ranks
+  and points over secondary archives. Kayserispor's 2022/23 47 points
+  include the three-point deduction. The 2022/23 D2 Göztepe–Altay double
+  administrative 0–3 loss (TFF decision of 9 December 2022) explains its
+  sole nonbalanced table: two excess losses and six excess goals against.
+  The validator allows only that documented exception, not arbitrary
+  imbalances. Four clubs withdrew in 2022/23 after the earthquake;
+  administrative matches/points are not observed events. Yeni Malatyaspor
+  had frozen rights in 2023/24 (no invented rank), and finished with -21
+  points in 2024/25 D2; Adana Demirspor's official 2025/26 D2 total is -57.
+  All 13 deduction amounts are official, but individual causes and appeal
+  decisions have not been independently extracted. Sponsor naming is
+  normalized; licensing and legal identity need independent evidence.
+- Greece: 198 rows, 67 documentary identities, 22 five-season top-two-tier
+  histories, and five separate reserve teams. All 15 tables are secondary
+  RSSSF archives, not primary corroborated: five D1 regular-stage tables
+  and ten independent D2 North/South group tables (17, 15, 12, 10, 10
+  ranked clubs per group over the five seasons). Exclude promotion playoffs
+  and halved bonus points; never construct one synthetic national D2
+  rank. Almopos and OF Ierapetra did not appear in the 2023/24 tables;
+  their missing records are not zeros. The club-confirmed 2022 Kallithea
+  rename is normalized; the Veria names remain separate pending
+  corroboration. Twelve deductions are recorded as secondary with causes
+  unresolved; e.g., Irodotos -11 in 2022/23 in its group. Official
+  cross-checks, financial and objective evidence remain outstanding.
+
+The existing nine registers were revalidated with the same tests. This
+expansion changes no production code, market thresholds, historical
+outcomes or eligibility rules. The numeric checks test completeness and
+internal consistency, not external authenticity or betting performance.
+No strict classifications or production selections are generated.
