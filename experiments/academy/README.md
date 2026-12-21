@@ -644,3 +644,60 @@ Validate with `PYTHONPATH=. python -m experiments.academy.regional_d1_documentar
 These are sporting histories only, not dated financial or ambitions evidence,
 provider-ID mappings, event completeness or strict TOP classifications.
 No production selections are generated, and no scanner thresholds are changed.
+
+### Cross-league source and activation audit (2026-12-21, second pass)
+
+The new read-only `coverage_audit.py` invokes the four documentary validators
+and enumerates the revised 41 requested D1/D2 leagues in 28 countries (210 historical tables
+including Greek D2 group tables, 3,468 club-season rows). The user removed
+Turkey D2 from scope on 21 December; its five tables (96 rows) remain in the
+archive, but no further research or activation is planned for that competition. It reports the existing
+provenance without overstating source authentication: 64 full first-party
+tables, 15 secondary tables with official rank/points corroboration, and 131
+secondary tables without that full rank/points corroboration. Source-by-source
+official authentication is still open for the secondary tables. Partial
+two-club checks do not upgrade a whole table.
+
+The fixed, dated `provider_catalogue_audit_2026-12-21.json` is extracted from the
+02:57:44 UTC PitchAPI history cache in commit 59d5ece77dd0c041c7099cf2ed2db718ea3d11c9:
+33 of 41 have candidate country/name matches, 31 of those have nonzero
+processed matches (Japan and Brazil next seasons have zero in that snapshot),
+and 28 carry the cache's complete-events flag. Eight requested leagues are
+not identified in that cache. Turkey D2 is excluded from scope; the ambiguous
+provider `1. Lig` (country `INT`) is also held out of the D1 worklist.
+No competition name alone is admitted as a
+provider mapping. Event completeness is only the provider cache's own flag,
+not independent verification or a required condition for every FT method.
+The existing technical scope remains five mapped D1 and five mapped D2;
+23 D1 require explicit official fixture/league verification and eight D2
+are not in the promotion-protocol mapping. The snapshot is not live,
+does not activate any league, and does not change the existing production
+or prospective admissions.
+
+Scotland priority: all ten Hearts and Hibernian pre-split 33-match rows
+match the secondary Transfermarkt historical club placements independently
+in rank, points, W/D/L and goals. SPFL schedules independently document
+Hibernian in the bottom six in 2021/22 and 2023/24. This supplies two
+specific incompatible TOP1/2 seasons for the current prospective LDEM
+review, not a positive TOP classification. SPFL confirms the 27 December
+derby calendar. Add the exact-team negative documentary witness, dated
+21 December; it cannot change earlier or unrelated observations.
+
+Official Heart of Midlothian annual accounts provide five fiscal years
+2022–2026 of turnover and total company staff costs. For Hibernian, four
+turnover observations (FY2022–2025) and two staff-cost observations
+(FY2024–2025) are sourced to club accounts and AGM summaries; FY2026
+remains unknown. Rounded numbers retain their precision. Three partial
+retrospective ambition/management statements were recorded. These 16
+new accounting observations are not first-team budgets and the notes
+do not establish a recurring TOP level or current fixture stake.
+No positive TOP1–4 dossier is inferred from financial or rank data.
+
+The next gate is to corroborate candidate provider IDs, membership and
+season-specific competition/promotion rules, then complete independently
+dated sporting, budget and ambition evidence for both teams and the exact
+pre-match facts. Continue the 4-of-5 rule without replacing missing data by
+rank or market-value proxies. Existing prospective strict cohorts remain
+separate and must never be backfilled.
+
+Reproduce: `PYTHONPATH=. python -m experiments.academy.coverage_audit`.

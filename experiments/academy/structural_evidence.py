@@ -22,12 +22,14 @@ DOMAINS={
  'l_46aZMC':{'egyptianproleague.com','www.egyptianproleague.com','english.ahram.org.eg'},
  'l_3hW1NO':{'thaileague.co.th','www.rsssf.org'},
  'l_2L6d1F':{'www.proleague.be'},
+ 'l_1LMdEO':{'spfl.co.uk'},
 }
 KINDS={
  'l_1Kknkl':{'lower_division'},
  'l_46aZMC':{'lower_division','relegation'},
  'l_3hW1NO':{'lower_division'},
  'l_2L6d1F':{'conference_playoffs'},
+ 'l_1LMdEO':{'bottom_six'},
 }
 
 def source_ok(value,league_id='l_4QexZg'):
@@ -54,6 +56,12 @@ def scope_pending(identity):
                 'source_url':'https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight',
                 'published_date':'2024-08-01',
                 'note':'Yelo First Division : deuxième niveau saoudien officiel, hors périmètre des cinq D2 approuvées.'}
+    # User excluded Turkish D2 from the Academy scope; the cache label 1. Lig has
+    # ambiguous country INT. Do not bind it to a D1 or D2 without evidence.
+    if identity.get('league_id')=='l_1BFfna':
+        return {'status':'division_protocol_pending','division':'unconfirmed',
+                'source_url':'https://github.com/MkdPS/btts-ai-scanner/blob/59d5ece77dd0c041c7099cf2ed2db718ea3d11c9/data/history.json',
+                'note':'1. Lig : fournisseur pays INT, périmètre non vérifié; D2 turque exclue par décision utilisateur du 21 décembre 2026.'}
     code=DIVISIONS.get(identity.get('league_id'))
     if code and code.split('.')[1]!='1':
         return {'status':'division_protocol_pending','division':code,'note':

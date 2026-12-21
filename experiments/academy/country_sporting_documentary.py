@@ -23,7 +23,9 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "clublogin.spfl.co.uk", "cdn.celticfc.com",
            "www.dbu.dk", "dbu.dk", "www.tff.org", "www.sl2.gr",
            "www.fcm.dk", "parken.dk", "www.gskallithea.gr",
-           "www.premierleague.com", "www.efl.com", "www.dcfc.co.uk", "www.sportresolutions.com"}
+           "www.premierleague.com", "www.efl.com", "www.dcfc.co.uk", "www.sportresolutions.com",
+           "www.heartsfc.co.uk", "cdn.shopify.com", "images.gc.hibsfcservices.co.uk",
+           "find-and-update.company-information.service.gov.uk"}
 SECONDARY = {"www.lequipe.fr", "www.transfermarkt.com", "www.sportsmole.co.uk", "www.rsssf.org", "rsssf.org",
              "www.topscorersfootball.com", "futebol365.pt"}
 FIELDS = ("played", "wins", "draws", "losses", "goals_for", "goals_against", "points")
@@ -36,7 +38,10 @@ def require(ok, message):
 
 def source_ok(url, hosts):
     u = urlparse(url)
-    return u.scheme == "https" and u.hostname in hosts and not u.username and not u.password
+    return (u.scheme == "https" and u.hostname in hosts and not u.username and not u.password
+            and (u.hostname != "cdn.shopify.com" or u.path.startswith("/s/files/1/0705/7352/3240/files/"))
+            and (u.hostname != "find-and-update.company-information.service.gov.uk"
+                 or u.path.startswith("/company/SC005323/")))
 
 
 def count(country, year, division):
