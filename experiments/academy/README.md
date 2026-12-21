@@ -736,3 +736,36 @@ The audit now records 74 financial observations and eight ambition notes,
 not 74 budgets. The current review scopes are five existing D1 mappings,
 five existing D2 mappings, three documentary-only D2 mappings, 23 D1 still
 requiring explicit official verification and five unmapped D2.
+
+### Netherlands review (2026-12-21, fourth pass)
+
+All 20 Keuken Kampioen Divisie team IDs in the dated cache are now
+reconciled against the official league roster; the snapshot reports 200
+matches, not independently verified event coverage. KNVB's 2026/27
+promotion and relegation rules identify four ineligible reserve teams
+(they may win the title but cannot enter promotion playoffs or promote).
+The other 16, senior first teams, are not subject to ordinary sporting
+relegation in this season; administrative/licensing risks are distinct.
+The D2 worklist now exposes these negative, exact-season fixture-side
+constraints. No reserve is assigned a promotion-based TOP1–3, and no
+senior is assigned TOP4 or a survival stake simply from a low ranking.
+No positive TOP classification follows from this evidence. The Dutch
+league is documentary-only; strict admission and production remain blocked.
+
+Heracles Almelo's official consolidated accounts provide five seasons of
+net turnover and staff-cost observations (2021/22–2025/26), ten actuals.
+Three separately stored official forecasts/budgets cover 2025/26 turnover
+(17.5m EUR) and 2026/27 turnover (13.7m) and reported costs (17.1m).
+These are company measures, not first-team spending budgets; the NOW
+subsidy affects historic comparability. Four documented ambition notes,
+including direct promotion in 2026/27, do not establish cross-tier
+structural equivalence. Precise historical publication dates where not
+established are not substituted by dates of document signature.
+
+The audit now counts 84 realized accounting observations, 3 separate
+financial projections, 12 ambition notes, and four new D2 documentary-only
+mappings (57 reviewed team IDs across them, 497 cache matches). Five
+existing D1 and five existing D2 protocol mappings are unchanged; 23 D1
+and four D2 still need explicit technical mapping/verification. All 41
+leagues remain in the research register, not automatically enabled for
+strict selections. Turkey D2 remains excluded.

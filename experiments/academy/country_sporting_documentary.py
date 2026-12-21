@@ -16,7 +16,7 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "img.legaseriea.it", "images.legaseriea.it", "d5rzfs5ck83rq.cloudfront.net",
            "www.lfp.fr", "www.sta.lfp.fr", "ligue1.com",
            "www.ligaportugal.pt", "www.krcgenk.be", "www.as-eupen.be",
-           "www.proleague.be", "www.knvb.nl", "www.ajax.nl",
+           "www.proleague.be", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
            "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
            "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
@@ -278,6 +278,20 @@ def summarize(registry):
                         "misdated financial statement")
             if "report_year" in v:
                 require(v[year_key]+1 <= v["report_year"] <= day.year, "misdated finance year")
+    projections = set()
+    for v in registry.get("financial_projections", []):
+        key = (v["club"], v["season_start"], v["kind"], v["metric"])
+        y = v["season_start"]
+        require(key not in projections and v["club"] in clubs and type(y) is int
+                and y in years | {day.year}
+                and v["kind"] in ("budget", "forecast")
+                and v["metric"] in ("turnover", "reported_costs")
+                and type(v["amount_eur"]) is int and v["amount_eur"] >= 0
+                and type(v["precision_eur"]) is int and v["precision_eur"] > 0
+                and v["scope"] and source_ok(v["source_url"], PRIMARY)
+                and date(y, 1, 1) <= date.fromisoformat(v["published_date"])
+                <= min(day, date(y+1, 6, 30)), "invalid financial projection")
+        projections.add(key)
     return dict(country=c,tables=len(tables),official_full_tables=official,
                 official_rank_points_corroborated=rank_confirmed,
                 club_seasons=len(memberships),lower_seasons=len(lower),clubs=len(clubs),

@@ -18,7 +18,7 @@ class CoverageAuditTests(unittest.TestCase):
     def test_technical_scope_is_not_activation(self):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
-                         "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":3,"d2_not_mapped":5,
+                         "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":4,"d2_not_mapped":4,
                          "requires_official_d1_verification":23})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
 
@@ -32,12 +32,12 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertTrue(any(l["country"]=="TR" and l["division"]==1 for l in r["leagues"]))
         self.assertIn({"country":"TR","division":2,"reason":"user scope; historical rows retained"},r["excluded_from_scope"])
 
-    def test_three_new_d2_rosters_and_danish_accounts(self):
+    def test_four_new_d2_rosters_and_danish_accounts(self):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
-        self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12})
-        self.assertEqual(r["totals"]["finance_observations"],74)
-        self.assertEqual(r["totals"]["ambition_notes"],8)
+        self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
+        self.assertEqual(r["totals"]["finance_observations"],84)
+        self.assertEqual(r["totals"]["ambition_notes"],12)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -60,3 +60,17 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertEqual(hibs["seasons"][-1]["precision_gbp"],100000)
         self.assertFalse(source_ok("https://cdn.shopify.com/s/files/other/account.pdf",PRIMARY))
         self.assertFalse(source_ok("https://find-and-update.company-information.service.gov.uk/company/OTHER/",PRIMARY))
+
+    def test_heracles_actuals_and_forecasts_separate(self):
+        r=load_registry("NL")
+        summarize(r)
+        accounts={f["metric"]:f for f in r["finance"] if f["club"]=="Heracles"}
+        self.assertEqual(len(accounts),2)
+        self.assertTrue(all([s["season_start"] for s in f["seasons"]]==list(range(2021,2026)) for f in accounts.values()))
+        self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_eur"],14188350)
+        self.assertEqual(accounts["net_turnover"]["seasons"][-1]["amount_eur"],18055829)
+        self.assertEqual(build()["totals"]["financial_projection_observations"],3)
+        self.assertEqual({(v["season_start"],v["metric"]):v["amount_eur"] for v in r["financial_projections"]},
+                         {(2025,"turnover"):17500000,(2026,"turnover"):13700000,(2026,"reported_costs"):17100000})
+        r["financial_projections"][0]["published_date"]="2027-01-01"
+        with self.assertRaises(ValueError):summarize(r)

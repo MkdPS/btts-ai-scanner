@@ -1,6 +1,6 @@
 """Season-specific Academy D2 routing only, never automatic TOP evidence.
 
-The three additional rosters were reconciled club by club with the public
+The four additional rosters were reconciled club by club with the public
 official league sources on 2026-12-21. The source cache's complete-event flag
 is not independent fixture or event verification. A separate dossier is still
 needed for every club and match. Do not extend the legacy production mapping.
@@ -63,12 +63,34 @@ DOCUMENTARY = {
         },
         'reserve_ids': ['t_48QCy0','t_1TnQ04','t_1ekXAt','t_3BwcTq'],
     },
+    'l_49KZaB': {
+        'division': 'nl.2', 'country': 'NED',
+        'roster_source': 'https://keukenkampioendivisie.nl/nieuws/heracles-almelo-kroont-zich-tot-periodekampioen-nac-breda-grijpt-tweede-play-offticket',
+        'rules_sources': [
+            'https://www.knvb.nl/downloads/bestand/30190/promotie--en-degradatieregeling-betaald-voetbal-seizoen-2026-27',
+            'https://www.knvb.nl/downloads/bestand/30197/reglement-play-off-promotie-degradatie-2026-27',
+            'https://www.knvb.nl/downloads/bestand/30189/pd-beloftenteams-in-1e-en-2e-divisie-en-o21-divisie-1-mannen-2026-27',
+        ],
+        'rules_note': 'Two highest eligible senior teams promote directly; four period winners and two remaining eligible senior teams enter playoffs with D1 rank 16. Reserves may win the title but cannot promote or enter promotion playoffs; no ordinary sporting relegation of senior first teams (administrative/licensing risks not covered). Separate conditional reserve relegation rules apply.',
+        'matches_in_snapshot': 200,
+        'roster': {
+            't_4dDiSY': ('VVV', 'VVV-Venlo'), 't_1L1Qfc': ('Heracles', 'Heracles Almelo'),
+            't_0bRDMy': ('TOP Oss', 'TOP Oss'), 't_0BHTxv': ('NAC Breda', 'NAC Breda'),
+            't_47mgEA': ('Vitesse', 'Vitesse'), 't_1DTYDe': ('RKC Waalwijk', 'RKC Waalwijk'),
+            't_1FX8vv': ('FC Emmen', 'FC Emmen'), 't_2Piii7': ('Roda JC', 'Roda JC Kerkrade'),
+            't_3TAtsz': ('Dordrecht', 'FC Dordrecht'), 't_0y7ALv': ('Ajax II', 'Jong Ajax'),
+            't_1bkoP4': ('Den Bosch', 'FC Den Bosch'), 't_1WdjLM': ('Almere City FC', 'Almere City FC'),
+            't_11HpMV': ('Helmond Sport', 'Helmond Sport'), 't_1tTa2K': ('De Graafschap', 'De Graafschap'),
+            't_4Q3nr6': ('MVV', 'MVV Maastricht'), 't_0euF44': ('Utrecht II', 'Jong FC Utrecht'),
+            't_3aIN36': ('PSV II', 'Jong PSV'), 't_2iAXol': ('FC Volendam', 'FC Volendam'),
+            't_4KzYeQ': ('AZ II', 'Jong AZ'), 't_1D5YEN': ('Eindhoven', 'FC Eindhoven'),
+        },
+        'reserve_ids': ['t_0y7ALv', 't_0euF44', 't_3aIN36', 't_4KzYeQ'],
+    },
 }
 DOCUMENTARY_D2 = {lid: info['division'] for lid, info in DOCUMENTARY.items()}
 REVIEW_D2 = LEGACY_D2 | DOCUMENTARY_D2
-# The Dutch D2 catalogue candidate is a hold only: no D1 admission and no D2
-# review routing before all 20 teams and the exact season rules are reconciled.
-PENDING_D2 = {'l_49KZaB': 'nl.2'}
+PENDING_D2 = {}
 
 
 def review_scope(identity, day):
@@ -83,3 +105,21 @@ def review_scope(identity, day):
     if h == a or h not in info['roster'] or a not in info['roster']:
         return None
     return 'documentary_only'
+
+def target_constraints(identity, side, day):
+    """Season-specific negative evidence, never present or historical TOP assignment."""
+    if (identity.get('league_id') != 'l_49KZaB' or side not in ('home', 'away')
+            or review_scope(identity, day) != 'documentary_only'
+            or day >= '2027-07-01'):
+        return None
+    info = DOCUMENTARY['l_49KZaB']
+    reserve = identity[side + '_team_id'] in info['reserve_ids']
+    return {
+        'status': 'negative_rules_only',
+        'reserve': reserve,
+        'promotion_eligible': False if reserve else None,
+        'promotion_playoff_eligible': False if reserve else None,
+        'blocked_current_protocol_levels': ['TOP1', 'TOP2', 'TOP3'] if reserve else [],
+        'ordinary_sporting_survival_stake_available': None if reserve else False,
+        'source_url': info['rules_sources'][0],
+    }

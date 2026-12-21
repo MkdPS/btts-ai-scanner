@@ -14,7 +14,7 @@ from experiments.team_goal_a.backtest import Match
 from .protocol import claim, evidence_ok
 from .prospective import corrected
 from .promotion import PROTOCOL, D2_LEAGUES, classify_d2, structurally_eligible
-from .d2_scope import REVIEW_D2, review_scope
+from .d2_scope import REVIEW_D2, review_scope, target_constraints
 
 METHODS=('ldem','team_goal')
 START=datetime(2026,12,20,21,11,tzinfo=timezone.utc)
@@ -114,7 +114,7 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
                 state['observations'][ident]={'source':row,'method':method,'side':side,'context':c};new+=1
             else:
                 queue[method].append({k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':ident,'method':method,'side':side,'status':'needs_context_and_recheck' if route=='existing_protocol' else 'documentary_only_pending_top_dossier',
-                    'scope':route})
+                    'scope':route, 'current_rule_constraints':target_constraints(row['research_identity'],side,now.date().isoformat())})
     validate(state)
     return {'new':new,'coverage':coverage,'status':'fresh' if is_fresh and fresh['observations'] else 'unavailable','scan_generated_at':scan.get('generated_at'),'history_generated_at':scan.get('history_generated_at'),'queue':{k:sorted(v,key=lambda x:(x['kickoff_datetime_utc'],x['match_id'],x['side'])) for k,v in queue.items()},'source_diagnostics':diagnostics}
 

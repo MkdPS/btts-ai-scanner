@@ -5,7 +5,7 @@ from experiments.academy.d2_prospective import empty_state,empty_reviews,capture
 from experiments.academy.promotion import D2_LEAGUES, classify_d2, indicative_level, structurally_eligible
 from experiments.model_validation import ldem_shadow
 from app.academy_report import d2_report_status
-from experiments.academy.d2_scope import DOCUMENTARY, review_scope
+from experiments.academy.d2_scope import DOCUMENTARY, review_scope, target_constraints
 from experiments.academy.structural_evidence import scope_pending
 
 L='l_4DWyTT'
@@ -87,6 +87,10 @@ class PromotionTest(unittest.TestCase):
             self.assertEqual(len(q['queue']['team_goal']),1)
             self.assertEqual(q['queue']['ldem'][0]['status'],'documentary_only_pending_top_dossier')
             self.assertEqual(state['observations'],{})
+            if lid=='l_49KZaB':
+                self.assertFalse(q['queue']['ldem'][0]['current_rule_constraints']['ordinary_sporting_survival_stake_available'])
+            else:
+                self.assertIsNone(q['queue']['ldem'][0]['current_rule_constraints'])
             self.assertNotIn(lid, D2_LEAGUES)
             ident=q['queue']['ldem'][0]['research_identity']
             self.assertEqual(review_scope(ident,'2026-12-21'),'documentary_only')
@@ -97,6 +101,21 @@ class PromotionTest(unittest.TestCase):
             self.assertEqual(report(state,data[1],NOW,q)['methods']['ldem']['by_league'][info['division']]['total'],0)
         self.assertEqual(enroll(empty_state(),inputs(league='l_49KZaB'))['coverage'],0)
         self.assertEqual(scope_pending({'league_id':'l_49KZaB'})['division'],'nl.2')
+
+    def test_dutch_negative_rules_are_season_and_team_specific(self):
+        ident=dict(league_id='l_49KZaB',season='2026/2027',home_team_id='t_1L1Qfc',away_team_id='t_0y7ALv')
+        senior=target_constraints(ident,'home','2026-12-21')
+        reserve=target_constraints(ident,'away','2026-12-21')
+        self.assertIsNone(senior['promotion_eligible'])
+        self.assertFalse(senior['ordinary_sporting_survival_stake_available'])
+        self.assertFalse(reserve['promotion_eligible'])
+        self.assertFalse(reserve['promotion_playoff_eligible'])
+        self.assertEqual(reserve['blocked_current_protocol_levels'],['TOP1','TOP2','TOP3'])
+        self.assertIsNone(reserve['ordinary_sporting_survival_stake_available'])
+        self.assertIsNone(target_constraints(ident,'away','2027-07-01'))
+        self.assertIsNone(target_constraints(ident,'away','2026-12-20'))
+        self.assertIsNone(target_constraints(dict(ident,season='2027/2028'),'away','2026-12-21'))
+        self.assertIsNone(target_constraints(dict(ident,away_team_id='unknown'),'away','2026-12-21'))
 
     def test_stale_report(self):
         d=inputs(league=L);s=empty_state();q=enroll(s,d);r=report(s,d[1],NOW,q)

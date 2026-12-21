@@ -81,6 +81,7 @@ def build():
         observations = sum(len(f["seasons"]) for f in finance)
         countries.append(dict(country=code, name=COUNTRIES[code],
                               finance_observations=observations,
+                              financial_projection_observations=len(r.get("financial_projections", [])),
                               clubs_with_financial_observations=len({f["club"] for f in finance}),
                               ambition_notes=len(ambitions),
                               evidence_complete_for_strict_top=False))
@@ -114,7 +115,8 @@ def build():
                                 current_roster_review=(dict(season=SEASON, reviewed=REVIEWED, teams=len(DOCUMENTARY[ids[0]]["roster"]),
                                      source=DOCUMENTARY[ids[0]]["roster_source"],
                                      rules_sources=DOCUMENTARY[ids[0]]["rules_sources"],
-                                     rules_note=DOCUMENTARY[ids[0]]["rules_note"])
+                                     rules_note=DOCUMENTARY[ids[0]]["rules_note"],
+                                     reserve_teams=len(DOCUMENTARY[ids[0]].get("reserve_ids", [])))
                                      if ids and ids[0] in DOCUMENTARY else None),
                                 documentary_strict_classifications=0,
                                 production_activated_by_documentary_register=False))
@@ -136,11 +138,13 @@ def build():
                             divisions={str(k):v for k,v in sorted(Counter(l["division"] for l in leagues).items())},
                             technical_scope=dict(Counter(l["technical_scope"] for l in leagues)),
                             finance_observations=sum(c["finance_observations"] for c in countries),
+                            financial_projection_observations=sum(c["financial_projection_observations"] for c in countries),
                             ambition_notes=sum(c["ambition_notes"] for c in countries)),
                 limitations=[
                     "Existing validated registry provenance counts; no new external authenticity claim.",
                     "Official rank/points corroboration is not a full independently verified table.",
                     "Financial observations include company turnover and staff costs, not necessarily comparable first-team budgets.",
+                    "Financial projections are separately counted, not realized financial observations or first-team budgets.",
                     "Historical table coverage is not provider match-event coverage or a completed TOP dossier.",
                     "Technical review-queue scope is not selection admission or production activation.",
                     "Current prospective results are maintained separately, never inferred from these registers."])
