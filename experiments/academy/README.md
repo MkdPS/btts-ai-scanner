@@ -354,3 +354,18 @@ definitions remain necessary for any time-specific review. Dynamic league
 tables are factual sporting evidence, not dated pre-match source material.
 `germany_documentary.py` checks internal consistency and source scope; it is
 not an eligibility engine and does not authenticate external facts.
+
+The separate supplement `germany_lower_tier_history.json` documents the
+40 previously missing club-seasons (34 in D3, six in D4) for those same 44
+clubs. Five-year division/rank histories are now complete for all 44, but
+only 29 spent all five seasons in D1/D2. Three D4 records (Münster 2021/22
+and 2022/23, Sandhausen 2025/26) have official division/rank only, with no
+invented points or goal counts. The remaining 217 club-seasons have full
+regular-season table rows. The DFB's 24 March 2022 withdrawal decision
+explains the 36 counted matches in D3 2021/22. The DFB's 27 May 2023
+promotion report confirms that Freiburg II was ineligible for promotion,
+so third-placed Osnabrück gained direct promotion and fourth-placed
+Wiesbaden the playoff opportunity. A league rank alone is not a promotion
+right, a structural TOP category, or an ambition. This supplement is
+independent from all eligibility paths; the figures refer to the 44 clubs
+already in the D1/D2 register, not every German club.
