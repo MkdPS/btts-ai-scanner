@@ -330,3 +330,27 @@ introduces a six-club Championship playoff (positions 3–8) from 2026/27,
 rather than four (3–6); historical seasons retain their own format. Do not
 derive structural standing or a match-specific stake from these positions.
 No eligibility rule, strict review, settled result or production selection is changed.
+
+### German sporting history (21 December 2026)
+
+The documentary-only register `germany_sporting_history.json` contains ten
+official DFB/DFL final tables for German D1/D2 from 2021/22 through 2025/26
+(180 club-season rows, 44 distinct clubs, 29 with all five seasons in the
+top two tiers). Unknown seasons outside those divisions are not classified.
+The 35 league-based European qualifying rights and two non-league rights
+are separated using UEFA and DFL publications. In particular Frankfurt's
+2022 Champions League entry as Europa League winner and Stuttgart's 2025
+Europa League entry via the domestic cup are not league-rank evidence.
+The 2023/24 German European performance berth is accounted for. The D2
+third-place right is a promotion playoff, not guaranteed promotion.
+
+Two clubs now have retrospective five-year accounting series: Bayern's
+reported consolidated turnover, and Dortmund's IFRS revenue and personnel
+expenses. These have distinct scopes and are not directly equated to current
+budgets or to each other. Dortmund's 2025/26 past objective of direct UCL
+qualification is separately documented; no current target or five-year
+ambition recurrence is inferred. Original publication dates and financial
+definitions remain necessary for any time-specific review. Dynamic league
+tables are factual sporting evidence, not dated pre-match source material.
+`germany_documentary.py` checks internal consistency and source scope; it is
+not an eligibility engine and does not authenticate external facts.
