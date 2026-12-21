@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).parent
 FILES = {"ES": "spain", "IT": "italy", "FR": "france",
-         "PT": "portugal", "BE": "belgium", "NL": "netherlands"}
+         "PT": "portugal", "BE": "belgium", "NL": "netherlands",
+         "AT": "austria", "CH": "switzerland", "SC": "scotland"}
 PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.laliga.com", "www.realmadrid.com", "assets.realmadrid.com",
            "www.figc.it", "files.figc.it", "www.legab.it", "www.legaseriea.it",
@@ -15,7 +16,10 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.lfp.fr", "www.sta.lfp.fr", "ligue1.com",
            "www.ligaportugal.pt", "www.krcgenk.be", "www.as-eupen.be",
            "www.proleague.be", "www.knvb.nl", "www.ajax.nl",
-           "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be"}
+           "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
+           "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
+           "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
+           "clublogin.spfl.co.uk", "cdn.celticfc.com"}
 SECONDARY = {"www.lequipe.fr", "www.transfermarkt.com", "www.sportsmole.co.uk", "www.rsssf.org", "rsssf.org",
              "www.topscorersfootball.com", "futebol365.pt"}
 FIELDS = ("played", "wins", "draws", "losses", "goals_for", "goals_against", "points")
@@ -44,6 +48,12 @@ def count(country, year, division):
         if division == 1:
             return 18 if year <= 2022 else 16
         return {2021: 8, 2022: 12, 2023: 16, 2024: 15, 2025: 17}[year]
+    if country == "AT":
+        return 12 if division == 1 else (15 if year == 2025 else 16)
+    if country == "CH":
+        return 12 if division == 1 and year >= 2023 else 10
+    if country == "SC":
+        return 12 if division == 1 else 10
     return 18 if (division == 1 and year >= 2023) or (division == 2 and year >= 2024) else 20
 
 
@@ -100,15 +110,39 @@ def summarize(registry):
             dynamic = (c == "PT" and ranked.get("date_status") == "undated_dynamic_archive"
                        and urlparse(ranked["source_url"]).hostname == "www.ligaportugal.pt"
                        and "document_date" not in ranked)
+            report_year = (c == "AT" and urlparse(ranked["source_url"]).hostname == "cdn.bundesliga.at"
+                           and type(ranked.get("report_year")) is int
+                           and y + 1 <= ranked["report_year"] <= day.year
+                           and ranked.get("note"))
             require(kind == "secondary_final_table" and source_ok(ranked["source_url"], PRIMARY)
-                    and (dated or dynamic), "invalid official rank corroboration")
+                    and (dated or dynamic or report_year), "invalid official rank corroboration")
             rank_confirmed += 1
         n = count(c, y, div)
         rows = s["rows"]
         if c in ("BE", "PT", "NL"):
             stage = "regular_stage" if c == "BE" and (div == 1 or y == 2022) else "regular_season"
             require(s.get("stage") == stage, "wrong competition stage")
+        if c in ("AT", "CH", "SC"):
+            stage = "regular_stage" if div == 1 and (c != "CH" or y >= 2023) else "regular_season"
+            require(s.get("stage") == stage, "wrong competition stage")
         expected = 4*(n-1) if c == "BE" and div == 2 and y == 2021 else 2*(n-1)
+        if c in ("CH", "SC"):
+            expected = 33 if n == 12 else 36
+        # Administrative relegation is independent of the sporting points total.
+        # Allow only the specific documented AT D2 tails, not arbitrary inversions.
+        documented_tails = {
+            (2021, 2): ["FC Juniors Oberösterreich", "FC Wacker Innsbruck"],
+            (2023, 2): ["DSV Leoben", "FC Dornbirn 1913"],
+            (2025, 2): ["SK Austria Klagenfurt"],
+        }
+        tail = s.get("administrative_tail", [])
+        require(tail == (documented_tails.get((y, div), []) if c == "AT" else []),
+                "unexpected administrative rank exception")
+        if tail:
+            require((kind == "official_final_table" or ranked)
+                    and [r["club"] for r in rows[-len(tail):]] == tail,
+                    "administrative rank not corroborated")
+        ordered = rows[:-len(tail)] if tail else rows
         require([r["rank"] for r in rows] == list(range(1, n + 1)), "incomplete final table")
         for r in rows:
             row_ok(r, expected, s["source_url"])
@@ -122,16 +156,17 @@ def summarize(registry):
         require(sum(r["wins"] for r in rows) == sum(r["losses"] for r in rows)
                 and sum(r["goals_for"] for r in rows) == sum(r["goals_against"] for r in rows)
                 and sum(r["draws"] for r in rows) % 2 == 0
-                and all(a["points"] >= b["points"] for a,b in zip(rows, rows[1:])),
+                and all(a["points"] >= b["points"] for a,b in zip(ordered, ordered[1:])),
                 "unbalanced table")
     require(tables == {(y,d) for y in years for d in (1,2)}, "missing top-tier table")
     withdrawals = registry.get("withdrawals", [])
-    require(len(withdrawals) == (1 if c == "BE" else 0), "unexpected withdrawal")
+    require(len(withdrawals) == (1 if c in ("BE", "AT") else 0), "unexpected withdrawal")
     for w in withdrawals:
-        require(c == "BE" and (w["season_start"], w["division"], w["club"]) == (2024, 2, "Deinze")
+        excluded = {"BE": (2024, 2, "Deinze"), "AT": (2025, 2, "SV Stripfing/Weiden")}
+        require((w["season_start"], w["division"], w["club"]) == excluded.get(c)
                 and (w["season_start"], w["club"]) not in memberships and w["club"] in clubs
                 and source_ok(w["source_url"], PRIMARY) and w["note"]
-                and date(2024, 7, 1) <= date.fromisoformat(w["published_date"]) <= day,
+                and date(w["season_start"], 7, 1) <= date.fromisoformat(w["published_date"]) <= day,
                 "invalid excluded club")
     reserves = registry["reserve_teams"]
     require(len(reserves) == len(set(reserves)) and set(reserves) <= set(clubs), "invalid reserve identity")
@@ -155,8 +190,13 @@ def summarize(registry):
     for f in registry["finance"]:
         require(f["club"] in clubs and f["metric"] and f["scope"], "invalid finance series")
         require(len(f["seasons"]) == len({s["season_start"] for s in f["seasons"]}), "duplicate finance year")
+        currency = f.get("currency", "EUR")
+        require(currency == "EUR" or (c == "SC" and currency == "GBP"), "invalid finance currency")
+        amount_key = "amount_eur" if currency == "EUR" else "amount_gbp"
+        other_amount = "amount_gbp" if currency == "EUR" else "amount_eur"
         for v in f["seasons"]:
-            require(v["season_start"] in years and type(v["amount_eur"]) is int and v["amount_eur"] >= 0
+            require(v["season_start"] in years and type(v.get(amount_key)) is int
+                    and v[amount_key] >= 0 and other_amount not in v
                     and source_ok(v["source_url"], PRIMARY), "invalid financial record")
             if "published_date" in v:
                 require(date(v["season_start"]+1, 1, 1) <= date.fromisoformat(v["published_date"]) <= day,

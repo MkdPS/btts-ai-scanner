@@ -460,3 +460,47 @@ budgets. The checks establish completeness and arithmetic consistency of
 these particular standings, not the authenticity of every secondary row,
 not a verified 4-of-5 structural category, and not betting profitability.
 No strict classifications or production selections are generated.
+
+### Austria, Switzerland and Scotland documentary expansion (2026-12-21)
+
+Thirty more regular-stage/season tables, 355 club-season rows across 87
+identities; 55 identities have five sporting seasons in the two tiers.
+These are documentary inputs only, not admissions to the Academy methods.
+
+- Austria: 139 rows, 36 identities, 20 five-season histories. D1 comprises
+  22 regular-stage matches before the title/maintenance groups; all five
+  D1 tables are secondary. Four D2 tables use the league's annual reports.
+  The 2021/22 D2 table uses secondary playing statistics with separately
+  corroborated official rank and points, because the official report's
+  Wacker Innsbruck row has inconsistent W/D/L and goals. Administrative
+  relegations are recorded as the specific official tail order: Juniors OÖ
+  and Wacker (2021/22), Leoben and Dornbirn (2023/24), Klagenfurt (2025/26).
+  The 2024/25 official report corrects the secondary Sturm II and FAC rows;
+  the 2025/26 report corroborates Bregenz's and Klagenfurt's deductions.
+  Stripfing's matches were voided after its November 2025 withdrawal:
+  15 clubs have 28 counted matches (not 16 clubs with 30). The three
+  explicit reserve teams are distinct from their senior sides; cooperation
+  partners and promotion rights need separate verification.
+- Switzerland: 106 rows, 25 identities, 18 five-season histories.
+  All ten tables remain secondary. D1 moved from 10 clubs/36 matches to
+  12 clubs/33 regular-stage matches before the split in 2023/24.
+  D2 has 10 clubs/36 matches throughout. The Schaffhausen three-point
+  deduction is confirmed; Bellinzona's three-point deduction was annulled
+  by the Court of Arbitration for Sport on 24 April 2025, so it is not
+  applied to the final table. Official rank/points corroboration remains open.
+- Scotland: 110 rows, 26 identities, 17 five-season histories. D1 uses
+  pre-split 33-match tables, D2 36-match tables excluding promotion playoffs.
+  The 2025/26 Championship full table is from the SPFL archive; the other
+  nine tables are secondary. Hamilton's 2024/25 deduction of 15 points
+  is documented. D1 pre-split ranks must never be treated as final ranks.
+
+All six observed deductions are corroborated. Austria has four annual
+observations of revenue and personnel costs each for Salzburg and Sturm Graz
+(2022/23–2025/26); they describe audited reported accounts, not planned
+first-team budgets. Celtic's five annual consolidated revenue observations
+retain GBP rather than assuming a euro exchange rate. Swiss licensing
+accounts remain research leads. Individual club ambitions, comparative
+budgets, competition-specific end-stage ranks, and prospective match-context
+evidence still require documentation. No production, selection, historical
+outcome or protocol rules changed. No profitability claim or strict
+classification follows from these tables.

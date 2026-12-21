@@ -8,7 +8,8 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
     def test_coverage_and_no_selection(self):
         for country, rows, official, corroborated, lower in (
             ("ES", 210, 10, 0, 10), ("IT", 200, 0, 7, 0), ("FR", 190, 0, 0, 0),
-            ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 0, 0)
+            ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 0, 0),
+            ("AT", 139, 4, 1, 0), ("CH", 106, 0, 0, 0), ("SC", 110, 1, 0, 0)
         ):
             with self.subTest(country=country):
                 out = summarize(load_registry(country))
@@ -108,3 +109,43 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
         row = next(r for r in tab["rows"] if r["club"] == "Vitesse")
         self.assertEqual(row["points_adjustment"]["value"], -12)
         self.assertEqual(row["points_adjustment"]["source_type"], "official")
+
+    def test_austria_administrative_ranks_and_licensing(self):
+        reg = load_registry("AT")
+        t = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual(t[(2021,2)]["rows"][-1]["club"], "FC Wacker Innsbruck")
+        self.assertEqual(t[(2021,2)]["rows"][-1]["points"], 40)
+        self.assertEqual(t[(2023,2)]["rows"][-2]["club"], "DSV Leoben")
+        self.assertEqual(t[(2024,2)]["rows"][7]["points"], 41)
+        self.assertEqual(t[(2024,2)]["rows"][8]["club"], "Floridsdorfer AC")
+        self.assertEqual(t[(2024,2)]["rows"][8]["points"], 39)
+        self.assertEqual(t[(2025,2)]["rows"][-1]["club"], "SK Austria Klagenfurt")
+        self.assertEqual(t[(2025,2)]["rows"][-2]["points"], 16)
+        self.assertEqual(reg["withdrawals"][0]["club"], "SV Stripfing/Weiden")
+        self.assertEqual(len(t[(2025,2)]["rows"]), 15)
+        t[(2025,2)]["administrative_tail"] = []
+        with self.assertRaises(ValueError):
+            summarize(reg)
+
+    def test_swiss_format_and_superseded_points_deduction(self):
+        reg = load_registry("CH")
+        t = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual((len(t[(2022,1)]["rows"]), t[(2022,1)]["rows"][0]["played"]), (10,36))
+        self.assertEqual((len(t[(2023,1)]["rows"]), t[(2023,1)]["rows"][0]["played"]), (12,33))
+        self.assertEqual(t[(2023,1)]["stage"], "regular_stage")
+        rows = {r["club"]: r for r in t[(2024,2)]["rows"]}
+        self.assertEqual(rows["AC Bellinzona"]["points"], 44)
+        self.assertNotIn("points_adjustment", rows["AC Bellinzona"])
+        self.assertEqual(rows["FC Schaffhausen"]["points_adjustment"]["value"], -3)
+
+    def test_scotland_native_financial_currency_and_presplit(self):
+        reg = load_registry("SC")
+        t = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual(t[(2025,1)]["rows"][0]["club"], "Heart of Midlothian")
+        self.assertEqual(t[(2025,1)]["rows"][0]["played"], 33)
+        self.assertEqual(t[(2025,2)]["source_type"], "official_final_table")
+        self.assertEqual(reg["finance"][0]["currency"], "GBP")
+        self.assertEqual(reg["finance"][0]["seasons"][-1]["amount_gbp"], 111032000)
+        reg["finance"][0]["currency"] = "EUR"
+        with self.assertRaises(ValueError):
+            summarize(reg)
