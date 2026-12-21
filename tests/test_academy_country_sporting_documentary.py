@@ -8,7 +8,7 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
     def test_coverage_and_no_selection(self):
         for country, rows, official, corroborated, lower in (
             ("ES", 210, 10, 0, 10), ("IT", 200, 0, 7, 0), ("FR", 190, 0, 0, 0),
-            ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 0, 0),
+            ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 1, 0),
             ("AT", 139, 4, 1, 0), ("CH", 106, 0, 0, 0), ("SC", 110, 1, 0, 0),
             ("DK", 120, 10, 0, 0), ("TR", 192, 10, 0, 0), ("GR", 198, 0, 0, 0), ("EN", 220, 4, 0, 0)
         ):

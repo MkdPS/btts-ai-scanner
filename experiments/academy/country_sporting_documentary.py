@@ -10,7 +10,7 @@ FILES = {"ES": "spain", "IT": "italy", "FR": "france",
          "PT": "portugal", "BE": "belgium", "NL": "netherlands",
          "AT": "austria", "CH": "switzerland", "SC": "scotland",
          "DK": "denmark", "TR": "turkey", "GR": "greece", "EN": "england"}
-PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
+PRIMARY = {"www.psv.nl", "www.feyenoord.com", "dam.feyenoord.nl", "cdn.sanity.io", "eredivisie.nl", "rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.laliga.com", "www.realmadrid.com", "assets.realmadrid.com",
            "www.figc.it", "files.figc.it", "www.legab.it", "www.legaseriea.it",
            "img.legaseriea.it", "images.legaseriea.it", "d5rzfs5ck83rq.cloudfront.net",
@@ -39,6 +39,7 @@ def require(ok, message):
 def source_ok(url, hosts):
     u = urlparse(url)
     return (u.scheme == "https" and u.hostname in hosts and not u.username and not u.password
+            and (u.hostname != "cdn.sanity.io" or u.path.startswith("/files/2hlolhb1/production/"))
             and (u.hostname != "cdn.shopify.com" or u.path.startswith("/s/files/1/0705/7352/3240/files/"))
             and (u.hostname != "find-and-update.company-information.service.gov.uk"
                  or u.path.startswith("/company/SC005323/")))
@@ -280,6 +281,21 @@ def summarize(registry):
                 for f in ("rank", "played", "wins", "draws", "losses", "goals_for", "goals_against")),
                 "media-kit row contradicts registry")
         media_rows.add(key)
+    official_club_facts = set()
+    for e in registry.get("official_club_season_facts", []):
+        key = (e["season_start"], e["division"], e["club"])
+        y, div, club = key
+        require(c == "NL" and div == 1 and key not in official_club_facts
+                and e["source_type"] == "official_club_publication"
+                and source_ok(e["source_url"], {"www.psv.nl", "www.feyenoord.com"}),
+                "invalid official club season evidence")
+        matches = [r for s in registry["seasons"] if (s["season_start"],s["division"]) == (y,div)
+                   for r in s["rows"] if r["club"] == club]
+        facts = e["facts"]
+        require(len(matches)==1 and "rank" in facts and set(facts) <= {"rank", *FIELDS}
+                and all(type(v) is int and v == matches[0][f] for f,v in facts.items()),
+                "official club fact contradicts registry")
+        official_club_facts.add(key)
     lower = set()
     for r in registry["lower_seasons"]:
         y, club, group = r["season_start"], r["club"], r["group"]
@@ -344,6 +360,7 @@ def summarize(registry):
                 official_post_split_tables=len(postseason),post_split_rows=sum(len(t["rows"]) for t in postseason),
                 official_rank_points_corroborated=rank_confirmed,
                 published_media_kit_rows_corroborated=len(media_rows),
+                official_club_season_facts_corroborated=len(official_club_facts),
                 club_seasons=len(memberships),lower_seasons=len(lower),clubs=len(clubs),
                 reserve_teams=len(reserves),complete_top_two_histories=top_two,
                 complete_division_histories=sum(n == len(years) for n in clubs.values()),

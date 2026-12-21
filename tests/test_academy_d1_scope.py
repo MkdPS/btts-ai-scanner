@@ -76,6 +76,38 @@ class D1ScopeTest(unittest.TestCase):
             result=negative_top_evidence(ident,reg,'2026-12-21')
             self.assertEqual(result['lower_division_seasons'],2)
             self.assertNotIn('level',result)
+    def test_netherlands_all_teams_matching_aggregate_not_strict(self):
+        league='l_4H43wr';info=DOCUMENTARY[league]
+        self.assertEqual(len(info['roster']),18)
+        self.assertEqual(set(info['roster']),set(info['aggregate_comparison']))
+        agg=info['aggregate_comparison'].values()
+        self.assertEqual(sum(m for m,*_ in agg),302)
+        self.assertEqual(sum(gf for _,gf,*_ in agg),550)
+        self.assertEqual(sum(ga for _,_,ga,*_ in agg),550)
+        self.assertTrue(all(abs(p-gf/m)<=0.0005000001 and abs(q-ga/m)<=0.0005000001 for m,gf,ga,p,q in agg))
+        home,away='t_1jOgDP','t_3t08JG'
+        ident=dict(league_id=league,season='2026/2027',home_team_id=home,away_team_id=away)
+        self.assertEqual(review_scope(ident,'2026-12-21')['aggregate_validation_status'],'aggregate_matched')
+        data=tuple(replace(obj,{'h':home,'a':away,'GER':'NED'}) for obj in inputs(league=league))
+        s=empty_state()
+        with patch('experiments.academy.prospective.context',side_effect=AssertionError('strict review called')):
+            q=enroll(s,data)
+        self.assertEqual(q['new_context'],0)
+        self.assertEqual(q['review_queue']['rows'][0]['status'],'documentary_only_pending_top_dossier')
+        self.assertIsNone(next(iter(s['observations'].values()))['context'])
+        top=top_empty()
+        with patch('experiments.academy.team_goal_prospective.context',side_effect=AssertionError('strict review called')):
+            q=top_capture(top,*data,{'protocol':PROTOCOL,'reviews':{}},'b'*40,'a'*40,NOW)
+        self.assertEqual(q['rows'][0]['division_status'],'mapped_d1_documentary_only')
+        self.assertEqual(top['observations'],{})
+    def test_netherlands_four_negative_dossiers(self):
+        reg=load_registry()
+        for tid in ('t_0aaGiw','t_0xzKwf','t_0OrDTY','t_0Y6Ely'):
+            ident=dict(league_id='l_4H43wr',season='2026/2027',away_team_id=tid)
+            self.assertIsNone(negative_top_evidence(ident,reg,'2026-12-20'))
+            result=negative_top_evidence(ident,reg,'2026-12-21')
+            self.assertEqual(result['lower_division_seasons'],2)
+            self.assertNotIn('level',result)
     def test_seven_negative_top12_dossiers_not_positive_assignments(self):
         r=load_registry(); dk=[x for x in r['records'] if x['league_id']==L]
         self.assertEqual(len(dk),7)

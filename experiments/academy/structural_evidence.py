@@ -18,6 +18,7 @@ REGISTRY=Path(__file__).with_name('structural_evidence.json')
 SCHEMA='academy-structural-evidence-v1'
 # Scope the documentary source domains to the specific national competition.
 DOMAINS={
+ 'l_4H43wr':{'eredivisie.nl','keukenkampioendivisie.nl'},
  'l_4QexZg':{'www.ligaportugal.pt'},
  'l_1Kknkl':{'psl.co.za','www.psl.co.za'},
  'l_46aZMC':{'egyptianproleague.com','www.egyptianproleague.com','english.ahram.org.eg'},
@@ -27,6 +28,7 @@ DOMAINS={
  'l_49Zmno':{'www.dbu.dk','dbu.dk'},
 }
 KINDS={
+ 'l_4H43wr':{'lower_division'},
  'l_4QexZg':{'lower_division'},
  'l_1Kknkl':{'lower_division'},
  'l_46aZMC':{'lower_division','relegation'},

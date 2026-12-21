@@ -10,8 +10,8 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertEqual((t["countries"],t["leagues"],t["table_count"],t["club_seasons"]),(28,41,210,3468))
         self.assertEqual(t["divisions"],{"1":28,"2":13})
         self.assertEqual(t["official_full_tables"],64)
-        self.assertEqual(t["secondary_rank_points_corroborated"],15)
-        self.assertEqual(t["secondary_without_full_official_rank_points"],131)
+        self.assertEqual(t["secondary_rank_points_corroborated"],16)
+        self.assertEqual(t["secondary_without_full_official_rank_points"],130)
         self.assertTrue(all(l["seasons"]==5 for l in r["leagues"]))
         self.assertTrue(all(not l["production_activated_by_documentary_register"] for l in r["leagues"]))
 
@@ -19,8 +19,11 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
                          "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":4,"d2_not_mapped":4,
-                         "requires_official_d1_verification":21,"mapped_d1_documentary_review_only":2})
+                         "requires_official_d1_verification":20,"mapped_d1_documentary_review_only":3})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
+        self.assertEqual((r["totals"]["research_mapped_leagues"],r["totals"]["strict_integrated_leagues"]),(17,0))
+        self.assertTrue(all(l["strict_integration_status"]=="not_certified_in_register" and
+                            set(l["strict_method_validation"].values())=={"not_certified_in_register"} for l in r["leagues"]))
 
     def test_provider_intake_excludes_turkish_second_division(self):
         r=build()
@@ -36,8 +39,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],105)
-        self.assertEqual(r["totals"]["ambition_notes"],15)
+        self.assertEqual(r["totals"]["finance_observations"],125)
+        self.assertEqual(r["totals"]["ambition_notes"],19)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -67,6 +70,22 @@ class CoverageAuditTests(unittest.TestCase):
         d["published_media_kit_rows"][0]["goals_for"]+=1
         with self.assertRaises(ValueError):summarize(d)
 
+    def test_netherlands_finance_and_historical_rank_corroboration(self):
+        r=build(); league=next(l for l in r["leagues"] if l["country"]=="NL" and l["division"]==1)
+        self.assertEqual((league["official_full_tables"],league["secondary_rank_points_corroborated"],league["official_club_season_facts_corroborated"]),(0,1,8))
+        self.assertEqual(league["current_roster_review"]["aggregate_validation_status"],"aggregate_matched")
+        d=load_registry("NL")
+        s=next(s for s in d["seasons"] if (s["season_start"],s["division"])==(2021,1))
+        self.assertEqual([x["club"] for x in s["rows"][11:13]],["Groningen","Go Ahead Eagles"])
+        f={x["metric"]:x["seasons"] for x in d["finance"] if x["club"]=="PSV Eindhoven"}
+        self.assertEqual([x["amount_eur"] for x in f["reported_company_staff_costs"]],[55153000,59779000,77193000,84264000])
+        self.assertEqual(f["reported_operating_costs"][-1]["amount_eur"],157000000)
+        fey=next(x for x in d["finance"] if x["club"]=="Feyenoord" and x["metric"]=="net_turnover")
+        self.assertEqual([x["season_start"] for x in fey["seasons"]],[2021,2022,2023,2025])
+        self.assertEqual(len(d["official_club_season_facts"]),8)
+        d["official_club_season_facts"][0]["facts"]["rank"]=1
+        with self.assertRaises(ValueError):summarize(d)
+
     def test_scotland_accounting_series_and_incomplete_hibs(self):
         r=load_registry("SC")
         summarize(r)
@@ -87,8 +106,8 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertTrue(all([s["season_start"] for s in f["seasons"]]==list(range(2021,2026)) for f in accounts.values()))
         self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_eur"],14188350)
         self.assertEqual(accounts["net_turnover"]["seasons"][-1]["amount_eur"],18055829)
-        self.assertEqual(build()["totals"]["financial_projection_observations"],4)
-        self.assertEqual({(v["season_start"],v["metric"]):v["amount_eur"] for v in r["financial_projections"]},
+        self.assertEqual(build()["totals"]["financial_projection_observations"],5)
+        self.assertEqual({(v["season_start"],v["metric"]):v["amount_eur"] for v in r["financial_projections"] if v["club"]=="Heracles"},
                          {(2025,"turnover"):17500000,(2026,"turnover"):13700000,(2026,"reported_costs"):17100000})
         r["financial_projections"][0]["published_date"]="2027-01-01"
         with self.assertRaises(ValueError):summarize(r)

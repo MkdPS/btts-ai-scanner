@@ -114,6 +114,7 @@ def build():
                                 table_count=len(tables),
                                 club_seasons=sum(len(s["rows"]) for s in tables),
                                 official_full_tables=official,
+                                official_club_season_facts_corroborated=sum(e["division"]==division for e in r.get("official_club_season_facts", [])),
                                 published_media_kit_rows_corroborated=sum(e["division"]==division for e in r.get("published_media_kit_rows", [])),
                                 secondary_rank_points_corroborated=official_rank,
                                 secondary_without_full_official_rank_points=len(tables)-official-official_rank,
@@ -128,6 +129,8 @@ def build():
                                      aggregate_discrepancies=ALL_DOCUMENTARY[ids[0]].get("aggregate_discrepancies", []))
                                      if ids and ids[0] in ALL_DOCUMENTARY else None),
                                 documentary_strict_classifications=0,
+                                strict_integration_status="not_certified_in_register",
+                                strict_method_validation={"ldem":"not_certified_in_register","team_goal":"not_certified_in_register"},
                                 production_activated_by_documentary_register=False))
     if len(countries) != len(COUNTRIES) or {c["country"] for c in countries} != set(COUNTRIES):
         raise ValueError("Incomplete country inventory")
@@ -140,8 +143,10 @@ def build():
                 countries=countries, leagues=leagues, provider_intake=intake,
                 excluded_from_scope=[{"country":"TR","division":2,"reason":"user scope; historical rows retained"}],
                 totals=dict(countries=len(countries), leagues=len(leagues),
+                            research_mapped_leagues=sum(l["technical_scope"].startswith("mapped") for l in leagues),
+                            strict_integrated_leagues=sum(l["strict_integration_status"]=="certified_both_methods" for l in leagues),
                             **{k:sum(l[k] for l in leagues) for k in
-                               ("table_count","club_seasons","official_full_tables","published_media_kit_rows_corroborated","official_post_split_tables","post_split_rows",
+                               ("table_count","club_seasons","official_full_tables","official_club_season_facts_corroborated","published_media_kit_rows_corroborated","official_post_split_tables","post_split_rows",
                                 "secondary_rank_points_corroborated",
                                 "secondary_without_full_official_rank_points")},
                             divisions={str(k):v for k,v in sorted(Counter(l["division"] for l in leagues).items())},
@@ -158,6 +163,7 @@ def build():
                     "Financial projections are separately counted, not realized financial observations or first-team budgets.",
                     "Historical table coverage is not provider match-event coverage or a completed TOP dossier.",
                     "Technical review-queue scope is not selection admission or production activation.",
+                    "User decision 2026-12-21: only leagues certified strictly for both new methods count as integrated. This documentary register certifies none; separately audited method/league evidence is required. Last completed calendar-year season may be audited before next roster is official; no future fixtures approved from that alone.",
                     "Current prospective results are maintained separately, never inferred from these registers."])
 
 

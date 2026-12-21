@@ -853,3 +853,49 @@ split tables, 10 separately corroborated media-kit rows, 105 financial
 observations, 4 projections, 15 ambition notes. Sixteen leagues are
 technically mapped for research/review, not all strictly activated;
 21 D1 and four D2 remain unmapped. Turkish D2 stays excluded.
+
+### Netherlands D1 review and strict-integration decision (2026-12-21)
+
+The Eredivisie 2026/27 official standings after the December round
+independently match all 18 clubs, 151 matches and 550 total goals in the
+fixed PitchAPI cache. Each club's match count and implied integer goals
+for/against agree with the rounded provider rates. This is **aggregate**
+verification, not match/event-minute verification. KNVB rules confirm
+the last two are directly relegated and the 16th enters promotion/
+relegation playoffs, with licensing exceptions. The new D1 research
+routing remains documentary-only for both LDEM and +0.5.
+
+The Ajax official 15 May 2022 final ranks/points table corroborates
+all 18 2021/22 D1 teams; Groningen (12) and Go Ahead Eagles (13) had been
+in the reverse order in the secondary table. Both tie on 36 points and
+-14 goal difference, but Groningen had 41 goals and Go Ahead 37.
+Separate official PSV and Feyenoord club reports corroborate eight
+additional club-season rank facts for 2022/23–2025/26, not complete tables.
+ADO Den Haag, Cambuur, Telstar and Willem II have two independently
+documented D2 membership witnesses each; none is positively classed.
+
+PSV audited 2022/23 and 2024/25 accounts supply four revenue, four
+staff-cost and four operating-cost observations; 2025/26 operating
+costs are reported rounded at EUR 157m. Feyenoord supplies four revenue
+and three staff-cost observations; 2024/25 revenue is excluded because
+the 2025 release and 2026 comparative statement disagree. The precise
+2025/26 PSV revenue and personnel costs were not verified. The Feyenoord
+2022/23 revenue forecast (~EUR 87m, matching prior-year turnover) is
+recorded separately; it is not a spending budget. Four PSV sporting
+ambitions are documented, without retroactive availability assumptions.
+
+User decision: a league is not counted as integrated unless strict
+validation of both methods (+0.5 TOP and LDEM) is established independently.
+The current documentary registry certifies **zero** complete leagues;
+17 are technically mapped for research/review only. No automatic
+eligibility based on mappings, aggregate comparison, ranks, or budgets.
+Use verified free alternative sources if PitchAPI coverage is missing.
+For calendar-year leagues, audit the last complete season first; no
+approval of future-season fixtures from the historical roster alone.
+Notify the user of important blockers or all 41 strict certifications;
+Turkish D2 remains excluded. Do not invent a certification, a cutoff
+sample size, or an activation. The coverage audit reports strict and
+research totals separately. Latest totals: 64 full main tables, 11 final
+split tables, 16 rank/points corroborated tables, 10 media-kit rows, 8
+official club-season facts, 125 finance observations, five separately
+recorded projections and 19 ambition notes.

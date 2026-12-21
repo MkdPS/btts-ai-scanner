@@ -137,17 +137,6 @@
         },
         {
           "rank": 12,
-          "club": "Go Ahead Eagles",
-          "played": 34,
-          "wins": 10,
-          "draws": 6,
-          "losses": 18,
-          "goals_for": 37,
-          "goals_against": 51,
-          "points": 36
-        },
-        {
-          "rank": 13,
           "club": "Groningen",
           "played": 34,
           "wins": 9,
@@ -155,6 +144,17 @@
           "losses": 16,
           "goals_for": 41,
           "goals_against": 55,
+          "points": 36
+        },
+        {
+          "rank": 13,
+          "club": "Go Ahead Eagles",
+          "played": 34,
+          "wins": 10,
+          "draws": 6,
+          "losses": 18,
+          "goals_for": 37,
+          "goals_against": 51,
           "points": 36
         },
         {
@@ -212,7 +212,12 @@
           "goals_against": 52,
           "points": 27
         }
-      ]
+      ],
+      "official_rank_source": {
+        "source_url": "https://www.ajax.nl/artikelen/liveblog-vitesse-ajax-15-mei",
+        "document_date": "2022-05-15",
+        "note": "Classement final publié par Ajax : 18 rangs et points (pas V/N/D ni buts). Le rang 12 Groningen / 13 Go Ahead Eagles corrige l’ordre secondaire pour égalité de points et différence, corroboré par RSSSF et Transfermarkt."
+      }
     },
     {
       "season_start": 2021,
@@ -2225,7 +2230,17 @@
     "Jong FC Utrecht"
   ],
   "lower_seasons": [],
-  "source_notes": [],
+  "source_notes": [
+    {
+      "source_urls": [
+        "https://www.ajax.nl/artikelen/liveblog-vitesse-ajax-15-mei",
+        "https://www.sportsmole.co.uk/football/Eredivisie/2021-22/table.html",
+        "https://www.rsssf.org/tablesn/ned2022.html",
+        "https://www.transfermarkt.com/go-ahead-eagles-deventer/startseite/verein/1435/saison_id/2021"
+      ],
+      "note": "2021/22 D1 : rangs 12 et 13 corrigés selon la publication du classement final Ajax ; 36 pts et -14 tous deux, Groningen 41 buts contre 37. Les totaux secondaires ne sont pas un classement complet de source officielle."
+    }
+  ],
   "finance": [
     {
       "club": "Ajax",
@@ -2337,6 +2352,181 @@
           "source_url": "https://www.heracles.nl/wp_app/uploads/2026/11/Stichting-Heracles-Almelo-JR-2025-2026_LR.pdf#page=16"
         }
       ]
+    },
+    {
+      "club": "PSV Eindhoven",
+      "metric": "net_turnover",
+      "scope": "PSV N.V. consolidé, chiffre d’affaires net réalisé, hors résultat des transferts ; non budget.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 93231000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=75",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 100586000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=75",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 152128000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=75",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 170842000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=75",
+          "report_year": 2025
+        }
+      ]
+    },
+    {
+      "club": "PSV Eindhoven",
+      "metric": "reported_company_staff_costs",
+      "scope": "PSV N.V. consolidé : salaires, charges sociales et pensions ; pas masse salariale de la seule équipe première.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 55153000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=49",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 59779000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=49",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 77193000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=57",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 84264000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=57",
+          "report_year": 2025
+        }
+      ]
+    },
+    {
+      "club": "PSV Eindhoven",
+      "metric": "reported_operating_costs",
+      "scope": "PSV N.V. consolidé, charges d’exploitation réalisées, comprennent les charges de personnel ; ne pas additionner. 2025/26 arrondi à 1 M€.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 103262000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=2",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 114802000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=2",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 140988000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=2",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 150330000,
+          "precision_eur": 1000,
+          "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=2",
+          "report_year": 2025
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 157000000,
+          "precision_eur": 1000000,
+          "source_url": "https://www.psv.nl/media/artikel/jaarverslag-psv-boekte-in-2025-2026-opnieuw-winst-eigen-vermogen-steeg-naar-recordhoogte",
+          "published_date": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "club": "Feyenoord",
+      "metric": "net_turnover",
+      "scope": "Feyenoord Rotterdam N.V., recettes nettes réalisées hors résultat transferts ; 2025/26 arrondi à 0,1 M€ ; 2024/25 non retenu, comparaison ultérieure contradictoire à réconcilier.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 87180000,
+          "precision_eur": 1000,
+          "source_url": "https://cdn.sanity.io/files/2hlolhb1/production/e77dadc9fe2d566a2ead1ab4eb448b77c11f27e4.pdf#page=29",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 99101000,
+          "precision_eur": 1000,
+          "source_url": "https://cdn.sanity.io/files/2hlolhb1/production/e77dadc9fe2d566a2ead1ab4eb448b77c11f27e4.pdf#page=29",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 125675000,
+          "precision_eur": 1000,
+          "source_url": "https://dam.feyenoord.nl/m/460300367af02f37/original/2409160914-Jaarverslag-2023-2024-Feyenoord-Rotterdam-LR-v2.pdf#page=31",
+          "report_year": 2024
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 115200000,
+          "precision_eur": 100000,
+          "source_url": "https://www.feyenoord.com/nl/news/boekjaar-2025-2026-was-voor-feyenoord-financieel-uitdagend",
+          "published_date": "2026-10-09"
+        }
+      ]
+    },
+    {
+      "club": "Feyenoord",
+      "metric": "reported_company_staff_costs",
+      "scope": "Feyenoord Rotterdam N.V., salaires, pensions, charges sociales consolidées ; non budget de l’équipe première.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 48206000,
+          "precision_eur": 1000,
+          "source_url": "https://cdn.sanity.io/files/2hlolhb1/production/e77dadc9fe2d566a2ead1ab4eb448b77c11f27e4.pdf#page=77",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 58293000,
+          "precision_eur": 1000,
+          "source_url": "https://cdn.sanity.io/files/2hlolhb1/production/e77dadc9fe2d566a2ead1ab4eb448b77c11f27e4.pdf#page=77",
+          "report_year": 2023
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 66139000,
+          "precision_eur": 1000,
+          "source_url": "https://dam.feyenoord.nl/m/460300367af02f37/original/2409160914-Jaarverslag-2023-2024-Feyenoord-Rotterdam-LR-v2.pdf#page=65",
+          "report_year": 2024
+        }
+      ]
     }
   ],
   "finance_source_notes": [
@@ -2349,6 +2539,19 @@
       "club": "Heracles",
       "source_url": "https://www.heracles.nl/wp_app/uploads/2022/12/Jaarrekening-wg-Stichting-Heracles-Almelo-2021-2022.pdf#page=14",
       "note": "Rapport de direction signé le 14 octobre 2022 : prévision de chiffre d’affaires 2022/23 de 10 M€, frais supérieurs à 13 M€ ; date précise de mise en ligne non vérifiée, pas de réutilisation comme preuve disponible avant un match historique."
+    },
+    {
+      "club": "Feyenoord",
+      "source_urls": [
+        "https://www.feyenoord.com/nl/news/financieel-recordjaar-voor-feyenoord-091025",
+        "https://www.feyenoord.com/nl/news/boekjaar-2025-2026-was-voor-feyenoord-financieel-uitdagend"
+      ],
+      "note": "2024/25 : communiqué du 9 octobre 2025 donne 160 M€ de chiffre d’affaires, communiqué du 9 octobre 2026 annonce 115,2 M€ en 2025/26 et une baisse de 51,5 M€. La comparaison 2024/25 n’est pas réconciliée, aucun chiffre déduit ou choisi. Les PDF 2024/25 et 2025/26 n’ont pas pu être lus."
+    },
+    {
+      "club": "PSV Eindhoven",
+      "source_url": "https://www.psv.nl/media/artikel/jaarverslag-psv-boekte-in-2025-2026-opnieuw-winst-eigen-vermogen-steeg-naar-recordhoogte",
+      "note": "2025/26 : charges d’exploitation annoncées à 157 M€ ; chiffre d’affaires exact et charges de personnel non vérifiés, pas de déduction à partir du résultat arrondi."
     }
   ],
   "promotion_rules": [
@@ -2391,6 +2594,32 @@
       "published_date": "2026-11-10",
       "source_url": "https://www.heracles.nl/2026/11/10/heracles-almelo-realiseert-winst-ondanks-degradatie/",
       "note": "Objectif central déclaré : retour direct en Eredivisie en 2026/27. L’objectif n’établit pas à lui seul un TOP récurrent."
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2023,
+      "published_date": "2023-09-29",
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=4",
+      "note": "Objectif annuel de phase de groupes de Ligue des champions via le titre ou la qualification depuis la deuxième place. Rapport 2022/23 publié le 29 septembre 2023 ; ne prouve pas une publication avant un match historique antérieur."
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2024,
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2023-2024#page=9",
+      "note": "Rapport 2023/24 : ambition institutionnelle de titre Eredivisie et participation annuelle à la Ligue des champions. Date précise de publication non établie."
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2025,
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=9",
+      "note": "Rapport 2024/25 : même ambition institutionnelle ; signature de la direction le 6 octobre 2025, date exacte de mise en ligne non établie."
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2026,
+      "published_date": "2026-09-09",
+      "source_url": "https://www.psv.nl/media/artikel/persconferentie-we-zijn-verder-dan-vorig-jaar-rond-deze-tijd",
+      "note": "Peter Bosz évoque l’objectif d’un quatrième titre consécutif via l’amélioration du jeu et veut gagner chaque match européen. Ambition déclarée, pas de résultat ni de budget."
     }
   ],
   "financial_projections": [
@@ -2426,6 +2655,103 @@
       "precision_eur": 100000,
       "published_date": "2026-11-10",
       "source_url": "https://www.heracles.nl/wp_app/uploads/2026/11/Stichting-Heracles-Almelo-JR-2025-2026_LR.pdf#page=13"
+    },
+    {
+      "club": "Feyenoord",
+      "season_start": 2022,
+      "kind": "forecast",
+      "metric": "turnover",
+      "amount_eur": 87000000,
+      "precision_eur": 1000000,
+      "scope": "Prévision qualitative chiffrable au million : le club dit attendre un chiffre d’affaires égal à celui de 2021/22 (87 M€ annoncé dans le même communiqué). Pas un budget de dépenses ni une donnée réalisée.",
+      "published_date": "2022-10-10",
+      "source_url": "https://www.feyenoord.com/nl/news/cijfers-feyenoord-over-boekjaar-2021-2022-101022"
+    }
+  ],
+  "official_club_season_facts": [
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2022,
+      "division": 1,
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-seizoen-2022-2023#page=9",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 2,
+        "points": 75
+      }
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2023,
+      "division": 1,
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2023-2024#page=4",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 1,
+        "points": 91
+      }
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2024,
+      "division": 1,
+      "source_url": "https://www.psv.nl/media/artikel/psv-jaarverslag-2024-2025#page=11",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 1
+      }
+    },
+    {
+      "club": "PSV Eindhoven",
+      "season_start": 2025,
+      "division": 1,
+      "source_url": "https://www.psv.nl/media/artikel/jaarverslag-psv-boekte-in-2025-2026-opnieuw-winst-eigen-vermogen-steeg-naar-recordhoogte",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 1,
+        "points": 84,
+        "goals_for": 101
+      }
+    },
+    {
+      "club": "Feyenoord",
+      "season_start": 2022,
+      "division": 1,
+      "source_url": "https://www.feyenoord.com/nl/news/sportief-succes-betaalt-uit-031023",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 1
+      }
+    },
+    {
+      "club": "Feyenoord",
+      "season_start": 2023,
+      "division": 1,
+      "source_url": "https://www.feyenoord.com/nl/news/2023-2024-was-ook-financieel-succesvol-091024",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 2
+      }
+    },
+    {
+      "club": "Feyenoord",
+      "season_start": 2024,
+      "division": 1,
+      "source_url": "https://www.feyenoord.com/nl/news/financieel-recordjaar-voor-feyenoord-091025",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 3
+      }
+    },
+    {
+      "club": "Feyenoord",
+      "season_start": 2025,
+      "division": 1,
+      "source_url": "https://www.feyenoord.com/nl/news/boekjaar-2025-2026-was-voor-feyenoord-financieel-uitdagend",
+      "source_type": "official_club_publication",
+      "facts": {
+        "rank": 2
+      }
     }
   ]
 }
