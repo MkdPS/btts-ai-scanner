@@ -235,26 +235,38 @@ to title/promotion/survival, with `promotion_route` direct/playoff for promotion
 Never infer a positive claim from the format or from automated rank proxies.
 The registry is empty at launch until all independently dated sources exist.
 
-## Documentary inventory and validation milestones (20 December 2026)
+## Documentary inventory and validation milestones (21 December 2026)
 
 `d2_documentary_registry.json` is a dated, **non-classifying** intake from the
-21:24 UTC D2 report: 26 clubs, 130 completed season memberships, 129 sourced
+05:57 UTC D2 report: 38 clubs, 190 completed season memberships, 189 sourced
 ranks (one tied Serie C rank unresolved). Historical tables are predominantly
-secondary archives; they cannot certify a TOP label. 13 distinct fixtures / 23
-method-side dossiers: 12 exact calendars corroborated by official sources
-(7 dated, 5 dynamic); Lincoln–West Brom date official, kickoff from a secondary
-source only. Four clubs have partial accounting data, two have partial ambition
-statements. The measures are separately labelled: turnover, staff costs, player
-salary costs, accounting scope and period. They are **not** five-year comparable
-budgets or contemporaneous match stakes. All cases still require context and
-same-day factual recheck. Neither this inventory nor its API summary is a strict
-review. `d2_documentary.py` validates identity, chronology, checklist and scope;
-it cannot verify the truth of an external statement. No outcomes are included.
+secondary archives; they cannot certify a TOP label. 19 distinct fixtures / 33
+method-side dossiers: 18 exact calendars corroborated by official sources
+(7 dated, 11 dynamic); Lincoln–West Brom date official, kickoff from a secondary
+source only. The new six Serie B fixtures use explicit local-time team calendar
+pages (some home-page attributes expose UTC). RFEF's dated referee appointment
+confirms Celta Fortuna–Eldense: 20:30 CET on 21 December; Celta's own July statement
+describes its developmental objective, not promotion. Current reserve eligibility
+rules need confirmation. Cross-checks resolve an erroneous 99-point tally for
+Cesena in 2023/24 to 96 from its own club; Carrarese and Vicenza tie-break source
+discrepancies are explicitly noted.
 
-The D1 documentary worklist for +0.5 has four pre-match contextual sources out
-of 73 cases, including Fulham–Liverpool and Tottenham–Nottingham Forest in
-April 2024. The extra context is retrospective and not independently blinded;
-legacy rates and historical results are not changed.
+Five clubs have partial accounting data, four have partial ambition statements.
+Ascoli's president describes consolidation of the division; Sampdoria reports
+2025 company production value, not a current football budget. These measures
+retain their accounting definitions, scope and period. They are **not** five-year
+comparable budgets or contemporaneous match stakes. All cases still require
+context and same-day factual recheck. Neither this inventory nor its API summary
+is a strict review. `d2_documentary.py` validates identity, chronology, checklist
+and scope; it cannot verify the truth of an external statement. No outcomes
+are included.
+
+The D1 documentary worklist for +0.5 has nine pre-match contextual sources out
+of 73 cases. The new five concern Liverpool–Burnley, Nottingham Forest–Liverpool,
+Liverpool–Wolves, Chelsea–Southampton and Manchester City–Crystal Palace.
+They document title or European stakes to varying degrees; exact consequences
+and other criteria may remain missing. This extra context is retrospective and
+not independently blinded; legacy rates and historical results are not changed.
 
 `team_goal_prospective.py` creates the distinct corrected D1 +0.5 prospective
 cohort (`academy-top-v2-state.json`, `academy-top-v2-report.json`, and
@@ -285,3 +297,9 @@ under independence; repeated teams need clustering / temporal validation.
 No external odds, return estimates or selection thresholds are introduced.
 
 Scope correction: the Saudi Yelo First Division is the second tier (official SPL, 1 August 2024: https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight); provider ID `l_3CB6qX` is excluded from prospective D1 and is not added to the five approved D2 leagues. Unmapped candidate leagues have an explicit `requires_official_d1_verification` status; identity and real division must be reviewed.
+
+`prospective_documentary_notes_2026-12-21.json` contains partial official D1
+fixture and context research for the five distinct TOP fixtures due on 21 December
+and the Hearts–Hibernian LDEM case on 27 December. Undated sources, explicit gaps
+and non-equivalent accounting metrics are recorded separately. It is not consumed
+by the eligibility engines, not a strict review and contains no settled outcomes.

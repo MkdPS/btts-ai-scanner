@@ -10,11 +10,14 @@ class DocumentaryInventoryTests(unittest.TestCase):
 
     def test_inventory(self):
         s=summarize(self.inventory)
-        self.assertEqual((s['clubs'],s['season_records'],s['ranks_documented']),(26,130,129))
-        self.assertEqual(s['dossiers'],{'team_goal':20,'ldem':3})
-        self.assertEqual(s['fixture_count'],13)
-        self.assertEqual(s['calendar_status'],{'official_dated':7,'official_dynamic':5,'official_date_only':1})
+        self.assertEqual((s['clubs'],s['season_records'],s['ranks_documented']),(38,190,189))
+        self.assertEqual(s['dossiers'],{'team_goal':29,'ldem':4})
+        self.assertEqual(s['fixture_count'],19)
+        self.assertEqual(s['calendar_status'],{'official_dated':7,'official_dynamic':11,'official_date_only':1})
         self.assertEqual(s['strict_reviews'],0)
+        self.assertEqual(s['clubs_with_partial_finance'],5)
+        self.assertEqual(s['clubs_with_partial_ambition'],4)
+        self.assertEqual(s['production_selections'],0)
 
     def test_no_inferred_class_or_strict_review(self):
         a=copy.deepcopy(self.inventory);a['clubs'][0]['structural_level']='TOP1'
