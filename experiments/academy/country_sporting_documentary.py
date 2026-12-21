@@ -262,6 +262,24 @@ def summarize(registry):
     reserves = registry["reserve_teams"]
     require(len(reserves) == len(set(reserves)) and set(reserves) <= set(clubs), "invalid reserve identity")
     top_two = sum(clubs[n] == len(years) for n in clubs)
+    # League-hosted media kits are editorial third-party data, not official
+    # full tables; count independently corroborated individual rows separately.
+    media_rows = set()
+    for evidence in registry.get("published_media_kit_rows", []):
+        key = (evidence["season_start"], evidence["division"], evidence["club"])
+        y, div, club = key
+        require(c == "PT" and div == 1 and key not in media_rows
+                and evidence["source_type"] == "league_hosted_third_party_media_kit"
+                and source_ok(evidence["source_url"], {"www.ligaportugal.pt"})
+                and urlparse(evidence["source_url"]).path.startswith("/backoffice/assets/")
+                and urlparse(evidence["source_url"]).path.endswith(".pdf"),
+                "invalid published media-kit row")
+        matching = [r for s in registry["seasons"] if (s["season_start"],s["division"]) == (y,div)
+                    for r in s["rows"] if r["club"] == club]
+        require(len(matching) == 1 and all(type(evidence.get(f)) is int and evidence[f] == matching[0][f]
+                for f in ("rank", "played", "wins", "draws", "losses", "goals_for", "goals_against")),
+                "media-kit row contradicts registry")
+        media_rows.add(key)
     lower = set()
     for r in registry["lower_seasons"]:
         y, club, group = r["season_start"], r["club"], r["group"]
@@ -325,6 +343,7 @@ def summarize(registry):
     return dict(country=c,tables=len(tables),official_full_tables=official,
                 official_post_split_tables=len(postseason),post_split_rows=sum(len(t["rows"]) for t in postseason),
                 official_rank_points_corroborated=rank_confirmed,
+                published_media_kit_rows_corroborated=len(media_rows),
                 club_seasons=len(memberships),lower_seasons=len(lower),clubs=len(clubs),
                 reserve_teams=len(reserves),complete_top_two_histories=top_two,
                 complete_division_histories=sum(n == len(years) for n in clubs.values()),

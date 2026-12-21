@@ -19,7 +19,7 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
                          "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":4,"d2_not_mapped":4,
-                         "requires_official_d1_verification":22,"mapped_d1_documentary_review_only":1})
+                         "requires_official_d1_verification":21,"mapped_d1_documentary_review_only":2})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
 
     def test_provider_intake_excludes_turkish_second_division(self):
@@ -36,8 +36,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],94)
-        self.assertEqual(r["totals"]["ambition_notes"],13)
+        self.assertEqual(r["totals"]["finance_observations"],105)
+        self.assertEqual(r["totals"]["ambition_notes"],15)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -47,6 +47,24 @@ class CoverageAuditTests(unittest.TestCase):
             self.assertEqual([x["fiscal_year"] for x in f["seasons"]],list(range(2021,2026)))
         self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_dkk"],71649000)
         accounts["net_turnover"]["seasons"][0]["amount_eur"]=0
+        with self.assertRaises(ValueError):summarize(d)
+
+    def test_portugal_media_kit_finance_and_provider_discrepancy(self):
+        r=build()
+        self.assertEqual(r["totals"]["published_media_kit_rows_corroborated"],10)
+        league=next(l for l in r["leagues"] if l["country"]=="PT" and l["division"]==1)
+        self.assertEqual((league["official_full_tables"],league["secondary_rank_points_corroborated"]),(2,3))
+        review=league["current_roster_review"]
+        self.assertEqual((review["teams"],review["aggregate_validation_status"]),(18,"known_discrepancy"))
+        delta=review["aggregate_discrepancies"][0]
+        self.assertEqual((delta["official_matches"],delta["provider_matches"]),(14,13))
+        d=load_registry("PT")
+        f={x["metric"]:x["seasons"] for x in d["finance"]}
+        self.assertEqual([x["amount_eur"] for x in f["operating_revenue_excluding_player_rights"]],
+                         [169337000,195797000,176564000,230618000,214400000])
+        self.assertEqual(len(f["reported_company_staff_costs"]),4)
+        self.assertEqual(len(d["ambition"]),2)
+        d["published_media_kit_rows"][0]["goals_for"]+=1
         with self.assertRaises(ValueError):summarize(d)
 
     def test_scotland_accounting_series_and_incomplete_hibs(self):

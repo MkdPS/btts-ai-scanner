@@ -27,6 +27,7 @@ DOMAINS={
  'l_49Zmno':{'www.dbu.dk','dbu.dk'},
 }
 KINDS={
+ 'l_4QexZg':{'lower_division'},
  'l_1Kknkl':{'lower_division'},
  'l_46aZMC':{'lower_division','relegation'},
  'l_3hW1NO':{'lower_division'},

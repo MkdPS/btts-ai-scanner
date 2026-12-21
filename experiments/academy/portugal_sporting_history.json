@@ -2132,30 +2132,292 @@
         "https://futebol365.pt/competicao/1210/classificacao/?competition_round=34&edition=2022"
       ],
       "note": "Archives de ligue dynamiques : AFS remplace rétroactivement Vilafranquense ; identités historiques séparées par prudence. BSAD est distinct de CF Os Belenenses. Le rang de départage officiel remplace le secondaire en D1 2024/25."
+    },
+    {
+      "source_urls": [
+        "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+        "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7"
+      ],
+      "note": "10 lignes historiques de Benfica et Sporting corroborées par des dossiers de presse hébergés sur la Liga Portugal, édités par zerozero.pt et non contraignants pour la ligue. Points non imprimés dans ces lignes, pas de surclassement des tableaux secondaires."
     }
   ],
   "finance": [
     {
       "club": "SL Benfica",
       "metric": "operating_revenue_excluding_player_rights",
-      "scope": "Benfica SAD, revenus opérationnels hors droits des joueurs, chiffres arrondis au dixième de million EUR ; pas un budget",
+      "scope": "Benfica SAD, revenus opérationnels hors droits des joueurs ; données réalisées et non budget ; précision par exercice.",
       "seasons": [
         {
-          "season_start": 2023,
-          "amount_eur": 176600000,
+          "season_start": 2021,
+          "amount_eur": 169337000,
           "report_year": 2025,
-          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=25"
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 195797000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 176564000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25",
+          "precision_eur": 1000
         },
         {
           "season_start": 2024,
-          "amount_eur": 230600000,
+          "amount_eur": 230618000,
           "report_year": 2025,
-          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=25"
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 214400000,
+          "published_date": "2026-09-08",
+          "precision_eur": 100000,
+          "source_url": "https://media.slbenfica.pt/pt-pt/agora/noticias/2026/09/08/clube-benfica-sad-relatorio-e-contas-exercicio-2025-26-comunicacao-cmvm"
+        }
+      ]
+    },
+    {
+      "club": "SL Benfica",
+      "metric": "reported_company_staff_costs",
+      "scope": "Benfica SAD, charges de personnel réalisées ; pas uniquement la masse salariale des joueurs de première équipe, ni budget.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 112576000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 114698000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 114939000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 127713000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        }
+      ]
+    },
+    {
+      "club": "SL Benfica",
+      "metric": "operating_expenses_excluding_player_rights",
+      "scope": "Benfica SAD, coûts opérationnels hors droits des joueurs ; comprennent les charges de personnel, ne pas additionner ces deux séries. Pas un budget.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 192392000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 206361000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 204815000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 226747000,
+          "report_year": 2025,
+          "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+          "precision_eur": 1000
         }
       ]
     }
   ],
-  "finance_source_notes": [],
+  "finance_source_notes": [
+    {
+      "source_url": "https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/prestacao-de-contas/anuais/20251001-relatorio-contas-24-25#page=34",
+      "note": "Le périmètre et les charges non récurrentes changent notamment en 2024/25 (football féminin, Mondial des clubs, indemnités). 2025/26 : seul le chiffre de revenus arrondi a été relevé, pas de charges de personnel ou de dépenses exactes confirmées."
+    }
+  ],
   "promotion_rules": [],
-  "ambition": []
+  "ambition": [
+    {
+      "club": "SL Benfica",
+      "season_start": 2026,
+      "published_date": "2026-06-24",
+      "source_url": "https://www.slbenfica.pt/fr-fr/agora/noticias/2026/06/24/futebol-benfica-pre-epoca-tiro-de-partida-na-epoca-2026-27",
+      "note": "Objectif initial explicite : atteindre la phase de ligue de l'Europa League ; ne démontre ni l'issue des qualifications, ni une ambition historique sur cinq saisons."
+    },
+    {
+      "club": "SL Benfica",
+      "season_start": 2026,
+      "published_date": "2026-12-16",
+      "source_url": "https://media.slbenfica.pt/pt-pt/agora/noticias/2026/12/16/futebol-marco-silva-antevisao-benfica-tondela-oitavos-de-final-da-taca-de-portugal",
+      "note": "Marco Silva affirme que l'objectif en championnat est de terminer premier ; déclaration pour 2026/27, non preuve pour les saisons antérieures."
+    }
+  ],
+  "published_media_kit_rows": [
+    {
+      "club": "SL Benfica",
+      "season_start": 2021,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 3,
+      "played": 34,
+      "wins": 23,
+      "draws": 5,
+      "losses": 6,
+      "goals_for": 78,
+      "goals_against": 30
+    },
+    {
+      "club": "SL Benfica",
+      "season_start": 2022,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 1,
+      "played": 34,
+      "wins": 28,
+      "draws": 3,
+      "losses": 3,
+      "goals_for": 82,
+      "goals_against": 20
+    },
+    {
+      "club": "SL Benfica",
+      "season_start": 2023,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 2,
+      "played": 34,
+      "wins": 25,
+      "draws": 5,
+      "losses": 4,
+      "goals_for": 77,
+      "goals_against": 28
+    },
+    {
+      "club": "SL Benfica",
+      "season_start": 2024,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 2,
+      "played": 34,
+      "wins": 25,
+      "draws": 5,
+      "losses": 4,
+      "goals_for": 84,
+      "goals_against": 28
+    },
+    {
+      "club": "SL Benfica",
+      "season_start": 2025,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 3,
+      "played": 34,
+      "wins": 23,
+      "draws": 11,
+      "losses": 0,
+      "goals_for": 74,
+      "goals_against": 25
+    },
+    {
+      "club": "Sporting CP",
+      "season_start": 2021,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 2,
+      "played": 34,
+      "wins": 27,
+      "draws": 4,
+      "losses": 3,
+      "goals_for": 73,
+      "goals_against": 23
+    },
+    {
+      "club": "Sporting CP",
+      "season_start": 2022,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 4,
+      "played": 34,
+      "wins": 23,
+      "draws": 5,
+      "losses": 6,
+      "goals_for": 71,
+      "goals_against": 32
+    },
+    {
+      "club": "Sporting CP",
+      "season_start": 2023,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 1,
+      "played": 34,
+      "wins": 29,
+      "draws": 3,
+      "losses": 2,
+      "goals_for": 96,
+      "goals_against": 29
+    },
+    {
+      "club": "Sporting CP",
+      "season_start": 2024,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 1,
+      "played": 34,
+      "wins": 25,
+      "draws": 7,
+      "losses": 2,
+      "goals_for": 88,
+      "goals_against": 27
+    },
+    {
+      "club": "Sporting CP",
+      "season_start": 2025,
+      "division": 1,
+      "source_url": "https://www.ligaportugal.pt/backoffice/assets/Sporting_CP_Moreirense_FC_Jornada_11_ca415155d5.pdf#page=7",
+      "source_type": "league_hosted_third_party_media_kit",
+      "rank": 2,
+      "played": 34,
+      "wins": 25,
+      "draws": 7,
+      "losses": 2,
+      "goals_for": 89,
+      "goals_against": 24
+    }
+  ]
 }

@@ -114,6 +114,7 @@ def build():
                                 table_count=len(tables),
                                 club_seasons=sum(len(s["rows"]) for s in tables),
                                 official_full_tables=official,
+                                published_media_kit_rows_corroborated=sum(e["division"]==division for e in r.get("published_media_kit_rows", [])),
                                 secondary_rank_points_corroborated=official_rank,
                                 secondary_without_full_official_rank_points=len(tables)-official-official_rank,
                                 provider_id=ids[0] if ids else None,
@@ -122,7 +123,9 @@ def build():
                                      source=ALL_DOCUMENTARY[ids[0]]["roster_source"],
                                      rules_sources=ALL_DOCUMENTARY[ids[0]]["rules_sources"],
                                      rules_note=ALL_DOCUMENTARY[ids[0]]["rules_note"],
-                                     reserve_teams=len(ALL_DOCUMENTARY[ids[0]].get("reserve_ids", [])))
+                                     reserve_teams=len(ALL_DOCUMENTARY[ids[0]].get("reserve_ids", [])),
+                                     aggregate_validation_status=(ALL_DOCUMENTARY[ids[0]].get("aggregate_validation_status", "aggregate_matched" if ALL_DOCUMENTARY[ids[0]].get("aggregate_goals_checked") else "not_checked")),
+                                     aggregate_discrepancies=ALL_DOCUMENTARY[ids[0]].get("aggregate_discrepancies", []))
                                      if ids and ids[0] in ALL_DOCUMENTARY else None),
                                 documentary_strict_classifications=0,
                                 production_activated_by_documentary_register=False))
@@ -138,7 +141,7 @@ def build():
                 excluded_from_scope=[{"country":"TR","division":2,"reason":"user scope; historical rows retained"}],
                 totals=dict(countries=len(countries), leagues=len(leagues),
                             **{k:sum(l[k] for l in leagues) for k in
-                               ("table_count","club_seasons","official_full_tables","official_post_split_tables","post_split_rows",
+                               ("table_count","club_seasons","official_full_tables","published_media_kit_rows_corroborated","official_post_split_tables","post_split_rows",
                                 "secondary_rank_points_corroborated",
                                 "secondary_without_full_official_rank_points")},
                             divisions={str(k):v for k,v in sorted(Counter(l["division"] for l in leagues).items())},
@@ -149,6 +152,7 @@ def build():
                 limitations=[
                     "Existing validated registry provenance counts; no new external authenticity claim.",
                     "Official rank/points corroboration is not a full independently verified table.",
+                    "League-hosted third-party media-kit club rows are separate corroborations, not full official tables.",
                     "Official full tables are complete for their documented stage; supplemental final split tables count separately and do not duplicate club-season totals.",
                     "Financial observations include company turnover and staff costs, not necessarily comparable first-team budgets.",
                     "Financial projections are separately counted, not realized financial observations or first-team budgets.",

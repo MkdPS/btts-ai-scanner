@@ -26,7 +26,7 @@ class DocumentaryEvidenceTest(unittest.TestCase):
             self.assertIsNone(negative_top_evidence(idn,b,cutoff))
             b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][1]['season']=record['witnesses'][0]['season']
             self.assertIsNone(negative_top_evidence(idn,b,cutoff))
-            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][0]['source_url']='https://www.ligaportugal.pt/other'
+            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][0]['source_url']='https://example.org/other'
             self.assertIsNone(negative_top_evidence(idn,b,cutoff))
 
     def test_scotland_bottom_six_only_negative_top12(self):

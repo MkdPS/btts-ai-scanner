@@ -815,3 +815,41 @@ financial observations, four separately recorded projections and 13
 ambition notes. Scope: five original D1, five original D2, four
 documentary-only D2, one documentary-only D1; 22 D1 and four D2 still
 need explicit verification/mapping. Turkey D2 remains excluded.
+
+### Portugal D1 documentary review (2026-12-21, sixth pass)
+
+The official 2026/27 draw identifies all 18 clubs (34 rounds), reconciled
+to exact PitchAPI league and team IDs in the 2026-12-21 02:57 UTC
+snapshot. Regulations dated 1 July 2026 confirm two direct relegations
+and the 16th-place playoff against the highest eligible D2 club after
+the first two. No unverified UEFA slot is assumed. The dated cache had
+122 matches and was flagged complete for events, but Benfica's official
+14 December match report gives 14 league matches, 41 goals for and 12
+against, while the cache contains 13 matches and rounded rates implying
+39 and 10 goals. The league-hosted match preview agrees with the club
+report. This discrepancy is recorded, not silently corrected; fixture
+reconciliation and independent event checks are still required.
+
+Ten individual five-season Benfica/Sporting rows match the registry
+against league-hosted media kits edited by zerozero.pt. Since these
+are disclaimed third-party editorial data, they are counted separately
+and do not promote secondary tables to full official tables. CD Nacional,
+Estrela Amadora and Marítimo have two verified D2 seasons each within
+the five-year horizon; these are negative TOP1/2 witnesses, not positive
+TOP3/4 assignments. Académico's existing five-season dossier is preserved.
+
+Benfica SAD accounts provide actual operating revenues (five years),
+personnel expenses and operating expenses excluding player rights (four
+years each). Charges include personnel, so do not sum overlapping
+series. 2025/26 revenue is rounded to EUR 0.1m. Two dated club statements
+document the objective of reaching the Europa League league phase and
+finishing first domestically in 2026/27, not five years of ambition or
+a first-team spending budget. No positive TOP level is assigned.
+
+Portugal D1 enters both new documentary review queues; strict admission
+remains blocked, historical and production results are unchanged. The
+audit contains 64 fully sourced main tables, 11 supplemental official
+split tables, 10 separately corroborated media-kit rows, 105 financial
+observations, 4 projections, 15 ambition notes. Sixteen leagues are
+technically mapped for research/review, not all strictly activated;
+21 D1 and four D2 remain unmapped. Turkish D2 stays excluded.

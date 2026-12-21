@@ -2,6 +2,46 @@
 from .d2_scope import SEASON, REVIEWED, CACHE_SOURCE
 
 DOCUMENTARY = {
+    'l_4QexZg': {
+        'division': 'pt.1', 'country': 'POR',
+        'roster_source': 'https://www.ligaportugal.pt/backoffice/assets/LP_Betclic2026_27_c30243d58d.pdf#page=1',
+        'rules_sources': ['https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf'],
+        'rules_note': 'Arts 17, 21–22: 18 teams, double round robin, bottom two directly relegated; 16th enters playoff against highest eligible D2 club after first two. No unverified UEFA berth proxy.',
+        'matches_in_snapshot': 122,
+        'roster': {
+            't_2TePe3': ('Santa Clara','Santa Clara'),
+            't_2JgxI7': ('Nacional','CD Nacional'),
+            't_1TAfIz': ('Sporting CP','Sporting CP'),
+            't_2S7UQI': ('Vitória de Guimarães','Vitória SC'),
+            't_30Ofp1': ('Alverca','FC Alverca'),
+            't_4JHbKY': ('Estrela da Amadora','Estrela Amadora'),
+            't_4gF23N': ('Académico Viseu','Académico'),
+            't_1r1ant': ('Rio Ave','Rio Ave FC'),
+            't_0dVrhE': ('FC Porto','FC Porto'),
+            't_0V3djZ': ('Estoril','Estoril Praia'),
+            't_0LVHGt': ('Arouca','FC Arouca'),
+            't_0t0HHy': ('Moreirense','Moreirense FC'),
+            't_3cfbYN': ('Famalicão','FC Famalicão'),
+            't_191XJT': ('Marítimo','Marítimo M.'),
+            't_4M4lCK': ('Casa Pia AC','Casa Pia AC'),
+            't_0Mzm1V': ('Benfica','SL Benfica'),
+            't_0gXPER': ('Gil Vicente','Gil Vicente FC'),
+            't_2kXart': ('Braga','SC Braga'),
+        },
+        'aggregate_goals_checked': False,
+        'aggregate_validation_status': 'known_discrepancy',
+        'aggregate_snapshot_source': CACHE_SOURCE,
+        'aggregate_discrepancies': [{
+            'team_id': 't_0Mzm1V', 'club': 'SL Benfica',
+            'official_source': 'https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/14/futebol-cronica-benfica-sc-braga-14-jornada-liga-betclic',
+            'corroborating_source': 'https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13',
+            'official_as_of': '2026-12-14', 'official_matches': 14,
+            'official_goals_for': 41, 'official_goals_against': 12,
+            'provider_matches': 13, 'provider_goals_for_rate': 3.0, 'provider_goals_against_rate': 0.769,
+            'provider_implied_goals_for': 39, 'provider_implied_goals_against': 10,
+            'note': 'Unreconciled as-of snapshot 2026-12-21 02:57 UTC, before J15. Other clubs not independently checked. No inferred missing fixture or result.',
+        }],
+    },
     'l_49Zmno': {
         'division': 'dk.1', 'country': 'DEN',
         'roster_source': 'https://dbu.dk/resultater/hold/18052_506118/stilling',
@@ -51,4 +91,6 @@ def review_scope(identity, day):
             'division':info['division'], 'season':SEASON,
             'reviewed_date':REVIEWED, 'source_url':info['roster_source'],
             'rules_sources':info['rules_sources'] if valid else [],
-            'rules_note':info['rules_note'] if valid else None}
+            'rules_note':info['rules_note'] if valid else None,
+            'aggregate_validation_status': (info.get('aggregate_validation_status', 'aggregate_matched' if info.get('aggregate_goals_checked') else 'not_checked') if valid else 'unverified_identity'),
+            'aggregate_discrepancies': info.get('aggregate_discrepancies',[]) if valid else []}
