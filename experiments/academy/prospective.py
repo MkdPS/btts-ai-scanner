@@ -17,6 +17,7 @@ from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim
 from .d1_scope import review_scope as d1_review_scope
+from .priority_d1 import fixture_dossier
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold, scope_pending
 
 PROTOCOL="academy-ldem-prospective-v2"
@@ -113,6 +114,8 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
                 source_observed_at=row['observed_at'])
             if d1_scope:
                 dossier.update(d1_documentary_scope=d1_scope)
+                detail=fixture_dossier(row["research_identity"],now.date().isoformat(),"ldem")
+                if detail is not None:dossier["priority_structural_dossier"]=detail
             if hold:
                 dossier.update(status='official_fixture_hold',fixture_evidence=hold,structural_evidence=negative)
                 holds.append(dossier)

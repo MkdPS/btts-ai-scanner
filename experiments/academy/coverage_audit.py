@@ -13,6 +13,7 @@ from app.team_goal_evidence import DIVISIONS
 from .d2_scope import DOCUMENTARY_D2, DOCUMENTARY, SEASON, REVIEWED
 from .d1_scope import DOCUMENTARY_D1, DOCUMENTARY as D1_DOCUMENTARY
 ALL_DOCUMENTARY = DOCUMENTARY | D1_DOCUMENTARY
+from .priority_d1 import dossier_summary
 from .research_priorities import research_status, unmapped_roster_review, DECISION_DATE
 from . import (country_sporting_documentary as country,
                calendar_d1_documentary as calendar,
@@ -77,6 +78,7 @@ def provider_snapshot(leagues):
 
 def build():
     leagues, countries = [], []
+    priority_dossiers=dossier_summary()
     for code, r in registries():
         seasons = r["seasons"]
         finance = r.get("finance", [])
@@ -138,6 +140,10 @@ def build():
                                 strict_integration_status="not_certified_in_register",
                                 strict_method_validation={"ldem":"not_certified_in_register","team_goal":"not_certified_in_register"},
                                 production_activated_by_documentary_register=False))
+    for l in leagues:
+        dossier=priority_dossiers.get(l["provider_id"])
+        if dossier is not None:
+            l["priority_structural_dossier"]={k:v for k,v in dossier.items() if k!="clubs"}
     if len(countries) != len(COUNTRIES) or {c["country"] for c in countries} != set(COUNTRIES):
         raise ValueError("Incomplete country inventory")
     if len(leagues) != 41 or len({(l["country"], l["division"]) for l in leagues}) != 41:

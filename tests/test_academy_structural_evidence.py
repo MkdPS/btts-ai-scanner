@@ -21,8 +21,8 @@ class DocumentaryEvidenceTest(unittest.TestCase):
             idn={'league_id':dossier['league_id'],'away_team_id':dossier['team_id'],'season':'2026/2027'}
             cutoff=dossier['reviewed_date']
             out=negative_top_evidence(idn,r,cutoff)
-            self.assertEqual(out['incompatible_seasons'],2)
-            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'].pop()
+            self.assertEqual(out['incompatible_seasons'],len(dossier['witnesses']))
+            b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses']=record['witnesses'][:1]
             self.assertIsNone(negative_top_evidence(idn,b,cutoff))
             b=copy.deepcopy(r);record=next(d for d in b['records'] if d['team_id']==idn['away_team_id']);record['witnesses'][1]['season']=record['witnesses'][0]['season']
             self.assertIsNone(negative_top_evidence(idn,b,cutoff))

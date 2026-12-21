@@ -61,12 +61,24 @@ class D1ScopeTest(unittest.TestCase):
                 with patch('experiments.academy.prospective.context',side_effect=AssertionError('strict review called')):
                     q=enroll(s,data)
                 self.assertEqual(q['new_context'],0)
-                self.assertEqual(q['review_queue']['rows'][0]['status'],'documentary_only_pending_top_dossier')
+                if country=='BEL':
+                    dossier=q['review_queue']['documented_exclusions'][0]
+                    self.assertEqual(dossier['status'],'documented_non_top12')
+                else:
+                    dossier=q['review_queue']['rows'][0]
+                    self.assertEqual(dossier['status'],'documentary_only_pending_top_dossier')
+                self.assertEqual(dossier['priority_structural_dossier']['method'],'ldem')
+                self.assertFalse(dossier['priority_structural_dossier']['admission_authorized'])
                 self.assertIsNone(next(iter(s['observations'].values()))['context'])
                 top=top_empty()
                 with patch('experiments.academy.team_goal_prospective.context',side_effect=AssertionError('strict review called')):
                     q=top_capture(top,*data,{'protocol':PROTOCOL,'reviews':{}},'b'*40,'a'*40,NOW)
                 self.assertEqual(q['rows'][0]['division_status'],'mapped_d1_documentary_only')
+                self.assertEqual(q['rows'][0]['priority_structural_dossier']['method'],'team_goal')
+                self.assertFalse(q['rows'][0]['priority_structural_dossier']['admission_authorized'])
+                if country=='BEL':
+                    for r in q['rows']:
+                        if r['side']=='away':self.assertEqual(r['status'],'documented_non_top12')
                 self.assertEqual(top['observations'],{})
 
     def test_portugal_roster_discrepancy_and_both_methods_guard(self):

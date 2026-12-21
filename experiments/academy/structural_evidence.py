@@ -24,6 +24,7 @@ DOMAINS={
  'l_46aZMC':{'egyptianproleague.com','www.egyptianproleague.com','english.ahram.org.eg'},
  'l_3hW1NO':{'thaileague.co.th','www.rsssf.org'},
  'l_2L6d1F':{'www.proleague.be'},
+ 'l_4d6Bwl':{'report.sfl.ch','sfl.ch','tv.sfl.ch'},
  'l_1LMdEO':{'spfl.co.uk'},
  'l_49Zmno':{'www.dbu.dk','dbu.dk'},
 }
@@ -33,7 +34,8 @@ KINDS={
  'l_1Kknkl':{'lower_division'},
  'l_46aZMC':{'lower_division','relegation'},
  'l_3hW1NO':{'lower_division'},
- 'l_2L6d1F':{'conference_playoffs'},
+ 'l_2L6d1F':{'conference_playoffs','lower_division','outside_championship_group'},
+ 'l_4d6Bwl':{'lower_division','outside_championship_group'},
  'l_1LMdEO':{'bottom_six'},
  'l_49Zmno':{'bottom_six','lower_division'},
 }

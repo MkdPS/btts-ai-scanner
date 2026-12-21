@@ -70,8 +70,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],282)
-        self.assertEqual(r["totals"]["ambition_notes"],21)
+        self.assertEqual(r["totals"]["finance_observations"],293)
+        self.assertEqual(r["totals"]["ambition_notes"],22)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)

@@ -16,7 +16,7 @@ PRIMARY = {"www.psv.nl", "www.feyenoord.com", "dam.feyenoord.nl", "cdn.sanity.io
            "img.legaseriea.it", "images.legaseriea.it", "d5rzfs5ck83rq.cloudfront.net",
            "www.lfp.fr", "www.sta.lfp.fr", "ligue1.com",
            "www.ligaportugal.pt", "www.krcgenk.be", "www.as-eupen.be",
-           "www.proleague.be", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
+           "www.proleague.be", "s3.rusg.brussels", "rusg.brussels", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
            "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
            "sfl.ch", "report.sfl.ch", "fclugano.com", "origins-sportlab-payload-s3.origins-digital.com", "www.tas-cas.org", "spfl.co.uk",
@@ -40,6 +40,7 @@ def source_ok(url, hosts):
     u = urlparse(url)
     return (u.scheme == "https" and u.hostname in hosts and not u.username and not u.password
             and (u.hostname != "origins-sportlab-payload-s3.origins-digital.com" or u.path.startswith("/sfl/images/"))
+            and (u.hostname != "s3.rusg.brussels" or (u.path.startswith("/rusg/") and u.path.endswith(".pdf")))
             and (u.hostname != "cdn.sanity.io" or u.path.startswith("/files/2hlolhb1/production/"))
             and (u.hostname != "cdn.shopify.com" or u.path.startswith("/s/files/1/0705/7352/3240/files/"))
             and (u.hostname != "find-and-update.company-information.service.gov.uk"

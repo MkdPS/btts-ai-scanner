@@ -941,3 +941,35 @@ the archived technical mapping inventory to 19. Neither becomes eligible
 for either new method. Portugal D2 is deliberately unmapped. No league
 is strictly certified by the register, including the three priorities.
 No thresholds or production configurations changed.
+
+### Belgian and Swiss D1: five-season priority structural dossiers (21 Dec 2026)
+
+`priority_d1_sporting_facts.json` binds the 30 current club IDs to 150 dated
+club-season worklist slots, retaining missing ranks, regular vs final stage,
+source provenance and separate official title challenge, UEFA access and
+maintenance witnesses. European tickets refer to access for the *following*
+European season, not main-phase participation; no rank-to-UCL proxy.
+`priority_d1.py` validates exact identity, chronological coverage and archived
+rank, derives **sporting candidates** only (never strict categories), and
+exposes the two methods independently. Belgian candidates: Club Brugge
+and Union SG (TOP1), Gent and Anderlecht (TOP3). Swiss: Lugano and Young Boys
+(TOP3), Grasshopper (TOP4). These are research priorities, not strict levels;
+the complete dated and comparable financial/ambition dossiers are still missing.
+Eighteen club dossiers refute four of five TOP1/2 seasons in the domestic
+competition, including the previous Charleroi dossier. Seventeen new entries
+were added to the existing negative gate; LDEM away favourites are excluded
+from contextual admission, and the +0.5 TOP away worklist displays the
+contradiction independently, never assigning an automatic TOP4. Other
+methods, home eligibility and frozen cohorts are unchanged.
+
+Union SG consolidated accounts add eleven exact accounting observations
+(2021/22–2024/25, code 70 turnover and code 62 personnel, code 60/66A
+cost of sales and services). 2022/23 cost comparison differs between reports,
+so the contested figure is omitted. No budget or constant perimeter inference.
+Lugano coach's 2025/26 European qualification objective is documented.
+Swiss financial reports remain fiscal rather than automatically mapped to
+sporting seasons. Neither league is strictly admitted; both fixture gates
+retain the prior documentary-only hold. No relaxation of `protocol.classify`,
+no prospective selections, no production changes and no historical outcomes
+reclassified. The 2026/27 season's independent match and review validation,
+including the unresolved Swiss event record, remains necessary.

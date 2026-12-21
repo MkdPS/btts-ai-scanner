@@ -13,8 +13,9 @@ from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim, evidence_ok, LEVELS
 from .d1_scope import review_scope as d1_review_scope
+from .priority_d1 import fixture_dossier
 from app.team_goal_evidence import DIVISIONS
-from .structural_evidence import load_registry, fixture_hold, scope_pending
+from .structural_evidence import load_registry, fixture_hold, scope_pending, negative_top_evidence
 from .d2_prospective import factual_candidates, final_score, TOP_CONTEXT, key
 
 PROTOCOL='academy-team-goal-prospective-v2'
@@ -85,6 +86,13 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':k,'method':METHOD,'side':side,'status':'needs_context_and_recheck','division_status':'mapped_d1' if ident['league_id'] in DIVISIONS else 'requires_official_d1_verification'}
             if d1_scope:
                 dossier.update(status='documentary_only_pending_top_dossier',division_status='mapped_d1_documentary_only',d1_documentary_scope=d1_scope)
+                detail=fixture_dossier(ident,now.date().isoformat(),"team_goal")
+                if detail is not None:
+                    dossier["priority_structural_dossier"]=detail
+                    if side=="away":
+                        negative=negative_top_evidence(ident,registry,now.date().isoformat())
+                        if negative:
+                            dossier.update(status="documented_non_top12",structural_evidence=negative)
             if hold:
                 holds.append(dossier|{'status':'official_fixture_hold','fixture_evidence':hold});continue
             c=context(row,side,reviews['reviews'].get(k),now) if kick.date()==now.date() and now>=START and not d1_scope else None
