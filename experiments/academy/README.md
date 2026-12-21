@@ -973,3 +973,43 @@ retain the prior documentary-only hold. No relaxation of `protocol.classify`,
 no prospective selections, no production changes and no historical outcomes
 reclassified. The 2026/27 season's independent match and review validation,
 including the unresolved Swiss event record, remains necessary.
+
+### Belgian and Swiss D1: attributed statements and financial gaps (21 Dec 2026)
+
+Eight additional accounting observations from published club releases:
+Union SG's 2024/25 and 2025/26 net profit and 2025/26 pre-tax profit;
+Anderlecht's 2023/24–2025/26 operating revenue including transfer proceeds,
+and two positive net results. Amounts rounded by the clubs remain rounded.
+Union's 2025/26 announcement does not verify its detailed accounting
+perimeter, wage bill or turnover; Anderlecht's 2025/26 loss is noted without
+turning it into a positive accounting value. No claim of five comparable
+Union accounts or full Anderlecht financial history.
+
+Eleven additional attributed ambition notes for Union, Club Brugge,
+Anderlecht and FC Lugano distinguish season-specific league goals, mixed
+continental/league objectives, broad aspirations and recurring policies.
+Club Lugano's 2025/26 CHF 30m club budget excluding UEFA premiums is an
+announced projection (RSI coverage of its opening press conference), not
+an actual expense or first-team wage bill. The 2021/22 long-term title
+aspiration and 2022/23 unspecified league aim are not annual TOP evidence;
+the two TOP3 aims in 2023/24 and 2024/25 are explicit. The April 2026 coach
+statement adds a league European-ticket objective to the 2025/26 record,
+distinct from the earlier top-six and UEFA league-phase aim. The official
+2026/27 objectives are separate from the five completed seasons. Media
+statements are explicitly attributed and not admitted as official accounts
+or official league tables; relayed recurring statements are not counted
+as individual season goals.
+
+The documentary checklist reports each actual accounting series' own
+coverage (including missing years), fiscal versus sporting period scope,
+dated explicit historical goals, and separately recorded budget seasons.
+These fields remain non-selecting; five years of fiscal reports do not
+establish five sporting-season budgets or independently validated
+comparability. No TOP candidate is converted into a strict classification.
+Club Brugge's BNB individual filings for 2021/22–2025/26 were indexed by
+secondary registries but the underlying official documents were not read;
+their figures therefore remain outside the actual finance register.
+Remaining work includes complete club budgets/ambitions, event cross-checks
+and independent reviewed fixtures for each method. Both leagues still
+have zero strict certifications; unchanged production and other league
+worklists.

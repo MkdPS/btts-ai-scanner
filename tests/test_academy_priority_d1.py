@@ -3,7 +3,7 @@ import unittest
 from experiments.academy.priority_d1 import load, dossier_summary, fixture_dossier
 from experiments.academy.structural_evidence import load_registry, negative_top_evidence
 from experiments.academy.coverage_audit import build
-from experiments.academy.country_sporting_documentary import load_registry as sporting_registry
+from experiments.academy.country_sporting_documentary import load_registry as sporting_registry, summarize
 
 class PriorityD1Tests(unittest.TestCase):
     def test_sporting_candidates_and_negative_evidence_are_separate(self):
@@ -50,6 +50,49 @@ class PriorityD1Tests(unittest.TestCase):
     def test_union_accounts_actuals_and_comparative_conflict(self):
         d=sporting_registry("BE")
         records={f["metric"]:f for f in d["finance"] if f["club"]=="Union Saint-Gilloise"}
-        self.assertEqual(len(records),3)
+        self.assertEqual(len(records),5)
         self.assertEqual([x["amount_eur"] for x in records["reported_company_staff_costs"]["seasons"]],[15940461,22402457,23053895,23185420])
         self.assertEqual([x["season_start"] for x in records["reported_cost_of_sales_and_services"]["seasons"]],[2021,2023,2024])
+
+    def test_accounting_coverage_is_not_comparable_budget_coverage(self):
+        r=dossier_summary()
+        union=r["l_2L6d1F"]["clubs"]["t_3pK6v1"]
+        self.assertEqual(union["finance_sporting_periods"],5)
+        check=union["documentary_checklist"]
+        self.assertFalse(any(f["five_periods_documented"] for f in check["actual_finance_series"]))
+        self.assertFalse(check["independently_reviewed_financial_comparability"])
+        self.assertIsNone(union["strict_level"])
+        lugano=r["l_4d6Bwl"]["clubs"]["t_1akMDV"]
+        self.assertEqual(lugano["finance_sporting_periods"],0)
+        self.assertEqual(lugano["finance_fiscal_periods"],5)
+        self.assertEqual(lugano["documentary_checklist"]["budget_projection_seasons"],[2025])
+        self.assertTrue(all(f["period_basis"]=="reported_fiscal_year"
+                            for f in lugano["documentary_checklist"]["actual_finance_series"]))
+        projection=sporting_registry("CH")["financial_projections"][0]
+        self.assertEqual(projection["amount_chf"],30000000)
+        self.assertEqual(projection["kind"],"budget")
+
+    def test_season_goals_are_not_retroactively_inferred(self):
+        r=dossier_summary()
+        lugano=r["l_4d6Bwl"]["clubs"]["t_1akMDV"]["documentary_checklist"]
+        self.assertEqual(lugano["dated_historical_season_goals"],{
+            2023:["league_top_three"],2024:["league_top_three"],
+            2025:["league_europe_ticket","league_top_six_and_uefa_league_phase"]})
+        self.assertEqual(lugano["missing_explicit_season_goal_years"],[2021,2022])
+        self.assertEqual(lugano["current_season_goals"],["league_top_six_and_uefa_league_phase"])
+        brugge=r["l_2L6d1F"]["clubs"]["t_1mTmMO"]["documentary_checklist"]
+        self.assertEqual(brugge["dated_historical_season_goals"],{})
+        self.assertFalse(lugano["independently_reviewed_ambition_compatibility"])
+
+    def test_attributed_sources_and_budget_validation_fail_closed(self):
+        for mutation in [
+            lambda d:d["financial_projections"][0].update(source_url="https://example.com"),
+            lambda d:d["financial_projections"][0].update(currency="EUR"),
+            lambda d:d["financial_projections"][0].update(published_date="2027-01-01"),
+            lambda d:d["ambition"][-1].update(published_date="2027-01-01"),
+            lambda d:d["ambition"][-1].update(statement_type="relayed_media_statement"),
+            lambda d:d["ambition"][-1].update(goal_code="unspecified"),
+        ]:
+            d=sporting_registry("CH")
+            mutation(d)
+            with self.assertRaises((ValueError, KeyError)):summarize(d)

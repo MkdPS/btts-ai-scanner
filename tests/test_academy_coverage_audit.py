@@ -70,8 +70,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],293)
-        self.assertEqual(r["totals"]["ambition_notes"],22)
+        self.assertEqual(r["totals"]["finance_observations"],301)
+        self.assertEqual(r["totals"]["ambition_notes"],33)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -137,7 +137,7 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertTrue(all([s["season_start"] for s in f["seasons"]]==list(range(2021,2026)) for f in accounts.values()))
         self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_eur"],14188350)
         self.assertEqual(accounts["net_turnover"]["seasons"][-1]["amount_eur"],18055829)
-        self.assertEqual(build()["totals"]["financial_projection_observations"],5)
+        self.assertEqual(build()["totals"]["financial_projection_observations"],6)
         self.assertEqual({(v["season_start"],v["metric"]):v["amount_eur"] for v in r["financial_projections"] if v["club"]=="Heracles"},
                          {(2025,"turnover"):17500000,(2026,"turnover"):13700000,(2026,"reported_costs"):17100000})
         r["financial_projections"][0]["published_date"]="2027-01-01"

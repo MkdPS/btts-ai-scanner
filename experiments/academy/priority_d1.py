@@ -7,7 +7,7 @@ strict level. Do not copy candidate levels to fixture review registries.
 import json
 from collections import Counter
 from pathlib import Path
-from .country_sporting_documentary import load_registry, source_ok
+from .country_sporting_documentary import load_registry, source_ok, summarize
 from .d1_scope import DOCUMENTARY, SEASON
 
 PATH = Path(__file__).with_name("priority_d1_sporting_facts.json")
@@ -54,6 +54,42 @@ def load():
 def require(ok, msg):
     if not ok: raise ValueError(msg)
 
+def documentary_checklist(reg, name):
+    """Report separate evidence dimensions, never award a structural level.
+
+    A single new accounting result can cover a new year without extending
+    any comparable series. A fiscal-year observation is not a sporting-season
+    observation. A general or relayed ambition is not a dated season goal.
+    """
+    window=set(range(2021,2026))
+    finance=[f for f in reg["finance"] if f["club"]==name]
+    series=[]
+    for f in finance:
+        fiscal=f.get("period_basis") in ("calendar_year","reported_fiscal_year")
+        key="fiscal_year" if fiscal else "season_start"
+        years={v[key] for v in f["seasons"]}
+        series.append({"metric":f["metric"],"currency":f.get("currency","EUR"),
+                       "period_basis":f.get("period_basis","sporting_season"),
+                       "documented_years":sorted(years),
+                       "missing_years":sorted(window-years),
+                       "five_periods_documented":window<=years,
+                       "scope":f["scope"]})
+    ambitions=[a for a in reg["ambition"] if a.get("club")==name]
+    goals={}
+    for a in ambitions:
+        if a.get("statement_scope")=="season_goal" and a.get("statement_type") in (
+                "club_statement","direct_media_statement"):
+            goals.setdefault(a["season_start"],set()).add(a["goal_code"])
+    historical={y:sorted(codes) for y,codes in sorted(goals.items()) if y in window}
+    budgets=[v for v in reg.get("financial_projections",[]) if v["club"]==name and v["kind"]=="budget"]
+    return {"actual_finance_series":series,
+            "dated_historical_season_goals":historical,
+            "missing_explicit_season_goal_years":sorted(window-set(historical)),
+            "current_season_goals":sorted(goals.get(2026,[])),
+            "budget_projection_seasons":sorted({v["season_start"] for v in budgets}),
+            "independently_reviewed_financial_comparability":False,
+            "independently_reviewed_ambition_compatibility":False}
+
 def dossier_summary(d=None):
     if d is None: d=load()
     require(d["schema"]==SCHEMA and d["mode"]=="documentary_only"
@@ -64,6 +100,7 @@ def dossier_summary(d=None):
     out={}
     for l in d["leagues"]:
         lid=l["league_id"]; country=LEAGUES[lid]; reg=load_registry(country)
+        summarize(reg)
         require(l["country"]==country and len(l["clubs"])==len(DOCUMENTARY[lid]["roster"])
                 and {c["team_id"] for c in l["clubs"]}==set(DOCUMENTARY[lid]["roster"]),
                 "priority roster mismatch")
@@ -133,7 +170,8 @@ def dossier_summary(d=None):
                 "rank_rows":rank_rows,"official_rank_rows":official_rank_rows,"sporting_facts":fact_count,
                 "incompatible_top12_seasons":negative,"finance_sporting_periods":len(season_finance),
                 "finance_fiscal_periods":len(fiscal_finance),"ambition_notes":len(ambition),
-                "strict_level":None,"strict_status":"pending_independent_finance_and_ambition_review"}
+                "strict_level":None,"strict_status":"pending_independent_finance_and_ambition_review",
+                "documentary_checklist":documentary_checklist(reg,name)}
         out[lid]={"country":country,"clubs":clubs,"club_count":len(clubs),
                   "sporting_candidates":dict(Counter(c["sporting_candidate"] or "unresolved" for c in clubs.values())),
                   "documentary_non_top12":sum(c["incompatible_top12_seasons"]>=2 for c in clubs.values()),

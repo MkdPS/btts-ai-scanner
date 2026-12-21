@@ -1988,6 +1988,94 @@
           "source_url": "https://s3.rusg.brussels/rusg/2025-10/BNB%20conso%20RUSG.pdf#page=23"
         }
       ]
+    },
+    {
+      "club": "Union Saint-Gilloise",
+      "metric": "reported_profit_after_tax",
+      "currency": "EUR",
+      "scope": "Résultats positifs publiés par le club; 2024/25 périmètre consolidé incluant fondation et académie; 2025/26 communiqué arrondi, périmètre détaillé non confirmé. Pas une série de budget ni de dépenses.",
+      "seasons": [
+        {
+          "season_start": 2024,
+          "amount_eur": 4217796,
+          "precision_eur": 1,
+          "published_date": "2025-10-31",
+          "source_url": "https://rusg.brussels/fr/nouvelles/union-saint-gilloise-cloture-lexercice-avec-un-resultat-positif"
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 42000000,
+          "precision_eur": 1000000,
+          "published_date": "2026-10-27",
+          "source_url": "https://rusg.brussels/fr/nouvelles/lunion-realise-un-resultat-financier-historique"
+        }
+      ]
+    },
+    {
+      "club": "Union Saint-Gilloise",
+      "metric": "reported_profit_before_tax",
+      "currency": "EUR",
+      "scope": "Bénéfice exceptionnel arrondi annoncé par le club pour 2025/26; transferts et Ligue des champions. Pas un budget ni un chiffre d’affaires.",
+      "seasons": [
+        {
+          "season_start": 2025,
+          "amount_eur": 51000000,
+          "precision_eur": 1000000,
+          "published_date": "2026-10-27",
+          "source_url": "https://rusg.brussels/fr/nouvelles/lunion-realise-un-resultat-financier-historique"
+        }
+      ]
+    },
+    {
+      "club": "Anderlecht",
+      "metric": "reported_operating_revenue_including_transfers",
+      "currency": "EUR",
+      "scope": "Produits d'exploitation communiqués par le club, transferts compris. 2023/24 exact; 2024/25 et 2025/26 arrondis au million. Pas le chiffre d'affaires net code 70 ni un budget.",
+      "seasons": [
+        {
+          "season_start": 2023,
+          "amount_eur": 105745990,
+          "precision_eur": 1,
+          "published_date": "2024-11-29",
+          "source_url": "https://press.rsca.be/rsc-anderlecht-legt-positieve-jaarrekening-voor-na-seizoen-23-24"
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 111000000,
+          "precision_eur": 1000000,
+          "published_date": "2025-12-02",
+          "source_url": "https://www.rsca.be/nl/result2425"
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 115000000,
+          "precision_eur": 1000000,
+          "published_date": "2026-12-02",
+          "source_url": "https://press.rsca.be/rsc-anderlecht-keurt-jaarrekening-2025-2026-goed-verlies-van-137-miljoen-euro"
+        }
+      ]
+    },
+    {
+      "club": "Anderlecht",
+      "metric": "reported_profit_after_tax",
+      "currency": "EUR",
+      "scope": "Résultats positifs publiés par le club, 2024/25 montant approximatif; pertes non représentées dans cette série non négative. Pas un budget.",
+      "seasons": [
+        {
+          "season_start": 2023,
+          "amount_eur": 1588290,
+          "precision_eur": 1,
+          "published_date": "2024-11-29",
+          "source_url": "https://press.rsca.be/rsc-anderlecht-legt-positieve-jaarrekening-voor-na-seizoen-23-24"
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 100000,
+          "precision_eur": 100000,
+          "published_date": "2025-12-02",
+          "source_url": "https://www.rsca.be/nl/result2425"
+        }
+      ]
     }
   ],
   "finance_source_notes": [
@@ -2012,6 +2100,21 @@
         "https://s3.rusg.brussels/rusg/2024-10/RUSG%20consolide%20BNB%20sche%CC%81ma%20complet%2030.06.2024.pdf#page=23"
       ],
       "note": "2022/23 cost of sales and services code 60/66A: 38,141,075 EUR in 2023 accounts vs 37,947,340 EUR in 2024 comparative; omitted until reconciled. Staff and turnover comparatives agree. 2025/26 accounts not verified."
+    },
+    {
+      "source_url": "https://rusg.brussels/fr/nouvelles/lunion-realise-un-resultat-financier-historique",
+      "published_date": "2026-10-27",
+      "note": "Union: résultat opérationnel toujours négatif hors transferts et compétitions européennes; détails du périmètre et postes salariaux 2025/26 absents du communiqué, ne pas prolonger les séries exactes BNB."
+    },
+    {
+      "source_url": "https://press.rsca.be/rsc-anderlecht-legt-positieve-jaarrekening-voor-na-seizoen-23-24",
+      "published_date": "2024-11-29",
+      "note": "Anderlecht: produits d'exploitation 2022/23 dépassant 100 M EUR sans montant exact; 2021/22 bénéfice associé à un abandon de créance, ne pas inférer un budget."
+    },
+    {
+      "source_url": "https://press.rsca.be/rsc-anderlecht-keurt-jaarrekening-2025-2026-goed-verlies-van-137-miljoen-euro",
+      "published_date": "2026-12-02",
+      "note": "Anderlecht: perte nette annoncée de 13,7 M EUR pour 2025/26; pas d'encodage comme bénéfice positif ni de montant salarial déduit."
     }
   ],
   "promotion_rules": [],
@@ -2022,6 +2125,61 @@
       "published_date": "2026-11-18",
       "source_url": "https://www.krcgenk.be/nl/nieuws/6507/eerste-interview-met-timmy-simons",
       "note": "Premier entretien de Timmy Simons : ambition de décrocher un ticket européen. Déclaration de saison, non un résultat ni une catégorie TOP."
+    },
+    {
+      "club": "Anderlecht",
+      "season_start": 2022,
+      "published_date": "2022-05-31",
+      "source_url": "https://press.rsca.be/felice-mazzu-est-le-nouveau-coach-du-rsc-anderlecht",
+      "statement_type": "club_statement",
+      "speaker": "Wouter Vandenhaute, président",
+      "statement_scope": "long_term",
+      "goal_code": "title",
+      "note": "Ambition de redevenir le premier club belge et remporter des trophées, sans objectif de classement chiffré pour 2022/23."
+    },
+    {
+      "club": "Anderlecht",
+      "season_start": 2023,
+      "published_date": "2024-02-16",
+      "source_url": "https://www.walfoot.be/news/2024-02-16/brian-riemer-revoit-ses-objectifs-a-la-hausse-avec-anderlecht",
+      "statement_type": "direct_media_statement",
+      "speaker": "Brian Riemer, entraîneur",
+      "statement_scope": "season_goal",
+      "goal_code": "league_europe_ticket",
+      "note": "En conférence de presse, ambition explicite d'obtenir une place européenne en fin de saison; aucune compétition spécifique annoncée."
+    },
+    {
+      "club": "Anderlecht",
+      "season_start": 2024,
+      "published_date": "2024-11-29",
+      "source_url": "https://press.rsca.be/rsc-anderlecht-legt-positieve-jaarrekening-voor-na-seizoen-23-24",
+      "statement_type": "club_statement",
+      "speaker": "Wouter Vandenhaute, président",
+      "statement_scope": "long_term",
+      "goal_code": "unspecified",
+      "note": "Déclaration sur le retour progressif vers le sommet grâce à une base financière saine; aucun objectif de classement de 2024/25."
+    },
+    {
+      "club": "Club Brugge",
+      "season_start": 2025,
+      "published_date": "2025-07-10",
+      "source_url": "https://www.voetbalkrant.com/nieuws/2025-07-10/club-brugge-wil-naar-de-champions-league-absolute-prioriteit",
+      "statement_type": "relayed_media_statement",
+      "speaker": "Bob Madou, CEO",
+      "statement_scope": "recurring_policy",
+      "goal_code": "title",
+      "note": "Entretien du Nieuwsblad relayé: ambition de titre chaque année et priorité immédiate de qualification en Ligue des champions. Pas cinq déclarations indépendantes."
+    },
+    {
+      "club": "Union Saint-Gilloise",
+      "season_start": 2022,
+      "published_date": "2022-06-09",
+      "source_url": "https://www.walfoot.be/news/2022-06-09/karel-geraerts-et-sa-direction-evoquent-les-objectifs-de-lunion-saint-gilloise/amp",
+      "statement_type": "direct_media_statement",
+      "speaker": "Karel Geraerts, entraîneur; Chris O'Loughlin, directeur sportif",
+      "statement_scope": "general",
+      "goal_code": "unspecified",
+      "note": "Conférence de présentation: volonté de relever le nouveau défi européen et de gagner le plus de matches possible; aucun objectif explicite de titre ou de place en championnat."
     }
   ],
   "withdrawals": [

@@ -16,7 +16,7 @@ PRIMARY = {"www.psv.nl", "www.feyenoord.com", "dam.feyenoord.nl", "cdn.sanity.io
            "img.legaseriea.it", "images.legaseriea.it", "d5rzfs5ck83rq.cloudfront.net",
            "www.lfp.fr", "www.sta.lfp.fr", "ligue1.com",
            "www.ligaportugal.pt", "www.krcgenk.be", "www.as-eupen.be",
-           "www.proleague.be", "s3.rusg.brussels", "rusg.brussels", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
+           "www.proleague.be", "s3.rusg.brussels", "rusg.brussels", "press.rsca.be", "www.rsca.be", "www.gcz.ch", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
            "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
            "sfl.ch", "report.sfl.ch", "fclugano.com", "origins-sportlab-payload-s3.origins-digital.com", "www.tas-cas.org", "spfl.co.uk",
@@ -28,6 +28,13 @@ PRIMARY = {"www.psv.nl", "www.feyenoord.com", "dam.feyenoord.nl", "cdn.sanity.io
            "find-and-update.company-information.service.gov.uk"}
 SECONDARY = {"www.lequipe.fr", "www.transfermarkt.com", "www.sportsmole.co.uk", "www.rsssf.org", "rsssf.org",
              "www.topscorersfootball.com", "futebol365.pt"}
+# These media domains may support attributed statements, not primary accounts
+# or official tables. Relayed interviews never establish seasonal goals by themselves.
+ATTRIBUTED = {"BE": {"www.walfoot.be", "www.voetbalkrant.com"},
+              "CH": {"www.rsi.ch", "cleaver.cueu.rsi.ch"}}
+STATEMENT_SCOPES = {"season_goal", "recurring_policy", "long_term", "general", "retrospective"}
+GOAL_CODES = {"title", "league_europe_ticket", "league_top_three",
+              "league_top_six_and_uefa_league_phase", "maintenance", "unspecified"}
 FIELDS = ("played", "wins", "draws", "losses", "goals_for", "goals_against", "points")
 
 
@@ -342,7 +349,29 @@ def summarize(registry):
         row_ok(r, 38, r["source_url"])
         lower.add((y, club))
         clubs[club] += 1
-    for item in registry["source_notes"] + registry["finance_source_notes"] + registry["promotion_rules"] + registry["ambition"]:
+    statements = set()
+    for item in registry["ambition"]:
+        if "statement_type" not in item:
+            continue
+        key = (item["club"], item["season_start"], item["source_url"])
+        y = item["season_start"]
+        kind = item["statement_type"]
+        require(c in ATTRIBUTED and item["club"] in clubs and key not in statements
+                and type(y) is int and y in years | {day.year}
+                and kind in ("club_statement", "direct_media_statement", "relayed_media_statement")
+                and item["statement_scope"] in STATEMENT_SCOPES
+                and item["goal_code"] in GOAL_CODES
+                and item["speaker"] and item["note"]
+                and date(y,1,1) <= date.fromisoformat(item["published_date"])
+                <= min(day,date(y+1,6,30))
+                and source_ok(item["source_url"], PRIMARY if kind=="club_statement" else ATTRIBUTED[c])
+                and (kind!="relayed_media_statement" or item["statement_scope"]!="season_goal"),
+                "invalid attributed ambition statement")
+        require(item["statement_scope"]!="season_goal" or item["goal_code"]!="unspecified",
+                "unspecified seasonal goal")
+        statements.add(key)
+    for item in registry["source_notes"] + registry["finance_source_notes"] + registry["promotion_rules"] + [
+            a for a in registry["ambition"] if "statement_type" not in a]:
         urls = item.get("source_urls") or [item.get("source_url")]
         require(item["note"] and all(url and source_ok(url, PRIMARY | SECONDARY) for url in urls),
                 "documentary note needs source")
@@ -388,15 +417,23 @@ def summarize(registry):
         y = v["season_start"]
         currency = v.get("currency","EUR")
         amount_key, precision_key = "amount_"+currency.lower(), "precision_"+currency.lower()
-        require(currency=="EUR" or (c=="DK" and currency=="DKK"), "projection currency")
+        attributed_budget = (c=="CH" and v["club"]=="FC Lugano"
+                             and v["kind"]=="budget"
+                             and v["metric"]=="reported_club_budget_excluding_uefa_premiums")
+        require(currency=="EUR" or (c=="DK" and currency=="DKK")
+                or (attributed_budget and currency=="CHF"), "projection currency")
+        if attributed_budget:
+            require(currency=="CHF" and v.get("statement_type")=="direct_media_statement"
+                    and v.get("speaker") and source_ok(v["source_url"], ATTRIBUTED["CH"]),
+                    "unverified attributed CHF budget")
         require(not ({"amount_eur","amount_dkk","amount_gbp","amount_chf"}-{amount_key}).intersection(v), "mixed projection currency")
         require(key not in projections and v["club"] in clubs and type(y) is int
                 and y in years | {day.year}
                 and v["kind"] in ("budget", "forecast")
-                and v["metric"] in ("turnover", "reported_costs", "profit_before_tax")
+                and (v["metric"] in ("turnover", "reported_costs", "profit_before_tax") or attributed_budget)
                 and type(v[amount_key]) is int and v[amount_key] >= 0
                 and type(v[precision_key]) is int and v[precision_key] > 0
-                and v["scope"] and source_ok(v["source_url"], PRIMARY)
+                and v["scope"] and (attributed_budget or source_ok(v["source_url"], PRIMARY))
                 and date(y, 1, 1) <= date.fromisoformat(v["published_date"])
                 <= min(day, date(y+1, 6, 30)), "invalid financial projection")
         projections.add(key)
