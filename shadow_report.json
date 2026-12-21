@@ -1,13 +1,12 @@
 {
   "protocol": "calibration-shadow-v1",
-  "updated_at": "2026-12-21T17:00:15.171807+00:00",
+  "updated_at": "2026-12-21T17:13:00.073903+00:00",
   "threshold": 75,
   "training_cutoff": "2026-10-31",
   "historical_report_commit": "fd70466623e3e83c4a7dd829ae3cc23687598254",
   "capture": {
     "new": 0,
     "excluded": {
-      "not_verified_prematch_or_too_late": 3,
       "already_frozen": 119,
       "already_settled_or_kickoff_conflict": 1
     }
@@ -15,16 +14,16 @@
   "markets": {
     "BTTS": {
       "captured": 196,
-      "decided": 71,
-      "unresolved": 125,
+      "decided": 72,
+      "unresolved": 124,
       "resolution": {
-        "settled": 71,
-        "awaiting_verified_result": 6,
+        "settled": 72,
+        "awaiting_verified_result": 5,
         "awaiting_result": 119
       },
       "models": {
         "current": {
-          "evaluated": 71,
+          "evaluated": 72,
           "selected": 4,
           "won": 3,
           "lost": 1,
@@ -33,18 +32,18 @@
             30.06,
             95.44
           ],
-          "market_frequency": 56.34,
-          "brier": 0.279967,
-          "log_loss": 0.924859,
+          "market_frequency": 56.94,
+          "brier": 0.280021,
+          "log_loss": 0.922583,
           "calibration_bins": [
             {
               "range": [
                 0,
                 50
               ],
-              "n": 45,
-              "mean_prediction": 33.16,
-              "observed": 51.11
+              "n": 46,
+              "mean_prediction": 33.46,
+              "observed": 52.17
             },
             {
               "range": [
@@ -96,15 +95,15 @@
           "selected_unresolved": 6
         },
         "calibrated_current": {
-          "evaluated": 71,
+          "evaluated": 72,
           "selected": 0,
           "won": 0,
           "lost": 0,
           "hit_rate": null,
           "wilson_95": null,
-          "market_frequency": 56.34,
-          "brier": 0.244924,
-          "log_loss": 0.682988,
+          "market_frequency": 56.94,
+          "brier": 0.243848,
+          "log_loss": 0.680812,
           "calibration_bins": [
             {
               "range": [
@@ -120,9 +119,9 @@
                 50,
                 60
               ],
-              "n": 43,
-              "mean_prediction": 56.2,
-              "observed": 51.16
+              "n": 44,
+              "mean_prediction": 56.27,
+              "observed": 52.27
             },
             {
               "range": [
