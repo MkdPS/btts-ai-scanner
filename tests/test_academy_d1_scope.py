@@ -142,3 +142,20 @@ class D1ScopeTest(unittest.TestCase):
             self.assertNotIn('level',out)
         for tid in (H,A):
             self.assertIsNone(negative_top_evidence(dict(league_id=L,season='2026/2027',away_team_id=tid),r,'2026-12-21'))
+
+
+    def test_belgian_and_swiss_aggregate_and_event_witness(self):
+        for league,matches,goals in [('l_2L6d1F',135,434),('l_4d6Bwl',107,390)]:
+            info=DOCUMENTARY[league]
+            self.assertTrue(info['aggregate_goals_checked'])
+            self.assertEqual(set(info['roster']),set(info['aggregate_comparison']))
+            vals=info['aggregate_comparison'].values()
+            self.assertEqual(sum(m for m,*_ in vals),matches*2)
+            self.assertEqual(sum(gf for _,gf,*_ in vals),goals)
+            self.assertEqual(sum(ga for _,_,ga,*_ in vals),goals)
+            self.assertTrue(all(abs(p-gf/m)<=.0005000001 and abs(q-ga/m)<=.0005000001 for m,gf,ga,p,q in vals))
+            self.assertFalse(info['event_review']['independent_fixture_event_audit'])
+        event=DOCUMENTARY['l_4d6Bwl']['event_review']
+        self.assertEqual(event['provider_invalid'],1)
+        self.assertEqual(event['official_witness']['score'],'2-1')
+        self.assertEqual(event['official_witness']['half_time'],'0-0')

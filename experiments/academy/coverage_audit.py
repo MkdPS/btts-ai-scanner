@@ -129,6 +129,9 @@ def build():
                                      reserve_teams=len(ALL_DOCUMENTARY[ids[0]].get("reserve_ids", [])),
                                      aggregate_validation_status=(ALL_DOCUMENTARY[ids[0]].get("aggregate_validation_status", "aggregate_matched" if ALL_DOCUMENTARY[ids[0]].get("aggregate_goals_checked") else "not_checked")),
                                      aggregate_discrepancies=ALL_DOCUMENTARY[ids[0]].get("aggregate_discrepancies", []),
+                                     aggregate_source=ALL_DOCUMENTARY[ids[0]].get("aggregate_source"),
+                                     aggregate_crosscheck_source=ALL_DOCUMENTARY[ids[0]].get("aggregate_crosscheck_source"),
+                                     aggregate_review_note=ALL_DOCUMENTARY[ids[0]].get("aggregate_review_note"),
                                      event_review=ALL_DOCUMENTARY[ids[0]].get("event_review"))
                                      if ids and ids[0] in ALL_DOCUMENTARY else unmapped_roster_review(code, division)),
                                 documentary_strict_classifications=0,

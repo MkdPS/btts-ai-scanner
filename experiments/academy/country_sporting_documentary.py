@@ -19,7 +19,7 @@ PRIMARY = {"www.psv.nl", "www.feyenoord.com", "dam.feyenoord.nl", "cdn.sanity.io
            "www.proleague.be", "www.knvb.nl", "www.ajax.nl", "www.heracles.nl",
            "media.slbenfica.pt", "www.slbenfica.pt", "www.lierse.com", "www.clubbrugge.be",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
-           "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
+           "sfl.ch", "report.sfl.ch", "fclugano.com", "origins-sportlab-payload-s3.origins-digital.com", "www.tas-cas.org", "spfl.co.uk",
            "clublogin.spfl.co.uk", "cdn.celticfc.com",
            "www.dbu.dk", "dbu.dk", "cms.divisionsforeningen.dk", "www.tff.org", "www.sl2.gr",
            "www.fcm.dk", "parken.dk", "aabsport.dk", "www.gskallithea.gr",
@@ -39,6 +39,7 @@ def require(ok, message):
 def source_ok(url, hosts):
     u = urlparse(url)
     return (u.scheme == "https" and u.hostname in hosts and not u.username and not u.password
+            and (u.hostname != "origins-sportlab-payload-s3.origins-digital.com" or u.path.startswith("/sfl/images/"))
             and (u.hostname != "cdn.sanity.io" or u.path.startswith("/files/2hlolhb1/production/"))
             and (u.hostname != "cdn.shopify.com" or u.path.startswith("/s/files/1/0705/7352/3240/files/"))
             and (u.hostname != "find-and-update.company-information.service.gov.uk"
@@ -232,7 +233,7 @@ def summarize(registry):
     # Require exact top/bottom-six membership and balanced ten-match deltas.
     postseason = registry.get("post_split_tables", [])
     known_groups = {(y,1,g) for y in years for g in ("championship","survival")} | {(2025,2,"promotion")}
-    require(not postseason or c=="DK", "unexpected split supplement")
+    require(not postseason or c in ("DK","CH","BE"), "unexpected split supplement")
     if c=="DK":
         require(len(postseason)==len(known_groups) and {(t["season_start"],t["division"],t["group"]) for t in postseason}==known_groups,
                 "incomplete Danish final groups")
@@ -248,6 +249,40 @@ def summarize(registry):
                 require(all(r[k]>=prev[r["club"]][k] for k in FIELDS), "negative split increments")
             delta={k:sum(r[k]-prev[r["club"]][k] for r in rows) for k in FIELDS}
             require(delta["played"]==60 and delta["wins"]==delta["losses"]
+                    and delta["goals_for"]==delta["goals_against"] and delta["draws"]%2==0
+                    and all(a["points"]>=b["points"] for a,b in zip(rows,rows[1:])), "unbalanced split group")
+    if c in ("CH","BE"):
+        groups = ("championship","survival") if c=="CH" else ("championship","europe","survival")
+        expected_groups = {(y,1,g) for y in years if y>=2023 for g in groups}
+        require(len(postseason)==len(expected_groups) and
+                {(t["season_start"],t["division"],t["group"]) for t in postseason}==expected_groups,
+                "incomplete Swiss/Belgian final groups")
+        for t in postseason:
+            y,g=t["season_start"],t["group"]
+            host="report.sfl.ch" if c=="CH" else "www.proleague.be"
+            half=c=="BE" and g!="survival"
+            require(t["source_type"]=="official_final_group_table" and source_ok(t["source_url"],{host})
+                    and t["rank_basis"]=="within_group"
+                    and t["points_carry"]==("half_rounded_up" if half else "full"), "split source or points carry")
+            regular=next(s["rows"] for s in registry["seasons"] if (s["season_start"],s["division"])==(y,1))
+            pool=regular[:6] if g=="championship" else regular[6:12] if g=="europe" else regular[6 if c=="CH" else 12:]
+            prev={r["club"]:r for r in pool}
+            rows=t["rows"]
+            expected=38 if c=="CH" else 40 if half else 36
+            require([r["rank"] for r in rows]==list(range(1,len(pool)+1))
+                    and {r["club"] for r in rows}==set(prev), "invalid split pool membership")
+            for r in rows:
+                # Official Belgian playoffs carry half the regular-stage points;
+                # cumulative wins and draws are not the published playoff points.
+                p=prev[r["club"]]
+                row_ok(dict(r,points=3*r["wins"]+r["draws"]),expected,t["source_url"])
+                require(all(r[k]>=p[k] for k in FIELDS if k!="points"), "negative split increments")
+                carry=(p["points"]+1)//2 if half else p["points"]
+                require(type(r["points"]) is int and r["points"]==carry+3*(r["wins"]-p["wins"])+r["draws"]-p["draws"],
+                        "incorrect split points carry")
+            delta={k:sum(r[k]-prev[r["club"]][k] for r in rows) for k in FIELDS}
+            require(delta["played"]==len(pool)*(expected-pool[0]["played"])
+                    and delta["wins"]==delta["losses"]
                     and delta["goals_for"]==delta["goals_against"] and delta["draws"]%2==0
                     and all(a["points"]>=b["points"] for a,b in zip(rows,rows[1:])), "unbalanced split group")
     withdrawals = registry.get("withdrawals", [])
@@ -316,21 +351,29 @@ def summarize(registry):
         require(f["club"] in clubs and f["metric"] and f["scope"], "invalid finance series")
         currency = f.get("currency", "EUR")
         require(currency == "EUR" or (c == "SC" and currency == "GBP")
-                or (c == "DK" and currency == "DKK"), "invalid finance currency")
+                or (c == "DK" and currency == "DKK") or (c == "CH" and currency == "CHF"), "invalid finance currency")
         calendar = f.get("period_basis") == "calendar_year"
         sporting_fiscal = f.get("period_basis") == "sporting_fiscal_year"
-        require(f.get("period_basis") in (None, "calendar_year", "sporting_fiscal_year")
+        swiss_fiscal = f.get("period_basis") == "reported_fiscal_year"
+        require(f.get("period_basis") in (None, "calendar_year", "sporting_fiscal_year", "reported_fiscal_year")
+                and (currency == "CHF") == swiss_fiscal
+                and (not swiss_fiscal or f.get("closing_date_status")=="30_june_or_31_december_not_club_specific")
                 and (currency == "DKK") == (calendar or sporting_fiscal)
                 and (not sporting_fiscal or (c=="DK" and f["club"]=="FC Midtjylland")), "finance period basis")
-        year_key = "fiscal_year" if calendar else "season_start"
+        year_key = "fiscal_year" if calendar or swiss_fiscal else "season_start"
         require(len(f["seasons"]) == len({s[year_key] for s in f["seasons"]}), "duplicate finance year")
         amount_key = "amount_" + currency.lower()
-        other_amounts = {"amount_eur", "amount_gbp", "amount_dkk"} - {amount_key}
+        other_amounts = {"amount_eur", "amount_gbp", "amount_dkk", "amount_chf"} - {amount_key}
         for v in f["seasons"]:
             require(v[year_key] in years and type(v.get(amount_key)) is int
                     and v[amount_key] >= 0 and not other_amounts.intersection(v)
-                    and (not calendar or "season_start" not in v)
+                    and (not (calendar or swiss_fiscal) or "season_start" not in v)
                     and source_ok(v["source_url"], PRIMARY), "invalid financial record")
+            if swiss_fiscal:
+                require(v.get("precision_chf")==1000 and v[amount_key]%1000==0
+                        and v.get("report_year")==v[year_key]+1
+                        and urlparse(v["source_url"]).hostname=="origins-sportlab-payload-s3.origins-digital.com",
+                        "incorrect Swiss licensing financial record")
             if sporting_fiscal:
                 require(v.get("period_months")== (13 if v[year_key]==2023 else 12), "incorrect FCM fiscal duration")
             if "published_date" in v:
@@ -345,7 +388,7 @@ def summarize(registry):
         currency = v.get("currency","EUR")
         amount_key, precision_key = "amount_"+currency.lower(), "precision_"+currency.lower()
         require(currency=="EUR" or (c=="DK" and currency=="DKK"), "projection currency")
-        require(not ({"amount_eur","amount_dkk","amount_gbp"}-{amount_key}).intersection(v), "mixed projection currency")
+        require(not ({"amount_eur","amount_dkk","amount_gbp","amount_chf"}-{amount_key}).intersection(v), "mixed projection currency")
         require(key not in projections and v["club"] in clubs and type(y) is int
                 and y in years | {day.year}
                 and v["kind"] in ("budget", "forecast")

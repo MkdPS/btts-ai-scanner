@@ -9,9 +9,9 @@ class CoverageAuditTests(unittest.TestCase):
         t=r["totals"]
         self.assertEqual((t["countries"],t["leagues"],t["table_count"],t["club_seasons"]),(28,41,210,3468))
         self.assertEqual(t["divisions"],{"1":28,"2":13})
-        self.assertEqual(t["official_full_tables"],64)
+        self.assertEqual(t["official_full_tables"],67)
         self.assertEqual(t["secondary_rank_points_corroborated"],16)
-        self.assertEqual(t["secondary_without_full_official_rank_points"],130)
+        self.assertEqual(t["secondary_without_full_official_rank_points"],127)
         self.assertTrue(all(l["seasons"]==5 for l in r["leagues"]))
         self.assertTrue(all(not l["production_activated_by_documentary_register"] for l in r["leagues"]))
 
@@ -45,10 +45,14 @@ class CoverageAuditTests(unittest.TestCase):
             league=leagues[country,1]
             roster=league["current_roster_review"]
             self.assertEqual(roster["teams"],teams)
-            self.assertEqual(roster["aggregate_validation_status"],"not_independently_reconciled")
-            self.assertEqual(roster["event_review"],dict(provider_expected=expected,
-                             provider_verified=verified,provider_invalid=invalid,
-                             independent_fixture_event_audit=False))
+            self.assertEqual(roster["aggregate_validation_status"],"aggregate_matched")
+            event=roster["event_review"]
+            self.assertEqual((event["provider_expected"],event["provider_verified"],event["provider_invalid"],
+                              event["independent_fixture_event_audit"]),(expected,verified,invalid,False))
+            self.assertTrue(roster["aggregate_source"])
+            if country=="CH":
+                self.assertEqual(event["official_witness"]["status"],"documentary_only_provider_cache_not_repaired")
+                self.assertEqual([x["minute"] for x in event["official_witness"]["goals"]],[52,56,60])
             self.assertEqual(league["strict_integration_status"],"not_certified_in_register")
             self.assertFalse(league["production_activated_by_documentary_register"])
 
@@ -66,8 +70,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],125)
-        self.assertEqual(r["totals"]["ambition_notes"],19)
+        self.assertEqual(r["totals"]["finance_observations"],282)
+        self.assertEqual(r["totals"]["ambition_notes"],21)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -143,7 +147,7 @@ class CoverageAuditTests(unittest.TestCase):
         r=load_registry("DK");out=summarize(r)
         self.assertEqual((out["official_post_split_tables"],out["post_split_rows"]),(11,66))
         totals=build()["totals"]
-        self.assertEqual((totals["official_post_split_tables"],totals["post_split_rows"]),(11,66))
+        self.assertEqual((totals["official_post_split_tables"],totals["post_split_rows"]),(26,150))
         groups={(t["season_start"],t["division"],t["group"]):t for t in r["post_split_tables"]}
         self.assertEqual(groups[(2025,2,"promotion")]["rows"][1]["club"],"AC Horsens")
         self.assertEqual(groups[(2022,1,"survival")]["rows"][0]["club"],"FC Midtjylland")
@@ -162,3 +166,29 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertEqual(d["financial_projections"][0]["metric"],"profit_before_tax")
         f["gross_profit"]["seasons"][2]["period_months"]=12
         with self.assertRaises(ValueError):summarize(d)
+
+
+    def test_belgian_swiss_group_stages_no_double_count(self):
+        for country,tables,rows in [("BE",9,48),("CH",6,36)]:
+            d=load_registry(country); r=summarize(d)
+            self.assertEqual((r["official_post_split_tables"],r["post_split_rows"]),(tables,rows))
+            self.assertEqual(r["strict_classifications"],0)
+            d["post_split_tables"][0]["rows"][0]["points"]+=1
+            with self.assertRaises(ValueError): summarize(d)
+            d=load_registry(country)
+            a,b=d["post_split_tables"][:2]
+            a["rows"][0]["club"],b["rows"][0]["club"]=b["rows"][0]["club"],a["rows"][0]["club"]
+            with self.assertRaises(ValueError): summarize(d)
+
+    def test_swiss_actual_accounts_and_belgian_unreconciled_turnover(self):
+        d=load_registry("CH")
+        self.assertEqual(sum(len(x["seasons"]) for x in d["finance"]),150)
+        self.assertTrue(all(x["currency"]=="CHF" and x["period_basis"]=="reported_fiscal_year" for x in d["finance"]))
+        self.assertEqual(len({x["club"] for x in d["finance"]}),12)
+        self.assertNotIn("FC Vaduz",{x["club"] for x in d["finance"]})
+        d["finance"][0]["seasons"][0]["amount_eur"]=0
+        with self.assertRaises(ValueError): summarize(d)
+        d=load_registry("BE")
+        rev=next(x for x in d["finance"] if x["metric"]=="reported_turnover_including_transfers")
+        self.assertEqual([x["season_start"] for x in rev["seasons"]],[2021,2022,2023,2025])
+        self.assertEqual(rev["seasons"][-1]["amount_eur"],117000000)

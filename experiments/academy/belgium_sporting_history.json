@@ -663,8 +663,8 @@
       "season_start": 2023,
       "division": 1,
       "stage": "regular_stage",
-      "source_url": "https://www.rsssf.org/tablesb/belg2024.html",
-      "source_type": "secondary_final_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2023-2024-jupiler-pro-league-30-kvc-westerlo-vs-genk",
+      "source_type": "official_final_table",
       "rows": [
         {
           "rank": 1,
@@ -1804,9 +1804,91 @@
     {
       "source_url": "https://www.rsssf.org/tablesb/belg2023.html",
       "note": "D1 : phase régulière seulement, pas les playoffs. D2 2022/23 : 22 journées avant groupes de montée/maintien ; RWDM vainqueur après phase supplémentaire. Ne pas déduire titre, qualification ou promotion du rang de saison régulière."
+    },
+    {
+      "source_url": "https://www.rsssf.org/tablesb/belg2024.html",
+      "note": "Archived secondary cross-check for D1 2023/2024; exact full table now sourced from official publication."
+    },
+    {
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2023-2024-jupiler-pro-league-30-kvc-westerlo-vs-genk",
+      "note": "Archive re-labels RWDM as Daring Brussels; historical 2023/24 club name retained."
     }
   ],
-  "finance": [],
+  "finance": [
+    {
+      "club": "KRC Genk",
+      "metric": "reported_turnover_including_transfers",
+      "currency": "EUR",
+      "scope": "Actual turnover including transfers, club-published. 2025/26 includes both legal entities during transition; 2024/25 omitted because contemporary and retrospective publications report different turnover. No budget or constant consolidation perimeter inferred.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 60800000,
+          "precision_eur": 100000,
+          "report_year": 2022,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/4895/jaarrekening-21-22-stabilisering-post-covid-schuldenvrij"
+        },
+        {
+          "season_start": 2022,
+          "amount_eur": 88400000,
+          "precision_eur": 100000,
+          "report_year": 2023,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/5362/jaarrekening-2022-2023-kleurt-opnieuw-groen"
+        },
+        {
+          "season_start": 2023,
+          "amount_eur": 92700000,
+          "precision_eur": 100000,
+          "report_year": 2024,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/5735/krc-genk-realiseert-1-6-miljoen-euro-winst-en-vindt-compromis-met-fiscus"
+        },
+        {
+          "season_start": 2025,
+          "amount_eur": 117000000,
+          "precision_eur": 1000000,
+          "report_year": 2026,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/6511/krc-genk-boekt-recordomzet-van-117-miljoen-euro-en-kijkt-met-vertrouwen-naar-de-toekomst"
+        }
+      ]
+    },
+    {
+      "club": "KRC Genk",
+      "metric": "reported_operating_costs",
+      "currency": "EUR",
+      "scope": "Actual reported operating costs, rounded; not budget.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 73700000,
+          "precision_eur": 100000,
+          "report_year": 2022,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/4895/jaarrekening-21-22-stabilisering-post-covid-schuldenvrij"
+        },
+        {
+          "season_start": 2024,
+          "amount_eur": 92100000,
+          "precision_eur": 100000,
+          "report_year": 2025,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/6134/krc-genk-rondt-kaap-van-100-miljoen-omzet-en-realiseert-3-7-miljoen-euro-winst"
+        }
+      ]
+    },
+    {
+      "club": "KRC Genk",
+      "metric": "reported_company_staff_costs",
+      "currency": "EUR",
+      "scope": "Actual reported company personnel expenses; not playing staff wages alone.",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_eur": 44600000,
+          "precision_eur": 100000,
+          "report_year": 2022,
+          "source_url": "https://www.krcgenk.be/nl/nieuws/4895/jaarrekening-21-22-stabilisering-post-covid-schuldenvrij"
+        }
+      ]
+    }
+  ],
   "finance_source_notes": [
     {
       "source_url": "https://www.proleague.be/fr/informations/comptes-annuels-des-clubs-evolution-positive-mais-la-situation-reste-precaire",
@@ -1815,10 +1897,25 @@
     {
       "source_url": "https://www.clubbrugge.be/nl/organisatie-onze-werking",
       "note": "Page officielle des documents de club, série de cinq saisons non extraite."
+    },
+    {
+      "source_urls": [
+        "https://www.krcgenk.be/nl/nieuws/6134/krc-genk-rondt-kaap-van-100-miljoen-omzet-en-realiseert-3-7-miljoen-euro-winst",
+        "https://www.krcgenk.be/nl/nieuws/6511/krc-genk-boekt-recordomzet-van-117-miljoen-euro-en-kijkt-met-vertrouwen-naar-de-toekomst"
+      ],
+      "note": "KRC Genk: chiffre d’affaires 2024/25 publié à 102,9 M€ puis comparatif rétrospectif à 108 M€ ; différence de périmètre non réconciliée, valeur exclue. 2025/26 combine deux entités juridiques."
     }
   ],
   "promotion_rules": [],
-  "ambition": [],
+  "ambition": [
+    {
+      "club": "KRC Genk",
+      "season_start": 2026,
+      "published_date": "2026-11-18",
+      "source_url": "https://www.krcgenk.be/nl/nieuws/6507/eerste-interview-met-timmy-simons",
+      "note": "Premier entretien de Timmy Simons : ambition de décrocher un ticket européen. Déclaration de saison, non un résultat ni une catégorie TOP."
+    }
+  ],
   "withdrawals": [
     {
       "season_start": 2024,
@@ -1827,6 +1924,635 @@
       "published_date": "2024-12-11",
       "source_url": "https://www.as-eupen.be/fr/le-kmsk-deinze-en-faillite-le-match-a-domicile-de-samedi-de-la-kas-eupen-est-annule/",
       "note": "Faillite ; rencontres annulées dans le classement, aucun rang final attribué au club dans ce registre."
+    }
+  ],
+  "post_split_tables": [
+    {
+      "season_start": 2023,
+      "division": 1,
+      "group": "championship",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2023-2024-jupiler-pro-league-40-r-antwerp-fc-vs-rsc-anderlecht",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Club Brugge",
+          "played": 40,
+          "wins": 21,
+          "draws": 12,
+          "losses": 7,
+          "goals_for": 83,
+          "goals_against": 35,
+          "points": 50
+        },
+        {
+          "rank": 2,
+          "club": "Union Saint-Gilloise",
+          "played": 40,
+          "wins": 25,
+          "draws": 9,
+          "losses": 6,
+          "goals_for": 80,
+          "goals_against": 43,
+          "points": 49
+        },
+        {
+          "rank": 3,
+          "club": "Anderlecht",
+          "played": 40,
+          "wins": 22,
+          "draws": 11,
+          "losses": 7,
+          "goals_for": 70,
+          "goals_against": 42,
+          "points": 46
+        },
+        {
+          "rank": 4,
+          "club": "Cercle Brugge",
+          "played": 40,
+          "wins": 17,
+          "draws": 9,
+          "losses": 14,
+          "goals_for": 57,
+          "goals_against": 47,
+          "points": 37
+        },
+        {
+          "rank": 5,
+          "club": "KRC Genk",
+          "played": 40,
+          "wins": 16,
+          "draws": 12,
+          "losses": 12,
+          "goals_for": 59,
+          "goals_against": 48,
+          "points": 37
+        },
+        {
+          "rank": 6,
+          "club": "Royal Antwerp",
+          "played": 40,
+          "wins": 16,
+          "draws": 10,
+          "losses": 14,
+          "goals_for": 62,
+          "goals_against": 45,
+          "points": 32
+        }
+      ]
+    },
+    {
+      "season_start": 2023,
+      "division": 1,
+      "group": "europe",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2023-2024-jupiler-pro-league-40-r-antwerp-fc-vs-rsc-anderlecht",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "KAA Gent",
+          "played": 40,
+          "wins": 20,
+          "draws": 11,
+          "losses": 9,
+          "goals_for": 80,
+          "goals_against": 48,
+          "points": 48
+        },
+        {
+          "rank": 2,
+          "club": "KV Mechelen",
+          "played": 40,
+          "wins": 18,
+          "draws": 7,
+          "losses": 15,
+          "goals_for": 59,
+          "goals_against": 52,
+          "points": 39
+        },
+        {
+          "rank": 3,
+          "club": "Sint-Truiden",
+          "played": 40,
+          "wins": 13,
+          "draws": 14,
+          "losses": 13,
+          "goals_for": 49,
+          "goals_against": 61,
+          "points": 33
+        },
+        {
+          "rank": 4,
+          "club": "OH Leuven",
+          "played": 40,
+          "wins": 11,
+          "draws": 11,
+          "losses": 18,
+          "goals_for": 46,
+          "goals_against": 59,
+          "points": 30
+        },
+        {
+          "rank": 5,
+          "club": "Westerlo",
+          "played": 40,
+          "wins": 9,
+          "draws": 12,
+          "losses": 19,
+          "goals_for": 59,
+          "goals_against": 74,
+          "points": 24
+        },
+        {
+          "rank": 6,
+          "club": "Standard Liège",
+          "played": 40,
+          "wins": 8,
+          "draws": 15,
+          "losses": 17,
+          "goals_for": 45,
+          "goals_against": 68,
+          "points": 22
+        }
+      ]
+    },
+    {
+      "season_start": 2023,
+      "division": 1,
+      "group": "survival",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2023-2024-jupiler-pro-league-40-r-antwerp-fc-vs-rsc-anderlecht",
+      "rank_basis": "within_group",
+      "points_carry": "full",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Charleroi",
+          "played": 36,
+          "wins": 12,
+          "draws": 9,
+          "losses": 15,
+          "goals_for": 37,
+          "goals_against": 52,
+          "points": 45
+        },
+        {
+          "rank": 2,
+          "club": "KV Kortrijk",
+          "played": 36,
+          "wins": 8,
+          "draws": 7,
+          "losses": 21,
+          "goals_for": 29,
+          "goals_against": 67,
+          "points": 31
+        },
+        {
+          "rank": 3,
+          "club": "RWDM",
+          "played": 36,
+          "wins": 7,
+          "draws": 9,
+          "losses": 20,
+          "goals_for": 39,
+          "goals_against": 76,
+          "points": 30
+        },
+        {
+          "rank": 4,
+          "club": "KAS Eupen",
+          "played": 36,
+          "wins": 8,
+          "draws": 4,
+          "losses": 24,
+          "goals_for": 29,
+          "goals_against": 66,
+          "points": 28
+        }
+      ]
+    },
+    {
+      "season_start": 2024,
+      "division": 1,
+      "group": "championship",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2024-2025-jupiler-pro-league-40-fcv-dender-eh-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Union Saint-Gilloise",
+          "played": 40,
+          "wins": 24,
+          "draws": 11,
+          "losses": 5,
+          "goals_for": 71,
+          "goals_against": 28,
+          "points": 56
+        },
+        {
+          "rank": 2,
+          "club": "Club Brugge",
+          "played": 40,
+          "wins": 24,
+          "draws": 10,
+          "losses": 6,
+          "goals_for": 86,
+          "goals_against": 42,
+          "points": 53
+        },
+        {
+          "rank": 3,
+          "club": "KRC Genk",
+          "played": 40,
+          "wins": 25,
+          "draws": 6,
+          "losses": 9,
+          "goals_for": 69,
+          "goals_against": 44,
+          "points": 47
+        },
+        {
+          "rank": 4,
+          "club": "Anderlecht",
+          "played": 40,
+          "wins": 18,
+          "draws": 7,
+          "losses": 15,
+          "goals_for": 62,
+          "goals_against": 40,
+          "points": 36
+        },
+        {
+          "rank": 5,
+          "club": "Royal Antwerp",
+          "played": 40,
+          "wins": 14,
+          "draws": 13,
+          "losses": 13,
+          "goals_for": 57,
+          "goals_against": 50,
+          "points": 32
+        },
+        {
+          "rank": 6,
+          "club": "KAA Gent",
+          "played": 40,
+          "wins": 12,
+          "draws": 12,
+          "losses": 16,
+          "goals_for": 45,
+          "goals_against": 65,
+          "points": 26
+        }
+      ]
+    },
+    {
+      "season_start": 2024,
+      "division": 1,
+      "group": "europe",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2024-2025-jupiler-pro-league-40-fcv-dender-eh-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Charleroi",
+          "played": 40,
+          "wins": 16,
+          "draws": 10,
+          "losses": 14,
+          "goals_for": 55,
+          "goals_against": 46,
+          "points": 40
+        },
+        {
+          "rank": 2,
+          "club": "Westerlo",
+          "played": 40,
+          "wins": 13,
+          "draws": 12,
+          "losses": 15,
+          "goals_for": 69,
+          "goals_against": 65,
+          "points": 33
+        },
+        {
+          "rank": 3,
+          "club": "KV Mechelen",
+          "played": 40,
+          "wins": 12,
+          "draws": 14,
+          "losses": 14,
+          "goals_for": 62,
+          "goals_against": 57,
+          "points": 31
+        },
+        {
+          "rank": 4,
+          "club": "FCV Dender EH",
+          "played": 40,
+          "wins": 11,
+          "draws": 12,
+          "losses": 17,
+          "goals_for": 53,
+          "goals_against": 72,
+          "points": 29
+        },
+        {
+          "rank": 5,
+          "club": "Standard Liège",
+          "played": 40,
+          "wins": 10,
+          "draws": 16,
+          "losses": 14,
+          "goals_for": 27,
+          "goals_against": 43,
+          "points": 27
+        },
+        {
+          "rank": 6,
+          "club": "OH Leuven",
+          "played": 40,
+          "wins": 9,
+          "draws": 18,
+          "losses": 13,
+          "goals_for": 39,
+          "goals_against": 52,
+          "points": 27
+        }
+      ]
+    },
+    {
+      "season_start": 2024,
+      "division": 1,
+      "group": "survival",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2024-2025-jupiler-pro-league-40-fcv-dender-eh-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "full",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Sint-Truiden",
+          "played": 36,
+          "wins": 10,
+          "draws": 11,
+          "losses": 15,
+          "goals_for": 50,
+          "goals_against": 66,
+          "points": 41
+        },
+        {
+          "rank": 2,
+          "club": "Cercle Brugge",
+          "played": 36,
+          "wins": 9,
+          "draws": 12,
+          "losses": 15,
+          "goals_for": 39,
+          "goals_against": 57,
+          "points": 39
+        },
+        {
+          "rank": 3,
+          "club": "KV Kortrijk",
+          "played": 36,
+          "wins": 10,
+          "draws": 7,
+          "losses": 19,
+          "goals_for": 40,
+          "goals_against": 63,
+          "points": 37
+        },
+        {
+          "rank": 4,
+          "club": "Beerschot",
+          "played": 36,
+          "wins": 5,
+          "draws": 9,
+          "losses": 22,
+          "goals_for": 36,
+          "goals_against": 70,
+          "points": 24
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 1,
+      "group": "championship",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2025-2026-jupiler-pro-league-40-stvv-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Club Brugge",
+          "played": 40,
+          "wins": 28,
+          "draws": 4,
+          "losses": 8,
+          "goals_for": 91,
+          "goals_against": 45,
+          "points": 57
+        },
+        {
+          "rank": 2,
+          "club": "Union Saint-Gilloise",
+          "played": 40,
+          "wins": 25,
+          "draws": 11,
+          "losses": 4,
+          "goals_for": 66,
+          "goals_against": 27,
+          "points": 53
+        },
+        {
+          "rank": 3,
+          "club": "Sint-Truiden",
+          "played": 40,
+          "wins": 22,
+          "draws": 5,
+          "losses": 13,
+          "goals_for": 61,
+          "goals_against": 46,
+          "points": 43
+        },
+        {
+          "rank": 4,
+          "club": "Anderlecht",
+          "played": 40,
+          "wins": 15,
+          "draws": 10,
+          "losses": 15,
+          "goals_for": 59,
+          "goals_against": 62,
+          "points": 33
+        },
+        {
+          "rank": 5,
+          "club": "KAA Gent",
+          "played": 40,
+          "wins": 13,
+          "draws": 12,
+          "losses": 15,
+          "goals_for": 53,
+          "goals_against": 57,
+          "points": 29
+        },
+        {
+          "rank": 6,
+          "club": "KV Mechelen",
+          "played": 40,
+          "wins": 13,
+          "draws": 12,
+          "losses": 15,
+          "goals_for": 48,
+          "goals_against": 61,
+          "points": 29
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 1,
+      "group": "europe",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2025-2026-jupiler-pro-league-40-stvv-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "half_rounded_up",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "KRC Genk",
+          "played": 40,
+          "wins": 15,
+          "draws": 14,
+          "losses": 11,
+          "goals_for": 57,
+          "goals_against": 53,
+          "points": 38
+        },
+        {
+          "rank": 2,
+          "club": "Standard Liège",
+          "played": 40,
+          "wins": 16,
+          "draws": 9,
+          "losses": 15,
+          "goals_for": 44,
+          "goals_against": 46,
+          "points": 37
+        },
+        {
+          "rank": 3,
+          "club": "Charleroi",
+          "played": 40,
+          "wins": 14,
+          "draws": 9,
+          "losses": 17,
+          "goals_for": 50,
+          "goals_against": 50,
+          "points": 34
+        },
+        {
+          "rank": 4,
+          "club": "Westerlo",
+          "played": 40,
+          "wins": 14,
+          "draws": 10,
+          "losses": 16,
+          "goals_for": 50,
+          "goals_against": 57,
+          "points": 33
+        },
+        {
+          "rank": 5,
+          "club": "Royal Antwerp",
+          "played": 40,
+          "wins": 13,
+          "draws": 9,
+          "losses": 18,
+          "goals_for": 43,
+          "goals_against": 48,
+          "points": 31
+        },
+        {
+          "rank": 6,
+          "club": "OH Leuven",
+          "played": 40,
+          "wins": 10,
+          "draws": 10,
+          "losses": 20,
+          "goals_for": 41,
+          "goals_against": 60,
+          "points": 23
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 1,
+      "group": "survival",
+      "source_type": "official_final_group_table",
+      "source_url": "https://www.proleague.be/fr/matchs/saison-2025-2026-jupiler-pro-league-40-stvv-vs-kv-mechelen",
+      "rank_basis": "within_group",
+      "points_carry": "full",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Zulte Waregem",
+          "played": 36,
+          "wins": 13,
+          "draws": 9,
+          "losses": 14,
+          "goals_for": 53,
+          "goals_against": 53,
+          "points": 48
+        },
+        {
+          "rank": 2,
+          "club": "Cercle Brugge",
+          "played": 36,
+          "wins": 10,
+          "draws": 11,
+          "losses": 15,
+          "goals_for": 53,
+          "goals_against": 58,
+          "points": 41
+        },
+        {
+          "rank": 3,
+          "club": "RAAL La Louvière",
+          "played": 36,
+          "wins": 7,
+          "draws": 13,
+          "losses": 16,
+          "goals_for": 35,
+          "goals_against": 50,
+          "points": 34
+        },
+        {
+          "rank": 4,
+          "club": "FCV Dender EH",
+          "played": 36,
+          "wins": 5,
+          "draws": 10,
+          "losses": 21,
+          "goals_for": 31,
+          "goals_against": 62,
+          "points": 25
+        }
+      ]
     }
   ]
 }
