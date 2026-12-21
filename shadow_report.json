@@ -1,11 +1,11 @@
 {
   "protocol": "calibration-shadow-v1",
-  "updated_at": "2026-12-20T23:37:02.928551+00:00",
+  "updated_at": "2026-12-21T01:15:15.161749+00:00",
   "threshold": 75,
   "training_cutoff": "2026-10-31",
   "historical_report_commit": "fd70466623e3e83c4a7dd829ae3cc23687598254",
   "capture": {
-    "new": 0,
+    "new": 23,
     "excluded": {
       "already_frozen": 103,
       "already_settled_or_kickoff_conflict": 1
@@ -13,13 +13,13 @@
   },
   "markets": {
     "BTTS": {
-      "captured": 172,
+      "captured": 195,
       "decided": 68,
-      "unresolved": 104,
+      "unresolved": 127,
       "resolution": {
         "settled": 68,
         "awaiting_verified_result": 1,
-        "awaiting_result": 103
+        "awaiting_result": 126
       },
       "models": {
         "current": {
@@ -91,8 +91,8 @@
               "observed": 50.0
             }
           ],
-          "selected_total": 7,
-          "selected_unresolved": 3
+          "selected_total": 10,
+          "selected_unresolved": 6
         },
         "calibrated_current": {
           "evaluated": 68,
