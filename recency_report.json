@@ -1,6 +1,6 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-21T19:56:18.485121+00:00",
+  "updated_at": "2026-12-21T20:17:49.011342+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
@@ -16,7 +16,6 @@
     "source_admission": {
       "new": 113,
       "excluded": {
-        "not_verified_prematch_or_too_late": 2,
         "already_settled_or_kickoff_conflict": 1
       }
     }
@@ -27,8 +26,8 @@
   "unresolved": 120,
   "resolution": {
     "settled": 71,
-    "awaiting_verified_result": 5,
-    "awaiting_result": 115
+    "awaiting_verified_result": 7,
+    "awaiting_result": 113
   },
   "models": {
     "current": {
