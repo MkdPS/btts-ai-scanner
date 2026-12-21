@@ -602,3 +602,19 @@ match events and strict TOP validation remain outstanding.
 
 Run `PYTHONPATH=. python -m experiments.academy.calendar_d1_documentary`.
 No production selections or strategy threshold changes.
+
+### England: Premier League and Championship (2026-12-21)
+
+Five completed regular seasons (2021/22–2025/26), 20 D1 and 24 D2
+clubs per season, 38/46 matches respectively. 220 club-season rows,
+54 documentary identities, 35 complete D1/D2 five-season histories.
+Four full official tables (EFL 2023/24 and 2025/26; PL 2024/25 and
+2025/26) cross-checked against the corresponding RSSSF rows. Six
+other full tables are secondary, not upgraded on the basis of partial
+official corroboration. All ten point deductions are supported by
+official league, panel or club-published decisions. Wigan 2022/23
+finished on 39 points, not the 42 shown by RSSSF, after an additional
+retrospective three-point penalty. No other numeric correction made.
+Include Welsh clubs in the English football system; exclude cups and
+promotion playoffs. No financial or ambition evidence inferred from
+standings. No strict TOP categories or production selections.

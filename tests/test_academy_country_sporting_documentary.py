@@ -10,7 +10,7 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
             ("ES", 210, 10, 0, 10), ("IT", 200, 0, 7, 0), ("FR", 190, 0, 0, 0),
             ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 0, 0),
             ("AT", 139, 4, 1, 0), ("CH", 106, 0, 0, 0), ("SC", 110, 1, 0, 0),
-            ("DK", 120, 10, 0, 0), ("TR", 192, 10, 0, 0), ("GR", 198, 0, 0, 0)
+            ("DK", 120, 10, 0, 0), ("TR", 192, 10, 0, 0), ("GR", 198, 0, 0, 0), ("EN", 220, 4, 0, 0)
         ):
             with self.subTest(country=country):
                 out = summarize(load_registry(country))
@@ -19,6 +19,22 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
                                  (15 if country == "GR" else 10, rows, official, corroborated, lower))
                 self.assertEqual(out["strict_classifications"], 0)
                 self.assertEqual(out["production_selections"], 0)
+
+    def test_england_regular_seasons_and_postseason_correction(self):
+        reg = load_registry("EN")
+        tables = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual(summarize(reg)["complete_top_two_histories"], 35)
+        self.assertEqual(summarize(reg)["point_adjustments"], 10)
+        wigan = tables[(2022, 2)]["rows"][-1]
+        self.assertEqual((wigan["club"], wigan["points"], wigan["points_adjustment"]["value"]),
+                         ("Wigan Athletic", 39, -6))
+        wigan["points"], wigan["points_adjustment"]["value"] = 42, -3
+        with self.assertRaises(ValueError):
+            summarize(reg)
+        reg = load_registry("EN")
+        reg["seasons"][0]["stage"] = "playoffs"
+        with self.assertRaises(ValueError):
+            summarize(reg)
 
     def test_spain_final_round_and_reserve(self):
         reg = load_registry("ES")

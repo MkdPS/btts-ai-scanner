@@ -9,7 +9,7 @@ ROOT = Path(__file__).parent
 FILES = {"ES": "spain", "IT": "italy", "FR": "france",
          "PT": "portugal", "BE": "belgium", "NL": "netherlands",
          "AT": "austria", "CH": "switzerland", "SC": "scotland",
-         "DK": "denmark", "TR": "turkey", "GR": "greece"}
+         "DK": "denmark", "TR": "turkey", "GR": "greece", "EN": "england"}
 PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.laliga.com", "www.realmadrid.com", "assets.realmadrid.com",
            "www.figc.it", "files.figc.it", "www.legab.it", "www.legaseriea.it",
@@ -22,7 +22,8 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
            "clublogin.spfl.co.uk", "cdn.celticfc.com",
            "www.dbu.dk", "dbu.dk", "www.tff.org", "www.sl2.gr",
-           "www.fcm.dk", "parken.dk", "www.gskallithea.gr"}
+           "www.fcm.dk", "parken.dk", "www.gskallithea.gr",
+           "www.premierleague.com", "www.efl.com", "www.dcfc.co.uk", "www.sportresolutions.com"}
 SECONDARY = {"www.lequipe.fr", "www.transfermarkt.com", "www.sportsmole.co.uk", "www.rsssf.org", "rsssf.org",
              "www.topscorersfootball.com", "futebol365.pt"}
 FIELDS = ("played", "wins", "draws", "losses", "goals_for", "goals_against", "points")
@@ -39,6 +40,8 @@ def source_ok(url, hosts):
 
 
 def count(country, year, division):
+    if country == "EN":
+        return 20 if division == 1 else 24
     if country == "ES":
         return 20 if division == 1 else 22
     if country == "IT":
@@ -137,6 +140,31 @@ def summarize(registry):
             rank_confirmed += 1
         n = count(c, y, div)
         rows = s["rows"]
+        if c == "EN":
+            primary = {
+                (2023, 2): "https://www.efl.com/competitions/efl-championship/2023-24/",
+                (2024, 1): "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+                (2025, 1): "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+                (2025, 2): "https://www.efl.com/news/2026/may/02/ipswich-clinch-premier-league-promotion---championship-final-day/",
+            }
+            key = (y, div)
+            require(s.get("stage") == "regular_season" and
+                    (kind, s["source_url"]) == (
+                        ("official_final_table", primary[key]) if key in primary else
+                        ("secondary_final_table", f"https://www.rsssf.org/tablese/eng{y+1}.html")),
+                    "England stage or source mismatch")
+            known = {
+                (2021, 2): {"Reading": -6, "Derby County": -21},
+                (2022, 2): {"Reading": -6, "Wigan Athletic": -6},
+                (2023, 1): {"Everton": -8, "Nottingham Forest": -4},
+                (2024, 2): {"Sheffield United": -2},
+                (2025, 2): {"West Bromwich Albion": -2, "Leicester City": -6, "Sheffield Wednesday": -18},
+            }
+            require({r["club"]: r["points_adjustment"]["value"] for r in rows
+                     if r.get("points_adjustment")} == known.get(key, {})
+                    and all(r["points_adjustment"]["source_type"] == "official"
+                            for r in rows if r.get("points_adjustment")),
+                    "England documented deductions mismatch")
         if c in ("BE", "PT", "NL"):
             stage = "regular_stage" if c == "BE" and (div == 1 or y == 2022) else "regular_season"
             require(s.get("stage") == stage, "wrong competition stage")
