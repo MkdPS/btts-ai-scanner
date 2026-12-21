@@ -1,6 +1,6 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-21T16:46:43.592970+00:00",
+  "updated_at": "2026-12-21T16:53:12.662501+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
@@ -8,15 +8,15 @@
   "capture": {
     "new": 0,
     "excluded": {
-      "already_frozen": 121,
-      "unmatched_or_ambiguous_league_archive": 1
+      "already_frozen": 119
     },
     "archive_exclusions": {
       "outside_domestic_whitelist": 616
     },
     "source_admission": {
-      "new": 122,
+      "new": 119,
       "excluded": {
+        "not_verified_prematch_or_too_late": 3,
         "already_settled_or_kickoff_conflict": 1
       }
     }
