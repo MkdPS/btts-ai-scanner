@@ -17,9 +17,32 @@ class DocumentaryInventoryTests(unittest.TestCase):
         self.assertEqual(s['fixture_count'],19)
         self.assertEqual(s['calendar_status'],{'official_dated':7,'official_dynamic':11,'official_date_only':1})
         self.assertEqual(s['strict_reviews'],0)
-        self.assertEqual(s['clubs_with_partial_finance'],5)
-        self.assertEqual(s['clubs_with_partial_ambition'],4)
+        self.assertEqual(s['clubs_with_partial_finance'],7)
+        self.assertEqual(s['clubs_with_partial_ambition'],7)
         self.assertEqual(s['production_selections'],0)
+
+    def test_secondary_crosschecks_do_not_create_structural_classes(self):
+        expected = {
+            'Bolton Wanderers': [(3,9,73),(3,5,81),(3,3,87),(3,8,68),(3,5,75)],
+            'Burnley': [(1,18,35),(2,1,101),(1,19,24),(2,2,100),(1,19,22)],
+            'Cardiff City': [(2,18,53),(2,21,49),(2,12,62),(2,24,44),(3,2,91)],
+            'Millwall': [(2,9,69),(2,8,68),(2,13,59),(2,8,66),(2,3,83)],
+            'Swansea City': [(2,15,61),(2,10,66),(2,14,57),(2,11,61),(2,11,64)],
+            'Wolverhampton Wanderers': [(1,10,51),(1,13,41),(1,14,46),(1,16,42),(1,20,20)],
+        }
+        seen = set()
+        for c in self.inventory['clubs']:
+            if c['name'] not in expected:
+                continue
+            seen.add(c['name'])
+            self.assertIsNone(c['structural_level'])
+            self.assertEqual([(r['division'],r['rank'],r['points']) for r in c['seasons']], expected[c['name']])
+            for r in c['seasons']:
+                self.assertEqual(r['corroborating_source_type'],'historical_secondary')
+                self.assertTrue(r['corroborating_source_url'].startswith('https://www.transfermarkt.com/'))
+                self.assertNotEqual(r['corroborating_source_url'], r['source_url'])
+                self.assertLessEqual(r['corroboration_checked_date'], self.inventory['review_date'])
+        self.assertEqual(seen,set(expected))
 
     def test_no_inferred_class_or_strict_review(self):
         a=copy.deepcopy(self.inventory);a['clubs'][0]['structural_level']='TOP1'

@@ -253,7 +253,7 @@ stake, no inferred TOP class. Other countries require their own regulations. Cro
 Cesena in 2023/24 to 96 from its own club; Carrarese and Vicenza tie-break source
 discrepancies are explicitly noted.
 
-Five clubs have partial accounting data, four have partial ambition statements.
+Seven clubs have partial accounting data, seven have partial ambition statements.
 Ascoli's president describes consolidation of the division; Sampdoria reports
 2025 company production value, not a current football budget. These measures
 retain their accounting definitions, scope and period. They are **not** five-year
@@ -263,9 +263,9 @@ is a strict review. `d2_documentary.py` validates identity, chronology, checklis
 and scope; it cannot verify the truth of an external statement. No outcomes
 are included.
 
-The D1 documentary worklist for +0.5 has nine pre-match contextual sources out
-of 73 cases. The new five concern Liverpool–Burnley, Nottingham Forest–Liverpool,
-Liverpool–Wolves, Chelsea–Southampton and Manchester City–Crystal Palace.
+The D1 documentary worklist for +0.5 has thirteen pre-match contextual sources out
+of 73 cases. Four more concern Manchester City–Liverpool, Liverpool–Manchester City,
+Tottenham–Liverpool and Manchester City–Brighton.
 They document title or European stakes to varying degrees; exact consequences
 and other criteria may remain missing. This extra context is retrospective and
 not independently blinded; legacy rates and historical results are not changed.
@@ -305,3 +305,28 @@ fixture and context research for the five distinct TOP fixtures due on 21 Decemb
 and the Hearts–Hibernian LDEM case on 27 December. Undated sources, explicit gaps
 and non-equivalent accounting metrics are recorded separately. It is not consumed
 by the eligibility engines, not a strict review and contains no settled outcomes.
+
+
+### Coverage-first documentary approach
+
+Prioritize leagues where free, verifiable sources cover every required criterion;
+the current research focus is England (Premier League and Championship), not
+a declaration that either league is fully documented. Incomplete cases in any
+league remain unvalidated and outside strict cohorts; do not lower the evidence
+requirements or erase earlier work. Transfermarkt's club placement histories
+can corroborate division, regular-season finishing rank and points for each of
+the five completed seasons. Six Championship clubs (Bolton, Burnley, Cardiff,
+Millwall, Swansea and Wolves) now have that secondary cross-check for all 30
+records. Public indexed extracts were used where direct access was uneven;
+these dynamic histories are not dated first-party proof. Market valuation is
+not an actual budget; rank and relegation/promotion alone are not TOP labels.
+The remaining seasonal financial/ambition proof, actual disparity and current
+sporting consequence must be independently sourced. Millwall and Swansea
+accounting additions and the Burnley, Wolves and Swansea ambition notes are
+partial evidence only; Swansea's competitiveness statement is not a promotion
+target, and the Burnley meeting date is not a verified publication day.
+The [EFL statement of 5 March 2026](https://www.efl.com/news/2026/march/05/efl-statement--sky-bet-championship-play-off-format/)
+introduces a six-club Championship playoff (positions 3–8) from 2026/27,
+rather than four (3–6); historical seasons retain their own format. Do not
+derive structural standing or a match-specific stake from these positions.
+No eligibility rule, strict review, settled result or production selection is changed.
