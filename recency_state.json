@@ -8170,6 +8170,49 @@
       "smoothed_poisson": 57.09,
       "recent_poisson": 58.02,
       "dc_recent": 58.38
+    },
+    "[\"m_26QApj\",\"BTTS\"]": {
+      "match_id": "m_26QApj",
+      "market": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "league": "Thai League 1",
+      "home_team": "Buriram United",
+      "away_team": "Bangkok United",
+      "kickoff_datetime_utc": "2026-12-26T11:00:00+00:00",
+      "observed_at": "2026-12-21T03:53:00.032371+00:00",
+      "scan_generated_at": "2026-12-21T03:53:00.034974+00:00",
+      "captured_at": "2026-12-21T03:53:22.461610+00:00",
+      "source_commit": "06cc75f88899c161236404151a31dec30115c0ff",
+      "current": 35.83,
+      "calibrated_current": 56.50902524243973,
+      "research_identity": {
+        "league_id": "l_3hW1NO",
+        "season": "2026/2027",
+        "home_team_id": "t_1VSOhv",
+        "away_team_id": "t_1vSRd6"
+      },
+      "archive_commit": "7fb4f01a2e8f7e1b9c92d72841af44f17f521b8c",
+      "history_generated_at": "2026-12-21T02:57:44.890478+00:00",
+      "archive_cutoff_utc": "2026-12-20",
+      "archive_league_matches": 98,
+      "history_samples": {
+        "home_team_matches": 11,
+        "away_team_matches": 13,
+        "home_venue_matches": 5,
+        "away_venue_matches": 6
+      },
+      "lambda_regular": [
+        1.2482009695373748,
+        1.266646271661469
+      ],
+      "lambda_recent": [
+        1.430571361175818,
+        1.2780445976751897
+      ],
+      "league_rate": 62.244897959183675,
+      "smoothed_poisson": 51.21,
+      "recent_poisson": 54.89,
+      "dc_recent": 55.28
     }
   }
 }
