@@ -556,3 +556,49 @@ expansion changes no production code, market thresholds, historical
 outcomes or eligibility rules. The numeric checks test completeness and
 internal consistency, not external authenticity or betting performance.
 No strict classifications or production selections are generated.
+
+### Calendar-year first divisions only: China, Japan, Brazil, Argentina (2026-12-21)
+
+The requested D1-only expansion adds 20 tables, 422 club-season rows and
+117 documentary club identities, of which 54 appear in the first division
+in all five sampled seasons. No D2 data are collected for these four
+countries. This independent registry does not modify the existing European
+D1/D2 schema or the production scanner.
+
+| Country | Completed seasons | Club-season rows | All-five D1 identities | Full-table source |
+| --- | --- | ---: | ---: | --- |
+| China | 2022–2026 | 82 | 9 | RSSSF 2022–2025; All Football 2026 |
+| Japan | 2021–2025 | 96 | 13 | J.League official |
+| Brazil | 2022–2026 | 100 | 9 | CBF official |
+| Argentina | 2022–2026 | 144 | 23 | RSSSF |
+
+- Japan: the official four-month 2026 transition tournament is not an
+  ordinary J1 season and is excluded, as is the still-current 2026/27 season.
+- Brazil: ambiguous CBF short names Atlético (2022 rank 18) and America
+  SAF are normalized using independent 2022 reporting; other SAF
+  suffixes and Japanese repeated abbreviations are normalized while
+  preserving the source label.
+- China: the 2026 secondary table was cross-checked numerically against
+  ScoreMondo and the final round/champion announcement by the league.
+  The nine 2026 deductions match the CFA's official 29 January decision;
+  the three 2022 deductions are secondary-reported. COVID-era awarded
+  results in 2022 are standings, not evidence of observed goal events.
+  Distinct same-city clubs remain separate.
+- Argentina: use only the single LPF league tournament in 2022–2024
+  (27 games), never the mixed league-and-league-cup annual table.
+  The 2025 and 2026 annual tables combine regular group phases of LPF
+  Apertura/Clausura (32 games), as specified in article 24, excluding
+  playoffs and cups. The exact 2026 order of Independiente and Defensa
+  y Justicia is unconfirmed (identical numerical totals; source order
+  retained). There is no strict eligibility inferred from these ranks.
+
+Every table balances wins/losses, goals for/against and draws, with
+documented point adjustments; automated checks reject D2, cups, wrong
+season scope, missing rows, invented labels and arbitrary adjustments.
+Ten full tables are official, ten secondary (not upgraded simply because
+a rule, champion or sanction was corroborated). Financial structure,
+club objectives, player/roster evidence, provider-ID mapping, historical
+match events and strict TOP validation remain outstanding.
+
+Run `PYTHONPATH=. python -m experiments.academy.calendar_d1_documentary`.
+No production selections or strategy threshold changes.
