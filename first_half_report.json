@@ -1,6 +1,6 @@
 {
   "protocol": "first-half-shadow-v1",
-  "updated_at": "2026-12-21T19:44:24.657478+00:00",
+  "updated_at": "2026-12-21T19:56:18.940012+00:00",
   "threshold": 75,
   "market": "First Half Goal",
   "training_cutoff": "2026-10-31",
@@ -20,8 +20,9 @@
       "outside_domestic_whitelist": 616
     },
     "source_admission": {
-      "new": 115,
+      "new": 113,
       "excluded": {
+        "not_verified_prematch_or_too_late": 2,
         "already_settled_or_kickoff_conflict": 1
       }
     }
