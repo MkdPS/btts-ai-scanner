@@ -19,11 +19,38 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
                          "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":4,"d2_not_mapped":4,
-                         "requires_official_d1_verification":20,"mapped_d1_documentary_review_only":3})
+                         "requires_official_d1_verification":18,"mapped_d1_documentary_review_only":5})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
-        self.assertEqual((r["totals"]["research_mapped_leagues"],r["totals"]["strict_integrated_leagues"]),(17,0))
+        self.assertEqual((r["totals"]["research_mapped_leagues"],r["totals"]["strict_integrated_leagues"]),(19,0))
         self.assertTrue(all(l["strict_integration_status"]=="not_certified_in_register" and
                             set(l["strict_method_validation"].values())=={"not_certified_in_register"} for l in r["leagues"]))
+
+    def test_research_priorities_and_archives_are_separate(self):
+        r=build()
+        self.assertEqual(r["research_worklist"]["counts"],{
+                         "priority":3,"paused_by_user":37,"excluded_by_user":1})
+        leagues={(l["country"],l["division"]):l for l in r["leagues"]}
+        self.assertEqual({k for k,l in leagues.items() if l["research_status"]=="priority"},
+                         {("BE",1),("CH",1),("PT",2)})
+        self.assertEqual(leagues["CH",2]["research_status"],"excluded_by_user")
+        self.assertEqual(leagues["CH",2]["current_roster_review"]["teams"],10)
+        pt=leagues["PT",2]
+        self.assertIsNone(pt["provider_id"])
+        self.assertEqual(pt["technical_scope"],"d2_not_mapped")
+        self.assertEqual(len(set(pt["current_roster_review"]["official_roster"])),18)
+        self.assertEqual(pt["current_roster_review"]["reserve_teams"],3)
+        self.assertEqual(pt["current_roster_review"]["alternative_source_candidate"]["status"],"official_public_sample_only")
+        for country,teams,expected,verified,invalid in [
+                ("BE",18,135,135,0),("CH",12,107,106,1)]:
+            league=leagues[country,1]
+            roster=league["current_roster_review"]
+            self.assertEqual(roster["teams"],teams)
+            self.assertEqual(roster["aggregate_validation_status"],"not_independently_reconciled")
+            self.assertEqual(roster["event_review"],dict(provider_expected=expected,
+                             provider_verified=verified,provider_invalid=invalid,
+                             independent_fixture_event_audit=False))
+            self.assertEqual(league["strict_integration_status"],"not_certified_in_register")
+            self.assertFalse(league["production_activated_by_documentary_register"])
 
     def test_provider_intake_excludes_turkish_second_division(self):
         r=build()

@@ -46,6 +46,29 @@ class D1ScopeTest(unittest.TestCase):
         self.assertEqual(q['rows'][0]['division_status'],'mapped_d1_documentary_only')
         self.assertEqual(top['observations'],{})
         self.assertEqual(top_capture(top,*dk_inputs(a='unknown'),{'protocol':PROTOCOL,'reviews':{}},'b'*40,'a'*40,NOW)['coverage'],0)
+    def test_belgium_and_switzerland_new_review_only(self):
+        for league,country,home,away,count in [
+            ('l_2L6d1F','BEL','t_1mTmMO','t_3F5Qx8',18),
+            ('l_4d6Bwl','SUI','t_2wHnOW','t_0nmcie',12),
+        ]:
+            with self.subTest(league=league):
+                self.assertEqual(len(DOCUMENTARY[league]['roster']),count)
+                ident=dict(league_id=league,season='2026/2027',home_team_id=home,away_team_id=away)
+                self.assertEqual(review_scope(ident,'2026-12-21')['status'],'documentary_only')
+                self.assertEqual(review_scope(dict(ident,away_team_id='unknown'),'2026-12-21')['status'],'unverified_identity')
+                data=tuple(replace(obj,{'h':home,'a':away,'GER':country}) for obj in inputs(league=league))
+                s=empty_state()
+                with patch('experiments.academy.prospective.context',side_effect=AssertionError('strict review called')):
+                    q=enroll(s,data)
+                self.assertEqual(q['new_context'],0)
+                self.assertEqual(q['review_queue']['rows'][0]['status'],'documentary_only_pending_top_dossier')
+                self.assertIsNone(next(iter(s['observations'].values()))['context'])
+                top=top_empty()
+                with patch('experiments.academy.team_goal_prospective.context',side_effect=AssertionError('strict review called')):
+                    q=top_capture(top,*data,{'protocol':PROTOCOL,'reviews':{}},'b'*40,'a'*40,NOW)
+                self.assertEqual(q['rows'][0]['division_status'],'mapped_d1_documentary_only')
+                self.assertEqual(top['observations'],{})
+
     def test_portugal_roster_discrepancy_and_both_methods_guard(self):
         league='l_4QexZg';home='t_0dVrhE';away='t_0Mzm1V'
         info=DOCUMENTARY[league]

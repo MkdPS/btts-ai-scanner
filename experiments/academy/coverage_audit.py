@@ -13,6 +13,7 @@ from app.team_goal_evidence import DIVISIONS
 from .d2_scope import DOCUMENTARY_D2, DOCUMENTARY, SEASON, REVIEWED
 from .d1_scope import DOCUMENTARY_D1, DOCUMENTARY as D1_DOCUMENTARY
 ALL_DOCUMENTARY = DOCUMENTARY | D1_DOCUMENTARY
+from .research_priorities import research_status, unmapped_roster_review, DECISION_DATE
 from . import (country_sporting_documentary as country,
                calendar_d1_documentary as calendar,
                regional_d1_documentary as regional,
@@ -120,14 +121,16 @@ def build():
                                 secondary_without_full_official_rank_points=len(tables)-official-official_rank,
                                 provider_id=ids[0] if ids else None,
                                 technical_scope=technical,
+                                research_status=research_status(code, division),
                                 current_roster_review=(dict(season=SEASON, reviewed=REVIEWED, teams=len(ALL_DOCUMENTARY[ids[0]]["roster"]),
                                      source=ALL_DOCUMENTARY[ids[0]]["roster_source"],
                                      rules_sources=ALL_DOCUMENTARY[ids[0]]["rules_sources"],
                                      rules_note=ALL_DOCUMENTARY[ids[0]]["rules_note"],
                                      reserve_teams=len(ALL_DOCUMENTARY[ids[0]].get("reserve_ids", [])),
                                      aggregate_validation_status=(ALL_DOCUMENTARY[ids[0]].get("aggregate_validation_status", "aggregate_matched" if ALL_DOCUMENTARY[ids[0]].get("aggregate_goals_checked") else "not_checked")),
-                                     aggregate_discrepancies=ALL_DOCUMENTARY[ids[0]].get("aggregate_discrepancies", []))
-                                     if ids and ids[0] in ALL_DOCUMENTARY else None),
+                                     aggregate_discrepancies=ALL_DOCUMENTARY[ids[0]].get("aggregate_discrepancies", []),
+                                     event_review=ALL_DOCUMENTARY[ids[0]].get("event_review"))
+                                     if ids and ids[0] in ALL_DOCUMENTARY else unmapped_roster_review(code, division)),
                                 documentary_strict_classifications=0,
                                 strict_integration_status="not_certified_in_register",
                                 strict_method_validation={"ldem":"not_certified_in_register","team_goal":"not_certified_in_register"},
@@ -141,6 +144,9 @@ def build():
     intake=provider_snapshot(leagues)
     return dict(schema="academy-league-coverage-audit-v1",
                 countries=countries, leagues=leagues, provider_intake=intake,
+                research_worklist={"decision_date":DECISION_DATE,
+                    "counts":dict(Counter(l["research_status"] for l in leagues)),
+                    "note":"41 retained historical inventory rows; 40 research scope after Swiss D2 exclusion. Only three priorities active; no production scope change."},
                 excluded_from_scope=[{"country":"TR","division":2,"reason":"user scope; historical rows retained"}],
                 totals=dict(countries=len(countries), leagues=len(leagues),
                             research_mapped_leagues=sum(l["technical_scope"].startswith("mapped") for l in leagues),

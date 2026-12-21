@@ -899,3 +899,45 @@ research totals separately. Latest totals: 64 full main tables, 11 final
 split tables, 16 rank/points corroborated tables, 10 media-kit rows, 8
 official club-season facts, 125 finance observations, five separately
 recorded projections and 19 ambition notes.
+
+### User research scope update: three priority leagues (2026-12-21)
+
+Only Portugal D2, Switzerland D1 and Belgium D1 remain active research
+priorities. Switzerland D2 is now excluded from new research at the
+user's request, as Turkey D2 already was. The other 37 leagues in the
+remaining 40-league scope are paused. Retain all previously recorded
+tables, mappings, evidence and tests (including the archived Swiss D2
+dossier); the historical inventory still has 41 rows. Do not change
+legacy scanner production scope or delete historical work. Resume
+paused leagues only upon explicit user instructions and revalidate
+source availability and freshness. The machine-readable worklist is in
+`research_priorities.py` and `coverage_audit.py`.
+
+* Belgium D1: the official league club list matches all 18 cache IDs.
+  The 2026/27 format is 34 rounds, with the bottom two directly relegated.
+  PitchAPI reports 135/135 verified events in the dated cache. This is
+  not independent match, event or goal-aggregate reconciliation. Five
+  historical tables, two fully official; no complete finance or TOP dossier.
+* Switzerland D1: all 12 clubs observed on the league's official
+  competition-labelled 2026/27 fixtures. The 33+5 format is confirmed;
+  rank 12 relegated directly and rank 11 faces a promotion/relegation
+  playoff. PitchAPI reports 106/107 verified events (one invalid).
+  Five historical tables are secondary; independent final ranks, goals,
+  budget/ambition, and match evidence remain to be verified.
+* Portugal D2: all 18 names from the league's round-one official
+  calendar. The official July 2026 competition and reserve regulations
+  confirm promotion/relegation and reserve restrictions. Three reserve
+  teams (Benfica B, Sporting B, Porto B) cannot promote to D1. No D2
+  PitchAPI league ID in the dated catalogue. A public official source
+  documents the GD Chaves–FC Porto B result and goal time after the
+  interrupted fixture completed December 15; it is only one sample
+  of a candidate alternative source, not a complete or authorized
+  automated event feed. Five historical tables (one full official,
+  four rank/points corroborated); budgets, ambitions, match coverage
+  and strict method validation not completed.
+
+The two D1 leagues now enter documentary-only research queues, bringing
+the archived technical mapping inventory to 19. Neither becomes eligible
+for either new method. Portugal D2 is deliberately unmapped. No league
+is strictly certified by the register, including the three priorities.
+No thresholds or production configurations changed.
