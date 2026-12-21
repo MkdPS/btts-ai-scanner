@@ -16,6 +16,7 @@ from experiments.model_validation import ldem_shadow, shadow
 from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim
+from .d1_scope import review_scope as d1_review_scope
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold, scope_pending
 
 PROTOCOL="academy-ldem-prospective-v2"
@@ -103,12 +104,15 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
         negative=negative_top_evidence(row['research_identity'],registry,now.date().isoformat())
         hold=fixture_hold(row,registry,now)
         pending_scope=scope_pending(row['research_identity'])
+        d1_scope=d1_review_scope(row['research_identity'],now.date().isoformat())
         if facts and generated.date()==now.date() and now<kick<now+timedelta(days=7):
             dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc',
                 'research_identity','history_generated_at','archive_cutoff_utc','source_commit','archive_commit')}
             dossier.update(evidence=row['checklist']['evidence'],status='needs_context_and_recheck',
                 missing=['TOP1/2 sur cinq saisons',*CONTEXT],
                 source_observed_at=row['observed_at'])
+            if d1_scope:
+                dossier.update(d1_documentary_scope=d1_scope)
             if hold:
                 dossier.update(status='official_fixture_hold',fixture_evidence=hold,structural_evidence=negative)
                 holds.append(dossier)
@@ -118,7 +122,11 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             elif pending_scope:
                 dossier.update(status='division_protocol_pending',scope_evidence=pending_scope)
                 scope.append(dossier)
-            else:queue.append(dossier)
+            elif d1_scope and d1_scope['status']!='documentary_only':
+                dossier.update(status='unverified_identity');scope.append(dossier)
+            else:
+                if d1_scope:dossier.update(status='documentary_only_pending_top_dossier')
+                queue.append(dossier)
         if hold:
             excluded['official_fixture_hold']+=1;continue
         if kick.date()!=now.date() or generated.date()!=now.date():
@@ -128,7 +136,7 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             new+=1
         stored=state["observations"][key]; original=stored["source"]
         # A late review may be admitted only against a fresh unchanged input.
-        if (not negative and not pending_scope and stored["context"] is None and stored["factual_pass"] and facts
+        if (not negative and not pending_scope and not d1_scope and stored["context"] is None and stored["factual_pass"] and facts
             and all(original[k]==row[k] for k in ("research_identity","kickoff_datetime_utc","checklist"))):
             admitted=context(row,reviews,now)
             if admitted:
@@ -186,3 +194,4 @@ def main():
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({k:result[k] for k in ("total_observations","factual","strict")}))
 if __name__=="__main__":main()
+

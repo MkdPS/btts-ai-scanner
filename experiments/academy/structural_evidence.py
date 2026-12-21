@@ -24,6 +24,7 @@ DOMAINS={
  'l_3hW1NO':{'thaileague.co.th','www.rsssf.org'},
  'l_2L6d1F':{'www.proleague.be'},
  'l_1LMdEO':{'spfl.co.uk'},
+ 'l_49Zmno':{'www.dbu.dk','dbu.dk'},
 }
 KINDS={
  'l_1Kknkl':{'lower_division'},
@@ -31,6 +32,7 @@ KINDS={
  'l_3hW1NO':{'lower_division'},
  'l_2L6d1F':{'conference_playoffs'},
  'l_1LMdEO':{'bottom_six'},
+ 'l_49Zmno':{'bottom_six','lower_division'},
 }
 
 def source_ok(value,league_id='l_4QexZg'):

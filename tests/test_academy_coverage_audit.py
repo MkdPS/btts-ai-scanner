@@ -19,7 +19,7 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
                          "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":4,"d2_not_mapped":4,
-                         "requires_official_d1_verification":23})
+                         "requires_official_d1_verification":22,"mapped_d1_documentary_review_only":1})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
 
     def test_provider_intake_excludes_turkish_second_division(self):
@@ -36,8 +36,8 @@ class CoverageAuditTests(unittest.TestCase):
         r=build()
         mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
         self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12,"NL":20})
-        self.assertEqual(r["totals"]["finance_observations"],84)
-        self.assertEqual(r["totals"]["ambition_notes"],12)
+        self.assertEqual(r["totals"]["finance_observations"],94)
+        self.assertEqual(r["totals"]["ambition_notes"],13)
         d=load_registry("DK")
         accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
         self.assertEqual(len(accounts),2)
@@ -69,8 +69,32 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertTrue(all([s["season_start"] for s in f["seasons"]]==list(range(2021,2026)) for f in accounts.values()))
         self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_eur"],14188350)
         self.assertEqual(accounts["net_turnover"]["seasons"][-1]["amount_eur"],18055829)
-        self.assertEqual(build()["totals"]["financial_projection_observations"],3)
+        self.assertEqual(build()["totals"]["financial_projection_observations"],4)
         self.assertEqual({(v["season_start"],v["metric"]):v["amount_eur"] for v in r["financial_projections"]},
                          {(2025,"turnover"):17500000,(2026,"turnover"):13700000,(2026,"reported_costs"):17100000})
         r["financial_projections"][0]["published_date"]="2027-01-01"
         with self.assertRaises(ValueError):summarize(r)
+
+    def test_danish_post_split_is_separate_and_groups_balance(self):
+        r=load_registry("DK");out=summarize(r)
+        self.assertEqual((out["official_post_split_tables"],out["post_split_rows"]),(11,66))
+        totals=build()["totals"]
+        self.assertEqual((totals["official_post_split_tables"],totals["post_split_rows"]),(11,66))
+        groups={(t["season_start"],t["division"],t["group"]):t for t in r["post_split_tables"]}
+        self.assertEqual(groups[(2025,2,"promotion")]["rows"][1]["club"],"AC Horsens")
+        self.assertEqual(groups[(2022,1,"survival")]["rows"][0]["club"],"FC Midtjylland")
+        self.assertEqual(groups[(2024,1,"championship")]["rows"][0]["club"],"F.C. København")
+        groups[(2025,2,"promotion")]["rows"][1]["goals_for"]+=1
+        with self.assertRaises(ValueError):summarize(r)
+
+    def test_midtylland_fiscal_period_and_gross_profit(self):
+        d=load_registry("DK")
+        f={s["metric"]:s for s in d["finance"] if s["club"]=="FC Midtjylland"}
+        self.assertEqual(set(f),{"gross_profit","reported_company_staff_costs"})
+        self.assertEqual([x["period_months"] for x in f["gross_profit"]["seasons"]],[12,12,13,12,12])
+        self.assertEqual(f["gross_profit"]["seasons"][-1]["amount_dkk"],380685000)
+        self.assertEqual(f["reported_company_staff_costs"]["seasons"][-1]["amount_dkk"],226539000)
+        self.assertTrue(d["financial_projections"][0]["approximate"])
+        self.assertEqual(d["financial_projections"][0]["metric"],"profit_before_tax")
+        f["gross_profit"]["seasons"][2]["period_months"]=12
+        with self.assertRaises(ValueError):summarize(d)

@@ -769,3 +769,49 @@ existing D1 and five existing D2 protocol mappings are unchanged; 23 D1
 and four D2 still need explicit technical mapping/verification. All 41
 leagues remain in the research register, not automatically enabled for
 strict selections. Turkey D2 remains excluded.
+
+### Denmark D1 review (2026-12-21, fifth pass)
+
+The 12 current Superliga team IDs in the dated provider cache have been
+reconciled against the official DBU table (pool 506118, 17 matches per club).
+The rounded scored/conceded rates reconstruct the same aggregate goal totals
+for all 12 clubs. This is a useful independent aggregate check, not an
+independent per-match event/timing verification. Rule 5.3 of the official
+2026/27 Herre-DM regulations specifies the 22-round first stage, two groups
+of six with all points/goals carried into ten further rounds, the two
+relegations and the conditional final UEFA berth playoff. Rank 7 is not
+automatically a European qualifier.
+
+The Danish registry already distinguished the 22-match regular stage. Ten
+official final 32-match D1 group tables for 2021/22–2025/26 plus the
+2025/26 D2 promotion group are stored separately: 66 cumulative rows,
+not 66 additional club-season histories. The validator checks exact
+membership from the initial stage, 32 matches, point arithmetic and
+balanced ten-match increments. AC Horsens rose from sixth after 22
+matches to second in the promotion group, and Lyngby finished first.
+The 2022/23 Midtjylland final rank is seventh; 2024/25 it is second.
+Seven exact current clubs have two official incompatible lower-division
+or survival-group seasons, so their recurrent TOP1/2 status cannot be
+certified under the 4-of-5 rule. No positive TOP3/4 is inferred.
+
+The FC Midtjylland A/S official accounts furnish five seasons each of
+gross profit (not net turnover) and personnel expense in DKK; 2023/24
+was a 13-month period, and the 2024/25 accounts restate its comparative
+figures. The club's official 2026/27 pre-tax result forecast is about
+100m DKK, not a spending budget; the 5 September 2026 sporting director
+statement confirms the ambition of competing at the top domestically and
+playing in Europe, without establishing a precise league rank or UEFA
+competition. Five seasons of comparable first-team budgets and dated
+ambitions remain unverified.
+
+New D1 documentary worklist metadata applies to exact 2026/27 team/league
+identities; unknown or future-season identities are not accepted as
+verified. Both LDEM and +0.5 distinguish documentary-only D1 review
+from strict admission, leaving existing frozen observations and production
+unchanged. D1 Denmark is not added to the legacy production mapping.
+The audit now counts 64 main historical tables fully sourced for their
+stated stage, 11 supplemental official final split tables, 94 realized
+financial observations, four separately recorded projections and 13
+ambition notes. Scope: five original D1, five original D2, four
+documentary-only D2, one documentary-only D1; 22 D1 and four D2 still
+need explicit verification/mapping. Turkey D2 remains excluded.

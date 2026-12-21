@@ -1435,6 +1435,10 @@
     {
       "note": "La DBU publie séparément les champions définitifs, qui peuvent différer du leader de la phase régulière. Ne pas assimiler ce registre à la qualification européenne ni aux promotions.",
       "source_url": "https://www.dbu.dk/turneringer-og-resultater/landsdaekkende-turneringer-herrer/3f-superliga/"
+    },
+    {
+      "source_url": "https://www.dbu.dk/resultater/pulje/498884/stilling",
+      "note": "Les dix tableaux de D1 après la scission et le groupe promotion D2 2025/26 sont conservés séparément des tableaux à 22 matchs. AC Horsens 6e à 22 journées termine 2e après 32, Lyngby 1er ; ce sont les deux clubs montés. Ne pas déduire une montée du rang de phase régulière."
     }
   ],
   "finance_source_notes": [
@@ -1445,9 +1449,24 @@
     {
       "note": "Parken Sport & Entertainment inclut plusieurs segments non footballistiques; isoler le périmètre football de F.C. København, éviter le chiffre d'affaires consolidé comme proxy du budget sportif.",
       "source_url": "https://parken.dk/"
+    },
+    {
+      "club": "FC Midtjylland",
+      "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2024-2025.pdf#page=31",
+      "note": "Comparatif 2023/24 révisé entre frais externes et charges de personnel par le rapport 2024/25. Exercice de 13 mois, pas une année de 12 mois. Les valeurs sont des agrégats comptables de la société, pas un budget de joueurs."
+    },
+    {
+      "club": "FC Midtjylland",
+      "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2025-2026.pdf#page=13",
+      "note": "Prévision 2026/27 de résultat avant impôt aux environs de 100 M DKK, dépendant des transferts et de la Conference League ; pas un budget de dépenses ni une prévision de chiffre d’affaires."
     }
   ],
-  "promotion_rules": [],
+  "promotion_rules": [
+    {
+      "source_url": "https://cms.divisionsforeningen.dk/assets/9594e52f-ba79-4e16-bb11-44e7f89e2344",
+      "note": "Règlement 2026/27 §5.3 et §5.4 : 22 journées puis deux groupes de six, dix journées avec intégralité des points et buts conservés. En D1, le 7e dispute normalement un barrage européen contre le meilleur du groupe champion non déjà qualifié (exceptions liées à la coupe), les 11e et 12e descendent. En D2, les deux premiers du groupe promotion montent. Les places européennes exactes sont à vérifier saison par saison."
+    }
+  ],
   "ambition": [
     {
       "note": "FC Midtjylland: le communiqué du 13 octobre 2025 indique l'objectif de renforcer l'effectif et de réussir au Danemark et en Europe; ne prouve pas une catégorie TOP sur cinq saisons ni un objectif actuel.",
@@ -1463,6 +1482,13 @@
       "note": "AaB sporting director reaffirmed the same objective while noting insufficient performance in the promotion race; the head coach was dismissed. Does not itself establish a specific match stake.",
       "published_date": "2026-11-27",
       "source_url": "https://aabsport.dk/nyheder/2026/november/aab-og-steffen-hoejer-afslutter-samarbejdet/"
+    },
+    {
+      "club": "FC Midtjylland",
+      "season_start": 2026,
+      "published_date": "2026-09-05",
+      "source_url": "https://www.fcm.dk/nyheder/fodbolddirektoeren-efter-transfervinduet-vi-skal-hele-tiden-bygge-videre/",
+      "note": "Le directeur du football fixe une ambition de rester parmi les meilleurs du Danemark et jouer les compétitions européennes, tout en développant les jeunes. Aucun rang ou compétition UEFA précis n’est imposé ; ne suffit pas à qualifier un TOP."
     }
   ],
   "finance": [
@@ -1553,6 +1579,946 @@
           "source_url": "https://aabsport.dk/media/27258/aab-a-rsrapport-2025.pdf#page=7"
         }
       ]
+    },
+    {
+      "club": "FC Midtjylland",
+      "metric": "gross_profit",
+      "scope": "FC Midtjylland A/S, société de football ; bruttofortjeneste = agrégat recettes et coûts externes, pas chiffre d’affaires ni budget joueurs. Chiffres publiés en milliers de DKK, comparatif 2023/24 retraité et exercice de 13 mois.",
+      "currency": "DKK",
+      "period_basis": "sporting_fiscal_year",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_dkk": 245432000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2023,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2022-2023.pdf#page=16"
+        },
+        {
+          "season_start": 2022,
+          "amount_dkk": 346536000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2023,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2022-2023.pdf#page=16"
+        },
+        {
+          "season_start": 2023,
+          "amount_dkk": 210048000,
+          "precision_dkk": 1000,
+          "period_months": 13,
+          "report_year": 2025,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2024-2025.pdf#page=13"
+        },
+        {
+          "season_start": 2024,
+          "amount_dkk": 270722000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2025,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2024-2025.pdf#page=13"
+        },
+        {
+          "season_start": 2025,
+          "amount_dkk": 380685000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2026,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2025-2026.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "club": "FC Midtjylland",
+      "metric": "reported_company_staff_costs",
+      "scope": "FC Midtjylland A/S, société de football ; bruttofortjeneste = agrégat recettes et coûts externes, pas chiffre d’affaires ni budget joueurs. Chiffres publiés en milliers de DKK, comparatif 2023/24 retraité et exercice de 13 mois.",
+      "currency": "DKK",
+      "period_basis": "sporting_fiscal_year",
+      "seasons": [
+        {
+          "season_start": 2021,
+          "amount_dkk": 119397000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2023,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2022-2023.pdf#page=16"
+        },
+        {
+          "season_start": 2022,
+          "amount_dkk": 146005000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2023,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2022-2023.pdf#page=16"
+        },
+        {
+          "season_start": 2023,
+          "amount_dkk": 174580000,
+          "precision_dkk": 1000,
+          "period_months": 13,
+          "report_year": 2025,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2024-2025.pdf#page=13"
+        },
+        {
+          "season_start": 2024,
+          "amount_dkk": 209602000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2025,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2024-2025.pdf#page=13"
+        },
+        {
+          "season_start": 2025,
+          "amount_dkk": 226539000,
+          "precision_dkk": 1000,
+          "period_months": 12,
+          "report_year": 2026,
+          "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2025-2026.pdf#page=16"
+        }
+      ]
+    }
+  ],
+  "post_split_tables": [
+    {
+      "season_start": 2021,
+      "division": 1,
+      "group": "championship",
+      "source_url": "https://www.dbu.dk/resultater/pulje/380908/opslagstavle",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "F.C. København",
+          "played": 32,
+          "wins": 20,
+          "draws": 8,
+          "losses": 4,
+          "goals_for": 56,
+          "goals_against": 19,
+          "points": 68
+        },
+        {
+          "rank": 2,
+          "club": "FC Midtjylland",
+          "played": 32,
+          "wins": 20,
+          "draws": 5,
+          "losses": 7,
+          "goals_for": 59,
+          "goals_against": 33,
+          "points": 65
+        },
+        {
+          "rank": 3,
+          "club": "Silkeborg IF",
+          "played": 32,
+          "wins": 13,
+          "draws": 10,
+          "losses": 9,
+          "goals_for": 54,
+          "goals_against": 37,
+          "points": 49
+        },
+        {
+          "rank": 4,
+          "club": "Brøndby IF",
+          "played": 32,
+          "wins": 13,
+          "draws": 9,
+          "losses": 10,
+          "goals_for": 40,
+          "goals_against": 41,
+          "points": 48
+        },
+        {
+          "rank": 5,
+          "club": "AaB",
+          "played": 32,
+          "wins": 13,
+          "draws": 6,
+          "losses": 13,
+          "goals_for": 47,
+          "goals_against": 45,
+          "points": 45
+        },
+        {
+          "rank": 6,
+          "club": "Randers FC",
+          "played": 32,
+          "wins": 12,
+          "draws": 7,
+          "losses": 13,
+          "goals_for": 36,
+          "goals_against": 42,
+          "points": 43
+        }
+      ]
+    },
+    {
+      "season_start": 2021,
+      "division": 1,
+      "group": "survival",
+      "source_url": "https://www.dbu.dk/resultater/pulje/380909/stilling",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Viborg",
+          "played": 32,
+          "wins": 10,
+          "draws": 14,
+          "losses": 8,
+          "goals_for": 45,
+          "goals_against": 43,
+          "points": 44
+        },
+        {
+          "rank": 2,
+          "club": "OB",
+          "played": 32,
+          "wins": 8,
+          "draws": 14,
+          "losses": 10,
+          "goals_for": 45,
+          "goals_against": 46,
+          "points": 38
+        },
+        {
+          "rank": 3,
+          "club": "FC Nordsjælland",
+          "played": 32,
+          "wins": 8,
+          "draws": 12,
+          "losses": 12,
+          "goals_for": 38,
+          "goals_against": 47,
+          "points": 36
+        },
+        {
+          "rank": 4,
+          "club": "AGF",
+          "played": 32,
+          "wins": 6,
+          "draws": 12,
+          "losses": 14,
+          "goals_for": 31,
+          "goals_against": 43,
+          "points": 30
+        },
+        {
+          "rank": 5,
+          "club": "Vejle Boldklub",
+          "played": 32,
+          "wins": 7,
+          "draws": 8,
+          "losses": 17,
+          "goals_for": 31,
+          "goals_against": 60,
+          "points": 29
+        },
+        {
+          "rank": 6,
+          "club": "Sønderjyske Fodbold",
+          "played": 32,
+          "wins": 4,
+          "draws": 11,
+          "losses": 17,
+          "goals_for": 28,
+          "goals_against": 54,
+          "points": 23
+        }
+      ]
+    },
+    {
+      "season_start": 2022,
+      "division": 1,
+      "group": "championship",
+      "source_url": "https://dbu.dk/resultater/pulje/409107",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "F.C. København",
+          "played": 32,
+          "wins": 18,
+          "draws": 5,
+          "losses": 9,
+          "goals_for": 61,
+          "goals_against": 35,
+          "points": 59
+        },
+        {
+          "rank": 2,
+          "club": "FC Nordsjælland",
+          "played": 32,
+          "wins": 15,
+          "draws": 10,
+          "losses": 7,
+          "goals_for": 50,
+          "goals_against": 35,
+          "points": 55
+        },
+        {
+          "rank": 3,
+          "club": "AGF",
+          "played": 32,
+          "wins": 14,
+          "draws": 9,
+          "losses": 9,
+          "goals_for": 42,
+          "goals_against": 31,
+          "points": 51
+        },
+        {
+          "rank": 4,
+          "club": "Viborg",
+          "played": 32,
+          "wins": 14,
+          "draws": 9,
+          "losses": 9,
+          "goals_for": 44,
+          "goals_against": 35,
+          "points": 51
+        },
+        {
+          "rank": 5,
+          "club": "Brøndby IF",
+          "played": 32,
+          "wins": 12,
+          "draws": 8,
+          "losses": 12,
+          "goals_for": 48,
+          "goals_against": 52,
+          "points": 44
+        },
+        {
+          "rank": 6,
+          "club": "Randers FC",
+          "played": 32,
+          "wins": 10,
+          "draws": 11,
+          "losses": 11,
+          "goals_for": 40,
+          "goals_against": 47,
+          "points": 41
+        }
+      ]
+    },
+    {
+      "season_start": 2022,
+      "division": 1,
+      "group": "survival",
+      "source_url": "https://www.dbu.dk/resultater/pulje/409108",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "FC Midtjylland",
+          "played": 32,
+          "wins": 13,
+          "draws": 12,
+          "losses": 7,
+          "goals_for": 55,
+          "goals_against": 39,
+          "points": 51
+        },
+        {
+          "rank": 2,
+          "club": "OB",
+          "played": 32,
+          "wins": 12,
+          "draws": 10,
+          "losses": 10,
+          "goals_for": 47,
+          "goals_against": 53,
+          "points": 46
+        },
+        {
+          "rank": 3,
+          "club": "Silkeborg IF",
+          "played": 32,
+          "wins": 11,
+          "draws": 8,
+          "losses": 13,
+          "goals_for": 44,
+          "goals_against": 49,
+          "points": 41
+        },
+        {
+          "rank": 4,
+          "club": "Lyngby BK",
+          "played": 32,
+          "wins": 6,
+          "draws": 10,
+          "losses": 16,
+          "goals_for": 30,
+          "goals_against": 49,
+          "points": 28
+        },
+        {
+          "rank": 5,
+          "club": "AC Horsens",
+          "played": 32,
+          "wins": 7,
+          "draws": 7,
+          "losses": 18,
+          "goals_for": 33,
+          "goals_against": 58,
+          "points": 28
+        },
+        {
+          "rank": 6,
+          "club": "AaB",
+          "played": 32,
+          "wins": 6,
+          "draws": 9,
+          "losses": 17,
+          "goals_for": 34,
+          "goals_against": 45,
+          "points": 27
+        }
+      ]
+    },
+    {
+      "season_start": 2023,
+      "division": 1,
+      "group": "championship",
+      "source_url": "https://www.dbu.dk/resultater/pulje/437001",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "FC Midtjylland",
+          "played": 32,
+          "wins": 19,
+          "draws": 6,
+          "losses": 7,
+          "goals_for": 62,
+          "goals_against": 43,
+          "points": 63
+        },
+        {
+          "rank": 2,
+          "club": "Brøndby IF",
+          "played": 32,
+          "wins": 18,
+          "draws": 8,
+          "losses": 6,
+          "goals_for": 60,
+          "goals_against": 35,
+          "points": 62
+        },
+        {
+          "rank": 3,
+          "club": "F.C. København",
+          "played": 32,
+          "wins": 18,
+          "draws": 5,
+          "losses": 9,
+          "goals_for": 64,
+          "goals_against": 38,
+          "points": 59
+        },
+        {
+          "rank": 4,
+          "club": "FC Nordsjælland",
+          "played": 32,
+          "wins": 16,
+          "draws": 10,
+          "losses": 6,
+          "goals_for": 60,
+          "goals_against": 34,
+          "points": 58
+        },
+        {
+          "rank": 5,
+          "club": "AGF",
+          "played": 32,
+          "wins": 11,
+          "draws": 11,
+          "losses": 10,
+          "goals_for": 42,
+          "goals_against": 46,
+          "points": 44
+        },
+        {
+          "rank": 6,
+          "club": "Silkeborg IF",
+          "played": 32,
+          "wins": 10,
+          "draws": 6,
+          "losses": 16,
+          "goals_for": 39,
+          "goals_against": 50,
+          "points": 36
+        }
+      ]
+    },
+    {
+      "season_start": 2023,
+      "division": 1,
+      "group": "survival",
+      "source_url": "https://www.dbu.dk/resultater/pulje/437003",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Randers FC",
+          "played": 32,
+          "wins": 10,
+          "draws": 11,
+          "losses": 11,
+          "goals_for": 41,
+          "goals_against": 49,
+          "points": 41
+        },
+        {
+          "rank": 2,
+          "club": "Viborg",
+          "played": 32,
+          "wins": 11,
+          "draws": 7,
+          "losses": 14,
+          "goals_for": 38,
+          "goals_against": 48,
+          "points": 40
+        },
+        {
+          "rank": 3,
+          "club": "Vejle Boldklub",
+          "played": 32,
+          "wins": 9,
+          "draws": 9,
+          "losses": 14,
+          "goals_for": 32,
+          "goals_against": 36,
+          "points": 36
+        },
+        {
+          "rank": 4,
+          "club": "Lyngby BK",
+          "played": 32,
+          "wins": 9,
+          "draws": 9,
+          "losses": 14,
+          "goals_for": 39,
+          "goals_against": 53,
+          "points": 36
+        },
+        {
+          "rank": 5,
+          "club": "OB",
+          "played": 32,
+          "wins": 8,
+          "draws": 8,
+          "losses": 16,
+          "goals_for": 37,
+          "goals_against": 48,
+          "points": 32
+        },
+        {
+          "rank": 6,
+          "club": "Hvidovre",
+          "played": 32,
+          "wins": 4,
+          "draws": 8,
+          "losses": 20,
+          "goals_for": 27,
+          "goals_against": 61,
+          "points": 20
+        }
+      ]
+    },
+    {
+      "season_start": 2024,
+      "division": 1,
+      "group": "championship",
+      "source_url": "https://www.dbu.dk/resultater/pulje/467320",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "F.C. København",
+          "played": 32,
+          "wins": 18,
+          "draws": 9,
+          "losses": 5,
+          "goals_for": 60,
+          "goals_against": 33,
+          "points": 63
+        },
+        {
+          "rank": 2,
+          "club": "FC Midtjylland",
+          "played": 32,
+          "wins": 19,
+          "draws": 5,
+          "losses": 8,
+          "goals_for": 64,
+          "goals_against": 42,
+          "points": 62
+        },
+        {
+          "rank": 3,
+          "club": "Brøndby IF",
+          "played": 32,
+          "wins": 13,
+          "draws": 12,
+          "losses": 7,
+          "goals_for": 58,
+          "goals_against": 46,
+          "points": 51
+        },
+        {
+          "rank": 4,
+          "club": "Randers FC",
+          "played": 32,
+          "wins": 13,
+          "draws": 9,
+          "losses": 10,
+          "goals_for": 57,
+          "goals_against": 50,
+          "points": 48
+        },
+        {
+          "rank": 5,
+          "club": "FC Nordsjælland",
+          "played": 32,
+          "wins": 13,
+          "draws": 7,
+          "losses": 12,
+          "goals_for": 53,
+          "goals_against": 56,
+          "points": 46
+        },
+        {
+          "rank": 6,
+          "club": "AGF",
+          "played": 32,
+          "wins": 10,
+          "draws": 10,
+          "losses": 12,
+          "goals_for": 53,
+          "goals_against": 46,
+          "points": 40
+        }
+      ]
+    },
+    {
+      "season_start": 2024,
+      "division": 1,
+      "group": "survival",
+      "source_url": "https://www.dbu.dk/resultater/pulje/467321",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Silkeborg IF",
+          "played": 32,
+          "wins": 13,
+          "draws": 10,
+          "losses": 9,
+          "goals_for": 56,
+          "goals_against": 41,
+          "points": 49
+        },
+        {
+          "rank": 2,
+          "club": "Viborg",
+          "played": 32,
+          "wins": 12,
+          "draws": 11,
+          "losses": 9,
+          "goals_for": 57,
+          "goals_against": 50,
+          "points": 47
+        },
+        {
+          "rank": 3,
+          "club": "Sønderjyske Fodbold",
+          "played": 32,
+          "wins": 10,
+          "draws": 7,
+          "losses": 15,
+          "goals_for": 47,
+          "goals_against": 64,
+          "points": 37
+        },
+        {
+          "rank": 4,
+          "club": "Vejle Boldklub",
+          "played": 32,
+          "wins": 7,
+          "draws": 7,
+          "losses": 18,
+          "goals_for": 37,
+          "goals_against": 64,
+          "points": 28
+        },
+        {
+          "rank": 5,
+          "club": "Lyngby BK",
+          "played": 32,
+          "wins": 5,
+          "draws": 12,
+          "losses": 15,
+          "goals_for": 26,
+          "goals_against": 43,
+          "points": 27
+        },
+        {
+          "rank": 6,
+          "club": "AaB",
+          "played": 32,
+          "wins": 5,
+          "draws": 9,
+          "losses": 18,
+          "goals_for": 34,
+          "goals_against": 67,
+          "points": 24
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 1,
+      "group": "championship",
+      "source_url": "https://www.dbu.dk/resultater/pulje/498492",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "AGF",
+          "played": 32,
+          "wins": 19,
+          "draws": 10,
+          "losses": 3,
+          "goals_for": 62,
+          "goals_against": 32,
+          "points": 67
+        },
+        {
+          "rank": 2,
+          "club": "FC Midtjylland",
+          "played": 32,
+          "wins": 16,
+          "draws": 12,
+          "losses": 4,
+          "goals_for": 72,
+          "goals_against": 36,
+          "points": 60
+        },
+        {
+          "rank": 3,
+          "club": "FC Nordsjælland",
+          "played": 32,
+          "wins": 15,
+          "draws": 5,
+          "losses": 12,
+          "goals_for": 51,
+          "goals_against": 46,
+          "points": 50
+        },
+        {
+          "rank": 4,
+          "club": "Brøndby IF",
+          "played": 32,
+          "wins": 13,
+          "draws": 6,
+          "losses": 13,
+          "goals_for": 44,
+          "goals_against": 35,
+          "points": 45
+        },
+        {
+          "rank": 5,
+          "club": "Viborg",
+          "played": 32,
+          "wins": 13,
+          "draws": 5,
+          "losses": 14,
+          "goals_for": 49,
+          "goals_against": 51,
+          "points": 44
+        },
+        {
+          "rank": 6,
+          "club": "Sønderjyske Fodbold",
+          "played": 32,
+          "wins": 12,
+          "draws": 8,
+          "losses": 12,
+          "goals_for": 44,
+          "goals_against": 49,
+          "points": 44
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 1,
+      "group": "survival",
+      "source_url": "https://dbu.dk/resultater/pulje/498493",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "F.C. København",
+          "played": 32,
+          "wins": 15,
+          "draws": 6,
+          "losses": 11,
+          "goals_for": 67,
+          "goals_against": 44,
+          "points": 51
+        },
+        {
+          "rank": 2,
+          "club": "OB",
+          "played": 32,
+          "wins": 11,
+          "draws": 8,
+          "losses": 13,
+          "goals_for": 51,
+          "goals_against": 60,
+          "points": 41
+        },
+        {
+          "rank": 3,
+          "club": "Silkeborg IF",
+          "played": 32,
+          "wins": 10,
+          "draws": 6,
+          "losses": 16,
+          "goals_for": 41,
+          "goals_against": 67,
+          "points": 36
+        },
+        {
+          "rank": 4,
+          "club": "Randers FC",
+          "played": 32,
+          "wins": 9,
+          "draws": 8,
+          "losses": 15,
+          "goals_for": 33,
+          "goals_against": 47,
+          "points": 35
+        },
+        {
+          "rank": 5,
+          "club": "FC Fredericia",
+          "played": 32,
+          "wins": 9,
+          "draws": 7,
+          "losses": 16,
+          "goals_for": 45,
+          "goals_against": 68,
+          "points": 34
+        },
+        {
+          "rank": 6,
+          "club": "Vejle Boldklub",
+          "played": 32,
+          "wins": 5,
+          "draws": 9,
+          "losses": 18,
+          "goals_for": 36,
+          "goals_against": 60,
+          "points": 24
+        }
+      ]
+    },
+    {
+      "season_start": 2025,
+      "division": 2,
+      "group": "promotion",
+      "source_url": "https://dbu.dk/resultater/pulje/498884",
+      "source_type": "official_final_group_table",
+      "rows": [
+        {
+          "rank": 1,
+          "club": "Lyngby BK",
+          "played": 32,
+          "wins": 18,
+          "draws": 6,
+          "losses": 8,
+          "goals_for": 69,
+          "goals_against": 36,
+          "points": 60
+        },
+        {
+          "rank": 2,
+          "club": "AC Horsens",
+          "played": 32,
+          "wins": 15,
+          "draws": 9,
+          "losses": 8,
+          "goals_for": 42,
+          "goals_against": 27,
+          "points": 54
+        },
+        {
+          "rank": 3,
+          "club": "Esbjerg fB",
+          "played": 32,
+          "wins": 15,
+          "draws": 7,
+          "losses": 10,
+          "goals_for": 45,
+          "goals_against": 43,
+          "points": 52
+        },
+        {
+          "rank": 4,
+          "club": "Hillerød Fodbold",
+          "played": 32,
+          "wins": 13,
+          "draws": 11,
+          "losses": 8,
+          "goals_for": 42,
+          "goals_against": 43,
+          "points": 50
+        },
+        {
+          "rank": 5,
+          "club": "Hvidovre",
+          "played": 32,
+          "wins": 11,
+          "draws": 13,
+          "losses": 8,
+          "goals_for": 43,
+          "goals_against": 39,
+          "points": 46
+        },
+        {
+          "rank": 6,
+          "club": "Kolding IF",
+          "played": 32,
+          "wins": 10,
+          "draws": 8,
+          "losses": 14,
+          "goals_for": 37,
+          "goals_against": 40,
+          "points": 38
+        }
+      ]
+    }
+  ],
+  "financial_projections": [
+    {
+      "club": "FC Midtjylland",
+      "season_start": 2026,
+      "kind": "forecast",
+      "metric": "profit_before_tax",
+      "scope": "FC Midtjylland A/S, prévision de résultat avant impôt, dépendant des transferts et de la Conference League ; pas un budget de dépenses.",
+      "currency": "DKK",
+      "amount_dkk": 100000000,
+      "precision_dkk": 1000000,
+      "approximate": true,
+      "published_date": "2026-10-09",
+      "source_url": "https://www.fcm.dk/app/uploads/Aarsrapport-for-FC-Midtjylland-2025-2026.pdf#page=13"
     }
   ]
 }

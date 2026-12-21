@@ -21,7 +21,7 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "www.bundesliga.at", "cdn.bundesliga.at", "www.2liga.at", "www.lask.at",
            "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
            "clublogin.spfl.co.uk", "cdn.celticfc.com",
-           "www.dbu.dk", "dbu.dk", "www.tff.org", "www.sl2.gr",
+           "www.dbu.dk", "dbu.dk", "cms.divisionsforeningen.dk", "www.tff.org", "www.sl2.gr",
            "www.fcm.dk", "parken.dk", "aabsport.dk", "www.gskallithea.gr",
            "www.premierleague.com", "www.efl.com", "www.dcfc.co.uk", "www.sportresolutions.com",
            "www.heartsfc.co.uk", "cdn.shopify.com", "images.gc.hibsfcservices.co.uk",
@@ -227,6 +227,28 @@ def summarize(registry):
     expected_tables = {(y, d, g) for y in years for d in (1, 2)
                        for g in (("North", "South") if c == "GR" and d == 2 else (None,))}
     require(tables == expected_tables, "missing top-tier table")
+    # Post-split DBU tables are cumulative (32 matches), not extra club-seasons.
+    # Require exact top/bottom-six membership and balanced ten-match deltas.
+    postseason = registry.get("post_split_tables", [])
+    known_groups = {(y,1,g) for y in years for g in ("championship","survival")} | {(2025,2,"promotion")}
+    require(not postseason or c=="DK", "unexpected split supplement")
+    if c=="DK":
+        require(len(postseason)==len(known_groups) and {(t["season_start"],t["division"],t["group"]) for t in postseason}==known_groups,
+                "incomplete Danish final groups")
+        for t in postseason:
+            y,d,g=t["season_start"],t["division"],t["group"]
+            require(t["source_type"]=="official_final_group_table" and source_ok(t["source_url"],{"www.dbu.dk","dbu.dk"}), "split source")
+            regular=next(s["rows"] for s in registry["seasons"] if (s["season_start"],s["division"])==(y,d))
+            prev={r["club"]:r for r in (regular[6:] if g=="survival" else regular[:6])}
+            rows=t["rows"]
+            require([r["rank"] for r in rows]==list(range(1,7)) and {r["club"] for r in rows}==set(prev), "invalid split pool membership")
+            for r in rows:
+                row_ok(r,32,t["source_url"])
+                require(all(r[k]>=prev[r["club"]][k] for k in FIELDS), "negative split increments")
+            delta={k:sum(r[k]-prev[r["club"]][k] for r in rows) for k in FIELDS}
+            require(delta["played"]==60 and delta["wins"]==delta["losses"]
+                    and delta["goals_for"]==delta["goals_against"] and delta["draws"]%2==0
+                    and all(a["points"]>=b["points"] for a,b in zip(rows,rows[1:])), "unbalanced split group")
     withdrawals = registry.get("withdrawals", [])
     require(len(withdrawals) == (1 if c in ("BE", "AT", "TR") else 0), "unexpected withdrawal")
     for w in withdrawals:
@@ -262,8 +284,10 @@ def summarize(registry):
         require(currency == "EUR" or (c == "SC" and currency == "GBP")
                 or (c == "DK" and currency == "DKK"), "invalid finance currency")
         calendar = f.get("period_basis") == "calendar_year"
-        require(f.get("period_basis") in (None, "calendar_year")
-                and (currency == "DKK") == calendar, "finance period basis")
+        sporting_fiscal = f.get("period_basis") == "sporting_fiscal_year"
+        require(f.get("period_basis") in (None, "calendar_year", "sporting_fiscal_year")
+                and (currency == "DKK") == (calendar or sporting_fiscal)
+                and (not sporting_fiscal or (c=="DK" and f["club"]=="FC Midtjylland")), "finance period basis")
         year_key = "fiscal_year" if calendar else "season_start"
         require(len(f["seasons"]) == len({s[year_key] for s in f["seasons"]}), "duplicate finance year")
         amount_key = "amount_" + currency.lower()
@@ -273,6 +297,8 @@ def summarize(registry):
                     and v[amount_key] >= 0 and not other_amounts.intersection(v)
                     and (not calendar or "season_start" not in v)
                     and source_ok(v["source_url"], PRIMARY), "invalid financial record")
+            if sporting_fiscal:
+                require(v.get("period_months")== (13 if v[year_key]==2023 else 12), "incorrect FCM fiscal duration")
             if "published_date" in v:
                 require(date(v[year_key]+1, 1, 1) <= date.fromisoformat(v["published_date"]) <= day,
                         "misdated financial statement")
@@ -282,17 +308,22 @@ def summarize(registry):
     for v in registry.get("financial_projections", []):
         key = (v["club"], v["season_start"], v["kind"], v["metric"])
         y = v["season_start"]
+        currency = v.get("currency","EUR")
+        amount_key, precision_key = "amount_"+currency.lower(), "precision_"+currency.lower()
+        require(currency=="EUR" or (c=="DK" and currency=="DKK"), "projection currency")
+        require(not ({"amount_eur","amount_dkk","amount_gbp"}-{amount_key}).intersection(v), "mixed projection currency")
         require(key not in projections and v["club"] in clubs and type(y) is int
                 and y in years | {day.year}
                 and v["kind"] in ("budget", "forecast")
-                and v["metric"] in ("turnover", "reported_costs")
-                and type(v["amount_eur"]) is int and v["amount_eur"] >= 0
-                and type(v["precision_eur"]) is int and v["precision_eur"] > 0
+                and v["metric"] in ("turnover", "reported_costs", "profit_before_tax")
+                and type(v[amount_key]) is int and v[amount_key] >= 0
+                and type(v[precision_key]) is int and v[precision_key] > 0
                 and v["scope"] and source_ok(v["source_url"], PRIMARY)
                 and date(y, 1, 1) <= date.fromisoformat(v["published_date"])
                 <= min(day, date(y+1, 6, 30)), "invalid financial projection")
         projections.add(key)
     return dict(country=c,tables=len(tables),official_full_tables=official,
+                official_post_split_tables=len(postseason),post_split_rows=sum(len(t["rows"]) for t in postseason),
                 official_rank_points_corroborated=rank_confirmed,
                 club_seasons=len(memberships),lower_seasons=len(lower),clubs=len(clubs),
                 reserve_teams=len(reserves),complete_top_two_histories=top_two,

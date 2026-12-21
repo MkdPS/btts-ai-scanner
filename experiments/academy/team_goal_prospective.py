@@ -12,6 +12,7 @@ from experiments.model_validation import ldem_shadow, shadow
 from experiments.model_validation.ldem_research import basic_stats
 from experiments.team_goal_a.backtest import Match
 from .protocol import classify, claim, evidence_ok, LEVELS
+from .d1_scope import review_scope as d1_review_scope
 from app.team_goal_evidence import DIVISIONS
 from .structural_evidence import load_registry, fixture_hold, scope_pending
 from .d2_prospective import factual_candidates, final_score, TOP_CONTEXT, key
@@ -73,6 +74,8 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
     for row in fresh['observations'].values():
         ident=row['research_identity'];kick=timestamp(row['kickoff_datetime_utc']);hist=timestamp(row['history_generated_at'])
         if scope_pending(ident) or not is_fresh or not now<kick<now+timedelta(days=7) or hist.date()!=now.date():continue
+        d1_scope=d1_review_scope(ident,now.date().isoformat())
+        if d1_scope and d1_scope['status']!='documentary_only':continue
         coverage+=1
         hold=fixture_hold(row,registry,now)
         for method,side in factual_candidates(row):
@@ -80,9 +83,11 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
             k=key(row,METHOD,side)
             if k in state['observations']:continue
             dossier={k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':k,'method':METHOD,'side':side,'status':'needs_context_and_recheck','division_status':'mapped_d1' if ident['league_id'] in DIVISIONS else 'requires_official_d1_verification'}
+            if d1_scope:
+                dossier.update(status='documentary_only_pending_top_dossier',division_status='mapped_d1_documentary_only',d1_documentary_scope=d1_scope)
             if hold:
                 holds.append(dossier|{'status':'official_fixture_hold','fixture_evidence':hold});continue
-            c=context(row,side,reviews['reviews'].get(k),now) if kick.date()==now.date() and now>=START else None
+            c=context(row,side,reviews['reviews'].get(k),now) if kick.date()==now.date() and now>=START and not d1_scope else None
             if c:
                 state['observations'][k]={'source':row,'side':side,'context':c};new+=1
             else:queue.append(dossier)
@@ -115,3 +120,4 @@ def main():
     print(json.dumps({'worklist':len(d['rows']),'strict':r['strict']}))
 
 if __name__=='__main__':main()
+
