@@ -421,3 +421,42 @@ rights and match-context evidence independently before any admission.
 PYTHONPATH=. python -m experiments.academy.country_sporting_documentary
 PYTHONPATH=. python -m unittest discover -s tests -p 'test_academy_country_sporting_documentary.py' -v
 ```
+
+### Portugal, Belgium and Netherlands documentary expansion (2026-12-21)
+
+The same read-only register now contains 30 additional regular-season/stage
+tables for 2021/22–2025/26 (522 club-season rows, 123 separate club identities).
+The previous country registries and production/rule/history files are unchanged.
+
+- Portugal: 180 rows, 46 identities, 28 five-season top-two-tier histories.
+  Three complete primary tables; seven secondary tables with official rank
+  and points corroboration in undated dynamic league archives. Those archives
+  display AFS retrospectively for UD Vilafranquense: keep the historical names
+  separate pending legal-identity evidence. BSAD is not CF Os Belenenses.
+  The recorded Benfica–BSAD 7–0 is included in league totals, not treated
+  as a complete event history. Official tiebreak order corrects 2024/25 D1
+  equal-point teams. Leixões' one-point deduction is documented.
+- Belgium: 152 rows, 39 identities, 22 five-season top-two-tier histories.
+  Two primary club-published regular-stage tables, eight secondary. D1 has
+  18 clubs in the first two seasons and 16 thereafter. D2 has 8, 12, 16, 15
+  and 17 ranked clubs respectively (28, 22, 30, 28 and 32 matches). The
+  2022/23 D2 group stage and all D1 playoffs require separate evidence.
+  Deinze's 2024 bankruptcy is documented independently of the 15-club
+  post-withdrawal table. Lierse's documented rename is normalized only
+  within the five-season window; no merger with the old insolvent club.
+  Possible Lokeren rename and three point-deduction causes remain open.
+- Netherlands: 190 rows, 38 identities, all with five seasons in D1 or D2.
+  All ten tables remain secondary; no primary rank/points corroboration
+  claimed. Four reserve teams are explicitly separated; 2025/26 KNVB
+  promotion rules exclude them from Eredivisie promotion. Three of five
+  point discrepancies are supported by official decisions; the aggregate
+  2024/25 Vitesse and 2021/22 Helmond deductions remain unconfirmed in cause.
+
+Financial evidence is deliberately distinct: five Ajax NV net-turnover
+observations and two Benfica SAD operating-revenue observations (excluding
+player rights) are not playing budgets, comparative financial disparities,
+or objectives. Belgium financial archives remain leads, not verified club
+budgets. The checks establish completeness and arithmetic consistency of
+these particular standings, not the authenticity of every secondary row,
+not a verified 4-of-5 structural category, and not betting profitability.
+No strict classifications or production selections are generated.

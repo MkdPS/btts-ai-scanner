@@ -7,7 +7,8 @@ from experiments.academy.country_sporting_documentary import load_registry, summ
 class CountrySportingDocumentaryTests(unittest.TestCase):
     def test_coverage_and_no_selection(self):
         for country, rows, official, corroborated, lower in (
-            ("ES", 210, 10, 0, 10), ("IT", 200, 0, 7, 0), ("FR", 190, 0, 0, 0)
+            ("ES", 210, 10, 0, 10), ("IT", 200, 0, 7, 0), ("FR", 190, 0, 0, 0),
+            ("PT", 180, 3, 7, 0), ("BE", 152, 2, 0, 0), ("NL", 190, 0, 0, 0)
         ):
             with self.subTest(country=country):
                 out = summarize(load_registry(country))
@@ -71,3 +72,39 @@ class CountrySportingDocumentaryTests(unittest.TestCase):
         reg["seasons"][0]["rows"][0]["goals_for"] += 1
         with self.assertRaises(ValueError):
             summarize(reg)
+
+    def test_portugal_rank_and_separate_historical_identity(self):
+        reg = load_registry("PT")
+        tab = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual(tab[(2024,1)]["rows"][10]["club"], "Rio Ave FC")
+        self.assertEqual(tab[(2024,1)]["rows"][15]["club"], "AVS Futebol SAD")
+        self.assertEqual(tab[(2021,2)]["rows"][11]["club"], "UD Vilafranquense")
+        self.assertEqual(tab[(2022,2)]["rows"][15]["club"], "BSAD")
+        self.assertEqual(tab[(2023,2)]["rows"][17]["club"], "CF Os Belenenses")
+        self.assertEqual(tab[(2021,1)]["official_rank_source"]["date_status"], "undated_dynamic_archive")
+        self.assertEqual(tab[(2022,2)]["rows"][14]["points_adjustment"]["source_type"], "official")
+
+    def test_belgian_phases_and_withdrawal(self):
+        reg = load_registry("BE")
+        tab = {(s["season_start"], s["division"]): s for s in reg["seasons"]}
+        self.assertEqual(tab[(2021,2)]["rows"][0]["played"], 28)
+        self.assertEqual(tab[(2022,2)]["rows"][0]["played"], 22)
+        self.assertEqual(tab[(2022,2)]["stage"], "regular_stage")
+        self.assertEqual(tab[(2024,2)]["rows"][0]["played"], 28)
+        self.assertEqual(len(tab[(2024,2)]["rows"]), 15)
+        self.assertNotIn("Deinze", [r["club"] for r in tab[(2024,2)]["rows"]])
+        self.assertEqual(reg["withdrawals"][0]["club"], "Deinze")
+        tab[(2022,2)]["stage"] = "regular_season"
+        with self.assertRaises(ValueError):
+            summarize(reg)
+
+    def test_dutch_reserves_and_finance_not_budget(self):
+        reg = load_registry("NL")
+        self.assertEqual(len(reg["reserve_teams"]), 4)
+        self.assertEqual(summarize(reg)["complete_top_two_histories"], 38)
+        self.assertEqual(reg["finance"][0]["metric"], "net_turnover")
+        self.assertEqual(len(reg["finance"][0]["seasons"]), 5)
+        tab = next(s for s in reg["seasons"] if (s["season_start"], s["division"]) == (2025,2))
+        row = next(r for r in tab["rows"] if r["club"] == "Vitesse")
+        self.assertEqual(row["points_adjustment"]["value"], -12)
+        self.assertEqual(row["points_adjustment"]["source_type"], "official")
