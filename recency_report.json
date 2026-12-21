@@ -1,12 +1,12 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-20T23:36:49.042190+00:00",
+  "updated_at": "2026-12-21T01:15:12.499168+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
   "rho_recent": -0.032,
   "capture": {
-    "new": 0,
+    "new": 23,
     "excluded": {
       "already_frozen": 101,
       "unmatched_or_ambiguous_league_archive": 2
@@ -15,20 +15,20 @@
       "outside_domestic_whitelist": 613
     },
     "source_admission": {
-      "new": 103,
+      "new": 126,
       "excluded": {
         "already_settled_or_kickoff_conflict": 1
       }
     }
   },
   "market": "BTTS",
-  "captured": 167,
+  "captured": 190,
   "decided": 65,
-  "unresolved": 102,
+  "unresolved": 125,
   "resolution": {
     "settled": 65,
     "awaiting_verified_result": 1,
-    "awaiting_result": 101
+    "awaiting_result": 124
   },
   "models": {
     "current": {
@@ -100,8 +100,8 @@
           "observed": 50.0
         }
       ],
-      "selected_total": 7,
-      "selected_unresolved": 3
+      "selected_total": 10,
+      "selected_unresolved": 6
     },
     "league_rate": {
       "evaluated": 65,
