@@ -369,3 +369,55 @@ Wiesbaden the playoff opportunity. A league rank alone is not a promotion
 right, a structural TOP category, or an ambition. This supplement is
 independent from all eligibility paths; the figures refer to the 44 clubs
 already in the D1/D2 register, not every German club.
+
+### Spain, Italy and France: separate documentary registers (21 December 2026)
+
+Three isolated registers cover the ten regular-season D1/D2 tables per
+country, 2021/22–2025/26. The validator
+`country_sporting_documentary.py` distinguishes first-party tables from
+secondary statistical archives and independently corroborated official final
+rank/points. It checks the correct league sizes, membership, match counts,
+point adjustments and balance of goals and results. It does not authenticate
+external sources, infer TOP, or feed eligibility/production. Absence from the
+top two tiers is not assumed to be a particular lower tier.
+
+- Spain: 210 top-two-tier rows across 53 identities (including two distinct
+  reserve teams); all ten final tables use official federation/club records.
+  The RFEF 2022/23 D2 archive omits two final fixtures; the full Racing club
+  standings and LaLiga matchday 42 resolve this. Ten separate D3 records cover
+  some of the missing history; 34 identities have five documented seasons, 45
+  club-seasons still lack tier evidence. Real Madrid's five retrospective
+  operating-revenue observations and Leganés' historical maintenance objective
+  are partial financial and ambition evidence only. The official squad-cost
+  limit archive is a regulatory ceiling, not actual budget or expenditure.
+- Italy: 200 rows across 56 identities, 26 with all five seasons in the
+  top two tiers. Match totals use secondary sources; 7/10 tables have
+  separately verified official rank and points, including all five Serie B
+  seasons. Apply official tiebreak order, and use the 11 June 2025 revised
+  Serie B standings (Brescia 18th, 39 points after a four-point deduction),
+  superseding the May release. The other three tables remain secondary.
+  Club identities after insolvency/reorganization and post-season licensing
+  are separate checks. FIGC aggregate financial reports are not club budgets.
+- France: 190 rows across 47 identities, 29 with all five seasons in the top
+  two tiers. These are secondary final tables, not yet official corroborated
+  rank/points tables. LFP disciplinary decisions corroborate four of the six
+  observed points discrepancies; the Lyon and Bastia cases still need their
+  final decision. Bordeaux–Rodez 2022/23 was awarded administratively, not an
+  observed goal-event sequence. The DNCG archives supply a path to individual
+  accounts but are not yet a complete five-season financial register.
+
+A supplementary local OpenFootball regular-season totals check (no playoffs)
+found 15 of 18 available season/division files agree at the **multiset of club
+W/D/L/GF/GA totals** level; it does not prove club identity, rank or source
+authenticity. Three files have missing final scores: Spain 2024/25 D2
+453/462, Italy 2024/25 D1 370/380, France 2025/26 D1 305/306. Twelve of the
+30 tables had no local file for this comparison. No historical input file or
+past result was edited. This is coverage research, not a backtest or a
+profitability measurement. No strict classification or production selection
+has been issued; complete all required seasonal financial, ambition, access
+rights and match-context evidence independently before any admission.
+
+```bash
+PYTHONPATH=. python -m experiments.academy.country_sporting_documentary
+PYTHONPATH=. python -m unittest discover -s tests -p 'test_academy_country_sporting_documentary.py' -v
+```
