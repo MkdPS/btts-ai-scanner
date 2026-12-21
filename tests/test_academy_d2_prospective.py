@@ -2,9 +2,11 @@ import copy,unittest
 from datetime import timedelta
 from test_academy_prospective import NOW, inputs, source_review
 from experiments.academy.d2_prospective import empty_state,empty_reviews,capture,report,key,context,PROTOCOL
-from experiments.academy.promotion import classify_d2, indicative_level, structurally_eligible
+from experiments.academy.promotion import D2_LEAGUES, classify_d2, indicative_level, structurally_eligible
 from experiments.model_validation import ldem_shadow
 from app.academy_report import d2_report_status
+from experiments.academy.d2_scope import DOCUMENTARY, review_scope
+from experiments.academy.structural_evidence import scope_pending
 
 L='l_4DWyTT'
 
@@ -71,7 +73,33 @@ class PromotionTest(unittest.TestCase):
         self.assertIsNone(context(row,'ldem','away',dossier(row,target_level='TOP3'),NOW))
         self.assertIsNone(context(row,'team_goal','away',dossier(row,'team_goal',target_level='TOP4',opponent_level='OTHER'),NOW))
         self.assertIsNone(context(row,'ldem','away',r,NOW+timedelta(hours=1,minutes=55)))
+    def test_new_rosters_are_review_only(self):
+        def replace(obj, aliases):
+            if isinstance(obj,dict):return {aliases.get(k,k):replace(v,aliases) for k,v in obj.items()}
+            if isinstance(obj,list):return [replace(v,aliases) for v in obj]
+            return aliases.get(obj,obj) if isinstance(obj,str) else obj
+        for lid,info in DOCUMENTARY.items():
+            home,away=list(info['roster'])[:2]
+            data=tuple(replace(obj,{'h':home,'a':away,'GER':info['country']}) for obj in inputs(league=lid))
+            state=empty_state();q=enroll(state,data)
+            self.assertEqual(q['coverage'],1)
+            self.assertEqual(len(q['queue']['ldem']),1)
+            self.assertEqual(len(q['queue']['team_goal']),1)
+            self.assertEqual(q['queue']['ldem'][0]['status'],'documentary_only_pending_top_dossier')
+            self.assertEqual(state['observations'],{})
+            self.assertNotIn(lid, D2_LEAGUES)
+            ident=q['queue']['ldem'][0]['research_identity']
+            self.assertEqual(review_scope(ident,'2026-12-21'),'documentary_only')
+            self.assertIsNone(review_scope(ident,'2026-12-20'))
+            self.assertIsNone(review_scope(dict(ident,season='2027/2028'),'2027-12-21'))
+            self.assertIsNone(review_scope(dict(ident,home_team_id='unknown'),'2026-12-21'))
+            self.assertEqual(scope_pending(ident)['division'],info['division'])
+            self.assertEqual(report(state,data[1],NOW,q)['methods']['ldem']['by_league'][info['division']]['total'],0)
+        self.assertEqual(enroll(empty_state(),inputs(league='l_49KZaB'))['coverage'],0)
+        self.assertEqual(scope_pending({'league_id':'l_49KZaB'})['division'],'nl.2')
+
     def test_stale_report(self):
         d=inputs(league=L);s=empty_state();q=enroll(s,d);r=report(s,d[1],NOW,q)
         self.assertEqual(d2_report_status(r,NOW)['queue_status'],'ok')
         self.assertEqual(d2_report_status(r,NOW+timedelta(minutes=46))['queue_status'],'stale')
+

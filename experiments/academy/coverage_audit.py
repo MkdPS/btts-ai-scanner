@@ -10,6 +10,7 @@ from pathlib import Path
 import json
 
 from app.team_goal_evidence import DIVISIONS
+from .d2_scope import DOCUMENTARY_D2, DOCUMENTARY, SEASON, REVIEWED
 from . import (country_sporting_documentary as country,
                calendar_d1_documentary as calendar,
                regional_d1_documentary as regional,
@@ -92,12 +93,13 @@ def build():
                                bool(s.get("official_rank_source")) for s in tables)
             # Provider mapping is an independently maintained exact catalogue.
             # Scope alone does not establish access, current history or fixture evidence.
-            ids = [lid for lid, value in DIVISIONS.items()
+            ids = [lid for lid, value in (DIVISIONS | DOCUMENTARY_D2).items()
                    if value == f"{code.lower()}.{division}"]
             if len(ids) > 1:
                 raise ValueError(f"Ambiguous explicit mapping: {code}.{division}")
             if division == 2:
-                technical = "mapped_d2_review_queue" if ids else "d2_not_mapped"
+                technical = ("mapped_d2_documentary_review_only" if ids and ids[0] in DOCUMENTARY_D2
+                             else "mapped_d2_review_queue" if ids else "d2_not_mapped")
             else:
                 technical = "mapped_d1_review_queue" if ids else "requires_official_d1_verification"
             leagues.append(dict(country=code, division=division,
@@ -109,6 +111,11 @@ def build():
                                 secondary_without_full_official_rank_points=len(tables)-official-official_rank,
                                 provider_id=ids[0] if ids else None,
                                 technical_scope=technical,
+                                current_roster_review=(dict(season=SEASON, reviewed=REVIEWED, teams=len(DOCUMENTARY[ids[0]]["roster"]),
+                                     source=DOCUMENTARY[ids[0]]["roster_source"],
+                                     rules_sources=DOCUMENTARY[ids[0]]["rules_sources"],
+                                     rules_note=DOCUMENTARY[ids[0]]["rules_note"])
+                                     if ids and ids[0] in DOCUMENTARY else None),
                                 documentary_strict_classifications=0,
                                 production_activated_by_documentary_register=False))
     if len(countries) != len(COUNTRIES) or {c["country"] for c in countries} != set(COUNTRIES):

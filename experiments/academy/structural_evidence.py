@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from app.prospective_audit import timestamp
 from app.team_goal_evidence import DIVISIONS
+from .d2_scope import DOCUMENTARY_D2, PENDING_D2, DOCUMENTARY
 
 REGISTRY=Path(__file__).with_name('structural_evidence.json')
 SCHEMA='academy-structural-evidence-v1'
@@ -62,7 +63,15 @@ def scope_pending(identity):
         return {'status':'division_protocol_pending','division':'unconfirmed',
                 'source_url':'https://github.com/MkdPS/btts-ai-scanner/blob/59d5ece77dd0c041c7099cf2ed2db718ea3d11c9/data/history.json',
                 'note':'1. Lig : fournisseur pays INT, périmètre non vérifié; D2 turque exclue par décision utilisateur du 21 décembre 2026.'}
-    code=DIVISIONS.get(identity.get('league_id'))
+    lid=identity.get('league_id')
+    if lid in DOCUMENTARY_D2:
+        return {'status':'division_protocol_pending','division':DOCUMENTARY_D2[lid],
+                'source_url':DOCUMENTARY[lid]['roster_source'],
+                'note':'D2 officiellement rapprochée pour 2026/27; revue documentaire distincte, pas de sélection stricte.'}
+    if lid in PENDING_D2:
+        return {'status':'division_protocol_pending','division':PENDING_D2[lid],
+                'note':'Candidat D2; identité complète et règles saisonnières à vérifier avant revue D2.'}
+    code=DIVISIONS.get(lid)
     if code and code.split('.')[1]!='1':
         return {'status':'division_protocol_pending','division':code,'note':
                 ('Dossier D2 : méthode promotion approuvée, registre prospectif distinct.' if code.endswith('.2') else 'Dossier D3/D4 : hors protocole D1 et D2.')}

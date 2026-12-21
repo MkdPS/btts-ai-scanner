@@ -14,6 +14,7 @@ from experiments.team_goal_a.backtest import Match
 from .protocol import claim, evidence_ok
 from .prospective import corrected
 from .promotion import PROTOCOL, D2_LEAGUES, classify_d2, structurally_eligible
+from .d2_scope import REVIEW_D2, review_scope
 
 METHODS=('ldem','team_goal')
 START=datetime(2026,12,20,21,11,tzinfo=timezone.utc)
@@ -100,18 +101,20 @@ def capture(state,scan,ledger,archive,cache,reviews,source_commit,archive_commit
     scan_at=timestamp(scan.get('generated_at'));hist_at=timestamp(scan.get('history_generated_at'))
     is_fresh=bool(scan_at and hist_at and hist_at.date()==now.date() and hist_at<=scan_at<=now and now-scan_at<=shadow.MAX_SCAN_AGE)
     for row in fresh['observations'].values():
-        if row['research_identity']['league_id'] not in D2_LEAGUES:continue
+        route=review_scope(row['research_identity'],now.date().isoformat())
+        if route is None:continue
         kick=timestamp(row['kickoff_datetime_utc']);hist=timestamp(row['history_generated_at'])
         if not is_fresh or not now<kick<now+timedelta(days=7) or hist.date()!=now.date():continue
         coverage+=1
         for method,side in factual_candidates(row):
             ident=key(row,method,side)
             if ident in state['observations']:continue
-            c=context(row,method,side,reviews['reviews'].get(ident),now) if kick.date()==now.date() and now>=START else None
+            c=context(row,method,side,reviews['reviews'].get(ident),now) if route=='existing_protocol' and kick.date()==now.date() and now>=START else None
             if c:
                 state['observations'][ident]={'source':row,'method':method,'side':side,'context':c};new+=1
             else:
-                queue[method].append({k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':ident,'method':method,'side':side,'status':'needs_context_and_recheck'})
+                queue[method].append({k:row[k] for k in ('match_id','league','home_team','away_team','kickoff_datetime_utc','research_identity','source_commit','archive_commit','history_generated_at','checklist')} | {'review_key':ident,'method':method,'side':side,'status':'needs_context_and_recheck' if route=='existing_protocol' else 'documentary_only_pending_top_dossier',
+                    'scope':route})
     validate(state)
     return {'new':new,'coverage':coverage,'status':'fresh' if is_fresh and fresh['observations'] else 'unavailable','scan_generated_at':scan.get('generated_at'),'history_generated_at':scan.get('history_generated_at'),'queue':{k:sorted(v,key=lambda x:(x['kickoff_datetime_utc'],x['match_id'],x['side'])) for k,v in queue.items()},'source_diagnostics':diagnostics}
 
@@ -135,8 +138,9 @@ def report(state,ledger,now,diagnostics):
     result={}
     for m in METHODS:
         subset=[r for r in rows if r['method']==m]
-        result[m]={'strict':stats(subset),'by_league':{code:stats([r for r in subset if r['research_identity']['league_id']==lid]) for lid,code in D2_LEAGUES.items()},'rows':sorted(subset,key=lambda r:r['kickoff_datetime_utc'])}
+        result[m]={'strict':stats(subset),'by_league':{code:stats([r for r in subset if r['research_identity']['league_id']==lid]) for lid,code in REVIEW_D2.items()},'rows':sorted(subset,key=lambda r:r['kickoff_datetime_utc'])}
     return {'protocol':PROTOCOL,'updated_at':now.isoformat(),'production_selections':0,'review_queue':diagnostics,'methods':result,
+            'scope_by_league':{code:('existing_protocol' if lid in D2_LEAGUES else 'documentary_only') for lid,code in REVIEW_D2.items()},
             'notes':['Approved promotion classification; independent D2 cohorts only. No proxy is admitted as evidence.','Coverage requires verified shared scanner history; a missing case is not a failure. No odds or ROI.']}
 
 
@@ -157,3 +161,4 @@ def main():
     print(json.dumps({m:{'worklist':len(d['queue'][m]),'strict':r['methods'][m]['strict']} for m in METHODS}))
 
 if __name__=='__main__':main()
+

@@ -22,7 +22,7 @@ PRIMARY = {"rfef.es", "www.realracingclub.es", "www.cdleganes.com",
            "sfl.ch", "report.sfl.ch", "www.tas-cas.org", "spfl.co.uk",
            "clublogin.spfl.co.uk", "cdn.celticfc.com",
            "www.dbu.dk", "dbu.dk", "www.tff.org", "www.sl2.gr",
-           "www.fcm.dk", "parken.dk", "www.gskallithea.gr",
+           "www.fcm.dk", "parken.dk", "aabsport.dk", "www.gskallithea.gr",
            "www.premierleague.com", "www.efl.com", "www.dcfc.co.uk", "www.sportresolutions.com",
            "www.heartsfc.co.uk", "cdn.shopify.com", "images.gc.hibsfcservices.co.uk",
            "find-and-update.company-information.service.gov.uk"}
@@ -258,20 +258,26 @@ def summarize(registry):
             require(date.fromisoformat(item["published_date"]) <= day, "future source")
     for f in registry["finance"]:
         require(f["club"] in clubs and f["metric"] and f["scope"], "invalid finance series")
-        require(len(f["seasons"]) == len({s["season_start"] for s in f["seasons"]}), "duplicate finance year")
         currency = f.get("currency", "EUR")
-        require(currency == "EUR" or (c == "SC" and currency == "GBP"), "invalid finance currency")
-        amount_key = "amount_eur" if currency == "EUR" else "amount_gbp"
-        other_amount = "amount_gbp" if currency == "EUR" else "amount_eur"
+        require(currency == "EUR" or (c == "SC" and currency == "GBP")
+                or (c == "DK" and currency == "DKK"), "invalid finance currency")
+        calendar = f.get("period_basis") == "calendar_year"
+        require(f.get("period_basis") in (None, "calendar_year")
+                and (currency == "DKK") == calendar, "finance period basis")
+        year_key = "fiscal_year" if calendar else "season_start"
+        require(len(f["seasons"]) == len({s[year_key] for s in f["seasons"]}), "duplicate finance year")
+        amount_key = "amount_" + currency.lower()
+        other_amounts = {"amount_eur", "amount_gbp", "amount_dkk"} - {amount_key}
         for v in f["seasons"]:
-            require(v["season_start"] in years and type(v.get(amount_key)) is int
-                    and v[amount_key] >= 0 and other_amount not in v
+            require(v[year_key] in years and type(v.get(amount_key)) is int
+                    and v[amount_key] >= 0 and not other_amounts.intersection(v)
+                    and (not calendar or "season_start" not in v)
                     and source_ok(v["source_url"], PRIMARY), "invalid financial record")
             if "published_date" in v:
-                require(date(v["season_start"]+1, 1, 1) <= date.fromisoformat(v["published_date"]) <= day,
+                require(date(v[year_key]+1, 1, 1) <= date.fromisoformat(v["published_date"]) <= day,
                         "misdated financial statement")
             if "report_year" in v:
-                require(v["season_start"]+1 <= v["report_year"] <= day.year, "misdated finance year")
+                require(v[year_key]+1 <= v["report_year"] <= day.year, "misdated finance year")
     return dict(country=c,tables=len(tables),official_full_tables=official,
                 official_rank_points_corroborated=rank_confirmed,
                 club_seasons=len(memberships),lower_seasons=len(lower),clubs=len(clubs),

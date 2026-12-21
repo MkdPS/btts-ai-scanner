@@ -701,3 +701,38 @@ rank or market-value proxies. Existing prospective strict cohorts remain
 separate and must never be backfilled.
 
 Reproduce: `PYTHONPATH=. python -m experiments.academy.coverage_audit`.
+
+### Official current D2 roster and rules review (2026-12-21, third pass)
+
+`d2_scope.py` records 37 exact team-ID/official-name correspondences from the
+dated PitchAPI snapshot and official 2026/27 DBU (12), SFL (10) and Pro League
+(15) rosters. The snapshot reports 102, 90 and 105 processed matches
+respectively (297 total, all cache-flagged complete events); this is not an
+independent revalidation of each fixture or event. Rules are season-specific:
+Denmark has a second league phase then two direct promotion slots (not a
+separate promotion barrage), Switzerland has one direct slot and a D1/D2
+barrage, Belgium has one direct slot and a 2–5 playoff for the second.
+The updated June 2026 Belgian announcement changes the U23 quota; do not
+assume the older 2025 rules still determine individual reserve eligibility.
+The Dutch D2 candidate remains on hold pending full roster/rule corroboration.
+
+The three new leagues enter **documentary-only** seven-day prospective
+worklists for LDEM and +0.5 when the shared reconstruction is fresh, the
+provider identity matches both reviewed team IDs, and the season is 2026/27.
+They cannot enter D1 contextual admission or a strict D2 cohort, even with
+a submitted review, until the remaining structural dossiers and exact
+eligibility rules have been reviewed. The original five D2 strict protocol
+mappings, legacy scanners, thresholds and frozen observations are unchanged.
+No automatic classification, prediction, production activation or backfill.
+
+AaB's annual report 2025, financial summary p. 7, provides ten observations
+of company net turnover and staff costs across calendar years 2021–2025
+in DKK (reported in thousands). The period is explicitly calendar fiscal
+year, not sporting season. The official 26 June and 27 November 2026 club
+statements document the 2026/27 objective of fighting for promotion after
+qualifying for the upper six, including its acknowledgement of poor results.
+No comparable first-team budget or five-season ambition series was inferred.
+The audit now records 74 financial observations and eight ambition notes,
+not 74 budgets. The current review scopes are five existing D1 mappings,
+five existing D2 mappings, three documentary-only D2 mappings, 23 D1 still
+requiring explicit official verification and five unmapped D2.

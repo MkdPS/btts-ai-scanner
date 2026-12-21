@@ -18,7 +18,7 @@ class CoverageAuditTests(unittest.TestCase):
     def test_technical_scope_is_not_activation(self):
         r=build()
         self.assertEqual(r["totals"]["technical_scope"],{"mapped_d1_review_queue":5,
-                         "mapped_d2_review_queue":5,"d2_not_mapped":8,
+                         "mapped_d2_review_queue":5,"mapped_d2_documentary_review_only":3,"d2_not_mapped":5,
                          "requires_official_d1_verification":23})
         self.assertTrue(all(l["documentary_strict_classifications"]==0 for l in r["leagues"]))
 
@@ -31,6 +31,23 @@ class CoverageAuditTests(unittest.TestCase):
         self.assertFalse(any(l["country"]=="TR" and l["division"]==2 for l in r["leagues"]))
         self.assertTrue(any(l["country"]=="TR" and l["division"]==1 for l in r["leagues"]))
         self.assertIn({"country":"TR","division":2,"reason":"user scope; historical rows retained"},r["excluded_from_scope"])
+
+    def test_three_new_d2_rosters_and_danish_accounts(self):
+        r=build()
+        mapped={l["country"]:l for l in r["leagues"] if l["technical_scope"]=="mapped_d2_documentary_review_only"}
+        self.assertEqual({k:v["current_roster_review"]["teams"] for k,v in mapped.items()},{"BE":15,"CH":10,"DK":12})
+        self.assertEqual(r["totals"]["finance_observations"],74)
+        self.assertEqual(r["totals"]["ambition_notes"],8)
+        d=load_registry("DK")
+        accounts={f["metric"]:f for f in d["finance"] if f["club"]=="AaB"}
+        self.assertEqual(len(accounts),2)
+        for f in accounts.values():
+            self.assertEqual(f["currency"],"DKK")
+            self.assertEqual(f["period_basis"],"calendar_year")
+            self.assertEqual([x["fiscal_year"] for x in f["seasons"]],list(range(2021,2026)))
+        self.assertEqual(accounts["reported_company_staff_costs"]["seasons"][-1]["amount_dkk"],71649000)
+        accounts["net_turnover"]["seasons"][0]["amount_eur"]=0
+        with self.assertRaises(ValueError):summarize(d)
 
     def test_scotland_accounting_series_and_incomplete_hibs(self):
         r=load_registry("SC")
