@@ -618,3 +618,29 @@ retrospective three-point penalty. No other numeric correction made.
 Include Welsh clubs in the English football system; exclude cups and
 promotion playoffs. No financial or ambition evidence inferred from
 standings. No strict TOP categories or production selections.
+
+### Regional D1 expansion (2026-12-21)
+
+Ten additional countries, exclusively first divisions: Cyprus, Norway,
+Saudi Arabia, Romania, Israel, Wales, South Africa, Morocco, UAE and Algeria.
+Five completed seasons per country: 2021/22–2025/26, except Norway
+(calendar-year 2022–2026). Use the balanced regular stage before the league
+split in Cyprus, Romania, Israel and Wales; retain the full regular-season
+standings elsewhere. No cup or playoff table is included.
+
+50 tables, 755 club-season rows. Norway's five NFF tables are official;
+the other 45 RSSSF tables are secondary, even when individual facts were
+corroborated with Transfermarkt, federation or league sources. All 13 point
+deductions are recorded; two have directly verified official decisions and
+11 retain secondary provenance. Cyprus 2022/23 and Israel 2024/25 each
+have one void match explicitly identified, and South Africa 2024/25 has
+15 ranked clubs after Royal AM's expulsion and annulled results. Norway
+2025 contains a documented awarded match; standings are not observed
+goal-event data. Source-name spellings are preserved when aliases are
+normalized; the Dinamo and Maritzburg/Durban City alignments are documentary
+only. Potential licence/ownership continuities are not assumed.
+
+Validate with `PYTHONPATH=. python -m experiments.academy.regional_d1_documentary`.
+These are sporting histories only, not dated financial or ambitions evidence,
+provider-ID mappings, event completeness or strict TOP classifications.
+No production selections are generated, and no scanner thresholds are changed.
