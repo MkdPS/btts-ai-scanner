@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from experiments.academy.d2_documentary import load_registry, summarize
 from experiments.academy.readiness import cohort, build
@@ -36,6 +38,31 @@ class DocumentaryInventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):summarize(a)
         a=copy.deepcopy(self.inventory);a['fixtures'][0]['checklist']['evidence']['away_last_match'][-2:]=[4,0]
         with self.assertRaises(ValueError):summarize(a)
+
+
+class D1DocumentaryNotesTests(unittest.TestCase):
+    def test_partial_notes_are_not_reviews(self):
+        path=Path(__file__).resolve().parents[1]/'experiments'/'academy'/'prospective_documentary_notes_2026-12-21.json'
+        data=json.loads(path.read_text())
+        self.assertEqual(data['mode'],'documentary_only')
+        self.assertEqual(data['strict_reviews_added'],0)
+        self.assertEqual(data['production_selections'],0)
+        self.assertEqual(len(data['dossiers']),6)
+        for row in data['dossiers']:
+            self.assertEqual(row['eligibility'],'not_validated')
+            self.assertNotIn('outcome',row)
+            self.assertTrue(row['gaps'])
+            for key in row['review_keys']:
+                match,method,side=json.loads(key)
+                self.assertEqual(match,row['match_id'])
+                self.assertEqual(method,'team_goal')
+                self.assertIn(side,('home','away'))
+            if 'ldem_review_id' in row:
+                self.assertEqual(row['ldem_review_id'],row['match_id'])
+            for source in row['sources']:
+                self.assertTrue(source['url'].startswith('https://'))
+                if source['published_on'] is not None:
+                    self.assertLessEqual(source['published_on'],data['date'])
 
 
 class ReadinessTests(unittest.TestCase):
