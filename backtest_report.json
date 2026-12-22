@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-21T02:58:46.889131+00:00",
+  "generated_at": "2026-12-22T02:58:34.514771+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -15,21 +15,21 @@
     }
   },
   "max_matches": 3000,
-  "matches_in_archive_window": 11730,
+  "matches_in_archive_window": 11747,
   "max_matches_per_league": 3000,
   "leagues_tested": 65,
   "markets": {
     "BTTS": {
-      "evaluated": 5919,
-      "selected": 246,
+      "evaluated": 5934,
+      "selected": 247,
       "won": 145,
-      "lost": 101,
-      "success_rate": 58.94,
+      "lost": 102,
+      "success_rate": 58.7,
       "roi_percent": null,
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5747,
+      "evaluated": 5762,
       "selected": 5,
       "won": 4,
       "lost": 1,
@@ -46,25 +46,25 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.27276,
+    "brier_score": 0.273,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3443,
-        "mean_predicted_percent": 35.26,
-        "observed_percent": 54.6
+        "sample": 3454,
+        "mean_predicted_percent": 35.25,
+        "observed_percent": 54.66
       },
       {
         "range": "50-60",
-        "sample": 1181,
+        "sample": 1183,
         "mean_predicted_percent": 54.67,
-        "observed_percent": 58.93
+        "observed_percent": 59.0
       },
       {
         "range": "60-70",
-        "sample": 812,
-        "mean_predicted_percent": 64.44,
-        "observed_percent": 61.95
+        "sample": 813,
+        "mean_predicted_percent": 64.45,
+        "observed_percent": 61.87
       },
       {
         "range": "70-75",
@@ -80,9 +80,9 @@
       },
       {
         "range": "80-90",
-        "sample": 94,
-        "mean_predicted_percent": 83.39,
-        "observed_percent": 64.89
+        "sample": 95,
+        "mean_predicted_percent": 83.43,
+        "observed_percent": 64.21
       },
       {
         "range": "90-100",
@@ -95,24 +95,24 @@
   "threshold_analysis": {
     "BTTS": {
       "75": {
-        "selected": 246,
+        "selected": 247,
         "won": 145,
-        "lost": 101,
-        "success_rate": 58.94,
+        "lost": 102,
+        "success_rate": 58.7,
         "minimum_sample_met": true
       },
       "80": {
-        "selected": 103,
+        "selected": 104,
         "won": 68,
-        "lost": 35,
-        "success_rate": 66.02,
+        "lost": 36,
+        "success_rate": 65.38,
         "minimum_sample_met": true
       },
       "85": {
-        "selected": 33,
+        "selected": 34,
         "won": 22,
-        "lost": 11,
-        "success_rate": 66.67,
+        "lost": 12,
+        "success_rate": 64.71,
         "minimum_sample_met": true
       },
       "90": {
@@ -231,8 +231,8 @@
   "skipped_reasons": {
     "fewer_than_8_prior_matches_in_league": 590,
     "team_history_missing": 59,
-    "BTTS_insufficient_team_or_venue_sample": 5162,
-    "First Half Goal_insufficient_event_sample": 5205,
+    "BTTS_insufficient_team_or_venue_sample": 5164,
+    "First Half Goal_insufficient_event_sample": 5207,
     "event_history_missing_or_inconsistent_for_target": 115,
     "First Half Goal_missing_rates": 14
   },
@@ -2666,6 +2666,16 @@
       "score": 78.08,
       "outcome": "lost",
       "kickoff": "2026-12-13"
+    },
+    {
+      "match_id": "m_1K4kuY",
+      "league": "Premier League",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "scanner": "BTTS",
+      "score": 87.46,
+      "outcome": "lost",
+      "kickoff": "2026-12-21"
     },
     {
       "match_id": "m_1U2ScF",
