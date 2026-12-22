@@ -1,0 +1,305 @@
+{
+  "status": "sporting_screen_only",
+  "season_starts": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "criterion": "top four in at least four of five recorded seasons; screening only, not a TOP classification rule",
+  "activation": false,
+  "leagues": [
+    {
+      "country": "england",
+      "stage": "regular_season",
+      "source": "experiments/academy/england_sporting_history.json",
+      "clubs": [
+        {
+          "club": "Manchester City",
+          "ranks": [
+            1,
+            1,
+            1,
+            3,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Arsenal",
+          "ranks": [
+            5,
+            2,
+            2,
+            2,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "spain",
+      "stage": "stage_unspecified",
+      "source": "experiments/academy/spain_sporting_history.json",
+      "clubs": [
+        {
+          "club": "Real Madrid CF",
+          "ranks": [
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "FC Barcelona",
+          "ranks": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Club Atlético de Madrid",
+          "ranks": [
+            3,
+            3,
+            4,
+            3,
+            4
+          ],
+          "proposed_top": 2,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "italy",
+      "stage": "stage_unspecified",
+      "source": "experiments/academy/italy_sporting_history.json",
+      "clubs": [
+        {
+          "club": "Inter Milan",
+          "ranks": [
+            2,
+            3,
+            1,
+            2,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Napoli",
+          "ranks": [
+            3,
+            1,
+            10,
+            1,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "germany",
+      "stage": "stage_unspecified",
+      "source": "experiments/academy/germany_sporting_history.json",
+      "clubs": [
+        {
+          "club": "FC Bayern München",
+          "ranks": [
+            1,
+            1,
+            3,
+            1,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Borussia Dortmund",
+          "ranks": [
+            2,
+            2,
+            5,
+            4,
+            2
+          ],
+          "proposed_top": 2,
+          "certified": false
+        },
+        {
+          "club": "RB Leipzig",
+          "ranks": [
+            4,
+            3,
+            4,
+            7,
+            3
+          ],
+          "proposed_top": 2,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "france",
+      "stage": "stage_unspecified",
+      "source": "experiments/academy/france_sporting_history.json",
+      "clubs": [
+        {
+          "club": "Paris-SG",
+          "ranks": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "netherlands",
+      "stage": "regular_season",
+      "source": "experiments/academy/netherlands_sporting_history.json",
+      "clubs": [
+        {
+          "club": "PSV Eindhoven",
+          "ranks": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Feyenoord",
+          "ranks": [
+            3,
+            1,
+            2,
+            3,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "austria",
+      "stage": "regular_stage",
+      "source": "experiments/academy/austria_sporting_history.json",
+      "clubs": [
+        {
+          "club": "RB Salzburg",
+          "ranks": [
+            1,
+            1,
+            1,
+            3,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "SK Sturm Graz",
+          "ranks": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        }
+      ]
+    },
+    {
+      "country": "greece",
+      "stage": "regular_stage",
+      "source": "experiments/academy/greece_sporting_history.json",
+      "clubs": [
+        {
+          "club": "Olympiakos Piraeus",
+          "ranks": [
+            1,
+            3,
+            3,
+            1,
+            2
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "PAOK Thessaloniki",
+          "ranks": [
+            2,
+            4,
+            1,
+            4,
+            3
+          ],
+          "proposed_top": 2,
+          "certified": false
+        },
+        {
+          "club": "AEK (Athinai)",
+          "ranks": [
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "proposed_top": 1,
+          "certified": false
+        },
+        {
+          "club": "Panathinaïkos",
+          "ranks": [
+            5,
+            1,
+            4,
+            3,
+            4
+          ],
+          "proposed_top": 2,
+          "certified": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No independent verification of stored standings",
+    "Regular stage is not final standings",
+    "Proposed categories require full structural evidence",
+    "Historical exceptions and TOP3/TOP4 outside shortlist still require review",
+    "Existing approved decisions unchanged"
+  ]
+}
