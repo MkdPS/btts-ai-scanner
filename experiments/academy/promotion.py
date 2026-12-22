@@ -21,20 +21,25 @@ def indicative_level(previous_division):
     return None
 
 
-def classify_d2(rows, profile, team, league, year, cutoff):
+def classify_d2(rows, profile, team, league, year, cutoff, *, structural_policy="legacy"):
     """Four of five completed seasons, cross-tier identity and reason verified.
 
-    Sporting results, ambition and financial corroboration are required by the
-    existing gate. Historical source division and mapping are individually
+    Legacy policy preserves historical cohorts. Sporting review is opt-in and
+    excludes budget and ambition gates. Historical source division and mapping are individually
     documented; actual division membership alone never supplies a level.
     A current structural profile and the season-specific promotion regulation
     must be available; current poor results do not override structural history.
     """
+    if structural_policy not in ("legacy", "sporting-review-v1"):
+        raise ValueError("Unknown structural policy")
+    required = ("rules_evidence", "transition_evidence")
+    if structural_policy == "legacy":
+        required += ("budget_evidence", "ambition_evidence")
     if league not in D2_LEAGUES or not isinstance(profile, dict) or not isinstance(rows, list):
         return None
     if (profile.get('team') != team or profile.get('league') != league or profile.get('season') != year
         or profile.get('protocol') != PROTOCOL or not evidence_ok(profile, cutoff)
-        or any(not evidence_ok(profile.get(k), cutoff) for k in ('budget_evidence','ambition_evidence','rules_evidence','transition_evidence'))):
+        or any(not evidence_ok(profile.get(k), cutoff) for k in required)):
         return None
     previous = profile.get('previous_division')
     if type(previous) is not int or previous not in (1,2,3):
@@ -54,7 +59,7 @@ def classify_d2(rows, profile, team, league, year, cutoff):
         # All rows represent the *same target D2* under the evidence mapping.
         if r['season'] == year-1 and div != previous:
             return None
-    level = classify(selected, team, league, year, cutoff)
+    level = classify(selected, team, league, year, cutoff, structural_policy=structural_policy)
     if level is None:
         return None
     # An immediate transition is explicitly supported, not inferred from rank
