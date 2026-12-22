@@ -1,6 +1,6 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-22T16:46:04.437222+00:00",
+  "updated_at": "2026-12-22T17:41:29.129715+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
@@ -8,13 +8,13 @@
   "capture": {
     "new": 0,
     "excluded": {
-      "already_frozen": 114
+      "already_frozen": 113
     },
     "archive_exclusions": {
       "outside_domestic_whitelist": 618
     },
     "source_admission": {
-      "new": 114,
+      "new": 113,
       "excluded": {
         "already_settled_or_kickoff_conflict": 1
       }
@@ -22,16 +22,16 @@
   },
   "market": "BTTS",
   "captured": 201,
-  "decided": 83,
-  "unresolved": 118,
+  "decided": 85,
+  "unresolved": 116,
   "resolution": {
-    "settled": 83,
-    "awaiting_verified_result": 4,
-    "awaiting_result": 114
+    "settled": 85,
+    "awaiting_verified_result": 3,
+    "awaiting_result": 113
   },
   "models": {
     "current": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 5,
       "won": 3,
       "lost": 2,
@@ -40,18 +40,18 @@
         23.07,
         88.24
       ],
-      "market_frequency": 57.83,
-      "brier": 0.290893,
-      "log_loss": 0.926515,
+      "market_frequency": 57.65,
+      "brier": 0.291051,
+      "log_loss": 0.923367,
       "calibration_bins": [
         {
           "range": [
             0,
             50
           ],
-          "n": 51,
-          "mean_prediction": 33.23,
-          "observed": 54.9
+          "n": 53,
+          "mean_prediction": 33.47,
+          "observed": 54.72
         },
         {
           "range": [
@@ -103,24 +103,24 @@
       "selected_unresolved": 5
     },
     "league_rate": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 0,
       "won": 0,
       "lost": 0,
       "hit_rate": null,
       "wilson_95": null,
-      "market_frequency": 57.83,
-      "brier": 0.249407,
-      "log_loss": 0.692316,
+      "market_frequency": 57.65,
+      "brier": 0.249428,
+      "log_loss": 0.692351,
       "calibration_bins": [
         {
           "range": [
             0,
             50
           ],
-          "n": 17,
-          "mean_prediction": 47.89,
-          "observed": 47.06
+          "n": 19,
+          "mean_prediction": 47.92,
+          "observed": 47.37
         },
         {
           "range": [
@@ -145,7 +145,7 @@
       "selected_unresolved": 0
     },
     "smoothed_poisson": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 3,
       "won": 1,
       "lost": 2,
@@ -154,18 +154,18 @@
         6.15,
         79.23
       ],
-      "market_frequency": 57.83,
-      "brier": 0.253084,
-      "log_loss": 0.701762,
+      "market_frequency": 57.65,
+      "brier": 0.252959,
+      "log_loss": 0.701454,
       "calibration_bins": [
         {
           "range": [
             0,
             50
           ],
-          "n": 31,
-          "mean_prediction": 42.88,
-          "observed": 51.61
+          "n": 33,
+          "mean_prediction": 43.14,
+          "observed": 51.52
         },
         {
           "range": [
@@ -217,7 +217,7 @@
       "selected_unresolved": 0
     },
     "recent_poisson": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 3,
       "won": 1,
       "lost": 2,
@@ -226,18 +226,18 @@
         6.15,
         79.23
       ],
-      "market_frequency": 57.83,
-      "brier": 0.24789,
-      "log_loss": 0.690528,
+      "market_frequency": 57.65,
+      "brier": 0.247514,
+      "log_loss": 0.689736,
       "calibration_bins": [
         {
           "range": [
             0,
             50
           ],
-          "n": 23,
-          "mean_prediction": 44.48,
-          "observed": 56.52
+          "n": 25,
+          "mean_prediction": 44.71,
+          "observed": 56.0
         },
         {
           "range": [
@@ -289,7 +289,7 @@
       "selected_unresolved": 0
     },
     "dc_recent": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 3,
       "won": 1,
       "lost": 2,
@@ -298,18 +298,18 @@
         6.15,
         79.23
       ],
-      "market_frequency": 57.83,
-      "brier": 0.247612,
-      "log_loss": 0.690029,
+      "market_frequency": 57.65,
+      "brier": 0.247243,
+      "log_loss": 0.689249,
       "calibration_bins": [
         {
           "range": [
             0,
             50
           ],
-          "n": 20,
-          "mean_prediction": 44.05,
-          "observed": 55.0
+          "n": 22,
+          "mean_prediction": 44.39,
+          "observed": 54.55
         },
         {
           "range": [
@@ -361,15 +361,15 @@
       "selected_unresolved": 0
     },
     "calibrated_current": {
-      "evaluated": 83,
+      "evaluated": 85,
       "selected": 0,
       "won": 0,
       "lost": 0,
       "hit_rate": null,
       "wilson_95": null,
-      "market_frequency": 57.83,
-      "brier": 0.244647,
-      "log_loss": 0.682774,
+      "market_frequency": 57.65,
+      "brier": 0.245097,
+      "log_loss": 0.683678,
       "calibration_bins": [
         {
           "range": [
@@ -385,9 +385,9 @@
             50,
             60
           ],
-          "n": 50,
-          "mean_prediction": 56.25,
-          "observed": 56.0
+          "n": 52,
+          "mean_prediction": 56.3,
+          "observed": 55.77
         },
         {
           "range": [
