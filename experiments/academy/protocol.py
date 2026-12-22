@@ -68,7 +68,8 @@ def classify(rows, team, league, year, cutoff, *, structural_policy="legacy"):
                 not evidence_ok(r.get("relative_market_value_evidence"), cutoff)
                 or urlparse(r["relative_market_value_evidence"]["source_url"]).hostname not in (
                     "transfermarkt.com", "www.transfermarkt.com", "transfermarkt.fr", "www.transfermarkt.fr",
-                    "transfermarkt.de", "www.transfermarkt.de")
+                    "transfermarkt.de", "www.transfermarkt.de",
+                    "transfermarkt.be", "www.transfermarkt.be")
                 or r.get("structural_review_approved") is not True))):
             return None
         if band == "TOP4" and r.get("maintenance_attested") is not True:
