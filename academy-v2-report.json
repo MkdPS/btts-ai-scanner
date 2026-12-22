@@ -1,19 +1,19 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-22T02:52:24.948303+00:00",
+  "updated_at": "2026-12-22T03:47:42.001737+00:00",
   "capture": {
-    "new": 0,
+    "new": 13,
     "new_context": 0,
     "excluded": {
-      "not_same_utc_day_or_history_not_today": 121,
-      "official_fixture_hold": 1
+      "official_fixture_hold": 1,
+      "not_same_utc_day_or_history_not_today": 108
     },
     "source": {
       "new": 122,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
-        "outside_domestic_whitelist": 616
+        "outside_domestic_whitelist": 618
       },
       "source_admission": {
         "new": 122,
@@ -25,15 +25,1602 @@
   },
   "review_queue": {
     "rows": [],
-    "documented_exclusions": [],
-    "fixture_holds": [],
-    "division_pending": [],
-    "status": "unavailable",
+    "documented_exclusions": [
+      {
+        "match_id": "m_4LWU5f",
+        "league": "Liga Portugal",
+        "home_team": "Braga",
+        "away_team": "Académico Viseu",
+        "kickoff_datetime_utc": "2026-12-22T18:45:00+00:00",
+        "research_identity": {
+          "league_id": "l_4QexZg",
+          "season": "2026/2027",
+          "home_team_id": "t_2kXart",
+          "away_team_id": "t_4gF23N"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-11",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-08",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-06",
+              false,
+              1,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-01",
+              true,
+              3,
+              0
+            ],
+            [
+              "2026-11-08",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-11-30",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-05",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-14",
+              false,
+              2,
+              3
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-01",
+              true,
+              3,
+              0
+            ],
+            [
+              "2026-12-05",
+              true,
+              3,
+              2
+            ]
+          ],
+          "home_goals_last_five": 10,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "documented_non_top12",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.182510+00:00",
+        "d1_documentary_scope": {
+          "status": "documentary_only",
+          "division": "pt.1",
+          "season": "2026/2027",
+          "reviewed_date": "2026-12-21",
+          "source_url": "https://www.ligaportugal.pt/backoffice/assets/LP_Betclic2026_27_c30243d58d.pdf#page=1",
+          "rules_sources": [
+            "https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf"
+          ],
+          "rules_note": "Arts 17, 21–22: 18 teams, double round robin, bottom two directly relegated; 16th enters playoff against highest eligible D2 club after first two. No unverified UEFA berth proxy.",
+          "aggregate_validation_status": "known_discrepancy",
+          "aggregate_discrepancies": [
+            {
+              "team_id": "t_0Mzm1V",
+              "club": "SL Benfica",
+              "official_source": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/12/14/futebol-cronica-benfica-sc-braga-14-jornada-liga-betclic",
+              "corroborating_source": "https://www.ligaportugal.pt/backoffice/assets/Rio_Ave_FC_SL_Benfica_Jornada_15_a3d7f08032.pdf#page=13",
+              "official_as_of": "2026-12-14",
+              "official_matches": 14,
+              "official_goals_for": 41,
+              "official_goals_against": 12,
+              "provider_matches": 13,
+              "provider_goals_for_rate": 3.0,
+              "provider_goals_against_rate": 0.769,
+              "provider_implied_goals_for": 39,
+              "provider_implied_goals_against": 10,
+              "note": "Unreconciled as-of snapshot 2026-12-21 02:57 UTC, before J15. Other clubs not independently checked. No inferred missing fixture or result."
+            }
+          ]
+        },
+        "structural_evidence": {
+          "status": "documented_non_top12",
+          "club": "Académico de Viseu",
+          "lower_division_seasons": 5,
+          "incompatible_seasons": 5,
+          "reviewed_date": "2026-12-20",
+          "note": "Cinq saisons en deuxième division. Exclusion documentaire du statut régulier TOP1/2 en première division, sans attribuer automatiquement TOP4 et sans conclure sur la forme actuelle.",
+          "seasons": [
+            {
+              "season": 2021,
+              "division": 2,
+              "rank": 15,
+              "source_url": "https://www.ligaportugal.pt/backoffice/assets/FC_Vizela_Academico_Jornada_15_b35eb68fb4.pdf#page=13"
+            },
+            {
+              "season": 2022,
+              "division": 2,
+              "rank": 4,
+              "source_url": "https://www.ligaportugal.pt/equipa/60/academico/ligaportugalsabseg/20222023"
+            },
+            {
+              "season": 2023,
+              "division": 2,
+              "rank": 11,
+              "source_url": "https://www.ligaportugal.pt/backoffice/assets/FC_Vizela_Academico_Jornada_15_b35eb68fb4.pdf#page=13"
+            },
+            {
+              "season": 2024,
+              "division": 2,
+              "rank": 10,
+              "source_url": "https://www.ligaportugal.pt/backoffice/assets/FC_Vizela_Academico_Jornada_15_b35eb68fb4.pdf#page=13"
+            },
+            {
+              "season": 2025,
+              "division": 2,
+              "rank": 2,
+              "source_url": "https://www.ligaportugal.pt/equipa/60/academico/ligaportugalmeusuper/20252026"
+            }
+          ],
+          "binding_source": "https://www.ligaportugal.pt/match/20262027/ligaportugalbetclic/15/4"
+        }
+      },
+      {
+        "match_id": "m_2v22c3",
+        "league": "Premier League",
+        "home_team": "Al Masry SC",
+        "away_team": "El Gouna FC",
+        "kickoff_datetime_utc": "2026-12-23T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_46aZMC",
+          "season": "2026/2027",
+          "home_team_id": "t_3MOerq",
+          "away_team_id": "t_3n5kbU"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-15",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-10-30",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-08",
+              false,
+              0,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-10-19",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-10-28",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-11-24",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-09",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-16",
+              true,
+              2,
+              2
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-24",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-16",
+              true,
+              2,
+              2
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 1,
+          "home_losses_last_five": 0
+        },
+        "status": "documented_non_top12",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.182864+00:00",
+        "structural_evidence": {
+          "status": "documented_non_top12",
+          "club": "El Gouna FC",
+          "lower_division_seasons": 1,
+          "incompatible_seasons": 2,
+          "reviewed_date": "2026-12-20",
+          "note": "Relégué en 2021/22 puis promu de D2 en 2022/23 : deux saisons incompatibles avec une récurrence TOP1/2 de D1 sur quatre des cinq saisons. Ne préjuge pas de la forme actuelle.",
+          "seasons": [
+            {
+              "season": 2021,
+              "kind": "relegation",
+              "source_url": "https://english.ahram.org.eg/NewsContent/6/51/474068/Sports/Egyptian-Football/Egyptian-Premier-League-talking-points-for--season.aspx",
+              "reason": "Ahram, 1 septembre 2022 : El Gouna termine dans les trois derniers et descend en D2."
+            },
+            {
+              "season": 2022,
+              "kind": "lower_division",
+              "source_url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=503121",
+              "reason": "Ahram, 15 juin 2023 : El Gouna remporte le groupe Haute-Égypte de D2 et monte."
+            }
+          ],
+          "binding_source": "https://www.egyptianproleague.com/team/22/detials/617/matches"
+        }
+      },
+      {
+        "match_id": "m_2JCyqT",
+        "league": "First Division A",
+        "home_team": "Club Brugge",
+        "away_team": "Sporting Charleroi",
+        "kickoff_datetime_utc": "2026-12-26T12:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_2L6d1F",
+          "season": "2026/2027",
+          "home_team_id": "t_1mTmMO",
+          "away_team_id": "t_3UiOcj"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            3
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-07",
+              false,
+              5,
+              1
+            ],
+            [
+              "2026-12-13",
+              false,
+              0,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-08",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-11-21",
+              false,
+              5,
+              1
+            ],
+            [
+              "2026-11-29",
+              false,
+              1,
+              3
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-20",
+              false,
+              2,
+              2
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-08",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              1
+            ]
+          ],
+          "home_goals_last_five": 11,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 1
+        },
+        "status": "documented_non_top12",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.183467+00:00",
+        "d1_documentary_scope": {
+          "status": "documentary_only",
+          "division": "be.1",
+          "season": "2026/2027",
+          "reviewed_date": "2026-12-21",
+          "source_url": "https://www.proleague.be/jpl-clubs",
+          "rules_sources": [
+            "https://www.proleague.be/fr/informations/qandr-quels-changements-dans-le-format-de-competition",
+            "https://www.proleague.be/fr/informations/calendrier-2026-2027-club-brugge-kv-kortrijk-en-match-douverture-de-la-nouvelle-saison-premier-super-sunday-lors-de-la-4eme-journee"
+          ],
+          "rules_note": "2026/27: 18 clubs, 34 rounds, no championship playoff; bottom two directly relegated; places 2–4 and cup winner European berths, not an automatic UEFA competition or TOP proxy.",
+          "aggregate_validation_status": "aggregate_matched",
+          "aggregate_discrepancies": []
+        },
+        "priority_structural_dossier": {
+          "method": "ldem",
+          "review_date": "2026-12-21",
+          "home": {
+            "club": "Club Brugge",
+            "sporting_candidate": "TOP1",
+            "sporting_season_counts": {
+              "TOP1": 4,
+              "TOP2": 4,
+              "TOP3": 5,
+              "TOP4": 0
+            },
+            "rank_rows": 5,
+            "official_rank_rows": 3,
+            "sporting_facts": 9,
+            "incompatible_top12_seasons": 0,
+            "finance_sporting_periods": 0,
+            "finance_fiscal_periods": 0,
+            "ambition_notes": 1,
+            "strict_level": null,
+            "strict_status": "pending_independent_finance_and_ambition_review",
+            "documentary_checklist": {
+              "actual_finance_series": [],
+              "dated_historical_season_goals": {},
+              "missing_explicit_season_goal_years": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "current_season_goals": [],
+              "budget_projection_seasons": [],
+              "independently_reviewed_financial_comparability": false,
+              "independently_reviewed_ambition_compatibility": false
+            }
+          },
+          "away": {
+            "club": "Charleroi",
+            "sporting_candidate": null,
+            "sporting_season_counts": {
+              "TOP1": 0,
+              "TOP2": 0,
+              "TOP3": 1,
+              "TOP4": 0
+            },
+            "rank_rows": 5,
+            "official_rank_rows": 3,
+            "sporting_facts": 4,
+            "incompatible_top12_seasons": 3,
+            "finance_sporting_periods": 0,
+            "finance_fiscal_periods": 0,
+            "ambition_notes": 0,
+            "strict_level": null,
+            "strict_status": "pending_independent_finance_and_ambition_review",
+            "documentary_checklist": {
+              "actual_finance_series": [],
+              "dated_historical_season_goals": {},
+              "missing_explicit_season_goal_years": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "current_season_goals": [],
+              "budget_projection_seasons": [],
+              "independently_reviewed_financial_comparability": false,
+              "independently_reviewed_ambition_compatibility": false
+            }
+          },
+          "strict_integration_status": "not_certified",
+          "admission_authorized": false
+        },
+        "structural_evidence": {
+          "status": "documented_non_top12",
+          "club": "Sporting Charleroi",
+          "lower_division_seasons": 0,
+          "incompatible_seasons": 2,
+          "reviewed_date": "2026-12-20",
+          "note": "En 2024/25 et 2025/26, Charleroi dispute les Europe Play-offs, dont la voie européenne par le championnat est la Conference League et non la Ligue des champions. Ces deux saisons excluent 4/5 campagnes TOP1/2 selon le protocole. Aucune conclusion TOP3, TOP4 ou issue du match.",
+          "seasons": [
+            {
+              "season": 2024,
+              "kind": "conference_playoffs",
+              "source_url": "https://www.proleague.be/fr/informations/le-sporting-charleroi-peut-encore-disputer-la-conference-league-via-les-europe-play-offs",
+              "reason": "Pro League, 10 mai 2025 : Charleroi remporte les Europe Play-offs dont le barrage ouvre une place de Conference League."
+            },
+            {
+              "season": 2025,
+              "kind": "conference_playoffs",
+              "source_url": "https://www.proleague.be/fr/informations/union-stvv-et-club-brugge-rsc-anderlecht-pour-la-1ere-journee-des-champions-play-offs",
+              "reason": "Pro League : Charleroi en Europe Play-offs 2025/26, pour le dernier ticket Conference League."
+            }
+          ],
+          "binding_source": "https://www.proleague.be/fr/informations/union-stvv-et-club-brugge-rsc-anderlecht-pour-la-1ere-journee-des-champions-play-offs"
+        }
+      },
+      {
+        "match_id": "m_0nPx27",
+        "league": "Premiership",
+        "home_team": "Heart of Midlothian",
+        "away_team": "Hibernian",
+        "kickoff_datetime_utc": "2026-12-27T12:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_1LMdEO",
+          "season": "2026/2027",
+          "home_team_id": "t_2UPrdj",
+          "away_team_id": "t_2pkWY0"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-28",
+              false,
+              0,
+              3
+            ],
+            [
+              "2026-12-02",
+              false,
+              2,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-29",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-02",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-05",
+              false,
+              5,
+              0
+            ],
+            [
+              "2026-12-13",
+              true,
+              3,
+              0
+            ],
+            [
+              "2026-12-20",
+              false,
+              1,
+              4
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-02",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-13",
+              true,
+              3,
+              0
+            ]
+          ],
+          "home_goals_last_five": 16,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 1
+        },
+        "status": "documented_non_top12",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.186280+00:00",
+        "structural_evidence": {
+          "status": "documented_non_top12",
+          "club": "Hibernian",
+          "lower_division_seasons": 0,
+          "incompatible_seasons": 2,
+          "reviewed_date": "2026-12-21",
+          "note": "Les calendriers officiels SPFL placent Hibernian dans le groupe inférieur en 2021/22 et 2023/24 : deux saisons hors phase décisive pour le titre et la qualification en Ligue des champions. Pas de statut récurrent TOP1/2 sur quatre des cinq saisons selon le protocole. Aucune classification TOP3/TOP4, aucune conclusion sur le derby.",
+          "seasons": [
+            {
+              "season": 2021,
+              "kind": "bottom_six",
+              "source_url": "https://spfl.co.uk/news/post-split-fixtures-published",
+              "reason": "11 avril 2022 : Hibernian est dans le programme des cinq dernières journées du groupe inférieur."
+            },
+            {
+              "season": 2023,
+              "kind": "bottom_six",
+              "source_url": "https://spfl.co.uk/news/post-split-fixtures-for-202324",
+              "reason": "16 avril 2024 : Hibernian est affecté au groupe inférieur pour les dernières journées."
+            }
+          ],
+          "binding_source": "https://spfl.co.uk/clubs/hibernian/fixtures"
+        }
+      }
+    ],
+    "fixture_holds": [
+      {
+        "match_id": "m_3AGcms",
+        "league": "Premier Soccer League",
+        "home_team": "Orlando Pirates",
+        "away_team": "Polokwane City",
+        "kickoff_datetime_utc": "2026-12-22T17:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_1Kknkl",
+          "season": "2026/2027",
+          "home_team_id": "t_0rMbPz",
+          "away_team_id": "t_1Q6bjD"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-16",
+            true,
+            0,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-24",
+              false,
+              1,
+              3
+            ],
+            [
+              "2026-12-05",
+              false,
+              0,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-09-20",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-10-13",
+              true,
+              3,
+              0
+            ],
+            [
+              "2026-10-31",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-11-24",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-16",
+              false,
+              0,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-10-31",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-11-24",
+              true,
+              2,
+              0
+            ]
+          ],
+          "home_goals_last_five": 9,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 0
+        },
+        "status": "official_fixture_hold",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.182390+00:00",
+        "fixture_evidence": {
+          "status": "postponed",
+          "reviewed_date": "2026-12-20",
+          "source_url": "https://psl.co.za/MatchCentre",
+          "note": "Le Match Centre officiel PSL indique que la rencontre Orlando Pirates–Polokwane City du 22 décembre 2026 est reportée. Pas de nouvelle date confirmée dans cette preuve. La mise en attente ne s’applique qu’au rendez-vous initial, pas à une éventuelle nouvelle date."
+        },
+        "structural_evidence": {
+          "status": "documented_non_top12",
+          "club": "Polokwane City",
+          "lower_division_seasons": 2,
+          "incompatible_seasons": 2,
+          "reviewed_date": "2026-12-20",
+          "note": "Deux saisons attestées en deuxième division (2021/22, 2022/23) rendent impossible le statut TOP1/2 de première division sur quatre des cinq saisons. Le match du 22 décembre est également annoncé reporté.",
+          "seasons": [
+            {
+              "season": 2021,
+              "kind": "lower_division",
+              "source_url": "https://www.psl.co.za/news/article/5073244-sundowns-begin-dstv-prem-title-defenc",
+              "reason": "Calendrier officiel 2021/22 : Polokwane City en GladAfrica Championship (D2)."
+            },
+            {
+              "season": 2022,
+              "kind": "lower_division",
+              "source_url": "https://psl.co.za/news/article/5523834-motsepe-foundation-championship-wrap",
+              "reason": "La PSL confirme le titre de Polokwane en Motsepe Foundation Championship (D2) en 2022/23."
+            }
+          ],
+          "binding_source": "https://psl.co.za/MatchCentre"
+        }
+      }
+    ],
+    "division_pending": [
+      {
+        "match_id": "m_02tXp3",
+        "league": "Championship",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley",
+        "kickoff_datetime_utc": "2026-12-26T12:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_4DWyTT",
+          "season": "2026/2027",
+          "home_team_id": "t_3x7xvo",
+          "away_team_id": "t_0VMURm"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            3,
+            3
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-09",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              0,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-28",
+              false,
+              4,
+              2
+            ],
+            [
+              "2026-12-05",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-08",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-11",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-19",
+              false,
+              2,
+              3
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-05",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-11",
+              true,
+              1,
+              0
+            ]
+          ],
+          "home_goals_last_five": 12,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.183504+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.2",
+          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
+        }
+      },
+      {
+        "match_id": "m_2LgRVo",
+        "league": "League One",
+        "home_team": "Oxford United",
+        "away_team": "Plymouth Argyle",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_0ahLw8",
+          "season": "2026/2027",
+          "home_team_id": "t_2Z7uep",
+          "away_team_id": "t_11QrIs"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-28",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              0,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-01",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-05",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-15",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-01",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              3,
+              1
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.183705+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.3",
+          "note": "Dossier D3/D4 : hors protocole D1 et D2."
+        }
+      },
+      {
+        "match_id": "m_07jI9H",
+        "league": "League Two",
+        "home_team": "Chesterfield",
+        "away_team": "Northampton Town",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_1W6idJ",
+          "season": "2026/2027",
+          "home_team_id": "t_17iCXp",
+          "away_team_id": "t_0hW6nH"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-28",
+              false,
+              0,
+              3
+            ],
+            [
+              "2026-12-12",
+              false,
+              0,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-21",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-11-28",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-12-01",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              3
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-01",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              0
+            ]
+          ],
+          "home_goals_last_five": 9,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.183902+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.4",
+          "note": "Dossier D3/D4 : hors protocole D1 et D2."
+        }
+      },
+      {
+        "match_id": "m_4MdQXL",
+        "league": "Championship",
+        "home_team": "Wolverhampton Wanderers",
+        "away_team": "Swansea City",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_4DWyTT",
+          "season": "2026/2027",
+          "home_team_id": "t_18kSmS",
+          "away_team_id": "t_2SNuEh"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              4,
+              2
+            ],
+            [
+              "2026-12-12",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-28",
+              false,
+              0,
+              0
+            ],
+            [
+              "2026-12-05",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-08",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              3
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-05",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.184253+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.2",
+          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
+        }
+      },
+      {
+        "match_id": "m_1zmZkB",
+        "league": "League One",
+        "home_team": "Doncaster Rovers",
+        "away_team": "Wigan Athletic",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_0ahLw8",
+          "season": "2026/2027",
+          "home_team_id": "t_1lDKBV",
+          "away_team_id": "t_3Wq4Az"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-01",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              3,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-26",
+              true,
+              2,
+              3
+            ],
+            [
+              "2026-12-01",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-15",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-15",
+              true,
+              1,
+              0
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.184523+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.3",
+          "note": "Dossier D3/D4 : hors protocole D1 et D2."
+        }
+      },
+      {
+        "match_id": "m_27DKdD",
+        "league": "Championship",
+        "home_team": "Cardiff City",
+        "away_team": "Millwall",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_4DWyTT",
+          "season": "2026/2027",
+          "home_team_id": "t_1RYJBe",
+          "away_team_id": "t_4KTkpO"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-29",
+              false,
+              0,
+              3
+            ],
+            [
+              "2026-12-05",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-08",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-19",
+              false,
+              4,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-05",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-12",
+              true,
+              4,
+              1
+            ]
+          ],
+          "home_goals_last_five": 12,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.185356+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.2",
+          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
+        }
+      },
+      {
+        "match_id": "m_3587fo",
+        "league": "League One",
+        "home_team": "Luton Town",
+        "away_team": "Bromley",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_0ahLw8",
+          "season": "2026/2027",
+          "home_team_id": "t_0VUAcK",
+          "away_team_id": "t_4P2bHz"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            0,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-01",
+              false,
+              2,
+              2
+            ],
+            [
+              "2026-12-12",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-21",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-11-28",
+              true,
+              2,
+              2
+            ],
+            [
+              "2026-12-01",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              3
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-28",
+              true,
+              2,
+              2
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              3
+            ]
+          ],
+          "home_goals_last_five": 8,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.185753+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.3",
+          "note": "Dossier D3/D4 : hors protocole D1 et D2."
+        }
+      },
+      {
+        "match_id": "m_1FBeZI",
+        "league": "Serie B",
+        "home_team": "Cremonese",
+        "away_team": "Ascoli",
+        "kickoff_datetime_utc": "2026-12-27T14:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_0jy5yE",
+          "season": "2026/2027",
+          "home_team_id": "t_03WIaG",
+          "away_team_id": "t_1C8A0F"
+        },
+        "history_generated_at": "2026-12-22T02:57:16.713169+00:00",
+        "archive_cutoff_utc": "2026-12-21",
+        "source_commit": "8819d16f6c31000effafcc261314501cca67babb",
+        "archive_commit": "8bedb6eeecc0bb8e2614fe8d2f9773ad3babd496",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            0,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              2,
+              2
+            ],
+            [
+              "2026-12-12",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-29",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-06",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-09",
+              false,
+              2,
+              2
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              2
+            ],
+            [
+              "2026-12-18",
+              false,
+              2,
+              2
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-06",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              2
+            ]
+          ],
+          "home_goals_last_five": 9,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 1,
+          "home_losses_last_five": 0
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-22T03:47:22.186355+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "it.2",
+          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
+        }
+      }
+    ],
+    "status": "fresh",
     "horizon_days": 7,
-    "scan_generated_at": "2026-12-22T02:52:05.671554+00:00",
-    "history_generated_at": "2026-12-21T02:57:44.890478+00:00"
+    "scan_generated_at": "2026-12-22T03:47:22.187207+00:00",
+    "history_generated_at": "2026-12-22T02:57:16.713169+00:00"
   },
-  "total_observations": 14,
+  "total_observations": 27,
   "baseline": {
     "selected": 14,
     "won": 9,
@@ -43,8 +1630,8 @@
       38.76,
       83.66
     ],
-    "total": 14,
-    "pending": 0
+    "total": 27,
+    "pending": 13
   },
   "factual": {
     "selected": 0,
@@ -52,8 +1639,8 @@
     "lost": 0,
     "hit_rate": null,
     "wilson_95": null,
-    "total": 0,
-    "pending": 0
+    "total": 1,
+    "pending": 1
   },
   "strict": {
     "selected": 0,
@@ -64,7 +1651,92 @@
     "total": 0,
     "pending": 0
   },
-  "rows": [],
+  "rows": [
+    {
+      "match_id": "m_4LWU5f",
+      "league": "Liga Portugal",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "kickoff_datetime_utc": "2026-12-22T18:45:00+00:00",
+      "captured_at": "2026-12-22T03:47:42.001737+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-11",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-08",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-06",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-01",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-11-08",
+            false,
+            1,
+            0
+          ],
+          [
+            "2026-11-30",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ],
+          [
+            "2026-12-14",
+            false,
+            2,
+            3
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-01",
+            true,
+            3,
+            0
+          ],
+          [
+            "2026-12-05",
+            true,
+            3,
+            2
+          ]
+        ],
+        "home_goals_last_five": 10,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    }
+  ],
   "notes": [
     "Same-UTC-day input freezes only; no v1 enrollment or backfill.",
     "Strict context relies on prior dated evidence and review; no automatic truth.",
