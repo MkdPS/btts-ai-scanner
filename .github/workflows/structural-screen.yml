@@ -1,0 +1,29 @@
+name: Structural evidence screening
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  pull_request:
+    paths:
+      - 'experiments/academy/**'
+      - 'docs/**'
+      - '.github/workflows/structural-screen.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_automated_structural_screen.py
+      - run: |
+          mkdir -p reports
+          python -m experiments.academy.automated_structural_screen > reports/structural.json
+          python -m experiments.academy.market_evidence_import > reports/market.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: structural-evidence-review
+          path: reports/
