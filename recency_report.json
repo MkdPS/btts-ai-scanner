@@ -1,12 +1,12 @@
 {
   "protocol": "btts-recency-shadow-v1",
-  "updated_at": "2026-12-21T23:32:46.952563+00:00",
+  "updated_at": "2026-12-22T00:54:00.290690+00:00",
   "threshold": 75,
   "historical_report_commit": "bb34cfb2edccfe12b6d61ac5424b9d45615f39ab",
   "half_life_days": 90,
   "rho_recent": -0.032,
   "capture": {
-    "new": 0,
+    "new": 10,
     "excluded": {
       "already_frozen": 112
     },
@@ -14,20 +14,20 @@
       "outside_domestic_whitelist": 616
     },
     "source_admission": {
-      "new": 112,
+      "new": 122,
       "excluded": {
         "already_settled_or_kickoff_conflict": 1
       }
     }
   },
   "market": "BTTS",
-  "captured": 191,
+  "captured": 201,
   "decided": 78,
-  "unresolved": 113,
+  "unresolved": 123,
   "resolution": {
     "settled": 78,
     "awaiting_verified_result": 1,
-    "awaiting_result": 112
+    "awaiting_result": 122
   },
   "models": {
     "current": {
