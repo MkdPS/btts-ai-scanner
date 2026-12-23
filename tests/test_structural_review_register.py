@@ -29,7 +29,7 @@ def test_review_register_has_unique_clubs_and_valid_categories():
 def test_review_register_preserves_approved_decisions():
     approved = {c["club"]: c["top"] for c in load_register()["clubs"]
                 if c["status"] == "user_approved"}
-    expected = {"Basel": 2, "Anderlecht": 3, "Juventus": 2,
+    expected = {"Young Boys": 1, "Basel": 2, "Anderlecht": 3, "Juventus": 2,
                 "Manchester United": 2, "Sparta Prague": 2}
     for club, category in expected.items():
         assert approved[club] == category
