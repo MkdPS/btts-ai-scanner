@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-22T02:58:34.514771+00:00",
+  "generated_at": "2026-12-23T02:57:06.342922+00:00",
   "source": "PitchAPI match archive + goal events",
   "method": "Strict chronological walk-forward; only matches before kickoff are used.",
   "threshold": 75.0,
@@ -15,12 +15,12 @@
     }
   },
   "max_matches": 3000,
-  "matches_in_archive_window": 11747,
+  "matches_in_archive_window": 11761,
   "max_matches_per_league": 3000,
   "leagues_tested": 65,
   "markets": {
     "BTTS": {
-      "evaluated": 5934,
+      "evaluated": 5947,
       "selected": 247,
       "won": 145,
       "lost": 102,
@@ -29,7 +29,7 @@
       "roi_status": "not_available_historical_odds_missing"
     },
     "First Half Goal": {
-      "evaluated": 5762,
+      "evaluated": 5775,
       "selected": 5,
       "won": 4,
       "lost": 1,
@@ -46,25 +46,25 @@
     }
   },
   "btts_calibration": {
-    "brier_score": 0.273,
+    "brier_score": 0.27324,
     "bins": [
       {
         "range": "0-50",
-        "sample": 3454,
-        "mean_predicted_percent": 35.25,
-        "observed_percent": 54.66
+        "sample": 3462,
+        "mean_predicted_percent": 35.24,
+        "observed_percent": 54.74
       },
       {
         "range": "50-60",
-        "sample": 1183,
-        "mean_predicted_percent": 54.67,
-        "observed_percent": 59.0
+        "sample": 1187,
+        "mean_predicted_percent": 54.66,
+        "observed_percent": 59.14
       },
       {
         "range": "60-70",
-        "sample": 813,
+        "sample": 814,
         "mean_predicted_percent": 64.45,
-        "observed_percent": 61.87
+        "observed_percent": 61.79
       },
       {
         "range": "70-75",
@@ -231,8 +231,8 @@
   "skipped_reasons": {
     "fewer_than_8_prior_matches_in_league": 590,
     "team_history_missing": 59,
-    "BTTS_insufficient_team_or_venue_sample": 5164,
-    "First Half Goal_insufficient_event_sample": 5207,
+    "BTTS_insufficient_team_or_venue_sample": 5165,
+    "First Half Goal_insufficient_event_sample": 5208,
     "event_history_missing_or_inconsistent_for_target": 115,
     "First Half Goal_missing_rates": 14
   },
