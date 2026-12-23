@@ -1,6 +1,6 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-23T14:49:18.315664+00:00",
+  "updated_at": "2026-12-23T15:45:11.487137+00:00",
   "capture": {
     "new": 0,
     "new_context": 0,
@@ -8,14 +8,14 @@
       "not_same_utc_day_or_history_not_today": 149
     },
     "source": {
-      "new": 154,
+      "new": 152,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 154,
+        "new": 152,
         "excluded": {
           "already_settled_or_kickoff_conflict": 1
         }
@@ -38,7 +38,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -121,132 +121,10 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.532804+00:00"
+        "source_observed_at": "2026-12-23T15:44:46.328601+00:00"
       }
     ],
     "documented_exclusions": [
-      {
-        "match_id": "m_2v22c3",
-        "league": "Premier League",
-        "home_team": "Al Masry SC",
-        "away_team": "El Gouna FC",
-        "kickoff_datetime_utc": "2026-12-23T15:00:00+00:00",
-        "research_identity": {
-          "league_id": "l_46aZMC",
-          "season": "2026/2027",
-          "home_team_id": "t_3MOerq",
-          "away_team_id": "t_3n5kbU"
-        },
-        "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
-        "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
-        "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-15",
-            true,
-            1,
-            1
-          ],
-          "away_last_two_away": [
-            [
-              "2026-10-30",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-12-08",
-              false,
-              0,
-              3
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-10-19",
-              true,
-              1,
-              1
-            ],
-            [
-              "2026-10-28",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-11-24",
-              true,
-              2,
-              0
-            ],
-            [
-              "2026-12-09",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-12-16",
-              true,
-              2,
-              2
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-11-24",
-              true,
-              2,
-              0
-            ],
-            [
-              "2026-12-16",
-              true,
-              2,
-              2
-            ]
-          ],
-          "home_goals_last_five": 7,
-          "home_matches_scored_last_five": 5,
-          "home_wins_last_five": 1,
-          "home_losses_last_five": 0
-        },
-        "status": "documented_non_top12",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-23T14:48:53.529653+00:00",
-        "structural_evidence": {
-          "status": "documented_non_top12",
-          "club": "El Gouna FC",
-          "lower_division_seasons": 1,
-          "incompatible_seasons": 2,
-          "reviewed_date": "2026-12-20",
-          "note": "Relégué en 2021/22 puis promu de D2 en 2022/23 : deux saisons incompatibles avec une récurrence TOP1/2 de D1 sur quatre des cinq saisons. Ne préjuge pas de la forme actuelle.",
-          "seasons": [
-            {
-              "season": 2021,
-              "kind": "relegation",
-              "source_url": "https://english.ahram.org.eg/NewsContent/6/51/474068/Sports/Egyptian-Football/Egyptian-Premier-League-talking-points-for--season.aspx",
-              "reason": "Ahram, 1 septembre 2022 : El Gouna termine dans les trois derniers et descend en D2."
-            },
-            {
-              "season": 2022,
-              "kind": "lower_division",
-              "source_url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=503121",
-              "reason": "Ahram, 15 juin 2023 : El Gouna remporte le groupe Haute-Égypte de D2 et monte."
-            }
-          ],
-          "binding_source": "https://www.egyptianproleague.com/team/22/detials/617/matches"
-        }
-      },
       {
         "match_id": "m_2JCyqT",
         "league": "First Division A",
@@ -261,7 +139,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -344,7 +222,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.530514+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.319748+00:00",
         "d1_documentary_scope": {
           "status": "documentary_only",
           "division": "be.1",
@@ -471,7 +349,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -554,7 +432,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.532491+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.328026+00:00",
         "structural_evidence": {
           "status": "documented_non_top12",
           "club": "Hibernian",
@@ -596,7 +474,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -679,7 +557,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.530439+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.319680+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -700,7 +578,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -783,7 +661,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.530714+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.320031+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -804,7 +682,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -887,7 +765,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.530938+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.320310+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.4",
@@ -908,7 +786,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -991,7 +869,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.531260+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.322985+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1012,7 +890,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -1095,7 +973,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.531494+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.323348+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -1116,7 +994,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -1199,7 +1077,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.531521+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.323388+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1220,7 +1098,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -1303,7 +1181,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.531948+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.325080+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -1324,7 +1202,7 @@
         },
         "history_generated_at": "2026-12-23T02:56:03.922691+00:00",
         "archive_cutoff_utc": "2026-12-22",
-        "source_commit": "0cba6513d420a38cf2866744f447f75876fe3a38",
+        "source_commit": "dde4909b958368eebb6adb004e1b3c752df0d8ca",
         "archive_commit": "105062f246fb2e1a775167951e5e8c2f9d09b374",
         "evidence": {
           "away_last_match": [
@@ -1407,7 +1285,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-23T14:48:53.532771+00:00",
+        "source_observed_at": "2026-12-23T15:44:46.328549+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "it.2",
@@ -1417,21 +1295,21 @@
     ],
     "status": "fresh",
     "horizon_days": 7,
-    "scan_generated_at": "2026-12-23T14:48:53.535434+00:00",
+    "scan_generated_at": "2026-12-23T15:44:46.336532+00:00",
     "history_generated_at": "2026-12-23T02:56:03.922691+00:00"
   },
   "total_observations": 39,
   "baseline": {
-    "selected": 30,
-    "won": 21,
-    "lost": 9,
-    "hit_rate": 70.0,
+    "selected": 33,
+    "won": 22,
+    "lost": 11,
+    "hit_rate": 66.67,
     "wilson_95": [
-      52.12,
-      83.34
+      49.61,
+      80.25
     ],
     "total": 39,
-    "pending": 9
+    "pending": 6
   },
   "factual": {
     "selected": 1,
@@ -1549,7 +1427,7 @@
       "factual_pass": true,
       "strict_reviewed": false,
       "outcome": null,
-      "resolution": "awaiting_result",
+      "resolution": "awaiting_verified_result",
       "evidence": {
         "away_last_match": [
           "2026-12-15",
