@@ -8,6 +8,8 @@ on:
       - "app/scan_service.py"
       - "app/dashboard.html"
       - "app/simple_dashboard.html"
+      - "app/focus_dashboard.html"
+      - "app/focus_report.py"
       - "app/main.py"
       - "app/engine.py"
       - "app/first_half_engine.py"
@@ -66,40 +68,27 @@ jobs:
           done
           echo "Render did not become healthy within 5 minutes."
           exit 1
-      - name: Verify dashboard and backtest API deployment
+      - name: Verify two-method dashboard deployment
         env:
           RENDER_SCANNER_URL: https://btts-ai-scanner.onrender.com
         run: |
           for attempt in $(seq 1 30); do
             if curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/" -o home.html \
-              && grep -q 'ACTIVE_METHODS' home.html \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/research" -o dashboard.html \
-              && grep -q 'backtestgrid' dashboard.html \
-              && grep -q 'recurrenceFixtureRows' dashboard.html \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/scan/backtest" -o backtest_status.json \
-              && curl --fail --silent --max-time 20 "$RENDER_SCANNER_URL/api/recurrence/teams" -o recurrence_status.json; then
-              if python - <<'PY'
+              && grep -q '/api/focus' home.html \
+              && curl --fail --silent --max-time 30 "$RENDER_SCANNER_URL/api/focus" -o focus.json; then
+              if python - <<'PYVERIFY'
           import json
-          with open("backtest_status.json", encoding="utf-8") as file:
-              backtest = json.load(file)
-          with open("recurrence_status.json", encoding="utf-8") as file:
-              recurrence = json.load(file)
-          if backtest.get("status") not in {"ok", "not_ready"}:
-              raise SystemExit("Backtest API returned an unexpected response.")
-          if recurrence.get("status") not in {"ok", "unavailable"}:
-              raise SystemExit("Team recurrence API returned an unexpected response.")
-          if not isinstance(recurrence.get("teams"), list):
-              raise SystemExit("Team recurrence API did not return a teams list.")
-          print("Dashboard, backtest API and recurrence API deployment verified.")
-          PY
+          with open("focus.json", encoding="utf-8") as file:
+              report = json.load(file)
+          assert {(r["method"], r["division"]) for r in report["cohorts"]} == {
+              ("team_goal","D1"), ("team_goal","D2"), ("ldem","D1"), ("ldem","D2")}
+          PYVERIFY
               then
                 exit 0
               fi
             fi
-            echo "Waiting for the updated Render deployment (attempt $attempt/30)..."
             sleep 10
           done
-          echo "Updated dashboard or backtest API did not become available."
           exit 1
       - name: Trigger Render scanner
         env:

@@ -1,0 +1,222 @@
+{
+  "version": "2026-12-22-review",
+  "production_activation": false,
+  "methods": [
+    "team_goal",
+    "ldem"
+  ],
+  "sources": [
+    "docs/AUDIT_16_CLUBS_2026-12-22.md",
+    "docs/structural-decisions-2026-12-22.md",
+    "docs/priority-leagues-sporting-review-2026-12-22.md",
+    "docs/market-value-evidence-six-clubs-2026-12-22.md"
+  ],
+  "clubs": [
+    {
+      "country": "CH",
+      "club": "Young Boys",
+      "division": 1,
+      "top": 1,
+      "status": "candidate_historical",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "CH",
+      "club": "Basel",
+      "division": 1,
+      "top": 2,
+      "status": "user_approved",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "NL",
+      "club": "Ajax",
+      "division": 1,
+      "top": 1,
+      "status": "candidate_historical",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "AT",
+      "club": "Salzburg",
+      "division": 1,
+      "top": 1,
+      "status": "candidate_historical",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "BE",
+      "club": "Anderlecht",
+      "division": 1,
+      "top": 3,
+      "status": "user_approved",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "BE",
+      "club": "Club Brugge",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "PT",
+      "club": "Porto",
+      "division": 1,
+      "top": 1,
+      "status": "candidate_historical",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "IT",
+      "club": "Juventus",
+      "division": 1,
+      "top": 2,
+      "status": "user_approved",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "EN",
+      "club": "Manchester United",
+      "division": 1,
+      "top": 2,
+      "status": "user_approved",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "ES",
+      "club": "Atletico Madrid",
+      "division": 1,
+      "top": 2,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "GR",
+      "club": "Olympiakos",
+      "division": 1,
+      "top": 1,
+      "status": "candidate_historical",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "HR",
+      "club": "Dinamo Zagreb",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "BG",
+      "club": "Ludogorets",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "RS",
+      "club": "Red Star Belgrade",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "HU",
+      "club": "Ferencvaros",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "CZ",
+      "club": "Sparta Prague",
+      "division": 1,
+      "top": 2,
+      "status": "user_approved",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "PT",
+      "club": "Sporting CP",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "PT",
+      "club": "Benfica",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "PT",
+      "club": "Braga",
+      "division": 1,
+      "top": 3,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "CH",
+      "club": "Lugano",
+      "division": 1,
+      "top": 3,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    },
+    {
+      "country": "BE",
+      "club": "Union Saint-Gilloise",
+      "division": 1,
+      "top": 1,
+      "status": "candidate",
+      "certified": false,
+      "eligible_for_activation": false
+    }
+  ],
+  "gates": [
+    "final standings with consistent stage",
+    "dated relative squad values and historical league membership",
+    "continental qualification evidence where applicable",
+    "documented historical exceptions",
+    "stable club identifiers",
+    "versioned integration and regression tests"
+  ],
+  "rules": {
+    "team_goal": "docs/top-selection-protocol-2026-12-22.md",
+    "ldem": "unchanged",
+    "preserve_frozen_cohorts": true,
+    "missing_evidence": "hold individual club",
+    "budgets_and_payroll": false,
+    "ambitions_optional": true
+  },
+  "limitations": "Review register only; prior documents may contain unverified external claims. No independent certification or production changes."
+}

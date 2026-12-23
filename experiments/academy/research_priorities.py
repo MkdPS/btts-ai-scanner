@@ -5,7 +5,7 @@ certifies a league or authorizes a match. Paused work can be resumed on
 explicit instruction, after checking evidence freshness and availability.
 """
 PRIORITY = frozenset({('PT', 2), ('CH', 1), ('BE', 1)})
-EXCLUDED_RESEARCH = frozenset({('CH', 2), ('TR', 2)})
+EXCLUDED_RESEARCH = frozenset({('CH', 2), ('TR', 2), ('AT', 2), ('SC', 2), ('GR', 2)})
 DECISION_DATE = '2026-12-21'
 
 def research_status(country, division):
@@ -14,7 +14,7 @@ def research_status(country, division):
         return 'excluded_by_user'
     if key in PRIORITY:
         return 'priority'
-    return 'paused_by_user'
+    return 'queued_for_review'
 
 # Exact official names from round 1, season 2026/27. No guessed provider IDs.
 PORTUGAL_D2 = {

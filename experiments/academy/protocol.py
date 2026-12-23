@@ -38,13 +38,17 @@ def evidence_ok(row, cutoff):
         return False
 
 
-def classify(rows, team, league, year, cutoff):
+def classify(rows, team, league, year, cutoff, *, structural_policy="legacy"):
     """Five independently sourced completed seasons for the exact team.
     Cumulative strength convention: stronger seasons count for TOP2/3.
     TOP4 requires positive maintenance evidence, not merely non-European rank.
     OTHER is an explicitly documented weaker/non-target club, not imputing TOP4.
-    A budget/ambition source is a corroborating evidence trail, not a numeric cutoff.
+    Legacy policy preserves historical cohorts. The opt-in sporting review policy
+    requires approved structural review and dated relative Transfermarkt value
+    evidence; budget and ambition are not gates. It is not enabled by default.
     """
+    if structural_policy not in ("legacy", "sporting-review-v1"):
+        raise ValueError("Unknown structural policy")
     if not isinstance(rows, (list, tuple)):
         return None
     selected = [r for r in rows if isinstance(r, dict) and r.get("team") == team
@@ -57,8 +61,16 @@ def classify(rows, team, league, year, cutoff):
         if (band not in LEVELS or not evidence_ok(r, cutoff)
             or date.fromisoformat(r["published_date"]) < date(r["season"]+1, 1, 1)
             or r.get("completed_season") is not True
-            or not evidence_ok(r.get("budget_evidence"), cutoff)
-            or not evidence_ok(r.get("ambition_evidence"), cutoff)):
+            or (structural_policy == "legacy" and (
+                not evidence_ok(r.get("budget_evidence"), cutoff)
+                or not evidence_ok(r.get("ambition_evidence"), cutoff)))
+            or (structural_policy == "sporting-review-v1" and (
+                not evidence_ok(r.get("relative_market_value_evidence"), cutoff)
+                or urlparse(r["relative_market_value_evidence"]["source_url"]).hostname not in (
+                    "transfermarkt.com", "www.transfermarkt.com", "transfermarkt.fr", "www.transfermarkt.fr",
+                    "transfermarkt.de", "www.transfermarkt.de",
+                    "transfermarkt.be", "www.transfermarkt.be")
+                or r.get("structural_review_approved") is not True))):
             return None
         if band == "TOP4" and r.get("maintenance_attested") is not True:
             return None

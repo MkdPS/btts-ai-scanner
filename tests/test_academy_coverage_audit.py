@@ -28,7 +28,7 @@ class CoverageAuditTests(unittest.TestCase):
     def test_research_priorities_and_archives_are_separate(self):
         r=build()
         self.assertEqual(r["research_worklist"]["counts"],{
-                         "priority":3,"paused_by_user":37,"excluded_by_user":1})
+                         "priority":3,"queued_for_review":34,"excluded_by_user":4})
         leagues={(l["country"],l["division"]):l for l in r["leagues"]}
         self.assertEqual({k for k,l in leagues.items() if l["research_status"]=="priority"},
                          {("BE",1),("CH",1),("PT",2)})

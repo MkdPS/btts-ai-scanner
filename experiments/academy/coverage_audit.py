@@ -155,7 +155,7 @@ def build():
                 countries=countries, leagues=leagues, provider_intake=intake,
                 research_worklist={"decision_date":DECISION_DATE,
                     "counts":dict(Counter(l["research_status"] for l in leagues)),
-                    "note":"41 retained historical inventory rows; 40 research scope after Swiss D2 exclusion. Only three priorities active; no production scope change."},
+                    "note":"41 retained historical inventory rows; 37 research scope after Swiss, Austrian, Scottish and Greek D2 exclusions. Portugal D2 remains conditional. No production scope change."},
                 excluded_from_scope=[{"country":"TR","division":2,"reason":"user scope; historical rows retained"}],
                 totals=dict(countries=len(countries), leagues=len(leagues),
                             research_mapped_leagues=sum(l["technical_scope"].startswith("mapped") for l in leagues),

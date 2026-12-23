@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Football AI Scanner</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#e8eef5;background:#0d131c}*{box-sizing:border-box}main{max-width:980px;margin:auto;padding:32px 20px}h1{font-size:25px;margin-bottom:4px}p,small{color:#aab8ca}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button,a{color:inherit}button{background:#192637;border:1px solid #34495c;border-radius:8px;padding:12px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#24483f;border-color:#76d3b0}section{border:1px solid #293849;background:#131e2a;padding:20px;border-radius:14px;margin:12px 0}h2{font-size:18px;margin:0 0 12px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:16px 0}.metric strong{display:block;font-size:23px}.match{border-top:1px solid #293849;padding:12px 0}.status{color:#ffd48d}.meta{font-size:13px;color:#aab8ca}button:focus-visible,a:focus-visible{outline:2px solid #76d3b0}a{color:#8ce4c5}
+</style></head><body><main><h1>Football AI Scanner</h1><p>+0,5 TOP et LDEM · validation prospective</p>
+<nav aria-label="Méthodes"><button data-method="all" aria-pressed="true">Toutes</button><button data-method="team_goal" aria-pressed="false">+0,5 TOP</button><button data-method="ldem" aria-pressed="false">LDEM</button></nav>
+<nav aria-label="Vue"><button data-view="selections" aria-pressed="true">Sélections</button><button data-view="history" aria-pressed="false">Historique et performances</button></nav>
+<p id="status" role="status">Chargement des rapports…</p><div id="results"></div>
+<p><a href="/research/team-goal-a">Concordances +0,5 TOP</a> · <a href="/research/ldem">Concordances LDEM</a></p>
+<script>
+const ACTIVE_METHODS=['team_goal','ldem'];
+const labels={team_goal:'+0,5 TOP',ldem:'LDEM'};
+let data=null,method='all',view='selections';
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function visibleRows(rows,view,now){return rows.filter(r=>view==='selections'?r.outcome===null&&Date.parse(r.kickoff_datetime_utc)>now:!(r.outcome===null&&Date.parse(r.kickoff_datetime_utc)>now))}
+function render(){const root=document.getElementById('results');root.replaceChildren();if(!data)return;
+for(const group of data.cohorts){if(method!=='all'&&group.method!==method)continue;const panel=el('section');panel.append(el('h2',labels[group.method]+' · '+group.division));panel.append(el('p',group.status==='ok'?'Rapport actualisé':group.status==='stale'?'Rapport ancien : aucune sélection actuelle affichée':'Rapport indisponible',group.status==='ok'?'meta':'status'));
+if(view==='history'&&group.stats){const m=el('div',undefined,'metrics');for(const [k,v] of [['Validées',group.stats.total],['Gagnées',group.stats.won],['Perdues',group.stats.lost],['En attente',group.stats.pending],['Réussite',group.stats.hit_rate===null?'—':(100*group.stats.won/(group.stats.won+group.stats.lost)).toFixed(1)+' %']]){const n=el('div',undefined,'metric');n.append(el('small',k),el('strong',v??'—'));m.append(n)}panel.append(m)}
+const rows=view==='selections'&&group.status!=='ok'?[]:visibleRows(group.rows,view,Date.now());
+if(!rows.length)panel.append(el('p',group.status==='unavailable'?'Données non disponibles.':view==='selections'&&group.status!=='ok'?'Sélections non vérifiables.':'Aucun dossier strict dans cette vue.'));
+for(const r of rows){const row=el('div',undefined,'match');row.append(el('strong',r.home_team+' – '+r.away_team),el('div',r.league+' · '+new Date(r.kickoff_datetime_utc).toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),'meta'),el('div',r.outcome===true?'Gagné':r.outcome===false?'Perdu':'En attente'));if(r.side)row.append(el('small','Équipe cible : '+(r.side==='home'?r.home_team:r.away_team)));panel.append(row)}root.append(panel)}}
+document.querySelectorAll('button[data-method],button[data-view]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.method?'method':'view';if(key==='method')method=b.dataset.method;else view=b.dataset.view;document.querySelectorAll('button[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+fetch('/api/focus',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{data=r;document.getElementById('status').textContent='Dossiers stricts uniquement. Aucune rentabilité démontrée.';render()}).catch(()=>{document.getElementById('status').textContent='Rapports temporairement indisponibles.'});
+</script></main></body></html>
