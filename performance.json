@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T19:42:05.702025+00:00",
+  "updated_at": "2026-12-24T20:37:31.485280+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -25886,6 +25886,38 @@
       "scanner": "First Half Goal",
       "selected": false,
       "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-24T20:37:31.126633+00:00",
+      "match_id": "m_41OFPd",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-24T20:37:31.126704+00:00",
+      "match_id": "m_41OFPd",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "market_outcome": "won"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-24T20:37:31.469921+00:00",
+      "match_id": "m_2lxSE2",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-24T20:37:31.469972+00:00",
+      "match_id": "m_2lxSE2",
+      "scanner": "First Half Goal",
+      "selected": false,
+      "market_outcome": "won"
     }
   ],
   "league_summary": {
@@ -55455,8 +55487,15 @@
         },
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded."
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-24T20:37:30.443299+00:00",
+      "settled_at": "2026-12-24T20:37:31.126633+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_41OFPd",
@@ -55524,8 +55563,32 @@
         },
         "signal_conflicts": []
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-24T20:37:30.443299+00:00",
+      "settled_at": "2026-12-24T20:37:31.126704+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goal_times": [
+        {
+          "minute": 24,
+          "minute_added": 0
+        },
+        {
+          "minute": 29,
+          "minute_added": 0
+        },
+        {
+          "minute": 51,
+          "minute_added": 0
+        },
+        {
+          "minute": 70,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_2lxSE2",
@@ -55573,8 +55636,15 @@
         },
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded."
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "lost",
+      "last_checked_at": "2026-12-24T20:37:30.443299+00:00",
+      "settled_at": "2026-12-24T20:37:31.469921+00:00",
+      "final_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_2lxSE2",
@@ -55642,8 +55712,20 @@
         },
         "signal_conflicts": []
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-24T20:37:30.443299+00:00",
+      "settled_at": "2026-12-24T20:37:31.469972+00:00",
+      "final_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goal_times": [
+        {
+          "minute": 38,
+          "minute_added": 0
+        }
+      ]
     },
     {
       "match_id": "m_3aIT3x",
@@ -64223,11 +64305,11 @@
         "success_rate": 50.0
       },
       "below_threshold_outcomes": {
-        "won": 160,
-        "lost": 98,
-        "pending": 166,
-        "decided": 258,
-        "success_rate": 62.02
+        "won": 161,
+        "lost": 99,
+        "pending": 164,
+        "decided": 260,
+        "success_rate": 61.92
       }
     },
     "First Half Goal": {
@@ -64242,11 +64324,11 @@
         "success_rate": null
       },
       "below_threshold_outcomes": {
-        "won": 231,
+        "won": 233,
         "lost": 73,
-        "pending": 9,
-        "decided": 304,
-        "success_rate": 75.99
+        "pending": 7,
+        "decided": 306,
+        "success_rate": 76.14
       }
     },
     "Late Goal": {
