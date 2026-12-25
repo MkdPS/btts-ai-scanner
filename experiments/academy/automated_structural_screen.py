@@ -42,7 +42,7 @@ def screen(root=ROOT):
         clubs = []
         for club, history in sorted(ranks.items()):
             clubs.append({"club": club, "observations": [{"season": y, "stage": s, "rank": r} for (y,s),r in sorted(history.items())], "certified": False, "activation": False})
-        result.append({"country": key[0], "division": key[1], "provider_status": entry["status"], "tables": len(tables), "sources": sorted({p for p,t in tables}), "issues": sorted(set(issues)), "clubs": clubs, "pending": ["stable_identity", "final_stage_and_source_verification", "dated_relative_transfermarkt", "sporting_objectives_and_qualifications", "match_statistics_and_method_tests"], "certified": False, "activation": False})
+        result.append({"country": key[0], "division": key[1], "provider_status": entry["status"], "tables": len(tables), "sources": sorted({p for p,t in tables}), "issues": sorted(set(issues)), "clubs": clubs, "pending": ["stable_identity", "final_stage_and_source_verification", "dated_relative_transfermarkt", "sporting_qualifications", "match_statistics_and_method_tests"], "certified": False, "activation": False})
     return {"schema": "automated-structural-screen-v1", "production_activation": False, "leagues": result}
 
 if __name__ == "__main__":
