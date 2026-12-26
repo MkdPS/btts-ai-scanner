@@ -132,6 +132,8 @@ def compare(dataset, sporting):
                     "sporting_roster_source":tables[0]["source_url"] if len(tables)==1 else None,
                     "market_clubs":len(values),"sporting_clubs":len(historical),
                     "missing_clubs":sorted(set(historical)-set(values)),
+                    "prior_source_roster_conflict": bool(block.get("previous_indexed_observation") and
+                        {canonical(pair[0],aliases) for pair in block["previous_indexed_observation"]["rows"]} != set(values)),
                     "extra_clubs":sorted(set(values)-set(historical)),
                     "rows":ranked,"dated_relative_certified":False})
     return sorted(out, key=lambda x:x["season_start"])
@@ -166,5 +168,7 @@ def for_club(tables,country,division,names,years,cutoff):
                 review_date=t["review_date"],effective_date=t["effective_date"],source_kind=t["source_kind"],
                 source_access=t["source_access"],
                 historical_roster_matches_archive=t["historical_roster_matches_archive"],
-                comparison_clubs=t["market_clubs"],dated_relative_certified=False))
+                comparison_clubs=t["market_clubs"],
+                missing_historical_clubs=t["missing_clubs"], extra_non_historical_clubs=t["extra_clubs"],
+                prior_source_roster_conflict=t["prior_source_roster_conflict"],dated_relative_certified=False))
     return sorted(output,key=lambda r:r["season_start"])
