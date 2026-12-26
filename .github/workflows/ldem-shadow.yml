@@ -77,6 +77,8 @@ jobs:
       - name: Build separate corrected V3 factual worklists
         id: academyv3
         continue-on-error: true
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
         run: |
           ARCHIVE_COMMIT=$(git rev-parse HEAD)
           SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
@@ -84,6 +86,7 @@ jobs:
             --scan /tmp/ldem-scan.json --archive data/matches_archive.json --cache data/history.json \
             --scope docs/league-acceleration-scope-approved-2026-12-22.json \
             --report .ldem-validation-results/academy-v3-worklist.json \
+            --events data/goal_events.json --stats-cache .ldem-validation-results/academy-v3-stats-cache.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
       - name: Publish independent Academy research
         working-directory: .ldem-validation-results
@@ -98,7 +101,7 @@ jobs:
             git add academy-top-v2-state.json academy-top-v2-report.json academy-top-v2-reviews.json
           fi
           if [ "${{ steps.academyv3.outcome }}" = "success" ]; then
-            git add academy-v3-worklist.json
+            git add academy-v3-worklist.json academy-v3-stats-cache.json
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Update independent Academy D1 and D2 observations"

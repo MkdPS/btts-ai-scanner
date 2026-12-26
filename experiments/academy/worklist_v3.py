@@ -3,6 +3,7 @@ No automatic structural certification or admission; review queues only.
 """
 import argparse
 import json
+import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -93,6 +94,9 @@ def build(scan, archive, cache, scope, now):
             return [Match(g["date"], g["home_team_id"], g["away_team_id"], (g["score_home"], g["score_away"]), None)
                     for g in rows if team in (g["home_team_id"], g["away_team_id"])]
         h, a = history(home), history(away)
+        recent = {role: [g["id"] for g in sorted(rows, key=lambda x:x["date"])
+                         if team in (g["home_team_id"], g["away_team_id"])][-5:]
+                  for role,team in (("home",home),("away",away))}
         fixture = Match(kick.date().isoformat(), home, away, (0, 0), None)
         for method, side, flags in (
             ("team_goal", "home", top_facts(fixture, home, h, a)),
@@ -109,7 +113,7 @@ def build(scan, archive, cache, scope, now):
                                   {"method": method, "side": side, "division": division, "flags": flags,
                                    "status": "factual_pass_context_not_certified",
                                    "missing": ["approved_structural_levels", "league_fixture_verification", *(LDEM_CONTEXT if method == "ldem" else TOP_CONTEXT)],
-                                   "complementary_status": "not_collected"})
+                                   "recent_match_ids": recent, "complementary_status": "not_collected"})
     report["excluded"] = dict(excluded)
     report["rows"].sort(key=lambda r: (r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     return report
@@ -121,6 +125,8 @@ def main():
         parser.add_argument("--"+arg, required=True, type=Path)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--archive-commit", required=True)
+    parser.add_argument("--events", type=Path)
+    parser.add_argument("--stats-cache", type=Path)
     args = parser.parse_args()
     from experiments.model_validation.shadow import valid_source_commit
     if not all(valid_source_commit(v) for v in (args.source_commit, args.archive_commit)):
@@ -130,6 +136,15 @@ def main():
     result = build(scan, archive, cache, scope, now)
     from .structural_dossiers_v3 import enrich
     enrich(result, cache, scope, now)
+    if args.events and args.stats_cache:
+        from . import complementary_v3 as optional
+        event_data = json.loads(args.events.read_text())
+        archive_index = {r["id"]:r for r in (archive.values() if isinstance(archive,dict) else archive)
+                         if isinstance(r,dict) and "id" in r}
+        state = json.loads(args.stats_cache.read_text()) if args.stats_cache.exists() else None
+        state = optional.collect(result, archive_index, state, now, os.environ.get("PITCHAPI_API_KEY"))
+        optional.enrich(result, archive_index, event_data, state, now)
+        args.stats_cache.write_text(json.dumps(state, ensure_ascii=False, indent=2)+"\n")
     result.update(source_commit=args.source_commit, archive_commit=args.archive_commit)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
     print(json.dumps({"status": result["status"], "counts": result["counts"], "excluded": result["excluded"]}))
