@@ -1,0 +1,72 @@
+import unittest
+from datetime import datetime, timezone
+from urllib.error import HTTPError
+from experiments.academy.complementary_v3 import event_facts, parse_stats, collect, enrich
+
+NOW = datetime(2026,12,26,22,tzinfo=timezone.utc)
+
+def match(i="m_1"):
+    return dict(id=i,date="2026-12-20",league_id="L",season="S",home_team_id="H",away_team_id="A",score_home=2,score_away=1)
+
+def goal(team, minute, added=0):
+    return dict(event_type="goal",team_id=team,minute=minute,minute_added=added)
+
+def payload():
+    return {"data":{"home_team":{"id":"H"},"away_team":{"id":"A"},"periods":[
+        {"period":"ALL","groups":[{"items":[{"key":"ballPossession","home":"55%","away":"45%"},
+           {"key":"totalShots","home":12,"away":7},{"key":"expectedGoals","home":"1.75","away":"0.66"},
+           {"key":"corners","home":4,"away":4}]}]},
+        {"period":"1ST","groups":[{"items":[{"key":"totalShots","home":1,"away":2}]}]}]}}
+
+class ComplementaryTests(unittest.TestCase):
+    def test_halves_and_recovery(self):
+        facts = event_facts(match(), [goal("A",20),goal("H",45,2),goal("H",46)], "H")
+        self.assertTrue(all(facts.values()))
+        self.assertFalse(event_facts(match(), [goal("A",20),goal("H",45,2),goal("H",46)], "A")["came_back"])
+    def test_wrong_score_and_ambiguous_time(self):
+        self.assertTrue(all(x is None for x in event_facts(match(),[goal("H",1)],"H").values()))
+        f = event_facts(match(), [goal("A",45),goal("H",45),goal("H",80)], "H")
+        self.assertTrue(f["both_halves"])
+        self.assertIsNone(f["came_back"])
+    def test_stats_identity_full_time_conflicts(self):
+        p = payload()
+        self.assertEqual(parse_stats(p,match()), {"possession":[55,45],"shots":[12,7],"xg":[1.75,.66],"corners":[4,4]})
+        p["data"]["periods"][0]["groups"][0]["items"].append({"key":"totalShots","home":13,"away":7})
+        self.assertNotIn("shots",parse_stats(p,match()))
+        p["data"]["away_team"]["id"]="wrong"
+        self.assertEqual(parse_stats(p,match()),{})
+    def test_capped_and_dedup(self):
+        ids = ["m_"+str(i) for i in range(10)]
+        archive = {i:match(i) for i in ids}
+        row = dict(structural_status="structural_review_pending",recent_match_ids={"home":ids[:5],"away":ids[5:]},
+                   research_identity={"home_team_id":"H","away_team_id":"A"})
+        report = {"status":"fresh","rows":[row,row.copy()]}
+        calls=[]
+        def fetch(i,key):
+            calls.append(i)
+            return payload()
+        state = collect(report,archive,None,NOW,"key",fetch)
+        self.assertEqual(len(calls),8)
+        state = collect(report,archive,state,NOW,"key",fetch)
+        self.assertEqual(len(calls),10)
+        state = collect(report,archive,state,NOW,"key",fetch)
+        self.assertEqual(len(calls),10)
+        enrich(report,archive,{},state,NOW)
+        self.assertTrue(row["complementary"]["home"]["metrics"]["shots"]["four_of_five"])
+        self.assertFalse(row["complementary"]["home"]["metrics"]["corners"]["four_of_five"])
+        self.assertIsNone(row["complementary"]["away"]["metrics"]["shots_on_target"]["four_of_five"])
+    def test_daily_stop_on_limit(self):
+        row = dict(structural_status="structural_review_pending",recent_match_ids={"home":["m_1"],"away":["m_2"]})
+        report = {"status":"fresh","rows":[row]}
+        archive = {i:match(i) for i in ("m_1","m_2")}
+        def limited(i,key):
+            raise HTTPError("https://example.test",429,"",{},None)
+        state = collect(report,archive,None,NOW,"key",limited)
+        self.assertEqual(state["attempts"],1)
+        self.assertEqual(state["stop_reason"],"http_429")
+        collect(report,archive,state,NOW,"key",limited)
+        self.assertEqual(state["attempts"],1)
+        state["stop_reason"]=None
+        state["attempts"]=48
+        collect(report,archive,state,NOW,"key",limited)
+        self.assertEqual(state["attempts"],48)
