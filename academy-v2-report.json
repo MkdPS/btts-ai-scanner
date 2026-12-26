@@ -1,22 +1,24 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-26T03:41:54.456883+00:00",
+  "updated_at": "2026-12-26T04:43:35.593936+00:00",
   "capture": {
-    "new": 58,
+    "new": 0,
     "new_context": 0,
     "excluded": {
-      "not_same_utc_day_or_history_not_today": 148
+      "not_same_utc_day_or_history_not_today": 146
     },
     "source": {
-      "new": 206,
+      "new": 204,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 206,
-        "excluded": {}
+        "new": 204,
+        "excluded": {
+          "already_settled_or_kickoff_conflict": 2
+        }
       }
     }
   },
@@ -36,7 +38,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -119,7 +121,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.574240+00:00"
+        "source_observed_at": "2026-12-26T04:43:03.464390+00:00"
       },
       {
         "match_id": "m_4Nyyiq",
@@ -135,7 +137,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -218,7 +220,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.579400+00:00"
+        "source_observed_at": "2026-12-26T04:43:03.468872+00:00"
       },
       {
         "match_id": "m_46sVta",
@@ -234,7 +236,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -317,7 +319,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.580705+00:00"
+        "source_observed_at": "2026-12-26T04:43:03.469742+00:00"
       },
       {
         "match_id": "m_3dHyZl",
@@ -333,7 +335,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -416,7 +418,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.583284+00:00"
+        "source_observed_at": "2026-12-26T04:43:03.472139+00:00"
       },
       {
         "match_id": "m_2nJT9a",
@@ -432,7 +434,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -515,7 +517,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.598357+00:00"
+        "source_observed_at": "2026-12-26T04:43:03.473032+00:00"
       }
     ],
     "documented_exclusions": [
@@ -533,7 +535,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -616,7 +618,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.574362+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.464469+00:00",
         "d1_documentary_scope": {
           "status": "documentary_only",
           "division": "be.1",
@@ -743,7 +745,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -826,7 +828,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.577425+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.468546+00:00",
         "structural_evidence": {
           "status": "documented_non_top12",
           "club": "Hibernian",
@@ -868,7 +870,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -951,11 +953,115 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.574472+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.464588+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
           "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
+        }
+      },
+      {
+        "match_id": "m_2LgRVo",
+        "league": "League One",
+        "home_team": "Oxford United",
+        "away_team": "Plymouth Argyle",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_0ahLw8",
+          "season": "2026/2027",
+          "home_team_id": "t_2Z7uep",
+          "away_team_id": "t_11QrIs"
+        },
+        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
+        "archive_cutoff_utc": "2026-12-25",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
+        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-28",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              0,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-01",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-05",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-15",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-01",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              3,
+              1
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-26T04:43:03.464628+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.3",
+          "note": "Dossier D3/D4 : hors protocole D1 et D2."
         }
       },
       {
@@ -972,7 +1078,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1055,11 +1161,115 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.574713+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.464819+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.4",
           "note": "Dossier D3/D4 : hors protocole D1 et D2."
+        }
+      },
+      {
+        "match_id": "m_4MdQXL",
+        "league": "Championship",
+        "home_team": "Wolverhampton Wanderers",
+        "away_team": "Swansea City",
+        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_4DWyTT",
+          "season": "2026/2027",
+          "home_team_id": "t_18kSmS",
+          "away_team_id": "t_2SNuEh"
+        },
+        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
+        "archive_cutoff_utc": "2026-12-25",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
+        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              4,
+              2
+            ],
+            [
+              "2026-12-12",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-28",
+              false,
+              0,
+              0
+            ],
+            [
+              "2026-12-05",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-08",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              3
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-05",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              1,
+              1
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2026-12-26T04:43:03.465122+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "en.2",
+          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
         }
       },
       {
@@ -1076,7 +1286,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1159,219 +1369,11 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.575513+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.465349+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
           "note": "Dossier D3/D4 : hors protocole D1 et D2."
-        }
-      },
-      {
-        "match_id": "m_2LgRVo",
-        "league": "League One",
-        "home_team": "Oxford United",
-        "away_team": "Plymouth Argyle",
-        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
-        "research_identity": {
-          "league_id": "l_0ahLw8",
-          "season": "2026/2027",
-          "home_team_id": "t_2Z7uep",
-          "away_team_id": "t_11QrIs"
-        },
-        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-        "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
-        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-19",
-            true,
-            2,
-            2
-          ],
-          "away_last_two_away": [
-            [
-              "2026-11-28",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-12-12",
-              false,
-              0,
-              1
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-12-01",
-              true,
-              2,
-              1
-            ],
-            [
-              "2026-12-05",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-12-12",
-              true,
-              3,
-              1
-            ],
-            [
-              "2026-12-15",
-              false,
-              0,
-              1
-            ],
-            [
-              "2026-12-19",
-              false,
-              1,
-              0
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-12-01",
-              true,
-              2,
-              1
-            ],
-            [
-              "2026-12-12",
-              true,
-              3,
-              1
-            ]
-          ],
-          "home_goals_last_five": 7,
-          "home_matches_scored_last_five": 4,
-          "home_wins_last_five": 3,
-          "home_losses_last_five": 1
-        },
-        "status": "division_protocol_pending",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-26T03:41:34.575602+00:00",
-        "scope_evidence": {
-          "status": "division_protocol_pending",
-          "division": "en.3",
-          "note": "Dossier D3/D4 : hors protocole D1 et D2."
-        }
-      },
-      {
-        "match_id": "m_4MdQXL",
-        "league": "Championship",
-        "home_team": "Wolverhampton Wanderers",
-        "away_team": "Swansea City",
-        "kickoff_datetime_utc": "2026-12-26T15:00:00+00:00",
-        "research_identity": {
-          "league_id": "l_4DWyTT",
-          "season": "2026/2027",
-          "home_team_id": "t_18kSmS",
-          "away_team_id": "t_2SNuEh"
-        },
-        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-        "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
-        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-19",
-            true,
-            1,
-            1
-          ],
-          "away_last_two_away": [
-            [
-              "2026-12-05",
-              false,
-              4,
-              2
-            ],
-            [
-              "2026-12-12",
-              false,
-              1,
-              1
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-11-28",
-              false,
-              0,
-              0
-            ],
-            [
-              "2026-12-05",
-              true,
-              4,
-              1
-            ],
-            [
-              "2026-12-08",
-              false,
-              1,
-              0
-            ],
-            [
-              "2026-12-12",
-              true,
-              1,
-              1
-            ],
-            [
-              "2026-12-19",
-              false,
-              1,
-              3
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-12-05",
-              true,
-              4,
-              1
-            ],
-            [
-              "2026-12-12",
-              true,
-              1,
-              1
-            ]
-          ],
-          "home_goals_last_five": 7,
-          "home_matches_scored_last_five": 4,
-          "home_wins_last_five": 2,
-          "home_losses_last_five": 1
-        },
-        "status": "division_protocol_pending",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-26T03:41:34.576002+00:00",
-        "scope_evidence": {
-          "status": "division_protocol_pending",
-          "division": "en.2",
-          "note": "Dossier D2 : méthode promotion approuvée, registre prospectif distinct."
         }
       },
       {
@@ -1388,7 +1390,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1471,7 +1473,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.576183+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.465854+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -1492,7 +1494,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1575,7 +1577,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.576641+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.468034+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1596,7 +1598,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1679,7 +1681,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.579353+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.468832+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "it.2",
@@ -1700,7 +1702,7 @@
         },
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "archive_cutoff_utc": "2026-12-25",
-        "source_commit": "531ac788c32235c3fbd2c7cd03b3548af342de83",
+        "source_commit": "42957e86817836003f1e5b4fd4f18c9ced62590d",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "evidence": {
           "away_last_match": [
@@ -1783,7 +1785,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-26T03:41:34.583235+00:00",
+        "source_observed_at": "2026-12-26T04:43:03.472057+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "sa.2",
@@ -1795,7 +1797,7 @@
     ],
     "status": "fresh",
     "horizon_days": 7,
-    "scan_generated_at": "2026-12-26T03:41:34.601225+00:00",
+    "scan_generated_at": "2026-12-26T04:43:03.474193+00:00",
     "history_generated_at": "2026-12-26T02:52:44.996619+00:00"
   },
   "total_observations": 102,
