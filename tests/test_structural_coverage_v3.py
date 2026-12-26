@@ -52,3 +52,15 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(dossier("CH",1,"Young Boys","2026/2027","2026-12-21",self.datasets)["sporting_context_observations"],[])
         porto=dossier("PT",1,"Porto","2026/2027","2026-12-26",self.datasets)
         self.assertEqual({r["season_start"] for r in porto["sporting_context_observations"] if r["competition"]=="UEL"},{2021,2024,2025})
+
+    def test_priority_crosswalk_recovers_historical_ranks(self):
+        for country,club in (("PT","Benfica"),("PT","Braga"),("PT","Vitória de Guimarães"),
+                             ("CH","St. Gallen"),("CH","Lugano"),("CH","Servette")):
+            d=dossier(country,1,club,"2026/2027","2026-12-26",self.datasets)
+            self.assertEqual(len(d["seasons_with_single_rank_observation"]),5)
+            self.assertFalse(d["certified"])
+        # Clubs with similar names must remain distinct.
+        for country,club in (("PT","Académico Viseu"),("CH","FC Stade Lausanne-Ouchy")):
+            d=dossier(country,1,club,"2026/2027","2026-12-26",self.datasets)
+            self.assertLess(len(d["seasons_with_single_rank_observation"]),5)
+        self.assertEqual(dossier("CH",2,"Lausanne","2026/2027","2026-12-26",self.datasets)["sporting_context_observations"],[])
