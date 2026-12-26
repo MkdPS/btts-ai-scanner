@@ -64,3 +64,13 @@ class CoverageTests(unittest.TestCase):
             d=dossier(country,1,club,"2026/2027","2026-12-26",self.datasets)
             self.assertLess(len(d["seasons_with_single_rank_observation"]),5)
         self.assertEqual(dossier("CH",2,"Lausanne","2026/2027","2026-12-26",self.datasets)["sporting_context_observations"],[])
+
+    def test_basel_and_anderlecht_uefa_history_scoped_and_not_certified(self):
+        for country,club,level in (("CH","Basel","TOP2"),("BE","Anderlecht","TOP3")):
+            d=dossier(country,1,club,"2026/2027","2026-12-26",self.datasets)
+            rows=d["sporting_context_observations"]
+            self.assertEqual(len([r for r in rows if r["archive"]=="priority-uefa-club-history-2026-12-26.json"]),5)
+            self.assertEqual(d["user_approved_level"],level)
+            self.assertFalse(d["certified"])
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-25",self.datasets)
+        self.assertFalse(any(r["archive"]=="priority-uefa-club-history-2026-12-26.json" for r in d["sporting_context_observations"]))

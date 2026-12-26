@@ -72,7 +72,9 @@ class SeasonMarketTests(unittest.TestCase):
             self.assertFalse(t["historical_roster_matches_archive"])
             self.assertTrue(all(r["rank_min"] is None for r in t["rows"]))
         direct=next(t for t in dated if t["effective_date"]=="2023-01-01")
-        self.assertIn("FC Alverca",direct["extra_clubs"])
+        self.assertIn("FC Alverca",direct["raw_extra_clubs"])
+        self.assertEqual(direct["missing_clubs"],["Boavista FC","FC Paços de Ferreira"])
+        self.assertEqual(direct["market_clubs"],16)
         self.assertIn("Boavista FC",direct["missing_clubs"])
         d=dossier("PT",1,"Benfica","2026/2027","2026-12-26",load_dossiers())
         self.assertEqual(d["comparable_season_market_years"],[2021,2022,2023,2024,2025])
@@ -85,17 +87,25 @@ class SeasonMarketTests(unittest.TestCase):
         self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables if not t["effective_date"]))
         dated=next(t for t in tables if t["effective_date"])
         self.assertEqual(dated["effective_date"],"2025-11-15")
-        self.assertFalse(dated["historical_roster_matches_archive"])
-        self.assertEqual(dated["missing_clubs"],["FC Winterthur"])
-        self.assertEqual(dated["extra_clubs"],["FC Vaduz"])
+        self.assertTrue(dated["historical_roster_matches_archive"])
+        self.assertEqual(dated["raw_missing_clubs"],["FC Winterthur"])
+        self.assertEqual(dated["raw_extra_clubs"],["FC Vaduz"])
+        self.assertEqual(dated["missing_clubs"],[])
+        self.assertEqual(dated["extra_clubs"],[])
         self.assertTrue(dated["prior_source_roster_conflict"])
-        self.assertTrue(all(r["rank_min"] is None for r in dated["rows"]))
+        self.assertTrue(dated["reconstructed_from_supplements"])
+        winterthur=next(r for r in dated["rows"] if r["club"]=="FC Winterthur")
+        self.assertEqual(winterthur["eur_m"],9.95)
+        self.assertEqual(winterthur["rank_min"],12)
+        self.assertIn("/C2/",winterthur["row_source_url"])
+        self.assertFalse(dated["dated_relative_certified"])
         self.assertEqual(sum(t["market_clubs"] for t in tables if t["effective_date"] is None),56)
         d=dossier("CH",1,"Basel","2026/2027","2026-12-26",load_dossiers())
-        self.assertEqual(d["comparable_dated_market_years"],[])
+        self.assertEqual(d["comparable_dated_market_years"],[2025])
         evidence=next(r for r in d["season_market_comparisons"] if r["effective_date"])
         self.assertTrue(evidence["prior_source_roster_conflict"])
-        self.assertEqual(evidence["missing_historical_clubs"],["FC Winterthur"])
+        self.assertEqual(evidence["raw_missing_clubs"],["FC Winterthur"])
+        self.assertEqual(evidence["missing_historical_clubs"],[])
         self.assertEqual(d["comparable_season_market_years"],list(range(2021,2026)))
         self.assertEqual(d["verified_relative_market_seasons"],[])
         self.assertEqual(d["user_approved_level"],"TOP2")
@@ -129,3 +139,15 @@ class SeasonMarketTests(unittest.TestCase):
             self.assertEqual(row["source_access"],"direct_browser_visible_season_table")
             self.assertFalse(row["dated_relative_certified"])
             self.assertFalse(d["certified"])
+
+    def test_supplements_reject_unmatched_date_league_duplicate_and_unverified_source(self):
+        data=json.loads((ROOT/"docs/switzerland-transfermarkt-season-totals-2026-12-26.json").read_text())
+        sporting=json.loads((ROOT/"experiments/academy/switzerland_sporting_history.json").read_text())
+        for field,value in (("effective_date","2025-12-01"),("league_at_date","Challenge League"),
+                ("club","FC Basel 1893"),("club","FC Vaduz"),("source_url","https://example.com/"),
+                ("source_access","indexed_search_excerpt_direct_not_verified")):
+            broken=copy.deepcopy(data)
+            row=next(b for b in broken["observations"] if b["effective_date"])["supplemental_rows"][0]
+            row[field]=value
+            with self.assertRaises(ValueError):
+                compare(broken,sporting)

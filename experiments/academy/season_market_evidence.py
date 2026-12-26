@@ -37,6 +37,7 @@ CH_ALIASES = {
 CONFIG = {("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
           ("PT", 1): ("PO1", "portugal_sporting_history.json", PT_ALIASES),
           ("CH", 1): ("C1", "switzerland_sporting_history.json", CH_ALIASES)}
+SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch"}
 
@@ -116,13 +117,41 @@ def compare(dataset, sporting):
                   and t.get("stage") in ("regular_stage","regular_season")
                   and t.get("source_type") in ("official_final_table","secondary_final_table")]
         historical = [r.get("club") for r in tables[0]["rows"]] if len(tables) == 1 else []
-        roster_match = (len(historical) >= 2 and len(set(historical)) == len(historical)
-                        and set(historical) == set(values))
+        historic_set = set(historical)
+        raw_values = dict(values)
+        row_sources = {club:block["source_url"] for club in values}
+        supplements = block.get("supplemental_rows",[])
+        # Reconstruct only from dated detailed tables specifying the historical
+        # league and exact effective date, with an independent complete roster.
+        # This is evidence collection, not adding the second division to scope.
+        if supplements:
+            if (not dated or key not in SUPPLEMENTAL_COMPETITIONS
+                or len(historical)<2 or len(historic_set)!=len(historical)
+                or block.get("source_access")!="direct_browser_visible_dated_table"):
+                raise ValueError("Invalid supplemental dated comparison")
+            alternate_code,historic_league=SUPPLEMENTAL_COMPETITIONS[key]
+            for r in supplements:
+                name=canonical(r.get("club"),aliases)
+                val=r.get("eur_m")
+                url=r.get("source_url")
+                if (name not in historic_set or name in values or
+                    type(val) not in (int,float) or not isfinite(val) or val<=0 or
+                    r.get("effective_date")!=effective or r.get("league_at_date")!=historic_league or
+                    r.get("source_access")!="direct_browser_visible_detailed_dated_table" or
+                    not source_matches(url,alternate_code,year,effective) or
+                    urlparse(url).path.rstrip("/").split("/")[-2:]!=["plus","1"]):
+                    raise ValueError("Invalid, duplicate or wrong-division supplemental observation")
+                values[name]=val
+                row_sources[name]=url
+            # Explicitly drop only nonmembers identified by independent sporting archive.
+            values={club:val for club,val in values.items() if club in historic_set}
+        roster_match = (len(historical) >= 2 and len(historic_set) == len(historical)
+                        and historic_set == set(values))
         ranked = []
         for club,value in values.items():
             above = sum(v > value for v in values.values())
             equal = sum(v == value for v in values.values())
-            ranked.append({"club":club, "eur_m":value,
+            ranked.append({"club":club, "eur_m":value, "row_source_url":row_sources[club],
                 "rank_min":above+1 if roster_match else None,
                 "rank_max":above+equal if roster_match else None})
         out.append({"country":key[0],"division":key[1],"season_start":year,
@@ -131,9 +160,12 @@ def compare(dataset, sporting):
                     "effective_date":effective,"source_kind":kind,"historical_roster_matches_archive":roster_match,
                     "sporting_roster_source":tables[0]["source_url"] if len(tables)==1 else None,
                     "market_clubs":len(values),"sporting_clubs":len(historical),
-                    "missing_clubs":sorted(set(historical)-set(values)),
+                    "missing_clubs":sorted(historic_set-set(values)),
+                    "raw_missing_clubs":sorted(historic_set-set(raw_values)),
+                    "raw_extra_clubs":sorted(set(raw_values)-historic_set),
+                    "reconstructed_from_supplements":bool(supplements),
                     "prior_source_roster_conflict": bool(block.get("previous_indexed_observation") and
-                        {canonical(pair[0],aliases) for pair in block["previous_indexed_observation"]["rows"]} != set(values)),
+                        {canonical(pair[0],aliases) for pair in block["previous_indexed_observation"]["rows"]} != set(raw_values)),
                     "extra_clubs":sorted(set(values)-set(historical)),
                     "rows":ranked,"dated_relative_certified":False})
     return sorted(out, key=lambda x:x["season_start"])
@@ -170,5 +202,7 @@ def for_club(tables,country,division,names,years,cutoff):
                 historical_roster_matches_archive=t["historical_roster_matches_archive"],
                 comparison_clubs=t["market_clubs"],
                 missing_historical_clubs=t["missing_clubs"], extra_non_historical_clubs=t["extra_clubs"],
-                prior_source_roster_conflict=t["prior_source_roster_conflict"],dated_relative_certified=False))
+                prior_source_roster_conflict=t["prior_source_roster_conflict"],
+                raw_missing_clubs=t["raw_missing_clubs"],raw_extra_clubs=t["raw_extra_clubs"],
+                reconstructed_from_supplements=t["reconstructed_from_supplements"],dated_relative_certified=False))
     return sorted(output,key=lambda r:r["season_start"])

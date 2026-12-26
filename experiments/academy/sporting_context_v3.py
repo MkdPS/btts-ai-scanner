@@ -4,6 +4,8 @@ from urllib.parse import urlparse
 
 # Crosswalk scoped to the competition of origin; no substring matching.
 CLUBS = {
+    "Basel": ("CH", {"Basel", "FC Basel", "FC Basel 1893"}),
+    "Anderlecht": ("BE", {"Anderlecht", "RSC Anderlecht"}),
     "Sporting CP": ("PT", {"Sporting CP", "Sporting Lisbon", "Sporting"}),
     "Benfica": ("PT", {"Benfica", "SL Benfica"}),
     "Porto": ("PT", {"Porto", "FC Porto"}),
@@ -83,6 +85,14 @@ def load(root):
         add("Union SG",union["source"],e["review_date"],"2021/22","domestic","promotion",file)
     if union.get("europa_group_2022_23") is True:
         add("Union SG",union["source"],e["review_date"],"2022/23","UEL","group",file)
+    file = "priority-uefa-club-history-2026-12-26.json"
+    h = json.loads((root/"docs"/file).read_text())
+    if h.get("schema")!="academy-uefa-club-history-v1":
+        raise ValueError("Invalid UEFA history archive")
+    for row in h["observations"]:
+        if row.get("competition") not in ("UCL","UEL","UECL"):
+            raise ValueError("Invalid European competition")
+        add(row["club"],row["source"],h["review_date"],row["season"],row["competition"],row["status"],file)
     for country,aliases,titles,through,url in HISTORICAL:
         output.append(dict(country=country,aliases=sorted(aliases),competition="domestic",
                            status="historical_title_total",titles=titles,through_year=through,
