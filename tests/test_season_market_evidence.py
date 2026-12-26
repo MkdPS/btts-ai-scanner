@@ -11,7 +11,7 @@ class SeasonMarketTests(unittest.TestCase):
         self.sporting=json.loads((ROOT/"experiments/academy/belgium_sporting_history.json").read_text())
 
     def test_all_five_belgian_rosters_reconciled(self):
-        tables=load()
+        tables=[t for t in load() if t["country"]=="BE"]
         self.assertEqual(len(tables),5)
         self.assertEqual(sum(r["market_clubs"] for r in tables),84)
         self.assertTrue(all(r["historical_roster_matches_archive"] for r in tables))
@@ -59,3 +59,39 @@ class SeasonMarketTests(unittest.TestCase):
     def test_cross_division_does_not_inherit_market(self):
         r=dossier("BE",2,"Club Brugge","2026/2027","2026-12-26",load_dossiers())
         self.assertEqual(r["season_market_comparisons"],[])
+
+    def test_portugal_four_season_tables_and_mixed_dated_roster(self):
+        tables=[t for t in load() if t["country"]=="PT"]
+        seasonal=[t for t in tables if t["effective_date"] is None]
+        self.assertEqual([t["season_start"] for t in seasonal],[2021,2023,2024,2025])
+        self.assertEqual(sum(t["market_clubs"] for t in seasonal),72)
+        self.assertTrue(all(t["historical_roster_matches_archive"] for t in seasonal))
+        dated=next(t for t in tables if t["effective_date"])
+        self.assertFalse(dated["historical_roster_matches_archive"])
+        self.assertTrue(all(r["rank_min"] is None for r in dated["rows"]))
+        d=dossier("PT",1,"Benfica","2026/2027","2026-12-26",load_dossiers())
+        self.assertEqual(d["comparable_season_market_years"],[2021,2023,2024,2025])
+        self.assertEqual(d["comparable_dated_market_years"],[])
+        self.assertFalse(d["certified"])
+
+    def test_swiss_dated_comparison_not_certified(self):
+        tables=[t for t in load() if t["country"]=="CH"]
+        self.assertEqual(len(tables),2)
+        self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
+        self.assertEqual(tables[1]["effective_date"],"2025-11-15")
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-26",load_dossiers())
+        self.assertEqual(d["comparable_dated_market_years"],[2025])
+        self.assertEqual(d["verified_relative_market_seasons"],[])
+        self.assertEqual(d["user_approved_level"],"TOP2")
+        self.assertFalse(d["certified"])
+
+    def test_dated_source_wrong_cutoff_and_outside_season(self):
+        data=json.loads((ROOT/"docs/switzerland-transfermarkt-season-totals-2026-12-26.json").read_text())
+        sporting=json.loads((ROOT/"experiments/academy/switzerland_sporting_history.json").read_text())
+        for new_date in ("2025-10-15","2024-11-15"):
+            broken=copy.deepcopy(data)
+            broken["observations"][1]["effective_date"]=new_date
+            if new_date.startswith("2024"):
+                broken["observations"][1]["source_url"]=broken["observations"][1]["source_url"].replace("2025-11-15",new_date)
+            with self.assertRaises(ValueError):
+                compare(broken,sporting)
