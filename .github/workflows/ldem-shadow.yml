@@ -74,6 +74,17 @@ jobs:
             --report .ldem-validation-results/academy-top-v2-report.json \
             --reviews .ldem-validation-results/academy-top-v2-reviews.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Build separate corrected V3 factual worklists
+        id: academyv3
+        continue-on-error: true
+        run: |
+          ARCHIVE_COMMIT=$(git rev-parse HEAD)
+          SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
+          PYTHONPATH=. python -m experiments.academy.worklist_v3 \
+            --scan /tmp/ldem-scan.json --archive data/matches_archive.json --cache data/history.json \
+            --scope docs/league-acceleration-scope-approved-2026-12-22.json \
+            --report .ldem-validation-results/academy-v3-worklist.json \
+            --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
       - name: Publish independent Academy research
         working-directory: .ldem-validation-results
         run: |
@@ -86,10 +97,13 @@ jobs:
           if [ "${{ steps.topv2.outcome }}" = "success" ]; then
             git add academy-top-v2-state.json academy-top-v2-report.json academy-top-v2-reviews.json
           fi
+          if [ "${{ steps.academyv3.outcome }}" = "success" ]; then
+            git add academy-v3-worklist.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Update independent Academy D1 and D2 observations"
             git push origin HEAD:refs/heads/ldem-validation-results
           fi
-      - name: Signal D2 collector failure without losing D1 results
-        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure'
+      - name: Signal collector failure without losing other results
+        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure' || steps.academyv3.outcome == 'failure'
         run: exit 1

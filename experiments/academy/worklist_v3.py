@@ -1,0 +1,136 @@
+"""Fresh factual worklists, independently of legacy scores/selections.
+No automatic structural certification or admission; review queues only.
+"""
+import argparse
+import json
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from app.historical_stats import build_team_history
+from app.prospective_audit import timestamp
+from experiments.model_validation.chronological import clean_archive
+from experiments.team_goal_a.backtest import Match
+from .protocol import status
+from .protocol_v3 import VERSION, top_facts, ldem_facts, TOP_CONTEXT, LDEM_CONTEXT
+
+
+def build(scan, archive, cache, scope, now):
+    report = {"protocol": VERSION, "updated_at": now.isoformat(), "status": "unavailable",
+              "production_selections": 0, "rows": [], "excluded": {},
+              "counts": {f"{m}_D{d}": 0 for m in ("team_goal", "ldem") for d in (1, 2)}}
+    start, generated, history_at = (timestamp(scan.get(k)) for k in
+        ("scan_started_at", "generated_at", "history_generated_at"))
+    if (scan.get("status") != "ok" or not all((start, generated, history_at))
+        or not history_at <= start <= generated <= now or now-generated > timedelta(minutes=45)
+        or history_at.date() != now.date() or timestamp(cache.get("generated_at")) != history_at):
+        report["excluded"] = {"stale_or_mismatched_revision": 1}
+        return report
+    raw = scan.get("all_matches")
+    if not isinstance(raw, list):
+        return report
+    report["status"] = "fresh"
+    eligible = {r["provider_id"]: r["division"] for r in scope["rows"]
+                if r.get("status") == "provider_candidate_with_matches"
+                and r.get("provider_id") and r.get("division") in (1, 2)}
+    archived = list(archive.values()) if isinstance(archive, dict) else archive
+    ids = {r.get("id") for r in archived if isinstance(r, dict)}
+    groups, _ = clean_archive(archived, (start.date()-timedelta(days=1)).isoformat())
+    duplicate_ids = Counter(r.get("match_id") for r in raw if isinstance(r, dict))
+    excluded = Counter()
+    verified = {}
+    for r in raw:
+        if not isinstance(r, dict):
+            continue
+        identity = r.get("research_identity") or {}
+        league, season, home, away = (identity.get(k) for k in ("league_id", "season", "home_team_id", "away_team_id"))
+        if league not in eligible:
+            excluded["outside_approved_scope"] += 1
+            continue
+        if not all(isinstance(s, str) and s for s in (league, season, home, away)) or home == away:
+            excluded["invalid_identity"] += 1
+            continue
+        kick = timestamp(r.get("kickoff_datetime_utc"))
+        match_id = r.get("match_id")
+        if (not isinstance(match_id, str) or duplicate_ids[match_id] != 1 or match_id in ids
+            or not kick or not now+timedelta(minutes=10) <= kick < now+timedelta(days=7)
+            or r.get("status") != "not_started" or r.get("date_missing_from_provider") is not False):
+            excluded["invalid_or_non_prematch"] += 1
+            continue
+        group = (league, season)
+        if group not in verified:
+            rows = groups.get(group, [])
+            lc = cache.get("leagues", {}).get(league, {})
+            days = Counter((g["date"], t) for g in rows for t in (g["home_team_id"], g["away_team_id"]))
+            if (lc.get("league_id") != league or lc.get("season") != season
+                or len(rows) < 30 or lc.get("matches_processed") != len(rows)
+                or any(n != 1 for n in days.values())):
+                verified[group] = None
+            else:
+                verified[group] = (rows, build_team_history(rows, {})["teams"], lc.get("teams", {}))
+        data = verified[group]
+        if data is None:
+            excluded["archive_cache_mismatch"] += 1
+            continue
+        rows, computed, cached = data
+        # The scan and archived league history must agree with the cache for both clubs.
+        def compare(team):
+            a, b = computed.get(team), cached.get(team)
+            if not isinstance(a, dict) or not isinstance(b, dict):
+                return False
+            keys = ("matches", "goals_scored_per_match", "goals_conceded_per_match")
+            return all(a.get(k) == b.get(k) for k in keys) and all(
+                all(a.get(v, {}).get(k) == b.get(v, {}).get(k) for k in keys) for v in ("home", "away"))
+        sample = r.get("history_sample") or {}
+        if (not compare(home) or not compare(away) or any(
+            sample.get(k) != val for k, val in {
+                "home_team_matches": cached[home]["matches"], "away_team_matches": cached[away]["matches"],
+                "home_venue_matches": cached[home]["home"]["matches"], "away_venue_matches": cached[away]["away"]["matches"],
+            }.items())):
+            excluded["team_history_mismatch"] += 1
+            continue
+        def history(team):
+            return [Match(g["date"], g["home_team_id"], g["away_team_id"], (g["score_home"], g["score_away"]), None)
+                    for g in rows if team in (g["home_team_id"], g["away_team_id"])]
+        h, a = history(home), history(away)
+        fixture = Match(kick.date().isoformat(), home, away, (0, 0), None)
+        for method, side, flags in (
+            ("team_goal", "home", top_facts(fixture, home, h, a)),
+            ("team_goal", "away", top_facts(fixture, away, a, h)),
+            ("ldem", "away", ldem_facts(fixture, h, a)),
+        ):
+            factual = status(flags)
+            if factual != "passed":
+                excluded[f"{method}_facts_{factual}"] += 1
+                continue
+            division = eligible[league]
+            report["counts"][f"{method}_D{division}"] += 1
+            report["rows"].append({k: r.get(k) for k in ("match_id", "league", "home_team", "away_team", "kickoff_datetime_utc", "research_identity")} |
+                                  {"method": method, "side": side, "division": division, "flags": flags,
+                                   "status": "factual_pass_context_not_certified",
+                                   "missing": ["approved_structural_levels", "league_fixture_verification", *(LDEM_CONTEXT if method == "ldem" else TOP_CONTEXT)],
+                                   "complementary_status": "not_collected"})
+    report["excluded"] = dict(excluded)
+    report["rows"].sort(key=lambda r: (r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for arg in ("scan", "archive", "cache", "scope", "report"):
+        parser.add_argument("--"+arg, required=True, type=Path)
+    parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--archive-commit", required=True)
+    args = parser.parse_args()
+    from experiments.model_validation.shadow import valid_source_commit
+    if not all(valid_source_commit(v) for v in (args.source_commit, args.archive_commit)):
+        raise ValueError("Invalid source revision")
+    result = build(*(json.loads(p.read_text()) for p in (args.scan, args.archive, args.cache, args.scope)),
+                   datetime.now(timezone.utc))
+    result.update(source_commit=args.source_commit, archive_commit=args.archive_commit)
+    args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
+    print(json.dumps({"status": result["status"], "counts": result["counts"], "excluded": result["excluded"]}))
+
+
+if __name__ == "__main__":
+    main()
