@@ -125,8 +125,11 @@ def main():
     from experiments.model_validation.shadow import valid_source_commit
     if not all(valid_source_commit(v) for v in (args.source_commit, args.archive_commit)):
         raise ValueError("Invalid source revision")
-    result = build(*(json.loads(p.read_text()) for p in (args.scan, args.archive, args.cache, args.scope)),
-                   datetime.now(timezone.utc))
+    scan, archive, cache, scope = (json.loads(p.read_text()) for p in (args.scan, args.archive, args.cache, args.scope))
+    now = datetime.now(timezone.utc)
+    result = build(scan, archive, cache, scope, now)
+    from .structural_dossiers_v3 import enrich
+    enrich(result, cache, scope, now)
     result.update(source_commit=args.source_commit, archive_commit=args.archive_commit)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
     print(json.dumps({"status": result["status"], "counts": result["counts"], "excluded": result["excluded"]}))

@@ -1,0 +1,190 @@
+"""Join existing structural evidence to fresh V3 candidates, not certifications.
+
+All joins are within the exact approved competition and use exact names or a
+small explicit alias crosswalk. No inferred level, valuation rank or season
+membership. A user-approved level is a decision, not a match approval.
+"""
+import json
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+from .market_evidence_import import collect
+from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
+from .protocol import LEVELS
+
+ROOT = Path(__file__).resolve().parents[2]
+MARKET_CODES = {
+    ("EN", 1): "GB1", ("FR", 1): "FR1", ("ES", 1): "ES1",
+    ("DE", 1): "L1", ("IT", 1): "IT1", ("PT", 1): "Portugal",
+    ("CH", 1): "Switzerland", ("BE", 1): "Belgium", ("AT", 1): "A1",
+    ("NO", 1): "NO1", ("DK", 1): "DK1", ("IL", 1): "ISR1",
+    ("GR", 1): "GR1", ("SC", 1): "SC1", ("TR", 1): "TR1", ("NL", 1): "NL1",
+}
+# Exact provider names, not heuristic/substring joins. These are supported by
+# the prior documentary crosswalk and the national-level structural register.
+ALIASES = {
+    ("CH", 1, "Young Boys"): ("BSC Young Boys Bern", "BSC Young Boys", "Young Boys Bern"),
+    ("CH", 1, "Basel"): ("FC Basel", "FC Basel 1893"),
+    ("BE", 1, "Anderlecht"): ("RSC Anderlecht",),
+    ("BE", 1, "Club Brugge"): ("Club Brugge KV",),
+    ("PT", 1, "Porto"): ("FC Porto",),
+    ("IT", 1, "Juventus"): ("Juventus FC",),
+    ("EN", 1, "Manchester United"): ("Manchester United FC",),
+    ("ES", 1, "Real Madrid"): ("Real Madrid CF",),
+    ("ES", 1, "Barcelona"): ("FC Barcelona",),
+    ("DE", 1, "Bayern Munich"): ("FC Bayern München",),
+    ("FR", 1, "Paris Saint Germain"): ("Paris-SG", "Paris Saint-Germain"),
+}
+DECISION_DATE = "2026-12-22"
+
+
+def names(country, division, name):
+    return {name, *ALIASES.get((country, division, name), ())}
+
+
+def history_country(path, data):
+    if (path.name == "germany_sporting_history.json"
+        and data.get("schema") == "academy-germany-sporting-history-v1"
+        and data.get("country") is None):
+        return "DE"
+    return data.get("country")
+
+
+def valid_date(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def source_ok(url):
+    try:
+        p = urlparse(url)
+        return p.scheme == "https" and bool(p.hostname) and not p.username and not p.password
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
+def load(root=ROOT):
+    histories = defaultdict(list)
+    for path in sorted((root / "experiments/academy").glob("*sporting_history.json")):
+        d = json.loads(path.read_text())
+        for s in d.get("seasons", []):
+            histories[(history_country(path, d), s.get("division"))].append(
+                (path.name, d.get("review_date"), s))
+    register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
+    return histories, register["clubs"], collect(root)["blocks"]
+
+
+def dossier(country, division, name, season, cutoff, datasets):
+    history, decisions, market = datasets
+    try:
+        year = int(season.split("/")[0])
+    except (AttributeError, ValueError):
+        raise ValueError("Invalid season")
+    years = set(range(year - 5, year))
+    exact = names(country, division, name)
+    observations = []
+    for archive, reviewed, table in history.get((country, division), []):
+        if (table.get("season_start") not in years or not valid_date(reviewed)
+            or reviewed > cutoff or not source_ok(table.get("source_url"))):
+            continue
+        rows = [r for r in table.get("rows", []) if r.get("club") in exact]
+        if len(rows) == 1 and type(rows[0].get("rank")) is int and rows[0]["rank"] > 0:
+            observations.append({"season": table["season_start"], "stage": table.get("stage", "unspecified"),
+                "rank": rows[0]["rank"], "club": rows[0]["club"], "source_url": table["source_url"],
+                "source_type": table.get("source_type"), "reviewed_date": reviewed, "archive": archive})
+    # Conflicting or mixed stages are visible, never collapsed into a final rank.
+    counts = Counter(r["season"] for r in observations)
+    rank_years = {y for y,n in counts.items() if n == 1}
+    matches = [r for r in decisions if (r.get("country"), r.get("division")) == (country, division)
+               and r.get("club") in exact and cutoff >= DECISION_DATE]
+    decision = matches[0] if len(matches) == 1 else None
+    approved = None
+    if decision and decision.get("status") == "user_approved" and type(decision.get("top")) is int and 1 <= decision["top"] <= 4:
+        approved = f"TOP{decision['top']}"
+    market_rows = []
+    for block in market:
+        if block.get("league") != MARKET_CODES.get((country, division)) or (country, division) not in MARKET_CODES:
+            continue
+        rows = [r for r in block.get("observations", []) if r.get("club") in exact]
+        if len(rows) != 1 or not block.get("source_domain_valid"):
+            continue
+        stamp = block.get("date")
+        if valid_date(stamp) and stamp > cutoff:
+            continue
+        # An archived reference date is not a verified effective date or proof
+        # of historical membership. Do not rank incomplete comparison tables.
+        market_rows.append({"club": rows[0]["club"], "eur_m": rows[0]["eur_m"], "reference_date": stamp,
+            "source_url": block["url"], "archive": block["archive"], "membership_verified": False,
+            "relative_rank_verified": False, "source_verified": False})
+    return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
+            "sporting_observations": sorted(observations, key=lambda x:(x["season"],x["stage"])),
+            "seasons_with_single_rank_observation": sorted(rank_years),
+            "missing_or_ambiguous_rank_seasons": sorted(years-rank_years),
+            "market_observations": market_rows, "verified_relative_market_seasons": [],
+            "missing_verified_relative_market_seasons": sorted(years),
+            "recorded_decision": decision, "user_approved_level": approved,
+            "certified_level": None, "certified": False,
+            "pending": ["stable_historical_identity_and_final_stages", "titles_qualifications_and_transitions",
+                        "five_seasons_relative_transfermarkt", "independent_structural_certification"]}
+
+
+def enrich(report, cache, scope, now, datasets=None, registry=None):
+    if report["status"] != "fresh":
+        return report
+    if datasets is None:
+        datasets = load()
+    if registry is None:
+        registry = load_registry()
+    scoped = {r["provider_id"]:r for r in scope["rows"] if r.get("provider_id") and
+              r.get("status") == "provider_candidate_with_matches"}
+    unique = {}
+    counts = Counter()
+    for r in report["rows"]:
+        ident = r["research_identity"]
+        league = ident["league_id"]
+        entry = scoped[league]
+        country, division = entry["country"], entry["division"]
+        club_info = {}
+        for role in ("home", "away"):
+            tid = ident[f"{role}_team_id"]
+            k = (league, ident["season"], tid)
+            if k not in unique:
+                cached = cache.get("leagues", {}).get(league, {}).get("teams", {}).get(tid, {})
+                name = cached.get("team_name")
+                if not isinstance(name,str) or not name.strip() or name != r[f"{role}_team"]:
+                    unique[k] = {"club": r[f"{role}_team"], "status": "identity_unresolved",
+                                 "certified": False, "user_approved_level": None, "market_observations": [],
+                                 "seasons_with_single_rank_observation": []}
+                else:
+                    unique[k] = dossier(country, division, name, ident["season"], now.date().isoformat(), datasets)
+                unique[k].update(team_id=tid, league_id=league, season=ident["season"])
+            club_info[role] = unique[k]
+        target = club_info[r["side"]]
+        approved = target["user_approved_level"]
+        eligible = LEVELS[:2] if r["side"] == "away" else LEVELS[:4]
+        hold = fixture_hold(r, registry, now)
+        contradiction = negative_top_evidence(ident, registry, now.date().isoformat()) if division == 1 and r["side"] == "away" else None
+        if hold:
+            state = "official_fixture_hold"
+        elif approved is not None and approved not in eligible:
+            state = "user_approved_level_ineligible"
+        elif contradiction and approved:
+            state = "structural_evidence_conflict"
+        elif contradiction:
+            state = "documented_non_top12"
+        else:
+            state = "structural_review_pending"
+        r.update(structural_status=state, structural_dossiers=club_info,
+                 fixture_hold=hold, negative_top_evidence=contradiction,
+                 structural_admission=False)
+        counts[state] += 1
+    clubs = list(unique.values())
+    report["structural_review"] = {"status_counts": dict(counts), "unique_clubs": len(clubs),
+        "clubs_with_approved_level": sum(c["user_approved_level"] is not None for c in clubs),
+        "clubs_with_five_single_rank_observations": sum(len(c["seasons_with_single_rank_observation"]) == 5 for c in clubs),
+        "clubs_with_market_observations": sum(bool(c["market_observations"]) for c in clubs),
+        "certified_clubs": 0}
+    return report

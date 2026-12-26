@@ -1,0 +1,83 @@
+import unittest
+from datetime import datetime, timezone
+from experiments.academy.structural_dossiers_v3 import dossier, enrich, load
+from experiments.academy.automated_structural_screen import screen
+from experiments.academy.market_evidence_import import collect
+
+
+def row(year, name="FC Basel", rank=2, stage="final"):
+    return {"season_start":year, "stage":stage, "source_url":"https://example.org/table",
+            "source_type":"official_final_table", "rows":[{"club":name,"rank":rank}]}
+
+
+class StructuralDossierTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,12,26,12,tzinfo=timezone.utc)
+        self.history={("CH",1):[("archive.json","2026-12-21",row(y)) for y in range(2021,2026)]}
+        self.decisions=[dict(country="CH",club="Basel",division=1,top=2,status="user_approved",
+                             certified=False,eligible_for_activation=False)]
+        self.market=[dict(league="Switzerland", date="2026-01-01", url="https://www.transfermarkt.com/",
+                          archive="market.json", source_domain_valid=True,
+                          observations=[dict(club="FC Basel",eur_m=40.0)])]
+        self.data=(self.history,self.decisions,self.market)
+
+    def test_exact_alias_and_separate_evidence(self):
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
+        self.assertEqual(d["user_approved_level"],"TOP2")
+        self.assertEqual(len(d["seasons_with_single_rank_observation"]),5)
+        self.assertEqual(len(d["market_observations"]),1)
+        self.assertEqual(d["missing_verified_relative_market_seasons"],list(range(2021,2026)))
+        self.assertFalse(d["certified"])
+        self.assertIsNone(d["certified_level"])
+
+    def test_no_fuzzy_or_cross_division_match(self):
+        for country, division, name in (("CH",2,"Basel"),("CH",1,"Basel II"),("BE",1,"Basel")):
+            d=dossier(country,division,name,"2026/2027","2026-12-26",self.data)
+            self.assertIsNone(d["user_approved_level"])
+            self.assertEqual(d["sporting_observations"],[])
+            self.assertEqual(d["market_observations"],[])
+
+    def test_cutoff_and_distinct_stages(self):
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-20",self.data)
+        self.assertIsNone(d["user_approved_level"])
+        self.assertEqual(d["sporting_observations"],[])
+        self.history[("CH",1)].append(("archive.json","2026-12-21",row(2024,stage="regular")))
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
+        self.assertIn(2024,d["missing_or_ambiguous_rank_seasons"])
+        self.assertEqual(len(d["sporting_observations"]),6)
+
+    def test_market_future_missing_dates_never_certify(self):
+        self.market[0]["date"]="2027-01-01"
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
+        self.assertEqual(d["market_observations"],[])
+        self.market[0]["date"]=None
+        d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
+        self.assertEqual(len(d["market_observations"]),1)
+        self.assertEqual(d["verified_relative_market_seasons"],[])
+
+    def test_integrated_enrichment_approved_top3_away_blocked(self):
+        self.decisions[0]["top"]=3
+        identity=dict(league_id="L",season="2026/2027",home_team_id="H",away_team_id="A")
+        r=dict(method="ldem",side="away",match_id="m",kickoff_datetime_utc="2026-12-27T12:00:00+00:00",
+               home_team="Other",away_team="Basel",research_identity=identity)
+        report=dict(status="fresh",rows=[r],production_selections=0)
+        cache={"leagues":{"L":{"teams":{"H":{"team_name":"Other"},"A":{"team_name":"Basel"}}}}}
+        scope={"rows":[dict(provider_id="L",country="CH",division=1,status="provider_candidate_with_matches")]}
+        registry={"schema":"academy-structural-evidence-v1","records":[]}
+        enrich(report,cache,scope,self.now,self.data,registry)
+        self.assertEqual(r["structural_status"],"user_approved_level_ineligible")
+        self.assertFalse(r["structural_admission"])
+        self.assertEqual(report["structural_review"]["unique_clubs"],2)
+        self.assertEqual(report["production_selections"],0)
+
+    def test_actual_archives_preserve_approved_and_germany(self):
+        data=load()
+        for country,club,level in (("CH","Young Boys","TOP1"),("CH","Basel","TOP2"),
+                ("BE","Anderlecht","TOP3"),("EN","Manchester United","TOP2"),
+                ("IT","Juventus","TOP2"),("CZ","Sparta Prague","TOP2")):
+            d=dossier(country,1,club,"2026/2027","2026-12-26",data)
+            self.assertEqual(d["user_approved_level"],level)
+            self.assertFalse(d["certified"])
+        germany=[s for s in screen()["leagues"] if s["country"]=="DE"]
+        self.assertEqual([s["tables"] for s in germany],[5,5])
+        self.assertTrue(any(x["league"]=="A1" for x in collect()["blocks"]))

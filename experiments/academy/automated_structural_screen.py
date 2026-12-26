@@ -10,8 +10,11 @@ def screen(root=ROOT):
     histories = defaultdict(list)
     for path in sorted((root / "experiments/academy").glob("*sporting_history.json")):
         data = json.loads(path.read_text())
+        country = data.get("country")
+        if path.name == "germany_sporting_history.json" and data.get("schema") == "academy-germany-sporting-history-v1" and country is None:
+            country = "DE"
         for season in data.get("seasons", []):
-            histories[(data.get("country"), season.get("division"))].append((path.name, season))
+            histories[(country, season.get("division"))].append((path.name, season))
     result = []
     for entry in scope["rows"]:
         if entry["status"] == "excluded_by_user":
