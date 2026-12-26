@@ -1,0 +1,67 @@
+import copy
+import unittest
+
+from experiments.academy.division_transition_evidence import inventory, for_club
+from experiments.academy.structural_dossiers_v3 import load, dossier
+
+CUTOFF = "2026-12-26"
+YEARS = range(2021, 2026)
+
+
+class DivisionTransitionEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = load()
+        cls.history = cls.data[0]
+
+    def test_inventory_exact_positive_changes(self):
+        for country, count, clubs in (("CH",10,6),("PT",21,16),("BE",14,10)):
+            with self.subTest(country=country):
+                years, rows = inventory(self.history, country, YEARS, CUTOFF)
+                self.assertEqual(years,[2022,2023,2024,2025])
+                self.assertEqual(len(rows),count)
+                self.assertEqual(len({r["club"] for r in rows}),clubs)
+                self.assertTrue(all(not r["administrative_cause_verified"] for r in rows))
+
+    def test_dossier_and_user_decisions(self):
+        d = dossier("CH",1,"Sion","2026/2027",CUTOFF,self.data)
+        self.assertEqual([(r["to_season_start"],r["to_division"]) for r in d["division_transition_observations"]],
+                         [(2023,2),(2024,1)])
+        d = dossier("CH",1,"Young Boys","2026/2027",CUTOFF,self.data)
+        self.assertEqual(d["user_approved_level"],"TOP1")
+        self.assertEqual(d["division_transition_observations"],[])
+        self.assertFalse(d["certified"])
+        self.assertEqual(for_club(self.history,"CH",2,{"FC Sion"},YEARS,CUTOFF),([],[]))
+
+    def test_missing_rank_duplicate_overlap_and_ambiguous_stage_fail_closed(self):
+        for fault in ("short","rank","duplicate","overlap","second_table"):
+            h = copy.deepcopy(self.history)
+            rows = h["CH",2][2][2]["rows"]
+            if fault == "short":
+                rows.pop()
+            elif fault == "rank":
+                rows[1]["rank"] = rows[0]["rank"]
+            elif fault == "duplicate":
+                rows[1]["club"] = rows[0]["club"]
+            elif fault == "overlap":
+                rows[0]["club"] = h["CH",1][2][2]["rows"][0]["club"]
+            else:
+                h["CH",2].append(copy.deepcopy(h["CH",2][2]))
+            with self.subTest(fault=fault):
+                covered, observations = inventory(h,"CH",YEARS,CUTOFF)
+                self.assertEqual(covered,[2022,2025])
+                self.assertNotIn(2023,[r["to_season_start"] for r in observations])
+
+    def test_cutoff_and_no_absence_inference(self):
+        self.assertEqual(inventory(self.history,"CH",YEARS,"2026-12-20"),([],[]))
+        _, observations = for_club(self.history,"PT",1,{"Boavista FC"},YEARS,CUTOFF)
+        self.assertEqual(observations,[])
+        _, observations = for_club(self.history,"CH",1,{"FC Sion","FC Thun"},YEARS,CUTOFF)
+        self.assertEqual(observations,[])
+
+    def test_belgian_ranked_table_caveat(self):
+        covered, rows = inventory(self.history,"BE",YEARS,CUTOFF)
+        zulte = next(r for r in rows if r["club"]=="Zulte Waregem" and r["to_season_start"]==2025)
+        self.assertEqual(zulte["from_evidence"]["ranked_clubs"],15)
+        self.assertIn("Deinze",zulte["from_evidence"]["roster_caveat"])
+        self.assertEqual(inventory(self.history,"BE",YEARS,"2026-12-25")[0],[2022,2023])

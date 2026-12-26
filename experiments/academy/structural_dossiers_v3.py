@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence, sporting_context_v3, official_final_evidence
+from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -159,6 +159,7 @@ def dossier(country, division, name, season, cutoff, datasets):
     official = official_final_evidence.for_club(datasets[5] if len(datasets)>5 else {},
         country, division, exact, year, cutoff, history.get((country,division),[]))
     official_years = {r["season"] for r in official}
+    transition_years, transitions = division_transition_evidence.for_club(history, country, division, exact, years, cutoff)
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
             "official_final_observations": official,
             "official_final_years": sorted(official_years & years),
@@ -166,6 +167,8 @@ def dossier(country, division, name, season, cutoff, datasets):
             "official_final_recurrence": official_final_evidence.recurrence(official,years),
             "ten_year_official_final_recurrence": official_final_evidence.recurrence(official,range(year-10,year)),
             "sporting_context_observations": context,
+            "division_transition_coverage_years": transition_years,
+            "division_transition_observations": transitions,
             "season_market_comparisons": seasonal,
             "comparable_season_market_years": sorted(comparable),
             "comparable_dated_market_years": sorted(dated_comparable),
@@ -239,5 +242,6 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         "clubs_with_market_observations": sum(bool(c["market_observations"]) for c in clubs),
         "clubs_with_season_market_comparisons": sum(bool(c.get("season_market_comparisons")) for c in clubs),
         "clubs_with_five_comparable_season_market_years": sum(len(c.get("comparable_season_market_years", [])) == 5 for c in clubs),
+        "clubs_with_division_transition_observations": sum(bool(c.get("division_transition_observations")) for c in clubs),
         "certified_clubs": 0}
     return report

@@ -1,0 +1,102 @@
+"""Positive division membership changes, never administrative promotion proof.
+
+Only compare exact archived club names across consecutive, complete ranked
+tables in both divisions. The Belgian 2024/25 D2 table has 15 ranked clubs
+after Deinze's results were annulled; absence is never evidence.
+"""
+from datetime import date
+from urllib.parse import urlparse
+
+EXPECTED = {
+    "CH": {2021: (10, 10), 2022: (10, 10), 2023: (12, 10), 2024: (12, 10), 2025: (12, 10)},
+    "PT": {y: (18, 18) for y in range(2021, 2026)},
+    "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
+}
+BELGIUM_EXCEPTION_SOURCE = "https://rsssf.org/tablesb/belg2025.html"
+
+
+def _valid_date(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def _source_ok(value):
+    try:
+        u = urlparse(value)
+        return u.scheme == "https" and bool(u.hostname) and not u.username and not u.password
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
+def _table(history, country, division, year, cutoff):
+    expected = EXPECTED[country][year][division - 1]
+    matches = [(archive, reviewed, t) for archive, reviewed, t in history.get((country, division), [])
+               if t.get("season_start") == year and t.get("division") == division
+               and _valid_date(reviewed) and reviewed <= cutoff
+               and t.get("stage") in ("regular_stage", "regular_season", "final")]
+    if len(matches) != 1:
+        return None
+    archive, reviewed, t = matches[0]
+    if (t.get("source_type") not in ("official_final_table", "secondary_final_table")
+        or not _source_ok(t.get("source_url"))):
+        return None
+    rows = t.get("rows", [])
+    if not isinstance(rows, list) or len(rows) != expected:
+        return None
+    if any(not isinstance(r, dict) or type(r.get("rank")) is not int
+           or not isinstance(r.get("club"), str) or not r["club"].strip()
+           or r["club"] != r["club"].strip() for r in rows):
+        return None
+    clubs = {r["club"] for r in rows}
+    if len(clubs) != expected or {r["rank"] for r in rows} != set(range(1, expected+1)):
+        return None
+    evidence = dict(archive=archive, reviewed_date=reviewed, source_url=t["source_url"],
+                    source_type=t["source_type"], stage=t["stage"], ranked_clubs=expected)
+    if (country, division, year) == ("BE", 2, 2024):
+        if cutoff < "2026-12-26":
+            return None
+        evidence.update(roster_caveat="Deinze_results_annulled_not_in_ranked_table",
+                        roster_caveat_source=BELGIUM_EXCEPTION_SOURCE,
+                        roster_caveat_reviewed_date="2026-12-26")
+    return clubs, evidence
+
+
+def inventory(history, country, years, cutoff):
+    """Return pairs with usable evidence and exact-name positive transitions."""
+    if country not in EXPECTED or not _valid_date(cutoff):
+        return [], []
+    tables = {}
+    for year in sorted(set(years) & EXPECTED[country].keys()):
+        a, b = (_table(history, country, division, year, cutoff) for division in (1, 2))
+        if a and b and not a[0] & b[0]:
+            tables[year] = {1: a, 2: b}
+    covered, observations = [], []
+    for year in sorted(tables):
+        if year-1 not in tables:
+            continue
+        covered.append(year)
+        for old, new in ((2, 1), (1, 2)):
+            previous, following = tables[year-1][old], tables[year][new]
+            for club in sorted(previous[0] & following[0]):
+                observations.append(dict(club=club, from_season_start=year-1, to_season_start=year,
+                    from_division=old, to_division=new, observation="observed_division_change",
+                    administrative_cause_verified=False, from_evidence=previous[1], to_evidence=following[1]))
+    return covered, observations
+
+
+def for_club(history, country, division, exact_names, years, cutoff):
+    if division != 1:
+        return [], []
+    covered, observations = inventory(history, country, years, cutoff)
+    # Multiple aliases occurring in the same ranked season may denote different
+    # clubs, so do not join observations in that case.
+    for year in set(covered) | {y-1 for y in covered}:
+        tables = [_table(history, country, d, year, cutoff) for d in (1, 2)]
+        if all(tables) and len((tables[0][0] | tables[1][0]) & exact_names) > 1:
+            return covered, []
+    matched = [r for r in observations if r["club"] in exact_names]
+    if len({r["club"] for r in matched}) > 1:
+        matched = []
+    return covered, matched

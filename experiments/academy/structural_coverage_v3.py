@@ -99,7 +99,9 @@ def build(scope, cache, now, datasets=None):
                 comparable_dated_market_years=d["comparable_dated_market_years"],
                 missing_dated_market_years=d["missing_verified_relative_market_seasons"],
                 archived_market_count=len(d["market_observations"]),
-                context_observations=d.get("sporting_context_observations",[]),certified=False))
+                context_observations=d.get("sporting_context_observations",[]),
+                division_transition_coverage_years=d["division_transition_coverage_years"],
+                division_transition_observations=d["division_transition_observations"],certified=False))
         clubs=league["clubs"]
         league["coverage"]=dict(identities_resolved=sum(c["status"]=="review_pending" for c in clubs),
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
@@ -111,6 +113,7 @@ def build(scope, cache, now, datasets=None):
             market_evidence=sum(bool(c.get("archived_market_count") or c.get("comparable_market_years")) for c in clubs),
             five_comparable_market_years=sum(len(c.get("comparable_market_years",[]))==5 for c in clubs),
             sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
+            division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
