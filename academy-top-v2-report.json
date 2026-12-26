@@ -1,411 +1,14 @@
 {
   "protocol": "academy-team-goal-prospective-v2",
-  "updated_at": "2026-12-26T17:04:38.237429+00:00",
+  "updated_at": "2026-12-26T17:59:24.367890+00:00",
   "production_selections": 0,
   "review_queue": {
     "new": 0,
-    "coverage": 67,
+    "coverage": 64,
     "status": "fresh",
-    "scan_generated_at": "2026-12-26T17:04:13.123163+00:00",
+    "scan_generated_at": "2026-12-26T17:58:57.825931+00:00",
     "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
     "rows": [
-      {
-        "match_id": "m_08IEyQ",
-        "league": "First Division A",
-        "home_team": "OH Leuven",
-        "away_team": "Westerlo",
-        "kickoff_datetime_utc": "2026-12-26T17:15:00+00:00",
-        "research_identity": {
-          "league_id": "l_2L6d1F",
-          "season": "2026/2027",
-          "home_team_id": "t_3rAYPk",
-          "away_team_id": "t_0wF6Y2"
-        },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
-        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-        "checklist": {
-          "flags": {
-            "away_last_nonwin": false,
-            "away_conceded_last_two_away": true,
-            "home_wins_gt_losses_last_five": false,
-            "home_seven_goals_last_five": false,
-            "home_scored_last_two_home": true
-          },
-          "passes": false,
-          "evidence": {
-            "away_last_match": [
-              "2026-12-20",
-              true,
-              3,
-              2
-            ],
-            "away_last_two_away": [
-              [
-                "2026-11-20",
-                false,
-                0,
-                1
-              ],
-              [
-                "2026-12-13",
-                false,
-                1,
-                2
-              ]
-            ],
-            "home_last_five": [
-              [
-                "2026-11-07",
-                true,
-                2,
-                0
-              ],
-              [
-                "2026-11-22",
-                false,
-                0,
-                1
-              ],
-              [
-                "2026-11-27",
-                true,
-                2,
-                2
-              ],
-              [
-                "2026-12-11",
-                false,
-                2,
-                0
-              ],
-              [
-                "2026-12-18",
-                false,
-                0,
-                1
-              ]
-            ],
-            "home_last_two_home": [
-              [
-                "2026-11-07",
-                true,
-                2,
-                0
-              ],
-              [
-                "2026-11-27",
-                true,
-                2,
-                2
-              ]
-            ],
-            "home_goals_last_five": 6,
-            "home_matches_scored_last_five": 3,
-            "home_wins_last_five": 2,
-            "home_losses_last_five": 2
-          }
-        },
-        "review_key": "[\"m_08IEyQ\",\"team_goal\",\"home\"]",
-        "method": "team_goal",
-        "side": "home",
-        "status": "documentary_only_pending_top_dossier",
-        "division_status": "mapped_d1_documentary_only",
-        "d1_documentary_scope": {
-          "status": "documentary_only",
-          "division": "be.1",
-          "season": "2026/2027",
-          "reviewed_date": "2026-12-21",
-          "source_url": "https://www.proleague.be/jpl-clubs",
-          "rules_sources": [
-            "https://www.proleague.be/fr/informations/qandr-quels-changements-dans-le-format-de-competition",
-            "https://www.proleague.be/fr/informations/calendrier-2026-2027-club-brugge-kv-kortrijk-en-match-douverture-de-la-nouvelle-saison-premier-super-sunday-lors-de-la-4eme-journee"
-          ],
-          "rules_note": "2026/27: 18 clubs, 34 rounds, no championship playoff; bottom two directly relegated; places 2–4 and cup winner European berths, not an automatic UEFA competition or TOP proxy.",
-          "aggregate_validation_status": "aggregate_matched",
-          "aggregate_discrepancies": []
-        },
-        "priority_structural_dossier": {
-          "method": "team_goal",
-          "review_date": "2026-12-21",
-          "home": {
-            "club": "OH Leuven",
-            "sporting_candidate": null,
-            "sporting_season_counts": {
-              "TOP1": 0,
-              "TOP2": 0,
-              "TOP3": 0,
-              "TOP4": 0
-            },
-            "rank_rows": 5,
-            "official_rank_rows": 3,
-            "sporting_facts": 3,
-            "incompatible_top12_seasons": 3,
-            "finance_sporting_periods": 0,
-            "finance_fiscal_periods": 0,
-            "ambition_notes": 0,
-            "strict_level": null,
-            "strict_status": "pending_independent_finance_and_ambition_review",
-            "documentary_checklist": {
-              "actual_finance_series": [],
-              "dated_historical_season_goals": {},
-              "missing_explicit_season_goal_years": [
-                2021,
-                2022,
-                2023,
-                2024,
-                2025
-              ],
-              "current_season_goals": [],
-              "budget_projection_seasons": [],
-              "independently_reviewed_financial_comparability": false,
-              "independently_reviewed_ambition_compatibility": false
-            }
-          },
-          "away": {
-            "club": "Westerlo",
-            "sporting_candidate": null,
-            "sporting_season_counts": {
-              "TOP1": 0,
-              "TOP2": 0,
-              "TOP3": 0,
-              "TOP4": 0
-            },
-            "rank_rows": 5,
-            "official_rank_rows": 3,
-            "sporting_facts": 3,
-            "incompatible_top12_seasons": 3,
-            "finance_sporting_periods": 0,
-            "finance_fiscal_periods": 0,
-            "ambition_notes": 0,
-            "strict_level": null,
-            "strict_status": "pending_independent_finance_and_ambition_review",
-            "documentary_checklist": {
-              "actual_finance_series": [],
-              "dated_historical_season_goals": {},
-              "missing_explicit_season_goal_years": [
-                2021,
-                2022,
-                2023,
-                2024,
-                2025
-              ],
-              "current_season_goals": [],
-              "budget_projection_seasons": [],
-              "independently_reviewed_financial_comparability": false,
-              "independently_reviewed_ambition_compatibility": false
-            }
-          },
-          "strict_integration_status": "not_certified",
-          "admission_authorized": false
-        }
-      },
-      {
-        "match_id": "m_3l5m57",
-        "league": "Premier League",
-        "home_team": "Hull City",
-        "away_team": "Liverpool",
-        "kickoff_datetime_utc": "2026-12-26T17:30:00+00:00",
-        "research_identity": {
-          "league_id": "l_4WFCIZ",
-          "season": "2026/2027",
-          "home_team_id": "t_0HV3k6",
-          "away_team_id": "t_0BrMnM"
-        },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
-        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-        "checklist": {
-          "flags": {
-            "away_last_nonwin": false,
-            "away_conceded_last_two_away": true,
-            "home_wins_gt_losses_last_five": true,
-            "home_seven_goals_last_five": true,
-            "home_scored_last_two_home": true
-          },
-          "passes": false,
-          "evidence": {
-            "away_last_match": [
-              "2026-12-19",
-              true,
-              2,
-              1
-            ],
-            "away_last_two_away": [
-              [
-                "2026-11-29",
-                false,
-                1,
-                1
-              ],
-              [
-                "2026-12-05",
-                false,
-                0,
-                3
-              ]
-            ],
-            "home_last_five": [
-              [
-                "2026-11-29",
-                false,
-                3,
-                2
-              ],
-              [
-                "2026-12-02",
-                true,
-                1,
-                1
-              ],
-              [
-                "2026-12-05",
-                false,
-                2,
-                0
-              ],
-              [
-                "2026-12-14",
-                true,
-                2,
-                0
-              ],
-              [
-                "2026-12-19",
-                false,
-                1,
-                2
-              ]
-            ],
-            "home_last_two_home": [
-              [
-                "2026-12-02",
-                true,
-                1,
-                1
-              ],
-              [
-                "2026-12-14",
-                true,
-                2,
-                0
-              ]
-            ],
-            "home_goals_last_five": 9,
-            "home_matches_scored_last_five": 5,
-            "home_wins_last_five": 3,
-            "home_losses_last_five": 1
-          }
-        },
-        "review_key": "[\"m_3l5m57\",\"team_goal\",\"home\"]",
-        "method": "team_goal",
-        "side": "home",
-        "status": "needs_context_and_recheck",
-        "division_status": "mapped_d1"
-      },
-      {
-        "match_id": "m_0oyJmb",
-        "league": "Premiership",
-        "home_team": "Kilmarnock",
-        "away_team": "Rangers",
-        "kickoff_datetime_utc": "2026-12-26T17:45:00+00:00",
-        "research_identity": {
-          "league_id": "l_1LMdEO",
-          "season": "2026/2027",
-          "home_team_id": "t_2lf4Qe",
-          "away_team_id": "t_0TPUj3"
-        },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
-        "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-        "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-        "checklist": {
-          "flags": {
-            "away_last_nonwin": false,
-            "away_conceded_last_two_away": true,
-            "home_wins_gt_losses_last_five": true,
-            "home_seven_goals_last_five": true,
-            "home_scored_last_two_home": true
-          },
-          "passes": false,
-          "evidence": {
-            "away_last_match": [
-              "2026-12-20",
-              true,
-              4,
-              1
-            ],
-            "away_last_two_away": [
-              [
-                "2026-11-21",
-                false,
-                2,
-                1
-              ],
-              [
-                "2026-12-07",
-                false,
-                2,
-                1
-              ]
-            ],
-            "home_last_five": [
-              [
-                "2026-11-28",
-                false,
-                4,
-                1
-              ],
-              [
-                "2026-12-02",
-                true,
-                1,
-                2
-              ],
-              [
-                "2026-12-05",
-                false,
-                1,
-                0
-              ],
-              [
-                "2026-12-12",
-                true,
-                3,
-                1
-              ],
-              [
-                "2026-12-19",
-                false,
-                0,
-                1
-              ]
-            ],
-            "home_last_two_home": [
-              [
-                "2026-12-02",
-                true,
-                1,
-                2
-              ],
-              [
-                "2026-12-12",
-                true,
-                3,
-                1
-              ]
-            ],
-            "home_goals_last_five": 9,
-            "home_matches_scored_last_five": 4,
-            "home_wins_last_five": 3,
-            "home_losses_last_five": 2
-          }
-        },
-        "review_key": "[\"m_0oyJmb\",\"team_goal\",\"home\"]",
-        "method": "team_goal",
-        "side": "home",
-        "status": "needs_context_and_recheck",
-        "division_status": "requires_official_d1_verification"
-      },
       {
         "match_id": "m_10cHSR",
         "league": "First Division A",
@@ -418,7 +21,7 @@
           "home_team_id": "t_0xsWjs",
           "away_team_id": "t_3pK6v1"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -690,7 +293,7 @@
           "home_team_id": "t_1vesUg",
           "away_team_id": "t_0BmLrB"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -910,7 +513,7 @@
           "home_team_id": "t_1vesUg",
           "away_team_id": "t_0BmLrB"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1101,7 +704,7 @@
           "home_team_id": "t_4CxLl1",
           "away_team_id": "t_0g2fDL"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1204,7 +807,7 @@
           "home_team_id": "t_4CxLl1",
           "away_team_id": "t_0g2fDL"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1307,7 +910,7 @@
           "home_team_id": "t_1BrhMT",
           "away_team_id": "t_2xyWba"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1410,7 +1013,7 @@
           "home_team_id": "t_1BrhMT",
           "away_team_id": "t_2xyWba"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1513,7 +1116,7 @@
           "home_team_id": "t_2UPrdj",
           "away_team_id": "t_2pkWY0"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1616,7 +1219,7 @@
           "home_team_id": "t_2UPrdj",
           "away_team_id": "t_2pkWY0"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1719,7 +1322,7 @@
           "home_team_id": "t_0C4xyR",
           "away_team_id": "t_4R934X"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1822,7 +1425,7 @@
           "home_team_id": "t_0C4xyR",
           "away_team_id": "t_4R934X"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -1925,7 +1528,7 @@
           "home_team_id": "t_3o2Gex",
           "away_team_id": "t_2Ylrj9"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2200,7 +1803,7 @@
           "home_team_id": "t_3tVCWY",
           "away_team_id": "t_3gmGNR"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2303,7 +1906,7 @@
           "home_team_id": "t_2TePe3",
           "away_team_id": "t_4JHbKY"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2436,7 +2039,7 @@
           "home_team_id": "t_2I313i",
           "away_team_id": "t_0msSwp"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2539,7 +2142,7 @@
           "home_team_id": "t_3CeUfH",
           "away_team_id": "t_0E5vxj"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2730,7 +2333,7 @@
           "home_team_id": "t_0ypWPG",
           "away_team_id": "t_1Qicvt"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -2833,7 +2436,7 @@
           "home_team_id": "t_3HWU9N",
           "away_team_id": "t_0n3xxl"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3024,7 +2627,7 @@
           "home_team_id": "t_4bz4EP",
           "away_team_id": "t_1gkhxH"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3127,7 +2730,7 @@
           "home_team_id": "t_3n5kbU",
           "away_team_id": "t_3PpnBM"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3230,7 +2833,7 @@
           "home_team_id": "t_3n5kbU",
           "away_team_id": "t_3PpnBM"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3333,7 +2936,7 @@
           "home_team_id": "t_0jpRhC",
           "away_team_id": "t_4fkhYR"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3436,7 +3039,7 @@
           "home_team_id": "t_0jpRhC",
           "away_team_id": "t_4fkhYR"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3539,7 +3142,7 @@
           "home_team_id": "t_191XJT",
           "away_team_id": "t_2kXart"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3672,7 +3275,7 @@
           "home_team_id": "t_4MYXjE",
           "away_team_id": "t_4Ir0oi"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3775,7 +3378,7 @@
           "home_team_id": "t_0gXPER",
           "away_team_id": "t_0LVHGt"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -3908,7 +3511,7 @@
           "home_team_id": "t_0dVrhE",
           "away_team_id": "t_2JgxI7"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4041,7 +3644,7 @@
           "home_team_id": "t_3alVVc",
           "away_team_id": "t_2bmeVV"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4144,7 +3747,7 @@
           "home_team_id": "t_3alVVc",
           "away_team_id": "t_2bmeVV"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4247,7 +3850,7 @@
           "home_team_id": "t_1atj5j",
           "away_team_id": "t_06otQF"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4350,7 +3953,7 @@
           "home_team_id": "t_3BIVFa",
           "away_team_id": "t_1EA8WC"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4453,7 +4056,7 @@
           "home_team_id": "t_1lzcUZ",
           "away_team_id": "t_10kA2Z"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4556,7 +4159,7 @@
           "home_team_id": "t_184em0",
           "away_team_id": "t_3EwBw0"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4659,7 +4262,7 @@
           "home_team_id": "t_2mSe65",
           "away_team_id": "t_072VfF"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4762,7 +4365,7 @@
           "home_team_id": "t_2mSe65",
           "away_team_id": "t_072VfF"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4865,7 +4468,7 @@
           "home_team_id": "t_2W4Cwa",
           "away_team_id": "t_1IswJk"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -4968,7 +4571,7 @@
           "home_team_id": "t_4M4lCK",
           "away_team_id": "t_3cfbYN"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5101,7 +4704,7 @@
           "home_team_id": "t_4M4lCK",
           "away_team_id": "t_3cfbYN"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5234,7 +4837,7 @@
           "home_team_id": "t_0HV3k6",
           "away_team_id": "t_19Nr9K"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5337,7 +4940,7 @@
           "home_team_id": "t_4A7FfD",
           "away_team_id": "t_3eV7Ev"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5440,7 +5043,7 @@
           "home_team_id": "t_21IR9d",
           "away_team_id": "t_0UCNPX"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5543,7 +5146,7 @@
           "home_team_id": "t_1VSOhv",
           "away_team_id": "t_2yvnep"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5646,7 +5249,7 @@
           "home_team_id": "t_2LeCEz",
           "away_team_id": "t_34hEDE"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5749,7 +5352,7 @@
           "home_team_id": "t_2w3kop",
           "away_team_id": "t_2gLor7"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5852,7 +5455,7 @@
           "home_team_id": "t_2bVYts",
           "away_team_id": "t_2YA08x"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -5955,7 +5558,7 @@
           "home_team_id": "t_2saIo8",
           "away_team_id": "t_3A3W9Z"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6058,7 +5661,7 @@
           "home_team_id": "t_0C4xyR",
           "away_team_id": "t_2ihyjC"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6161,7 +5764,7 @@
           "home_team_id": "t_0C4xyR",
           "away_team_id": "t_2ihyjC"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6264,7 +5867,7 @@
           "home_team_id": "t_1c1ZPD",
           "away_team_id": "t_1gkhxH"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6367,7 +5970,7 @@
           "home_team_id": "t_2I313i",
           "away_team_id": "t_2xPV6y"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6470,7 +6073,7 @@
           "home_team_id": "t_2I313i",
           "away_team_id": "t_2xPV6y"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6573,7 +6176,7 @@
           "home_team_id": "t_4bz4EP",
           "away_team_id": "t_1iaglr"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6676,7 +6279,7 @@
           "home_team_id": "t_4bz4EP",
           "away_team_id": "t_1iaglr"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6779,7 +6382,7 @@
           "home_team_id": "t_2lf4Qe",
           "away_team_id": "t_33JOEX"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6882,7 +6485,7 @@
           "home_team_id": "t_2pkWY0",
           "away_team_id": "t_0DQtXp"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -6985,7 +6588,7 @@
           "home_team_id": "t_0CVgUz",
           "away_team_id": "t_2UPrdj"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7088,7 +6691,7 @@
           "home_team_id": "t_0V3djZ",
           "away_team_id": "t_30Ofp1"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7221,7 +6824,7 @@
           "home_team_id": "t_0V3djZ",
           "away_team_id": "t_30Ofp1"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7354,7 +6957,7 @@
           "home_team_id": "t_2C9laO",
           "away_team_id": "t_4R934X"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7457,7 +7060,7 @@
           "home_team_id": "t_2C9laO",
           "away_team_id": "t_4R934X"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7560,7 +7163,7 @@
           "home_team_id": "t_3ZMZNl",
           "away_team_id": "t_2TmqKN"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7663,7 +7266,7 @@
           "home_team_id": "t_3ZMZNl",
           "away_team_id": "t_2TmqKN"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7766,7 +7369,7 @@
           "home_team_id": "t_1LMW5W",
           "away_team_id": "t_47e0om"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7869,7 +7472,7 @@
           "home_team_id": "t_4B7gJT",
           "away_team_id": "t_1QQ2Rd"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -7972,7 +7575,7 @@
           "home_team_id": "t_4B7gJT",
           "away_team_id": "t_1QQ2Rd"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -8075,7 +7678,7 @@
           "home_team_id": "t_2jwuK5",
           "away_team_id": "t_11bUft"
         },
-        "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
+        "source_commit": "6f5a15183aae6385d88ba5d89ae4387f07edd3e1",
         "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
         "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
         "checklist": {
@@ -8169,14 +7772,14 @@
     ],
     "fixture_holds": [],
     "source_diagnostics": {
-      "new": 152,
+      "new": 149,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 152,
+        "new": 149,
         "excluded": {
           "already_settled_or_kickoff_conflict": 2
         }
