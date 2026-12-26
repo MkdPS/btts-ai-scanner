@@ -1,12 +1,12 @@
 {
   "protocol": "academy-d2-promotion-v1",
-  "updated_at": "2026-12-26T16:01:28.189088+00:00",
+  "updated_at": "2026-12-26T17:04:37.680408+00:00",
   "production_selections": 0,
   "review_queue": {
     "new": 0,
-    "coverage": 34,
+    "coverage": 33,
     "status": "fresh",
-    "scan_generated_at": "2026-12-26T16:00:59.811589+00:00",
+    "scan_generated_at": "2026-12-26T17:04:13.123163+00:00",
     "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
     "queue": {
       "ldem": [
@@ -22,7 +22,7 @@
             "home_team_id": "t_03WIaG",
             "away_team_id": "t_1C8A0F"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -117,214 +117,6 @@
       ],
       "team_goal": [
         {
-          "match_id": "m_2bevHh",
-          "league": "Serie B",
-          "home_team": "Avellino",
-          "away_team": "Juve Stabia",
-          "kickoff_datetime_utc": "2026-12-26T16:15:00+00:00",
-          "research_identity": {
-            "league_id": "l_0jy5yE",
-            "season": "2026/2027",
-            "home_team_id": "t_0Ivng8",
-            "away_team_id": "t_2QRrAD"
-          },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
-          "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-          "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-          "checklist": {
-            "flags": {
-              "away_last_nonwin": true,
-              "away_conceded_last_two_away": true,
-              "home_wins_gt_losses_last_five": false,
-              "home_seven_goals_last_five": true,
-              "home_scored_last_two_home": true
-            },
-            "passes": false,
-            "evidence": {
-              "away_last_match": [
-                "2026-12-19",
-                true,
-                1,
-                2
-              ],
-              "away_last_two_away": [
-                [
-                  "2026-11-28",
-                  false,
-                  1,
-                  3
-                ],
-                [
-                  "2026-12-08",
-                  false,
-                  3,
-                  3
-                ]
-              ],
-              "home_last_five": [
-                [
-                  "2026-11-30",
-                  false,
-                  1,
-                  2
-                ],
-                [
-                  "2026-12-06",
-                  true,
-                  1,
-                  1
-                ],
-                [
-                  "2026-12-09",
-                  false,
-                  0,
-                  1
-                ],
-                [
-                  "2026-12-13",
-                  true,
-                  4,
-                  3
-                ],
-                [
-                  "2026-12-19",
-                  false,
-                  1,
-                  1
-                ]
-              ],
-              "home_last_two_home": [
-                [
-                  "2026-12-06",
-                  true,
-                  1,
-                  1
-                ],
-                [
-                  "2026-12-13",
-                  true,
-                  4,
-                  3
-                ]
-              ],
-              "home_goals_last_five": 7,
-              "home_matches_scored_last_five": 4,
-              "home_wins_last_five": 1,
-              "home_losses_last_five": 2
-            }
-          },
-          "review_key": "[\"m_2bevHh\",\"team_goal\",\"away\"]",
-          "method": "team_goal",
-          "side": "away",
-          "status": "needs_context_and_recheck",
-          "scope": "existing_protocol",
-          "current_rule_constraints": null
-        },
-        {
-          "match_id": "m_2bevHh",
-          "league": "Serie B",
-          "home_team": "Avellino",
-          "away_team": "Juve Stabia",
-          "kickoff_datetime_utc": "2026-12-26T16:15:00+00:00",
-          "research_identity": {
-            "league_id": "l_0jy5yE",
-            "season": "2026/2027",
-            "home_team_id": "t_0Ivng8",
-            "away_team_id": "t_2QRrAD"
-          },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
-          "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
-          "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
-          "checklist": {
-            "flags": {
-              "away_last_nonwin": true,
-              "away_conceded_last_two_away": true,
-              "home_wins_gt_losses_last_five": false,
-              "home_seven_goals_last_five": true,
-              "home_scored_last_two_home": true
-            },
-            "passes": false,
-            "evidence": {
-              "away_last_match": [
-                "2026-12-19",
-                true,
-                1,
-                2
-              ],
-              "away_last_two_away": [
-                [
-                  "2026-11-28",
-                  false,
-                  1,
-                  3
-                ],
-                [
-                  "2026-12-08",
-                  false,
-                  3,
-                  3
-                ]
-              ],
-              "home_last_five": [
-                [
-                  "2026-11-30",
-                  false,
-                  1,
-                  2
-                ],
-                [
-                  "2026-12-06",
-                  true,
-                  1,
-                  1
-                ],
-                [
-                  "2026-12-09",
-                  false,
-                  0,
-                  1
-                ],
-                [
-                  "2026-12-13",
-                  true,
-                  4,
-                  3
-                ],
-                [
-                  "2026-12-19",
-                  false,
-                  1,
-                  1
-                ]
-              ],
-              "home_last_two_home": [
-                [
-                  "2026-12-06",
-                  true,
-                  1,
-                  1
-                ],
-                [
-                  "2026-12-13",
-                  true,
-                  4,
-                  3
-                ]
-              ],
-              "home_goals_last_five": 7,
-              "home_matches_scored_last_five": 4,
-              "home_wins_last_five": 1,
-              "home_losses_last_five": 2
-            }
-          },
-          "review_key": "[\"m_2bevHh\",\"team_goal\",\"home\"]",
-          "method": "team_goal",
-          "side": "home",
-          "status": "needs_context_and_recheck",
-          "scope": "existing_protocol",
-          "current_rule_constraints": null
-        },
-        {
           "match_id": "m_0XBj91",
           "league": "Serie B",
           "home_team": "Arezzo",
@@ -336,7 +128,7 @@
             "home_team_id": "t_3tnY32",
             "away_team_id": "t_3ve04n"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -440,7 +232,7 @@
             "home_team_id": "t_3tnY32",
             "away_team_id": "t_3ve04n"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -544,7 +336,7 @@
             "home_team_id": "t_03WIaG",
             "away_team_id": "t_1C8A0F"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -648,7 +440,7 @@
             "home_team_id": "t_03WIaG",
             "away_team_id": "t_1C8A0F"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -752,7 +544,7 @@
             "home_team_id": "t_35OKws",
             "away_team_id": "t_3dB5ms"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -856,7 +648,7 @@
             "home_team_id": "t_40hOWg",
             "away_team_id": "t_3vogVq"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -960,7 +752,7 @@
             "home_team_id": "t_2YMaKw",
             "away_team_id": "t_4bV9e3"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -1064,7 +856,7 @@
             "home_team_id": "t_1WeSZ6",
             "away_team_id": "t_0YcbNh"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -1168,7 +960,7 @@
             "home_team_id": "t_1WeSZ6",
             "away_team_id": "t_0YcbNh"
           },
-          "source_commit": "1943ada044548c20691e5bbf9f220bdf9e570bf5",
+          "source_commit": "0ada15ba5fbba287e96596a84dcfe65138747384",
           "archive_commit": "cf8a32890e0a1178b340896e37908ba5c52e7300",
           "history_generated_at": "2026-12-26T02:52:44.996619+00:00",
           "checklist": {
@@ -1263,14 +1055,14 @@
       ]
     },
     "source_diagnostics": {
-      "new": 153,
+      "new": 152,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 153,
+        "new": 152,
         "excluded": {
           "already_settled_or_kickoff_conflict": 2
         }
