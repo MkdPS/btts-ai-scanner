@@ -9,7 +9,7 @@ from collections import Counter
 from datetime import date
 from math import isfinite
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = "academy-season-market-observations-v1"
@@ -30,6 +30,8 @@ PT_ALIASES = {
 }
 CH_ALIASES = {
     "FC Basel 1893":"FC Basel", "BSC Young Boys":"BSC Young Boys Bern",
+    "FC Bâle 1893":"FC Basel", "FC Saint-Gall 1879":"FC Sankt Gallen",
+    "FC Lucerne":"FC Luzern", "FC Stade-Lausanne-Ouchy":"FC Stade Lausanne-Ouchy",
     "FC St. Gallen 1879":"FC Sankt Gallen", "Grasshopper Club Zurich":"Grasshopper Club Zürich",
 }
 CONFIG = {("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
@@ -54,9 +56,18 @@ def source_matches(url, code, year, effective=None):
     try:
         p = urlparse(url)
         s = p.path.strip("/").split("/")
-        return (p.scheme == "https" and p.hostname in HOSTS and not p.username and not p.password
-                and len(s) >= 6 and s[1:6] == (["marktwerteverein","wettbewerb",code,"stichtag",effective]
-                    if effective else ["startseite","wettbewerb",code,"saison_id",str(year)]))
+        if p.scheme != "https" or p.hostname not in HOSTS or p.username or p.password:
+            return False
+        query = parse_qs(p.query, keep_blank_values=True)
+        if effective:
+            return (s[1:6] == ["marktwerteverein","wettbewerb",code,"stichtag",effective]
+                    and "saison_id" not in query)
+        # Exact season selector in either supported URL form, never a conflicting
+        # path/query pair or multiple query season parameters.
+        if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
+            return "saison_id" not in query or query["saison_id"] == [str(year)]
+        return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
+                and query.get("saison_id") == [str(year)])
     except (ValueError, TypeError, AttributeError):
         return False
 
@@ -153,6 +164,7 @@ def for_club(tables,country,division,names,years,cutoff):
         if len(rows)==1:
             output.append(dict(rows[0],season_start=t["season_start"],source_url=t["source_url"],
                 review_date=t["review_date"],effective_date=t["effective_date"],source_kind=t["source_kind"],
+                source_access=t["source_access"],
                 historical_roster_matches_archive=t["historical_roster_matches_archive"],
                 comparison_clubs=t["market_clubs"],dated_relative_certified=False))
     return sorted(output,key=lambda r:r["season_start"])
