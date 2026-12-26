@@ -92,6 +92,7 @@ def build(scope, cache, now, datasets=None):
                 approved_level=d["user_approved_level"],rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
                 comparable_market_years=d["comparable_season_market_years"],
+                comparable_dated_market_years=d["comparable_dated_market_years"],
                 missing_dated_market_years=d["missing_verified_relative_market_seasons"],
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),certified=False))
@@ -103,7 +104,8 @@ def build(scope, cache, now, datasets=None):
             approved_decisions=sum(bool(c.get("approved_level")) for c in clubs),
             market_evidence=sum(bool(c.get("archived_market_count") or c.get("comparable_market_years")) for c in clubs),
             five_comparable_market_years=sum(len(c.get("comparable_market_years",[]))==5 for c in clubs),
-            sporting_context=sum(bool(c.get("context_observations")) for c in clubs))
+            sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
+            dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
         observed_leagues=sum(l["status"]=="observed_cache_roster" for l in report["leagues"]),

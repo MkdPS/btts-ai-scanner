@@ -1,4 +1,4 @@
-"""Season-page market totals, separate from dated Transfermarkt valuations.
+"""Season-page totals and explicitly dated Transfermarkt observations.
 
 Accept a comparative rank only when the entire historical membership matches
 a separately archived sporting table. Never treat a season_id page or its
@@ -21,7 +21,20 @@ BE_ALIASES = {
     "Sint-Truidense VV": "Sint-Truiden", "Beerschot VA": "Beerschot",
     "KVC Westerlo": "Westerlo", "RWD Molenbeek": "RWDM",
 }
-CONFIG = {("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES)}
+PT_ALIASES = {
+    "Benfica Lissabon":"SL Benfica", "Sporting Lissabon":"Sporting CP",
+    "Vitória Guimarães SC":"Vitória SC", "GD Estoril Praia":"Estoril Praia",
+    "CD Santa Clara":"Santa Clara", "Portimonense SAD":"Portimonense",
+    "B SAD (2018-2024)":"BSAD", "CS Marítimo":"Marítimo",
+    "CF Estrela Amadora":"Estrela Amadora", "Avs Futebol":"AVS Futebol SAD",
+}
+CH_ALIASES = {
+    "FC Basel 1893":"FC Basel", "BSC Young Boys":"BSC Young Boys Bern",
+    "FC St. Gallen 1879":"FC Sankt Gallen", "Grasshopper Club Zurich":"Grasshopper Club Zürich",
+}
+CONFIG = {("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
+          ("PT", 1): ("PO1", "portugal_sporting_history.json", PT_ALIASES),
+          ("CH", 1): ("C1", "switzerland_sporting_history.json", CH_ALIASES)}
 HOSTS = {"www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch"}
 
@@ -37,12 +50,13 @@ def canonical(name, aliases):
     return aliases.get(name, name)
 
 
-def source_matches(url, code, year):
+def source_matches(url, code, year, effective=None):
     try:
         p = urlparse(url)
         s = p.path.strip("/").split("/")
         return (p.scheme == "https" and p.hostname in HOSTS and not p.username and not p.password
-                and len(s) >= 6 and s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)])
+                and len(s) >= 6 and s[1:6] == (["marktwerteverein","wettbewerb",code,"stichtag",effective]
+                    if effective else ["startseite","wettbewerb",code,"saison_id",str(year)]))
     except (ValueError, TypeError, AttributeError):
         return False
 
@@ -59,14 +73,21 @@ def compare(dataset, sporting):
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
     out = []
-    counts = Counter(b.get("season_start") for b in dataset["observations"])
+    counts = Counter((b.get("season_start"),b.get("effective_date")) for b in dataset["observations"])
     for block in dataset["observations"]:
         year = block.get("season_start")
         rows = block.get("rows")
-        if (type(year) is not int or counts[year] != 1
-            or block.get("source_kind") != "season_page_total_market_value"
-            or block.get("effective_date") is not None
-            or not source_matches(block.get("source_url"), code, year)
+        effective = block.get("effective_date")
+        kind = block.get("source_kind")
+        stamp = parse_date(effective)
+        dated = kind == "dated_market_value"
+        valid_kind = ((kind == "season_page_total_market_value" and effective is None) or
+                      (dated and stamp is not None and type(year) is int
+                       and date(year,7,1) <= stamp < date(year+1,7,1)
+                       and stamp <= parse_date(dataset["review_date"])))
+        if (type(year) is not int or counts[year,effective] != 1
+            or not valid_kind
+            or not source_matches(block.get("source_url"), code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")
         values = {}
@@ -96,7 +117,7 @@ def compare(dataset, sporting):
         out.append({"country":key[0],"division":key[1],"season_start":year,
                     "source_url":block["source_url"],"source_access":block.get("source_access"),
                     "review_date":max(dataset["review_date"], sporting["review_date"]),
-                    "effective_date":None,"historical_roster_matches_archive":roster_match,
+                    "effective_date":effective,"source_kind":kind,"historical_roster_matches_archive":roster_match,
                     "sporting_roster_source":tables[0]["source_url"] if len(tables)==1 else None,
                     "market_clubs":len(values),"sporting_clubs":len(historical),
                     "missing_clubs":sorted(set(historical)-set(values)),
@@ -114,7 +135,7 @@ def load(root=ROOT):
             raise ValueError("Unmapped seasonal comparison competition")
         sporting=json.loads((root/"experiments/academy"/CONFIG[key][1]).read_text())
         output.extend(compare(data,sporting))
-    keys=[(r["country"],r["division"],r["season_start"]) for r in output]
+    keys=[(r["country"],r["division"],r["season_start"],r["effective_date"]) for r in output]
     if len(set(keys))!=len(keys):
         raise ValueError("Duplicate seasonal comparison archives")
     return output
@@ -131,7 +152,7 @@ def for_club(tables,country,division,names,years,cutoff):
         rows=[r for r in t["rows"] if r["club"] in targets]
         if len(rows)==1:
             output.append(dict(rows[0],season_start=t["season_start"],source_url=t["source_url"],
-                review_date=t["review_date"],effective_date=None,
+                review_date=t["review_date"],effective_date=t["effective_date"],source_kind=t["source_kind"],
                 historical_roster_matches_archive=t["historical_roster_matches_archive"],
                 comparison_clubs=t["market_clubs"],dated_relative_certified=False))
     return sorted(output,key=lambda r:r["season_start"])

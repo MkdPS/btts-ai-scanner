@@ -152,13 +152,15 @@ def dossier(country, division, name, season, cutoff, datasets):
             "source_url": block["url"], "archive": block["archive"], "membership_verified": False,
             "relative_rank_verified": False, "source_verified": False})
     seasonal = season_market_evidence.for_club(seasonal_tables,country,division,exact,years,cutoff)
-    comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"]}
+    comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"] and r["effective_date"] is None}
+    dated_comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"] and r["effective_date"] is not None}
     context = sporting_context_v3.for_club(datasets[4] if len(datasets)>4 else [],
         country, division, exact, years, cutoff)
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
             "sporting_context_observations": context,
             "season_market_comparisons": seasonal,
             "comparable_season_market_years": sorted(comparable),
+            "comparable_dated_market_years": sorted(dated_comparable),
             "missing_comparable_season_market_years": sorted(years-comparable),
             "sporting_observations": sorted(observations, key=lambda x:(x["season"],x["stage"])),
             "seasons_with_single_rank_observation": sorted(rank_years),
