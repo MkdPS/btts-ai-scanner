@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
+from . import season_market_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -28,6 +29,15 @@ ALIASES = {
     ("CH", 1, "Basel"): ("FC Basel", "FC Basel 1893"),
     ("BE", 1, "Anderlecht"): ("RSC Anderlecht",),
     ("BE", 1, "Club Brugge"): ("Club Brugge KV",),
+    ("BE", 1, "Kortrijk"): ("KV Kortrijk",),
+    ("BE", 1, "St.Truiden"): ("Sint-Truiden", "Sint-Truidense VV"),
+    ("BE", 1, "Union St.Gilloise"): ("Union Saint-Gilloise",),
+    ("BE", 1, "Gent"): ("KAA Gent",),
+    ("BE", 1, "Genk"): ("KRC Genk",),
+    ("BE", 1, "Sporting Charleroi"): ("Charleroi", "Royal Charleroi SC"),
+    ("BE", 1, "Royal Antwerp"): ("Royal Antwerp FC",),
+    ("BE", 1, "Westerlo"): ("KVC Westerlo",),
+    ("BE", 1, "OH Leuven"): ("Oud-Heverlee Leuven",),
     ("PT", 1, "Porto"): ("FC Porto",),
     ("IT", 1, "Juventus"): ("Juventus FC",),
     ("EN", 1, "Manchester United"): ("Manchester United FC",),
@@ -74,11 +84,12 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"]
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
-    history, decisions, market = datasets
+    history, decisions, market = datasets[:3]
+    seasonal_tables = datasets[3] if len(datasets) > 3 else []
     try:
         year = int(season.split("/")[0])
     except (AttributeError, ValueError):
@@ -119,7 +130,12 @@ def dossier(country, division, name, season, cutoff, datasets):
         market_rows.append({"club": rows[0]["club"], "eur_m": rows[0]["eur_m"], "reference_date": stamp,
             "source_url": block["url"], "archive": block["archive"], "membership_verified": False,
             "relative_rank_verified": False, "source_verified": False})
+    seasonal = season_market_evidence.for_club(seasonal_tables,country,division,exact,years,cutoff)
+    comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"]}
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
+            "season_market_comparisons": seasonal,
+            "comparable_season_market_years": sorted(comparable),
+            "missing_comparable_season_market_years": sorted(years-comparable),
             "sporting_observations": sorted(observations, key=lambda x:(x["season"],x["stage"])),
             "seasons_with_single_rank_observation": sorted(rank_years),
             "missing_or_ambiguous_rank_seasons": sorted(years-rank_years),
@@ -186,5 +202,7 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         "clubs_with_approved_level": sum(c["user_approved_level"] is not None for c in clubs),
         "clubs_with_five_single_rank_observations": sum(len(c["seasons_with_single_rank_observation"]) == 5 for c in clubs),
         "clubs_with_market_observations": sum(bool(c["market_observations"]) for c in clubs),
+        "clubs_with_season_market_comparisons": sum(bool(c.get("season_market_comparisons")) for c in clubs),
+        "clubs_with_five_comparable_season_market_years": sum(len(c.get("comparable_season_market_years", [])) == 5 for c in clubs),
         "certified_clubs": 0}
     return report
