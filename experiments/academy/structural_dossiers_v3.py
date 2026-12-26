@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence
+from . import season_market_evidence, sporting_context_v3
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -84,7 +84,7 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root)
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
@@ -132,7 +132,10 @@ def dossier(country, division, name, season, cutoff, datasets):
             "relative_rank_verified": False, "source_verified": False})
     seasonal = season_market_evidence.for_club(seasonal_tables,country,division,exact,years,cutoff)
     comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"]}
+    context = sporting_context_v3.for_club(datasets[4] if len(datasets)>4 else [],
+        country, division, exact, years, cutoff)
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
+            "sporting_context_observations": context,
             "season_market_comparisons": seasonal,
             "comparable_season_market_years": sorted(comparable),
             "missing_comparable_season_market_years": sorted(years-comparable),

@@ -1,0 +1,101 @@
+"""Conservative structured import of the archived UEFA evidence, not a TOP decision."""
+import json
+from urllib.parse import urlparse
+
+# Crosswalk scoped to the competition of origin; no substring matching.
+CLUBS = {
+    "Sporting CP": ("PT", {"Sporting CP", "Sporting Lisbon", "Sporting"}),
+    "Benfica": ("PT", {"Benfica", "SL Benfica"}),
+    "Porto": ("PT", {"Porto", "FC Porto"}),
+    "FC Porto": ("PT", {"Porto", "FC Porto"}),
+    "Braga": ("PT", {"Braga", "SC Braga"}),
+    "SC Braga": ("PT", {"Braga", "SC Braga"}),
+    "Club Brugge": ("BE", {"Club Brugge", "Club Brugge KV"}),
+    "Young Boys": ("CH", {"Young Boys", "BSC Young Boys", "BSC Young Boys Bern", "Young Boys Bern"}),
+    "Genk": ("BE", {"Genk", "KRC Genk"}),
+    "Antwerp": ("BE", {"Antwerp", "Royal Antwerp", "Royal Antwerp FC"}),
+    "Servette": ("CH", {"Servette", "Servette FC"}),
+    "Union SG": ("BE", {"Union SG", "Union St.Gilloise", "Union Saint-Gilloise"}),
+    "Lugano": ("CH", {"Lugano", "FC Lugano"}),
+}
+HISTORICAL = (
+    ("CH", {"Young Boys", "BSC Young Boys", "BSC Young Boys Bern", "Young Boys Bern"}, 17, 2024,
+     "https://www.uefa.com/news-media/mediaservices/informationkits/competitions/uefachampionsleague/2025/match/2041871/"),
+    ("AT", {"Salzburg", "RB Salzburg", "Red Bull Salzburg"}, 17, 2023,
+     "https://www.uefa.com/uefachampionsleague/news/0252-0e75b57a6e45-c9dfa4fdaf17-1000--salzburg-facts/"),
+    ("NL", {"Ajax", "Ajax Amsterdam"}, 36, 2022,
+     "https://www.uefa.com/uefaconferenceleague/news/0289-19d9a6173b9e-7a84339b24c0-1000--club-facts-ajax/"),
+)
+
+
+def uefa_url(s):
+    try:
+        p = urlparse(s)
+        return p.scheme == "https" and p.hostname == "www.uefa.com" and not p.username and not p.password
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
+def year(value):
+    if not isinstance(value, str) or len(value) != 7 or value[4] != "/":
+        return None
+    try:
+        y = int(value[:4])
+        return y if value[5:] == str(y+1)[-2:] else None
+    except ValueError:
+        return None
+
+
+def load(root):
+    output = []
+    def add(club, source, reviewed, season, competition, status, archive):
+        if club not in CLUBS or not uefa_url(source) or year(season) is None:
+            return
+        country, aliases = CLUBS[club]
+        output.append(dict(country=country, aliases=sorted(aliases), season_start=year(season),
+                           competition=competition, status=status, source_url=source,
+                           review_date=reviewed, archive=archive))
+    file = "priority-uefa-verified-2026-12-22.json"
+    u = json.loads((root/"docs"/file).read_text())
+    for club in u["clubs"]:
+        flags = club["ucl_main"]
+        if len(flags) != len(u["seasons"]):
+            raise ValueError("Invalid UCL season alignment")
+        for season,flag in zip(u["seasons"],flags):
+            if type(flag) is bool:
+                add(club["club"],club["source"],u["checked"],season,"UCL",
+                    "main_stage" if flag else "not_main_stage",file)
+    for season in u["season_evidence"]:
+        for key, status in (("main","main_stage"),("qualifying_only","qualifying_only")):
+            for club in season[key]:
+                add(club,season["source"],u["checked"],season["season"],"UCL",status,file)
+    file = "priority-europa-evidence-2026-12-22.json"
+    e = json.loads((root/"docs"/file).read_text())
+    for club in e["europa_league"]:
+        if len(club["stages"]) != len(e["seasons"]):
+            raise ValueError("Invalid UEL season alignment")
+        for season,stage in zip(e["seasons"],club["stages"]):
+            # Null is unknown; never infer nonqualification.
+            if isinstance(stage,str) and stage:
+                add(club["club"],club["source"],e["review_date"],season,"UEL",stage,file)
+    union=e["union_sg"]
+    if union.get("promotion")==2021 and uefa_url(union.get("source")):
+        add("Union SG",union["source"],e["review_date"],"2021/22","domestic","promotion",file)
+    if union.get("europa_group_2022_23") is True:
+        add("Union SG",union["source"],e["review_date"],"2022/23","UEL","group",file)
+    for country,aliases,titles,through,url in HISTORICAL:
+        output.append(dict(country=country,aliases=sorted(aliases),competition="domestic",
+                           status="historical_title_total",titles=titles,through_year=through,
+                           source_url=url,review_date="2026-12-22",archive="structural-uefa-evidence-2026-12-22.md"))
+    return output
+
+
+def for_club(rows,country,division,aliases,years,cutoff):
+    from .structural_dossiers_v3 import valid_date
+    if division != 1:
+        return []
+    return [{k:v for k,v in row.items() if k not in ("aliases","country")}
+            for row in rows if row["country"]==country and set(row["aliases"]) & aliases
+            and valid_date(row["review_date"]) and row["review_date"]<=cutoff
+            and (row.get("season_start") in years or
+                 (row.get("status")=="historical_title_total" and str(row["through_year"])<=cutoff[:4]))]
