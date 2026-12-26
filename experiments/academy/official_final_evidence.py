@@ -3,6 +3,14 @@ import json
 from datetime import date
 from urllib.parse import urlparse
 
+PORTUGAL_ARCHIVE = "docs/portugal-official-finals-2026-12-27.json"
+PORTUGAL_SOURCES = {
+    2021: "https://www.ligaportugal.pt/equipa/106/bsad/ligaportugalbwin/20212022",
+    2022: "https://www.ligaportugal.pt/competicao/626/liga-portugal-bwin/20222023/classificacao",
+    2023: "https://www.ligaportugal.pt/competicao/621/liga-portugal-betclic/20232024/classificacao",
+    2024: "https://www.ligaportugal.pt/competicao/721/liga-portugal-betclic/20242025/classificacao",
+    2025: "https://www.ligaportugal.pt/competicao/854/liga-portugal-betclic/20252026/classificacao",
+}
 SWISS_ARCHIVE = "docs/switzerland-official-finals-2026-12-26.json"
 SWISS_2016_PDF = ("https://assets-eu-01.kc-usercontent.com/3668e732-8a21-0181-1c69-be073a63937a/"
                   "c185ba87-2275-4923-a201-cd4e43855964/Rapport_Annuel_SFL_2016-17_FR.pdf#page=23")
@@ -10,10 +18,14 @@ SWISS_2016_PDF = ("https://assets-eu-01.kc-usercontent.com/3668e732-8a21-0181-1c
 
 def load(root):
     path = root / SWISS_ARCHIVE
-    return json.loads(path.read_text()) if path.exists() else {}
+    data = json.loads(path.read_text()) if path.exists() else {}
+    pt = root / PORTUGAL_ARCHIVE
+    if pt.exists():
+        data["other_archives"] = {"PT": json.loads(pt.read_text())}
+    return data
 
 
-def valid_table(table, archived_rosters):
+def valid_table(table, archived_rosters, country="CH"):
     y = table.get("season_start")
     if type(y) is not int or not 2016 <= y <= 2025 or table.get("stage") != "overall_final":
         return False
@@ -27,8 +39,14 @@ def valid_table(table, archived_rosters):
                   p.path.startswith(f"/report/sportlicher-rueckblick/{y}-{str(y+1)[-2:]}/"))
     except ValueError:
         return False
+    if country == "PT":
+        source = PORTUGAL_SOURCES.get(y) == url and y in archived_rosters
+        n = 18
+    elif country == "CH":
+        n = 10 if y < 2023 else 12
+    else:
+        return False
     rows = table.get("rows",[])
-    n = 10 if y < 2023 else 12
     if not source or not isinstance(rows,list) or len(rows) != n:
         return False
     if any(not isinstance(r,dict) or type(r.get("rank")) is not int or
@@ -40,7 +58,11 @@ def valid_table(table, archived_rosters):
 
 
 def for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
-    if (country,division)!=(archive.get("country"),archive.get("division")) or (country,division)!=("CH",1):
+    archive_file = SWISS_ARCHIVE
+    if country == "PT":
+        archive = archive.get("other_archives",{}).get("PT",{})
+        archive_file = PORTUGAL_ARCHIVE
+    if division != 1 or country not in ("CH","PT") or (country,division)!=(archive.get("country"),archive.get("division")):
         return []
     reviewed = archive.get("review_date")
     try:
@@ -55,16 +77,27 @@ def for_club(archive, country, division, exact_names, first_year, cutoff, histor
     tables = archive.get("seasons",[])
     result=[]
     for table in tables:
-        if not valid_table(table,rosters):
+        if not valid_table(table,rosters,country):
             continue
         y=table["season_start"]
+        if country == "PT":
+            # Single exact archived full-season ranking must corroborate the
+            # independent indexed final table, not just its membership.
+            comparable = [t for _, stamp, t in historical_tables
+                          if t.get("season_start")==y and t.get("stage")=="regular_season"
+                          and isinstance(stamp,str) and stamp<=cutoff]
+            if (len(comparable)!=1 or
+                {(r["club"],r["rank"]) for r in comparable[0]["rows"]} !=
+                {(r["club"],r["rank"]) for r in table["rows"]}):
+                continue
         if not first_year-10<=y<first_year or sum(t.get("season_start")==y for t in tables)!=1:
             continue
         rows=[r for r in table["rows"] if r["club"] in exact_names]
         if len(rows)==1:
             result.append(dict(season=y,stage="overall_final",rank=rows[0]["rank"],
                                club=rows[0]["club"],source_url=table["source_url"],
-                               reviewed_date=reviewed,archive=SWISS_ARCHIVE))
+                               reviewed_date=reviewed,archive=archive_file,
+                               source_access=table.get("source_access","official_report")))
     return sorted(result,key=lambda r:r["season"])
 
 
