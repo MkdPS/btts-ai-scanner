@@ -88,6 +88,13 @@ jobs:
             --report .ldem-validation-results/academy-v3-worklist.json \
             --events data/goal_events.json --stats-cache .ldem-validation-results/academy-v3-stats-cache.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Inventory the observed structural club universe
+        id: structuralcoverage
+        continue-on-error: true
+        run: |
+          PYTHONPATH=. python -m experiments.academy.structural_coverage_v3 \
+            --cache data/history.json --scope docs/league-acceleration-scope-approved-2026-12-22.json \
+            --report .ldem-validation-results/academy-v3-structural-coverage.json --archive-commit "$(git rev-parse HEAD)"
       - name: Publish independent Academy research
         working-directory: .ldem-validation-results
         run: |
@@ -103,10 +110,13 @@ jobs:
           if [ "${{ steps.academyv3.outcome }}" = "success" ]; then
             git add academy-v3-worklist.json academy-v3-stats-cache.json
           fi
+          if [ "${{ steps.structuralcoverage.outcome }}" = "success" ]; then
+            git add academy-v3-structural-coverage.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Update independent Academy D1 and D2 observations"
             git push origin HEAD:refs/heads/ldem-validation-results
           fi
       - name: Signal collector failure without losing other results
-        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure' || steps.academyv3.outcome == 'failure'
+        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure' || steps.academyv3.outcome == 'failure' || steps.structuralcoverage.outcome == 'failure'
         run: exit 1

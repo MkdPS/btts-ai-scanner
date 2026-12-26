@@ -1,0 +1,135 @@
+"""Inventory of the current provider club universe, not a certification engine.
+A cached league roster is observed membership, not verified complete membership.
+Report exact gaps and current-scope decisions without spending API quota.
+"""
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from datetime import datetime, timezone
+
+from app.prospective_audit import timestamp
+from .structural_dossiers_v3 import dossier, load, names, ROOT
+
+FINAL_TYPES = {"official_final_table","secondary_final_table"}
+
+
+def recurrence(d):
+    # Only consistent, explicitly labelled stages across all five years.
+    # This is rank recurrence, not a classification. Split regular stages
+    # are not final overall ranks.
+    stages = {}
+    years = d["expected_seasons"]
+    for row in d["sporting_observations"]:
+        if row["source_type"] not in FINAL_TYPES or row["stage"] not in ("regular_season","regular_stage","final"):
+            continue
+        stages.setdefault(row["stage"],[]).append(row)
+    result = []
+    for stage,rows in sorted(stages.items()):
+        counts = Counter(r["season"] for r in rows)
+        if set(counts) != set(years) or any(v!=1 for v in counts.values()):
+            continue
+        result.append(dict(stage=stage,seasons=years,top_two=sum(r["rank"]<=2 for r in rows),
+                           top_three=sum(r["rank"]<=3 for r in rows),
+                           top_four=sum(r["rank"]<=4 for r in rows)))
+    return result
+
+
+def build(scope, cache, now, datasets=None):
+    if datasets is None:
+        datasets=load()
+    stamp=timestamp(cache.get("generated_at"))
+    report=dict(schema="academy-v3-structural-coverage-v1",updated_at=now.isoformat(),
+                cache_generated_at=cache.get("generated_at"),status="unavailable",leagues=[],
+                certified_clubs=0,certified_leagues=0,production_activation=False)
+    if not stamp or stamp>now or stamp.date()!=now.date():
+        return report
+    report["status"]="fresh_cache_observations"
+    observed_decisions=set()
+    entries=scope["rows"]
+    keys=Counter((r["country"],r["division"]) for r in entries)
+    ids=Counter(r.get("provider_id") for r in entries if r.get("provider_id"))
+    for entry in entries:
+        country,division,provider=entry["country"],entry["division"],entry.get("provider_id")
+        if entry["status"]=="excluded_by_user":
+            continue
+        league=dict(country=country,division=division,provider_id=provider,scope_status=entry["status"],
+                    roster_verified=False,certified=False,activation=False,clubs=[],status="scope_hold")
+        report["leagues"].append(league)
+        if (entry["status"]!="provider_candidate_with_matches" or keys[country,division]!=1
+            or ids[provider]!=1):
+            continue
+        lc=cache.get("leagues",{}).get(provider,{})
+        season=lc.get("season")
+        teams=lc.get("teams")
+        if (lc.get("league_id")!=provider or not isinstance(season,str)
+            or not isinstance(teams,dict) or not teams):
+            league["status"]="no_current_cache_roster"
+            continue
+        if not (season[:4].isdigit() and (len(season)==4 or
+                (len(season)==9 and season[4]=="/" and season[5:].isdigit() and int(season[5:])==int(season[:4])+1))):
+            league["status"]="invalid_season"
+            continue
+        named=[x.get("team_name") for x in teams.values() if isinstance(x,dict)]
+        freq=Counter(n for n in named if isinstance(n,str))
+        names_by_id={tid:names(country,division,t.get("team_name")) for tid,t in teams.items()
+                     if isinstance(t,dict) and isinstance(t.get("team_name"),str) and t["team_name"].strip()}
+        league.update(status="observed_cache_roster",season=season,observed_teams=len(teams))
+        for tid,t in sorted(teams.items()):
+            name=t.get("team_name") if isinstance(t,dict) else None
+            if (not isinstance(name,str) or not name.strip() or freq[name]!=1
+                or any(other!=tid and aliases & names_by_id.get(tid,set()) for other,aliases in names_by_id.items())):
+                league["clubs"].append(dict(team_id=tid,club=name,status="identity_unresolved",certified=False))
+                continue
+            d=dossier(country,division,name,season,now.date().isoformat(),datasets)
+            rec=recurrence(d)
+            decision=d.get("recorded_decision")
+            if d["user_approved_level"] and decision:
+                observed_decisions.add((country,division,decision["club"]))
+            priority="approved_decision" if d["user_approved_level"] else (
+                "sporting_screen" if any(r["top_four"]>=4 for r in rec) else "standard")
+            league["clubs"].append(dict(team_id=tid,club=name,status="review_pending",priority=priority,
+                approved_level=d["user_approved_level"],rank_observation_years=d["seasons_with_single_rank_observation"],
+                missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
+                comparable_market_years=d["comparable_season_market_years"],
+                missing_dated_market_years=d["missing_verified_relative_market_seasons"],
+                archived_market_count=len(d["market_observations"]),
+                context_observations=d.get("sporting_context_observations",[]),certified=False))
+        clubs=league["clubs"]
+        league["coverage"]=dict(identities_resolved=sum(c["status"]=="review_pending" for c in clubs),
+            five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
+            five_consistent_stage_years=sum(bool(c.get("consistent_stage_recurrence")) for c in clubs),
+            sporting_screen=sum(c.get("priority")=="sporting_screen" for c in clubs),
+            approved_decisions=sum(bool(c.get("approved_level")) for c in clubs),
+            market_evidence=sum(bool(c.get("archived_market_count") or c.get("comparable_market_years")) for c in clubs),
+            five_comparable_market_years=sum(len(c.get("comparable_market_years",[]))==5 for c in clubs),
+            sporting_context=sum(bool(c.get("context_observations")) for c in clubs))
+    all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
+    report["summary"]=dict(scope_leagues=len(report["leagues"]),
+        observed_leagues=sum(l["status"]=="observed_cache_roster" for l in report["leagues"]),
+        observed_clubs=len(all_clubs),league_statuses=dict(Counter(l["status"] for l in report["leagues"])),
+        coverage=dict(sum((Counter(l.get("coverage",{})) for l in report["leagues"]),Counter())))
+    report["approved_decisions_not_in_observed_roster"]=[
+        {k:r[k] for k in ("country","division","club","top")} for r in datasets[1]
+        if r["status"]=="user_approved" and (r["country"],r["division"],r["club"]) not in observed_decisions]
+    return report
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--cache",type=Path,required=True)
+    p.add_argument("--scope",type=Path,required=True)
+    p.add_argument("--report",type=Path,required=True)
+    p.add_argument("--archive-commit",required=True)
+    a=p.parse_args()
+    from experiments.model_validation.shadow import valid_source_commit
+    if not valid_source_commit(a.archive_commit):
+        raise ValueError("Invalid archive revision")
+    r=build(json.loads(a.scope.read_text()),json.loads(a.cache.read_text()),datetime.now(timezone.utc))
+    r["archive_commit"]=a.archive_commit
+    a.report.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps(r.get("summary",{})))
+
+
+if __name__=="__main__":
+    main()
