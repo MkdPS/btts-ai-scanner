@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence, sporting_context_v3
+from . import season_market_evidence, sporting_context_v3, official_final_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -105,7 +105,7 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root)
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
@@ -156,7 +156,15 @@ def dossier(country, division, name, season, cutoff, datasets):
     dated_comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"] and r["effective_date"] is not None}
     context = sporting_context_v3.for_club(datasets[4] if len(datasets)>4 else [],
         country, division, exact, years, cutoff)
+    official = official_final_evidence.for_club(datasets[5] if len(datasets)>5 else {},
+        country, division, exact, year, cutoff, history.get((country,division),[]))
+    official_years = {r["season"] for r in official}
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
+            "official_final_observations": official,
+            "official_final_years": sorted(official_years & years),
+            "missing_official_final_years": sorted(years-official_years),
+            "official_final_recurrence": official_final_evidence.recurrence(official,years),
+            "ten_year_official_final_recurrence": official_final_evidence.recurrence(official,range(year-10,year)),
             "sporting_context_observations": context,
             "season_market_comparisons": seasonal,
             "comparable_season_market_years": sorted(comparable),
@@ -227,6 +235,7 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
     report["structural_review"] = {"status_counts": dict(counts), "unique_clubs": len(clubs),
         "clubs_with_approved_level": sum(c["user_approved_level"] is not None for c in clubs),
         "clubs_with_five_single_rank_observations": sum(len(c["seasons_with_single_rank_observation"]) == 5 for c in clubs),
+        "clubs_with_five_official_final_years": sum(len(c.get("official_final_years",[]))==5 for c in clubs),
         "clubs_with_market_observations": sum(bool(c["market_observations"]) for c in clubs),
         "clubs_with_season_market_comparisons": sum(bool(c.get("season_market_comparisons")) for c in clubs),
         "clubs_with_five_comparable_season_market_years": sum(len(c.get("comparable_season_market_years", [])) == 5 for c in clubs),
