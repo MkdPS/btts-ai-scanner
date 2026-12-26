@@ -34,6 +34,13 @@ def collect(root=ROOT):
         for block in data.get("observations", data.get("leagues", [])):
             if isinstance(block, dict):
                 output.append(dict(normalize(block, data.get("date")), archive=path.name))
+        # Austrian observations use a distinct, archived EUR-million schema.
+        # Retain as provisional evidence only, not a verified historical ranking.
+        if (path.name == "austria-transfermarkt-dated-evidence-2026-12-22.json"
+            and data.get("currency") == "EUR" and isinstance(data.get("values_millions"), list)):
+            block = {"code": "A1", "source": data.get("source"), "date": data.get("date"),
+                     "eur_m": data["values_millions"]}
+            output.append(dict(normalize(block), archive=path.name))
     return {"schema": "market-evidence-import-v1", "production_activation": False, "blocks": output}
 
 if __name__ == "__main__":
