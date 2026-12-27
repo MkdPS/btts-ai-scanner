@@ -160,6 +160,32 @@ PRIORITY_ALIASES = {'IT': {'ACF Fiorentina': 'Fiorentina',
 for _country, _aliases in {'NL': {'Vitesse Arnheim': 'Vitesse', 'Go Ahead Eagles Deventer': 'Go Ahead Eagles', 'SC Cambuur Leeuwarden': 'Cambuur'}, 'GR': {'Olympiakos Piräus': 'Olympiakos Piraeus', 'Panathinaikos Athen': 'Panathinaïkos', 'AEK Athen': 'AEK (Athinai)', 'OFI Kreta': 'OFI Heraklion', 'Atromitos Athen': 'Atromitos Athinon'}, 'TR': {'Altay SK': 'Altay', 'Istanbulspor': 'İstanbulspor'}}.items():
     PRIORITY_ALIASES[_country].update(_aliases)
 
+# French season-table source labels. Maritzburg renamed Durban City in 2024:
+# https://www.sabcsport.com/soccer/news/farook-kadodia-confirms-maritzburg-united-name-change-to-durban-city
+for _country, _aliases in {'DK': {'Aalborg BK': 'AaB',
+        'FC Copenhague': 'F.C. København',
+        'SönderjyskE': 'Sønderjyske Fodbold',
+        'Lyngby Boldklub': 'Lyngby BK',
+        'Hvidovre IF': 'Hvidovre'},
+ 'GR': {'AEK Athènes': 'AEK (Athinai)',
+        'Apollon Smyrni': 'Apollon Smyrnis',
+        'Aris Salonique': 'Aris Thessaloniki',
+        'Atromitos Athènes': 'Atromitos Athinon',
+        'Ionikos Nikea': 'AO Ionikos (Nikaia)',
+        'OFI Crète': 'OFI Heraklion',
+        'Olympiakós Le Pirée': 'Olympiakos Piraeus'},
+ 'IL': {'Maccabi Petah Tikva': 'Maccabi Petah-Tikva',
+        'Sekzia Ness Ziona': 'Sektzia Nes Tziona'},
+ 'RO': {'AFC Chindia Targoviste': 'AFC Chindia Târgoviște',
+        'Academica Clinceni': 'ACS FC Academica Clinceni',
+        'Gaz Metan Medias (- 2022)': 'CS Gaz Metan Mediaș'},
+ 'ZA': {'Cape Town City FC': 'Cape Town City',
+        'Maritzburg United FC': 'Durban City',
+        'Moroka Swallows FC': 'Moroka Swallows',
+        'Royal AM FC': 'Royal AM',
+        'Cape Town Spurs FC': 'Cape Town Spurs'}}.items():
+    PRIORITY_ALIASES[_country].update(_aliases)
+
 PRIORITY_CONFIG = {('IT', 1): ('IT1', 'italy_sporting_history.json'), ('DK', 1): ('DK1', 'denmark_sporting_history.json'), ('GR', 1): ('GR1', 'greece_sporting_history.json'), ('IL', 1): ('ISR1', 'israel_d1_sporting_history.json'), ('NL', 1): ('NL1', 'netherlands_sporting_history.json'), ('RO', 1): ('RO1', 'romania_d1_sporting_history.json'), ('SC', 1): ('SC1', 'scotland_sporting_history.json'), ('TR', 1): ('TR1', 'turkey_sporting_history.json'), ('ZA', 1): ('SFA1', 'south_africa_d1_sporting_history.json')}
 CONFIG.update({k: (code, filename, PRIORITY_ALIASES[k[0]]) for k, (code, filename) in PRIORITY_CONFIG.items()})
 

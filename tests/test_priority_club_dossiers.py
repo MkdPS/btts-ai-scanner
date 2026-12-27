@@ -30,7 +30,7 @@ class PriorityDossiersTests(unittest.TestCase):
                     self.assertEqual(d["certified"],(c,n) in PRIORITY_SEVEN)
                     self.assertEqual(len(d["european_qualification_coverage"]),0 if c=="ZA" else 5)
     def test_new_market_tables_and_no_premature_certification(self):
-        counts={"IT":5,"DK":1,"GR":3,"IL":1,"NL":5,"RO":3,"SC":5,"TR":3,"ZA":1}
+        counts={c:5 for c in ("IT","DK","GR","IL","NL","RO","SC","TR","ZA")}
         for c,num in counts.items():
             rows=[r for r in market_load() if r["country"]==c]
             self.assertEqual(len(rows),num)
@@ -40,6 +40,31 @@ class PriorityDossiersTests(unittest.TestCase):
         self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]],[1,4,4,2,2])
         self.assertEqual(d["division_transition_coverage_years"],[2022,2023,2024,2025])
         self.assertEqual(d["certified_level"],"TOP2")
+    def test_seven_new_complete_market_dossiers_not_certified(self):
+        expected = {
+            ("DK","FC Midtjylland"): [2,2,3,3,2],
+            ("GR","PAOK Thessaloniki"): [2,2,2,2,3],
+            ("IL","Maccabi Haifa"): [2,2,2,2,2],
+            ("RO","FCSB"): [1,1,1,1,2],
+            ("TR","Fenerbahçe"): [1,2,2,2,2],
+            ("TR","Galatasaray"): [2,1,1,1,1],
+            ("ZA","Orlando Pirates"): [2,2,2,2,2],
+        }
+        for (c,n), ranks in expected.items():
+            with self.subTest(club=n):
+                d=self.get(c,n)
+                self.assertEqual(d["comparable_season_market_years"], list(range(2021,2026)))
+                self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]], ranks)
+                self.assertTrue(all(r["rank_min"]==r["rank_max"] for r in d["season_market_comparisons"]))
+                self.assertFalse(d["certified"])
+                self.assertFalse(self.get(c,n,"2026-12-26")["certified"])
+        tables=market_load()
+        new=[r for r in tables if r["country"] in ("DK","GR","IL","RO","TR","ZA")
+            and r["source_access"]=="direct_browser_visible_season_table"]
+        self.assertEqual(len(new),18)
+        self.assertEqual(sum(r["market_clubs"] for r in new),265)
+        self.assertTrue(all(r["historical_roster_matches_archive"] and r["effective_date"] is None for r in new))
+
     def test_split_final_scope_and_tamper(self):
         self.assertEqual(self.get("SC","Celtic","2026-12-26")["secondary_final_observations"],[])
         self.assertEqual(self.get("SC","Celtic",division=2)["secondary_final_observations"],[])
