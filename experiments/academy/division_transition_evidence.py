@@ -16,6 +16,10 @@ EXPECTED = {
     "TR": {2021:(20,19),2022:(19,19),2023:(20,18),2024:(19,20),2025:(18,20)},
     "CH": {2021: (10, 10), 2022: (10, 10), 2023: (12, 10), 2024: (12, 10), 2025: (12, 10)},
     "PT": {y: (18, 18) for y in range(2021, 2026)},
+    "GR": {2021:(14,34),2022:(14,30),2023:(14,24),2024:(14,20),2025:(14,20)},
+    "IL": {y:(14,16) for y in range(2021,2026)},
+    "RO": {2021:(16,20),2022:(16,20),2023:(16,20),2024:(16,20),2025:(16,22)},
+    "ZA": {2021:(16,16),2022:(16,16),2023:(16,16),2024:(15,16),2025:(16,16)},
     "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
 }
 BELGIUM_EXCEPTION_SOURCE = "https://rsssf.org/tablesb/belg2025.html"
@@ -44,6 +48,25 @@ def _table(history, country, division, year, cutoff):
                and (t.get("stage") in ("regular_stage", "regular_season", "final") or
                     (country=="IT" and archive=="italy_sporting_history.json" and t.get("stage") is None
                      and all(r.get("played")==38 for r in t.get("rows",[]))))]
+    # Greece D2 has two separate ranked groups; never fabricate a combined rank.
+    if country == "GR" and division == 2:
+        if cutoff < "2026-12-27" or len(matches) != 2 or {t.get("group") for _,_,t in matches} != {"North","South"}:
+            return None
+        clubs = set()
+        groups = []
+        for archive, reviewed, t in matches:
+            rows = t.get("rows", [])
+            if (t.get("source_type") != "secondary_final_table" or not _source_ok(t.get("source_url"))
+                    or len(rows) != expected//2 or any(not isinstance(r,dict) or type(r.get("rank")) is not int
+                        or not isinstance(r.get("club"),str) or not r["club"].strip() or r["club"] != r["club"].strip() for r in rows)
+                    or {r["rank"] for r in rows} != set(range(1,expected//2+1))):
+                return None
+            names = {r["club"] for r in rows}
+            if len(names) != expected//2 or names & clubs:
+                return None
+            clubs |= names
+            groups.append(dict(group=t["group"],archive=archive,reviewed_date=reviewed,source_url=t["source_url"],ranked_clubs=len(names)))
+        return clubs,dict(archive=matches[0][0], reviewed_date=max(r for _,r,_ in matches),source_url=matches[0][2]["source_url"],source_type="secondary_final_table",stage="separate_regular_groups",ranked_clubs=expected,groups=groups)
     if len(matches) != 1:
         return None
     archive, reviewed, t = matches[0]
@@ -68,6 +91,11 @@ def _table(history, country, division, year, cutoff):
         evidence.update(roster_caveat="Deinze_results_annulled_not_in_ranked_table",
                         roster_caveat_source=BELGIUM_EXCEPTION_SOURCE,
                         roster_caveat_reviewed_date="2026-12-26")
+    for key, caveat in {("ZA",1,2024):"Royal_AM_results_annulled_not_in_ranked_table",("RO",2,2024):"Mioveni_and_Viitorul_Pandurii_unranked"}.items():
+        if (country,division,year) == key:
+            if cutoff < "2026-12-27":
+                return None
+            evidence.update(roster_caveat=caveat,roster_caveat_source=t["source_url"],roster_caveat_reviewed_date="2026-12-27")
     return clubs, evidence
 
 
