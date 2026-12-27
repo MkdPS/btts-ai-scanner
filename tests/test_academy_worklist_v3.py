@@ -47,3 +47,28 @@ class WorklistTests(unittest.TestCase):
     def test_duplicate_fixture_no_candidate(self):
         self.scan["all_matches"]*=2
         self.assertEqual(self.result()["rows"],[])
+
+    def test_form_evidence_uses_correct_team_and_venue(self):
+        rows=self.result()["rows"]
+        for row in rows:
+            e=row["history_evidence"]
+            self.assertEqual(e["source"],"PitchAPI /leagues")
+            self.assertEqual(e["cutoff_date"],"2026-12-19")
+            a=e["away"]["last_five"]
+            self.assertEqual(a["sample_size"],5)
+            self.assertEqual(a["goals_for"],9)
+            self.assertEqual((a["win"],a["draw"],a["loss"]),(4,1,0))
+            self.assertEqual(a["matches"][-1]["result"],"draw")
+            self.assertTrue(all(m["venue"]=="away" for m in e["away"]["venue_last_five"]["matches"]))
+            self.assertEqual([m["match_id"] for m in a["matches"]],row["recent_match_ids"]["away"])
+
+    def test_same_day_archive_does_not_silently_change_daily_form(self):
+        extra=dict(self.archive[0],id="latest",date="2026-12-20")
+        self.archive.append(extra)
+        rows=self.result()["rows"]
+        self.assertEqual(len(rows),2)
+        for row in rows:
+            self.assertTrue(row["history_refresh_required"])
+            self.assertEqual(row["same_day_archived_ids"],["latest"])
+            self.assertIn("recent_history_refresh",row["missing"])
+            self.assertNotIn("latest",row["recent_match_ids"]["home"])
