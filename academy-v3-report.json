@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T17:07:25.963661+00:00",
+  "updated_at": "2026-12-27T17:12:03.749030+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T17:07:04.948985+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
@@ -30881,11 +30881,11 @@
           "history_hold": 4
         },
         "missing_criteria": {
-          "relative_strength": 25,
-          "approved_structural_levels": 25,
           "stake": 25,
-          "opponent_defensive_weakness": 25,
+          "approved_structural_levels": 25,
           "appropriate_opponent": 25,
+          "relative_strength": 25,
+          "opponent_defensive_weakness": 25,
           "league_fixture_verification": 10,
           "recent_history_refresh": 4
         }
@@ -30896,12 +30896,12 @@
           "unclassified_target": 21
         },
         "missing_criteria": {
-          "relative_strength": 21,
           "league_fixture_verification": 21,
-          "approved_structural_levels": 21,
           "stake": 21,
-          "opponent_defensive_weakness": 21,
-          "appropriate_opponent": 21
+          "approved_structural_levels": 21,
+          "appropriate_opponent": 21,
+          "relative_strength": 21,
+          "opponent_defensive_weakness": 21
         }
       },
       "ldem_D1": {
@@ -30910,11 +30910,11 @@
           "unclassified_target": 4
         },
         "missing_criteria": {
-          "relative_strength": 4,
           "league_fixture_verification": 4,
-          "approved_structural_levels": 4,
           "outsider_offensive_behaviour": 4,
-          "stake": 4
+          "stake": 4,
+          "approved_structural_levels": 4,
+          "relative_strength": 4
         }
       },
       "ldem_D2": {
@@ -30923,11 +30923,11 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
-          "relative_strength": 2,
           "league_fixture_verification": 2,
-          "approved_structural_levels": 2,
           "outsider_offensive_behaviour": 2,
-          "stake": 2
+          "stake": 2,
+          "approved_structural_levels": 2,
+          "relative_strength": 2
         }
       }
     }
@@ -31113,13 +31113,20 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T17:07:24.892516+00:00"
+      "checked_at": "2026-12-27T17:12:02.454917+00:00"
     }
   },
   "context_coverage": {
     "disparity_verified": 0,
     "fixture_verified": 15,
     "stake_verified": 0
+  },
+  "official_round_collection": {
+    "status": "not_verified",
+    "source": "https://spfl.co.uk/league/premiership/fixtures",
+    "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
+    "official_today_fixtures": 0,
+    "reason": "complete_unstarted_official_day_required"
   },
   "structural_target_priorities": [
     {
