@@ -28,6 +28,23 @@ BATCH = {
     ("BE","Union Saint-Gilloise"): ("TOP1",[2,3,2,1,2]),
     ("BE","Genk"): ("TOP2",[6,2,5,3,7]),
 }
+PRIORITY_SEVEN = {
+    ('EN','Manchester City'): ("TOP1",[1, 1, 1, 3, 2]),
+    ('SC','Celtic'): ("TOP1",[1, 1, 1, 1, 1]),
+    ('NL','PSV Eindhoven'): ("TOP1",[2, 2, 1, 1, 1]),
+    ('EN','Arsenal'): ("TOP2",[5, 2, 2, 2, 1]),
+    ('NL','Feyenoord'): ("TOP2",[3, 1, 2, 3, 2]),
+    ('SC','Rangers'): ("TOP2",[2, 2, 2, 2, 3]),
+    ('IT','Juventus'): ("TOP2",[4, 7, 3, 4, 6]),
+}
+PRIORITY_ABSENCES = {
+    ("EN","Arsenal"): [{"season_start":2021,"source_url":'https://www.uefa.com/uefachampionsleague/news/0254-0d7cbaf0b0c8-c542e29bdd9e-1000--club-facts-arsenal/'}],
+    ("IT","Juventus"): [{"season_start":2023,"source_url":'https://www.uefa.com/news-media/news/0283-1899ede31dd4-3e4a12d922fd-1000--the-cfcb-concludes-its-proceedings-against-juventus-and-/'}],
+}
+JUVENTUS_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[1,1,1,1,4,4,7,3,4,6])]
+JUVENTUS_HISTORY_SOURCE = 'https://www.statmuse.com/fc/club/juventus-franchise-266/history'
+JUVENTUS_TITLES = 'https://www.uefa.com/uefachampionsleague/news/0291-1bd224644e03-93127bb6b65d-1000--juventus-vs-psv-eindhoven-facts/'
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -148,6 +165,37 @@ def verify(d, registry, cutoff):
             return None
         if r.get("documented_nonparticipation",[]) != BATCH_ABSENCES.get(key,[]):
             return None
+    elif r.get("review_basis") == "user_approved_priority_seven_2026_12_27":
+        key = (d["country"], decision["club"])
+        approved = PRIORITY_SEVEN.get(key)
+        if (not approved or reviewed != BATCH_DATE or years != list(range(2021,2026))
+                or (decision.get("reconfirmed_on") if key == ("IT","Juventus") else decision.get("decision_date")) != BATCH_DATE
+                or decision.get("decision_reference") != "user_approved_priority_seven_2026-12-27"
+                or approved[0] != r["level"]):
+            return None
+        actual = sorted([v["season"],v["rank"]] for v in
+            d["official_final_observations"] + d["secondary_final_observations"] if v["season"] in years)
+        expected = [[y,rank] for y,rank in zip(years,approved[1])]
+        if actual != expected or r.get("five_year_ranks") != expected:
+            return None
+        exception = key == ("IT","Juventus")
+        if r.get("historical_exception",False) != exception:
+            return None
+        if exception:
+            if (r.get("ten_year_ranks") != JUVENTUS_HISTORY
+                    or r.get("ten_year_rank_source") != JUVENTUS_HISTORY_SOURCE
+                    or r.get("historical_title_evidence") != {"consecutive_titles":9,"source_url":JUVENTUS_TITLES}):
+                return None
+        elif sum(rank <= 4 for _,rank in expected) < 4:
+            return None
+        q = d.get("european_qualification_coverage",[])
+        absences = PRIORITY_ABSENCES.get(key,[])
+        participation = [y for y in years if y not in {v["season_start"] for v in absences}]
+        if ([v["season_start"] for v in q] != years
+                or [v["season_start"] for v in q if v["listed_qualified"]] != participation
+                or r.get("europe_participation_years") != participation
+                or r.get("documented_nonparticipation",[]) != absences):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -168,7 +216,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES}.get((d["country"],decision["club"])):
+        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if europe & {v["season_start"] for v in absence}:
         return None

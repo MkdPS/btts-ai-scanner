@@ -162,5 +162,5 @@ class SeasonMarketTests(unittest.TestCase):
             d=dossier("EN",1,name,"2026/2027","2026-12-27",ds)
             self.assertEqual(d["comparable_season_market_years"],list(range(2021,2026)))
             self.assertEqual([v["rank_min"] for v in d["season_market_comparisons"]],expected)
-            self.assertEqual(d["certified"],name=="Manchester United")
+            self.assertTrue(d["certified"])
         self.assertEqual(dossier("EN",1,"Arsenal","2026/2027","2026-12-26",ds)["comparable_season_market_years"],[])
