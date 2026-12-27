@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-27T21:09:47.645598+00:00",
+  "updated_at": "2026-12-27T21:50:58.662881+00:00",
   "cache_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -16,9 +16,9 @@
         {
           "team_id": "t_0BrMnM",
           "club": "Liverpool",
-          "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
           "rank_observation_years": [
             2021,
             2022,
@@ -85,15 +85,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/7889--liverpool/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/7889--liverpool/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UEL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/7889--liverpool/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/7889--liverpool/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/7889--liverpool/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -223,8 +260,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_0C4xyR",
@@ -2766,7 +2803,7 @@
         {
           "team_id": "t_2eQl9k",
           "club": "Newcastle United",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -2835,13 +2872,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -3617,7 +3650,7 @@
         {
           "team_id": "t_4A7FfD",
           "club": "Tottenham Hotspur",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -3686,13 +3719,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -4072,7 +4101,7 @@
         {
           "team_id": "t_4RqKpo",
           "club": "Aston Villa",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -4141,13 +4170,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -4497,8 +4522,8 @@
       "observed_teams": 20,
       "coverage": {
         "identities_resolved": 20,
-        "documented_opponents": 4,
-        "resolved_profiles": 8,
+        "documented_opponents": 7,
+        "resolved_profiles": 12,
         "five_single_rank_years": 12,
         "five_consistent_stage_years": 12,
         "five_official_final_years": 0,
@@ -4506,11 +4531,11 @@
         "final_rank_market_review_ready": 12,
         "ten_official_final_years": 0,
         "sporting_screen": 0,
-        "approved_decisions": 4,
+        "approved_decisions": 5,
         "market_evidence": 18,
         "five_comparable_market_years": 12,
         "market_requirement_documented": 12,
-        "sporting_context": 4,
+        "sporting_context": 5,
         "five_european_qualification_years": 20,
         "division_transition_evidence": 6,
         "five_documented_division_years": 18,
@@ -59411,99 +59436,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 28,
-  "documented_opponents": 26,
-  "resolved_profiles": 54,
-  "priority_review_queue": [
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_4RqKpo",
-      "club": "Aston Villa",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_0BrMnM",
-      "club": "Liverpool",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_2eQl9k",
-      "club": "Newcastle United",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_4A7FfD",
-      "club": "Tottenham Hotspur",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    }
-  ],
+  "certified_clubs": 29,
+  "documented_opponents": 29,
+  "resolved_profiles": 58,
+  "priority_review_queue": [],
   "certified_leagues": 0,
   "production_activation": false,
   "summary": {
@@ -59517,16 +59453,16 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 26,
-      "resolved_profiles": 54,
+      "documented_opponents": 29,
+      "resolved_profiles": 58,
       "five_single_rank_years": 133,
       "five_consistent_stage_years": 90,
       "final_rank_market_review_ready": 58,
-      "approved_decisions": 28,
+      "approved_decisions": 29,
       "market_evidence": 179,
       "five_comparable_market_years": 107,
       "market_requirement_documented": 107,
-      "sporting_context": 32,
+      "sporting_context": 33,
       "five_european_qualification_years": 192,
       "division_transition_evidence": 51,
       "five_documented_division_years": 142,
@@ -59546,5 +59482,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "c30c80635cab501b465000f26ec067e09f47373a"
+  "archive_commit": "9f92ffa55b6509427b982c7ede91424d69442f22"
 }
