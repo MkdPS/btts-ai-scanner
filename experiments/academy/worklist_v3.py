@@ -144,7 +144,7 @@ def main():
     from .structural_dossiers_v3 import enrich
     enrich(result, cache, scope, now)
     from . import official_standings_v3
-    official_standings_v3.enrich(result,cache,now)
+    official_standings_v3.enrich(result,cache,now,api_key=os.environ.get("PITCHAPI_API_KEY"))
     from . import context_v3
     context_v3.enrich(result,cache,context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh)),now)
     if args.events and args.stats_cache:
