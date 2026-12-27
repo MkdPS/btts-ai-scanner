@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime,timezone
-from experiments.academy.admission_v3 import PROTOCOL,FACTS,build,empty,decide,key
+from experiments.academy.admission_v3 import PROTOCOL,FACTS,build,empty,decide,key,review_stage
 from app.focus_report import v3_view
 from experiments.academy.structural_dossiers_v3 import load,dossier
 
@@ -79,3 +79,58 @@ class AdmissionV3Tests(unittest.TestCase):
         self.assertEqual(report["rows"],[])
         self.assertTrue(report["queue"][0]["history_refresh_required"])
         self.assertIn("recent_history_refresh",report["queue"][0]["missing"])
+
+    def test_team_goal_end_to_end_and_independent_result(self):
+        row=copy.deepcopy(self.row)
+        row.update(method="team_goal",side="home",flags=dict.fromkeys(FACTS["team_goal"],True))
+        rev=copy.deepcopy(self.review)
+        rev.update(method=row["method"],side=row["side"],flags=row["flags"])
+        ev=rev["claims"][0]
+        rev["claims"]=[dict(ev,team="H",criterion=c) for c in
+                       ("relative_strength","appropriate_opponent","opponent_defensive_weakness")]
+        rev["claims"].append(dict(self.review["claims"][1],team="H",direction="gain"))
+        self.assertTrue(decide(row,rev,NOW))
+        for index in range(len(rev["claims"])):
+            invalid=copy.deepcopy(rev)
+            del invalid["claims"][index]
+            self.assertFalse(decide(row,invalid,NOW))
+        work=dict(self.work,rows=[row,self.row])
+        reviews={"protocol":PROTOCOL,"reviews":{key(row):rev,key(self.row):self.review}}
+        state=empty()
+        result=build(state,work,reviews,[],NOW)
+        self.assertEqual(len(result["rows"]),2)
+        final=[dict(row["research_identity"],id="m",date="2026-12-27",status="finished",
+                    source_catalogue="PitchAPI /leagues",score_home=1,score_away=0)]
+        result=build(state,work,reviews,final,datetime(2026,12,27,21,tzinfo=timezone.utc))
+        outcomes={r["method"]:r["outcome"] for r in result["rows"]}
+        self.assertEqual(outcomes,{"team_goal":True,"ldem":False})
+
+    def test_triage_preserves_all_candidates_and_prioritises_certified(self):
+        rows=[]
+        for i,stage in enumerate(("unclassified_target","approved_target_pending",
+                                  "certified_opponent_pending","certified_context_pending",
+                                  "documented_block","history_hold","fixture_hold")):
+            row=copy.deepcopy(self.row)
+            row.update(match_id=str(i),structural_admission=False,
+                       structural_status="structural_review_pending",
+                       structural_dossiers={"away":{}})
+            target=row["structural_dossiers"]["away"]
+            if stage=="approved_target_pending":target["user_approved_level"]="TOP2"
+            if stage=="certified_opponent_pending":target["certified"]=True
+            if stage=="certified_context_pending":row["structural_admission"]=True
+            if stage=="documented_block":target["ordinary_opponent_profile"]={"profile":"ordinary"}
+            if stage=="history_hold":row["history_refresh_required"]=True
+            if stage=="fixture_hold":row["fixture_hold"]={"reason":"postponed"}
+            self.assertEqual(review_stage(row),stage)
+            rows.append(row)
+        result=build(empty(),dict(self.work,rows=rows),{"protocol":PROTOCOL,"reviews":{}},[],NOW)
+        self.assertEqual(len(result["queue"]),7)
+        self.assertEqual(result["queue"][0]["review_stage"],"certified_context_pending")
+        self.assertEqual(result["rows"],[])
+        self.assertEqual(sum(result["review_triage"]["stages"].values()),7)
+        self.assertEqual(result["review_triage"]["cohorts"]["ldem_D1"]["total"],7)
+
+    def test_triage_unavailable_does_not_report_zero_coverage(self):
+        self.work["scan_generated_at"]="2026-12-26T12:00:00+00:00"
+        result=build(empty(),self.work,self.reviews,[],NOW)
+        self.assertIsNone(result["review_triage"])
