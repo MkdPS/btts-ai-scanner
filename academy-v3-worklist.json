@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T11:54:53.891512+00:00",
+  "updated_at": "2026-12-27T12:05:46.969055+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1982,7 +1982,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -2757,7 +2756,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -3881,7 +3879,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -8382,7 +8379,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -14547,7 +14543,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -15361,7 +15356,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -16423,7 +16417,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -16447,46 +16440,30 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "source": "https://spfl.co.uk/league/premiership/table",
+        "official": true,
+        "as_of": "2026-12-27T12:00:00+00:00",
         "target": {
           "team_id": "t_3k7Fcc",
           "team_name": "Celtic",
-          "played": 18,
-          "wins": 13,
-          "draws": 2,
-          "losses": 3,
-          "goals_for": 44,
-          "goals_against": 17,
-          "points": 41,
-          "sporting_points": 41,
-          "administrative_delta": 0,
-          "goal_difference": 27,
           "rank_min": 2,
-          "rank_max": 2
+          "rank_max": 2,
+          "played": 19,
+          "goal_difference": 28,
+          "points": 44
         },
         "opponent": {
           "team_id": "t_1MaGFI",
           "team_name": "Dundee United",
-          "played": 19,
-          "wins": 8,
-          "draws": 5,
-          "losses": 6,
-          "goals_for": 27,
-          "goals_against": 30,
-          "points": 29,
-          "sporting_points": 29,
-          "administrative_delta": 0,
-          "goal_difference": -3,
           "rank_min": 4,
-          "rank_max": 4
+          "rank_max": 4,
+          "played": 19,
+          "goal_difference": -3,
+          "points": 29
         },
-        "gap_above": 7,
-        "gap_below": 6,
-        "latest_match_date": "2026-12-26"
+        "gap_above": 4,
+        "gap_below": 8,
+        "archive_target_points_delta": 3
       },
       "structural_status": "structural_review_pending",
       "structural_dossiers": {
@@ -17336,6 +17313,48 @@
       "fixture_hold": null,
       "negative_top_evidence": null,
       "structural_admission": false,
+      "archive_current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_3k7Fcc",
+          "team_name": "Celtic",
+          "played": 18,
+          "wins": 13,
+          "draws": 2,
+          "losses": 3,
+          "goals_for": 44,
+          "goals_against": 17,
+          "points": 41,
+          "sporting_points": 41,
+          "administrative_delta": 0,
+          "goal_difference": 27,
+          "rank_min": 2,
+          "rank_max": 2
+        },
+        "opponent": {
+          "team_id": "t_1MaGFI",
+          "team_name": "Dundee United",
+          "played": 19,
+          "wins": 8,
+          "draws": 5,
+          "losses": 6,
+          "goals_for": 27,
+          "goals_against": 30,
+          "points": 29,
+          "sporting_points": 29,
+          "administrative_delta": 0,
+          "goal_difference": -3,
+          "rank_min": 4,
+          "rank_max": 4
+        },
+        "gap_above": 7,
+        "gap_below": 6,
+        "latest_match_date": "2026-12-26"
+      },
       "context_roster_ids": [
         "t_0CVgUz",
         "t_0DQtXp",
@@ -17536,7 +17555,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -17560,46 +17578,30 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "source": "https://spfl.co.uk/league/premiership/table",
+        "official": true,
+        "as_of": "2026-12-27T12:00:00+00:00",
         "target": {
           "team_id": "t_0DQtXp",
           "team_name": "St. Mirren",
+          "rank_min": 10,
+          "rank_max": 10,
           "played": 20,
-          "wins": 6,
-          "draws": 3,
-          "losses": 11,
-          "goals_for": 24,
-          "goals_against": 41,
-          "points": 21,
-          "sporting_points": 21,
-          "administrative_delta": 0,
           "goal_difference": -17,
-          "rank_min": 7,
-          "rank_max": 10
+          "points": 21
         },
         "opponent": {
           "team_id": "t_2pkWY0",
           "team_name": "Hibernian",
-          "played": 18,
-          "wins": 5,
-          "draws": 3,
-          "losses": 10,
-          "goals_for": 22,
-          "goals_against": 30,
-          "points": 18,
-          "sporting_points": 18,
-          "administrative_delta": 0,
-          "goal_difference": -8,
           "rank_min": 11,
-          "rank_max": 12
+          "rank_max": 11,
+          "played": 19,
+          "goal_difference": -8,
+          "points": 19
         },
         "gap_above": 2,
-        "gap_below": 3,
-        "latest_match_date": "2026-12-26"
+        "gap_below": 2,
+        "archive_target_points_delta": 0
       },
       "structural_status": "structural_review_pending",
       "structural_dossiers": {
@@ -18057,6 +18059,48 @@
       "fixture_hold": null,
       "negative_top_evidence": null,
       "structural_admission": false,
+      "archive_current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_0DQtXp",
+          "team_name": "St. Mirren",
+          "played": 20,
+          "wins": 6,
+          "draws": 3,
+          "losses": 11,
+          "goals_for": 24,
+          "goals_against": 41,
+          "points": 21,
+          "sporting_points": 21,
+          "administrative_delta": 0,
+          "goal_difference": -17,
+          "rank_min": 7,
+          "rank_max": 10
+        },
+        "opponent": {
+          "team_id": "t_2pkWY0",
+          "team_name": "Hibernian",
+          "played": 18,
+          "wins": 5,
+          "draws": 3,
+          "losses": 10,
+          "goals_for": 22,
+          "goals_against": 30,
+          "points": 18,
+          "sporting_points": 18,
+          "administrative_delta": 0,
+          "goal_difference": -8,
+          "rank_min": 11,
+          "rank_max": 12
+        },
+        "gap_above": 2,
+        "gap_below": 3,
+        "latest_match_date": "2026-12-26"
+      },
       "context_roster_ids": [
         "t_0CVgUz",
         "t_0DQtXp",
@@ -18256,7 +18300,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -18280,46 +18323,30 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "source": "https://spfl.co.uk/league/premiership/table",
+        "official": true,
+        "as_of": "2026-12-27T12:00:00+00:00",
         "target": {
           "team_id": "t_2UPrdj",
           "team_name": "Heart of Midlothian",
-          "played": 18,
-          "wins": 11,
-          "draws": 2,
-          "losses": 5,
-          "goals_for": 50,
-          "goals_against": 28,
-          "points": 35,
-          "sporting_points": 35,
-          "administrative_delta": 0,
-          "goal_difference": 22,
           "rank_min": 3,
-          "rank_max": 3
+          "rank_max": 3,
+          "played": 19,
+          "goal_difference": 22,
+          "points": 36
         },
         "opponent": {
           "team_id": "t_0CVgUz",
           "team_name": "St. Johnstone",
+          "rank_min": 8,
+          "rank_max": 8,
           "played": 19,
-          "wins": 5,
-          "draws": 6,
-          "losses": 8,
-          "goals_for": 31,
-          "goals_against": 38,
-          "points": 21,
-          "sporting_points": 21,
-          "administrative_delta": 0,
           "goal_difference": -7,
-          "rank_min": 7,
-          "rank_max": 10
+          "points": 21
         },
-        "gap_above": 6,
-        "gap_below": 6,
-        "latest_match_date": "2026-12-26"
+        "gap_above": 8,
+        "gap_below": 7,
+        "archive_target_points_delta": 1
       },
       "structural_status": "structural_review_pending",
       "structural_dossiers": {
@@ -18836,6 +18863,48 @@
       "fixture_hold": null,
       "negative_top_evidence": null,
       "structural_admission": false,
+      "archive_current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_2UPrdj",
+          "team_name": "Heart of Midlothian",
+          "played": 18,
+          "wins": 11,
+          "draws": 2,
+          "losses": 5,
+          "goals_for": 50,
+          "goals_against": 28,
+          "points": 35,
+          "sporting_points": 35,
+          "administrative_delta": 0,
+          "goal_difference": 22,
+          "rank_min": 3,
+          "rank_max": 3
+        },
+        "opponent": {
+          "team_id": "t_0CVgUz",
+          "team_name": "St. Johnstone",
+          "played": 19,
+          "wins": 5,
+          "draws": 6,
+          "losses": 8,
+          "goals_for": 31,
+          "goals_against": 38,
+          "points": 21,
+          "sporting_points": 21,
+          "administrative_delta": 0,
+          "goal_difference": -7,
+          "rank_min": 7,
+          "rank_max": 10
+        },
+        "gap_above": 6,
+        "gap_below": 6,
+        "latest_match_date": "2026-12-26"
+      },
       "context_roster_ids": [
         "t_0CVgUz",
         "t_0DQtXp",
@@ -19035,7 +19104,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -28259,7 +28327,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -29384,7 +29451,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -29408,46 +29474,30 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "source": "https://spfl.co.uk/league/premiership/table",
+        "official": true,
+        "as_of": "2026-12-27T12:00:00+00:00",
         "target": {
           "team_id": "t_2lf4Qe",
           "team_name": "Kilmarnock",
+          "rank_min": 12,
+          "rank_max": 12,
           "played": 20,
-          "wins": 5,
-          "draws": 3,
-          "losses": 12,
-          "goals_for": 25,
-          "goals_against": 42,
-          "points": 18,
-          "sporting_points": 18,
-          "administrative_delta": 0,
           "goal_difference": -17,
-          "rank_min": 11,
-          "rank_max": 12
+          "points": 18
         },
         "opponent": {
           "team_id": "t_2UPrdj",
           "team_name": "Heart of Midlothian",
-          "played": 18,
-          "wins": 11,
-          "draws": 2,
-          "losses": 5,
-          "goals_for": 50,
-          "goals_against": 28,
-          "points": 35,
-          "sporting_points": 35,
-          "administrative_delta": 0,
-          "goal_difference": 22,
           "rank_min": 3,
-          "rank_max": 3
+          "rank_max": 3,
+          "played": 19,
+          "goal_difference": 22,
+          "points": 36
         },
-        "gap_above": 3,
+        "gap_above": 1,
         "gap_below": null,
-        "latest_match_date": "2026-12-26"
+        "archive_target_points_delta": 0
       },
       "structural_status": "structural_review_pending",
       "structural_dossiers": {
@@ -30134,6 +30184,48 @@
       "fixture_hold": null,
       "negative_top_evidence": null,
       "structural_admission": false,
+      "archive_current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_2lf4Qe",
+          "team_name": "Kilmarnock",
+          "played": 20,
+          "wins": 5,
+          "draws": 3,
+          "losses": 12,
+          "goals_for": 25,
+          "goals_against": 42,
+          "points": 18,
+          "sporting_points": 18,
+          "administrative_delta": 0,
+          "goal_difference": -17,
+          "rank_min": 11,
+          "rank_max": 12
+        },
+        "opponent": {
+          "team_id": "t_2UPrdj",
+          "team_name": "Heart of Midlothian",
+          "played": 18,
+          "wins": 11,
+          "draws": 2,
+          "losses": 5,
+          "goals_for": 50,
+          "goals_against": 28,
+          "points": 35,
+          "sporting_points": 35,
+          "administrative_delta": 0,
+          "goal_difference": 22,
+          "rank_min": 3,
+          "rank_max": 3
+        },
+        "gap_above": 3,
+        "gap_below": null,
+        "latest_match_date": "2026-12-26"
+      },
       "context_roster_ids": [
         "t_0CVgUz",
         "t_0DQtXp",
@@ -30333,7 +30425,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -30357,46 +30448,30 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "source": "https://spfl.co.uk/league/premiership/table",
+        "official": true,
+        "as_of": "2026-12-27T12:00:00+00:00",
         "target": {
           "team_id": "t_2UPrdj",
           "team_name": "Heart of Midlothian",
-          "played": 18,
-          "wins": 11,
-          "draws": 2,
-          "losses": 5,
-          "goals_for": 50,
-          "goals_against": 28,
-          "points": 35,
-          "sporting_points": 35,
-          "administrative_delta": 0,
-          "goal_difference": 22,
           "rank_min": 3,
-          "rank_max": 3
+          "rank_max": 3,
+          "played": 19,
+          "goal_difference": 22,
+          "points": 36
         },
         "opponent": {
           "team_id": "t_2lf4Qe",
           "team_name": "Kilmarnock",
+          "rank_min": 12,
+          "rank_max": 12,
           "played": 20,
-          "wins": 5,
-          "draws": 3,
-          "losses": 12,
-          "goals_for": 25,
-          "goals_against": 42,
-          "points": 18,
-          "sporting_points": 18,
-          "administrative_delta": 0,
           "goal_difference": -17,
-          "rank_min": 11,
-          "rank_max": 12
+          "points": 18
         },
-        "gap_above": 6,
-        "gap_below": 6,
-        "latest_match_date": "2026-12-26"
+        "gap_above": 8,
+        "gap_below": 7,
+        "archive_target_points_delta": 1
       },
       "structural_status": "structural_review_pending",
       "structural_dossiers": {
@@ -31083,6 +31158,48 @@
       "fixture_hold": null,
       "negative_top_evidence": null,
       "structural_admission": false,
+      "archive_current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_2UPrdj",
+          "team_name": "Heart of Midlothian",
+          "played": 18,
+          "wins": 11,
+          "draws": 2,
+          "losses": 5,
+          "goals_for": 50,
+          "goals_against": 28,
+          "points": 35,
+          "sporting_points": 35,
+          "administrative_delta": 0,
+          "goal_difference": 22,
+          "rank_min": 3,
+          "rank_max": 3
+        },
+        "opponent": {
+          "team_id": "t_2lf4Qe",
+          "team_name": "Kilmarnock",
+          "played": 20,
+          "wins": 5,
+          "draws": 3,
+          "losses": 12,
+          "goals_for": 25,
+          "goals_against": 42,
+          "points": 18,
+          "sporting_points": 18,
+          "administrative_delta": 0,
+          "goal_difference": -17,
+          "rank_min": 11,
+          "rank_max": 12
+        },
+        "gap_above": 6,
+        "gap_below": 6,
+        "latest_match_date": "2026-12-26"
+      },
       "context_roster_ids": [
         "t_0CVgUz",
         "t_0DQtXp",
@@ -31282,7 +31399,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -34637,7 +34753,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -35189,7 +35304,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -35759,7 +35873,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -36329,7 +36442,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -44889,6 +45001,124 @@
     "clubs_with_final_rank_market_review_ready": 11,
     "certified_clubs": 3
   },
+  "official_table_crosscheck": {
+    "status": "verified",
+    "league_id": "l_1LMdEO",
+    "season": "2026/2027",
+    "source": "https://spfl.co.uk/league/premiership/table",
+    "official": true,
+    "as_of": "2026-12-27T12:00:00+00:00",
+    "standings": [
+      {
+        "team_id": "t_0TPUj3",
+        "team_name": "Rangers",
+        "rank_min": 1,
+        "rank_max": 1,
+        "played": 19,
+        "goal_difference": 25,
+        "points": 48
+      },
+      {
+        "team_id": "t_3k7Fcc",
+        "team_name": "Celtic",
+        "rank_min": 2,
+        "rank_max": 2,
+        "played": 19,
+        "goal_difference": 28,
+        "points": 44
+      },
+      {
+        "team_id": "t_2UPrdj",
+        "team_name": "Heart of Midlothian",
+        "rank_min": 3,
+        "rank_max": 3,
+        "played": 19,
+        "goal_difference": 22,
+        "points": 36
+      },
+      {
+        "team_id": "t_1MaGFI",
+        "team_name": "Dundee United",
+        "rank_min": 4,
+        "rank_max": 4,
+        "played": 19,
+        "goal_difference": -3,
+        "points": 29
+      },
+      {
+        "team_id": "t_33JOEX",
+        "team_name": "Falkirk",
+        "rank_min": 5,
+        "rank_max": 5,
+        "played": 20,
+        "goal_difference": 4,
+        "points": 27
+      },
+      {
+        "team_id": "t_2tSgyi",
+        "team_name": "Dundee FC",
+        "rank_min": 6,
+        "rank_max": 6,
+        "played": 20,
+        "goal_difference": -12,
+        "points": 23
+      },
+      {
+        "team_id": "t_2uXQev",
+        "team_name": "Motherwell",
+        "rank_min": 7,
+        "rank_max": 7,
+        "played": 20,
+        "goal_difference": -6,
+        "points": 21
+      },
+      {
+        "team_id": "t_0CVgUz",
+        "team_name": "St. Johnstone",
+        "rank_min": 8,
+        "rank_max": 8,
+        "played": 19,
+        "goal_difference": -7,
+        "points": 21
+      },
+      {
+        "team_id": "t_1etTie",
+        "team_name": "Aberdeen",
+        "rank_min": 9,
+        "rank_max": 9,
+        "played": 20,
+        "goal_difference": -9,
+        "points": 21
+      },
+      {
+        "team_id": "t_0DQtXp",
+        "team_name": "St. Mirren",
+        "rank_min": 10,
+        "rank_max": 10,
+        "played": 20,
+        "goal_difference": -17,
+        "points": 21
+      },
+      {
+        "team_id": "t_2pkWY0",
+        "team_name": "Hibernian",
+        "rank_min": 11,
+        "rank_max": 11,
+        "played": 19,
+        "goal_difference": -8,
+        "points": 19
+      },
+      {
+        "team_id": "t_2lf4Qe",
+        "team_name": "Kilmarnock",
+        "rank_min": 12,
+        "rank_max": 12,
+        "played": 20,
+        "goal_difference": -17,
+        "points": 18
+      }
+    ]
+  },
   "context_coverage": {
     "disparity_verified": 0,
     "fixture_verified": 18,
@@ -45556,5 +45786,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "5384da3f8e477d633de90e62e7f3633829adabd2",
-  "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997"
+  "archive_commit": "b9cb6519fbd79395bf59a5111f889882057f8c79"
 }
