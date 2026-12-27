@@ -151,7 +151,20 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     if state["day"] != day:
         state.update(day=day, attempts=0, stop_reason=None)
     records = state["records"]
-    ids = list(dict.fromkeys(i for r in report["rows"] if r.get("structural_status") in ("structural_review_pending","structural_certified")
+    def priority(row):
+        context = row.get("automatic_context") or {}
+        official = context.get("official") or {}
+        return (
+            row.get("structural_status") != "structural_certified",
+            -sum(value is True for value in (context.get("fixture_check"),
+                 (context.get("disparity") or {}).get("decision"),
+                 official.get("fixture"), official.get("stake"))),
+            len(row.get("missing") or []),
+            row.get("kickoff_datetime_utc") or "",
+        )
+    candidates = sorted((r for r in report["rows"] if r.get("structural_status") in
+                         ("structural_review_pending", "structural_certified")), key=priority)
+    ids = list(dict.fromkeys(i for r in candidates
                             for side in ("home", "away") for i in r["recent_match_ids"][side]))
     attempted = 0
     stop = state.get("stop_reason")
