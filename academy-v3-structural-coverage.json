@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-27T05:12:07.527112+00:00",
+  "updated_at": "2026-12-27T05:19:45.380300+00:00",
   "cache_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -17223,9 +17223,9 @@
         {
           "team_id": "t_3o2Gex",
           "club": "Genk",
-          "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
           "rank_observation_years": [
             2021,
             2022,
@@ -17303,11 +17303,7 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "archived_market_count": 1,
           "context_observations": [
             {
@@ -17325,6 +17321,14 @@
               "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
               "review_date": "2026-12-22",
               "archive": "priority-uefa-verified-2026-12-22.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UEL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/61582--genk/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
             }
           ],
           "european_qualification_coverage": [
@@ -17381,8 +17385,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_3pK6v1",
@@ -17875,7 +17879,7 @@
         "final_rank_market_review_ready": 12,
         "ten_official_final_years": 0,
         "sporting_screen": 0,
-        "approved_decisions": 3,
+        "approved_decisions": 4,
         "market_evidence": 17,
         "five_comparable_market_years": 12,
         "market_requirement_documented": 12,
@@ -34374,7 +34378,7 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 10,
+  "certified_clubs": 11,
   "certified_leagues": 0,
   "production_activation": false,
   "summary": {
@@ -34391,7 +34395,7 @@
       "five_single_rank_years": 139,
       "five_consistent_stage_years": 96,
       "sporting_screen": 14,
-      "approved_decisions": 12,
+      "approved_decisions": 13,
       "market_evidence": 89,
       "five_official_final_years": 17,
       "final_rank_market_review_ready": 29,
@@ -34413,5 +34417,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "0333c5e62d262a9dd16ca46c921b2767aca12848"
+  "archive_commit": "3cc8c3664fe1b59e1d2f4bfe47018ea7c70e8eb1"
 }
