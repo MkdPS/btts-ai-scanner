@@ -65,6 +65,33 @@ class PriorityDossiersTests(unittest.TestCase):
         self.assertEqual(sum(r["market_clubs"] for r in new),265)
         self.assertTrue(all(r["historical_roster_matches_archive"] and r["effective_date"] is None for r in new))
 
+    def test_continental_campaigns_and_positive_d1_membership(self):
+        for c,n in (("DK","FC Midtjylland"),("GR","PAOK Thessaloniki"),
+            ("IL","Maccabi Haifa"),("RO","FCSB"),("TR","Fenerbahçe"),("TR","Galatasaray"),
+            ("ZA","Orlando Pirates")):
+            with self.subTest(club=n):
+                d=self.get(c,n)
+                obs=d["sporting_context_observations"]
+                participating={v["season_start"] for v in obs if v["competition"] in
+                    ("UCL","UEL","UECL","CAF_CL","CAF_CC")}
+                self.assertEqual(participating,set(range(2021,2026))-
+                    ({2022} if n in ("Galatasaray","Orlando Pirates") else set()))
+                self.assertTrue(d["continuous_d1_five_seasons"])
+                self.assertEqual(d["verified_d1_membership_years"],list(range(2021,2026)))
+                self.assertFalse(d["certified"])
+                self.assertFalse(self.get(c,n,division=2)["continuous_d1_five_seasons"])
+                self.assertFalse(self.get(c,n,"2026-12-26")["continuous_d1_five_seasons"])
+                if c in ("GR","IL","RO","ZA"):
+                    self.assertEqual(d["division_transition_coverage_years"],[])
+                if c=="ZA":
+                    self.assertEqual([v["season_start"] for v in obs if
+                        v["status"]=="documented_nonparticipation"],[2022])
+                    self.assertFalse(any(v["competition"] in ("UCL","UEL","UECL") for v in obs))
+        # Losing one independently matched seasonal roster removes continuity.
+        altered=copy.deepcopy(self.data)
+        next(r for r in altered[3] if r["country"]=="DK" and r["season_start"]==2022)["historical_roster_matches_archive"]=False
+        self.assertFalse(self.get("DK","FC Midtjylland",data=altered)["continuous_d1_five_seasons"])
+
     def test_split_final_scope_and_tamper(self):
         self.assertEqual(self.get("SC","Celtic","2026-12-26")["secondary_final_observations"],[])
         self.assertEqual(self.get("SC","Celtic",division=2)["secondary_final_observations"],[])
