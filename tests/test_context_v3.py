@@ -64,3 +64,24 @@ class ContextTests(unittest.TestCase):
         enrich(report,cache,{"snapshots":[self.s],"fixture_checks":[]},NOW)
         self.assertEqual(self.r["missing"],["appropriate_opponent"])
         self.assertEqual(report["context_coverage"],{"disparity_verified":1,"fixture_verified":1,"stake_verified":1})
+
+    def test_expired_positive_snapshot_does_not_block_current_evidence(self):
+        from experiments.academy.context_v3 import enrich,active_registry
+        stale=copy.deepcopy(self.s);stale["as_of"]="2026-12-25T05:30:00Z"
+        league=self.r["research_identity"]["league_id"]
+        cache={"leagues":{league:{"teams":dict.fromkeys("ABCDEF",{})}}}
+        report={"status":"fresh","rows":[self.r]}
+        registry={"snapshots":[stale,self.s],"fixture_checks":[]}
+        enrich(report,cache,registry,NOW)
+        self.assertTrue(self.r["automatic_context"]["official"]["stake"])
+        self.assertEqual(len(registry["snapshots"]),2)
+        # Unknown, negative or contradictory current proof remains blocking.
+        for conflicting in (dict(stale,verified=False),dict(stale,as_of=None),
+                            dict(self.s,verified=False),dict(self.s,as_of="2026-12-28T05:30:00Z"),self.s):
+            registry["snapshots"]=[conflicting,self.s]
+            enrich(report,cache,registry,NOW)
+            self.assertIsNone(self.r["automatic_context"]["official"]["stake"])
+        checks=[dict(confirmed=True,reviewed_at="2026-12-19T05:00:00Z"),
+                dict(confirmed=False,reviewed_at="2026-12-19T05:00:00Z"),
+                dict(confirmed=True,reviewed_at="2026-12-20T06:00:00Z")]
+        self.assertEqual(active_registry({"fixture_checks":checks},NOW)["fixture_checks"],checks)
