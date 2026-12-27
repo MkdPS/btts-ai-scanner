@@ -130,3 +130,16 @@ class IndividualCertificationTests(unittest.TestCase):
         r=next(r for r in self.data[6]["clubs"] if r["club"]=="Liverpool")
         r["ten_year_ranks"][0][1]=1
         self.assertFalse(get("Liverpool")["certified"])
+
+
+    def test_france_documented_ordinary_opponents(self):
+        from experiments.academy.opponent_profiles import bound
+        for name,tid,years in (("Brest","t_0EMLtg",[2024]),("Strasbourg","t_1p1AQf",[2025])):
+            d=dossier("FR",1,name,"2026/2027","2026-12-27",self.data)
+            self.assertFalse(d["certified"])
+            self.assertIsNone(d["user_approved_level"])
+            self.assertTrue(bound(d,"l_3FJFUl",tid,"2026/2027"))
+            self.assertEqual(d["ordinary_opponent_profile"]["listed_qualified_years"],years)
+            self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
+            self.assertIsNone(dossier("FR",1,name,"2026/2027","2026-12-26",self.data)["ordinary_opponent_profile"])
+        self.assertIsNone(dossier("FR",1,"Nice","2026/2027","2026-12-27",self.data)["ordinary_opponent_profile"])
