@@ -3,6 +3,7 @@ import json
 from datetime import date
 from urllib.parse import urlparse
 
+SCOTLAND_ARCHIVE = "docs/scotland-secondary-finals-2026-12-27.json"
 BELGIUM_ARCHIVE = "docs/belgium-secondary-finals-2026-12-27.json"
 PORTUGAL_ARCHIVE = "docs/portugal-official-finals-2026-12-27.json"
 PORTUGAL_SOURCES = {
@@ -26,6 +27,9 @@ def load(root):
     be = root / BELGIUM_ARCHIVE
     if be.exists():
         data["secondary_archives"] = {"BE": json.loads(be.read_text())}
+    sc = root / SCOTLAND_ARCHIVE
+    if sc.exists():
+        data["scotland_secondary_archive"] = json.loads(sc.read_text())
     from . import priority_final_evidence
     data["priority_final_archive"] = priority_final_evidence.load(root)
     return data
@@ -155,10 +159,52 @@ def recurrence(rows, years):
                 top_four=sum(r["rank"]<=4 for r in selected))
 
 
+def scotland_finals(archive, exact_names, first_year, cutoff, historical_tables):
+    if (archive.get("schema"),archive.get("country"),archive.get("division"),archive.get("review_date")) != (
+            "academy-scotland-secondary-finals-v1","SC",1,"2026-12-27") or cutoff<"2026-12-27":
+        return []
+    output=[]
+    tables=archive.get("seasons",[])
+    for y in range(first_year-5,first_year):
+        selected=[t for t in tables if t.get("season_start")==y]
+        base=[t for _,stamp,t in historical_tables if t.get("season_start")==y and t.get("division")==1
+              and t.get("stage")=="regular_stage" and isinstance(stamp,str) and stamp<=cutoff]
+        if len(selected)!=1 or len(base)!=1:continue
+        t=selected[0]; rows=t.get("rows",[]); regular=base[0].get("rows",[])
+        # Verify the full roster and the split groups independently of the final
+        # order. A club cannot cross the top/bottom six after the split.
+        def complete(rs):
+            return len(rs)==12 and all(isinstance(r,dict) and type(r.get("rank")) is int
+                and isinstance(r.get("club"),str) and r["club"] for r in rs) and len({r["club"] for r in rs})==12 and {r["rank"] for r in rs}==set(range(1,13))
+        if (t.get("stage")!="overall_final" or t.get("source_url")!=f"https://rsssf.org/tabless/scot{y+1}.html"
+            or not complete(rows) or not complete(regular) or any(r.get("played")!=38 for r in rows)
+            or {r["club"] for r in rows if r["rank"]<=6}!={r["club"] for r in regular if r["rank"]<=6}
+            or {r["club"] for r in rows if r["rank"]>6}!={r["club"] for r in regular if r["rank"]>6}):
+            continue
+        found=[r for r in rows if r["club"] in exact_names]
+        if len(found)==1:
+            output.append(dict(season=y,stage="overall_final",club=found[0]["club"],rank=found[0]["rank"],
+                source_url=t["source_url"],reviewed_date=archive["review_date"],archive=SCOTLAND_ARCHIVE,
+                source_access="secondary_full_post_split"))
+    return output
+
+
 def secondary_for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
     """Belgian final standings: independent documentary evidence, never official."""
     if (country,division)==("EN",1):
         return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table")
+    if (country,division)==("SC",1):
+        from . import priority_final_evidence
+        old=priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
+        reviewed=scotland_finals(archive.get("scotland_secondary_archive",{}),exact_names,first_year,cutoff,historical_tables)
+        registered=any(r.get("country")==country and r.get("division")==division and r.get("club") in exact_names
+                       for r in archive.get("priority_final_archive",{}).get("clubs",[]))
+        if registered and not old:return []
+        if old:
+            prior={r["season"]:r["rank"] for r in old}
+            if any(prior.get(r["season"])!=r["rank"] for r in reviewed):return []
+            return old
+        return reviewed
     if (country, division) != ("BE", 1):
         from . import priority_final_evidence
         return priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
