@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-27T16:43:20.295897+00:00",
+  "updated_at": "2026-12-27T16:47:46.260518+00:00",
   "cache_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -28143,22 +28143,33 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
-            2024,
+            2024
+          ],
+          "missing_rank_years": [
             2025
           ],
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -28168,22 +28179,19 @@
             2025
           ],
           "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
             2025
           ],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
             "status": "incomplete",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
-              2024,
+              2024
+            ],
+            "missing_seasons": [
               2025
             ],
             "source_independent_certification": false
@@ -28251,32 +28259,97 @@
             2024,
             2025
           ],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Saint Johnstone",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tabless/scot2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "to_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://clublogin.spfl.co.uk/league/championship/archive/392",
+                "source_type": "official_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 10
+              }
+            }
+          ],
           "certified_level": null,
           "certified": false
         },
         {
           "team_id": "t_0DQtXp",
           "club": "St. Mirren",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 0,
+              "top_three": 0,
+              "top_four": 0
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 0,
+            "top_four": 0
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -28285,35 +28358,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -28578,7 +28640,12 @@
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2024,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
@@ -28735,7 +28802,7 @@
         {
           "team_id": "t_1etTie",
           "club": "Aberdeen",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -28763,9 +28830,28 @@
           ],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 1,
+            "top_four": 1
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
           "comparable_market_years": [
             2021,
@@ -28797,13 +28883,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -29031,7 +29113,12 @@
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
+          "secondary_final_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
@@ -29163,7 +29250,7 @@
         {
           "team_id": "t_2pkWY0",
           "club": "Hibernian",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -29191,9 +29278,28 @@
           ],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 1,
+            "top_four": 1
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
           "comparable_market_years": [
             2021,
@@ -29225,13 +29331,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -29297,18 +29399,24 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
-            2022,
             2023,
             2024,
             2025
           ],
+          "missing_rank_years": [
+            2022
+          ],
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
+          "secondary_final_years": [
+            2021,
+            2023,
+            2024,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
@@ -29352,7 +29460,7 @@
           ],
           "documented_opponent": false,
           "profile_resolved": false,
-          "archived_market_count": 0,
+          "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
             {
@@ -29407,14 +29515,65 @@
             2024,
             2025
           ],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Dundee",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://rsssf.org/tabless/scot2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "to_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tabless/scot2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 10
+              }
+            },
+            {
+              "club": "Dundee",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tabless/scot2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 10
+              },
+              "to_evidence": {
+                "archive": "scotland_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://rsssf.org/tabless/scot2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              }
+            }
+          ],
           "certified_level": null,
           "certified": false
         },
         {
           "team_id": "t_2uXQev",
           "club": "Motherwell",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "rank_observation_years": [
@@ -29442,9 +29601,28 @@
           ],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 0,
+            "top_four": 1
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
           "comparable_market_years": [
             2021,
@@ -29476,13 +29654,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
           "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -29560,7 +29734,9 @@
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
+          "secondary_final_years": [
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
@@ -29882,22 +30058,22 @@
       "observed_teams": 12,
       "coverage": {
         "identities_resolved": 12,
-        "documented_opponents": 0,
-        "resolved_profiles": 2,
-        "five_single_rank_years": 6,
-        "five_consistent_stage_years": 6,
+        "documented_opponents": 4,
+        "resolved_profiles": 6,
+        "five_single_rank_years": 7,
+        "five_consistent_stage_years": 7,
         "five_official_final_years": 0,
-        "five_secondary_final_years": 3,
-        "final_rank_market_review_ready": 3,
+        "five_secondary_final_years": 7,
+        "final_rank_market_review_ready": 7,
         "ten_official_final_years": 0,
         "sporting_screen": 1,
         "approved_decisions": 2,
-        "market_evidence": 10,
-        "five_comparable_market_years": 6,
-        "market_requirement_documented": 6,
+        "market_evidence": 12,
+        "five_comparable_market_years": 7,
+        "market_requirement_documented": 7,
         "sporting_context": 2,
         "five_european_qualification_years": 12,
-        "division_transition_evidence": 3,
+        "division_transition_evidence": 5,
         "dated_comparable_market_evidence": 0
       }
     },
@@ -44746,8 +44922,8 @@
     }
   ],
   "certified_clubs": 26,
-  "documented_opponents": 22,
-  "resolved_profiles": 48,
+  "documented_opponents": 26,
+  "resolved_profiles": 52,
   "priority_review_queue": [
     {
       "country": "EN",
@@ -44895,19 +45071,19 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 22,
-      "resolved_profiles": 48,
-      "five_single_rank_years": 132,
-      "five_consistent_stage_years": 89,
-      "final_rank_market_review_ready": 54,
+      "documented_opponents": 26,
+      "resolved_profiles": 52,
+      "five_single_rank_years": 133,
+      "five_consistent_stage_years": 90,
+      "final_rank_market_review_ready": 58,
       "approved_decisions": 26,
-      "market_evidence": 177,
-      "five_comparable_market_years": 106,
-      "market_requirement_documented": 106,
+      "market_evidence": 179,
+      "five_comparable_market_years": 107,
+      "market_requirement_documented": 107,
       "sporting_context": 30,
       "five_european_qualification_years": 192,
-      "division_transition_evidence": 49,
-      "five_secondary_final_years": 25,
+      "division_transition_evidence": 51,
+      "five_secondary_final_years": 29,
       "five_official_final_years": 17,
       "ten_official_final_years": 5,
       "dated_comparable_market_evidence": 11,
@@ -44922,5 +45098,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "2b294fb0239cbee6903b8bbf1068dac5195c5fa8"
+  "archive_commit": "cb825553c266855e3db6f5da9d4594035526e1a7"
 }

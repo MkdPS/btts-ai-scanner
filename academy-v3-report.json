@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T16:43:20.126645+00:00",
+  "updated_at": "2026-12-27T16:47:46.111678+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T16:42:59.221944+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
@@ -22912,10 +22912,61 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 9,
+              "opponent_rank": 8,
+              "target_eur_m": 10.78,
+              "opponent_eur_m": 24.5,
+              "target_market_rank_max": 10,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2022,
+              "target_rank": 6,
+              "opponent_rank": 5,
+              "target_eur_m": 11.35,
+              "opponent_eur_m": 23.15,
+              "target_market_rank_max": 8,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2023,
+              "target_rank": 5,
+              "opponent_rank": 8,
+              "target_eur_m": 11.25,
+              "opponent_eur_m": 18.85,
+              "target_market_rank_max": 8,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": false
+            },
+            {
+              "season": 2024,
+              "target_rank": 6,
+              "opponent_rank": 3,
+              "target_eur_m": 10.03,
+              "opponent_eur_m": 20.38,
+              "target_market_rank_max": 10,
+              "opponent_market_rank_min": 5,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 11,
+              "opponent_rank": 5,
+              "target_eur_m": 8.88,
+              "opponent_eur_m": 32.13,
+              "target_market_rank_max": 10,
+              "opponent_market_rank_min": 4,
+              "joint_superiority": false
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
-          "ordinary_opponent": false
+          "ordinary_opponent": true
         },
         "official": {
           "fixture": null,
@@ -24590,11 +24641,11 @@
           "history_hold": 4
         },
         "missing_criteria": {
-          "stake": 25,
-          "approved_structural_levels": 25,
-          "relative_strength": 25,
           "appropriate_opponent": 25,
+          "stake": 25,
           "opponent_defensive_weakness": 25,
+          "relative_strength": 25,
+          "approved_structural_levels": 25,
           "league_fixture_verification": 10,
           "recent_history_refresh": 4
         }
@@ -24605,12 +24656,12 @@
           "unclassified_target": 21
         },
         "missing_criteria": {
-          "stake": 21,
-          "approved_structural_levels": 21,
-          "relative_strength": 21,
-          "league_fixture_verification": 21,
           "appropriate_opponent": 21,
-          "opponent_defensive_weakness": 21
+          "league_fixture_verification": 21,
+          "stake": 21,
+          "opponent_defensive_weakness": 21,
+          "relative_strength": 21,
+          "approved_structural_levels": 21
         }
       },
       "ldem_D1": {
@@ -24619,11 +24670,11 @@
           "unclassified_target": 4
         },
         "missing_criteria": {
+          "league_fixture_verification": 4,
           "stake": 4,
-          "approved_structural_levels": 4,
           "relative_strength": 4,
-          "outsider_offensive_behaviour": 4,
-          "league_fixture_verification": 4
+          "approved_structural_levels": 4,
+          "outsider_offensive_behaviour": 4
         }
       },
       "ldem_D2": {
@@ -24632,11 +24683,11 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
+          "league_fixture_verification": 2,
           "stake": 2,
-          "approved_structural_levels": 2,
           "relative_strength": 2,
-          "outsider_offensive_behaviour": 2,
-          "league_fixture_verification": 2
+          "approved_structural_levels": 2,
+          "outsider_offensive_behaviour": 2
         }
       }
     }
@@ -24822,7 +24873,7 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T16:43:19.271694+00:00"
+      "checked_at": "2026-12-27T16:47:45.292926+00:00"
     }
   },
   "context_coverage": {
@@ -24940,24 +24991,6 @@
         "ldem"
       ],
       "first_kickoff": "2026-12-30T12:55:00Z"
-    },
-    {
-      "club": "St. Mirren",
-      "league_id": "l_1LMdEO",
-      "team_id": "t_0DQtXp",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-30T19:45:00Z"
     },
     {
       "club": "Chelsea",
