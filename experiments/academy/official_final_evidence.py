@@ -26,6 +26,8 @@ def load(root):
     be = root / BELGIUM_ARCHIVE
     if be.exists():
         data["secondary_archives"] = {"BE": json.loads(be.read_text())}
+    from . import priority_final_evidence
+    data["priority_final_archive"] = priority_final_evidence.load(root)
     return data
 
 
@@ -158,7 +160,8 @@ def secondary_for_club(archive, country, division, exact_names, first_year, cuto
     if (country,division)==("EN",1):
         return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table")
     if (country, division) != ("BE", 1):
-        return []
+        from . import priority_final_evidence
+        return priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
     archive = archive.get("secondary_archives", {}).get("BE", {})
     reviewed = archive.get("review_date")
     try:

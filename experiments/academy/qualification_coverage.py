@@ -3,8 +3,10 @@ import json
 
 ARCHIVE = "docs/european-qualification-country-lists-2026-12-27.json"
 COUNTS = {"EN": [7,7,8,7,9], "CH": [4,4,5,5,5], "PT": [6,6,6,5,5], "BE": [5,5,5,5,5]}
+COUNTS.update({'IT': [7, 7, 7, 8, 7], 'NL': [5, 5, 5, 6, 6], 'TR': [5, 5, 4, 5, 5], 'DK': [5, 5, 4, 4, 4], 'SC': [5, 5, 5, 5, 5], 'GR': [4, 4, 5, 4, 5], 'IL': [4, 4, 4, 4, 4], 'RO': [4, 4, 4, 4, 4]})
 STAGES = {"CL-GS","CL-LS","CL-Q2","CL-Q2nc","CL-Q3nc","CL-PO",
           "EL-GS","EL-LS","EL-Q2","EL-Q3","EL-PO","ECL-Q2","ECL-Q3","CO-Q2","CO-PO","ECL-PO"}
+STAGES.update({'CL-Q1', 'EL-Q3', 'CL-Q2nc', 'EL-Q2', 'CL-Q2', 'ECL-Q3', 'CL-LS', 'CL-Q3nc', 'EL-Q1', 'CL-GS', 'EL-GS', 'EL-LS', 'CO-PO', 'CL-Q3', 'ECL-Q2', 'EL-PO', 'CL-PO', 'ECL-PO', 'CO-Q2'})
 
 
 def load(root):
