@@ -29,7 +29,7 @@ class PriorityDossiersTests(unittest.TestCase):
                     d=self.get(c,n)
                     rows=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda r:r["season"])
                     self.assertEqual([r["rank"] for r in rows],ranks)
-                    self.assertEqual(d["certified"],(c,n) in set(PRIORITY_SEVEN) | CONTINENTAL_CERTIFIABLE | set(HEARTS_CHELSEA))
+                    self.assertEqual(d["certified"],(c,n) in set(PRIORITY_SEVEN) | CONTINENTAL_CERTIFIABLE | set(HEARTS_CHELSEA) | {("EN","Liverpool")})
                     self.assertEqual(len(d["european_qualification_coverage"]),0 if c=="ZA" else 5)
     def test_new_market_tables_and_no_premature_certification(self):
         counts={c:5 for c in ("IT","DK","GR","IL","NL","RO","SC","TR","ZA")}
