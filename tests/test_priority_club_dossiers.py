@@ -1,8 +1,10 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from experiments.academy.structural_dossiers_v3 import dossier, load
 from experiments.academy.season_market_evidence import load as market_load
-from experiments.academy.individual_certification import PRIORITY_SEVEN, bound
+from experiments.academy.individual_certification import PRIORITY_SEVEN, CONTINENTAL_SEVEN, CONTINENTAL_CERTIFIABLE, bound
 
 class PriorityDossiersTests(unittest.TestCase):
     @classmethod
@@ -27,7 +29,7 @@ class PriorityDossiersTests(unittest.TestCase):
                     d=self.get(c,n)
                     rows=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda r:r["season"])
                     self.assertEqual([r["rank"] for r in rows],ranks)
-                    self.assertEqual(d["certified"],(c,n) in PRIORITY_SEVEN)
+                    self.assertEqual(d["certified"],(c,n) in set(PRIORITY_SEVEN) | CONTINENTAL_CERTIFIABLE)
                     self.assertEqual(len(d["european_qualification_coverage"]),0 if c=="ZA" else 5)
     def test_new_market_tables_and_no_premature_certification(self):
         counts={c:5 for c in ("IT","DK","GR","IL","NL","RO","SC","TR","ZA")}
@@ -56,7 +58,8 @@ class PriorityDossiersTests(unittest.TestCase):
                 self.assertEqual(d["comparable_season_market_years"], list(range(2021,2026)))
                 self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]], ranks)
                 self.assertTrue(all(r["rank_min"]==r["rank_max"] for r in d["season_market_comparisons"]))
-                self.assertFalse(d["certified"])
+                self.assertEqual(d["certified"],(c,n) in CONTINENTAL_CERTIFIABLE)
+                self.assertEqual(d["user_approved_level"],CONTINENTAL_SEVEN[c,n][0])
                 self.assertFalse(self.get(c,n,"2026-12-26")["certified"])
         tables=market_load()
         new=[r for r in tables if r["country"] in ("DK","GR","IL","RO","TR","ZA")
@@ -78,7 +81,7 @@ class PriorityDossiersTests(unittest.TestCase):
                     ({2022} if n in ("Galatasaray","Orlando Pirates") else set()))
                 self.assertTrue(d["continuous_d1_five_seasons"])
                 self.assertEqual(d["verified_d1_membership_years"],list(range(2021,2026)))
-                self.assertFalse(d["certified"])
+                self.assertEqual(d["certified"],(c,n) in CONTINENTAL_CERTIFIABLE)
                 self.assertFalse(self.get(c,n,division=2)["continuous_d1_five_seasons"])
                 self.assertFalse(self.get(c,n,"2026-12-26")["continuous_d1_five_seasons"])
                 if c in ("GR","IL","RO","ZA"):
@@ -91,6 +94,38 @@ class PriorityDossiersTests(unittest.TestCase):
         altered=copy.deepcopy(self.data)
         next(r for r in altered[3] if r["country"]=="DK" and r["season_start"]==2022)["historical_roster_matches_archive"]=False
         self.assertFalse(self.get("DK","FC Midtjylland",data=altered)["continuous_d1_five_seasons"])
+
+    def test_continental_user_approval_and_full_transition_gate(self):
+        for (c,n),(level,_) in CONTINENTAL_SEVEN.items():
+            with self.subTest(club=n):
+                d=self.get(c,n)
+                self.assertEqual(d["user_approved_level"],level)
+                self.assertIsNone(self.get(c,n,"2026-12-26")["user_approved_level"])
+                self.assertFalse(self.get(c,n,division=2)["certified"])
+                if (c,n) not in CONTINENTAL_CERTIFIABLE:
+                    self.assertFalse(d["certified"])
+                    self.assertEqual(d["division_transition_coverage_years"],[])
+                    continue
+                self.assertEqual(d["certified_level"],level)
+                cert=d["individual_certification"]
+                self.assertTrue(bound(d,cert["provider_league_id"],cert["provider_team_id"]))
+                self.assertFalse(bound(d,cert["provider_league_id"],"wrong"))
+                altered=copy.deepcopy(self.data)
+                row=next(r for r in altered[6]["clubs"] if r["club"]==n)
+                row["market_comparisons"][0][3]+=1
+                self.assertFalse(self.get(c,n,data=altered)["certified"])
+                altered=copy.deepcopy(self.data)
+                altered[0].pop((c,2))
+                self.assertFalse(self.get(c,n,data=altered)["certified"])
+
+    def test_priority_snapshot_matches_strict_dossiers(self):
+        path = Path(__file__).resolve().parents[1] / "docs/priority-20-club-review-2026-12-27.json"
+        rows = json.loads(path.read_text())["clubs"]
+        for row in rows:
+            with self.subTest(club=row["club"]):
+                d = self.get(row["country"], row["club"], division=row["division"])
+                self.assertEqual(row["approved_level"], d["user_approved_level"])
+                self.assertEqual(row["certified"], d["certified"])
 
     def test_split_final_scope_and_tamper(self):
         self.assertEqual(self.get("SC","Celtic","2026-12-26")["secondary_final_observations"],[])
