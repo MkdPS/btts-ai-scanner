@@ -85,11 +85,18 @@ def disparity(row):
         tl=levels.get(target.get("certified_level"));ol=levels.get(other.get("certified_level"))
         certified=(row.get("structural_admission") is True and target.get("certified") is True
                    and tl in (1,2,3) and ((other.get("certified") is True and ol and tl<ol) or other.get("ordinary_opponent_profile")))
+        expert=None
+        if row.get("structural_admission_basis")=="expert_with_five_season_evidence":
+            from .structural_dossiers_v3 import expert_match_levels
+            expert=expert_match_levels(row) if row.get("structural_admission") is True else None
+            certified=bool(expert)
         pass_=bool(certified and years==other.get("expected_seasons") and len(years)==len(comparisons)==5
                    and sum(x["joint_superiority"] for x in comparisons)>=4)
         return {"decision":True if pass_ else None,"comparison":comparisons,
-                "target_level":target.get("certified_level"),"opponent_level":other.get("certified_level"),
-                "ordinary_opponent":bool(other.get("ordinary_opponent_profile"))}
+                "target_level":expert["target_level"] if expert else target.get("certified_level"),
+                "opponent_level":(expert["opponent_level"] if expert["opponent_level"]!="HORS_TOP" else None) if expert else other.get("certified_level"),
+                "ordinary_opponent":expert["opponent_level"]=="HORS_TOP" if expert else bool(other.get("ordinary_opponent_profile")),
+                "classification_basis":expert}
     except (KeyError,TypeError,AttributeError,ValueError):
         return {"decision":None,"comparison":[]}
 
