@@ -13,7 +13,7 @@ from urllib.error import URLError
 from zoneinfo import ZoneInfo
 from .official_standings_v3 import LEAGUE, ALIASES, SOURCE as TABLE_SOURCE
 from .complementary_v3 import NoRedirect
-from .context_v3 import verified_fixture
+from .context_v3 import active_registry, verified_fixture
 from app.prospective_audit import timestamp
 
 SOURCE = "https://spfl.co.uk/league/premiership/fixtures"
@@ -196,6 +196,7 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
     playing once and no earlier or intervening fixture. Start within 24h;
     span at most 72h. A fresh same-day official table is always required.
     """
+    registry=active_registry(registry,now)
     diagnostic={"status":"not_verified","source":SOURCE,"rules_source":RULES_SOURCE}
     report["official_round_collection"]=diagnostic
     try:
