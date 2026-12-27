@@ -59,6 +59,16 @@ def decide(r,review,now):
         # a manual claim cannot substitute for it.
         if r.get("structural_admission_basis")=="expert_with_five_season_evidence" and strength is not True:return False
         qualitative=evaluate_qualitative(r,now,strength,official["fixture"])
+        if method=="team_goal":
+            from .qualitative_context_v3 import club_level
+            other="away" if side=="home" else "home"
+            opponent=(r.get("structural_dossiers") or {}).get(other) or {}
+            # The approved TOP4 exception is conditional, not a generic
+            # manual shortcut. Recalculate all three proofs at admission.
+            if club_level(opponent,ident,other)==4 and (
+                qualitative.get("appropriate_opponent",{}).get("profile_basis")
+                !="approved_top4_lower_half_defensive_weakness"):
+                return False
         for criterion in LDEM_CONTEXT if method=="ldem" else TOP_CONTEXT:
             v=(stake(claims,fixture,league,target,defend_only=method=="ldem") if criterion=="stake"
                else claim(claims,fixture,league,home if criterion.startswith("outsider_") else target,criterion))
