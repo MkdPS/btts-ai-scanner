@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T21:57:28.169864+00:00",
+  "updated_at": "2026-12-27T22:01:29.201790+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -50197,8 +50197,54 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "secondary_final_observations": [
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Toulouse",
+              "rank": 13,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Toulouse",
+              "rank": 11,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Toulouse",
+              "rank": 10,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Toulouse",
+              "rank": 9,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "official_final_years": [],
@@ -50212,48 +50258,140 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
+          "verified_d1_membership_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "continuous_d1_five_seasons": false,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [
-            2021,
+            2021
+          ],
+          "division_transition_coverage_years": [],
+          "division_transition_observations": [],
+          "season_market_comparisons": [
+            {
+              "club": "Toulouse",
+              "eur_m": 104.8,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 14,
+              "rank_max": 14,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Toulouse",
+              "eur_m": 145.2,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "rank_min": 11,
+              "rank_max": 11,
+              "season_start": 2023,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "direct_visible_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Toulouse",
+              "eur_m": 121.6,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 11,
+              "rank_max": 11,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Toulouse",
+              "eur_m": 198.6,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 10,
+              "rank_max": 10,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
           "comparable_dated_market_years": [],
           "missing_comparable_season_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
+            2021
           ],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
             "status": "incomplete",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
-              2021,
+            "documented_seasons": [
               2022,
               2023,
               2024,
               2025
+            ],
+            "missing_seasons": [
+              2021
             ],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 13,
               "club": "Toulouse",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -50263,7 +50401,7 @@
             },
             {
               "season": 2023,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 11,
               "club": "Toulouse",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
@@ -50273,7 +50411,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 10,
               "club": "Toulouse",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -50283,7 +50421,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 9,
               "club": "Toulouse",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -50362,8 +50500,54 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Angers",
+              "rank": 14,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Angers",
+              "rank": 20,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Angers",
+              "rank": 14,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Angers",
+              "rank": 13,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2024,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "official_final_years": [],
@@ -50377,48 +50561,140 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
+          "verified_d1_membership_years": [
+            2021,
+            2022,
+            2024,
+            2025
+          ],
           "continuous_d1_five_seasons": false,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
+            2023
           ],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
+          "season_market_comparisons": [
+            {
+              "club": "Angers",
+              "eur_m": 89.5,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "rank_min": 17,
+              "rank_max": 17,
+              "season_start": 2021,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Angers",
+              "eur_m": 71.8,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 17,
+              "rank_max": 17,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Angers",
+              "eur_m": 51.65,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 18,
+              "rank_max": 18,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Angers",
+              "eur_m": 137.6,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 12,
+              "rank_max": 12,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2021,
             2022,
-            2023,
             2024,
             2025
+          ],
+          "comparable_dated_market_years": [],
+          "missing_comparable_season_market_years": [
+            2023
           ],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
             "status": "incomplete",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
-              2023,
               2024,
               2025
+            ],
+            "missing_seasons": [
+              2023
             ],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2021,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 14,
               "club": "Angers",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
@@ -50428,7 +50704,7 @@
             },
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 20,
               "club": "Angers",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -50438,7 +50714,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 14,
               "club": "Angers",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -50448,7 +50724,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 13,
               "club": "Angers",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -51182,10 +51458,80 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 3,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 6,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 2,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 3,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 7,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 1,
+            "top_three": 3,
+            "top_four": 3
+          },
+          "final_rank_market_review_ready": true,
           "official_final_years": [],
           "missing_official_final_years": [
             2021,
@@ -51197,48 +51543,159 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
-          "continuous_d1_five_seasons": false,
+          "verified_d1_membership_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "continuous_d1_five_seasons": true,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
+          "season_market_comparisons": [
+            {
+              "club": "Monaco",
+              "eur_m": 396,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "rank_min": 3,
+              "rank_max": 3,
+              "season_start": 2021,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 368.3,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 3,
+              "rank_max": 3,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 398.55,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "rank_min": 2,
+              "rank_max": 2,
+              "season_start": 2023,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "direct_visible_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 411.15,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 2,
+              "rank_max": 2,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 454.68,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 4,
+              "rank_max": 4,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "comparable_dated_market_years": [],
+          "missing_comparable_season_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2021,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 3,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
@@ -51248,7 +51705,7 @@
             },
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 6,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -51258,7 +51715,7 @@
             },
             {
               "season": 2023,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 2,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
@@ -51268,7 +51725,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 3,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -51278,7 +51735,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 7,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -51334,7 +51791,6 @@
           "pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "european_qualification_coverage": [],
@@ -51356,10 +51812,80 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 5,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 9,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 5,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 4,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 16,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 0,
+            "top_four": 1
+          },
+          "final_rank_market_review_ready": true,
           "official_final_years": [],
           "missing_official_final_years": [
             2021,
@@ -51371,48 +51897,159 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
-          "continuous_d1_five_seasons": false,
+          "verified_d1_membership_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "continuous_d1_five_seasons": true,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
+          "season_market_comparisons": [
+            {
+              "club": "Nice",
+              "eur_m": 266.05,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "rank_min": 7,
+              "rank_max": 7,
+              "season_start": 2021,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 310.8,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 6,
+              "rank_max": 6,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 268.78,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "rank_min": 7,
+              "rank_max": 7,
+              "season_start": 2023,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "direct_visible_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 227.05,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 8,
+              "rank_max": 8,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 215.55,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 9,
+              "rank_max": 9,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "comparable_dated_market_years": [],
+          "missing_comparable_season_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2021,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 5,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
@@ -51422,7 +52059,7 @@
             },
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 9,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -51432,7 +52069,7 @@
             },
             {
               "season": 2023,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 5,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
@@ -51442,7 +52079,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 4,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -51452,7 +52089,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 16,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -51508,7 +52145,6 @@
           "pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "european_qualification_coverage": [],
@@ -51563,7 +52199,58 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 5,
+              "opponent_rank": 3,
+              "target_eur_m": 266.05,
+              "opponent_eur_m": 396,
+              "target_market_rank_max": 7,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2022,
+              "target_rank": 9,
+              "opponent_rank": 6,
+              "target_eur_m": 310.8,
+              "opponent_eur_m": 368.3,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2023,
+              "target_rank": 5,
+              "opponent_rank": 2,
+              "target_eur_m": 268.78,
+              "opponent_eur_m": 398.55,
+              "target_market_rank_max": 7,
+              "opponent_market_rank_min": 2,
+              "joint_superiority": false
+            },
+            {
+              "season": 2024,
+              "target_rank": 4,
+              "opponent_rank": 3,
+              "target_eur_m": 227.05,
+              "opponent_eur_m": 411.15,
+              "target_market_rank_max": 8,
+              "opponent_market_rank_min": 2,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 16,
+              "opponent_rank": 7,
+              "target_eur_m": 215.55,
+              "opponent_eur_m": 454.68,
+              "target_market_rank_max": 9,
+              "opponent_market_rank_min": 4,
+              "joint_superiority": false
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -52207,10 +52894,80 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 3,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 6,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 2,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 3,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Monaco",
+              "rank": 7,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 1,
+            "top_three": 3,
+            "top_four": 3
+          },
+          "final_rank_market_review_ready": true,
           "official_final_years": [],
           "missing_official_final_years": [
             2021,
@@ -52222,48 +52979,159 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
-          "continuous_d1_five_seasons": false,
+          "verified_d1_membership_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "continuous_d1_five_seasons": true,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
+          "season_market_comparisons": [
+            {
+              "club": "Monaco",
+              "eur_m": 396,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "rank_min": 3,
+              "rank_max": 3,
+              "season_start": 2021,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 368.3,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 3,
+              "rank_max": 3,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 398.55,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "rank_min": 2,
+              "rank_max": 2,
+              "season_start": 2023,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "direct_visible_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 411.15,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 2,
+              "rank_max": 2,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Monaco",
+              "eur_m": 454.68,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 4,
+              "rank_max": 4,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "comparable_dated_market_years": [],
+          "missing_comparable_season_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2021,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 3,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
@@ -52273,7 +53141,7 @@
             },
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 6,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -52283,7 +53151,7 @@
             },
             {
               "season": 2023,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 2,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
@@ -52293,7 +53161,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 3,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -52303,7 +53171,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 7,
               "club": "Monaco",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -52359,7 +53227,6 @@
           "pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "european_qualification_coverage": [],
@@ -52381,10 +53248,80 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 5,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 9,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 5,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 4,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Nice",
+              "rank": 16,
+              "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
+              "reviewed_date": "2026-12-21",
+              "archive": "france_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 0,
+            "top_four": 1
+          },
+          "final_rank_market_review_ready": true,
           "official_final_years": [],
           "missing_official_final_years": [
             2021,
@@ -52396,48 +53333,159 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
-          "continuous_d1_five_seasons": false,
+          "verified_d1_membership_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "continuous_d1_five_seasons": true,
           "historical_division_path": [],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "season_market_comparisons": [],
-          "comparable_season_market_years": [],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
+          "season_market_comparisons": [
+            {
+              "club": "Nice",
+              "eur_m": 266.05,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "rank_min": 7,
+              "rank_max": 7,
+              "season_start": 2021,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2021",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 310.8,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "rank_min": 6,
+              "rank_max": 6,
+              "season_start": 2022,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2022",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 20,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 268.78,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "rank_min": 7,
+              "rank_max": 7,
+              "season_start": 2023,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/plus/?saison_id=2023",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "direct_visible_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 227.05,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "rank_min": 8,
+              "rank_max": 8,
+              "season_start": 2024,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2024",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            },
+            {
+              "club": "Nice",
+              "eur_m": 215.55,
+              "row_source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "rank_min": 9,
+              "rank_max": 9,
+              "season_start": 2025,
+              "source_url": "https://www.transfermarkt.fr/ligue-1/startseite/wettbewerb/FR1/saison_id/2025",
+              "review_date": "2026-12-27",
+              "effective_date": null,
+              "source_kind": "season_page_total_market_value",
+              "source_access": "indexed_full_season_table",
+              "historical_roster_matches_archive": true,
+              "comparison_clubs": 18,
+              "missing_historical_clubs": [],
+              "extra_non_historical_clubs": [],
+              "prior_source_roster_conflict": false,
+              "raw_missing_clubs": [],
+              "raw_extra_clubs": [],
+              "reconstructed_from_supplements": false,
+              "dated_relative_certified": false
+            }
+          ],
+          "comparable_season_market_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "comparable_dated_market_years": [],
+          "missing_comparable_season_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "sporting_observations": [
             {
               "season": 2021,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 5,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2021-2022/page-classement-equipes/general",
@@ -52447,7 +53495,7 @@
             },
             {
               "season": 2022,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 9,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2022-2023/page-classement-equipes/general",
@@ -52457,7 +53505,7 @@
             },
             {
               "season": 2023,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 5,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2023-2024/page-classement-equipes/general",
@@ -52467,7 +53515,7 @@
             },
             {
               "season": 2024,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 4,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2024-2025/page-classement-equipes/general",
@@ -52477,7 +53525,7 @@
             },
             {
               "season": 2025,
-              "stage": "unspecified",
+              "stage": "regular_season",
               "rank": 16,
               "club": "Nice",
               "source_url": "https://www.lequipe.fr/Football/ligue-1/saison-2025-2026/page-classement-equipes/general",
@@ -52533,7 +53581,6 @@
           "pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "european_qualification_coverage": [],
@@ -52588,7 +53635,58 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 3,
+              "opponent_rank": 5,
+              "target_eur_m": 396,
+              "opponent_eur_m": 266.05,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2022,
+              "target_rank": 6,
+              "opponent_rank": 9,
+              "target_eur_m": 368.3,
+              "opponent_eur_m": 310.8,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 2,
+              "opponent_rank": 5,
+              "target_eur_m": 398.55,
+              "opponent_eur_m": 268.78,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 3,
+              "opponent_rank": 4,
+              "target_eur_m": 411.15,
+              "opponent_eur_m": 227.05,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 8,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 7,
+              "opponent_rank": 16,
+              "target_eur_m": 454.68,
+              "opponent_eur_m": 215.55,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 9,
+              "joint_superiority": true
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -61916,11 +63014,11 @@
     "clubs_with_five_single_rank_observations": 22,
     "clubs_with_five_official_final_years": 2,
     "clubs_with_market_observations": 8,
-    "clubs_with_season_market_comparisons": 19,
-    "clubs_with_five_comparable_season_market_years": 10,
+    "clubs_with_season_market_comparisons": 23,
+    "clubs_with_five_comparable_season_market_years": 12,
     "clubs_with_division_transition_observations": 8,
-    "clubs_with_documented_market_requirement": 10,
-    "clubs_with_final_rank_market_review_ready": 9,
+    "clubs_with_documented_market_requirement": 12,
+    "clubs_with_final_rank_market_review_ready": 11,
     "certified_clubs": 4
   },
   "official_table_crosscheck": {
@@ -62084,7 +63182,7 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T21:57:28.169864+00:00"
+      "checked_at": "2026-12-27T22:01:29.201790+00:00"
     }
   },
   "official_fixture_collection": {
@@ -62120,7 +63218,6 @@
       "pending": [
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
         "independent_structural_certification"
       ],
       "candidates": 1,
@@ -62580,5 +63677,5 @@
     }
   },
   "source_commit": "0df9b2175f3f3eb3afc05f973b2069b353a3356f",
-  "archive_commit": "4c53c9d3251f2dc637e837c56550085b39fb5951"
+  "archive_commit": "84bba5c6c6f5ad865697639d1828a7caa5f677d9"
 }

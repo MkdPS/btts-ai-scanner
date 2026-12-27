@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T21:57:29.615110+00:00",
+  "updated_at": "2026-12-27T22:01:30.592871+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T21:57:07.892738+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
@@ -741,7 +741,58 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 3,
+              "opponent_rank": 5,
+              "target_eur_m": 396,
+              "opponent_eur_m": 266.05,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2022,
+              "target_rank": 6,
+              "opponent_rank": 9,
+              "target_eur_m": 368.3,
+              "opponent_eur_m": 310.8,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 2,
+              "opponent_rank": 5,
+              "target_eur_m": 398.55,
+              "opponent_eur_m": 268.78,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 3,
+              "opponent_rank": 4,
+              "target_eur_m": 411.15,
+              "opponent_eur_m": 227.05,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 8,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 7,
+              "opponent_rank": 16,
+              "target_eur_m": 454.68,
+              "opponent_eur_m": 215.55,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 9,
+              "joint_superiority": true
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -26551,7 +26602,58 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 5,
+              "opponent_rank": 3,
+              "target_eur_m": 266.05,
+              "opponent_eur_m": 396,
+              "target_market_rank_max": 7,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2022,
+              "target_rank": 9,
+              "opponent_rank": 6,
+              "target_eur_m": 310.8,
+              "opponent_eur_m": 368.3,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 3,
+              "joint_superiority": false
+            },
+            {
+              "season": 2023,
+              "target_rank": 5,
+              "opponent_rank": 2,
+              "target_eur_m": 268.78,
+              "opponent_eur_m": 398.55,
+              "target_market_rank_max": 7,
+              "opponent_market_rank_min": 2,
+              "joint_superiority": false
+            },
+            {
+              "season": 2024,
+              "target_rank": 4,
+              "opponent_rank": 3,
+              "target_eur_m": 227.05,
+              "opponent_eur_m": 411.15,
+              "target_market_rank_max": 8,
+              "opponent_market_rank_min": 2,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 16,
+              "opponent_rank": 7,
+              "target_eur_m": 215.55,
+              "opponent_eur_m": 454.68,
+              "target_market_rank_max": 9,
+              "opponent_market_rank_min": 4,
+              "joint_superiority": false
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -30021,11 +30123,11 @@
           "history_hold": 4
         },
         "missing_criteria": {
-          "approved_structural_levels": 23,
-          "relative_strength": 23,
           "appropriate_opponent": 23,
           "stake": 23,
           "opponent_defensive_weakness": 21,
+          "relative_strength": 23,
+          "approved_structural_levels": 23,
           "league_fixture_verification": 8,
           "recent_history_refresh": 4
         }
@@ -30036,12 +30138,12 @@
           "unclassified_target": 21
         },
         "missing_criteria": {
-          "approved_structural_levels": 21,
-          "relative_strength": 21,
           "appropriate_opponent": 21,
           "stake": 21,
           "league_fixture_verification": 21,
-          "opponent_defensive_weakness": 21
+          "opponent_defensive_weakness": 21,
+          "relative_strength": 21,
+          "approved_structural_levels": 21
         }
       },
       "ldem_D1": {
@@ -30050,11 +30152,11 @@
           "unclassified_target": 4
         },
         "missing_criteria": {
-          "approved_structural_levels": 4,
-          "relative_strength": 4,
           "stake": 4,
           "league_fixture_verification": 4,
-          "outsider_offensive_behaviour": 4
+          "outsider_offensive_behaviour": 4,
+          "relative_strength": 4,
+          "approved_structural_levels": 4
         }
       },
       "ldem_D2": {
@@ -30063,11 +30165,11 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
-          "approved_structural_levels": 2,
-          "relative_strength": 2,
           "stake": 2,
           "league_fixture_verification": 2,
-          "outsider_offensive_behaviour": 2
+          "outsider_offensive_behaviour": 2,
+          "relative_strength": 2,
+          "approved_structural_levels": 2
         }
       }
     }
@@ -30253,7 +30355,7 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T21:57:28.169864+00:00"
+      "checked_at": "2026-12-27T22:01:29.201790+00:00"
     }
   },
   "context_coverage": {
@@ -30283,7 +30385,6 @@
       "pending": [
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
         "independent_structural_certification"
       ],
       "candidates": 1,
