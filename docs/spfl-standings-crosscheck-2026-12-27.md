@@ -30,3 +30,23 @@ table and expose the source discrepancy separately. The Celtic–Dundee 1–0
 result on 3 August 2026 was independently confirmed and added only to the
 standings repair (116 instead of 115 matches, all 12 clubs reconciled to the
 completed SPFL/Flashscore table observed earlier). No provider ID was invented.
+
+## Same-day result reconciliation (27 December, 16:25 UTC review)
+
+The 13:56 UTC official table shows Hearts 38 points from 19 matches and
+Hibernian 18 from 19, whereas the daily cache has 35/18 and 18/18. The final
+Hearts 1–0 Hibernian score was confirmed independently by the SPFL club results
+page and Sky Sports:
+- https://spfl.co.uk/clubs/heart-of-midlothian/results
+- https://www.skysports.com/football/hearts-vs-hibernian/report/5534482863300323232
+
+The standings-only reconciliation requires every changed club to have exactly
+one finished match and the result to reproduce played, points and goal
+difference for all 12 clubs. If no reviewed result suffices, one authenticated
+PitchAPI league/season played-results request is attempted during that run.
+Live, conflicting, duplicate or incomplete data cannot restore official status.
+The daily archive and recent-five samples are never modified. Candidates
+involving a club with a newer official played count remain blocked until the
+full historical cache catches up. No stake or production selection is enabled
+by a standings reconciliation alone. The local replay reproduced all 12 rows;
+actual future provider refresh remains subject to successful workflow runs.
