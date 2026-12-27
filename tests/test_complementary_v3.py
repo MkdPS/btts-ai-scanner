@@ -38,7 +38,7 @@ class ComplementaryTests(unittest.TestCase):
     def test_capped_and_dedup(self):
         ids = ["m_"+str(i) for i in range(10)]
         archive = {i:match(i) for i in ids}
-        row = dict(structural_status="structural_review_pending",recent_match_ids={"home":ids[:5],"away":ids[5:]},
+        row = dict(structural_status="structural_certified",structural_admission=True,recent_match_ids={"home":ids[:5],"away":ids[5:]},
                    research_identity={"home_team_id":"H","away_team_id":"A"})
         report = {"status":"fresh","rows":[row,row.copy()]}
         calls=[]
@@ -56,7 +56,7 @@ class ComplementaryTests(unittest.TestCase):
         self.assertFalse(row["complementary"]["home"]["metrics"]["corners"]["four_of_five"])
         self.assertIsNone(row["complementary"]["away"]["metrics"]["shots_on_target"]["four_of_five"])
     def test_daily_stop_on_limit(self):
-        row = dict(structural_status="structural_review_pending",recent_match_ids={"home":["m_1"],"away":["m_2"]})
+        row = dict(structural_status="structural_certified",structural_admission=True,recent_match_ids={"home":["m_1"],"away":["m_2"]})
         report = {"status":"fresh","rows":[row]}
         archive = {i:match(i) for i in ("m_1","m_2")}
         def limited(i,key):
@@ -76,7 +76,9 @@ class ComplementaryTests(unittest.TestCase):
         ids = ["m_"+str(i) for i in range(12)]
         archive = {i:match(i) for i in ids}
         def row(status, selected):
-            return dict(structural_status=status, recent_match_ids={"home":selected,"away":[]})
+            return dict(structural_status=status, structural_admission=status=="structural_certified", side="home",
+                        structural_dossiers={"home":{"user_approved_level":"TOP2"}} if status=="structural_review_pending" else {},
+                        recent_match_ids={"home":selected,"away":[]})
         report = {"status":"fresh","rows":[
             row("structural_review_pending",ids[:6]),
             row("structural_certified",ids[6:]), row("rejected",["m_forbidden"])]}
@@ -92,4 +94,13 @@ class ComplementaryTests(unittest.TestCase):
               dict(structural_status="structural_review_pending",recent_match_ids={"home":ids[6:],"away":[]},division=1,side="home",structural_dossiers={"home":{"certified":True}})]
         calls=[]
         collect({"status":"fresh","rows":rows},archive,None,NOW,"key",lambda i,key:(calls.append(i),payload())[1])
-        self.assertEqual(calls,ids[6:]+ids[:2])
+        self.assertEqual(calls,ids[6:])
+
+    def test_defers_unclassified_documented_and_history_holds(self):
+        rows=[dict(side="home",structural_status="structural_review_pending",recent_match_ids={"home":["not_requested"],"away":[]}),
+              dict(side="home",structural_admission=True,history_refresh_required=True, recent_match_ids={"home":["not_requested"],"away":[]}),
+              dict(side="home",structural_status="documented_non_top12",recent_match_ids={"home":["not_requested"],"away":[]})]
+        report={"status":"fresh","rows":rows}
+        state=collect(report,{},None,NOW,"key",lambda *a: self.fail("unnecessary request"))
+        self.assertEqual(state["attempts"],0)
+        self.assertEqual(report["stats_collector"]["deferred_by_stage"],{"unclassified_target":1,"history_hold":1,"documented_block":1})
