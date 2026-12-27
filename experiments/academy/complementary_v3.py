@@ -13,6 +13,9 @@ from .protocol_v3 import METRICS, complementary
 from app.prospective_audit import timestamp
 
 DAILY_LIMIT, RUN_LIMIT = 48, 8
+# Only optional metrics are deferred. Mandatory history and calendar checks
+# keep their full horizon; cached optional evidence remains visible.
+OPTIONAL_LOOKAHEAD_HOURS = 48
 SCHEMA = "academy-v3-stats-cache-v1"
 EVENT_FIELDS = ("first_half", "second_half", "both_halves", "trailed", "came_back")
 IDENTITY = ("id", "date", "league_id", "season", "home_team_id", "away_team_id", "score_home", "score_away")
@@ -172,7 +175,21 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     eligible_stages = {"certified_context_pending", "certified_opponent_pending", "approved_target_pending"}
     from collections import Counter
     skipped = Counter(review_stage(r) for r in report["rows"] if review_stage(r) not in eligible_stages)
-    candidates = sorted((r for r in report["rows"] if review_stage(r) in eligible_stages), key=priority)
+    candidates = []
+    deferred_time = Counter()
+    for r in report["rows"]:
+        if review_stage(r) not in eligible_stages:
+            continue
+        kick = timestamp(r.get("kickoff_datetime_utc"))
+        if not kick:
+            deferred_time["missing_kickoff"] += 1
+        elif kick <= now:
+            deferred_time["already_started"] += 1
+        elif kick > now + timedelta(hours=OPTIONAL_LOOKAHEAD_HOURS):
+            deferred_time["outside_optional_window"] += 1
+        else:
+            candidates.append(r)
+    candidates.sort(key=priority)
     ids = list(dict.fromkeys(i for r in candidates
                             for side in ("home", "away") for i in r["recent_match_ids"][side]))
     attempted = 0
@@ -207,7 +224,9 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     report["stats_collector"] = {"status": status, "attempted_this_run": attempted,
                                  "attempts_today_utc": state["attempts"], "daily_limit": DAILY_LIMIT,
                                  "per_run_limit": RUN_LIMIT, "source": "PitchAPI /matches/{id}/stats",
-                                 "eligible_candidates": len(candidates), "deferred_by_stage": dict(skipped)}
+                                 "eligible_candidates": len(candidates), "deferred_by_stage": dict(skipped),
+                                 "optional_lookahead_hours": OPTIONAL_LOOKAHEAD_HOURS,
+                                 "deferred_by_time": dict(deferred_time)}
     return state
 
 
