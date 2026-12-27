@@ -183,6 +183,8 @@ def main():
     enrich(result, cache, scope, now)
     from . import official_standings_v3
     official_standings_v3.enrich(result,cache,now,api_key=os.environ.get("PITCHAPI_API_KEY"))
+    from . import france_standings_crosscheck
+    france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"))
     from . import context_v3, official_fixtures_v3
     registry=context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh))
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"))
