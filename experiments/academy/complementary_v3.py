@@ -154,8 +154,12 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     def priority(row):
         context = row.get("automatic_context") or {}
         official = context.get("official") or {}
+        target = (row.get("structural_dossiers") or {}).get(row.get("side"), {})
         return (
             row.get("structural_status") != "structural_certified",
+            not (target.get("certified") is True),
+            not bool(target.get("user_approved_level")),
+            row.get("division") != 1,
             -sum(value is True for value in (context.get("fixture_check"),
                  (context.get("disparity") or {}).get("decision"),
                  official.get("fixture"), official.get("stake"))),
