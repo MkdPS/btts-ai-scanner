@@ -8,6 +8,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 EXPECTED = {
+    "EN": {y: (20, 24) for y in range(2021, 2026)},
     "CH": {2021: (10, 10), 2022: (10, 10), 2023: (12, 10), 2024: (12, 10), 2025: (12, 10)},
     "PT": {y: (18, 18) for y in range(2021, 2026)},
     "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
