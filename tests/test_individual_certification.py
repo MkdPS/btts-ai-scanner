@@ -108,3 +108,25 @@ class IndividualCertificationTests(unittest.TestCase):
         c=next(r for r in self.data[6]["clubs"] if r["club"]=="Chelsea")
         c["ten_year_ranks"][0][1]=2
         self.assertFalse(dossier("EN",1,"Chelsea","2026/2027","2026-12-27",self.data)["certified"])
+
+
+    def test_user_approved_english_four(self):
+        from experiments.academy.individual_certification import bound
+        from experiments.academy.opponent_profiles import bound as opponent_bound
+        def get(name, cutoff="2026-12-27"):
+            return dossier("EN",1,name,"2026/2027",cutoff,self.data)
+        liverpool=get("Liverpool")
+        self.assertEqual(liverpool["certified_level"],"TOP2")
+        self.assertTrue(bound(liverpool,"l_4WFCIZ","t_0BrMnM"))
+        self.assertFalse(bound(liverpool,"l_4WFCIZ","wrong"))
+        self.assertIsNone(liverpool["ordinary_opponent_profile"])
+        self.assertFalse(get("Liverpool","2026-12-26")["certified"])
+        for name,tid in (("Aston Villa","t_4RqKpo"),("Newcastle United","t_2eQl9k"),("Tottenham Hotspur","t_4A7FfD")):
+            d=get(name)
+            self.assertFalse(d["certified"])
+            self.assertIsNone(d["user_approved_level"])
+            self.assertTrue(opponent_bound(d,"l_4WFCIZ",tid,"2026/2027"))
+            self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
+        r=next(r for r in self.data[6]["clubs"] if r["club"]=="Liverpool")
+        r["ten_year_ranks"][0][1]=1
+        self.assertFalse(get("Liverpool")["certified"])
