@@ -187,6 +187,11 @@ def dossier(country, division, name, season, cutoff, datasets):
             "official_final_recurrence": official_final_evidence.recurrence(official,years),
             "ten_year_official_final_recurrence": official_final_evidence.recurrence(official,range(year-10,year)),
             "sporting_context_observations": context,
+            # Positive D1 membership from both the final-rank archive and the
+            # independently reconciled full seasonal market roster. This is
+            # NOT D2 coverage or an administrative promotion/relégation audit.
+            "verified_d1_membership_years": sorted(comparable & (official_years | secondary_years) & years) if division == 1 else [],
+            "continuous_d1_five_seasons": division == 1 and years <= comparable & (official_years | secondary_years),
             "division_transition_coverage_years": transition_years,
             "division_transition_observations": transitions,
             "season_market_comparisons": seasonal,
