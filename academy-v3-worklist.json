@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T05:05:04.210126+00:00",
+  "updated_at": "2026-12-27T05:11:29.903544+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -27805,6 +27805,14 @@
               "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50149/",
               "review_date": "2026-12-22",
               "archive": "priority-uefa-verified-2026-12-22.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UEL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50149--sporting-cp/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
             }
           ],
           "division_transition_coverage_years": [
@@ -28117,18 +28125,16 @@
             "club": "Sporting CP",
             "division": 1,
             "top": 1,
-            "status": "candidate",
+            "status": "user_approved",
             "certified": false,
-            "eligible_for_activation": false
+            "eligible_for_activation": false,
+            "decision_date": "2026-12-27",
+            "decision_reference": "user_approved_batch_2026-12-27"
           },
-          "user_approved_level": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "user_approved_level": "TOP1",
+          "certified_level": "TOP1",
+          "certified": true,
+          "pending": [],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -28176,7 +28182,88 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "individual_certification": null,
+          "individual_certification": {
+            "country": "PT",
+            "division": 1,
+            "club": "Sporting CP",
+            "level": "TOP1",
+            "review_date": "2026-12-27",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "provider_league_id": "l_4QexZg",
+            "provider_team_id": "t_1TAfIz",
+            "review_basis": "user_approved_batch_2026_12_27",
+            "five_year_ranks": [
+              [
+                2021,
+                2
+              ],
+              [
+                2022,
+                4
+              ],
+              [
+                2023,
+                1
+              ],
+              [
+                2024,
+                1
+              ],
+              [
+                2025,
+                2
+              ]
+            ],
+            "market_comparisons": [
+              [
+                2021,
+                2,
+                2,
+                337.73
+              ],
+              [
+                2022,
+                2,
+                2,
+                366.6
+              ],
+              [
+                2023,
+                2,
+                2,
+                384.2
+              ],
+              [
+                2024,
+                1,
+                1,
+                567.1
+              ],
+              [
+                2025,
+                1,
+                1,
+                495.68
+              ]
+            ],
+            "europe_participation_years": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "documented_nonparticipation": [],
+            "rationale": "Explicit user-approved structural category on 2026-12-27; five seasons of final ranks, comparative squad valuations and corroborated European participation; no match or production activation.",
+            "archive": "docs/individual-club-certifications-2026-12-27.json",
+            "scope": "club_structural_only"
+          },
           "team_id": "t_1TAfIz",
           "league_id": "l_4QexZg",
           "season": "2026/2027"
@@ -28790,7 +28877,7 @@
       "structural_review_pending": 58
     },
     "unique_clubs": 75,
-    "clubs_with_approved_level": 1,
+    "clubs_with_approved_level": 2,
     "clubs_with_five_single_rank_observations": 25,
     "clubs_with_five_official_final_years": 2,
     "clubs_with_market_observations": 11,
@@ -28799,7 +28886,7 @@
     "clubs_with_division_transition_observations": 4,
     "clubs_with_documented_market_requirement": 5,
     "clubs_with_final_rank_market_review_ready": 5,
-    "certified_clubs": 0
+    "certified_clubs": 1
   },
   "stats_collector": {
     "status": "daily_cap",
@@ -28810,5 +28897,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "ea54d720e71c6a97ac98443fb8f76df7dc1b90bf",
-  "archive_commit": "7c940594b289f0b911960be2b4c509e9a6fb1739"
+  "archive_commit": "0333c5e62d262a9dd16ca46c921b2767aca12848"
 }
