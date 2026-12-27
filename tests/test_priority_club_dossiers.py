@@ -161,3 +161,25 @@ class PriorityDossiersTests(unittest.TestCase):
         row=next(r for r in changed[6]["clubs"] if r["club"]=="Juventus")
         row["ten_year_ranks"][0][1]=2
         self.assertFalse(self.get("IT","Juventus",data=changed)["certified"])
+
+    def test_scotland_full_post_split_and_documented_opponents(self):
+        for club,ranks in {"Aberdeen":[10,3,7,5,9],"Hibernian":[8,5,8,3,5],
+                           "Motherwell":[5,7,9,8,4],"St. Mirren":[9,6,5,6,11]}.items():
+            d=self.get("SC",club)
+            self.assertEqual([r["rank"] for r in d["secondary_final_observations"]],ranks)
+            self.assertTrue(d["ordinary_opponent_profile"])
+            self.assertFalse(d["certified"])
+        d=self.get("SC","Dundee United")
+        self.assertEqual([(r["season"],r["rank"]) for r in d["secondary_final_observations"]],[(2021,4),(2022,12),(2024,4),(2025,7)])
+        self.assertFalse(d["final_rank_market_review_ready"])
+        self.assertIsNone(d["ordinary_opponent_profile"])
+        self.assertEqual(len(d["division_transition_observations"]),2)
+        self.assertIsNone(self.get("SC","Heart of Midlothian")["ordinary_opponent_profile"])
+
+    def test_scotland_corrupt_roster_no_certification_or_ordinary_profile(self):
+        data=copy.deepcopy(self.data)
+        t=data[5]["scotland_secondary_archive"]["seasons"][0]
+        t["rows"][3]["club"]="Unknown"
+        d=self.get("SC","Aberdeen",data=data)
+        self.assertFalse(d["final_rank_market_review_ready"])
+        self.assertIsNone(d["ordinary_opponent_profile"])
