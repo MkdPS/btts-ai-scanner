@@ -229,6 +229,32 @@ def verify(d, registry, cutoff):
                 or r.get("europe_participation_years") != participation
                 or r.get("documented_nonparticipation",[]) != absences):
             return None
+    elif r.get("review_basis") == "user_approved_liverpool_2026_12_27":
+        # Explicit historical exception; no general weakening of 4/5.
+        history = [[y, v] for y, v in zip(range(2016, 2026), [4,4,2,1,3,2,5,3,1,5])]
+        actual = sorted([v["season"], v["rank"]] for v in
+            d["official_final_observations"] + d["secondary_final_observations"] if v["season"] in years)
+        q = d["european_qualification_coverage"]
+        if ((d["country"], decision["club"], r["level"]) != ("EN", "Liverpool", "TOP2")
+                or reviewed != BATCH_DATE or decision.get("decision_date") != BATCH_DATE
+                or decision.get("decision_reference") != "user_approved_english_four_2026-12-27"
+                or decision.get("historical_exception") is not True or r.get("historical_exception") is not True
+                or years != list(range(2021, 2026)) or not d.get("continuous_d1_five_seasons")
+                or actual != history[-5:] or r.get("five_year_ranks") != history[-5:]
+                or r.get("ten_year_ranks") != history
+                or r.get("ten_year_rank_source") != "https://www.footballhistory.org/club/liverpool-statistics.html"
+                or r.get("historical_title_evidence") != {"title_seasons":[2019,2024],"source_url":"https://www.premierleague.com/en/premier-league-explained"}
+                or [(v["season_start"],v["entry_stage"]) for v in q] != list(zip(years,["CL-GS","CL-GS","EL-GS","CL-LS","CL-LS"]))
+                or [v["season_start"] for v in q if v["listed_qualified"]] != years
+                or r.get("europe_participation_years") != years or r.get("documented_nonparticipation") != []):
+            return None
+        campaigns = sorted((v["season_start"], v["competition"], v["status"], v["source_url"])
+            for v in d["sporting_context_observations"] if v["competition"] in ("UCL","UEL","UECL"))
+        ucl = "https://www.uefa.com/uefachampionsleague/history/clubs/7889--liverpool/"
+        uel = "https://www.uefa.com/uefaeuropaleague/history/clubs/7889--liverpool/"
+        if campaigns != [(2021,"UCL","final",ucl),(2022,"UCL","round_of_16",ucl),(2023,"UEL","quarter_finals",uel),
+                        (2024,"UCL","round_of_16",ucl),(2025,"UCL","quarter_finals",ucl)]:
+            return None
     elif r.get("review_basis") == "user_approved_hearts_chelsea_2026_12_27":
         key=(d["country"],decision["club"])
         approved=HEARTS_CHELSEA.get(key)
