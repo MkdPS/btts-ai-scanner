@@ -70,3 +70,12 @@ class AdmissionV3Tests(unittest.TestCase):
         report=build(empty(),self.work,self.reviews,[],NOW)
         self.assertIn("relative_strength",report["queue"][0]["missing"])
         self.assertEqual(report["rows"],[])
+
+    def test_recent_history_hold_blocks_even_complete_review(self):
+        self.row["history_refresh_required"]=True
+        self.row["missing"]=["recent_history_refresh"]
+        self.assertFalse(decide(self.row,self.review,NOW))
+        report=build(empty(),self.work,self.reviews,[],NOW)
+        self.assertEqual(report["rows"],[])
+        self.assertTrue(report["queue"][0]["history_refresh_required"])
+        self.assertIn("recent_history_refresh",report["queue"][0]["missing"])
