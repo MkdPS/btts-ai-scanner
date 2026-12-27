@@ -151,7 +151,7 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     if state["day"] != day:
         state.update(day=day, attempts=0, stop_reason=None)
     records = state["records"]
-    ids = list(dict.fromkeys(i for r in report["rows"] if r.get("structural_status") == "structural_review_pending"
+    ids = list(dict.fromkeys(i for r in report["rows"] if r.get("structural_status") in ("structural_review_pending","structural_certified")
                             for side in ("home", "away") for i in r["recent_match_ids"][side]))
     attempted = 0
     stop = state.get("stop_reason")

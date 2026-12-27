@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from app.prospective_audit import timestamp
 from .structural_dossiers_v3 import dossier, load, names, ROOT
+from .individual_certification import bound
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -82,6 +83,7 @@ def build(scope, cache, now, datasets=None):
                 league["clubs"].append(dict(team_id=tid,club=name,status="identity_unresolved",certified=False))
                 continue
             d=dossier(country,division,name,season,now.date().isoformat(),datasets)
+            certified=bound(d,provider,tid)
             rec=recurrence(d)
             official=d["official_final_recurrence"]
             secondary=d["secondary_final_recurrence"]
@@ -90,7 +92,7 @@ def build(scope, cache, now, datasets=None):
                 observed_decisions.add((country,division,decision["club"]))
             priority="approved_decision" if d["user_approved_level"] else (
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
-            league["clubs"].append(dict(team_id=tid,club=name,status="review_pending",priority=priority,
+            league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "review_pending",priority=priority,
                 approved_level=d["user_approved_level"],rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
                 official_final_years=d["official_final_years"],
@@ -104,13 +106,14 @@ def build(scope, cache, now, datasets=None):
                 # Optional date coverage, not an admission blocker.
                 missing_dated_market_years=sorted(set(d["expected_seasons"])-set(d["comparable_dated_market_years"])),
                 structural_market_requirement=d["structural_market_requirement"],
-                structural_pending=d["pending"],
+                structural_pending=d["pending"] if not d["certified"] or certified else ["provider_identity_binding"],
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
                 division_transition_coverage_years=d["division_transition_coverage_years"],
-                division_transition_observations=d["division_transition_observations"],certified=False))
+                division_transition_observations=d["division_transition_observations"],
+                certified_level=d["certified_level"] if certified else None,certified=certified))
         clubs=league["clubs"]
-        league["coverage"]=dict(identities_resolved=sum(c["status"]=="review_pending" for c in clubs),
+        league["coverage"]=dict(identities_resolved=sum(c["status"] in ("review_pending","certified") for c in clubs),
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
             five_consistent_stage_years=sum(bool(c.get("consistent_stage_recurrence")) for c in clubs),
             five_official_final_years=sum(len(c.get("official_final_years",[]))==5 for c in clubs),
@@ -126,6 +129,7 @@ def build(scope, cache, now, datasets=None):
             division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
+    report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
         observed_leagues=sum(l["status"]=="observed_cache_roster" for l in report["leagues"]),
         observed_clubs=len(all_clubs),league_statuses=dict(Counter(l["status"] for l in report["leagues"])),
