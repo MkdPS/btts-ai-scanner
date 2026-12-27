@@ -156,7 +156,7 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
         official = context.get("official") or {}
         target = (row.get("structural_dossiers") or {}).get(row.get("side"), {})
         return (
-            row.get("structural_status") != "structural_certified",
+            row.get("structural_admission") is not True,
             not (target.get("certified") is True),
             not bool(target.get("user_approved_level")),
             row.get("division") != 1,
