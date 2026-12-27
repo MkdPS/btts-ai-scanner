@@ -1,0 +1,105 @@
+import copy
+import json
+import unittest
+from datetime import datetime, timezone
+from experiments.academy import france_standings_crosscheck as mod
+
+NOW=datetime(2026,12,27,22,tzinfo=timezone.utc)
+
+class FranceStandingsCrosscheckTests(unittest.TestCase):
+    def setUp(self):
+        self.ref=json.loads(mod.REFERENCE.read_text())
+        rows=copy.deepcopy(self.ref["rows"])
+        for r in rows:
+            r["team_name"]="Paris Saint-Germain" if r["source_name"]=="PSG" else r["source_name"]
+            r["rank_min"]=1+sum(o["points"]>r["points"] for o in rows)
+            r["rank_max"]=sum(o["points"]>=r["points"] for o in rows)
+            r.pop("rank")
+        self.local={"season":"2026/2027","standings":rows}
+        self.row={"research_identity":{"league_id":mod.LEAGUE,"season":"2026/2027",
+            "home_team_id":rows[0]["team_id"],"away_team_id":rows[-1]["team_id"]},"missing":["stake"]}
+        self.report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{mod.LEAGUE:self.local}},"rows":[self.row],"production_selections":0}
+        self.payload={"competition":{"code":"FL1","type":"LEAGUE"},
+            "season":{"startDate":"2026-08-21","endDate":"2027-06-06"},
+            "standings":[{"type":"TOTAL","group":None,"table":[
+                {"position":i+1,"team":{"id":i+1,"name":mod.ALIASES[r["team_name"]][0]},
+                 **{field:r[k] for k,field in zip(mod.FIELDS[:-1],mod.API_FIELDS)}}
+                for i,r in enumerate(rows)]}]}
+
+    def enrich(self,token=None):
+        def fetch(t):
+            self.assertEqual(t,"secret")
+            return self.payload
+        return mod.enrich(self.report,NOW,token,fetch,self.ref)["france_table_crosscheck"]
+
+    def test_archive_matches_all_18_without_new_api_calls(self):
+        result=self.enrich()
+        self.assertEqual(result["archive_status"],"reconciled_internal_totals")
+        self.assertEqual(result["flashscore_reference"]["matching_clubs"],18)
+        self.assertEqual(result["independent_api"]["status"],"not_configured")
+        self.assertFalse(result["flashscore_reference"]["automatic_refresh"])
+        self.assertFalse(result["admission_use"])
+        self.assertEqual(self.row["missing"],["stake"])
+
+    def test_api_exact_table_and_penalty(self):
+        result=self.enrich("secret")
+        self.assertEqual(result["independent_api"]["status"],"agrees")
+        self.assertEqual(result["independent_api"]["matching_clubs"],18)
+        self.assertIsNone(result["independent_api"]["source_updated_at"])
+        self.assertFalse(result["independent_api"]["official"])
+        self.assertNotIn("secret",json.dumps(result))
+        self.assertEqual(self.report["production_selections"],0)
+
+    def test_api_future_or_wrong_season(self):
+        self.payload["season"]["startDate"]="2027-08-21"
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"unavailable")
+
+    def test_duplicate_or_unknown_team_rejected(self):
+        table=self.payload["standings"][0]["table"]
+        table[1]["team"]=copy.deepcopy(table[0]["team"])
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"unavailable")
+        table[1]["team"]={"id":2,"name":"Unknown FC"}
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"unavailable")
+
+    def test_incomplete_table_rejected(self):
+        self.payload["standings"][0]["table"].pop()
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"unavailable")
+
+    def test_penalty_conflict_detected_without_overwrite(self):
+        self.payload["standings"][0]["table"][1]["points"]=27
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual(result["status"],"disagrees")
+        self.assertEqual(result["matching_clubs"],17)
+        self.assertEqual(self.local["standings"][1]["points"],26)
+
+    def test_new_result_requires_history_refresh(self):
+        table=self.payload["standings"][0]["table"]
+        h,a=table[0],table[-1]
+        h.update(playedGames=h["playedGames"]+1,won=h["won"]+1,points=h["points"]+3,
+                 goalsFor=h["goalsFor"]+1,goalDifference=h["goalDifference"]+1)
+        a.update(playedGames=a["playedGames"]+1,lost=a["lost"]+1,
+                 goalsAgainst=a["goalsAgainst"]+1,goalDifference=a["goalDifference"]-1)
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"disagrees")
+        self.assertTrue(self.row["history_refresh_required"])
+        self.assertIn("recent_history_refresh",self.row["missing"])
+
+    def test_stale_archive_no_api(self):
+        self.report["current_standings"]["as_of"]="2026-12-25T22:00:00Z"
+        self.assertEqual(self.enrich("secret")["independent_api"]["status"],"not_configured")
+        self.assertEqual(self.report["france_table_crosscheck"]["archive_status"],"unavailable")
+
+    def test_source_error_does_not_expose_secret(self):
+        def fetch(token):
+            raise OSError(token)
+        result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]
+        self.assertEqual(result["independent_api"]["status"],"unavailable")
+        self.assertNotIn("secret",json.dumps(result))
+
+    def test_old_reference_never_becomes_official(self):
+        later=datetime(2027,1,1,22,tzinfo=timezone.utc)
+        self.report["current_standings"]["as_of"]=later.isoformat()
+        result=mod.enrich(self.report,later,reference=self.ref)["france_table_crosscheck"]
+        self.assertEqual(result["flashscore_reference"]["observed_date"],"2026-12-27")
+        self.assertFalse(result["official"])
+        self.assertFalse(result["flashscore_reference"]["admission_use"])
