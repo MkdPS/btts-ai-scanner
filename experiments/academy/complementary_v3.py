@@ -166,8 +166,13 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
             len(row.get("missing") or []),
             row.get("kickoff_datetime_utc") or "",
         )
-    candidates = sorted((r for r in report["rows"] if r.get("structural_status") in
-                         ("structural_review_pending", "structural_certified")), key=priority)
+    # Optional metrics must not consume requests on unclassified targets or
+    # documented/data holds. Their cached evidence is still rendered by enrich.
+    from .admission_v3 import review_stage
+    eligible_stages = {"certified_context_pending", "certified_opponent_pending", "approved_target_pending"}
+    from collections import Counter
+    skipped = Counter(review_stage(r) for r in report["rows"] if review_stage(r) not in eligible_stages)
+    candidates = sorted((r for r in report["rows"] if review_stage(r) in eligible_stages), key=priority)
     ids = list(dict.fromkeys(i for r in candidates
                             for side in ("home", "away") for i in r["recent_match_ids"][side]))
     attempted = 0
@@ -201,7 +206,8 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
                 break
     report["stats_collector"] = {"status": status, "attempted_this_run": attempted,
                                  "attempts_today_utc": state["attempts"], "daily_limit": DAILY_LIMIT,
-                                 "per_run_limit": RUN_LIMIT, "source": "PitchAPI /matches/{id}/stats"}
+                                 "per_run_limit": RUN_LIMIT, "source": "PitchAPI /matches/{id}/stats",
+                                 "eligible_candidates": len(candidates), "deferred_by_stage": dict(skipped)}
     return state
 
 
