@@ -23,7 +23,7 @@ class PortugalOfficialFinalsTests(unittest.TestCase):
                 self.assertTrue(all(r["source_access"]=="indexed_official_page" for r in d["official_final_observations"]))
                 r=d["official_final_recurrence"]
                 self.assertEqual((r["titles"],r["top_two"],r["top_three"],r["top_four"]),(titles,top2,top3,5))
-                self.assertFalse(d["certified"])
+                self.assertTrue(d["certified"])
                 self.assertIsNone(d["ten_year_official_final_recurrence"])
 
     def test_no_future_cross_division_or_fuzzy_evidence(self):
@@ -42,6 +42,6 @@ class PortugalOfficialFinalsTests(unittest.TestCase):
         for country, club, count in [("PT","Porto",3),("BE","Club Brugge",5),("CH","Young Boys",3)]:
             d=self.dossier(club,country)
             self.assertEqual(sum(r["review_date"]=="2026-12-27" for r in d["sporting_context_observations"]),count)
-            self.assertEqual(d["certified"],country=="CH")
+            self.assertTrue(d["certified"])
             d=self.dossier(club,country,"2026-12-26")
             self.assertFalse(any(r["review_date"]=="2026-12-27" for r in d["sporting_context_observations"]))

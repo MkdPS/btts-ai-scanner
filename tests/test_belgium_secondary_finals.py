@@ -38,4 +38,4 @@ class BelgiumSecondaryFinalTests(unittest.TestCase):
             roster=next(t["rows"] for _,_,t in self.data[0][country,1] if t["season_start"]==2025)
             ds=[self.club(r["club"],country) for r in roster]
             self.assertEqual(sum(r["final_rank_market_review_ready"] for r in ds),expected)
-            self.assertEqual(sum(r["certified"] for r in ds),2 if country=="CH" else 1 if country=="BE" else 0)
+            self.assertEqual(sum(r["certified"] for r in ds),3 if country in ("CH","BE") else 4)

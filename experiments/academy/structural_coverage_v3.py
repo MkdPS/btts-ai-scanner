@@ -9,7 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from app.prospective_audit import timestamp
-from .structural_dossiers_v3 import dossier, load, names, ROOT
+from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, valid_date
 from .individual_certification import bound
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
@@ -138,7 +138,9 @@ def build(scope, cache, now, datasets=None):
         coverage=dict(sum((Counter(l.get("coverage",{})) for l in report["leagues"]),Counter())))
     report["approved_decisions_not_in_observed_roster"]=[
         {k:r[k] for k in ("country","division","club","top")} for r in datasets[1]
-        if r["status"]=="user_approved" and (r["country"],r["division"],r["club"]) not in observed_decisions]
+        if r["status"]=="user_approved" and valid_date(r.get("decision_date",DECISION_DATE))
+        and r.get("decision_date",DECISION_DATE)<=now.date().isoformat()
+        and (r["country"],r["division"],r["club"]) not in observed_decisions]
     return report
 
 

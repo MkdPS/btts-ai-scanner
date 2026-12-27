@@ -50,9 +50,21 @@ def build(root=ROOT, cutoff="2026-12-27"):
                     if r["competition"] in ("UCL","UEL","UECL") and r["status"]!="not_main_stage"}),
                 division_transition_coverage=d["division_transition_coverage_years"],
                 production_activation=False))
+    # Close the ordinary structural screen without assigning unapproved categories.
+    # A failed recurrence is not a permanent exclusion or proof of outsider status.
+    for row in output:
+        if row["state"] != "unclassified_review":
+            row["ordinary_screen"] = "category_reviewed"
+        elif row["top_four"] >= 4:
+            row["ordinary_screen"] = "category_review_needed"
+        elif (row["country"],row["club"]) == ("BE","KRC Genk"):
+            row["ordinary_screen"] = "historical_exception_review_only"
+        else:
+            row["ordinary_screen"] = "not_retained_by_five_year_recurrence"
     return dict(schema="academy-priority-batch-review-v1",cutoff=cutoff,
                 cohort="2025/26 D1 archived rosters with five comparable market and final ranks",
-                counts=dict(Counter(r["state"] for r in output)),total=len(output),clubs=output,
+                counts=dict(Counter(r["state"] for r in output)),
+                ordinary_screen_counts=dict(Counter(r["ordinary_screen"] for r in output)),total=len(output),clubs=output,
                 qualification_source="secondary list of entrants (not campaign proof)",production_activation=False)
 
 

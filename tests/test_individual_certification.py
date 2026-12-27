@@ -23,7 +23,8 @@ class IndividualCertificationTests(unittest.TestCase):
     def test_only_reviewed_clubs_and_date(self):
         self.assertEqual(self.d("Young Boys")["certified_level"],"TOP1")
         self.assertEqual(self.d("FC Basel")["certified_level"],"TOP2")
-        self.assertFalse(self.d("Lugano")["certified"])
+        self.assertEqual(self.d("Lugano")["certified_level"],"TOP3")
+        self.assertFalse(self.d("FC Zürich")["certified"])
         self.assertFalse(self.d("Basel",cutoff="2026-12-26")["certified"])
         self.assertFalse(self.d("Basel",season="2027/2028")["certified"])
 
