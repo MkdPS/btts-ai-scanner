@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence, individual_certification, qualification_coverage
+from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence, individual_certification, qualification_coverage, opponent_profiles
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -107,7 +107,7 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root), qualification_coverage.load(root)
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root), qualification_coverage.load(root), opponent_profiles.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
@@ -215,6 +215,7 @@ def dossier(country, division, name, season, cutoff, datasets):
     result["individual_certification"] = cert
     if cert:
         result.update(certified=True, certified_level=cert["level"], pending=[])
+    result["ordinary_opponent_profile"] = opponent_profiles.verify(result, datasets[8] if len(datasets)>8 else {}, cutoff)
     return result
 
 
@@ -248,27 +249,28 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                 else:
                     unique[k] = dossier(country, division, name, ident["season"], now.date().isoformat(), datasets)
                 unique[k].update(team_id=tid, league_id=league, season=ident["season"])
-                if unique[k].get("certified") and (
-                        not individual_certification.bound(unique[k],league,tid)
+                if (unique[k].get("certified") or unique[k].get("ordinary_opponent_profile")) and (
+                        (unique[k].get("certified") and not individual_certification.bound(unique[k],league,tid))
+                        or (unique[k].get("ordinary_opponent_profile") and not opponent_profiles.bound(unique[k],league,tid,ident["season"]))
                         or sum(e.get("provider_id")==league for e in scope["rows"]) != 1
                         or sum((e.get("country"),e.get("division"))==(country,division) for e in scope["rows"]) != 1
                         or any(other!=tid and isinstance(t,dict) and
                                names(country,division,t.get("team_name")) & names(country,division,name)
                                for other,t in cache.get("leagues",{}).get(league,{}).get("teams",{}).items())):
-                    unique[k].update(certified=False, certified_level=None, pending=["provider_identity_binding"])
+                    unique[k].update(certified=False, certified_level=None, ordinary_opponent_profile=None, pending=["provider_identity_binding"])
             club_info[role] = unique[k]
         # Prevent reusing a cached dossier under a conflicting scan label.
         for role in ("home", "away"):
-            if club_info[role].get("club") != r[f"{role}_team"] and club_info[role].get("certified"):
+            if club_info[role].get("club") != r[f"{role}_team"] and (club_info[role].get("certified") or club_info[role].get("ordinary_opponent_profile")):
                 club_info[role] = dict(club_info[role],certified=False,certified_level=None,
-                                       pending=["provider_identity_binding"])
+                                       ordinary_opponent_profile=None, pending=["provider_identity_binding"])
         target = club_info[r["side"]]
         approved = target["user_approved_level"]
         eligible = LEVELS[:2] if r["side"] == "away" else LEVELS[:4]
         hold = fixture_hold(r, registry, now)
         contradiction = negative_top_evidence(ident, registry, now.date().isoformat()) if division == 1 and r["side"] == "away" else None
         opponent = club_info["away" if r["side"] == "home" else "home"]
-        structural_pass = bool(target.get("certified") and opponent.get("certified") and
+        structural_pass = bool(target.get("certified") and (opponent.get("certified") or opponent.get("ordinary_opponent_profile")) and
                                target.get("certified_level") in eligible and not hold and not contradiction)
         if hold:
             state = "official_fixture_hold"

@@ -88,6 +88,15 @@ jobs:
             --report .ldem-validation-results/academy-v3-worklist.json \
             --events data/goal_events.json --stats-cache .ldem-validation-results/academy-v3-stats-cache.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Freeze V3 strict observations and track results
+        id: admissionv3
+        if: steps.academyv3.outcome == 'success'
+        continue-on-error: true
+        run: |
+          PYTHONPATH=. python -m experiments.academy.admission_v3 \
+            --worklist .ldem-validation-results/academy-v3-worklist.json --archive data/matches_archive.json \
+            --state .ldem-validation-results/academy-v3-state.json --reviews .ldem-validation-results/academy-v3-reviews.json \
+            --report .ldem-validation-results/academy-v3-report.json
       - name: Inventory the observed structural club universe
         id: structuralcoverage
         continue-on-error: true
@@ -110,6 +119,9 @@ jobs:
           if [ "${{ steps.academyv3.outcome }}" = "success" ]; then
             git add academy-v3-worklist.json academy-v3-stats-cache.json
           fi
+          if [ "${{ steps.admissionv3.outcome }}" = "success" ]; then
+            git add academy-v3-state.json academy-v3-reviews.json academy-v3-report.json
+          fi
           if [ "${{ steps.structuralcoverage.outcome }}" = "success" ]; then
             git add academy-v3-structural-coverage.json
           fi
@@ -118,5 +130,5 @@ jobs:
             git push origin HEAD:refs/heads/ldem-validation-results
           fi
       - name: Signal collector failure without losing other results
-        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure' || steps.academyv3.outcome == 'failure' || steps.structuralcoverage.outcome == 'failure'
+        if: steps.d2.outcome == 'failure' || steps.topv2.outcome == 'failure' || steps.academyv3.outcome == 'failure' || steps.structuralcoverage.outcome == 'failure' || steps.admissionv3.outcome == 'failure'
         run: exit 1

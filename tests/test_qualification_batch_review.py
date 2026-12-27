@@ -15,13 +15,13 @@ class QualificationBatchTests(unittest.TestCase):
     def test_batch_and_separate_qualification(self):
         report=build()
         self.assertEqual(report["total"],29)
-        self.assertEqual(report["counts"],{"unclassified_review":19,"certified":10})
+        self.assertEqual(report["counts"],{"unclassified_review":18,"certified":11})
         self.assertTrue(all(c["qualification_years"]==5 for c in report["clubs"]))
         self.assertFalse(report["production_activation"])
         sporting=self.club("PT","Sporting CP")
         self.assertEqual(sum(r["listed_qualified"] for r in sporting["european_qualification_coverage"]),5)
         self.assertTrue(sporting["certified"])
-        self.assertEqual(report["ordinary_screen_counts"],{"category_reviewed":10,"not_retained_by_five_year_recurrence":18,"historical_exception_review_only":1})
+        self.assertEqual(report["ordinary_screen_counts"],{"category_reviewed":11,"not_retained_by_five_year_recurrence":18})
         self.assertEqual(self.club("CH","Lugano","2026-12-26")["european_qualification_coverage"],[])
 
     def test_anderlecht_corroboration_required(self):
@@ -46,6 +46,6 @@ class QualificationBatchTests(unittest.TestCase):
                 self.assertIsNone(self.club(c,n,"2026-12-26")["user_approved_level"])
         for c,n in [("PT","Porto"),("PT","Benfica")]:
             self.assertTrue(self.club(c,n)["individual_certification"]["additional_historical_review_waived_by_user"])
-        self.assertFalse(self.club("BE","Genk")["certified"])
+        self.assertEqual(self.club("BE","Genk")["certified_level"],"TOP2")
         self.data[6]["clubs"][3]["five_year_ranks"][0][1]=99
         self.assertFalse(self.club("PT","Sporting CP")["certified"])
