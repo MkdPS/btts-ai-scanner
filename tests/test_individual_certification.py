@@ -68,7 +68,7 @@ class IndividualCertificationTests(unittest.TestCase):
         self.assertEqual(d["division_transition_coverage_years"],[2022,2023,2024,2025])
         self.assertEqual([x["listed_qualified"] for x in d["european_qualification_coverage"]],[True,True,True,True,False])
         self.assertFalse(get("2026-12-26")["certified"])
-        self.assertFalse(dossier("EN",1,"Arsenal","2026/2027","2026-12-27",self.data)["certified"])
+        self.assertEqual(dossier("EN",1,"Arsenal","2026/2027","2026-12-27",self.data)["certified_level"],"TOP2")
         r=next(r for r in self.data[6]["clubs"] if r["club"]=="Manchester United")
         r["ten_year_ranks"][0][1]=1
         self.assertFalse(get()["certified"])
