@@ -109,6 +109,7 @@ def build(scope, cache, now, datasets=None):
                 structural_pending=d["pending"] if not d["certified"] or certified else ["provider_identity_binding"],
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
+                european_qualification_coverage=d.get("european_qualification_coverage",[]),
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
                 certified_level=d["certified_level"] if certified else None,certified=certified))
@@ -126,6 +127,7 @@ def build(scope, cache, now, datasets=None):
             five_comparable_market_years=sum(len(c.get("comparable_market_years",[]))==5 for c in clubs),
             market_requirement_documented=sum(c.get("structural_market_requirement",{}).get("status")=="documented" for c in clubs),
             sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
+            five_european_qualification_years=sum(len(c.get("european_qualification_coverage",[]))==5 for c in clubs),
             division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]

@@ -1,0 +1,39 @@
+"""Five-year association entry lists, separate from actual UEFA campaign evidence."""
+import json
+
+ARCHIVE = "docs/european-qualification-country-lists-2026-12-27.json"
+COUNTS = {"CH": [4,4,5,5,5], "PT": [6,6,6,5,5], "BE": [5,5,5,5,5]}
+STAGES = {"CL-GS","CL-LS","CL-Q2","CL-Q2nc","CL-Q3nc","CL-PO",
+          "EL-GS","EL-LS","EL-Q2","EL-Q3","EL-PO","ECL-Q2","ECL-Q3","CO-Q2"}
+
+
+def load(root):
+    p=root/ARCHIVE
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def for_club(archive, country, division, exact, years, cutoff):
+    if (country not in COUNTS or division != 1 or archive.get("schema")!="academy-european-qualification-country-v1"
+            or archive.get("review_date")!="2026-12-27" or cutoff<archive["review_date"]):
+        return []
+    output=[]
+    for y in sorted(set(years)&set(range(2021,2026))):
+        tables=[t for t in archive.get("tables",[]) if (t.get("country"),t.get("season_start"))==(country,y)]
+        if len(tables)!=1:
+            continue
+        t=tables[0]
+        if t.get("source_url")!=f"https://mail.kassiesa.net/uefa/history/qual{y}.html":
+            continue
+        rows=t.get("clubs",[])
+        if (len(rows)!=COUNTS[country][y-2021] or any(not isinstance(r.get("club"),str) or
+                not r["club"].strip() or r.get("entry_stage") not in STAGES for r in rows) or
+                len({r["club"] for r in rows})!=len(rows)):
+            continue
+        matches=[r for r in rows if r["club"] in exact]
+        if len(matches)>1:
+            continue
+        output.append(dict(season_start=y,listed_qualified=bool(matches),
+            entry_stage=matches[0]["entry_stage"] if matches else None,
+            source_url=t["source_url"],source_kind="secondary_qualification_list",
+            reviewed_date=archive["review_date"],archive=ARCHIVE))
+    return output
