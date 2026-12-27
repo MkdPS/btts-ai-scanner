@@ -147,12 +147,12 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
         flags=row.get("flags") or {}
         if method=="team_goal":
             rank=official_opponent_rank(row,other,now,official_fixture_verified)
-            # Conservative unambiguous subset of middle/bottom-table ordinary
-            # opponents. Upper-half / promoted cases can still be reviewed,
-            # never inferred from ordinary status alone.
-            passed=(row.get("structural_admission") is True and disparity_decision is True
-                    and level=="ordinary" and rank is not None
-                    and rank["rank_min"]>rank["league_size"]//2)
+            # User-approved TOP4 exception (27 Dec): do not reclassify the
+            # club. A verified lower-half rank, structural disparity and the
+            # existing defensive weakness proof are all required.
+            common=(row.get("structural_admission") is True and disparity_decision is True
+                    and rank is not None and rank["rank_min"]>rank["league_size"]//2)
+            passed=common and level=="ordinary"
             out["appropriate_opponent"]={"decision":True if passed else None,"official_rank":rank,
                                          "ordinary_profile":level=="ordinary"}
             games=history_window(row,other,"venue_last_five",now)
@@ -166,6 +166,8 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
             out["opponent_defensive_weakness"]={"decision":True if base and len(matched)>=2 else None,
                     "qualifying_matches":matched,"minimum":2,"window":"venue_last_five",
                     "known_levels":sum(recent_level(g,now,roster,ident) is not None for g in games)}
+            if level==4 and common and out["opponent_defensive_weakness"]["decision"] is True:
+                out["appropriate_opponent"].update(decision=True,profile_basis="approved_top4_lower_half_defensive_weakness")
         else:
             games=history_window(row,other,"last_five",now)
             if games is None:return out
