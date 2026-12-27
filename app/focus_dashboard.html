@@ -17,13 +17,18 @@ function appendFormEvidence(node,r){
  const e=r.history_evidence;if(!e)return;
  const d=el('details');d.append(el('summary','Historique de championnat · preuves des critères'));
  d.append(el('p','Source : '+e.source+' · arrêté au '+e.cutoff_date+(r.history_refresh_required?' · actualisation nécessaire':''),'meta'));
+ d.append(el('p','Niveaux structurels actuels des adversaires : aide à l’interprétation, pas une validation automatique ni leur rang à la date du match.','meta'));
  for(const side of ['home','away']){
   const name=side==='home'?r.home_team:r.away_team;
   d.append(el('strong',name));
   for(const [k,label] of [['last_five','5 derniers matchs'],['venue_last_five','5 derniers '+(side==='home'?'à domicile':'à l’extérieur')]]){
    const w=e[side]?.[k];if(!w)continue;
    d.append(el('div',label+' · '+w.sample_size+'/5 connus · '+w.goals_for+' BP / '+w.goals_against+' BC · but marqué '+w.scored_matches+'/'+w.sample_size+' · but encaissé '+w.conceded_matches+'/'+w.sample_size,'meta'));
-   for(const g of w.matches||[])d.append(el('div',g.date+' · '+(g.venue==='home'?'D':'E')+' · '+(g.opponent_name||g.opponent_id)+' · '+g.goals_for+'–'+g.goals_against,'meta'));
+   for(const g of w.matches||[]){
+    const st=g.opponent_structure;
+    const context=st?.status==='certified_top'?st.level+' certifié':st?.status==='documented_ordinary'?'adversaire ordinaire documenté':st?'niveau non certifié':'';
+    d.append(el('div',g.date+' · '+(g.venue==='home'?'D':'E')+' · '+(g.opponent_name||g.opponent_id)+' · '+g.goals_for+'–'+g.goals_against+(context?' · '+context:''),'meta'));
+   }
   }
   const metrics=r.complementary?.[side]?.metrics;
   if(metrics){const names={possession:'Possession',shots:'Tirs',shots_on_target:'Tirs cadrés',corners:'Corners',xg:'xG'};
