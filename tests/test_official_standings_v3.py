@@ -66,3 +66,43 @@ class OfficialStandingsTests(unittest.TestCase):
         self.assertEqual(len(report["official_table_crosscheck"]["differences"]),2)
         self.assertFalse(row["current_points"]["official"])
         self.assertEqual(row["current_points"]["target"]["points"],44)
+
+    def test_same_day_verified_finished_score_reconciles_all_clubs_and_holds_form(self):
+        from copy import deepcopy
+        now=datetime(2026,12,27,17,tzinfo=timezone.utc)
+        team_map=self.cache["leagues"][LEAGUE]["teams"]
+        team_map["t_2UPrdj"]=team_map.pop("2");team_map["t_2pkWY0"]=team_map.pop("10")
+        base=parse_spfl(html(),self.cache,NOW)
+        row={"research_identity":{"league_id":LEAGUE,"season":"2026/2027","home_team_id":"t_2UPrdj","away_team_id":"1"},"side":"home","current_points":{"target":{"points":35}},"missing":[]}
+        local=deepcopy(base);report={"status":"fresh","rows":[row],"current_standings":{"leagues":{LEAGUE:local}}}
+        final=ROWS.copy();final[2]=("Heart of Midlothian",19,23,38);final[10]=("Hibernian",19,-9,18)
+        enrich(report,self.cache,now,lambda:html(final,stamp="27/12/2026 at 13:56"))
+        audit=report["official_table_crosscheck"]
+        self.assertEqual(audit["status"],"verified")
+        self.assertEqual(audit["recent_result_reconciliation"]["scope"],"standings_only")
+        self.assertEqual(row["current_points"]["target"]["points"],38)
+        self.assertEqual(local,base)
+        self.assertTrue(row["history_refresh_required"])
+        self.assertIn("recent_history_refresh",row["missing"])
+        # Before the source was actually reviewed, this static proof cannot be used.
+        earlier=datetime(2026,12,27,14,tzinfo=timezone.utc)
+        enrich(report,self.cache,earlier,lambda:html(final,stamp="27/12/2026 at 13:56"))
+        self.assertEqual(report["official_table_crosscheck"]["status"],"source_not_reconciled")
+
+    def test_automatic_provider_finished_only_and_full_reconciliation(self):
+        from copy import deepcopy
+        now=datetime(2026,12,27,17,tzinfo=timezone.utc)
+        base=parse_spfl(html(),self.cache,NOW)
+        row={"research_identity":{"league_id":LEAGUE,"season":"2026/2027","home_team_id":"2","away_team_id":"10"},"side":"home","current_points":{"target":{"points":35}},"missing":[]}
+        final=ROWS.copy();final[2]=("Heart of Midlothian",19,23,38);final[10]=("Hibernian",19,-9,18)
+        finished=dict(id="m_test",date="2026-12-27",status="finished",home_team_id="2",away_team_id="10",score_home=1,score_away=0)
+        for raw,expected in (([finished],True),([dict(finished,status="live")],False),([dict(finished,score_home=2)],False),([finished,finished],False),([dict(finished,away_team_id="wrong")],False)):
+            with self.subTest(raw=raw):
+                report={"status":"fresh","rows":[deepcopy(row)],"current_standings":{"leagues":{LEAGUE:deepcopy(base)}}};calls=[]
+                def get(season,key):calls.append(season);return {"data":{"matches":raw}}
+                enrich(report,self.cache,now,lambda:html(final,stamp="27/12/2026 at 13:56"),fetch_recent=get,api_key="test")
+                audit=report["official_table_crosscheck"]
+                self.assertEqual(audit["completed_match_reconciled"],expected)
+                self.assertEqual(calls,["2026/2027"])
+                self.assertTrue(report["rows"][0]["history_refresh_required"])
+                self.assertEqual(report["rows"][0]["current_points"]["target"]["points"],38 if expected else 35)
