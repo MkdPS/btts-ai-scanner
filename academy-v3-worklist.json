@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T11:36:59.595526+00:00",
+  "updated_at": "2026-12-27T11:37:36.022157+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -3802,7 +3802,12 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "season_market_comparisons": [],
           "comparable_season_market_years": [],
@@ -3856,7 +3861,53 @@
             "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_0C4xyR",
@@ -3874,23 +3925,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 4,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 10,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 3,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 12,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 6,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -4105,7 +4218,53 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": true,
+              "entry_stage": "CO-PO",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": true,
+              "entry_stage": "CL-LS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_4R934X",
@@ -5526,23 +5685,118 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Manchester United",
+              "rank": 15,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Manchester United",
+              "rank": 3,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Manchester United",
+              "rank": 6,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Manchester United",
+              "rank": 3,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Manchester United",
+              "rank": 8,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52682--manchester-united/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UEL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52682--man-utd/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52682--manchester-united/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UEL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52682--man-utd/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -5758,15 +6012,194 @@
             "eligible_for_activation": false
           },
           "user_approved_level": "TOP2",
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
+          "certified_level": "TOP2",
+          "certified": true,
+          "pending": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": true,
+              "entry_stage": "EL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": true,
+              "entry_stage": "EL-LS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
           ],
-          "european_qualification_coverage": [],
-          "individual_certification": null,
+          "individual_certification": {
+            "country": "EN",
+            "division": 1,
+            "club": "Manchester United",
+            "level": "TOP2",
+            "review_date": "2026-12-27",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "provider_league_id": "l_4WFCIZ",
+            "provider_team_id": "t_2I313i",
+            "review_basis": "user_approved_united_historical_exception",
+            "rank_corroboration": [
+              [
+                2021,
+                6,
+                "https://www.premierleague.com/en/news/4076282"
+              ],
+              [
+                2022,
+                3,
+                "https://www.premierleague.com/en/news/4076282"
+              ],
+              [
+                2023,
+                8,
+                "https://www.premierleague.com/en/news/4076282"
+              ],
+              [
+                2024,
+                15,
+                "https://www.premierleague.com/en/news/4322001"
+              ],
+              [
+                2025,
+                3,
+                "https://www.premierleague.com/en/tables/premier-league/2025-26"
+              ]
+            ],
+            "ten_year_ranks": [
+              [
+                2016,
+                6
+              ],
+              [
+                2017,
+                2
+              ],
+              [
+                2018,
+                6
+              ],
+              [
+                2019,
+                3
+              ],
+              [
+                2020,
+                2
+              ],
+              [
+                2021,
+                6
+              ],
+              [
+                2022,
+                3
+              ],
+              [
+                2023,
+                8
+              ],
+              [
+                2024,
+                15
+              ],
+              [
+                2025,
+                3
+              ]
+            ],
+            "ten_year_rank_source": "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History",
+            "historical_title_evidence": {
+              "titles": 20,
+              "source_url": "https://www.manutd.com/en/club/history/trophy-room"
+            },
+            "market_comparisons": [
+              [
+                2021,
+                4,
+                4,
+                769.15
+              ],
+              [
+                2022,
+                4,
+                4,
+                847.75
+              ],
+              [
+                2023,
+                6,
+                6,
+                808.35
+              ],
+              [
+                2024,
+                5,
+                5,
+                825
+              ],
+              [
+                2025,
+                6,
+                6,
+                774.6
+              ]
+            ],
+            "europe_participation_years": [
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "documented_nonparticipation": [
+              {
+                "season_start": 2025,
+                "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2182eec9c6f2-0b6ba68925e0-1000--manchester-united-in-the-2026-27-champions-league-what-are-t/"
+              }
+            ],
+            "rationale": "Previously user-approved TOP2 historical exception; five-season league recurrence only 2/5 top four, four European seasons, 20 historic titles, five complete relative squad valuations. Ten-year ranks from independent secondary club history, five recent ranks corroborated by the league. No selection implied.",
+            "archive": "docs/individual-club-certifications-2026-12-27.json",
+            "scope": "club_structural_only"
+          },
           "ordinary_opponent_profile": null,
           "team_id": "t_2I313i",
           "league_id": "l_4WFCIZ",
@@ -5783,24 +6216,101 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Nottingham Forest",
+              "rank": 7,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Nottingham Forest",
+              "rank": 16,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Nottingham Forest",
+              "rank": 16,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Nottingham Forest",
+              "rank": 17,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Nottingham Forest",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 24
+              },
+              "to_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20
+              }
+            }
+          ],
           "season_market_comparisons": [
             {
               "club": "Nottingham Forest",
@@ -5986,7 +6496,53 @@
             "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": true,
+              "entry_stage": "EL-LS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_0msSwp",
@@ -6040,8 +6596,49 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
-          "target_level": null,
+          "comparison": [
+            {
+              "season": 2022,
+              "target_rank": 3,
+              "opponent_rank": 16,
+              "target_eur_m": 847.75,
+              "opponent_eur_m": 376.25,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 15,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 8,
+              "opponent_rank": 17,
+              "target_eur_m": 808.35,
+              "opponent_eur_m": 501.35,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 10,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 15,
+              "opponent_rank": 7,
+              "target_eur_m": 825.0,
+              "opponent_eur_m": 481.3,
+              "target_market_rank_max": 5,
+              "opponent_market_rank_min": 12,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 3,
+              "opponent_rank": 16,
+              "target_eur_m": 774.6,
+              "opponent_eur_m": 638.67,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 10,
+              "joint_superiority": true
+            }
+          ],
+          "target_level": "TOP2",
           "opponent_level": null,
           "ordinary_opponent": false
         },
@@ -15653,7 +16250,12 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "season_market_comparisons": [],
           "comparable_season_market_years": [],
@@ -15707,7 +16309,53 @@
             "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_0C4xyR",
@@ -15725,23 +16373,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 10,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 9,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 13,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 9,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 16,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -15956,9 +16666,95 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "EN",
+            "club": "Brentford",
+            "five_final_ranks": [
+              13,
+              9,
+              16,
+              10,
+              9
+            ],
+            "five_market_ranks": [
+              [
+                16,
+                16
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                13,
+                13
+              ]
+            ],
+            "listed_qualified_years": [],
+            "rank_source": "mixed_english",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_2ihyjC",
+            "division": 1,
+            "season": "2026/2027",
+            "scope": "documented_opponent_only",
+            "review_date": "2026-12-27"
+          },
           "team_id": "t_2ihyjC",
           "league_id": "l_4WFCIZ",
           "season": "2026/2027"
@@ -16252,23 +17048,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 12,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 15,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 12,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 11,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 10,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -16483,9 +17341,97 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": true,
+              "entry_stage": "CO-PO",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "EN",
+            "club": "Crystal Palace",
+            "five_final_ranks": [
+              12,
+              11,
+              10,
+              12,
+              15
+            ],
+            "five_market_ranks": [
+              [
+                17,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "listed_qualified_years": [
+              2025
+            ],
+            "rank_source": "mixed_english",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_4bz4EP",
+            "division": 1,
+            "season": "2026/2027",
+            "scope": "documented_opponent_only",
+            "review_date": "2026-12-27"
+          },
           "team_id": "t_4bz4EP",
           "league_id": "l_4WFCIZ",
           "season": "2026/2027"
@@ -16501,24 +17447,101 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "AFC Bournemouth",
+              "rank": 9,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "AFC Bournemouth",
+              "rank": 6,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "AFC Bournemouth",
+              "rank": 15,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "AFC Bournemouth",
+              "rank": 12,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "AFC Bournemouth",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 24
+              },
+              "to_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20
+              }
+            }
+          ],
           "season_market_comparisons": [
             {
               "club": "AFC Bournemouth",
@@ -16704,7 +17727,53 @@
             "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_1iaglr",
@@ -16757,7 +17826,48 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2022,
+              "target_rank": 11,
+              "opponent_rank": 15,
+              "target_eur_m": 323.05,
+              "opponent_eur_m": 287.2,
+              "target_market_rank_max": 18,
+              "opponent_market_rank_min": 20,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 10,
+              "opponent_rank": 12,
+              "target_eur_m": 446.58,
+              "opponent_eur_m": 401.75,
+              "target_market_rank_max": 12,
+              "opponent_market_rank_min": 15,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 12,
+              "opponent_rank": 9,
+              "target_eur_m": 526.85,
+              "opponent_eur_m": 518.6,
+              "target_market_rank_max": 10,
+              "opponent_market_rank_min": 11,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 15,
+              "opponent_rank": 6,
+              "target_eur_m": 702.5,
+              "opponent_eur_m": 680.98,
+              "target_market_rank_max": 7,
+              "opponent_market_rank_min": 9,
+              "joint_superiority": false
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -18567,24 +19677,92 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Ipswich Town",
+              "rank": 19,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
           "secondary_final_observations": [],
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "official_final_years": [
+            2024
+          ],
           "missing_official_final_years": [
             2021,
             2022,
             2023,
-            2024,
             2025
           ],
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Ipswich Town",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.efl.com/competitions/efl-championship/2023-24/",
+                "source_type": "official_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 24
+              },
+              "to_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+                "source_type": "official_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20
+              }
+            },
+            {
+              "club": "Ipswich Town",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+                "source_type": "official_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20
+              },
+              "to_evidence": {
+                "archive": "england_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.efl.com/news/2026/may/02/ipswich-clinch-premier-league-promotion---championship-final-day/",
+                "source_type": "official_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 24
+              }
+            }
+          ],
           "season_market_comparisons": [
             {
               "club": "Ipswich Town",
@@ -18674,7 +19852,53 @@
             "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_2C9laO",
@@ -18692,23 +19916,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 4,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 10,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 3,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 12,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Chelsea",
+              "rank": 6,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -18923,7 +20209,53 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": true,
+              "entry_stage": "CL-GS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": true,
+              "entry_stage": "CO-PO",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": true,
+              "entry_stage": "CL-LS",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
           "ordinary_opponent_profile": null,
           "team_id": "t_4R934X",
@@ -18977,7 +20309,18 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2024,
+              "target_rank": 4,
+              "opponent_rank": 19,
+              "target_eur_m": 1190.0,
+              "opponent_eur_m": 270.1,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 19,
+              "joint_superiority": true
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
           "ordinary_opponent": false
@@ -27558,23 +28901,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 10,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 9,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 13,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 9,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Brentford",
+              "rank": 16,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -27789,9 +29194,95 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "EN",
+            "club": "Brentford",
+            "five_final_ranks": [
+              13,
+              9,
+              16,
+              10,
+              9
+            ],
+            "five_market_ranks": [
+              [
+                16,
+                16
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                13,
+                13
+              ]
+            ],
+            "listed_qualified_years": [],
+            "rank_source": "mixed_english",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_2ihyjC",
+            "division": 1,
+            "season": "2026/2027",
+            "scope": "documented_opponent_only",
+            "review_date": "2026-12-27"
+          },
           "team_id": "t_2ihyjC",
           "league_id": "l_4WFCIZ",
           "season": "2026/2027"
@@ -27807,23 +29298,85 @@
             2024,
             2025
           ],
-          "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "official_final_observations": [
+            {
+              "season": 2024,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 12,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 15,
+              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "official_final_table"
+            }
+          ],
+          "secondary_final_observations": [
+            {
+              "season": 2021,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 12,
+              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2022,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 11,
+              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            },
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Crystal Palace",
+              "rank": 10,
+              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
+              "reviewed_date": "2026-12-21",
+              "archive": "england_sporting_history.json",
+              "source_access": "secondary_final_table"
+            }
+          ],
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023
+          ],
           "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
+          "final_rank_market_review_ready": true,
+          "official_final_years": [
+            2024,
+            2025
+          ],
           "missing_official_final_years": [
             2021,
+            2022,
+            2023
+          ],
+          "official_final_recurrence": null,
+          "ten_year_official_final_recurrence": null,
+          "sporting_context_observations": [],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -28038,9 +29591,97 @@
             "titles_qualifications_and_transitions",
             "independent_structural_certification"
           ],
-          "european_qualification_coverage": [],
+          "european_qualification_coverage": [
+            {
+              "season_start": 2021,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "listed_qualified": false,
+              "entry_stage": null,
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "listed_qualified": true,
+              "entry_stage": "CO-PO",
+              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
+              "source_kind": "secondary_qualification_list",
+              "reviewed_date": "2026-12-27",
+              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
+            }
+          ],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "EN",
+            "club": "Crystal Palace",
+            "five_final_ranks": [
+              12,
+              11,
+              10,
+              12,
+              15
+            ],
+            "five_market_ranks": [
+              [
+                17,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "listed_qualified_years": [
+              2025
+            ],
+            "rank_source": "mixed_english",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_4bz4EP",
+            "division": 1,
+            "season": "2026/2027",
+            "scope": "documented_opponent_only",
+            "review_date": "2026-12-27"
+          },
           "team_id": "t_4bz4EP",
           "league_id": "l_4WFCIZ",
           "season": "2026/2027"
@@ -28091,10 +29732,61 @@
       "automatic_context": {
         "disparity": {
           "decision": null,
-          "comparison": [],
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 13,
+              "opponent_rank": 12,
+              "target_eur_m": 273.3,
+              "opponent_eur_m": 271.05,
+              "target_market_rank_max": 16,
+              "opponent_market_rank_min": 17,
+              "joint_superiority": false
+            },
+            {
+              "season": 2022,
+              "target_rank": 9,
+              "opponent_rank": 11,
+              "target_eur_m": 371.2,
+              "opponent_eur_m": 323.05,
+              "target_market_rank_max": 16,
+              "opponent_market_rank_min": 18,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 16,
+              "opponent_rank": 10,
+              "target_eur_m": 428.78,
+              "opponent_eur_m": 446.58,
+              "target_market_rank_max": 14,
+              "opponent_market_rank_min": 12,
+              "joint_superiority": false
+            },
+            {
+              "season": 2024,
+              "target_rank": 10,
+              "opponent_rank": 12,
+              "target_eur_m": 427.85,
+              "opponent_eur_m": 526.85,
+              "target_market_rank_max": 14,
+              "opponent_market_rank_min": 10,
+              "joint_superiority": false
+            },
+            {
+              "season": 2025,
+              "target_rank": 9,
+              "opponent_rank": 15,
+              "target_eur_m": 503.58,
+              "opponent_eur_m": 702.5,
+              "target_market_rank_max": 13,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": false
+            }
+          ],
           "target_level": null,
           "opponent_level": null,
-          "ordinary_opponent": false
+          "ordinary_opponent": true
         },
         "official": {
           "fixture": null,
@@ -42840,10 +44532,10 @@
     "clubs_with_market_observations": 11,
     "clubs_with_season_market_comparisons": 16,
     "clubs_with_five_comparable_season_market_years": 9,
-    "clubs_with_division_transition_observations": 4,
+    "clubs_with_division_transition_observations": 7,
     "clubs_with_documented_market_requirement": 9,
-    "clubs_with_final_rank_market_review_ready": 5,
-    "certified_clubs": 1
+    "clubs_with_final_rank_market_review_ready": 9,
+    "certified_clubs": 2
   },
   "context_coverage": {
     "disparity_verified": 0,
@@ -42851,23 +44543,6 @@
     "stake_verified": 0
   },
   "structural_target_priorities": [
-    {
-      "club": "Manchester United",
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_2I313i",
-      "division": 1,
-      "approved_level": "TOP2",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-27T16:30:00Z"
-    },
     {
       "club": "Heart of Midlothian",
       "league_id": "l_1LMdEO",
@@ -42921,23 +44596,6 @@
         "team_goal"
       ],
       "first_kickoff": "2026-12-29T15:45:00Z"
-    },
-    {
-      "club": "Brentford",
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_2ihyjC",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 2,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-30T19:30:00Z"
     },
     {
       "club": "Al Hazem",
@@ -43012,23 +44670,6 @@
         "ldem"
       ],
       "first_kickoff": "2026-12-30T12:55:00Z"
-    },
-    {
-      "club": "Crystal Palace",
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_4bz4EP",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-30T19:30:00Z"
     },
     {
       "club": "Celtic",
@@ -43582,5 +45223,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "bf00727e9a834dd54ed7f2f36453f5fb78fed13f",
-  "archive_commit": "1d996a32c052a32e006f8956641635537b827d44"
+  "archive_commit": "f3c99a08dd90022aff9c11dc055e5e75858a5d50"
 }
