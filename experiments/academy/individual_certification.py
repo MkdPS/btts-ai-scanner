@@ -62,6 +62,22 @@ JUVENTUS_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[1,1,1,1,4,4,7,3,4,6])
 JUVENTUS_HISTORY_SOURCE = 'https://www.statmuse.com/fc/club/juventus-franchise-266/history'
 JUVENTUS_TITLES = 'https://www.uefa.com/uefachampionsleague/news/0291-1bd224644e03-93127bb6b65d-1000--juventus-vs-psv-eindhoven-facts/'
 
+# User-confirmed TOP3 decisions, never a generic historical exception.
+HEARTS_CHELSEA = {
+    ("EN","Chelsea"): ([3,12,6,4,10],[2021,2022,2024,2025],True,6,
+        "https://www.chelseafc.com/en/mens-trophy-cabinet-asia"),
+    ("SC","Heart of Midlothian"): ([3,4,3,7,2],[2022,2023,2024],False,4,
+        "https://www.uefa.com/news-media/mediaservices/informationkits/competitions/uefaconferenceleague/2023/match/2035737/"),
+}
+HEARTS_CHELSEA_ABSENCES = {
+    ("EN","Chelsea"): [{"season_start":2023,"source_url":"https://www.chelseafc.com/en/news/article/conference-league-qualification-for-next-season-confirmed"}],
+    ("SC","Heart of Midlothian"): [
+        {"season_start":2021,"source_url":HEARTS_CHELSEA[("SC","Heart of Midlothian")][4]},
+        {"season_start":2025,"source_url":"https://www.heartsfc.co.uk/blogs/news/heart-of-midlothian-annual-report-financial-statements"}],
+}
+CHELSEA_TEN_YEAR_RANKS = [[y,r] for y,r in zip(range(2016,2026),[1,5,3,4,4,3,12,6,4,10])]
+CHELSEA_TEN_YEAR_SOURCE = "https://www.footballhistory.org/club/chelsea-statistics.html"
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -213,6 +229,33 @@ def verify(d, registry, cutoff):
                 or r.get("europe_participation_years") != participation
                 or r.get("documented_nonparticipation",[]) != absences):
             return None
+    elif r.get("review_basis") == "user_approved_hearts_chelsea_2026_12_27":
+        key=(d["country"],decision["club"])
+        approved=HEARTS_CHELSEA.get(key)
+        if (not approved or reviewed!=BATCH_DATE or years!=list(range(2021,2026))
+                or decision.get("decision_date")!=BATCH_DATE
+                or decision.get("decision_reference")!="user_approved_hearts_chelsea_2026-12-27"
+                or r["level"]!="TOP3" or not d.get("continuous_d1_five_seasons")):
+            return None
+        ranks,participation,exception,titles,title_source=approved
+        expected=[[y,v] for y,v in zip(years,ranks)]
+        actual=sorted([v["season"],v["rank"]] for v in d["official_final_observations"]+d["secondary_final_observations"] if v["season"] in years)
+        q=d.get("european_qualification_coverage",[])
+        if (actual!=expected or r.get("five_year_ranks")!=expected
+                or r.get("historical_exception") is not exception or decision.get("historical_exception") is not exception
+                or r.get("historical_title_evidence")!={"titles":titles,"source_url":title_source}
+                or [v["season_start"] for v in q]!=years
+                or [v["season_start"] for v in q if v["listed_qualified"]]!=participation
+                or r.get("europe_participation_years")!=participation
+                or r.get("documented_nonparticipation")!=HEARTS_CHELSEA_ABSENCES[key]):
+            return None
+        if exception:
+            if (r.get("ten_year_ranks")!=CHELSEA_TEN_YEAR_RANKS
+                    or r.get("ten_year_rank_source")!=CHELSEA_TEN_YEAR_SOURCE
+                    or CHELSEA_TEN_YEAR_RANKS[-5:]!=expected):
+                return None
+        elif sum(v<=4 for v in ranks)<4:
+            return None
     elif r.get("review_basis") == "user_approved_continental_seven_2026_12_27":
         key = (d["country"], decision["club"])
         approved = CONTINENTAL_SEVEN.get(key)
@@ -264,7 +307,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES}.get((d["country"],decision["club"])):
+        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
         if europe:

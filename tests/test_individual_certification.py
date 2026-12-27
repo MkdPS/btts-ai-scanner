@@ -84,3 +84,27 @@ class IndividualCertificationTests(unittest.TestCase):
         c=disparity(dict(side="home",structural_admission=True,structural_dossiers={"home":home,"away":away}))
         self.assertTrue(c["decision"])
         self.assertEqual(len(c["comparison"]),5)
+
+    def test_user_approved_hearts_and_chelsea_top3(self):
+        from experiments.academy.individual_certification import bound
+        for country,club,league,team,exception in (
+            ("SC","Heart of Midlothian","l_1LMdEO","t_2UPrdj",False),
+            ("EN","Chelsea","l_4WFCIZ","t_4R934X",True)):
+            with self.subTest(club=club):
+                d=dossier(country,1,club,"2026/2027","2026-12-27",self.data)
+                self.assertEqual(d["certified_level"],"TOP3")
+                self.assertIs(d["individual_certification"]["historical_exception"],exception)
+                self.assertTrue(bound(d,league,team))
+                self.assertFalse(bound(d,league,"wrong"))
+                self.assertFalse(dossier(country,1,club,"2026/2027","2026-12-26",self.data)["certified"])
+                row=dict(method="team_goal",side="away",match_id="m",kickoff_datetime_utc="2026-12-30T12:00:00+00:00",
+                         home_team="Other",away_team=club,division=1,
+                         research_identity=dict(league_id=league,season="2026/2027",home_team_id="other",away_team_id=team))
+                cache={"leagues":{league:{"teams":{team:{"team_name":club},"other":{"team_name":"Other"}}}}}
+                scope={"rows":[dict(provider_id=league,country=country,division=1,status="provider_candidate_with_matches")]}
+                enrich(dict(status="fresh",rows=[row]),cache,scope,NOW,self.data,{"schema":"academy-structural-evidence-v1","records":[]})
+                self.assertEqual(row["structural_status"],"user_approved_level_ineligible")
+                self.assertFalse(row["structural_admission"])
+        c=next(r for r in self.data[6]["clubs"] if r["club"]=="Chelsea")
+        c["ten_year_ranks"][0][1]=2
+        self.assertFalse(dossier("EN",1,"Chelsea","2026/2027","2026-12-27",self.data)["certified"])
