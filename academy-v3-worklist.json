@@ -1,1218 +1,9 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T16:19:37.173973+00:00",
+  "updated_at": "2026-12-27T16:24:00.319439+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
-    {
-      "match_id": "m_1i4sM0",
-      "league": "Premier League",
-      "home_team": "Manchester United",
-      "away_team": "Nottingham Forest",
-      "kickoff_datetime_utc": "2026-12-27T16:30:00Z",
-      "research_identity": {
-        "league_id": "l_4WFCIZ",
-        "season": "2026/2027",
-        "home_team_id": "t_2I313i",
-        "away_team_id": "t_0msSwp"
-      },
-      "method": "team_goal",
-      "side": "home",
-      "division": 1,
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "status": "factual_pass_context_not_certified",
-      "missing": [
-        "approved_structural_levels",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "recent_match_ids": {
-        "home": [
-          "m_4AXxqK",
-          "m_1J5cPp",
-          "m_11rrz2",
-          "m_19lbOW",
-          "m_16T36B"
-        ],
-        "away": [
-          "m_3xkED2",
-          "m_1mNrnL",
-          "m_1gWkas",
-          "m_0KIY6O",
-          "m_05rh5S"
-        ]
-      },
-      "complementary_status": "descriptive_only",
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
-        "target": {
-          "team_id": "t_2I313i",
-          "team_name": "Manchester United",
-          "played": 16,
-          "wins": 2,
-          "draws": 5,
-          "losses": 9,
-          "goals_for": 21,
-          "goals_against": 35,
-          "points": 11,
-          "sporting_points": 11,
-          "administrative_delta": 0,
-          "goal_difference": -14,
-          "rank_min": 20,
-          "rank_max": 20
-        },
-        "opponent": {
-          "team_id": "t_0msSwp",
-          "team_name": "Nottingham Forest",
-          "played": 16,
-          "wins": 4,
-          "draws": 6,
-          "losses": 6,
-          "goals_for": 17,
-          "goals_against": 21,
-          "points": 18,
-          "sporting_points": 18,
-          "administrative_delta": 0,
-          "goal_difference": -4,
-          "rank_min": 13,
-          "rank_max": 14
-        },
-        "gap_above": 1,
-        "gap_below": null,
-        "latest_match_date": "2026-12-26"
-      },
-      "structural_status": "structural_review_pending",
-      "structural_dossiers": {
-        "home": {
-          "club": "Manchester United",
-          "country": "EN",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [
-            {
-              "season": 2024,
-              "stage": "overall_final",
-              "club": "Manchester United",
-              "rank": 15,
-              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "official_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Manchester United",
-              "rank": 3,
-              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "official_final_table"
-            }
-          ],
-          "secondary_final_observations": [
-            {
-              "season": 2021,
-              "stage": "overall_final",
-              "club": "Manchester United",
-              "rank": 6,
-              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2022,
-              "stage": "overall_final",
-              "club": "Manchester United",
-              "rank": 3,
-              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2023,
-              "stage": "overall_final",
-              "club": "Manchester United",
-              "rank": 8,
-              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": true,
-          "official_final_years": [
-            2024,
-            2025
-          ],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [
-            {
-              "season_start": 2021,
-              "competition": "UCL",
-              "status": "round_of_16",
-              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52682--manchester-united/",
-              "review_date": "2026-12-27",
-              "archive": "priority-uefa-batch-history-2026-12-27.json"
-            },
-            {
-              "season_start": 2022,
-              "competition": "UEL",
-              "status": "quarter_finals",
-              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52682--man-utd/",
-              "review_date": "2026-12-27",
-              "archive": "priority-uefa-batch-history-2026-12-27.json"
-            },
-            {
-              "season_start": 2023,
-              "competition": "UCL",
-              "status": "group",
-              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52682--manchester-united/",
-              "review_date": "2026-12-27",
-              "archive": "priority-uefa-batch-history-2026-12-27.json"
-            },
-            {
-              "season_start": 2024,
-              "competition": "UEL",
-              "status": "final",
-              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52682--man-utd/",
-              "review_date": "2026-12-27",
-              "archive": "priority-uefa-batch-history-2026-12-27.json"
-            }
-          ],
-          "verified_d1_membership_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "continuous_d1_five_seasons": true,
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [],
-          "season_market_comparisons": [
-            {
-              "club": "Manchester United",
-              "eur_m": 769.15,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2021",
-              "rank_min": 4,
-              "rank_max": 4,
-              "season_start": 2021,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2021",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Manchester United",
-              "eur_m": 847.75,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2022",
-              "rank_min": 4,
-              "rank_max": 4,
-              "season_start": 2022,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2022",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Manchester United",
-              "eur_m": 808.35,
-              "row_source_url": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1/saison_id/2023",
-              "rank_min": 6,
-              "rank_max": 6,
-              "season_start": 2023,
-              "source_url": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1/saison_id/2023",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Manchester United",
-              "eur_m": 825.0,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2024",
-              "rank_min": 5,
-              "rank_max": 5,
-              "season_start": 2024,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2024",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Manchester United",
-              "eur_m": 774.6,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2025",
-              "rank_min": 6,
-              "rank_max": 6,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2025",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "documented",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2021,
-              2022,
-              2023,
-              2024,
-              2025
-            ],
-            "missing_seasons": [],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2021,
-              "stage": "regular_season",
-              "rank": 6,
-              "club": "Manchester United",
-              "source_url": "https://www.rsssf.org/tablese/eng2022.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2022,
-              "stage": "regular_season",
-              "rank": 3,
-              "club": "Manchester United",
-              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2023,
-              "stage": "regular_season",
-              "rank": 8,
-              "club": "Manchester United",
-              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2024,
-              "stage": "regular_season",
-              "rank": 15,
-              "club": "Manchester United",
-              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
-              "source_type": "official_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 3,
-              "club": "Manchester United",
-              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
-              "source_type": "official_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": {
-            "country": "EN",
-            "club": "Manchester United",
-            "division": 1,
-            "top": 2,
-            "status": "user_approved",
-            "certified": false,
-            "eligible_for_activation": false
-          },
-          "user_approved_level": "TOP2",
-          "certified_level": "TOP2",
-          "certified": true,
-          "pending": [],
-          "european_qualification_coverage": [
-            {
-              "season_start": 2021,
-              "listed_qualified": true,
-              "entry_stage": "CL-GS",
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2022,
-              "listed_qualified": true,
-              "entry_stage": "EL-GS",
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2023,
-              "listed_qualified": true,
-              "entry_stage": "CL-GS",
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2024,
-              "listed_qualified": true,
-              "entry_stage": "EL-LS",
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2025,
-              "listed_qualified": false,
-              "entry_stage": null,
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            }
-          ],
-          "individual_certification": {
-            "country": "EN",
-            "division": 1,
-            "club": "Manchester United",
-            "level": "TOP2",
-            "review_date": "2026-12-27",
-            "seasons": [
-              2021,
-              2022,
-              2023,
-              2024,
-              2025
-            ],
-            "provider_league_id": "l_4WFCIZ",
-            "provider_team_id": "t_2I313i",
-            "review_basis": "user_approved_united_historical_exception",
-            "rank_corroboration": [
-              [
-                2021,
-                6,
-                "https://www.premierleague.com/en/news/4076282"
-              ],
-              [
-                2022,
-                3,
-                "https://www.premierleague.com/en/news/4076282"
-              ],
-              [
-                2023,
-                8,
-                "https://www.premierleague.com/en/news/4076282"
-              ],
-              [
-                2024,
-                15,
-                "https://www.premierleague.com/en/news/4322001"
-              ],
-              [
-                2025,
-                3,
-                "https://www.premierleague.com/en/tables/premier-league/2025-26"
-              ]
-            ],
-            "ten_year_ranks": [
-              [
-                2016,
-                6
-              ],
-              [
-                2017,
-                2
-              ],
-              [
-                2018,
-                6
-              ],
-              [
-                2019,
-                3
-              ],
-              [
-                2020,
-                2
-              ],
-              [
-                2021,
-                6
-              ],
-              [
-                2022,
-                3
-              ],
-              [
-                2023,
-                8
-              ],
-              [
-                2024,
-                15
-              ],
-              [
-                2025,
-                3
-              ]
-            ],
-            "ten_year_rank_source": "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History",
-            "historical_title_evidence": {
-              "titles": 20,
-              "source_url": "https://www.manutd.com/en/club/history/trophy-room"
-            },
-            "market_comparisons": [
-              [
-                2021,
-                4,
-                4,
-                769.15
-              ],
-              [
-                2022,
-                4,
-                4,
-                847.75
-              ],
-              [
-                2023,
-                6,
-                6,
-                808.35
-              ],
-              [
-                2024,
-                5,
-                5,
-                825
-              ],
-              [
-                2025,
-                6,
-                6,
-                774.6
-              ]
-            ],
-            "europe_participation_years": [
-              2021,
-              2022,
-              2023,
-              2024
-            ],
-            "documented_nonparticipation": [
-              {
-                "season_start": 2025,
-                "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2182eec9c6f2-0b6ba68925e0-1000--manchester-united-in-the-2026-27-champions-league-what-are-t/"
-              }
-            ],
-            "rationale": "Previously user-approved TOP2 historical exception; five-season league recurrence only 2/5 top four, four European seasons, 20 historic titles, five complete relative squad valuations. Ten-year ranks from independent secondary club history, five recent ranks corroborated by the league. No selection implied.",
-            "archive": "docs/individual-club-certifications-2026-12-27.json",
-            "scope": "club_structural_only"
-          },
-          "ordinary_opponent_profile": null,
-          "team_id": "t_2I313i",
-          "league_id": "l_4WFCIZ",
-          "season": "2026/2027"
-        },
-        "away": {
-          "club": "Nottingham Forest",
-          "country": "EN",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [
-            {
-              "season": 2024,
-              "stage": "overall_final",
-              "club": "Nottingham Forest",
-              "rank": 7,
-              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "official_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Nottingham Forest",
-              "rank": 16,
-              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "official_final_table"
-            }
-          ],
-          "secondary_final_observations": [
-            {
-              "season": 2022,
-              "stage": "overall_final",
-              "club": "Nottingham Forest",
-              "rank": 16,
-              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2023,
-              "stage": "overall_final",
-              "club": "Nottingham Forest",
-              "rank": 17,
-              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2022,
-            2023
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [
-            2024,
-            2025
-          ],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "verified_d1_membership_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "continuous_d1_five_seasons": false,
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [
-            {
-              "club": "Nottingham Forest",
-              "from_season_start": 2021,
-              "to_season_start": 2022,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "england_sporting_history.json",
-                "reviewed_date": "2026-12-21",
-                "source_url": "https://www.rsssf.org/tablese/eng2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 24
-              },
-              "to_evidence": {
-                "archive": "england_sporting_history.json",
-                "reviewed_date": "2026-12-21",
-                "source_url": "https://www.rsssf.org/tablese/eng2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 20
-              }
-            }
-          ],
-          "season_market_comparisons": [
-            {
-              "club": "Nottingham Forest",
-              "eur_m": 376.25,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2022",
-              "rank_min": 15,
-              "rank_max": 15,
-              "season_start": 2022,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2022",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Nottingham Forest",
-              "eur_m": 501.35,
-              "row_source_url": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1/saison_id/2023",
-              "rank_min": 10,
-              "rank_max": 10,
-              "season_start": 2023,
-              "source_url": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1/saison_id/2023",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Nottingham Forest",
-              "eur_m": 481.3,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2024",
-              "rank_min": 12,
-              "rank_max": 12,
-              "season_start": 2024,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2024",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Nottingham Forest",
-              "eur_m": 638.67,
-              "row_source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2025",
-              "rank_min": 10,
-              "rank_max": 10,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.fr/premier-league/startseite/wettbewerb/GB1/saison_id/2025",
-              "review_date": "2026-12-27",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 20,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
-            2021
-          ],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2022,
-              2023,
-              2024,
-              2025
-            ],
-            "missing_seasons": [
-              2021
-            ],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2022,
-              "stage": "regular_season",
-              "rank": 16,
-              "club": "Nottingham Forest",
-              "source_url": "https://www.rsssf.org/tablese/eng2023.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2023,
-              "stage": "regular_season",
-              "rank": 17,
-              "club": "Nottingham Forest",
-              "source_url": "https://www.rsssf.org/tablese/eng2024.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2024,
-              "stage": "regular_season",
-              "rank": 7,
-              "club": "Nottingham Forest",
-              "source_url": "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1",
-              "source_type": "official_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 16,
-              "club": "Nottingham Forest",
-              "source_url": "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025",
-              "source_type": "official_final_table",
-              "reviewed_date": "2026-12-21",
-              "archive": "england_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [
-            2021
-          ],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "european_qualification_coverage": [
-            {
-              "season_start": 2021,
-              "listed_qualified": false,
-              "entry_stage": null,
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2022,
-              "listed_qualified": false,
-              "entry_stage": null,
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2023,
-              "listed_qualified": false,
-              "entry_stage": null,
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2024,
-              "listed_qualified": false,
-              "entry_stage": null,
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            },
-            {
-              "season_start": 2025,
-              "listed_qualified": true,
-              "entry_stage": "EL-LS",
-              "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
-              "source_kind": "secondary_qualification_list",
-              "reviewed_date": "2026-12-27",
-              "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-            }
-          ],
-          "individual_certification": null,
-          "ordinary_opponent_profile": null,
-          "team_id": "t_0msSwp",
-          "league_id": "l_4WFCIZ",
-          "season": "2026/2027"
-        }
-      },
-      "fixture_hold": null,
-      "negative_top_evidence": null,
-      "structural_admission": false,
-      "context_roster_ids": [
-        "t_0BrMnM",
-        "t_0C4xyR",
-        "t_0HV3k6",
-        "t_0UCNPX",
-        "t_0msSwp",
-        "t_19Nr9K",
-        "t_1c1ZPD",
-        "t_1gkhxH",
-        "t_1iaglr",
-        "t_21IR9d",
-        "t_2C9laO",
-        "t_2I313i",
-        "t_2eQl9k",
-        "t_2ihyjC",
-        "t_2xPV6y",
-        "t_3eV7Ev",
-        "t_4A7FfD",
-        "t_4R934X",
-        "t_4RqKpo",
-        "t_4bz4EP"
-      ],
-      "official_context_snapshot": null,
-      "official_fixture_check": {
-        "match_id": "m_1i4sM0",
-        "research_identity": {
-          "league_id": "l_4WFCIZ",
-          "season": "2026/2027",
-          "home_team_id": "t_2I313i",
-          "away_team_id": "t_0msSwp"
-        },
-        "kickoff_datetime_utc": "2026-12-27T16:30:00Z",
-        "division": 1,
-        "competition_type": "league",
-        "confirmed": true,
-        "source_url": "https://www.premierleague.com/en/news/4774126/ticket-details-manchester-united-a",
-        "corroborating_source": "https://www.manutd.com/en/news/tickets-for-united-against-forest-sunderland-dec-2026",
-        "reviewed_at": "2026-12-27T05:25:59.721922+00:00",
-        "note": "The league and home club both confirm date, kickoff and Old Trafford. No table or stake inferred."
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [
-            {
-              "season": 2022,
-              "target_rank": 3,
-              "opponent_rank": 16,
-              "target_eur_m": 847.75,
-              "opponent_eur_m": 376.25,
-              "target_market_rank_max": 4,
-              "opponent_market_rank_min": 15,
-              "joint_superiority": true
-            },
-            {
-              "season": 2023,
-              "target_rank": 8,
-              "opponent_rank": 17,
-              "target_eur_m": 808.35,
-              "opponent_eur_m": 501.35,
-              "target_market_rank_max": 6,
-              "opponent_market_rank_min": 10,
-              "joint_superiority": true
-            },
-            {
-              "season": 2024,
-              "target_rank": 15,
-              "opponent_rank": 7,
-              "target_eur_m": 825.0,
-              "opponent_eur_m": 481.3,
-              "target_market_rank_max": 5,
-              "opponent_market_rank_min": 12,
-              "joint_superiority": false
-            },
-            {
-              "season": 2025,
-              "target_rank": 3,
-              "opponent_rank": 16,
-              "target_eur_m": 774.6,
-              "opponent_eur_m": 638.67,
-              "target_market_rank_max": 6,
-              "opponent_market_rank_min": 10,
-              "joint_superiority": true
-            }
-          ],
-          "target_level": "TOP2",
-          "opponent_level": null,
-          "ordinary_opponent": false
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_4AXxqK",
-            "m_1J5cPp",
-            "m_11rrz2",
-            "m_19lbOW",
-            "m_16T36B"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 5,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "shots": {
-              "superior_matches": 5,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "shots_on_target": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "corners": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_3xkED2",
-            "m_1mNrnL",
-            "m_1gWkas",
-            "m_0KIY6O",
-            "m_05rh5S"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots_on_target": {
-              "superior_matches": 4,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "corners": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            }
-          }
-        }
-      }
-    },
     {
       "match_id": "m_33zHjW",
       "league": "First Division A",
@@ -4101,8 +2892,39 @@
           "sporting_context_observations": [],
           "verified_d1_membership_years": [],
           "continuous_d1_five_seasons": false,
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Ironi Tiberias",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              }
+            }
+          ],
           "season_market_comparisons": [
             {
               "club": "Ironi Tiberias",
@@ -4306,7 +3128,12 @@
           "sporting_context_observations": [],
           "verified_d1_membership_years": [],
           "continuous_d1_five_seasons": false,
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -30247,7 +29074,12 @@
           "sporting_context_observations": [],
           "verified_d1_membership_years": [],
           "continuous_d1_five_seasons": false,
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -30452,7 +29284,12 @@
           "sporting_context_observations": [],
           "verified_d1_membership_years": [],
           "continuous_d1_five_seasons": false,
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "season_market_comparisons": [
             {
@@ -34447,12 +33284,13 @@
     }
   ],
   "excluded": {
-    "team_goal_facts_failed": 181,
-    "ldem_facts_failed": 108,
+    "invalid_or_non_prematch": 1,
+    "team_goal_facts_failed": 180,
+    "ldem_facts_failed": 107,
     "outside_approved_scope": 67
   },
   "counts": {
-    "team_goal_D1": 26,
+    "team_goal_D1": 25,
     "team_goal_D2": 21,
     "ldem_D1": 4,
     "ldem_D2": 2
@@ -41683,20 +40521,20 @@
   },
   "structural_review": {
     "status_counts": {
-      "structural_review_pending": 52,
+      "structural_review_pending": 51,
       "documented_non_top12": 1
     },
-    "unique_clubs": 70,
-    "clubs_with_approved_level": 3,
-    "clubs_with_five_single_rank_observations": 25,
+    "unique_clubs": 68,
+    "clubs_with_approved_level": 2,
+    "clubs_with_five_single_rank_observations": 24,
     "clubs_with_five_official_final_years": 2,
     "clubs_with_market_observations": 10,
-    "clubs_with_season_market_comparisons": 23,
-    "clubs_with_five_comparable_season_market_years": 13,
+    "clubs_with_season_market_comparisons": 21,
+    "clubs_with_five_comparable_season_market_years": 12,
     "clubs_with_division_transition_observations": 8,
-    "clubs_with_documented_market_requirement": 13,
-    "clubs_with_final_rank_market_review_ready": 11,
-    "certified_clubs": 3
+    "clubs_with_documented_market_requirement": 12,
+    "clubs_with_final_rank_market_review_ready": 10,
+    "certified_clubs": 2
   },
   "official_table_crosscheck": {
     "status": "source_not_reconciled",
@@ -41837,7 +40675,7 @@
   },
   "context_coverage": {
     "disparity_verified": 0,
-    "fixture_verified": 16,
+    "fixture_verified": 15,
     "stake_verified": 0
   },
   "structural_target_priorities": [
@@ -42446,5 +41284,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "b431a9e73b33b18097df976b4e227f2369f734a6",
-  "archive_commit": "1eff57e5e83fc51f9d150e3ac1e77bf909c04894"
+  "archive_commit": "5be03169b843a02d33ad960b7ab5e7aabbc1ff9e"
 }

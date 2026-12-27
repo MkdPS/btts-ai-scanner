@@ -1,262 +1,12 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T16:19:38.041280+00:00",
+  "updated_at": "2026-12-27T16:24:01.382721+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T16:19:15.842481+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "production_selections": 0,
   "rows": [],
   "queue": [
-    {
-      "match_id": "m_1i4sM0",
-      "league": "Premier League",
-      "home_team": "Manchester United",
-      "away_team": "Nottingham Forest",
-      "kickoff_datetime_utc": "2026-12-27T16:30:00Z",
-      "method": "team_goal",
-      "side": "home",
-      "division": 1,
-      "missing": [
-        "approved_structural_levels",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "structural_review_pending",
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_4AXxqK",
-            "m_1J5cPp",
-            "m_11rrz2",
-            "m_19lbOW",
-            "m_16T36B"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 5,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "shots": {
-              "superior_matches": 5,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "shots_on_target": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "corners": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_3xkED2",
-            "m_1mNrnL",
-            "m_1gWkas",
-            "m_0KIY6O",
-            "m_05rh5S"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots_on_target": {
-              "superior_matches": 4,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "corners": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [
-            {
-              "season": 2022,
-              "target_rank": 3,
-              "opponent_rank": 16,
-              "target_eur_m": 847.75,
-              "opponent_eur_m": 376.25,
-              "target_market_rank_max": 4,
-              "opponent_market_rank_min": 15,
-              "joint_superiority": true
-            },
-            {
-              "season": 2023,
-              "target_rank": 8,
-              "opponent_rank": 17,
-              "target_eur_m": 808.35,
-              "opponent_eur_m": 501.35,
-              "target_market_rank_max": 6,
-              "opponent_market_rank_min": 10,
-              "joint_superiority": true
-            },
-            {
-              "season": 2024,
-              "target_rank": 15,
-              "opponent_rank": 7,
-              "target_eur_m": 825.0,
-              "opponent_eur_m": 481.3,
-              "target_market_rank_max": 5,
-              "opponent_market_rank_min": 12,
-              "joint_superiority": false
-            },
-            {
-              "season": 2025,
-              "target_rank": 3,
-              "opponent_rank": 16,
-              "target_eur_m": 774.6,
-              "opponent_eur_m": 638.67,
-              "target_market_rank_max": 6,
-              "opponent_market_rank_min": 10,
-              "joint_superiority": true
-            }
-          ],
-          "target_level": "TOP2",
-          "opponent_level": null,
-          "ordinary_opponent": false
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": true
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
-        "target": {
-          "team_id": "t_2I313i",
-          "team_name": "Manchester United",
-          "played": 16,
-          "wins": 2,
-          "draws": 5,
-          "losses": 9,
-          "goals_for": 21,
-          "goals_against": 35,
-          "points": 11,
-          "sporting_points": 11,
-          "administrative_delta": 0,
-          "goal_difference": -14,
-          "rank_min": 20,
-          "rank_max": 20
-        },
-        "opponent": {
-          "team_id": "t_0msSwp",
-          "team_name": "Nottingham Forest",
-          "played": 16,
-          "wins": 4,
-          "draws": 6,
-          "losses": 6,
-          "goals_for": 17,
-          "goals_against": 21,
-          "points": 18,
-          "sporting_points": 18,
-          "administrative_delta": 0,
-          "goal_difference": -4,
-          "rank_min": 13,
-          "rank_max": 14
-        },
-        "gap_above": 1,
-        "gap_below": null,
-        "latest_match_date": "2026-12-26"
-      }
-    },
     {
       "match_id": "m_33zHjW",
       "league": "First Division A",
@@ -11524,7 +11274,7 @@
     }
   ],
   "counts": {
-    "team_goal_D1": 26,
+    "team_goal_D1": 25,
     "team_goal_D2": 21,
     "ldem_D1": 4,
     "ldem_D2": 2
@@ -11668,7 +11418,7 @@
   },
   "context_coverage": {
     "disparity_verified": 0,
-    "fixture_verified": 16,
+    "fixture_verified": 15,
     "stake_verified": 0
   },
   "structural_target_priorities": [
