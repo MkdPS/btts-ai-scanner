@@ -54,3 +54,33 @@ class IndividualCertificationTests(unittest.TestCase):
             self.assertEqual(r["rows"][0]["structural_admission"],expected)
             self.assertIn("stake",r["rows"][0]["missing"])
             self.assertEqual(r["production_selections"],0)
+
+    def test_explicit_manchester_united_exception_mixed_finals(self):
+        from experiments.academy.individual_certification import bound
+        def get(cutoff="2026-12-27"):
+            return dossier("EN",1,"Manchester United","2026/2027",cutoff,self.data)
+        d=get()
+        self.assertEqual(d["certified_level"],"TOP2")
+        self.assertTrue(bound(d,"l_4WFCIZ","t_2I313i"))
+        self.assertFalse(bound(d,"l_4WFCIZ","wrong"))
+        self.assertEqual(d["official_final_years"],[2024,2025])
+        self.assertEqual(d["secondary_final_years"],[2021,2022,2023])
+        self.assertEqual(d["division_transition_coverage_years"],[2022,2023,2024,2025])
+        self.assertEqual([x["listed_qualified"] for x in d["european_qualification_coverage"]],[True,True,True,True,False])
+        self.assertFalse(get("2026-12-26")["certified"])
+        self.assertFalse(dossier("EN",1,"Arsenal","2026/2027","2026-12-27",self.data)["certified"])
+        r=next(r for r in self.data[6]["clubs"] if r["club"]=="Manchester United")
+        r["ten_year_ranks"][0][1]=1
+        self.assertFalse(get()["certified"])
+
+    def test_english_ordinary_profiles_and_mixed_disparity(self):
+        from experiments.academy.opponent_profiles import bound
+        from experiments.academy.context_v3 import disparity
+        home=dossier("EN",1,"Manchester United","2026/2027","2026-12-27",self.data)
+        away=dossier("EN",1,"Everton","2026/2027","2026-12-27",self.data)
+        self.assertTrue(bound(away,"l_4WFCIZ","t_21IR9d","2026/2027"))
+        self.assertFalse(away["certified"])
+        self.assertIsNone(dossier("EN",1,"Chelsea","2026/2027","2026-12-27",self.data)["ordinary_opponent_profile"])
+        c=disparity(dict(side="home",structural_admission=True,structural_dossiers={"home":home,"away":away}))
+        self.assertTrue(c["decision"])
+        self.assertEqual(len(c["comparison"]),5)
