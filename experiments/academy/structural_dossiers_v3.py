@@ -140,6 +140,69 @@ def expert_bound(d, league, team, season):
     return bool(e and (e["league_id"], e["team_id"], e["season"]) == (league, team, season))
 
 
+def expert_documented_level(d, ident, side):
+    """Use a specifically approved expert category only with five actual comparative seasons.
+    Never mark the category as independently DATA-certified.
+    """
+    if not isinstance(d,dict) or not isinstance(ident,dict) or side not in ("home","away"):
+        return None
+    league,team,season=ident.get("league_id"),ident.get(side+"_team_id"),ident.get("season")
+    e=d.get("user_expert_validation") or {}
+    if (not expert_bound(d,league,team,season)
+        or (d.get("league_id"),d.get("team_id"),d.get("season"))!=(league,team,season)
+        or d.get("division")!=1 or d.get("final_rank_market_review_ready") is not True):
+        return None
+    years=d.get("expected_seasons")
+    if (not isinstance(years,list) or len(years)!=5 or any(type(y) is not int for y in years)
+        or years!=list(range(years[0],years[0]+5)) or season!=f"{years[-1]+1}/{years[-1]+2}"
+        or d.get("comparable_season_market_years")!=years):
+        return None
+    finals=[r for r in d.get("official_final_observations",[])+d.get("secondary_final_observations",[])
+            if r.get("season") in years]
+    if sorted(r["season"] for r in finals)!=years:
+        return None
+    level=e.get("expert_classification")
+    if level in LEVELS[:4] and d.get("user_approved_level")==level:
+        return level
+    if level=="HORS_TOP" and d.get("user_approved_level") is None:
+        return level
+    return None
+
+
+def expert_match_levels(row):
+    """An explicit expert decision plus full comparative records is an alternate
+    category source, not a bypass of match-specific disparity or eligibility.
+    """
+    try:
+        ident=row["research_identity"]; side=row["side"]
+        other="away" if side=="home" else "home"
+        if row.get("division")!=1 or side not in ("home","away") or (
+            row.get("method")=="ldem" and side!="away"):
+            return None
+        a,b=row["structural_dossiers"][side],row["structural_dossiers"][other]
+        if (a.get("country"),a.get("division"),a.get("expected_seasons"))!=(
+            b.get("country"),b.get("division"),b.get("expected_seasons")):
+            return None
+        def profile(d,role):
+            league,team,season=ident["league_id"],ident[role+"_team_id"],ident["season"]
+            if (d.get("league_id"),d.get("team_id"),d.get("season"))!=(league,team,season):
+                return None,None
+            if individual_certification.bound(d,league,team):
+                return d.get("certified_level"),"data"
+            if opponent_profiles.bound(d,league,team,season):
+                return "HORS_TOP","data"
+            level=expert_documented_level(d,ident,role)
+            return level,"expert" if level else None
+        tl,tb=profile(a,side); ol,ob=profile(b,other)
+        eligible=LEVELS[:2] if side=="away" else LEVELS[:3]
+        if ("expert" not in (tb,ob) or tl not in eligible
+            or not (ol=="HORS_TOP" or (ol in LEVELS[:4] and LEVELS.index(tl)<LEVELS.index(ol)))):
+            return None
+        return dict(target_level=tl,opponent_level=ol,target_basis=tb,opponent_basis=ob)
+    except (TypeError,KeyError,AttributeError,ValueError):
+        return None
+
+
 def dossier(country, division, name, season, cutoff, datasets):
     history, decisions, market = datasets[:3]
     seasonal_tables = datasets[3] if len(datasets) > 3 else []
@@ -330,8 +393,10 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         hold = fixture_hold(r, registry, now)
         contradiction = negative_top_evidence(ident, registry, now.date().isoformat()) if division == 1 and r["side"] == "away" else None
         opponent = club_info["away" if r["side"] == "home" else "home"]
-        structural_pass = bool(target.get("certified") and (opponent.get("certified") or opponent.get("ordinary_opponent_profile")) and
+        data_pass = bool(target.get("certified") and (opponent.get("certified") or opponent.get("ordinary_opponent_profile")) and
                                target.get("certified_level") in eligible and not hold and not contradiction)
+        expert_pass = bool(not hold and not contradiction and expert_match_levels(dict(r,structural_dossiers=club_info)))
+        structural_pass = data_pass or expert_pass
         if hold:
             state = "official_fixture_hold"
         elif (target.get("user_expert_validation") or {}).get("expert_classification") == "HORS_TOP":
@@ -342,13 +407,16 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
             state = "structural_evidence_conflict"
         elif contradiction:
             state = "documented_non_top12"
-        elif structural_pass:
+        elif data_pass:
             state = "structural_certified"
+        elif expert_pass:
+            state = "structural_expert_documented"
         else:
             state = "structural_review_pending"
         r.update(structural_status=state, structural_dossiers=club_info,
                  fixture_hold=hold, negative_top_evidence=contradiction,
-                 structural_admission=structural_pass)
+                 structural_admission=structural_pass,
+                 structural_admission_basis="data" if data_pass else "expert_with_five_season_evidence" if expert_pass else None)
         if structural_pass and isinstance(r.get("missing"),list):
             r["missing"] = [v for v in r["missing"] if v != "approved_structural_levels"]
         counts[state] += 1
