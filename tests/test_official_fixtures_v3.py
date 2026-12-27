@@ -194,6 +194,23 @@ class FixtureTests(unittest.TestCase):
                 self.assertIsNone(f.assemble_daily_snapshot(p,cache,c,r,reg,self.now))
                 self.assertEqual(p["official_round_collection"]["status"],"not_verified")
 
+    def test_expired_positive_snapshot_can_be_refreshed_without_erasing_history(self):
+        html,cards,raw,report=self.complete_day()
+        expired={"league_id":f.LEAGUE,"season":"2026/2027","verified":True,
+                 "as_of":"2026-12-25T13:56:00Z","table_source":f.TABLE_SOURCE,
+                 "calendar_source":f.SOURCE,"rules_source":f.RULES_SOURCE}
+        reg={**self.registry,"snapshots":[expired]}
+        result=f.collect(report,self.cache,reg,self.now,lambda:html,scan_matches=raw)
+        self.assertEqual(len(result["snapshots"]),2)
+        self.assertEqual(len(result["fixture_checks"]),1)
+        self.assertEqual(reg["snapshots"],[expired])
+        context_v3.enrich(report,self.cache,result,self.now)
+        self.assertTrue(self.row["automatic_context"]["official"]["stake"])
+        for blocked in (dict(expired,verified=False),dict(expired,as_of=None),
+                        dict(expired,as_of="2026-12-27T13:56:00Z")):
+            self.assertIsNone(f.assemble_daily_snapshot(report,self.cache,cards,raw,
+                {**self.registry,"snapshots":[blocked]},self.now))
+
 
 if __name__=="__main__":
     unittest.main()

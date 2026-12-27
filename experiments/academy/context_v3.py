@@ -48,6 +48,24 @@ def merge_registries(seed, refreshed):
     return {"schema":SCHEMA,"snapshots":seed.get("snapshots",[])+refreshed.get("snapshots",[]),
             "fixture_checks":seed.get("fixture_checks",[])+refreshed.get("fixture_checks",[])}
 
+
+def active_registry(registry, now):
+    """Keep the source history, but expire dated positive table snapshots.
+
+    Stale verified standings cannot support a new selection and must not
+    veto a fresh official collection. Explicit negatives, malformed/future
+    timestamps, competing current snapshots and all manual fixture checks
+    remain blocking. No existing freshness window is extended.
+    """
+    def expired(snapshot):
+        stamp=timestamp(snapshot.get("as_of"))
+        return (snapshot.get("verified") is True and stamp is not None
+                and now-stamp>timedelta(hours=24)
+                and all(official_url(snapshot.get(k),snapshot.get("league_id"))
+                        for k in ("table_source","calendar_source","rules_source")))
+    return {**registry,"snapshots":[s for s in registry.get("snapshots",[]) if not expired(s)]}
+
+
 def market_rows(d):
     rows=[r for r in d.get("season_market_comparisons",[]) if r.get("effective_date") is None
           and r.get("historical_roster_matches_archive") is True]
@@ -207,6 +225,7 @@ def verified_fixture(row, check, now):
 def enrich(report,cache,registry,now):
     if report.get("status")!="fresh":return report
     from .qualitative_context_v3 import evaluate as evaluate_qualitative
+    registry=active_registry(registry,now)
     counts=Counter(); qualitative_counts=Counter(); priorities={}
     for r in report["rows"]:
         ident=r["research_identity"];league=ident["league_id"]
