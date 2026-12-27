@@ -1,0 +1,144 @@
+"""Public official table cross-check, independent from match admission.
+
+The source's own timestamp and the exact provider roster must agree. A table
+alone does not establish a sporting stake; no official calendar is inferred.
+"""
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from urllib.request import Request, build_opener
+from urllib.error import URLError
+from zoneinfo import ZoneInfo
+import re
+
+from .complementary_v3 import NoRedirect
+from app.prospective_audit import timestamp
+
+LEAGUE = "l_1LMdEO"
+SOURCE = "https://spfl.co.uk/league/premiership/table"
+SOURCE_PATH = "/league/premiership/table"
+HEADERS = ["Pos", "Team", "Pld", "Gd", "Pts"]
+ALIASES = {"Dundee": "Dundee FC"}
+
+
+class Tables(HTMLParser):
+    """Extract table cells and the immediately following source timestamp/link."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables = []
+        self.table = self.row = self.cell = self.paragraph = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.table = {"rows": [], "timestamps": [], "links": []}
+            self.tables.append(self.table)
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+        elif tag == "p" and self.table is None and self.tables:
+            self.paragraph = []
+        elif tag == "a" and self.table is None and self.tables:
+            href = dict(attrs).get("href", "").strip()
+            self.tables[-1]["links"].append(href)
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+        if self.paragraph is not None:
+            self.paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.table["rows"].append(self.row)
+            self.row = None
+        elif tag == "table":
+            self.table = self.row = self.cell = None
+        elif tag == "p" and self.paragraph is not None:
+            value = " ".join("".join(self.paragraph).split())
+            if value.startswith("Updated at"):
+                self.tables[-1]["timestamps"].append(value)
+            self.paragraph = None
+
+
+def parse_spfl(html, cache, now):
+    parser = Tables()
+    parser.feed(html)
+    tables = [t for t in parser.tables if t["rows"] and t["rows"][0] == HEADERS
+              and SOURCE_PATH in t["links"]]
+    if len(tables) != 1 or len(tables[0]["timestamps"]) != 1:
+        raise ValueError("ambiguous_official_table")
+    table = tables[0]
+    stamp = datetime.strptime(table["timestamps"][0], "Updated at %d/%m/%Y at %H:%M")
+    as_of = stamp.replace(tzinfo=ZoneInfo("Europe/London")).astimezone(timezone.utc)
+    if not as_of <= now or now-as_of > timedelta(hours=24):
+        raise ValueError("stale_official_table")
+    lc = cache.get("leagues", {}).get(LEAGUE, {})
+    year = as_of.year if as_of.month >= 7 else as_of.year-1
+    season = f"{year}/{year+1}"
+    if lc.get("league_id") != LEAGUE or lc.get("season") != season:
+        raise ValueError("official_season_mismatch")
+    teams = lc.get("teams", {})
+    by_name = {v.get("team_name"): i for i,v in teams.items()}
+    if len(teams) != 12 or len(by_name) != 12:
+        raise ValueError("official_roster_mismatch")
+    rows = []
+    for rank, record in enumerate(table["rows"][1:], 1):
+        if len(record) != 5:
+            raise ValueError("invalid_official_row")
+        position, name, played, gd, points = record
+        name = ALIASES.get(name, name)
+        if name not in by_name or not all(re.fullmatch(r"-?\d+", v) for v in (position,played,gd,points)):
+            raise ValueError("official_identity_mismatch")
+        position, played, gd, points = map(int,(position,played,gd,points))
+        if position != rank or not 1 <= played <= 38 or points > 3*played:
+            raise ValueError("invalid_official_row")
+        rows.append(dict(team_id=by_name[name],team_name=name,rank_min=rank,rank_max=rank,
+                         played=played,goal_difference=gd,points=points))
+    if (len(rows)!=12 or {r["team_id"] for r in rows}!=set(teams)
+        or [r["points"] for r in rows]!=sorted((r["points"] for r in rows),reverse=True)
+        or sum(r["played"] for r in rows)%2 or sum(r["goal_difference"] for r in rows)!=0):
+        raise ValueError("inconsistent_official_table")
+    return dict(league_id=LEAGUE,season=season,source=SOURCE,official=True,as_of=as_of.isoformat(),standings=rows)
+
+
+def fetch_spfl():
+    request = Request(SOURCE, headers={"Accept":"text/html","User-Agent":"FootballAI-Scanner/1.0 (public league table verification)"})
+    with build_opener(NoRedirect()).open(request, timeout=8) as response:
+        if response.geturl()!=SOURCE or response.headers.get_content_type()!="text/html":
+            raise ValueError("unexpected_official_response")
+        raw=response.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError("oversized_official_response")
+        return raw.decode(response.headers.get_content_charset() or "utf-8")
+
+
+def enrich(report, cache, now, fetch=fetch_spfl):
+    if report.get("status")!="fresh" or not any(r.get("research_identity",{}).get("league_id")==LEAGUE for r in report.get("rows",[])):
+        return report
+    try:
+        table=parse_spfl(fetch(),cache,now)
+    except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
+        report["official_table_crosscheck"]={"status":"unavailable","source":SOURCE}
+        return report
+    report["official_table_crosscheck"]={"status":"verified",**table}
+    rows=table["standings"]
+    by_id={r["team_id"]:r for r in rows}
+    for r in report["rows"]:
+        ident=r["research_identity"]
+        if ident.get("league_id")!=LEAGUE or ident.get("season")!=table["season"]:continue
+        side=r["side"]; target=by_id.get(ident.get(side+"_team_id"));other=by_id.get(ident.get(("away" if side=="home" else "home")+"_team_id"))
+        if not target or not other or target is other:continue
+        old=r.get("current_points")
+        points=target["points"]
+        archive_delta=None
+        if isinstance(old,dict) and isinstance(old.get("target"),dict):
+            archive_delta=points-old["target"]["points"]
+        r["current_points"]={"source":SOURCE,"official":True,"as_of":table["as_of"],
+            "target":target,"opponent":other,
+            "gap_above":min((v["points"]-points for v in rows if v["points"]>points),default=None),
+            "gap_below":min((points-v["points"] for v in rows if v["points"]<points),default=None),
+            "archive_target_points_delta":archive_delta}
+        r["archive_current_points"]=old
+    return report
