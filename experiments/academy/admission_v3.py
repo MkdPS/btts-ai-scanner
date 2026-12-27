@@ -38,7 +38,7 @@ def decide(r,review,now):
             or not kick or not checked or not checked<=now<kick-timedelta(minutes=10) or now.date()!=kick.date()
             or checked.date()!=now.date() or review.get("protocol")!=PROTOCOL
             or any(review.get(k)!=r[k] for k in ("match_id","method","side","division","research_identity","kickoff_datetime_utc","flags"))
-            or r.get("structural_admission") is not True or r.get("fixture_hold") or r.get("negative_top_evidence")
+            or r.get("structural_admission") is not True or r.get("history_refresh_required") is True or r.get("fixture_hold") or r.get("negative_top_evidence")
             or set(r["flags"])!=FACTS[method] or not all(v is True for v in r["flags"].values())):return False
         # Independently sourced calendar evidence, not merely the provider label.
         ev=review.get("fixture_evidence"); day=kick.date().isoformat()
@@ -138,7 +138,7 @@ def build(state,work,reviews,archive,now):
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
-            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points")}
+            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points","history_refresh_required")}
             # Display machine-verified evidence separately, not as strict admission.
             item["missing"]=queue_missing(r,review,now)
             queue.append(item)
