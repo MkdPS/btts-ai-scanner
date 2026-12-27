@@ -27,7 +27,7 @@ def club_level(d,ident,side):
     return LEVELS.get(level)
 
 
-def recent_level(g,now,roster):
+def recent_level(g,now,roster,ident=None):
     st=g.get("opponent_structure") or {}
     if (g.get("opponent_id") not in roster or st.get("as_of")!=now.date().isoformat()
             or st.get("basis")!=BASIS):
@@ -36,6 +36,22 @@ def recent_level(g,now,roster):
         return LEVELS.get(st.get("level"))
     if st.get("status")=="documented_ordinary" and st.get("level") is None:
         return "ordinary"
+    if st.get("status") in ("expert_documented_top","expert_documented_ordinary"):
+        e=st.get("expert_evidence") or {}
+        try:
+            year=int(ident["season"].split("/")[0])
+            if ((e.get("team_id"),e.get("league_id"),e.get("season"))!=
+                (g["opponent_id"],ident["league_id"],ident["season"])
+                or e.get("comparative_seasons")!=list(range(year-5,year))
+                or not isinstance(e.get("decision_reference"),str) or not e["decision_reference"]
+                or not date.fromisoformat(e["decision_date"])<=now.date()):
+                return None
+            if st["status"]=="expert_documented_top" and e.get("classification")==st.get("level"):
+                return LEVELS.get(st["level"])
+            if st["status"]=="expert_documented_ordinary" and e.get("classification")=="HORS_TOP" and st.get("level") is None:
+                return "ordinary"
+        except (KeyError,TypeError,AttributeError,ValueError):
+            return None
     return None
 
 
@@ -138,19 +154,19 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
             if games is None:return out
             matched=[]
             for g in games:
-                v=recent_level(g,now,roster)
+                v=recent_level(g,now,roster,ident)
                 if g["goals_against"]>0 and (v=="ordinary" or (type(v) is int and type(level) is int and v>=level)):
                     matched.append(g["match_id"])
             base=flags.get("opponent_conceded_four_of_five_at_venue") is True and sum(g["goals_against"]>0 for g in games)>=4
             out["opponent_defensive_weakness"]={"decision":True if base and len(matched)>=2 else None,
                     "qualifying_matches":matched,"minimum":2,"window":"venue_last_five",
-                    "known_levels":sum(recent_level(g,now,roster) is not None for g in games)}
+                    "known_levels":sum(recent_level(g,now,roster,ident) is not None for g in games)}
         else:
             games=history_window(row,other,"last_five",now)
             if games is None:return out
             matched=[]
             for g in games:
-                v=recent_level(g,now,roster)
+                v=recent_level(g,now,roster,ident)
                 # Ordinary is not a ranked TOP category; two ordinary clubs
                 # have no proven equal level. A certified TOP is above it.
                 if g["goals_for"]>0 and type(v) is int and (level=="ordinary" or (type(level) is int and v<=level)):
@@ -159,7 +175,7 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
                   and sum(g["goals_for"] for g in games)>=7 and sum(g["goals_for"]>0 for g in games)>=4)
             out["outsider_offensive_behaviour"]={"decision":True if base and matched else None,
                     "qualifying_matches":matched,"minimum":1,"window":"last_five",
-                    "known_levels":sum(recent_level(g,now,roster) is not None for g in games)}
+                    "known_levels":sum(recent_level(g,now,roster,ident) is not None for g in games)}
     except (KeyError,AttributeError,TypeError,ValueError):
         return out
     return out

@@ -437,9 +437,23 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                     level = d.get("certified_level") if d.get("certified") is True else None
                     status = "certified_top" if level in LEVELS else (
                         "documented_ordinary" if d.get("ordinary_opponent_profile") else "unknown")
-                    g["opponent_structure"] = {"status": status, "level": level if status=="certified_top" else None,
+                    proof = None
+                    if status == "unknown":
+                        # Only the same identity-bound, independently documented
+                        # five-season expert category already accepted for fixtures.
+                        expert = expert_documented_level(d,dict(league_id=league,season=season,home_team_id=tid),"home")
+                        if expert:
+                            status = "expert_documented_ordinary" if expert=="HORS_TOP" else "expert_documented_top"
+                            level = None if expert=="HORS_TOP" else expert
+                            e=d["user_expert_validation"]
+                            proof=dict(team_id=tid,league_id=league,season=season,classification=expert,
+                                       decision_date=e["decision_date"],decision_reference=e["decision_reference"],
+                                       comparative_seasons=d["expected_seasons"])
+                    g["opponent_structure"] = {"status": status, "level": level if status in ("certified_top","expert_documented_top") else None,
                                                "as_of": now.date().isoformat(),
                                                "basis": "current_structural_registry_not_historical_rank"}
+                    if proof is not None:
+                        g["opponent_structure"]["expert_evidence"]=proof
                     key = (league, season, ident[role+"_team_id"], g.get("match_id"))
                     if key not in seen:
                         seen.add(key)

@@ -95,6 +95,21 @@ class QualitativeTests(unittest.TestCase):
         r["recent_match_ids"]["home"][0]="another"
         self.assertIsNone(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
 
+    def test_expert_opponent_level_requires_bound_evidence(self):
+        r=row("ldem")
+        g=r["history_evidence"]["home"]["last_five"]["matches"][2]
+        st=g["opponent_structure"]
+        st.update(status="expert_documented_top",level="TOP2")
+        self.assertIsNone(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+        st["expert_evidence"]=dict(team_id=g["opponent_id"],league_id=LEAGUE,season="2026/2027",
+            classification="TOP2",decision_reference="user_expert_batch",decision_date="2026-12-27",
+            comparative_seasons=YEARS)
+        self.assertTrue(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+        for key,bad in (("comparative_seasons",YEARS[:-1]),("team_id","other"),("decision_date","2026-12-28"),("classification","TOP1")):
+            good=st["expert_evidence"][key];st["expert_evidence"][key]=bad
+            self.assertIsNone(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+            st["expert_evidence"][key]=good
+
     def test_admission_recalculates_not_trust_report_and_history_hold(self):
         r=row("ldem")
         r["automatic_context"]={"qualitative":{"outsider_offensive_behaviour":{"decision":True}}}

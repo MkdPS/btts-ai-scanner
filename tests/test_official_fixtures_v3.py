@@ -93,6 +93,43 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(self.row["missing"],[])
         self.assertFalse(any(b["kind"]=="champions_league" for b in result["snapshots"][0]["boundaries"]))
 
+    def split_slate(self):
+        html,cards,raw,report=self.complete_day()
+        for c,r in zip(cards[3:],raw[3:]):
+            c["kickoff_datetime_utc"]="2026-12-28T19:45:00+00:00"
+            r["kickoff_datetime_utc"]=c["kickoff_datetime_utc"]
+        return cards,raw,report
+
+    def test_spread_out_complete_slate_automates_same_verified_stake(self):
+        cards,raw,report=self.split_slate()
+        snap=f.assemble_daily_snapshot(report,self.cache,cards,raw,self.registry,self.now)
+        self.assertIsNotNone(snap)
+        self.assertEqual(report["official_round_collection"]["slate_kind"],"complete_next_slate")
+        self.assertEqual(len(snap["fixtures"]),6)
+        context_v3.enrich(report,self.cache,{**self.registry,"snapshots":[snap]},self.now)
+        self.assertTrue(self.row["automatic_context"]["official"]["stake"])
+
+    def test_spread_out_slate_refuses_intervening_or_missing_fixtures(self):
+        from copy import deepcopy
+        cards,raw,report=self.split_slate()
+        for case in ("earlier", "missing", "extra_at_boundary", "started", "duplicate_club", "too_far"):
+            c,r,p=deepcopy((cards,raw,report))
+            if case=="earlier":
+                extra=deepcopy(r[0]);extra["match_id"]="earlier";extra["kickoff_datetime_utc"]="2026-12-27T18:00:00Z";r.append(extra)
+            if case=="missing":r.pop()
+            if case=="extra_at_boundary":
+                extra=deepcopy(c[-1]);extra["official_fixture_id"]="extra";c.append(extra)
+            if case=="started":
+                extra=deepcopy(r[0]);extra["match_id"]="started";extra["kickoff_datetime_utc"]="2026-12-27T16:00:00Z";extra["status"]="live";r.append(extra)
+            if case=="duplicate_club":c[0]["home_team_id"]=c[-1]["away_team_id"]
+            if case=="too_far":
+                for card,match in zip(c,r):
+                    card["kickoff_datetime_utc"]="2026-12-29T19:45:00Z"
+                    match["kickoff_datetime_utc"]=card["kickoff_datetime_utc"]
+            with self.subTest(case=case):
+                self.assertIsNone(f.assemble_daily_snapshot(p,self.cache,c,r,self.registry,self.now))
+                self.assertEqual(p["official_round_collection"]["status"],"not_verified")
+
     def test_day_snapshot_fails_closed(self):
         from copy import deepcopy
         html,cards,raw,report=self.complete_day()

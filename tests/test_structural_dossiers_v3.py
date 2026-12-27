@@ -155,6 +155,26 @@ class StructuralDossierTests(unittest.TestCase):
         self.assertFalse(r["structural_admission"])
         self.assertEqual(report["production_selections"],0)
 
+    def test_user_expert_recent_opponent_requires_full_comparative_evidence(self):
+        league="l_3FJFUl"; season="2026/2027"
+        names={"t_13gLEF":"Monaco","t_0QUJ2Y":"Nice","other":"Auxerre"}
+        ids=dict(league_id=league,season=season,home_team_id="t_13gLEF",away_team_id="other")
+        games=[dict(match_id="m1",opponent_id="t_0QUJ2Y",opponent_name="Nice"),
+               dict(match_id="m2",opponent_id="t_0QUJ2Y",opponent_name="Wrong name")]
+        r=dict(method="team_goal",side="home",match_id="m",kickoff_datetime_utc="2026-12-27T18:00:00Z",
+            home_team="Monaco",away_team="Auxerre",research_identity=ids,missing=["approved_structural_levels"],
+            history_evidence={"home":{"last_five":{"matches":games}}})
+        report=dict(status="fresh",rows=[r],production_selections=0)
+        cache={"leagues":{league:{"teams":{k:{"team_name":v} for k,v in names.items()}}}}
+        scope={"rows":[dict(provider_id=league,country="FR",division=1,status="provider_candidate_with_matches")]}
+        enrich(report,cache,scope,datetime(2026,12,27,12,tzinfo=timezone.utc),load(),{"records":[]})
+        self.assertEqual(games[0]["opponent_structure"]["status"],"expert_documented_top")
+        self.assertEqual(games[0]["opponent_structure"]["level"],"TOP4")
+        self.assertEqual(games[0]["opponent_structure"]["expert_evidence"]["comparative_seasons"],list(range(2021,2026)))
+        self.assertEqual(games[1]["opponent_structure"]["status"],"unknown")
+        self.assertFalse(r["structural_admission"])
+        self.assertEqual(report["production_selections"],0)
+
     def test_actual_archives_preserve_approved_and_germany(self):
         data=load()
         for country,club,level in (("CH","Young Boys","TOP1"),("CH","Basel","TOP2"),
