@@ -20,7 +20,11 @@ def club_level(d,ident,side):
         return LEVELS[d["certified_level"]]
     if d.get("ordinary_opponent_profile") and d.get("certified") is not True:
         return "ordinary"
-    return None
+    from .structural_dossiers_v3 import expert_documented_level
+    level=expert_documented_level(d,ident,side)
+    if level=="HORS_TOP":
+        return "ordinary"
+    return LEVELS.get(level)
 
 
 def recent_level(g,now,roster):

@@ -43,6 +43,38 @@ class StructuralDossierTests(unittest.TestCase):
         self.assertFalse(row["structural_admission"])
         self.assertIn("approved_structural_levels",row["missing"])
 
+    def test_expert_documented_disparity_not_match_admission(self):
+        from experiments.academy.context_v3 import disparity
+        from experiments.academy.admission_v3 import decide,FACTS,PROTOCOL
+        import copy
+        now=datetime(2026,12,27,22,tzinfo=timezone.utc)
+        ident=dict(league_id="l_3FJFUl",season="2026/2027",home_team_id="t_13gLEF",away_team_id="t_0QUJ2Y")
+        r=dict(method="team_goal",side="home",division=1,match_id="m",kickoff_datetime_utc="2027-01-02T12:00:00+00:00",
+               home_team="Monaco",away_team="Nice",research_identity=ident,missing=["approved_structural_levels","relative_strength","stake"],
+               flags=dict.fromkeys(FACTS["team_goal"],True))
+        cache={"leagues":{"l_3FJFUl":{"teams":{"t_13gLEF":{"team_name":"Monaco"},"t_0QUJ2Y":{"team_name":"Nice"}}}}}
+        scope={"rows":[dict(provider_id="l_3FJFUl",country="FR",division=1,status="provider_candidate_with_matches")]}
+        enrich(dict(status="fresh",rows=[r]),cache,scope,now,load(),{"schema":"academy-structural-evidence-v1","records":[]})
+        self.assertEqual(r["structural_status"],"structural_expert_documented")
+        self.assertTrue(r["structural_admission"])
+        self.assertTrue(disparity(r)["decision"])
+        self.assertEqual(disparity(r)["classification_basis"]["target_basis"],"expert")
+        self.assertEqual(len(disparity(r)["comparison"]),5)
+        self.assertFalse(r["structural_dossiers"]["home"]["certified"])
+        self.assertIn("stake",r["missing"])
+        for edit in ("binding","missing_market","missing_finals","rank_conflict","insufficient_superiority"):
+            bad=copy.deepcopy(r); d=bad["structural_dossiers"]["away"]
+            if edit=="binding":d["team_id"]="wrong"
+            if edit=="missing_market":d["comparable_season_market_years"].pop()
+            if edit=="missing_finals":d["secondary_final_observations"].pop()
+            if edit=="rank_conflict":d["official_final_observations"].append(d["secondary_final_observations"][0])
+            if edit=="insufficient_superiority":
+                for obs in d["secondary_final_observations"][:2]:obs["rank"]=1
+            self.assertIsNone(disparity(bad)["decision"],edit)
+        # Reversed TOP4 away remains ineligible; no fixture automatically selected.
+        self.assertIsNone(disparity(dict(r,side="away"))["decision"])
+        self.assertFalse(decide(r,{},now))
+
     def test_exact_alias_and_separate_evidence(self):
         d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
         self.assertEqual(d["user_approved_level"],"TOP2")

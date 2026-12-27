@@ -24,6 +24,13 @@ class AdmissionV3Tests(unittest.TestCase):
         self.work=dict(protocol="academy-v3",status="fresh",updated_at=NOW.isoformat(),scan_generated_at=NOW.isoformat(),history_generated_at=NOW.isoformat(),rows=[self.row],counts={})
         self.reviews={"protocol":PROTOCOL,"reviews":{key(self.row):self.review}}
 
+    def test_expert_path_never_allows_manual_disparity_override(self):
+        row=copy.deepcopy(self.row)
+        row["structural_admission_basis"]="expert_with_five_season_evidence"
+        # Even a complete manual context review cannot replace missing actual
+        # five-season comparisons for this alternate category path.
+        self.assertFalse(decide(row,self.review,NOW))
+
     def test_strict_context_and_optional_non_gate(self):
         self.row["complementary"]=None
         self.assertTrue(decide(self.row,self.review,NOW))
