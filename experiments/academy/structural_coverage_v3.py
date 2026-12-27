@@ -97,7 +97,10 @@ def build(scope, cache, now, datasets=None):
                 ten_year_official_final_recurrence=d["ten_year_official_final_recurrence"],
                 comparable_market_years=d["comparable_season_market_years"],
                 comparable_dated_market_years=d["comparable_dated_market_years"],
-                missing_dated_market_years=d["missing_verified_relative_market_seasons"],
+                # Optional date coverage, not an admission blocker.
+                missing_dated_market_years=sorted(set(d["expected_seasons"])-set(d["comparable_dated_market_years"])),
+                structural_market_requirement=d["structural_market_requirement"],
+                structural_pending=d["pending"],
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
                 division_transition_coverage_years=d["division_transition_coverage_years"],
@@ -112,6 +115,7 @@ def build(scope, cache, now, datasets=None):
             approved_decisions=sum(bool(c.get("approved_level")) for c in clubs),
             market_evidence=sum(bool(c.get("archived_market_count") or c.get("comparable_market_years")) for c in clubs),
             five_comparable_market_years=sum(len(c.get("comparable_market_years",[]))==5 for c in clubs),
+            market_requirement_documented=sum(c.get("structural_market_requirement",{}).get("status")=="documented" for c in clubs),
             sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
             division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
