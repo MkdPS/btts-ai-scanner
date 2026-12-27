@@ -106,6 +106,16 @@ def load(root=ROOT):
         for s in d.get("seasons", []):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
+    # Documentary D2 membership tables, not league activation or selection data.
+    d2path = root / "docs/priority-d2-rosters-2026-12-27.json"
+    if d2path.exists():
+        evidence = json.loads(d2path.read_text())
+        if evidence.get("schema") != "academy-priority-d2-rosters-v1" or evidence.get("production_activation") is not False:
+            raise ValueError("Invalid D2 membership archive")
+        for t in evidence["tables"]:
+            if t.get("country") not in ("IL","RO","ZA") or t.get("division") != 2:
+                raise ValueError("Invalid D2 scope")
+            histories[(t["country"],2)].append((d2path.name,evidence["review_date"],t))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
     return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root), qualification_coverage.load(root), opponent_profiles.load(root)
 
