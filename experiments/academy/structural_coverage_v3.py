@@ -84,16 +84,20 @@ def build(scope, cache, now, datasets=None):
             d=dossier(country,division,name,season,now.date().isoformat(),datasets)
             rec=recurrence(d)
             official=d["official_final_recurrence"]
+            secondary=d["secondary_final_recurrence"]
             decision=d.get("recorded_decision")
             if d["user_approved_level"] and decision:
                 observed_decisions.add((country,division,decision["club"]))
             priority="approved_decision" if d["user_approved_level"] else (
-                "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else rec)) else "standard")
+                "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
             league["clubs"].append(dict(team_id=tid,club=name,status="review_pending",priority=priority,
                 approved_level=d["user_approved_level"],rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
                 official_final_years=d["official_final_years"],
                 official_final_recurrence=official,
+                secondary_final_years=d["secondary_final_years"],
+                secondary_final_recurrence=secondary,
+                final_rank_market_review_ready=d["final_rank_market_review_ready"],
                 ten_year_official_final_recurrence=d["ten_year_official_final_recurrence"],
                 comparable_market_years=d["comparable_season_market_years"],
                 comparable_dated_market_years=d["comparable_dated_market_years"],
@@ -110,6 +114,8 @@ def build(scope, cache, now, datasets=None):
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
             five_consistent_stage_years=sum(bool(c.get("consistent_stage_recurrence")) for c in clubs),
             five_official_final_years=sum(len(c.get("official_final_years",[]))==5 for c in clubs),
+            five_secondary_final_years=sum(len(c.get("secondary_final_years",[]))==5 for c in clubs),
+            final_rank_market_review_ready=sum(bool(c.get("final_rank_market_review_ready")) for c in clubs),
             ten_official_final_years=sum(bool(c.get("ten_year_official_final_recurrence")) for c in clubs),
             sporting_screen=sum(c.get("priority")=="sporting_screen" for c in clubs),
             approved_decisions=sum(bool(c.get("approved_level")) for c in clubs),
