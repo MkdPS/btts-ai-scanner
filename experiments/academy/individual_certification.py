@@ -29,6 +29,18 @@ BATCH = {
     ("BE","Genk"): ("TOP2",[6,2,5,3,7]),
 }
 BATCH_DATE = "2026-12-27"
+UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
+UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
+UNITED_TITLE_SOURCE = "https://www.manutd.com/en/club/history/trophy-room"
+UNITED_ABSENCE = "https://www.uefa.com/uefachampionsleague/news/02a9-2182eec9c6f2-0b6ba68925e0-1000--manchester-united-in-the-2026-27-champions-league-what-are-t/"
+UNITED_RANK_CORROBORATION = [
+    [2021,6,"https://www.premierleague.com/en/news/4076282"],
+    [2022,3,"https://www.premierleague.com/en/news/4076282"],
+    [2023,8,"https://www.premierleague.com/en/news/4076282"],
+    [2024,15,"https://www.premierleague.com/en/news/4322001"],
+    [2025,3,"https://www.premierleague.com/en/tables/premier-league/2025-26"],
+]
+
 BATCH_ABSENCES = {
     ("BE","Genk"): [{"season_start":2022,"source_url":"https://www.uefa.com/uefaconferenceleague/news/0284-18dec670b70f-cae41f85a17c-1000--club-facts-genk/"},{"season_start":2024,"source_url":"https://www.uefa.com/uefaeuropaleague/news/029c-1e982c79daa1-597a684fc805-1000--2025-26-europa-league-meet-the-league-phase-teams/"}],
     ("CH","Lugano"): [{"season_start":2021,"source_url":"https://report.sfl.ch/report/sportlicher-rueckblick/2021-22/ybs-meisterstueck-gegen-manchester-united"}],
@@ -74,7 +86,25 @@ def verify(d, registry, cutoff):
     if (not valid_date(reviewed) or reviewed > cutoff or r.get("seasons") != years
             or r.get("level") != d["user_approved_level"] or not d["final_rank_market_review_ready"]):
         return None
-    if r.get("review_basis") == "corroborated_five_year_ranks":
+    if r.get("review_basis") == "user_approved_united_historical_exception":
+        # Explicit user decision 22 December; not a new inference or generic
+        # exception for other clubs. Recent recurrence does not meet 4/5.
+        if (d["country"],decision["club"],r["level"])!=("EN","Manchester United","TOP2"):
+            return None
+        actual=sorted([v["season"],v["rank"]] for v in
+            d["official_final_observations"]+d["secondary_final_observations"] if v["season"] in years)
+        q=d.get("european_qualification_coverage",[])
+        if (reviewed!=BATCH_DATE or years!=list(range(2021,2026))
+                or actual!=UNITED_HISTORY[-5:]
+                or r.get("rank_corroboration")!=UNITED_RANK_CORROBORATION
+                or r.get("ten_year_ranks")!=UNITED_HISTORY
+                or r.get("ten_year_rank_source")!=UNITED_HISTORY_SOURCE
+                or r.get("historical_title_evidence")!={"titles":20,"source_url":UNITED_TITLE_SOURCE}
+                or r.get("documented_nonparticipation")!=[{"season_start":2025,"source_url":UNITED_ABSENCE}]
+                or [v["season_start"] for v in q]!=years
+                or [v["season_start"] for v in q if v["listed_qualified"]]!=[2021,2022,2023,2024]):
+            return None
+    elif r.get("review_basis") == "corroborated_five_year_ranks":
         # Explicit approval, exact cross-source review, not a generic bypass
         # of official standings for future clubs.
         if (d["country"], decision["club"], r["level"]) != ("BE","Anderlecht","TOP3"):
@@ -135,7 +165,8 @@ def verify(d, registry, cutoff):
               if v["competition"] in ("UCL", "UEL", "UECL") and v["status"] != "not_main_stage"}
     absence = r.get("documented_nonparticipation", [])
     if absence:
-        expected_absence = {("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
+        expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
+                            ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
         if absence != {**expected_absence, **BATCH_ABSENCES}.get((d["country"],decision["club"])):
             return None

@@ -16,9 +16,15 @@ def verify(d, registry, cutoff):
           and r.get("club") in names(d["country"],1,d["club"])]
     if len(rows)!=1: return None
     r=rows[0]; source=r.get("rank_source")
-    if source not in ("official","secondary"):return None
-    recurrence=d[f"{source}_final_recurrence"]
-    ranks=[v["rank"] for v in d[f"{source}_final_observations"] if v["season"] in d["expected_seasons"]]
+    if source=="mixed_english" and d["country"]=="EN":
+        from .official_final_evidence import recurrence as final_recurrence
+        observations=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda x:x["season"])
+        recurrence=final_recurrence(observations,d["expected_seasons"])
+    elif source in ("official","secondary"):
+        recurrence=d[f"{source}_final_recurrence"]
+        observations=d[f"{source}_final_observations"]
+    else:return None
+    ranks=[v["rank"] for v in observations if v["season"] in d["expected_seasons"]]
     market=[[v["rank_min"],v["rank_max"]] for v in d["season_market_comparisons"]
             if v["effective_date"] is None and v["historical_roster_matches_archive"]]
     q=d["european_qualification_coverage"]

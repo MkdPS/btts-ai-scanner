@@ -61,7 +61,45 @@ def valid_table(table, archived_rosters, country="CH"):
             and (y not in archived_rosters or roster == archived_rosters[y]))
 
 
+# England is a single-stage league. Existing complete, explicitly sourced
+# 38-match final tables qualify as final observations without re-importing.
+ENGLISH_SOURCES = {
+    2021: ("secondary_final_table", "https://www.rsssf.org/tablese/eng2022.html"),
+    2022: ("secondary_final_table", "https://www.rsssf.org/tablese/eng2023.html"),
+    2023: ("secondary_final_table", "https://www.rsssf.org/tablese/eng2024.html"),
+    2024: ("official_final_table", "https://www.premierleague.com/en/tables/premier-league/2024-25?round=L_1"),
+    2025: ("official_final_table", "https://www.premierleague.com/en/tables/premier-league?competition=8&season=2025"),
+}
+
+
+def english_finals(historical_tables, names, first_year, cutoff, source_type):
+    result=[]
+    for y,(kind,url) in ENGLISH_SOURCES.items():
+        if kind!=source_type or not first_year-5<=y<first_year:
+            continue
+        tables=[(a,date_,t) for a,date_,t in historical_tables if t.get("season_start")==y]
+        if len(tables)!=1:
+            continue
+        archive,reviewed,t=tables[0]
+        if (archive!="england_sporting_history.json" or not isinstance(reviewed,str) or reviewed>cutoff
+            or t.get("division")!=1 or t.get("stage")!="regular_season"
+            or (t.get("source_type"),t.get("source_url"))!=(kind,url)):
+            continue
+        rows=t.get("rows",[])
+        if (len(rows)!=20 or any(type(r.get("rank")) is not int or r.get("played")!=38
+                or not isinstance(r.get("club"),str) or not r["club"] for r in rows)
+                or len({r["club"] for r in rows})!=20 or {r["rank"] for r in rows}!=set(range(1,21))):
+            continue
+        found=[r for r in rows if r["club"] in names]
+        if len(found)==1:
+            result.append(dict(season=y,stage="overall_final",club=found[0]["club"],rank=found[0]["rank"],
+                 source_url=url,reviewed_date=reviewed,archive=archive,source_access=kind))
+    return result
+
+
 def for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
+    if (country,division)==("EN",1):
+        return english_finals(historical_tables,exact_names,first_year,cutoff,"official_final_table")
     archive_file = SWISS_ARCHIVE
     if country == "PT":
         archive = archive.get("other_archives",{}).get("PT",{})
@@ -117,6 +155,8 @@ def recurrence(rows, years):
 
 def secondary_for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
     """Belgian final standings: independent documentary evidence, never official."""
+    if (country,division)==("EN",1):
+        return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table")
     if (country, division) != ("BE", 1):
         return []
     archive = archive.get("secondary_archives", {}).get("BE", {})
