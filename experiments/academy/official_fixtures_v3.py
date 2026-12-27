@@ -18,6 +18,10 @@ from app.prospective_audit import timestamp
 
 SOURCE = "https://spfl.co.uk/league/premiership/fixtures"
 COMPETITION = "William Hill Premiership"
+# Fixed and publicly indexed SPFL club fixture pages. No dynamic URL guessing.
+CLUB_SOURCES = {name:"https://spfl.co.uk/clubs/"+slug+"/fixtures" for name,slug in (
+    ("St. Johnstone","st-johnstone"),("Rangers","rangers"),("Falkirk","falkirk"),
+    ("Heart of Midlothian","heart-of-midlothian"),("Dundee FC","dundee"))}
 # Regulation dated 29 July 2026, linked by the SPFL's 2026/27 rules page.
 # C39: title; C18-C19: 12th relegated, 11th playoff. Only guaranteed
 # direct survival (top 10) is modelled; European berths are not inferred.
@@ -114,14 +118,74 @@ def parse_spfl(html, cache, now):
     return result
 
 
-def fetch_spfl():
-    request=Request(SOURCE,headers={"Accept":"text/html","User-Agent":"FootballAI-Scanner/1.0 (public league fixture verification)"})
+def _fetch_html(url):
+    request=Request(url,headers={"Accept":"text/html","User-Agent":"FootballAI-Scanner/1.0 (public league fixture verification)"})
     with build_opener(NoRedirect()).open(request,timeout=8) as response:
-        if response.geturl()!=SOURCE or response.headers.get_content_type()!="text/html":
+        if response.geturl()!=url or response.headers.get_content_type()!="text/html":
             raise ValueError("unexpected_official_response")
         raw=response.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("oversized_official_response")
         return raw.decode(response.headers.get_content_charset() or "utf-8")
+
+
+def fetch_spfl():
+    return _fetch_html(SOURCE)
+
+
+def fetch_spfl_club(url):
+    if url not in CLUB_SOURCES.values():
+        raise ValueError("unapproved_club_source")
+    return _fetch_html(url)
+
+
+def supplement_cards(cards,cache,scan_matches,now,fetch_club):
+    """At most three official club pages for the imminent complete provider slate."""
+    diagnostic={"initial_cards":len(cards),"club_requests":0,"club_sources":[]}
+    if not fetch_club or not isinstance(scan_matches,list):return cards,diagnostic
+    lc=cache["leagues"][LEAGUE];roster=lc["teams"];season=lc["season"]
+    league=[r for r in scan_matches if isinstance(r,dict) and
+            (r.get("research_identity") or {}).get("league_id")==LEAGUE and
+            r["research_identity"].get("season")==season]
+    if any(not timestamp(r.get("kickoff_datetime_utc")) for r in league):return cards,diagnostic
+    future=sorted((r for r in league if now<timestamp(r["kickoff_datetime_utc"])<now+timedelta(days=7)),
+                  key=lambda r:timestamp(r["kickoff_datetime_utc"]))
+    if len(future)<6:return cards,diagnostic
+    slate=future[:6]; first=timestamp(slate[0]["kickoff_datetime_utc"]);last=timestamp(slate[-1]["kickoff_datetime_utc"])
+    ids=Counter(r.get("match_id") for r in scan_matches if isinstance(r,dict))
+    if (first>now+timedelta(hours=24) or last-first>timedelta(hours=72)
+        or (len(future)>6 and timestamp(future[6]["kickoff_datetime_utc"])<=last)
+        or Counter(r["research_identity"].get(k) for r in slate for k in ("home_team_id","away_team_id"))!=Counter(roster.keys())
+        or any(r.get("status")!="not_started" or r.get("date_missing_from_provider") is not False
+               or not r.get("match_id") or ids[r["match_id"]]!=1 for r in slate)):
+        return cards,diagnostic
+    def matches(c,r):
+        return all(c[k]==r["research_identity"].get(k) for k in ("home_team_id","away_team_id","season")) and timestamp(c["kickoff_datetime_utc"])==timestamp(r["kickoff_datetime_utc"])
+    out=list(cards); attempted=set()
+    for r in slate:
+        if any(matches(c,r) for c in out):continue
+        ident=r["research_identity"]; teams={ident["home_team_id"],ident["away_team_id"]}
+        # An alternative official fixture for either club before this kickoff
+        # is conflicting evidence, not a missing card.
+        kick=timestamp(r["kickoff_datetime_utc"])
+        def conflict(c):
+            return bool(teams & {c["home_team_id"],c["away_team_id"]}) and timestamp(c["kickoff_datetime_utc"])<=kick and not matches(c,r)
+        if any(conflict(c) for c in out):continue
+        for role in ("home_team_id","away_team_id"):
+            url=CLUB_SOURCES.get(roster[ident[role]].get("team_name"))
+            if not url or url in attempted or len(attempted)>=3:continue
+            attempted.add(url)
+            try:
+                extra=parse_spfl(fetch_club(url),cache,now)
+            except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
+                continue
+            hits=[c for c in extra if matches(c,r)]
+            if len(hits)!=1 or any(conflict(c) for c in extra):continue
+            if any(c["official_fixture_id"]==hits[0]["official_fixture_id"] for c in out):continue
+            out.append({**hits[0],"source_url":url})
+            diagnostic["club_sources"].append(url)
+            break
+    diagnostic["club_requests"]=len(attempted)
+    return out,diagnostic
 
 
 def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
@@ -218,14 +282,17 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
             if (not isinstance(mid,str) or not mid or ids[mid]!=1 or r.get("status")!="not_started"
                     or r.get("date_missing_from_provider") is not False):
                 diagnostic["reason"]="provider_fixture_not_confirmed_prematch";return None
-            if any(ev.get("match_id")==mid for ev in registry.get("fixture_checks",[])):
-                # Existing independent manual evidence remains authoritative.
-                diagnostic["reason"]="explicit_fixture_review_present";return None
+            reviews=[ev for ev in registry.get("fixture_checks",[]) if ev.get("match_id")==mid]
+            if reviews and (len(reviews)!=1 or not verified_fixture({**r,"division":1},reviews[0],now)
+                or reviews[0].get("official_fixture_id",c["official_fixture_id"])!=c["official_fixture_id"]):
+                # A verified identical manual review is compatible; ambiguity
+                # or a contradiction still prevents the automatic snapshot.
+                diagnostic["reason"]="explicit_fixture_review_conflict";return None
             matched.append({**c,"match_id":mid,"round_id":round_id,"status":"not_started"})
         if len({r["match_id"] for r in matched})!=6:
             diagnostic["reason"]="provider_fixture_id_conflict";return None
         snapshot=dict(league_id=LEAGUE,season=season,division=1,verified=True,as_of=asof.isoformat(),
-                      table_source=TABLE_SOURCE,calendar_source=SOURCE,rules_source=RULES_SOURCE,round_id=round_id,
+                      table_source=TABLE_SOURCE,calendar_source=SOURCE,calendar_sources=sorted({c.get("source_url",SOURCE) for c in selected}),rules_source=RULES_SOURCE,round_id=round_id,
                       standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
                       fixtures=matched,boundaries=[dict(rank=1,kind="title"),dict(rank=10,kind="survival")])
         diagnostic.update(status="verified",reason=None,round_id=round_id,matched_fixtures=6,slate_kind=slate_kind)
@@ -234,7 +301,7 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
         diagnostic["reason"]="invalid_round_evidence";return None
 
 
-def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None):
+def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None,fetch_club=None):
     rows=[r for r in report.get("rows",[]) if r.get("research_identity",{}).get("league_id")==LEAGUE]
     if report.get("status")!="fresh" or not rows:
         return registry
@@ -243,6 +310,7 @@ def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None):
     except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
         report["official_fixture_collection"]={"status":"unavailable","source":SOURCE}
         return registry
+    cards,supplement=supplement_cards(cards,cache,scan_matches,now,fetch_club)
     original=registry.get("fixture_checks",[])
     existing={c.get("match_id") for c in original}
     added={}
@@ -262,7 +330,7 @@ def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None):
         if len(matched)!=1:continue
         c=matched[0]
         check=dict(match_id=mid,research_identity=ident,kickoff_datetime_utc=kick.isoformat(),
-                   division=1,competition_type="league",confirmed=True,source_url=SOURCE,
+                   division=1,competition_type="league",confirmed=True,source_url=c.get("source_url",SOURCE),
                    official_fixture_id=c["official_fixture_id"],reviewed_at=now.isoformat(),
                    note="Exact official pre-match card; no full round or stake inferred.")
         r=next(r for r in rows if r.get("match_id")==mid)
@@ -270,7 +338,7 @@ def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None):
     by_official=Counter(c["official_fixture_id"] for c in added.values())
     checks=[c for c in added.values() if by_official[c["official_fixture_id"]]==1]
     report["official_fixture_collection"]={"status":"collected","source":SOURCE,
-        "official_cards":len(cards),"verified_matches":len(checks)}
+        "official_cards":len(cards),"verified_matches":len(checks),**supplement}
     snapshot=assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now)
     return {**registry,"fixture_checks":[*original,*checks],
             "snapshots":[*registry.get("snapshots",[]),*([snapshot] if snapshot else [])]}

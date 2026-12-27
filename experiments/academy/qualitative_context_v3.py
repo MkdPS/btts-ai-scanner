@@ -135,6 +135,11 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
         ident=row["research_identity"]
         d=row["structural_dossiers"][other]
         level=club_level(d,ident,other)
+        if (level is None and method=="team_goal" and disparity_decision is True
+                and row.get("structural_admission") is True):
+            from .structural_dossiers_v3 import expert_d2_opponent_year
+            if expert_d2_opponent_year(d,ident,other) is not None:
+                level="ordinary"
         if level is None:return out
         roster=row.get("context_roster_ids",[])
         if not isinstance(roster,list) or len(roster)<6 or len(set(roster))!=len(roster):return out

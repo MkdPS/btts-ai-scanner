@@ -169,6 +169,43 @@ def expert_documented_level(d, ident, side):
     return None
 
 
+def expert_d2_opponent_year(d, ident, side):
+    """+0.5 TOP exception approved 27 December: four D1 years plus proven D2.
+    Only an explicitly approved HORS_TOP opponent; never a TOP certificate.
+    """
+    try:
+        league,team,season=ident["league_id"],ident[side+"_team_id"],ident["season"]
+        e=d.get("user_expert_validation") or {}
+        years=d["expected_seasons"]
+        year=int(season.split("/")[0])
+        if (d.get("division")!=1 or not expert_bound(d,league,team,season)
+            or (d.get("league_id"),d.get("team_id"),d.get("season"))!=(league,team,season)
+            or e.get("expert_classification")!="HORS_TOP" or d.get("user_approved_level") is not None
+            or years!=list(range(year-5,year)) or season!=f"{year}/{year+1}"):
+            return None
+        path=d["historical_division_path"]
+        if [r["season_start"] for r in path]!=years or any(
+            r.get("division") not in (1,2) or r.get("club") not in names(d["country"],1,d["club"])
+            or not source_ok(r.get("evidence",{}).get("source_url"))
+            or r.get("evidence",{}).get("source_type") not in ("official_final_table","secondary_final_table")
+            for r in path):
+            return None
+        excluded=[r["season_start"] for r in path if r["division"]==2]
+        if len(excluded)!=1:return None
+        y=excluded[0]; common=[v for v in years if v!=y]
+        finals=d.get("official_final_observations",[])+d.get("secondary_final_observations",[])
+        if (d.get("comparable_season_market_years")!=common
+            or d.get("verified_d1_membership_years")!=common
+            or d.get("documented_other_division_years")!=[y]
+            or d.get("missing_market_years_unexplained")!=[]
+            or sorted(r["season"] for r in finals)!=common
+            or any(not source_ok(r.get("source_url")) for r in finals)):
+            return None
+        return y
+    except (KeyError,TypeError,AttributeError,ValueError):
+        return None
+
+
 def expert_match_levels(row):
     """An explicit expert decision plus full comparative records is an alternate
     category source, not a bypass of match-specific disparity or eligibility.
@@ -194,11 +231,17 @@ def expert_match_levels(row):
             level=expert_documented_level(d,ident,role)
             return level,"expert" if level else None
         tl,tb=profile(a,side); ol,ob=profile(b,other)
+        d2_year=None
+        if ol is None and row.get("method")=="team_goal":
+            d2_year=expert_d2_opponent_year(b,ident,other)
+            if d2_year is not None:ol,ob="HORS_TOP","expert"
         eligible=LEVELS[:2] if side=="away" else LEVELS[:3]
         if ("expert" not in (tb,ob) or tl not in eligible
             or not (ol=="HORS_TOP" or (ol in LEVELS[:4] and LEVELS.index(tl)<LEVELS.index(ol)))):
             return None
-        return dict(target_level=tl,opponent_level=ol,target_basis=tb,opponent_basis=ob)
+        result=dict(target_level=tl,opponent_level=ol,target_basis=tb,opponent_basis=ob)
+        if d2_year is not None:result["opponent_d2_season"]=d2_year
+        return result
     except (TypeError,KeyError,AttributeError,ValueError):
         return None
 
