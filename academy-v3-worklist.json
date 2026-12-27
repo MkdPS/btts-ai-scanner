@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T22:13:55.423608+00:00",
+  "updated_at": "2026-12-27T22:18:03.985038+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -63576,7 +63576,27 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T22:13:55.423608+00:00"
+      "checked_at": "2026-12-27T22:18:03.985038+00:00"
+    }
+  },
+  "france_table_crosscheck": {
+    "official": false,
+    "admission_use": false,
+    "observed_at": "2026-12-27T22:18:03.985038+00:00",
+    "archive_status": "reconciled_internal_totals",
+    "independent_api": {
+      "status": "not_configured",
+      "source": "https://api.football-data.org/v4/competitions/FL1/standings"
+    },
+    "flashscore_reference": {
+      "status": "historical_reference_agrees",
+      "observed_date": "2026-12-27",
+      "source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+      "automatic_refresh": false,
+      "admission_use": false,
+      "matching_clubs": 18,
+      "differences": [],
+      "reference_ahead_clubs": []
     }
   },
   "official_fixture_collection": {
@@ -64054,5 +64074,5 @@
     }
   },
   "source_commit": "3d84af8eb3780d9871920b8d1e0bb409bf922e1a",
-  "archive_commit": "4ad4b1fcf6ff84535e700dbd7b813123f3b3c939"
+  "archive_commit": "cc0ccc0c58b26a39e9e69f191831b5739935509d"
 }
