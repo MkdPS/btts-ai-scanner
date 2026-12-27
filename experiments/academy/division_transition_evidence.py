@@ -9,6 +9,11 @@ from urllib.parse import urlparse
 
 EXPECTED = {
     "EN": {y: (20, 24) for y in range(2021, 2026)},
+    "IT": {y: (20, 20) for y in range(2021, 2026)},
+    "NL": {y: (18, 20) for y in range(2021, 2026)},
+    "SC": {y: (12, 10) for y in range(2021, 2026)},
+    "DK": {y: (12, 12) for y in range(2021, 2026)},
+    "TR": {2021:(20,19),2022:(19,19),2023:(20,18),2024:(19,20),2025:(18,20)},
     "CH": {2021: (10, 10), 2022: (10, 10), 2023: (12, 10), 2024: (12, 10), 2025: (12, 10)},
     "PT": {y: (18, 18) for y in range(2021, 2026)},
     "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
@@ -36,7 +41,9 @@ def _table(history, country, division, year, cutoff):
     matches = [(archive, reviewed, t) for archive, reviewed, t in history.get((country, division), [])
                if t.get("season_start") == year and t.get("division") == division
                and _valid_date(reviewed) and reviewed <= cutoff
-               and t.get("stage") in ("regular_stage", "regular_season", "final")]
+               and (t.get("stage") in ("regular_stage", "regular_season", "final") or
+                    (country=="IT" and archive=="italy_sporting_history.json" and t.get("stage") is None
+                     and all(r.get("played")==38 for r in t.get("rows",[]))))]
     if len(matches) != 1:
         return None
     archive, reviewed, t = matches[0]
@@ -54,7 +61,7 @@ def _table(history, country, division, year, cutoff):
     if len(clubs) != expected or {r["rank"] for r in rows} != set(range(1, expected+1)):
         return None
     evidence = dict(archive=archive, reviewed_date=reviewed, source_url=t["source_url"],
-                    source_type=t["source_type"], stage=t["stage"], ranked_clubs=expected)
+                    source_type=t["source_type"], stage=t.get("stage") or "archived_single_stage", ranked_clubs=expected)
     if (country, division, year) == ("BE", 2, 2024):
         if cutoff < "2026-12-26":
             return None
