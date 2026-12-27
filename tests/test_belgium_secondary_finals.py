@@ -18,7 +18,7 @@ class BelgiumSecondaryFinalTests(unittest.TestCase):
         self.assertEqual(d["official_final_observations"],[])
         self.assertEqual(d["user_approved_level"],"TOP3")
         self.assertTrue(d["final_rank_market_review_ready"])
-        self.assertFalse(d["certified"])
+        self.assertTrue(d["certified"])
 
     def test_cutoff_scope_and_ambiguous_source(self):
         self.assertEqual(self.club("Club Brugge",cutoff="2026-12-26")["secondary_final_observations"],[])
@@ -38,4 +38,4 @@ class BelgiumSecondaryFinalTests(unittest.TestCase):
             roster=next(t["rows"] for _,_,t in self.data[0][country,1] if t["season_start"]==2025)
             ds=[self.club(r["club"],country) for r in roster]
             self.assertEqual(sum(r["final_rank_market_review_ready"] for r in ds),expected)
-            self.assertEqual(sum(r["certified"] for r in ds),2 if country=="CH" else 0)
+            self.assertEqual(sum(r["certified"] for r in ds),2 if country=="CH" else 1 if country=="BE" else 0)

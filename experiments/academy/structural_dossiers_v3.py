@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence, individual_certification
+from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence, individual_certification, qualification_coverage
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -107,7 +107,7 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root)
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root), qualification_coverage.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
@@ -208,6 +208,8 @@ def dossier(country, division, name, season, cutoff, datasets):
             "recorded_decision": decision, "user_approved_level": approved,
             "certified_level": None, "certified": False,
             "pending": pending}
+    result["european_qualification_coverage"] = qualification_coverage.for_club(
+        datasets[7] if len(datasets)>7 else {},country,division,exact,years,cutoff)
     cert = individual_certification.verify(result, datasets[6] if len(datasets)>6 else {}, cutoff)
     result["individual_certification"] = cert
     if cert:
