@@ -1,8 +1,8 @@
 """Read-only independent SPFL pre-match fixture verification.
 
-Individual cards verify identity and kickoff; the full-day assembler emits
+Individual cards verify identity and kickoff; the slate assembler emits
 a snapshot only when every club has exactly one official and provider fixture
-on the current date and the official table has been independently reconciled.
+in a complete current or imminent slate and the table has been reconciled.
 """
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -125,11 +125,12 @@ def fetch_spfl():
 
 
 def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
-    """Assemble a complete *current date* round, not a guessed matchweek.
+    """Assemble a complete upcoming slate, not a guessed official matchweek.
 
-    No future-day standings projection, no partial or already-started round.
-    A synthetic date key explicitly denotes a complete official slate, not
-    the official matchweek number. Source reconciliation is mandatory.
+    Same-day rounds are accepted as before. A spread-out slate is accepted
+    only when both feeds show the same earliest six matches with every club
+    playing once and no earlier or intervening fixture. Start within 24h;
+    span at most 72h. A fresh same-day official table is always required.
     """
     diagnostic={"status":"not_verified","source":SOURCE,"rules_source":RULES_SOURCE}
     report["official_round_collection"]=diagnostic
@@ -156,26 +157,60 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
             diagnostic["reason"]="table_identity_or_rank_mismatch";return None
         daily=[c for c in cards if timestamp(c["kickoff_datetime_utc"]).astimezone(LONDON).date()==day]
         diagnostic["official_today_fixtures"]=len(daily)
-        if (len(daily)!=6 or len({c["official_fixture_id"] for c in daily})!=6
-                or Counter(c[k] for c in daily for k in ("home_team_id","away_team_id"))!=Counter(roster)
-                or any(c["season"]!=season or timestamp(c["kickoff_datetime_utc"])<=now for c in daily)):
-            diagnostic["reason"]="complete_unstarted_official_day_required";return None
         if not isinstance(scan_matches,list):
             diagnostic["reason"]="provider_calendar_unavailable";return None
         ids=Counter(r.get("match_id") for r in scan_matches if isinstance(r,dict))
-        raw_today=[]
+        raw_league=[]
         for r in scan_matches:
             if not isinstance(r,dict):continue
             i=r.get("research_identity") or {}
             kick=timestamp(r.get("kickoff_datetime_utc"))
-            if i.get("league_id")==LEAGUE and i.get("season")==season and kick and kick.astimezone(LONDON).date()==day:
-                raw_today.append(r)
-        if len(raw_today)!=6:
-            diagnostic["reason"]="complete_same_day_provider_calendar_required";return None
-        round_id="spfl-complete-date:"+day.isoformat()
+            if i.get("league_id")==LEAGUE and i.get("season")==season:
+                if not kick:
+                    diagnostic["reason"]="provider_fixture_time_missing";return None
+                raw_league.append((kick,r))
+        raw_today=[r for k,r in raw_league if k.astimezone(LONDON).date()==day]
+
+        # A complete calendar-day slate is the original, narrow case.
+        if len(daily)==6:
+            selected=daily
+            raw_selected=raw_today
+            round_id="spfl-complete-date:"+day.isoformat()
+            slate_kind="same_date"
+        else:
+            # Official matchweek IDs are not supplied by these cards. Prove a
+            # complete first slate by chronology in BOTH feeds instead of
+            # assuming which fixtures belong to a round.
+            upcoming=sorted(cards,key=lambda c:timestamp(c["kickoff_datetime_utc"]))
+            if len(upcoming)<6:
+                seen={c[k] for c in upcoming for k in ("home_team_id","away_team_id")}
+                diagnostic.update(reason="complete_next_official_slate_required",
+                    official_upcoming_fixtures=len(upcoming),missing_roster_ids=sorted(roster-seen))
+                return None
+            selected=upcoming[:6]
+            first=timestamp(selected[0]["kickoff_datetime_utc"])
+            last=timestamp(selected[-1]["kickoff_datetime_utc"])
+            if (not now<first<=now+timedelta(hours=24) or last-first>timedelta(hours=72)
+                or last>=now+timedelta(days=7)):
+                diagnostic["reason"]="next_slate_outside_prematch_window";return None
+            # No seventh fixture at the boundary, incomplete or later slate.
+            if len(upcoming)>6 and timestamp(upcoming[6]["kickoff_datetime_utc"])<=last:
+                diagnostic["reason"]="ambiguous_official_slate_boundary";return None
+            # A recently started match may invalidate the reconciled table.
+            if any(k<=now and k.astimezone(LONDON).date()==day for k,_ in raw_league):
+                diagnostic["reason"]="same_day_match_already_started";return None
+            raw_selected=[r for k,r in raw_league if now<k<=last]
+            round_id="spfl-complete-next-slate:"+first.isoformat()+"/"+last.isoformat()
+            slate_kind="complete_next_slate"
+        if (len(selected)!=6 or len({c["official_fixture_id"] for c in selected})!=6
+                or Counter(c[k] for c in selected for k in ("home_team_id","away_team_id"))!=Counter(roster)
+                or any(c["season"]!=season or timestamp(c["kickoff_datetime_utc"])<=now for c in selected)):
+            diagnostic["reason"]="complete_unstarted_official_slate_required";return None
+        if len(raw_selected)!=6:
+            diagnostic["reason"]="complete_matching_provider_slate_required";return None
         matched=[]
-        for c in daily:
-            candidates=[r for r in raw_today if all(r["research_identity"].get(k)==c[k] for k in ("season","home_team_id","away_team_id"))
+        for c in selected:
+            candidates=[r for r in raw_selected if all(r["research_identity"].get(k)==c[k] for k in ("season","home_team_id","away_team_id"))
                         and timestamp(r["kickoff_datetime_utc"])==timestamp(c["kickoff_datetime_utc"])]
             if len(candidates)!=1:
                 diagnostic["reason"]="provider_fixture_mismatch";return None
@@ -193,7 +228,7 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
                       table_source=TABLE_SOURCE,calendar_source=SOURCE,rules_source=RULES_SOURCE,round_id=round_id,
                       standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
                       fixtures=matched,boundaries=[dict(rank=1,kind="title"),dict(rank=10,kind="survival")])
-        diagnostic.update(status="verified",reason=None,round_id=round_id,matched_fixtures=6)
+        diagnostic.update(status="verified",reason=None,round_id=round_id,matched_fixtures=6,slate_kind=slate_kind)
         return snapshot
     except (KeyError,AttributeError,TypeError,ValueError):
         diagnostic["reason"]="invalid_round_evidence";return None
