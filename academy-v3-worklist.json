@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T22:18:58.090982+00:00",
+  "updated_at": "2026-12-27T22:23:58.767094+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -50041,10 +50041,25 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_0QUJ2Y",
+                    "league_id": "l_3FJFUl",
+                    "season": "2026/2027",
+                    "classification": "TOP4",
+                    "decision_date": "2026-12-27",
+                    "decision_reference": "user_expert_batch_eight_2026-12-27",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -50089,10 +50104,25 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_13gLEF",
+                    "league_id": "l_3FJFUl",
+                    "season": "2026/2027",
+                    "classification": "TOP3",
+                    "decision_date": "2026-12-27",
+                    "decision_reference": "user_expert_batch_eight_2026-12-27",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -50197,10 +50227,25 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_13gLEF",
+                    "league_id": "l_3FJFUl",
+                    "season": "2026/2027",
+                    "classification": "TOP3",
+                    "decision_date": "2026-12-27",
+                    "decision_reference": "user_expert_batch_eight_2026-12-27",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               }
             ],
@@ -63392,9 +63437,10 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 424,
+    "unknown": 422,
     "certified_top": 34,
-    "documented_ordinary": 51
+    "documented_ordinary": 51,
+    "expert_documented_top": 2
   },
   "structural_review": {
     "status_counts": {
@@ -63576,13 +63622,13 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T22:18:58.090982+00:00"
+      "checked_at": "2026-12-27T22:23:58.767094+00:00"
     }
   },
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-27T22:18:58.090982+00:00",
+    "observed_at": "2026-12-27T22:23:58.767094+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -63610,7 +63656,16 @@
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
     "official_today_fixtures": 0,
-    "reason": "complete_unstarted_official_day_required"
+    "reason": "complete_next_official_slate_required",
+    "official_upcoming_fixtures": 3,
+    "missing_roster_ids": [
+      "t_0CVgUz",
+      "t_0TPUj3",
+      "t_2UPrdj",
+      "t_2lf4Qe",
+      "t_2tSgyi",
+      "t_33JOEX"
+    ]
   },
   "context_coverage": {
     "disparity_verified": 1,
@@ -64074,5 +64129,5 @@
     }
   },
   "source_commit": "dee6eeea1cb1d696f9b360c182120b5117abace0",
-  "archive_commit": "cc0ccc0c58b26a39e9e69f191831b5739935509d"
+  "archive_commit": "599cff7479fcf966a84f7c23cf05764038e749ab"
 }
