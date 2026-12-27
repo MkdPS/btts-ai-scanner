@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T05:41:01.418728+00:00",
+  "updated_at": "2026-12-27T06:04:34.767143+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T05:40:39.281426+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
@@ -178,6 +178,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -382,6 +383,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -586,6 +588,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -790,6 +793,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -996,6 +1000,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1200,6 +1205,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1404,6 +1410,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1608,6 +1615,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1811,21 +1819,34 @@
         "fixture_check": false
       },
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
           "team_id": "t_4JHbKY",
           "team_name": "Estrela da Amadora",
-          "played": 14,
+          "played": 15,
           "wins": 3,
-          "draws": 5,
+          "draws": 6,
           "losses": 6,
-          "goals_for": 20,
-          "goals_against": 25,
-          "points": 14,
+          "goals_for": 22,
+          "goals_against": 27,
+          "points": 15,
           "goal_difference": -5,
-          "rank_min": 14,
+          "rank_min": 13,
           "rank_max": 14
         },
         "opponent": {
@@ -1843,7 +1864,7 @@
           "rank_max": 4
         },
         "gap_above": 1,
-        "gap_below": 2,
+        "gap_below": 3,
         "latest_match_date": "2026-12-22"
       }
     },
@@ -2016,6 +2037,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2271,6 +2293,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2475,6 +2498,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2681,6 +2705,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2885,6 +2910,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3088,34 +3114,47 @@
         "fixture_check": false
       },
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
           "team_id": "t_3cfbYN",
           "team_name": "Famalicão",
-          "played": 14,
+          "played": 15,
           "wins": 4,
-          "draws": 4,
+          "draws": 5,
           "losses": 6,
-          "goals_for": 22,
-          "goals_against": 24,
-          "points": 16,
+          "goals_for": 23,
+          "goals_against": 25,
+          "points": 17,
           "goal_difference": -2,
-          "rank_min": 11,
+          "rank_min": 10,
           "rank_max": 11
         },
         "opponent": {
           "team_id": "t_4M4lCK",
           "team_name": "Casa Pia AC",
-          "played": 14,
+          "played": 15,
           "wins": 2,
           "draws": 5,
-          "losses": 7,
+          "losses": 8,
           "goals_for": 10,
-          "goals_against": 24,
+          "goals_against": 25,
           "points": 11,
-          "goal_difference": -14,
+          "goal_difference": -15,
           "rank_min": 16,
           "rank_max": 16
         },
@@ -3293,6 +3332,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3497,6 +3537,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3701,6 +3742,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3905,6 +3947,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4109,6 +4152,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4313,6 +4357,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4517,6 +4562,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4721,6 +4767,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4925,6 +4972,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5131,6 +5179,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5335,6 +5384,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5539,6 +5589,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5743,6 +5794,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5947,6 +5999,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6151,6 +6204,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6355,6 +6409,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6559,6 +6614,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6763,6 +6819,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6969,6 +7026,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7173,6 +7231,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7377,6 +7436,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7581,6 +7641,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7787,6 +7848,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7991,6 +8053,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8195,6 +8258,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8399,6 +8463,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8605,6 +8670,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8809,6 +8875,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -9013,6 +9080,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -9217,6 +9285,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -9421,6 +9490,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -9625,6 +9695,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -9829,6 +9900,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10033,6 +10105,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10237,6 +10310,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10441,6 +10515,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10645,6 +10720,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10849,6 +10925,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11053,6 +11130,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11259,6 +11337,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11463,6 +11542,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11667,6 +11747,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11871,6 +11952,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12075,6 +12157,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12279,6 +12362,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12483,6 +12567,7 @@
       },
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12686,7 +12771,20 @@
         "fixture_check": false
       },
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12706,19 +12804,19 @@
         "opponent": {
           "team_id": "t_1TAfIz",
           "team_name": "Sporting CP",
-          "played": 14,
+          "played": 15,
           "wins": 10,
-          "draws": 2,
+          "draws": 3,
           "losses": 2,
-          "goals_for": 32,
-          "goals_against": 14,
-          "points": 32,
+          "goals_for": 34,
+          "goals_against": 16,
+          "points": 33,
           "goal_difference": 18,
           "rank_min": 3,
           "rank_max": 3
         },
-        "gap_above": 6,
-        "gap_below": 3,
+        "gap_above": 7,
+        "gap_below": 2,
         "latest_match_date": "2026-12-22"
       }
     }

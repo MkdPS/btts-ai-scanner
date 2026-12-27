@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T05:41:00.926949+00:00",
+  "updated_at": "2026-12-27T06:04:34.148910+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -55,6 +55,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -615,6 +616,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1175,6 +1177,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -1713,6 +1716,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2149,6 +2153,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -2647,6 +2652,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3145,6 +3151,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -3643,6 +3650,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -4126,21 +4134,34 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
           "team_id": "t_4JHbKY",
           "team_name": "Estrela da Amadora",
-          "played": 14,
+          "played": 15,
           "wins": 3,
-          "draws": 5,
+          "draws": 6,
           "losses": 6,
-          "goals_for": 20,
-          "goals_against": 25,
-          "points": 14,
+          "goals_for": 22,
+          "goals_against": 27,
+          "points": 15,
           "goal_difference": -5,
-          "rank_min": 14,
+          "rank_min": 13,
           "rank_max": 14
         },
         "opponent": {
@@ -4158,7 +4179,7 @@
           "rank_max": 4
         },
         "gap_above": 1,
-        "gap_below": 2,
+        "gap_below": 3,
         "latest_match_date": "2026-12-22"
       },
       "structural_status": "documented_non_top12",
@@ -5218,6 +5239,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -5768,6 +5790,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -6933,6 +6956,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -7976,6 +8000,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8454,6 +8479,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -8902,34 +8928,47 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
           "team_id": "t_3cfbYN",
           "team_name": "Famalicão",
-          "played": 14,
+          "played": 15,
           "wins": 4,
-          "draws": 4,
+          "draws": 5,
           "losses": 6,
-          "goals_for": 22,
-          "goals_against": 24,
-          "points": 16,
+          "goals_for": 23,
+          "goals_against": 25,
+          "points": 17,
           "goal_difference": -2,
-          "rank_min": 11,
+          "rank_min": 10,
           "rank_max": 11
         },
         "opponent": {
           "team_id": "t_4M4lCK",
           "team_name": "Casa Pia AC",
-          "played": 14,
+          "played": 15,
           "wins": 2,
           "draws": 5,
-          "losses": 7,
+          "losses": 8,
           "goals_for": 10,
-          "goals_against": 24,
+          "goals_against": 25,
           "points": 11,
-          "goal_difference": -14,
+          "goal_difference": -15,
           "rank_min": 16,
           "rank_max": 16
         },
@@ -10079,6 +10118,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -10618,6 +10658,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11106,6 +11147,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -11565,6 +11607,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12024,6 +12067,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -12515,6 +12559,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -13026,6 +13071,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -13565,6 +13611,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -14086,6 +14133,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -14547,6 +14595,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -14974,6 +15023,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -15458,6 +15508,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -15984,6 +16035,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -16524,6 +16576,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -17011,6 +17064,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -17487,6 +17541,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -17983,6 +18038,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -18414,6 +18470,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -18847,6 +18904,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -19278,6 +19336,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -19709,6 +19768,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -20197,6 +20257,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -20662,6 +20723,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -21201,6 +21263,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -21740,6 +21803,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -22228,6 +22292,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -22731,6 +22796,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -23210,6 +23276,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -23689,6 +23756,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -24168,6 +24236,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -24668,6 +24737,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -25188,6 +25258,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -25718,6 +25789,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -26219,6 +26291,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -26754,6 +26827,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -27283,6 +27357,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -27812,6 +27887,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -28245,6 +28321,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -28680,6 +28757,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -29160,6 +29238,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -29591,6 +29670,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -30022,6 +30102,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -30511,6 +30592,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -30993,6 +31075,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -31508,6 +31591,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -32041,6 +32125,7 @@
       "complementary_status": "descriptive_only",
       "current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -32573,7 +32658,20 @@
       },
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "official": false,
         "as_of": "2026-12-27T02:54:13.532789+00:00",
         "target": {
@@ -32593,19 +32691,19 @@
         "opponent": {
           "team_id": "t_1TAfIz",
           "team_name": "Sporting CP",
-          "played": 14,
+          "played": 15,
           "wins": 10,
-          "draws": 2,
+          "draws": 3,
           "losses": 2,
-          "goals_for": 32,
-          "goals_against": 14,
-          "points": 32,
+          "goals_for": 34,
+          "goals_against": 16,
+          "points": 33,
           "goal_difference": 18,
           "rank_min": 3,
           "rank_max": 3
         },
-        "gap_above": 6,
-        "gap_below": 3,
+        "gap_above": 7,
+        "gap_below": 2,
         "latest_match_date": "2026-12-22"
       },
       "structural_status": "structural_review_pending",
@@ -33858,6 +33956,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 167,
+        "provider_matches": 167,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-26",
         "standings": [
           {
@@ -34147,6 +34248,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 276,
+        "provider_matches": 276,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-26",
         "standings": [
           {
@@ -34492,6 +34596,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 126,
+        "provider_matches": 126,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-13",
         "standings": [
           {
@@ -34753,6 +34860,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 135,
+        "provider_matches": 135,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-14",
         "standings": [
           {
@@ -35014,6 +35124,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 172,
+        "provider_matches": 172,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -35303,6 +35416,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 208,
+        "provider_matches": 208,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -35620,6 +35736,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 126,
+        "provider_matches": 126,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -35881,6 +36000,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 144,
+        "provider_matches": 144,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -36142,6 +36264,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 160,
+        "provider_matches": 160,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -36431,6 +36556,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 181,
+        "provider_matches": 181,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-26",
         "standings": [
           {
@@ -36733,33 +36861,48 @@
         "league_name": "Liga Portugal",
         "division": 1,
         "season": "2026/2027",
-        "matches": 126,
+        "matches": 134,
+        "provider_matches": 126,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2026-12-27T05:56:00+00:00",
+          "sources": [
+            "https://diadejogo.pt/liga/calendario",
+            "https://www.bdfutbol.com/t/tpor2026-27.html",
+            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
+            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
+          ],
+          "supplemented_matches": 8,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only",
+          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
+        },
         "latest_match_date": "2026-12-22",
         "standings": [
           {
             "team_id": "t_0dVrhE",
             "team_name": "FC Porto",
-            "played": 14,
-            "wins": 13,
+            "played": 15,
+            "wins": 14,
             "draws": 1,
             "losses": 0,
-            "goals_for": 36,
+            "goals_for": 38,
             "goals_against": 12,
-            "points": 40,
-            "goal_difference": 24,
+            "points": 43,
+            "goal_difference": 26,
             "rank_min": 1,
             "rank_max": 1
           },
           {
             "team_id": "t_0Mzm1V",
             "team_name": "Benfica",
-            "played": 14,
+            "played": 15,
             "wins": 13,
-            "draws": 0,
+            "draws": 1,
             "losses": 1,
-            "goals_for": 44,
-            "goals_against": 12,
-            "points": 39,
+            "goals_for": 46,
+            "goals_against": 14,
+            "points": 40,
             "goal_difference": 32,
             "rank_min": 2,
             "rank_max": 2
@@ -36767,13 +36910,13 @@
           {
             "team_id": "t_1TAfIz",
             "team_name": "Sporting CP",
-            "played": 14,
+            "played": 15,
             "wins": 10,
-            "draws": 2,
+            "draws": 3,
             "losses": 2,
-            "goals_for": 32,
-            "goals_against": 14,
-            "points": 32,
+            "goals_for": 34,
+            "goals_against": 16,
+            "points": 33,
             "goal_difference": 18,
             "rank_min": 3,
             "rank_max": 3
@@ -36793,72 +36936,72 @@
             "rank_max": 4
           },
           {
-            "team_id": "t_2kXart",
-            "team_name": "Braga",
-            "played": 14,
-            "wins": 7,
-            "draws": 2,
-            "losses": 5,
-            "goals_for": 20,
-            "goals_against": 17,
-            "points": 23,
-            "goal_difference": 3,
-            "rank_min": 5,
-            "rank_max": 5
-          },
-          {
             "team_id": "t_0gXPER",
             "team_name": "Gil Vicente",
-            "played": 14,
-            "wins": 6,
+            "played": 15,
+            "wins": 7,
             "draws": 3,
             "losses": 5,
-            "goals_for": 14,
+            "goals_for": 15,
             "goals_against": 14,
-            "points": 21,
-            "goal_difference": 0,
-            "rank_min": 6,
+            "points": 24,
+            "goal_difference": 1,
+            "rank_min": 5,
+            "rank_max": 6
+          },
+          {
+            "team_id": "t_2kXart",
+            "team_name": "Braga",
+            "played": 15,
+            "wins": 7,
+            "draws": 3,
+            "losses": 5,
+            "goals_for": 22,
+            "goals_against": 19,
+            "points": 24,
+            "goal_difference": 3,
+            "rank_min": 5,
             "rank_max": 6
           },
           {
             "team_id": "t_0LVHGt",
             "team_name": "Arouca",
-            "played": 14,
-            "wins": 5,
+            "played": 15,
+            "wins": 6,
             "draws": 5,
             "losses": 4,
-            "goals_for": 16,
+            "goals_for": 17,
             "goals_against": 13,
-            "points": 20,
-            "goal_difference": 3,
+            "points": 23,
+            "goal_difference": 4,
             "rank_min": 7,
-            "rank_max": 8
+            "rank_max": 7
           },
           {
             "team_id": "t_4gF23N",
             "team_name": "Académico Viseu",
-            "played": 14,
+            "played": 15,
             "wins": 6,
-            "draws": 2,
+            "draws": 3,
             "losses": 6,
-            "goals_for": 18,
-            "goals_against": 20,
-            "points": 20,
+            "goals_for": 20,
+            "goals_against": 22,
+            "points": 21,
             "goal_difference": -2,
-            "rank_min": 7,
+            "rank_min": 8,
             "rank_max": 8
           },
           {
             "team_id": "t_30Ofp1",
             "team_name": "Alverca",
-            "played": 14,
+            "played": 15,
             "wins": 5,
             "draws": 3,
-            "losses": 6,
+            "losses": 7,
             "goals_for": 21,
-            "goals_against": 19,
+            "goals_against": 21,
             "points": 18,
-            "goal_difference": 2,
+            "goal_difference": 0,
             "rank_min": 9,
             "rank_max": 9
           },
@@ -36874,116 +37017,116 @@
             "points": 17,
             "goal_difference": -10,
             "rank_min": 10,
-            "rank_max": 10
+            "rank_max": 11
           },
           {
             "team_id": "t_3cfbYN",
             "team_name": "Famalicão",
-            "played": 14,
+            "played": 15,
             "wins": 4,
-            "draws": 4,
+            "draws": 5,
             "losses": 6,
-            "goals_for": 22,
-            "goals_against": 24,
-            "points": 16,
+            "goals_for": 23,
+            "goals_against": 25,
+            "points": 17,
             "goal_difference": -2,
-            "rank_min": 11,
+            "rank_min": 10,
             "rank_max": 11
           },
           {
             "team_id": "t_0t0HHy",
             "team_name": "Moreirense",
-            "played": 14,
+            "played": 15,
             "wins": 4,
-            "draws": 3,
+            "draws": 4,
             "losses": 7,
-            "goals_for": 16,
-            "goals_against": 25,
-            "points": 15,
+            "goals_for": 18,
+            "goals_against": 27,
+            "points": 16,
             "goal_difference": -9,
             "rank_min": 12,
-            "rank_max": 13
+            "rank_max": 12
           },
           {
             "team_id": "t_2S7UQI",
             "team_name": "Vitória de Guimarães",
-            "played": 14,
+            "played": 15,
             "wins": 3,
             "draws": 6,
-            "losses": 5,
+            "losses": 6,
             "goals_for": 15,
-            "goals_against": 14,
+            "goals_against": 15,
             "points": 15,
-            "goal_difference": 1,
-            "rank_min": 12,
-            "rank_max": 13
+            "goal_difference": 0,
+            "rank_min": 13,
+            "rank_max": 14
           },
           {
             "team_id": "t_4JHbKY",
             "team_name": "Estrela da Amadora",
-            "played": 14,
+            "played": 15,
             "wins": 3,
-            "draws": 5,
+            "draws": 6,
             "losses": 6,
-            "goals_for": 20,
-            "goals_against": 25,
-            "points": 14,
+            "goals_for": 22,
+            "goals_against": 27,
+            "points": 15,
             "goal_difference": -5,
-            "rank_min": 14,
+            "rank_min": 13,
             "rank_max": 14
           },
           {
             "team_id": "t_1r1ant",
             "team_name": "Rio Ave",
-            "played": 14,
+            "played": 15,
             "wins": 3,
             "draws": 3,
-            "losses": 8,
+            "losses": 9,
             "goals_for": 15,
-            "goals_against": 31,
+            "goals_against": 32,
             "points": 12,
-            "goal_difference": -16,
+            "goal_difference": -17,
             "rank_min": 15,
             "rank_max": 15
           },
           {
             "team_id": "t_4M4lCK",
             "team_name": "Casa Pia AC",
-            "played": 14,
+            "played": 15,
             "wins": 2,
             "draws": 5,
-            "losses": 7,
+            "losses": 8,
             "goals_for": 10,
-            "goals_against": 24,
+            "goals_against": 25,
             "points": 11,
-            "goal_difference": -14,
+            "goal_difference": -15,
             "rank_min": 16,
             "rank_max": 16
           },
           {
             "team_id": "t_191XJT",
             "team_name": "Marítimo",
-            "played": 13,
-            "wins": 1,
+            "played": 14,
+            "wins": 2,
             "draws": 3,
             "losses": 9,
-            "goals_for": 13,
+            "goals_for": 14,
             "goals_against": 29,
-            "points": 6,
-            "goal_difference": -16,
+            "points": 9,
+            "goal_difference": -15,
             "rank_min": 17,
             "rank_max": 17
           },
           {
             "team_id": "t_0V3djZ",
             "team_name": "Estoril",
-            "played": 13,
+            "played": 14,
             "wins": 1,
-            "draws": 2,
+            "draws": 3,
             "losses": 10,
-            "goals_for": 8,
-            "goals_against": 25,
-            "points": 5,
+            "goals_for": 9,
+            "goals_against": 26,
+            "points": 6,
             "goal_difference": -17,
             "rank_min": 18,
             "rank_max": 18
@@ -36995,6 +37138,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 140,
+        "provider_matches": 140,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-26",
         "standings": [
           {
@@ -37256,6 +37402,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 105,
+        "provider_matches": 105,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -37475,6 +37624,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 151,
+        "provider_matches": 151,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -37736,6 +37888,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 200,
+        "provider_matches": 200,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-19",
         "standings": [
           {
@@ -38025,6 +38180,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 96,
+        "provider_matches": 96,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-13",
         "standings": [
           {
@@ -38202,6 +38360,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 107,
+        "provider_matches": 107,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -38379,6 +38540,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 115,
+        "provider_matches": 115,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-26",
         "standings": [
           {
@@ -38556,6 +38720,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 102,
+        "provider_matches": 102,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-07",
         "standings": [
           {
@@ -38733,6 +38900,9 @@
         "division": 2,
         "season": "2026/2027",
         "matches": 102,
+        "provider_matches": 102,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-06",
         "standings": [
           {
@@ -38910,6 +39080,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 144,
+        "provider_matches": 144,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -39171,6 +39344,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 105,
+        "provider_matches": 105,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-23",
         "standings": [
           {
@@ -39376,6 +39552,9 @@
         "division": 1,
         "season": "2026",
         "matches": 240,
+        "provider_matches": 240,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-11-08",
         "standings": [
           {
@@ -39609,6 +39788,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 144,
+        "provider_matches": 144,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -39870,6 +40052,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 159,
+        "provider_matches": 159,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -40103,6 +40288,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 105,
+        "provider_matches": 105,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-21",
         "standings": [
           {
@@ -40308,6 +40496,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 98,
+        "provider_matches": 98,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-20",
         "standings": [
           {
@@ -40541,6 +40732,9 @@
         "division": 1,
         "season": "2026/2027",
         "matches": 78,
+        "provider_matches": 78,
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
         "latest_match_date": "2026-12-25",
         "standings": [
           {
@@ -41505,5 +41699,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "f9dd64001e8f346a96c9a1d7fc332162d1ac5e1a",
-  "archive_commit": "675c5db939a70849d51f97cf497fc2a680e55f5d"
+  "archive_commit": "ddc5b2e9822695f43f2c0c85ab910858c56f2096"
 }
