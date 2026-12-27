@@ -154,6 +154,15 @@ def dossier(country, division, name, season, cutoff, datasets):
     seasonal = season_market_evidence.for_club(seasonal_tables,country,division,exact,years,cutoff)
     comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"] and r["effective_date"] is None}
     dated_comparable = {r["season_start"] for r in seasonal if r["historical_roster_matches_archive"] and r["effective_date"] is not None}
+    # User decision 27 December: comparable seasonal squad totals suffice.
+    # No exact valuation date is required. Keep dated evidence separately;
+    # neither a partial dated roster nor an unverified legacy row fills a gap.
+    market_missing = years - comparable
+    market_status = "documented" if not market_missing else "incomplete"
+    pending = ["stable_historical_identity_and_final_stages", "titles_qualifications_and_transitions"]
+    if market_missing:
+        pending.append("five_seasons_relative_transfermarkt")
+    pending.append("independent_structural_certification")
     context = sporting_context_v3.for_club(datasets[4] if len(datasets)>4 else [],
         country, division, exact, years, cutoff)
     official = official_final_evidence.for_club(datasets[5] if len(datasets)>5 else {},
@@ -172,7 +181,15 @@ def dossier(country, division, name, season, cutoff, datasets):
             "season_market_comparisons": seasonal,
             "comparable_season_market_years": sorted(comparable),
             "comparable_dated_market_years": sorted(dated_comparable),
-            "missing_comparable_season_market_years": sorted(years-comparable),
+            "missing_comparable_season_market_years": sorted(market_missing),
+            "structural_market_requirement": {
+                "policy": "seasonal_comparisons_v1",
+                "status": market_status,
+                "exact_valuation_date_required": False,
+                "documented_seasons": sorted(comparable),
+                "missing_seasons": sorted(market_missing),
+                "source_independent_certification": False,
+            },
             "sporting_observations": sorted(observations, key=lambda x:(x["season"],x["stage"])),
             "seasons_with_single_rank_observation": sorted(rank_years),
             "missing_or_ambiguous_rank_seasons": sorted(years-rank_years),
@@ -180,8 +197,7 @@ def dossier(country, division, name, season, cutoff, datasets):
             "missing_verified_relative_market_seasons": sorted(years),
             "recorded_decision": decision, "user_approved_level": approved,
             "certified_level": None, "certified": False,
-            "pending": ["stable_historical_identity_and_final_stages", "titles_qualifications_and_transitions",
-                        "five_seasons_relative_transfermarkt", "independent_structural_certification"]}
+            "pending": pending}
 
 
 def enrich(report, cache, scope, now, datasets=None, registry=None):
@@ -243,5 +259,6 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         "clubs_with_season_market_comparisons": sum(bool(c.get("season_market_comparisons")) for c in clubs),
         "clubs_with_five_comparable_season_market_years": sum(len(c.get("comparable_season_market_years", [])) == 5 for c in clubs),
         "clubs_with_division_transition_observations": sum(bool(c.get("division_transition_observations")) for c in clubs),
+        "clubs_with_documented_market_requirement": sum(c.get("structural_market_requirement",{}).get("status")=="documented" for c in clubs),
         "certified_clubs": 0}
     return report

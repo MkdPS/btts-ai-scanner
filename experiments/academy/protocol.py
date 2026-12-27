@@ -44,8 +44,9 @@ def classify(rows, team, league, year, cutoff, *, structural_policy="legacy"):
     TOP4 requires positive maintenance evidence, not merely non-European rank.
     OTHER is an explicitly documented weaker/non-target club, not imputing TOP4.
     Legacy policy preserves historical cohorts. The opt-in sporting review policy
-    requires approved structural review and dated relative Transfermarkt value
-    evidence; budget and ambition are not gates. It is not enabled by default.
+    requires approved structural review and sourced relative Transfermarkt value
+    evidence (dated publication/review before the fixture, exact valuation date
+    not required); budget and ambition are not gates. It is not enabled by default.
     """
     if structural_policy not in ("legacy", "sporting-review-v1"):
         raise ValueError("Unknown structural policy")
