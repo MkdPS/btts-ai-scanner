@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from app.prospective_audit import timestamp
 from experiments.model_validation.chronological import clean_archive
+from .standings_repair import reconcile
 
 
 def build(archive, cache, scope, now):
@@ -21,7 +22,8 @@ def build(archive, cache, scope, now):
     archived = list(archive.values()) if isinstance(archive, dict) else archive
     if not isinstance(archived, list):
         return report
-    groups, _ = clean_archive(archived, (as_of.date()-timedelta(days=1)).isoformat())
+    cutoff = (as_of.date()-timedelta(days=1)).isoformat()
+    groups, _ = clean_archive(archived, cutoff)
     for item in scope["rows"]:
         lid = item.get("provider_id")
         if item.get("status") != "provider_candidate_with_matches" or item.get("division") not in (1, 2) or not lid:
@@ -42,23 +44,35 @@ def build(archive, cache, scope, now):
         if set(t for _,t in days) != set(teams) or any(v != 1 for v in days.values()):
             unavailable[lid] = "ambiguous_team_or_date"
             continue
-        for m in games:
+        def add(m):
             h,a,g,b = (m[k] for k in ("home_team_id","away_team_id","score_home","score_away"))
             for team, gf, ga in ((h,g,b),(a,b,g)):
                 s=stats[team]; s["played"]+=1; s["goals_for"]+=gf; s["goals_against"]+=ga
                 s["wins"]+=int(gf>ga); s["draws"]+=int(gf==ga); s["losses"]+=int(gf<ga)
                 s["points"]+=3 if gf>ga else 1 if gf==ga else 0
+        for m in games:
+            add(m)
         if any(s["played"] != teams[t].get("matches") or not s["team_name"] for t,s in stats.items()):
             unavailable[lid] = "team_history_mismatch"
             continue
+        try:
+            extra, repair = reconcile(lid, season, teams, games, now, cutoff)
+        except ValueError as exc:
+            unavailable[lid] = str(exc)
+            continue
+        for m in extra:
+            add(m)
         rows = sorted(stats.values(), key=lambda s:(-s["points"], s["team_id"]))
         for s in rows:
             s["goal_difference"] = s["goals_for"]-s["goals_against"]
             s["rank_min"] = 1+sum(o["points"]>s["points"] for o in rows)
             s["rank_max"] = sum(o["points"]>=s["points"] for o in rows)
         report["leagues"][lid] = {"league_name":lc.get("league_name"), "division":item["division"],
-                                  "season":season, "matches":len(games),
-                                  "latest_match_date":max(m["date"] for m in games), "standings":rows}
+                                  "season":season, "matches":len(games)+len(extra),
+                                  "provider_matches":len(games),
+                                  "source":report["source"] + (" + reviewed final-score supplement" if extra else ""),
+                                  "repair":repair,
+                                  "latest_match_date":max(m["date"] for m in games+extra), "standings":rows}
     report["status"] = "reconstructed" if report["leagues"] else "unavailable"
     return report
 
@@ -76,7 +90,7 @@ def fixture_context(report, row):
     if not target or not other or target is other:
         return None
     points = target["points"]
-    return {"source":report["source"],"official":False,"as_of":report["as_of"],
+    return {"source":league.get("source", report["source"]), "repair":league.get("repair"), "official":False,"as_of":report["as_of"],
             "target":target,"opponent":other,
             "gap_above":min((r["points"]-points for r in rows if r["points"]>points),default=None),
             "gap_below":min((points-r["points"] for r in rows if r["points"]<points),default=None),
