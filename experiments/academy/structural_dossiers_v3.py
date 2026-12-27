@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from .market_evidence_import import collect
 from .structural_evidence import load_registry, negative_top_evidence, fixture_hold
 from .protocol import LEVELS
-from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence
+from . import season_market_evidence, sporting_context_v3, official_final_evidence, division_transition_evidence, individual_certification
 
 ROOT = Path(__file__).resolve().parents[2]
 MARKET_CODES = {
@@ -107,7 +107,7 @@ def load(root=ROOT):
             histories[(history_country(path, d), s.get("division"))].append(
                 (path.name, d.get("review_date"), s))
     register = json.loads((root / "docs/structural-consolidated-register-2026-12-22.json").read_text())
-    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root)
+    return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root)
 
 
 def dossier(country, division, name, season, cutoff, datasets):
@@ -175,7 +175,7 @@ def dossier(country, division, name, season, cutoff, datasets):
     secondary_years = {r["season"] for r in secondary}
     review_ready = years <= (official_years | secondary_years) and not market_missing
     transition_years, transitions = division_transition_evidence.for_club(history, country, division, exact, years, cutoff)
-    return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
+    result = {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
             "official_final_observations": official,
             "secondary_final_observations": secondary,
             "secondary_final_years": sorted(secondary_years & years),
@@ -208,6 +208,11 @@ def dossier(country, division, name, season, cutoff, datasets):
             "recorded_decision": decision, "user_approved_level": approved,
             "certified_level": None, "certified": False,
             "pending": pending}
+    cert = individual_certification.verify(result, datasets[6] if len(datasets)>6 else {}, cutoff)
+    result["individual_certification"] = cert
+    if cert:
+        result.update(certified=True, certified_level=cert["level"], pending=[])
+    return result
 
 
 def enrich(report, cache, scope, now, datasets=None, registry=None):
@@ -240,12 +245,28 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                 else:
                     unique[k] = dossier(country, division, name, ident["season"], now.date().isoformat(), datasets)
                 unique[k].update(team_id=tid, league_id=league, season=ident["season"])
+                if unique[k].get("certified") and (
+                        not individual_certification.bound(unique[k],league,tid)
+                        or sum(e.get("provider_id")==league for e in scope["rows"]) != 1
+                        or sum((e.get("country"),e.get("division"))==(country,division) for e in scope["rows"]) != 1
+                        or any(other!=tid and isinstance(t,dict) and
+                               names(country,division,t.get("team_name")) & names(country,division,name)
+                               for other,t in cache.get("leagues",{}).get(league,{}).get("teams",{}).items())):
+                    unique[k].update(certified=False, certified_level=None, pending=["provider_identity_binding"])
             club_info[role] = unique[k]
+        # Prevent reusing a cached dossier under a conflicting scan label.
+        for role in ("home", "away"):
+            if club_info[role].get("club") != r[f"{role}_team"] and club_info[role].get("certified"):
+                club_info[role] = dict(club_info[role],certified=False,certified_level=None,
+                                       pending=["provider_identity_binding"])
         target = club_info[r["side"]]
         approved = target["user_approved_level"]
         eligible = LEVELS[:2] if r["side"] == "away" else LEVELS[:4]
         hold = fixture_hold(r, registry, now)
         contradiction = negative_top_evidence(ident, registry, now.date().isoformat()) if division == 1 and r["side"] == "away" else None
+        opponent = club_info["away" if r["side"] == "home" else "home"]
+        structural_pass = bool(target.get("certified") and opponent.get("certified") and
+                               target.get("certified_level") in eligible and not hold and not contradiction)
         if hold:
             state = "official_fixture_hold"
         elif approved is not None and approved not in eligible:
@@ -254,11 +275,15 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
             state = "structural_evidence_conflict"
         elif contradiction:
             state = "documented_non_top12"
+        elif structural_pass:
+            state = "structural_certified"
         else:
             state = "structural_review_pending"
         r.update(structural_status=state, structural_dossiers=club_info,
                  fixture_hold=hold, negative_top_evidence=contradiction,
-                 structural_admission=False)
+                 structural_admission=structural_pass)
+        if structural_pass and isinstance(r.get("missing"),list):
+            r["missing"] = [v for v in r["missing"] if v != "approved_structural_levels"]
         counts[state] += 1
     clubs = list(unique.values())
     report["structural_review"] = {"status_counts": dict(counts), "unique_clubs": len(clubs),
@@ -271,5 +296,5 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         "clubs_with_division_transition_observations": sum(bool(c.get("division_transition_observations")) for c in clubs),
         "clubs_with_documented_market_requirement": sum(c.get("structural_market_requirement",{}).get("status")=="documented" for c in clubs),
         "clubs_with_final_rank_market_review_ready": sum(bool(c.get("final_rank_market_review_ready")) for c in clubs),
-        "certified_clubs": 0}
+        "certified_clubs": sum(bool(c.get("certified")) for c in clubs)}
     return report

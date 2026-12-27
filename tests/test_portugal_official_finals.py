@@ -42,6 +42,6 @@ class PortugalOfficialFinalsTests(unittest.TestCase):
         for country, club, count in [("PT","Porto",3),("BE","Club Brugge",5),("CH","Young Boys",3)]:
             d=self.dossier(club,country)
             self.assertEqual(sum(r["review_date"]=="2026-12-27" for r in d["sporting_context_observations"]),count)
-            self.assertFalse(d["certified"])
+            self.assertEqual(d["certified"],country=="CH")
             d=self.dossier(club,country,"2026-12-26")
             self.assertFalse(any(r["review_date"]=="2026-12-27" for r in d["sporting_context_observations"]))

@@ -16,7 +16,7 @@ class SeasonalMarketPolicyTests(unittest.TestCase):
 
     def test_complete_seasonal_values_no_exact_date_required(self):
         for country,club in (("CH","Basel"),("PT","Benfica"),("BE","Anderlecht")):
-            d=self.dossier(country,club)
+            d=self.dossier(country,club,data=self.data[:6])
             req=d["structural_market_requirement"]
             self.assertEqual(req["status"],"documented")
             self.assertEqual(req["documented_seasons"],list(range(2021,2026)))
