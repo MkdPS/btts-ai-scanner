@@ -68,6 +68,35 @@ def decide(r,review,now):
     except (TypeError,KeyError,AttributeError,ValueError):
         return False
 
+def queue_missing(r,review,now):
+    """Keep automatic successes distinct from manual evidence conflicts."""
+    missing=list(r.get("missing") or [])
+    try:
+        ident=r["research_identity"]; day=timestamp(r["kickoff_datetime_utc"]).date().isoformat()
+        home,away=ident["home_team_id"],ident["away_team_id"]
+        target=ident[r["side"]+"_team_id"]; league=ident["league_id"]
+        fixture=Match(day,home,away,(0,0),None)
+        claims=review.get("claims",[])
+        if not isinstance(claims,list):return list(dict.fromkeys(missing+["review_conflict"]))
+        for criterion in LDEM_CONTEXT if r["method"]=="ldem" else TOP_CONTEXT:
+            team=home if criterion.startswith("outsider_") else target
+            provided=any(isinstance(c,dict) and (c.get("league"),c.get("day"),c.get("home"),c.get("away"),c.get("team"),c.get("criterion"))
+                         ==(league,day,home,away,team,criterion) for c in claims)
+            if provided:
+                verdict=(stake(claims,fixture,league,target,defend_only=r["method"]=="ldem") if criterion=="stake"
+                         else claim(claims,fixture,league,team,criterion))
+                if verdict is not True:missing.append(criterion)
+        ev=review.get("fixture_evidence")
+        if ev is not None and (not evidence_ok(ev,day) or ev.get("confirmed") is not True or ev.get("competition_type")!="league"
+                or ev.get("division")!=r["division"] or ev.get("research_identity")!=ident
+                or timestamp(ev.get("kickoff_datetime_utc"))!=timestamp(r["kickoff_datetime_utc"])):
+            missing.append("league_fixture_verification")
+    except (TypeError,KeyError,AttributeError,ValueError):
+        missing.append("review_conflict")
+    if not missing:missing.append("review_conflict")
+    return list(dict.fromkeys(missing))
+
+
 def empty():
     return {"protocol":PROTOCOL,"observations":{}}
 
@@ -111,6 +140,7 @@ def build(state,work,reviews,archive,now):
         else:
             item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points")}
             # Display machine-verified evidence separately, not as strict admission.
+            item["missing"]=queue_missing(r,review,now)
             queue.append(item)
     validate(state)
     a=list(archive.values()) if isinstance(archive,dict) else archive
@@ -123,7 +153,7 @@ def build(state,work,reviews,archive,now):
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
                 production_selections=0,rows=result,queue=queue,
-                counts=work.get("counts",{}) if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
+                counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
 
 def main():
     p=argparse.ArgumentParser()

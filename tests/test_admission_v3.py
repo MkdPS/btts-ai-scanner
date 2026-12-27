@@ -64,3 +64,9 @@ class AdmissionV3Tests(unittest.TestCase):
         self.assertFalse(d["certified"])
         self.assertIsNotNone(d["ordinary_opponent_profile"])
         self.assertIsNone(dossier("BE",1,"Genk","2026/2027","2026-12-27",load())["ordinary_opponent_profile"])
+
+    def test_explicit_negative_not_hidden_by_automatic_context(self):
+        self.review["claims"][0]["decision"]=False
+        report=build(empty(),self.work,self.reviews,[],NOW)
+        self.assertIn("relative_strength",report["queue"][0]["missing"])
+        self.assertEqual(report["rows"],[])

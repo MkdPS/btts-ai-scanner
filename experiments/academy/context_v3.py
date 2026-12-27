@@ -201,6 +201,14 @@ def enrich(report,cache,registry,now):
         check=checks[0] if len(checks)==1 else {}
         r["official_fixture_check"]=check if verified_fixture(r,check,now) else None
         r["automatic_context"]={"disparity":disparity(r),"official":auto,"fixture_check":bool(r["official_fixture_check"])}
+        # Machine-verified evidence is not a missing criterion. Admission still
+        # recalculates it and honours a contradictory explicit review.
+        verified = set()
+        if r["automatic_context"]["disparity"]["decision"] is True:verified.add("relative_strength")
+        if auto["fixture"] is True or r["official_fixture_check"]:verified.add("league_fixture_verification")
+        if auto["stake"] is True:verified.add("stake")
+        if isinstance(r.get("missing"),list):
+            r["missing"]=[v for v in r["missing"] if v not in verified]
         counts["disparity_verified"]+=r["automatic_context"]["disparity"]["decision"] is True
         counts["fixture_verified"]+=auto["fixture"] is True or bool(r["official_fixture_check"])
         counts["stake_verified"]+=auto["stake"] is True
