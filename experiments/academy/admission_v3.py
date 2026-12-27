@@ -182,7 +182,7 @@ def build(state,work,reviews,archive,now):
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
-            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points","history_refresh_required")}
+            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids")}
             # Display machine-verified evidence separately, not as strict admission.
             item["missing"]=queue_missing(r,review,now)
             item["review_stage"]=review_stage(r)
@@ -198,7 +198,7 @@ def build(state,work,reviews,archive,now):
         result.append(item)
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
-                production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,
+                production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,
                 counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
 
 def main():
