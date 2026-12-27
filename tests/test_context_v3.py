@@ -54,3 +54,13 @@ class ContextTests(unittest.TestCase):
         self.assertTrue(decide(r,review,NOW))
         review["claims"].append(evidence|{"criterion":"relative_strength","decision":False})
         self.assertFalse(decide(r,review,NOW))
+
+    def test_verified_criteria_not_listed_as_missing(self):
+        from experiments.academy.context_v3 import enrich
+        self.r["missing"]=["league_fixture_verification","relative_strength","stake","appropriate_opponent"]
+        league=self.r["research_identity"]["league_id"]
+        cache={"leagues":{league:{"teams":dict.fromkeys("ABCDEF",{})}}}
+        report={"status":"fresh","rows":[self.r]}
+        enrich(report,cache,{"snapshots":[self.s],"fixture_checks":[]},NOW)
+        self.assertEqual(self.r["missing"],["appropriate_opponent"])
+        self.assertEqual(report["context_coverage"],{"disparity_verified":1,"fixture_verified":1,"stake_verified":1})
