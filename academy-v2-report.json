@@ -1,6 +1,6 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-27T11:48:59.181332+00:00",
+  "updated_at": "2026-12-27T11:54:19.525229+00:00",
   "capture": {
     "new": 0,
     "new_context": 0,
@@ -8,15 +8,16 @@
       "not_same_utc_day_or_history_not_today": 173
     },
     "source": {
-      "new": 192,
+      "new": 191,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 192,
+        "new": 191,
         "excluded": {
+          "not_verified_prematch_or_too_late": 1,
           "already_settled_or_kickoff_conflict": 2
         }
       }
@@ -39,7 +40,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-22",
@@ -138,7 +139,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-23",
@@ -237,7 +238,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-23",
@@ -336,7 +337,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-15",
@@ -435,7 +436,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -534,7 +535,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-18",
@@ -633,7 +634,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-11",
@@ -718,130 +719,7 @@
         "source_observed_at": "2026-12-27T11:48:40.889164+00:00"
       }
     ],
-    "documented_exclusions": [
-      {
-        "match_id": "m_0nPx27",
-        "league": "Premiership",
-        "home_team": "Heart of Midlothian",
-        "away_team": "Hibernian",
-        "kickoff_datetime_utc": "2026-12-27T12:00:00+00:00",
-        "research_identity": {
-          "league_id": "l_1LMdEO",
-          "season": "2026/2027",
-          "home_team_id": "t_2UPrdj",
-          "away_team_id": "t_2pkWY0"
-        },
-        "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
-        "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-19",
-            true,
-            2,
-            2
-          ],
-          "away_last_two_away": [
-            [
-              "2026-11-28",
-              false,
-              0,
-              3
-            ],
-            [
-              "2026-12-02",
-              false,
-              2,
-              1
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-11-29",
-              true,
-              3,
-              1
-            ],
-            [
-              "2026-12-02",
-              true,
-              4,
-              1
-            ],
-            [
-              "2026-12-05",
-              false,
-              5,
-              0
-            ],
-            [
-              "2026-12-13",
-              true,
-              3,
-              0
-            ],
-            [
-              "2026-12-20",
-              false,
-              1,
-              4
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-12-02",
-              true,
-              4,
-              1
-            ],
-            [
-              "2026-12-13",
-              true,
-              3,
-              0
-            ]
-          ],
-          "home_goals_last_five": 16,
-          "home_matches_scored_last_five": 5,
-          "home_wins_last_five": 4,
-          "home_losses_last_five": 1
-        },
-        "status": "documented_non_top12",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-27T11:48:40.876618+00:00",
-        "structural_evidence": {
-          "status": "documented_non_top12",
-          "club": "Hibernian",
-          "lower_division_seasons": 0,
-          "incompatible_seasons": 2,
-          "reviewed_date": "2026-12-21",
-          "note": "Les calendriers officiels SPFL placent Hibernian dans le groupe inférieur en 2021/22 et 2023/24 : deux saisons hors phase décisive pour le titre et la qualification en Ligue des champions. Pas de statut récurrent TOP1/2 sur quatre des cinq saisons selon le protocole. Aucune classification TOP3/TOP4, aucune conclusion sur le derby.",
-          "seasons": [
-            {
-              "season": 2021,
-              "kind": "bottom_six",
-              "source_url": "https://spfl.co.uk/news/post-split-fixtures-published",
-              "reason": "11 avril 2022 : Hibernian est dans le programme des cinq dernières journées du groupe inférieur."
-            },
-            {
-              "season": 2023,
-              "kind": "bottom_six",
-              "source_url": "https://spfl.co.uk/news/post-split-fixtures-for-202324",
-              "reason": "16 avril 2024 : Hibernian est affecté au groupe inférieur pour les dernières journées."
-            }
-          ],
-          "binding_source": "https://spfl.co.uk/clubs/hibernian/fixtures"
-        }
-      }
-    ],
+    "documented_exclusions": [],
     "fixture_holds": [],
     "division_pending": [
       {
@@ -859,7 +737,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-19",
@@ -963,7 +841,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1067,7 +945,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1171,7 +1049,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1275,7 +1153,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-23",
@@ -1381,7 +1259,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1485,7 +1363,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1589,7 +1467,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1693,7 +1571,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -1797,7 +1675,7 @@
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
         "source_commit": "f6841620b38c3214ca3eff16eb2dfb1dfe1e78ab",
-        "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29",
+        "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997",
         "evidence": {
           "away_last_match": [
             "2026-12-26",

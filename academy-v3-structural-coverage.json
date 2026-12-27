@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-27T11:49:01.224671+00:00",
+  "updated_at": "2026-12-27T11:54:21.069992+00:00",
   "cache_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -390,9 +390,9 @@
         {
           "team_id": "t_0UCNPX",
           "club": "Manchester City",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
           "rank_observation_years": [
             2021,
             2022,
@@ -459,15 +459,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52919/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "winner",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52919/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "quarter_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52919/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52919/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52919/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -522,8 +559,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_0msSwp",
@@ -1011,9 +1048,9 @@
         {
           "team_id": "t_1gkhxH",
           "club": "Arsenal",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
           "rank_observation_years": [
             2021,
             2022,
@@ -1080,15 +1117,44 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2022,
+              "competition": "UEL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52280--arsenal/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "quarter_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52280--arsenal/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52280--arsenal/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52280--arsenal/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -1143,8 +1209,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_1iaglr",
@@ -2884,19 +2950,19 @@
       "coverage": {
         "identities_resolved": 20,
         "documented_opponents": 4,
-        "resolved_profiles": 5,
+        "resolved_profiles": 7,
         "five_single_rank_years": 12,
         "five_consistent_stage_years": 12,
         "five_official_final_years": 0,
         "five_secondary_final_years": 0,
         "final_rank_market_review_ready": 12,
         "ten_official_final_years": 0,
-        "sporting_screen": 2,
-        "approved_decisions": 1,
+        "sporting_screen": 0,
+        "approved_decisions": 3,
         "market_evidence": 18,
         "five_comparable_market_years": 12,
         "market_requirement_documented": 12,
-        "sporting_context": 1,
+        "sporting_context": 3,
         "five_european_qualification_years": 20,
         "division_transition_evidence": 6,
         "dated_comparable_market_evidence": 0
@@ -15236,7 +15302,7 @@
         {
           "team_id": "t_4ZwKDn",
           "club": "Juventus",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "approved_decision",
           "approved_level": "TOP2",
           "rank_observation_years": [
@@ -15303,15 +15369,44 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50139--juventus/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50139--juventus/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50139--juventus/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50139--juventus/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -15366,8 +15461,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         }
       ],
       "status": "observed_cache_roster",
@@ -15376,7 +15471,7 @@
       "coverage": {
         "identities_resolved": 20,
         "documented_opponents": 0,
-        "resolved_profiles": 0,
+        "resolved_profiles": 1,
         "five_single_rank_years": 8,
         "five_consistent_stage_years": 0,
         "five_official_final_years": 0,
@@ -15388,7 +15483,7 @@
         "market_evidence": 17,
         "five_comparable_market_years": 8,
         "market_requirement_documented": 8,
-        "sporting_context": 0,
+        "sporting_context": 1,
         "five_european_qualification_years": 20,
         "division_transition_evidence": 9,
         "dated_comparable_market_evidence": 0
@@ -24177,9 +24272,9 @@
         {
           "team_id": "t_1jOgDP",
           "club": "PSV Eindhoven",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
           "rank_observation_years": [
             2021,
             2022,
@@ -24258,15 +24353,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UECL",
+              "status": "quarter_final",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/50062--psv/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UEL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50062--psv/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50062--psv/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50062--psv/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50062--psv/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -24321,8 +24453,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_20mGQ4",
@@ -24847,9 +24979,9 @@
         {
           "team_id": "t_4KvHFN",
           "club": "Feyenoord",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
           "rank_observation_years": [
             2021,
             2022,
@@ -24928,15 +25060,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UECL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/52749--feyenoord/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UEL",
+              "status": "quarter_final",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52749--feyenoord/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52749--feyenoord/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/52749--feyenoord/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UEL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/52749--feyenoord/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -24991,8 +25160,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_4OA2eZ",
@@ -25118,19 +25287,19 @@
       "coverage": {
         "identities_resolved": 18,
         "documented_opponents": 0,
-        "resolved_profiles": 0,
+        "resolved_profiles": 2,
         "five_single_rank_years": 9,
         "five_consistent_stage_years": 9,
         "five_official_final_years": 0,
         "five_secondary_final_years": 2,
         "final_rank_market_review_ready": 2,
         "ten_official_final_years": 0,
-        "sporting_screen": 2,
-        "approved_decisions": 0,
+        "sporting_screen": 0,
+        "approved_decisions": 2,
         "market_evidence": 16,
         "five_comparable_market_years": 11,
         "market_requirement_documented": 11,
-        "sporting_context": 1,
+        "sporting_context": 3,
         "five_european_qualification_years": 18,
         "division_transition_evidence": 4,
         "dated_comparable_market_evidence": 0
@@ -28207,9 +28376,9 @@
         {
           "team_id": "t_0TPUj3",
           "club": "Rangers",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
           "rank_observation_years": [
             2021,
             2022,
@@ -28288,15 +28457,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UEL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50121--rangers/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50121--rangers/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UEL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50121--rangers/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UEL",
+              "status": "quarter_final",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50121--rangers/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UEL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50121--rangers/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -28351,8 +28557,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_1MaGFI",
@@ -29486,9 +29692,9 @@
         {
           "team_id": "t_3k7Fcc",
           "club": "Celtic",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
           "rank_observation_years": [
             2021,
             2022,
@@ -29567,15 +29773,52 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UEL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50050--celtic/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50050--celtic/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50050--celtic/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/clubs/50050--celtic/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UEL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/clubs/50050--celtic/",
+              "review_date": "2026-12-27",
+              "archive": "priority-uefa-batch-history-2026-12-27.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -29630,8 +29873,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         }
       ],
       "status": "observed_cache_roster",
@@ -29640,19 +29883,19 @@
       "coverage": {
         "identities_resolved": 12,
         "documented_opponents": 0,
-        "resolved_profiles": 0,
+        "resolved_profiles": 2,
         "five_single_rank_years": 6,
         "five_consistent_stage_years": 6,
         "five_official_final_years": 0,
         "five_secondary_final_years": 3,
         "final_rank_market_review_ready": 3,
         "ten_official_final_years": 0,
-        "sporting_screen": 3,
-        "approved_decisions": 0,
+        "sporting_screen": 1,
+        "approved_decisions": 2,
         "market_evidence": 10,
         "five_comparable_market_years": 6,
         "market_requirement_documented": 6,
-        "sporting_context": 0,
+        "sporting_context": 2,
         "five_european_qualification_years": 12,
         "division_transition_evidence": 3,
         "dated_comparable_market_evidence": 0
@@ -43811,54 +44054,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 12,
+  "certified_clubs": 19,
   "documented_opponents": 22,
-  "resolved_profiles": 34,
+  "resolved_profiles": 41,
   "priority_review_queue": [
-    {
-      "country": "IT",
-      "division": 1,
-      "league_id": "l_0ALvwF",
-      "team_id": "t_4ZwKDn",
-      "club": "Juventus",
-      "tier": 1,
-      "approved_level": "TOP2",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_1gkhxH",
-      "club": "Arsenal",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
     {
       "country": "EN",
       "division": 1,
@@ -43929,28 +44128,6 @@
       "country": "EN",
       "division": 1,
       "league_id": "l_4WFCIZ",
-      "team_id": "t_0UCNPX",
-      "club": "Manchester City",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "EN",
-      "division": 1,
-      "league_id": "l_4WFCIZ",
       "team_id": "t_2eQl9k",
       "club": "Newcastle United",
       "tier": 2,
@@ -43992,99 +44169,11 @@
       ]
     },
     {
-      "country": "NL",
-      "division": 1,
-      "league_id": "l_4H43wr",
-      "team_id": "t_4KvHFN",
-      "club": "Feyenoord",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "NL",
-      "division": 1,
-      "league_id": "l_4H43wr",
-      "team_id": "t_1jOgDP",
-      "club": "PSV Eindhoven",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "SC",
-      "division": 1,
-      "league_id": "l_1LMdEO",
-      "team_id": "t_3k7Fcc",
-      "club": "Celtic",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
       "country": "SC",
       "division": 1,
       "league_id": "l_1LMdEO",
       "team_id": "t_2UPrdj",
       "club": "Heart of Midlothian",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "SC",
-      "division": 1,
-      "league_id": "l_1LMdEO",
-      "team_id": "t_0TPUj3",
-      "club": "Rangers",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -44304,22 +44393,22 @@
     "coverage": {
       "identities_resolved": 427,
       "documented_opponents": 22,
-      "resolved_profiles": 34,
+      "resolved_profiles": 41,
       "five_single_rank_years": 132,
       "five_consistent_stage_years": 89,
       "final_rank_market_review_ready": 47,
-      "sporting_screen": 14,
-      "approved_decisions": 13,
+      "approved_decisions": 19,
       "market_evidence": 175,
       "five_comparable_market_years": 66,
       "market_requirement_documented": 66,
-      "sporting_context": 16,
+      "sporting_context": 23,
       "five_european_qualification_years": 192,
       "division_transition_evidence": 44,
       "five_secondary_final_years": 25,
       "five_official_final_years": 17,
       "ten_official_final_years": 5,
-      "dated_comparable_market_evidence": 11
+      "dated_comparable_market_evidence": 11,
+      "sporting_screen": 8
     }
   },
   "approved_decisions_not_in_observed_roster": [
@@ -44330,5 +44419,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "68d22ba3aa8f8d17be77d3706184b41e0db56a29"
+  "archive_commit": "a4844fa5ec4d226a7ed0f4330645c321b6b9e997"
 }
