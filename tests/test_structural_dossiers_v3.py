@@ -21,6 +21,28 @@ class StructuralDossierTests(unittest.TestCase):
                           observations=[dict(club="FC Basel",eur_m=40.0)])]
         self.data=(self.history,self.decisions,self.market)
 
+    def test_user_expert_batch_is_separate_and_blocks_non_top_target(self):
+        datasets=load()
+        now=datetime(2026,12,27,22,tzinfo=timezone.utc)
+        for country,club,level in (("FR","Monaco","TOP3"),("FR","Nice","TOP4"),
+                ("FR","Toulouse","HORS_TOP"),("ES","Valencia","HORS_TOP"),
+                ("SC","Dundee United","HORS_TOP"),("SC","Kilmarnock","HORS_TOP"),
+                ("PT","Santa Clara","HORS_TOP"),("PT","Famalicão","HORS_TOP")):
+            d=dossier(country,1,club,"2026/2027","2026-12-27",datasets)
+            self.assertEqual(d["user_expert_validation"]["expert_classification"],level)
+            self.assertFalse(d["certified"])
+            self.assertIsNone(dossier(country,1,club,"2026/2027","2026-12-26",datasets)["user_expert_validation"])
+            self.assertIsNone(dossier(country,2,club,"2026/2027","2026-12-27",datasets)["user_expert_validation"])
+        identity=dict(league_id="l_3FJFUl",season="2026/2027",home_team_id="t_3t6spd",away_team_id="t_13gLEF")
+        row=dict(method="team_goal",side="home",match_id="m",kickoff_datetime_utc="2027-01-02T12:00:00+00:00",
+                 home_team="Toulouse",away_team="Monaco",research_identity=identity,missing=["approved_structural_levels"])
+        cache={"leagues":{"l_3FJFUl":{"teams":{"t_3t6spd":{"team_name":"Toulouse"},"t_13gLEF":{"team_name":"Monaco"}}}}}
+        scope={"rows":[dict(provider_id="l_3FJFUl",country="FR",division=1,status="provider_candidate_with_matches")]}
+        enrich(dict(status="fresh",rows=[row]),cache,scope,now,datasets,{"schema":"academy-structural-evidence-v1","records":[]})
+        self.assertEqual(row["structural_status"],"user_approved_level_ineligible")
+        self.assertFalse(row["structural_admission"])
+        self.assertIn("approved_structural_levels",row["missing"])
+
     def test_exact_alias_and_separate_evidence(self):
         d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
         self.assertEqual(d["user_approved_level"],"TOP2")
