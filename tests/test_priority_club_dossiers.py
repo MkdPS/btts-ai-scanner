@@ -85,7 +85,9 @@ class PriorityDossiersTests(unittest.TestCase):
                 self.assertFalse(self.get(c,n,division=2)["continuous_d1_five_seasons"])
                 self.assertFalse(self.get(c,n,"2026-12-26")["continuous_d1_five_seasons"])
                 if c in ("GR","IL","RO","ZA"):
-                    self.assertEqual(d["division_transition_coverage_years"],[])
+                    self.assertEqual(d["division_transition_coverage_years"],[2022,2023,2024,2025])
+                    self.assertEqual(d["division_transition_observations"],[])
+                    self.assertEqual(self.get(c,n,"2026-12-26")["division_transition_coverage_years"],[])
                 if c=="ZA":
                     self.assertEqual([v["season_start"] for v in obs if
                         v["status"]=="documented_nonparticipation"],[2022])
@@ -102,10 +104,6 @@ class PriorityDossiersTests(unittest.TestCase):
                 self.assertEqual(d["user_approved_level"],level)
                 self.assertIsNone(self.get(c,n,"2026-12-26")["user_approved_level"])
                 self.assertFalse(self.get(c,n,division=2)["certified"])
-                if (c,n) not in CONTINENTAL_CERTIFIABLE:
-                    self.assertFalse(d["certified"])
-                    self.assertEqual(d["division_transition_coverage_years"],[])
-                    continue
                 self.assertEqual(d["certified_level"],level)
                 cert=d["individual_certification"]
                 self.assertTrue(bound(d,cert["provider_league_id"],cert["provider_team_id"]))
@@ -117,6 +115,16 @@ class PriorityDossiersTests(unittest.TestCase):
                 altered=copy.deepcopy(self.data)
                 altered[0].pop((c,2))
                 self.assertFalse(self.get(c,n,data=altered)["certified"])
+
+    def test_caf_certification_separate_from_uefa(self):
+        d = self.get("ZA","Orlando Pirates")
+        self.assertTrue(d["certified"])
+        self.assertEqual(d["individual_certification"]["europe_participation_years"],[])
+        self.assertEqual(d["individual_certification"]["continental_participation_years"],[2021,2023,2024,2025])
+        for status in ("final","documented_nonparticipation","qualifying_only"):
+            altered=copy.deepcopy(self.data)
+            altered[4][:]=[r for r in altered[4] if not (r["country"]=="ZA" and r["status"]==status)]
+            self.assertFalse(self.get("ZA","Orlando Pirates",data=altered)["certified"])
 
     def test_priority_snapshot_matches_strict_dossiers(self):
         path = Path(__file__).resolve().parents[1] / "docs/priority-20-club-review-2026-12-27.json"
