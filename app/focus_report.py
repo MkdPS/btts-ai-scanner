@@ -60,7 +60,7 @@ def v3_view(raw,now=None):
         if any(not isinstance(v,dict) or v.get("method") not in ("team_goal","ldem") or v.get("division") not in (1,2)
                or not isinstance(v.get("missing"),list) or not timestamp(v.get("kickoff_datetime_utc"))
                or not all(isinstance(v.get(k),str) for k in ("home_team","away_team","league")) for v in queue):return fallback
-        return {"status":"ok" if fresh else "stale","cohorts":groups,"queue":queue if fresh else [],"context_coverage":raw.get("context_coverage") if fresh else None,"review_triage":raw.get("review_triage") if fresh else None}
+        return {"status":"ok" if fresh else "stale","cohorts":groups,"queue":queue if fresh else [],"context_coverage":raw.get("context_coverage") if fresh else None,"review_triage":raw.get("review_triage") if fresh else None,"france_table_crosscheck":raw.get("france_table_crosscheck") if fresh else None}
     except (TypeError,KeyError,AttributeError,ValueError):
         return fallback
 
