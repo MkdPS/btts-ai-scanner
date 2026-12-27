@@ -1,0 +1,56 @@
+import copy
+import unittest
+from datetime import datetime,timezone
+from experiments.academy.context_v3 import disparity,official_context,verified_fixture
+NOW=datetime(2026,12,27,6,tzinfo=timezone.utc)
+YEARS=list(range(2021,2026))
+def dossier(rank,value,level=None,ordinary=False):
+    return dict(expected_seasons=YEARS,certified=bool(level),certified_level=level,ordinary_opponent_profile={"scope":"documented_opponent_only"} if ordinary else None,
+                official_final_recurrence={"top_four":5 if rank<=4 else 0},official_final_observations=[dict(season=y,rank=rank) for y in YEARS],
+                season_market_comparisons=[dict(season_start=y,effective_date=None,historical_roster_matches_archive=True,eur_m=value,rank_min=rank,rank_max=rank) for y in YEARS])
+class ContextTests(unittest.TestCase):
+    def setUp(self):
+        league="l_4WFCIZ";ident=dict(league_id=league,season="2026/2027",home_team_id="A",away_team_id="B")
+        self.r=dict(match_id="m",method="team_goal",side="home",division=1,kickoff_datetime_utc="2026-12-27T16:30:00Z",research_identity=ident,
+                    structural_admission=True,structural_dossiers={"home":dossier(2,100,"TOP2"),"away":dossier(8,40,ordinary=True)},context_roster_ids=list("ABCDEF"))
+        url="https://www.premierleague.com/en/tables"
+        self.s=dict(league_id=league,season=ident["season"],division=1,as_of="2026-12-27T05:30:00Z",verified=True,
+                    table_source=url,calendar_source=url,rules_source=url,round_id="16",
+                    standings=[dict(team_id=t,rank=i,points=p,played=15) for i,(t,p) in enumerate(zip("CABDEF",[40,32,30,20,15,12]),1)],
+                    fixtures=[dict(match_id=m,home_team_id=h,away_team_id=a,kickoff_datetime_utc=self.r["kickoff_datetime_utc"],round_id="16",status="not_started") for m,h,a in [("m","A","B"),("n","C","D"),("o","E","F")]],
+                    boundaries=[dict(rank=2,kind="champions_league")])
+    def test_disparity_joint_not_value_only(self):
+        self.assertTrue(disparity(self.r)["decision"])
+        self.r["structural_dossiers"]["away"]["official_final_observations"][0]["rank"]=1
+        self.assertTrue(disparity(self.r)["decision"])
+        self.r["structural_dossiers"]["away"]["official_final_observations"][1]["rank"]=1
+        self.assertIsNone(disparity(self.r)["decision"])
+        self.r["structural_admission"]=False
+        self.assertIsNone(disparity(self.r)["decision"])
+    def test_official_stake_defend_and_gain(self):
+        v=official_context(self.r,self.s,NOW);self.assertTrue(v["fixture"]);self.assertTrue(v["stake"]);self.assertEqual(v["evidence"]["direction"],"defend")
+        self.r["side"]="away";v=official_context(self.r,self.s,NOW);self.assertTrue(v["stake"]);self.assertEqual(v["evidence"]["direction"],"gain")
+        self.r["method"]="ldem";self.assertIsNone(official_context(self.r,self.s,NOW)["stake"])
+    def test_ambiguous_stale_or_unofficial_context(self):
+        for edit in ("gap","source","round","identity","stale"):
+            s=copy.deepcopy(self.s)
+            if edit=="gap":s["standings"][2]["points"]=29
+            if edit=="source":s["table_source"]="https://example.org"
+            if edit=="round":s["fixtures"].pop()
+            if edit=="identity":s["fixtures"][0]["match_id"]="bad"
+            if edit=="stale":s["as_of"]="2026-12-25T05:00:00Z"
+            self.assertIsNone(official_context(self.r,s,NOW)["stake"],edit)
+    def test_fixture_explicit_independent(self):
+        check=dict(match_id="m",research_identity=self.r["research_identity"],kickoff_datetime_utc=self.r["kickoff_datetime_utc"],division=1,competition_type="league",source_url="https://www.premierleague.com/en/news/1",confirmed=True,reviewed_at="2026-12-27T05:00:00Z")
+        self.assertTrue(verified_fixture(self.r,check,NOW))
+        check["competition_type"]="cup";self.assertFalse(verified_fixture(self.r,check,NOW))
+    def test_partial_review_completed_by_approved_auto_context(self):
+        from experiments.academy.admission_v3 import decide,PROTOCOL,FACTS
+        r=self.r;r["flags"]=dict.fromkeys(FACTS["team_goal"],True);r["official_context_snapshot"]=self.s
+        review={k:r[k] for k in ("match_id","method","side","division","research_identity","kickoff_datetime_utc","flags")}
+        review.update(protocol=PROTOCOL,reviewed_at=NOW.isoformat(),claims=[])
+        evidence=dict(source_url="https://example.org/review",published_date="2026-12-26",reviewer="reviewer",reason="documented context",league="l_4WFCIZ",day="2026-12-27",home="A",away="B",team="A",outcome_blinded=True,decision=True)
+        for criterion in ("appropriate_opponent","opponent_defensive_weakness"):review["claims"].append(evidence|{"criterion":criterion})
+        self.assertTrue(decide(r,review,NOW))
+        review["claims"].append(evidence|{"criterion":"relative_strength","decision":False})
+        self.assertFalse(decide(r,review,NOW))
