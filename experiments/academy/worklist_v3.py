@@ -115,6 +115,10 @@ def build(scan, archive, cache, scope, now):
                                    "status": "factual_pass_context_not_certified",
                                    "missing": ["approved_structural_levels", "league_fixture_verification", *(LDEM_CONTEXT if method == "ldem" else TOP_CONTEXT)],
                                    "recent_match_ids": recent, "complementary_status": "not_collected"})
+    from . import current_standings
+    report["current_standings"] = current_standings.build(archive, cache, scope, now)
+    for row in report["rows"]:
+        row["current_points"] = current_standings.fixture_context(report["current_standings"], row)
     report["excluded"] = dict(excluded)
     report["rows"].sort(key=lambda r: (r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     return report
