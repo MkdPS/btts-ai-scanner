@@ -84,3 +84,12 @@ class ComplementaryTests(unittest.TestCase):
         state = collect(report,archive,None,NOW,"key",lambda i,key: (calls.append(i),payload())[1])
         self.assertEqual(calls,ids[6:]+ids[:2])
         self.assertEqual(state["attempts"],8)
+
+    def test_certified_target_with_unresolved_opponent_precedes_generic_dossier(self):
+        ids=["m_"+str(i) for i in range(12)]
+        archive={i:match(i) for i in ids}
+        rows=[dict(structural_status="structural_review_pending",recent_match_ids={"home":ids[:6],"away":[]},division=2,side="home"),
+              dict(structural_status="structural_review_pending",recent_match_ids={"home":ids[6:],"away":[]},division=1,side="home",structural_dossiers={"home":{"certified":True}})]
+        calls=[]
+        collect({"status":"fresh","rows":rows},archive,None,NOW,"key",lambda i,key:(calls.append(i),payload())[1])
+        self.assertEqual(calls,ids[6:]+ids[:2])
