@@ -1,6 +1,6 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-27T14:31:00.578249+00:00",
+  "updated_at": "2026-12-27T15:08:25.568247+00:00",
   "capture": {
     "new": 0,
     "new_context": 0,
@@ -8,14 +8,14 @@
       "not_same_utc_day_or_history_not_today": 173
     },
     "source": {
-      "new": 183,
+      "new": 181,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 183,
+        "new": 181,
         "excluded": {
           "already_settled_or_kickoff_conflict": 2
         }
@@ -24,105 +24,6 @@
   },
   "review_queue": {
     "rows": [
-      {
-        "match_id": "m_4Nyyiq",
-        "league": "Premier League",
-        "home_team": "Al Sharkeyah-ENPPI",
-        "away_team": "National Bank",
-        "kickoff_datetime_utc": "2026-12-27T15:00:00+00:00",
-        "research_identity": {
-          "league_id": "l_46aZMC",
-          "season": "2026/2027",
-          "home_team_id": "t_3tVCWY",
-          "away_team_id": "t_3gmGNR"
-        },
-        "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
-        "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
-        "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-22",
-            true,
-            2,
-            2
-          ],
-          "away_last_two_away": [
-            [
-              "2026-11-24",
-              false,
-              1,
-              1
-            ],
-            [
-              "2026-12-14",
-              false,
-              0,
-              2
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-10-30",
-              false,
-              3,
-              1
-            ],
-            [
-              "2026-11-25",
-              true,
-              1,
-              0
-            ],
-            [
-              "2026-12-08",
-              false,
-              2,
-              2
-            ],
-            [
-              "2026-12-16",
-              true,
-              1,
-              0
-            ],
-            [
-              "2026-12-22",
-              false,
-              2,
-              1
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-11-25",
-              true,
-              1,
-              0
-            ],
-            [
-              "2026-12-16",
-              true,
-              1,
-              0
-            ]
-          ],
-          "home_goals_last_five": 9,
-          "home_matches_scored_last_five": 5,
-          "home_wins_last_five": 4,
-          "home_losses_last_five": 0
-        },
-        "status": "needs_context_and_recheck",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-27T14:30:37.879958+00:00"
-      },
       {
         "match_id": "m_46sVta",
         "league": "Pro League",
@@ -137,7 +38,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -220,7 +121,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.880921+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.826687+00:00"
       },
       {
         "match_id": "m_3dHyZl",
@@ -236,7 +137,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -319,7 +220,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.883847+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.828798+00:00"
       },
       {
         "match_id": "m_2nJT9a",
@@ -335,7 +236,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -418,7 +319,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.884547+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.829801+00:00"
       },
       {
         "match_id": "m_3zpPgw",
@@ -434,7 +335,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -517,7 +418,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.886663+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.832446+00:00"
       },
       {
         "match_id": "m_35BUhE",
@@ -533,7 +434,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -616,7 +517,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.887514+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.833379+00:00"
       },
       {
         "match_id": "m_1vile4",
@@ -632,7 +533,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -715,7 +616,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.888172+00:00"
+        "source_observed_at": "2026-12-27T15:08:05.833903+00:00"
       }
     ],
     "documented_exclusions": [],
@@ -735,7 +636,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -818,7 +719,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.881180+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.826903+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -839,7 +740,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -922,7 +823,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.882673+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.827379+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -943,7 +844,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1026,7 +927,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.882993+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.827753+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.4",
@@ -1047,7 +948,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1130,7 +1031,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.883811+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.828756+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "sa.2",
@@ -1153,7 +1054,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1236,7 +1137,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.885720+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.831278+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1257,7 +1158,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1340,7 +1241,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.885779+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.831315+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1361,7 +1262,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1444,7 +1345,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.885825+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.831346+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.2",
@@ -1465,7 +1366,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1548,7 +1449,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.886919+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.832640+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.3",
@@ -1569,7 +1470,7 @@
         },
         "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
         "archive_cutoff_utc": "2026-12-26",
-        "source_commit": "8f7a82359ff895dc2cbc0ec16457f50a14c371f0",
+        "source_commit": "f5e73e43cf5ff3bb883719fe4bcf644ec76b1067",
         "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70",
         "evidence": {
           "away_last_match": [
@@ -1652,7 +1553,7 @@
           "outsider_offensive_behaviour",
           "outsider_goal_distribution"
         ],
-        "source_observed_at": "2026-12-27T14:30:37.887033+00:00",
+        "source_observed_at": "2026-12-27T15:08:05.832778+00:00",
         "scope_evidence": {
           "status": "division_protocol_pending",
           "division": "en.4",
@@ -1662,21 +1563,21 @@
     ],
     "status": "fresh",
     "horizon_days": 7,
-    "scan_generated_at": "2026-12-27T14:30:37.888320+00:00",
+    "scan_generated_at": "2026-12-27T15:08:05.834033+00:00",
     "history_generated_at": "2026-12-27T02:54:13.532789+00:00"
   },
   "total_observations": 125,
   "baseline": {
-    "selected": 107,
-    "won": 59,
+    "selected": 108,
+    "won": 60,
     "lost": 48,
-    "hit_rate": 55.14,
+    "hit_rate": 55.56,
     "wilson_95": [
-      45.7,
-      64.22
+      46.15,
+      64.58
     ],
     "total": 125,
-    "pending": 18
+    "pending": 17
   },
   "factual": {
     "selected": 12,
@@ -2802,7 +2703,7 @@
       "factual_pass": true,
       "strict_reviewed": false,
       "outcome": null,
-      "resolution": "awaiting_result",
+      "resolution": "awaiting_verified_result",
       "evidence": {
         "away_last_match": [
           "2026-12-22",
