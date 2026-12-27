@@ -34,13 +34,35 @@ class OfficialStandingsTests(unittest.TestCase):
 
     def test_independent_comparison_never_confers_stake(self):
         row={"research_identity":{"league_id":LEAGUE,"season":"2026/2027","home_team_id":"3","away_team_id":"1"},"side":"away","current_points":{"target":{"points":41}},"missing":["stake"]}
-        report={"status":"fresh","rows":[row]}
+        table=parse_spfl(html(),self.cache,NOW)
+        local={"season":"2026/2027","standings":[dict(r) for r in table["standings"]]}
+        report={"status":"fresh","rows":[row],"current_standings":{"leagues":{LEAGUE:local}}}
+        local["standings"][1]["points"]=41
+        enrich(report,self.cache,NOW,lambda:html())
+        self.assertEqual(row["current_points"]["target"]["points"],41)
+        self.assertEqual(row["current_points"]["official_crosscheck"]["target_points"],44)
+        self.assertEqual(report["official_table_crosscheck"]["status"],"source_not_reconciled")
+        local["standings"][1]["points"]=44
+        row["current_points"]["target"]["points"]=44
         enrich(report,self.cache,NOW,lambda:html())
         self.assertEqual(row["current_points"]["target"]["points"],44)
-        self.assertEqual(row["current_points"]["archive_target_points_delta"],3)
-        self.assertEqual(row["archive_current_points"]["target"]["points"],41)
+        self.assertEqual(row["current_points"]["archive_target_points_delta"],0)
+        self.assertEqual(row["archive_current_points"]["target"]["points"],44)
         self.assertEqual(row["missing"],["stake"])
         self.assertNotIn("official_context_snapshot",row)
         self.assertEqual(report["official_table_crosscheck"]["status"],"verified")
         enrich(report,self.cache,NOW,lambda:"")
         self.assertEqual(report["official_table_crosscheck"]["status"],"unavailable")
+
+    def test_projected_live_points_do_not_replace_completed_table(self):
+        table=parse_spfl(html(),self.cache,NOW)
+        row={"research_identity":{"league_id":LEAGUE,"season":"2026/2027","home_team_id":"3","away_team_id":"1"},"side":"away","current_points":{"official":False,"target":{"points":44}}}
+        report={"status":"fresh","rows":[row],"current_standings":{"leagues":{LEAGUE:table}}}
+        live=ROWS.copy()
+        live[2]=("Heart of Midlothian",19,22,36)
+        live[10]=("Hibernian",19,-8,19)
+        enrich(report,self.cache,NOW,lambda:html(live))
+        self.assertEqual(report["official_table_crosscheck"]["status"],"source_not_reconciled")
+        self.assertEqual(len(report["official_table_crosscheck"]["differences"]),2)
+        self.assertFalse(row["current_points"]["official"])
+        self.assertEqual(row["current_points"]["target"]["points"],44)

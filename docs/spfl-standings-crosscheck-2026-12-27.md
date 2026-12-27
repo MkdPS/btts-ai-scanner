@@ -20,3 +20,13 @@ A source error or a stale/ambiguous table leaves the reconstructed table in plac
 One request only when an eligible Scottish candidate exists; no paid API or
 Flashscore private interface. Flashscore's HTML live view was manually checked;
 its automatic collection is not integrated.
+
+Production run at 12:06 UTC returned a SPFL table updated at 12:00 UTC with
+Hearts 36 and Hibernian 19, matching the projected live points. The official
+source is therefore not sufficient by itself. The entire table must reconcile
+with the separately reconstructed completed-match standings before its ranks
+or points replace the pre-match display. If not, retain the completed-match
+table and expose the source discrepancy separately. The Celtic–Dundee 1–0
+result on 3 August 2026 was independently confirmed and added only to the
+standings repair (116 instead of 115 matches, all 12 clubs reconciled to the
+completed SPFL/Flashscore table observed earlier). No provider ID was invented.

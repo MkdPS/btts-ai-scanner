@@ -81,3 +81,17 @@ class StandingsRepairTests(unittest.TestCase):
         r=build(games,cache(games,names,season),SCOPE,NOW)["leagues"][LEAGUE]
         self.assertEqual(r["matches"],9)
         self.assertIsNone(r["repair"])
+
+    def test_scotland_missing_result_and_repeat_pairing(self):
+        from experiments.academy.standings_repair import reconcile, SC_LEAGUE, SC_RESULTS, SC_VERIFIED_AT
+        day,h,hn,a,an,g,b=SC_RESULTS[0]
+        teams={h:{"team_name":hn},a:{"team_name":an}}
+        later={"date":"2026-12-01","home_team_id":h,"away_team_id":a,"score_home":3,"score_away":0}
+        args=(SC_LEAGUE,SEASON,teams)
+        additions,proof=reconcile(*args,[later],SC_VERIFIED_AT,"2026-12-26")
+        self.assertEqual(len(additions),1)
+        self.assertEqual(additions[0]["score_home"],1)
+        self.assertEqual(proof["scope"],"standings_only")
+        self.assertEqual(reconcile(*args,[later,*additions],SC_VERIFIED_AT,"2026-12-26")[0],[])
+        wrong=dict(additions[0],score_home=2)
+        with self.assertRaises(ValueError):reconcile(*args,[wrong],SC_VERIFIED_AT,"2026-12-26")

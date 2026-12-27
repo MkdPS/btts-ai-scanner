@@ -11,7 +11,6 @@ from zoneinfo import ZoneInfo
 import re
 
 from .complementary_v3 import NoRedirect
-from app.prospective_audit import timestamp
 
 LEAGUE = "l_1LMdEO"
 SOURCE = "https://spfl.co.uk/league/premiership/table"
@@ -122,15 +121,36 @@ def enrich(report, cache, now, fetch=fetch_spfl):
     except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
         report["official_table_crosscheck"]={"status":"unavailable","source":SOURCE}
         return report
-    report["official_table_crosscheck"]={"status":"verified",**table}
+    # Official sites may display projected live points. Reconcile *all* clubs
+    # with a separately completed-match archive before promoting a table.
+    # An unreconciled table is still useful as a diagnostic, not as pre-match points.
     rows=table["standings"]
     by_id={r["team_id"]:r for r in rows}
+    local=report.get("current_standings",{}).get("leagues",{}).get(LEAGUE,{})
+    local_rows=local.get("standings",[])
+    own={r["team_id"]:r for r in local_rows}
+    def values(r):
+        return tuple(r.get(k) for k in ("played","goal_difference","points"))
+    differences=[dict(team_id=i,team_name=v["team_name"],source_played=v["played"],
+                      source_points=v["points"],archive_played=own.get(i,{}).get("played"),
+                      archive_points=own.get(i,{}).get("points"))
+                 for i,v in by_id.items() if values(v)!=values(own.get(i,{}))]
+    reconciled=(local.get("season")==table["season"] and len(local_rows)==len(own)==len(by_id)
+                and set(own)==set(by_id) and not differences)
+    report["official_table_crosscheck"]={"status":"verified" if reconciled else "source_not_reconciled",
+        **table,"completed_match_reconciled":reconciled,"differences":differences}
     for r in report["rows"]:
         ident=r["research_identity"]
         if ident.get("league_id")!=LEAGUE or ident.get("season")!=table["season"]:continue
         side=r["side"]; target=by_id.get(ident.get(side+"_team_id"));other=by_id.get(ident.get(("away" if side=="home" else "home")+"_team_id"))
         if not target or not other or target is other:continue
         old=r.get("current_points")
+        if not reconciled:
+            if isinstance(old,dict):
+                r["current_points"]={**old,"official_crosscheck":{"source":SOURCE,"as_of":table["as_of"],
+                    "status":"source_not_reconciled","target_points":target["points"],"opponent_points":other["points"],
+                    "different_clubs":len(differences)}}
+            continue
         points=target["points"]
         archive_delta=None
         if isinstance(old,dict) and isinstance(old.get("target"),dict):
