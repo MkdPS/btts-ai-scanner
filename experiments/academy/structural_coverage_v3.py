@@ -9,7 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from app.prospective_audit import timestamp
-from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, valid_date
+from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, valid_date, expert_bound
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 
@@ -44,7 +44,7 @@ def build(scope, cache, now, datasets=None):
     report=dict(schema="academy-v3-structural-coverage-v1",updated_at=now.isoformat(),
                 cache_generated_at=cache.get("generated_at"),status="unavailable",leagues=[],
                 certified_clubs=0,documented_opponents=0,resolved_profiles=0,
-                priority_review_queue=[],certified_leagues=0,production_activation=False)
+                priority_review_queue=[],certified_leagues=0,production_activation=False,expert_validated_clubs=0)
     if not stamp or stamp>now or stamp.date()!=now.date():
         return report
     report["status"]="fresh_cache_observations"
@@ -95,12 +95,13 @@ def build(scope, cache, now, datasets=None):
             official=d["official_final_recurrence"]
             secondary=d["secondary_final_recurrence"]
             decision=d.get("recorded_decision")
+            expert=d.get("user_expert_validation") if expert_bound(d,provider,tid,season) else None
             if d["user_approved_level"] and decision:
                 observed_decisions.add((country,division,decision["club"]))
             priority="approved_decision" if d["user_approved_level"] else (
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
             league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "documented_opponent" if opponent else "review_pending",priority=priority,
-                approved_level=d["user_approved_level"],rank_observation_years=d["seasons_with_single_rank_observation"],
+                approved_level=d["user_approved_level"],user_expert_validation=expert,rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
                 official_final_years=d["official_final_years"],
                 official_final_recurrence=official,
@@ -151,6 +152,7 @@ def build(scope, cache, now, datasets=None):
     report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)
     report["documented_opponents"]=sum(bool(c.get("documented_opponent")) for c in all_clubs)
     report["resolved_profiles"]=sum(bool(c.get("profile_resolved")) for c in all_clubs)
+    report["expert_validated_clubs"]=sum(bool(c.get("user_expert_validation")) for c in all_clubs)
     # Only genuinely unresolved candidates enter the priority work queue.
     # An ordinary profile is not a TOP certification or a match admission.
     queue=[]
@@ -158,6 +160,8 @@ def build(scope, cache, now, datasets=None):
         for c in league["clubs"]:
             if c.get("profile_resolved") or c.get("status")!="review_pending":
                 continue
+            if (c.get("user_expert_validation") or {}).get("expert_classification") == "HORS_TOP":
+                continue  # Not a TOP target; documentary opponent work remains pending.
             priority=c.get("priority")
             if priority=="approved_decision":
                 tier=1

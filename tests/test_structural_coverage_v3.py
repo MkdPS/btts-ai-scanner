@@ -14,6 +14,21 @@ class CoverageTests(unittest.TestCase):
                     "teams":{"H":{"team_name":"Basel"},"A":{"team_name":"Young Boys"}}}}}
         self.datasets=load()
 
+    def test_expert_coverage_is_bound_and_not_data_certification(self):
+        now=datetime(2026,12,27,22,tzinfo=timezone.utc)
+        scope={"rows":[dict(country="FR",division=1,provider_id="l_3FJFUl",status="provider_candidate_with_matches")]}
+        cache={"generated_at":now.isoformat(),"leagues":{"l_3FJFUl":{"league_id":"l_3FJFUl","season":"2026/2027",
+            "teams":{"t_13gLEF":{"team_name":"Monaco"},"t_3t6spd":{"team_name":"Toulouse"},"wrong":{"team_name":"Nice"}}}}}
+        r=build(scope,cache,now,self.datasets)
+        self.assertEqual(r["expert_validated_clubs"],2)
+        self.assertEqual(r["certified_clubs"],0)
+        self.assertEqual(r["documented_opponents"],0)
+        self.assertFalse(r["production_activation"])
+        clubs={c["club"]:c for c in r["leagues"][0]["clubs"]}
+        self.assertEqual(clubs["Toulouse"]["user_expert_validation"]["expert_classification"],"HORS_TOP")
+        self.assertIsNone(clubs["Nice"]["user_expert_validation"])
+        self.assertNotIn("Toulouse",[x["club"] for x in r["priority_review_queue"]])
+
     def test_scoped_roster_and_decisions_not_certifications(self):
         r=build(self.scope,self.cache,NOW,self.datasets)
         self.assertEqual(r["summary"]["observed_clubs"],2)
