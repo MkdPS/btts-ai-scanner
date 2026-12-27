@@ -1,0 +1,118 @@
+import copy
+import unittest
+from datetime import datetime,timezone
+from experiments.academy.qualitative_context_v3 import evaluate,BASIS
+from experiments.academy.admission_v3 import decide,FACTS,PROTOCOL
+from experiments.academy.context_v3 import disparity,enrich
+
+NOW=datetime(2026,12,27,12,tzinfo=timezone.utc)
+LEAGUE="l_4WFCIZ"
+YEARS=list(range(2021,2026))
+
+
+def dossier(tid,level=None):
+    rank=2 if level else 8
+    return dict(team_id=tid,league_id=LEAGUE,season="2026/2027",certified=bool(level),certified_level=level,
+                ordinary_opponent_profile=None if level else {"scope":"documented_opponent_only"},
+                expected_seasons=YEARS,official_final_recurrence={"top_four":5 if level else 0},
+                official_final_observations=[dict(season=y,rank=rank) for y in YEARS],
+                season_market_comparisons=[dict(season_start=y,effective_date=None,historical_roster_matches_archive=True,
+                    eur_m=100 if level else 20,rank_min=rank,rank_max=rank) for y in YEARS])
+
+
+def games(side,levels):
+    rows=[]
+    for i,level in enumerate(levels):
+        status="documented_ordinary" if level=="ordinary" else "certified_top" if level else "unknown"
+        rows.append(dict(match_id=f"m{i}",date=f"2026-12-{10+i:02d}",venue=side,opponent_id=f"O{i}",
+            goals_for=2,goals_against=1,opponent_structure={"status":status,"level":level if status=="certified_top" else None,
+            "basis":BASIS,"as_of":"2026-12-27"}))
+    return dict(matches=rows,sample_size=5,goals_for=10,goals_against=5,scored_matches=5,conceded_matches=5)
+
+
+def row(method):
+    side="home" if method=="team_goal" else "away";other="away" if side=="home" else "home"
+    ident=dict(league_id=LEAGUE,season="2026/2027",home_team_id="H",away_team_id="A")
+    win=games(other,["ordinary","ordinary","TOP2",None,None])
+    return dict(match_id="candidate",method=method,side=side,division=1,research_identity=ident,
+                kickoff_datetime_utc="2026-12-27T18:00:00Z",flags=dict.fromkeys(FACTS[method],True),
+                structural_admission=True,structural_dossiers={side:dossier(ident[side+"_team_id"],"TOP2"),
+                    other:dossier(ident[other+"_team_id"])},context_roster_ids=["H","A",*[f"O{i}" for i in range(5)],"X"],
+                history_evidence={"source":"PitchAPI /leagues","cutoff_date":"2026-12-26",
+                    other:{"venue_last_five":copy.deepcopy(win),"last_five":copy.deepcopy(win)}},
+                recent_match_ids={other:[g["match_id"] for g in win["matches"]]},
+                current_points={"official":True,"as_of":"2026-12-27T10:00:00Z","source":"https://www.premierleague.com/en/tables",
+                    "opponent":{"team_id":ident[other+"_team_id"],"rank_min":6,"rank_max":6}},
+                missing=["relative_strength","stake","appropriate_opponent","opponent_defensive_weakness"])
+
+
+def review_for(r):
+    ident=r["research_identity"]; target=ident[r["side"]+"_team_id"]
+    ev=dict(source_url="https://example.org/review",published_date="2026-12-26",reviewer="reviewer",reason="documented context")
+    review={k:r[k] for k in ("match_id","method","side","division","research_identity","kickoff_datetime_utc","flags")}
+    review.update(protocol=PROTOCOL,reviewed_at=NOW.isoformat(),
+        fixture_evidence=ev|dict(confirmed=True,competition_type="league",division=1,research_identity=ident,kickoff_datetime_utc=r["kickoff_datetime_utc"]),
+        claims=[ev|dict(league=LEAGUE,day="2026-12-27",home="H",away="A",team=target,criterion="stake",outcome_blinded=True,
+            decision=True,direction="defend",kind="title",concrete_consequence=True,urgent=True)])
+    return review
+
+
+class QualitativeTests(unittest.TestCase):
+    def test_top_and_ldem_automatic_positive_and_frozen_review(self):
+        for method in ("team_goal","ldem"):
+            r=row(method);v=evaluate(r,NOW,disparity(r)["decision"])
+            self.assertTrue(all(x["decision"] is True for x in v.values()))
+            rev=review_for(r)
+            self.assertTrue(decide(r,rev,NOW))
+            # Explicit disagreement wins even when automatic proof is positive.
+            rev["claims"].append(dict(rev["claims"][0],criterion=next(iter(v)),
+                team="H",decision=False))
+            self.assertFalse(decide(r,rev,NOW))
+
+    def test_top_missing_levels_wrong_venue_and_unofficial_rank(self):
+        r=row("team_goal")
+        r["current_points"]["official"]=False
+        self.assertIsNone(evaluate(r,NOW,True)["appropriate_opponent"]["decision"])
+        r["current_points"]["official"]=True
+        self.assertIsNone(evaluate(r,NOW,None)["appropriate_opponent"]["decision"])
+        r["current_points"]["opponent"]["rank_min"]=4
+        self.assertIsNone(evaluate(r,NOW,True)["appropriate_opponent"]["decision"])
+        r["current_points"]["opponent"]["rank_min"]=6
+        g=r["history_evidence"]["away"]["venue_last_five"]["matches"]
+        g[0]["opponent_structure"]["as_of"]="2026-12-26"
+        self.assertIsNone(evaluate(r,NOW,True)["opponent_defensive_weakness"]["decision"])
+        g[0]["opponent_structure"]["as_of"]="2026-12-27"
+        g[1]["venue"]="home"
+        self.assertIsNone(evaluate(r,NOW,True)["opponent_defensive_weakness"]["decision"])
+
+    def test_ldem_two_ordinary_not_equal_and_ambiguous_window(self):
+        r=row("ldem")
+        g=r["history_evidence"]["home"]["last_five"]["matches"]
+        g[2]["opponent_structure"].update(status="documented_ordinary",level=None)
+        self.assertIsNone(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+        g[2]["opponent_structure"].update(status="certified_top",level="TOP2")
+        self.assertTrue(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+        r["recent_match_ids"]["home"][0]="another"
+        self.assertIsNone(evaluate(r,NOW,True)["outsider_offensive_behaviour"]["decision"])
+
+    def test_admission_recalculates_not_trust_report_and_history_hold(self):
+        r=row("ldem")
+        r["automatic_context"]={"qualitative":{"outsider_offensive_behaviour":{"decision":True}}}
+        rev=review_for(r)
+        self.assertTrue(decide(r,rev,NOW))
+        r["history_evidence"]["home"]["last_five"]["matches"][2]["opponent_structure"]["basis"]="unverified"
+        self.assertFalse(decide(r,rev,NOW))
+        r["history_refresh_required"]=True
+        self.assertFalse(decide(r,rev,NOW))
+
+    def test_worklist_missing_and_coverage(self):
+        r=row("team_goal")
+        report={"status":"fresh","rows":[r]}
+        cache={"leagues":{LEAGUE:{"teams":dict.fromkeys(r["context_roster_ids"],{})}}}
+        enrich(report,cache,{"snapshots":[],"fixture_checks":[]},NOW)
+        self.assertEqual(r["missing"],["stake"])
+        self.assertEqual(report["qualitative_coverage"],{"appropriate_opponent":1,"opponent_defensive_weakness":1})
+
+
+if __name__=="__main__":
+    unittest.main()
