@@ -188,7 +188,8 @@ def verified_fixture(row, check, now):
 
 def enrich(report,cache,registry,now):
     if report.get("status")!="fresh":return report
-    counts=Counter(); priorities={}
+    from .qualitative_context_v3 import evaluate as evaluate_qualitative
+    counts=Counter(); qualitative_counts=Counter(); priorities={}
     for r in report["rows"]:
         ident=r["research_identity"];league=ident["league_id"]
         r["context_roster_ids"]=sorted(cache.get("leagues",{}).get(league,{}).get("teams",{}))
@@ -201,12 +202,17 @@ def enrich(report,cache,registry,now):
         check=checks[0] if len(checks)==1 else {}
         r["official_fixture_check"]=check if verified_fixture(r,check,now) else None
         r["automatic_context"]={"disparity":disparity(r),"official":auto,"fixture_check":bool(r["official_fixture_check"])}
+        qualitative=evaluate_qualitative(r,now,r["automatic_context"]["disparity"]["decision"],auto["fixture"])
+        r["automatic_context"]["qualitative"]=qualitative
+        for name,value in qualitative.items():
+            qualitative_counts[name]+=value["decision"] is True
         # Machine-verified evidence is not a missing criterion. Admission still
         # recalculates it and honours a contradictory explicit review.
         verified = set()
         if r["automatic_context"]["disparity"]["decision"] is True:verified.add("relative_strength")
         if auto["fixture"] is True or r["official_fixture_check"]:verified.add("league_fixture_verification")
         if auto["stake"] is True:verified.add("stake")
+        verified.update(name for name,v in qualitative.items() if v["decision"] is True)
         if isinstance(r.get("missing"),list):
             r["missing"]=[v for v in r["missing"] if v not in verified]
         counts["disparity_verified"]+=r["automatic_context"]["disparity"]["decision"] is True
@@ -221,5 +227,6 @@ def enrich(report,cache,registry,now):
             if r["method"] not in p["methods"]:p["methods"].append(r["method"])
             p["first_kickoff"]=min(p["first_kickoff"],r["kickoff_datetime_utc"])
     report["context_coverage"]=dict(counts)
+    report["qualitative_coverage"]=dict(qualitative_counts)
     report["structural_target_priorities"]=sorted(priorities.values(),key=lambda v:(v["approved_level"] is None,v["division"],-v["candidates"],v["first_kickoff"],v["club"]))
     return report
