@@ -87,6 +87,7 @@ jobs:
             --scope docs/league-acceleration-scope-approved-2026-12-22.json \
             --report .ldem-validation-results/academy-v3-worklist.json \
             --events data/goal_events.json --stats-cache .ldem-validation-results/academy-v3-stats-cache.json \
+            --official-context-refresh .ldem-validation-results/academy-v3-official-context.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
       - name: Freeze V3 strict observations and track results
         id: admissionv3

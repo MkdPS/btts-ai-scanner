@@ -1,0 +1,214 @@
+"""Deterministic context checks approved 27 December 2026.
+
+Only structural disparity and objective same-round stake can be decided here.
+Official calendar/standings snapshots are independent sourced inputs; the
+provider's calculated points table is never promoted to official evidence.
+"""
+from datetime import timedelta
+from collections import Counter
+from math import isfinite
+from urllib.parse import urlparse
+import json
+from pathlib import Path
+from app.prospective_audit import timestamp
+
+SCHEMA="academy-v3-official-context-v1"
+APPROVAL_DATE="2026-12-27"
+# Competition-specific official domains. An unknown domain never passes.
+OFFICIAL={
+    "l_2L6d1F":{"proleague.be"},
+    "l_4d6Bwl":{"sfl.ch"},
+    "l_4QexZg":{"ligaportugal.pt"},
+    "l_4WFCIZ":{"premierleague.com"},
+    "l_1Isor4":{"bundesliga.com"},
+    "l_0ErfuF":{"laliga.com"},
+    "l_0ALvwF":{"legaseriea.it"},
+    "l_3FJFUl":{"ligue1.com","ligue1.fr","lfp.fr"},
+}
+
+def official_url(url,league):
+    try:
+        p=urlparse(url)
+        return p.scheme=="https" and not p.username and not p.password and any(
+            p.hostname==domain or p.hostname.endswith("."+domain) for domain in OFFICIAL.get(league,set()))
+    except (TypeError,AttributeError,ValueError):
+        return False
+
+def load(path):
+    if not path or not Path(path).exists():return {"schema":SCHEMA,"snapshots":[],"fixture_checks":[]}
+    v=json.loads(Path(path).read_text())
+    if v.get("schema")!=SCHEMA or not isinstance(v.get("snapshots"),list) or not isinstance(v.get("fixture_checks",[]),list):raise ValueError("Invalid official context registry")
+    return v
+
+def merge_registries(seed, refreshed):
+    """Refreshed official context input is separate from application code.
+    Duplicate entries are deliberately kept so ambiguous evidence fails closed.
+    """
+    return {"schema":SCHEMA,"snapshots":seed.get("snapshots",[])+refreshed.get("snapshots",[]),
+            "fixture_checks":seed.get("fixture_checks",[])+refreshed.get("fixture_checks",[])}
+
+def market_rows(d):
+    rows=[r for r in d.get("season_market_comparisons",[]) if r.get("effective_date") is None
+          and r.get("historical_roster_matches_archive") is True]
+    if len({r.get("season_start") for r in rows})!=len(rows):return {}
+    return {r["season_start"]:r for r in rows}
+
+def rank_rows(d):
+    rows=d.get("official_final_observations") if d.get("official_final_recurrence") else d.get("secondary_final_observations") if d.get("secondary_final_recurrence") else []
+    years=d.get("expected_seasons",[])
+    rows=[r for r in rows if r.get("season") in years]
+    if len({r["season"] for r in rows})!=len(rows):return {}
+    return {r["season"]:r for r in rows}
+
+def disparity(row):
+    """4/5 jointly superior seasons, strictly better final and market ranks.
+    No extra valuation-ratio cutoff. Same-level, TOP4 and ties remain manual.
+    Never turn absence of a TOP category into inferior status automatically.
+    """
+    try:
+        d=row["structural_dossiers"];side=row["side"]
+        target,other=d[side],d["away" if side=="home" else "home"]
+        years=target["expected_seasons"]
+        tm,om=market_rows(target),market_rows(other);tr,orr=rank_rows(target),rank_rows(other)
+        comparisons=[]
+        for y in years:
+            if not all(y in x for x in (tm,om,tr,orr)):continue
+            t,o=tm[y],om[y]
+            vals=(t.get("eur_m"),o.get("eur_m"),t.get("rank_max"),o.get("rank_min"),tr[y].get("rank"),orr[y].get("rank"))
+            if not all(type(v) in (int,float) and isfinite(v) and v>0 for v in vals):continue
+            comparisons.append(dict(season=y,target_rank=vals[4],opponent_rank=vals[5],target_eur_m=vals[0],opponent_eur_m=vals[1],
+                target_market_rank_max=vals[2],opponent_market_rank_min=vals[3],joint_superiority=vals[4]<vals[5] and vals[2]<vals[3] and vals[0]>vals[1]))
+        levels={"TOP1":1,"TOP2":2,"TOP3":3,"TOP4":4}
+        tl=levels.get(target.get("certified_level"));ol=levels.get(other.get("certified_level"))
+        certified=(row.get("structural_admission") is True and target.get("certified") is True
+                   and tl in (1,2,3) and ((other.get("certified") is True and ol and tl<ol) or other.get("ordinary_opponent_profile")))
+        pass_=bool(certified and years==other.get("expected_seasons") and len(years)==len(comparisons)==5
+                   and sum(x["joint_superiority"] for x in comparisons)>=4)
+        return {"decision":True if pass_ else None,"comparison":comparisons,
+                "target_level":target.get("certified_level"),"opponent_level":other.get("certified_level"),
+                "ordinary_opponent":bool(other.get("ordinary_opponent_profile"))}
+    except (KeyError,TypeError,AttributeError,ValueError):
+        return {"decision":None,"comparison":[]}
+
+def official_context(row, snapshot, now):
+    """Verify fresh official table + entire unplayed round, then find a one-round
+    possible loss/gain of an explicit sporting boundary. Equal-point scenarios
+    and incomplete rounds deliberately remain unknown.
+    """
+    out={"fixture":None,"stake":None,"evidence":None}
+    if now.date().isoformat()<APPROVAL_DATE:return out
+    try:
+        ident=row["research_identity"];league=ident["league_id"];kick=timestamp(row["kickoff_datetime_utc"])
+        asof=timestamp(snapshot["as_of"])
+        if (not kick or not asof or not asof<=now<kick or now-asof>timedelta(hours=24)
+            or any(snapshot.get(k)!=v for k,v in (("league_id",league),("season",ident["season"]),("division",row["division"])))
+            or not all(official_url(snapshot.get(k),league) for k in ("table_source","calendar_source","rules_source"))
+            or snapshot.get("verified") is not True):return out
+        standings=snapshot["standings"];fixtures=snapshot["fixtures"];boundaries=snapshot["boundaries"]
+        if not isinstance(standings,list) or not isinstance(fixtures,list) or not isinstance(boundaries,list):return out
+        ids=[t["team_id"] for t in standings]
+        if not isinstance(snapshot.get("round_id"),str) or not snapshot["round_id"]:return out
+        if (len(ids)<6 or len(set(ids))!=len(ids) or set(ids)!=set(row.get("context_roster_ids",[]))
+            or [t["rank"] for t in standings]!=list(range(1,len(ids)+1))
+            or any(type(t.get("points")) is not int or type(t.get("played")) is not int or t["played"]<0 for t in standings)
+            or [t["points"] for t in standings]!=sorted((t["points"] for t in standings),reverse=True)):return out
+        # Exact complete round; already finished fixtures are allowed only
+        # when independently confirmed as included in official standings.
+        teams=[f[k] for f in fixtures for k in ("home_team_id","away_team_id")]
+        if Counter(teams)!=Counter(ids) or len({f["match_id"] for f in fixtures})!=len(fixtures):return out
+        for f in fixtures:
+            k=timestamp(f.get("kickoff_datetime_utc"))
+            if not k or f.get("round_id")!=snapshot["round_id"]:return out
+            if f.get("status")=="finished":
+                if k>=asof or f.get("included_in_standings") is not True:return out
+            elif f.get("status")!="not_started" or k<=now or k-now>timedelta(days=7):return out
+        match=[f for f in fixtures if f["match_id"]==row["match_id"]]
+        if len(match)!=1 or match[0]["status"]!="not_started" or any(match[0].get(k)!=ident[k] for k in ("home_team_id","away_team_id")) or timestamp(match[0]["kickoff_datetime_utc"])!=kick:return out
+        out["fixture"]=True
+        t=ident[row["side"]+"_team_id"];rank=ids.index(t)+1;points=standings[rank-1]["points"]
+        pts={v["team_id"]:v["points"] for v in standings}
+        # Because each club plays at most once in the round, best/worst rank
+        # can be computed per fixture without assuming any match probabilities.
+        # Ties are counted against the target for a gain/defence proof, and
+        # in its favour when proving a possible loss. No tie-break invention.
+        def bounds(target_points):
+            total=points+target_points; above_best=above_worst=0
+            opp=ident["away_team_id" if row["side"]=="home" else "home_team_id"]
+            pair={3:0,1:1,0:3}
+            for f in fixtures:
+                h,a=f["home_team_id"],f["away_team_id"]
+                if t in (h,a):
+                    v=pts[opp]+pair[target_points]
+                    above_best+=int(v>total);above_worst+=int(v>=total)
+                elif f["status"]=="finished":
+                    above_best+=int(pts[h]>total)+int(pts[a]>total)
+                    above_worst+=int(pts[h]>=total)+int(pts[a]>=total)
+                else:
+                    options=((3,0),(1,1),(0,3))
+                    above_best+=max(int(pts[h]+i>total)+int(pts[a]+j>total) for i,j in options)
+                    above_worst+=min(int(pts[h]+i>=total)+int(pts[a]+j>=total) for i,j in options)
+            return {"possible_worst_rank_without_tiebreak":above_best+1,"possible_best_rank_even_with_adverse_ties":above_worst+1}
+        possibilities={str(n):bounds(n) for n in (0,1,3)}
+        for b in boundaries:
+            cutoff=b["rank"];kind=b["kind"]
+            if type(cutoff) is not int or not 1<=cutoff<len(ids) or kind not in ("title","champions_league","europa","conference","survival","promotion"):continue
+            if rank<=cutoff:
+                rival=standings[cutoff];gap=points-rival["points"];direction="defend"
+                valid=(possibilities["0"]["possible_worst_rank_without_tiebreak"]>cutoff
+                       and possibilities["3"]["possible_best_rank_even_with_adverse_ties"]<=cutoff)
+            elif row["method"]=="team_goal":
+                rival=standings[cutoff-1];gap=rival["points"]-points;direction="gain"
+                valid=possibilities["3"]["possible_best_rank_even_with_adverse_ties"]<=cutoff
+            else:continue
+            # Strict point crossing. Gap 3 implies tie-break dependency.
+            if not valid or not 0<gap<3:continue
+            out.update(stake=True,evidence={"kind":kind,"direction":direction,"boundary_rank":cutoff,
+                      "target_rank":rank,"target_points":points,"rival_team_id":rival["team_id"],"rival_points":rival["points"],
+                      "gap_points":gap,"table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
+                      "rules_source":snapshot["rules_source"],"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
+            break
+        return out
+    except (KeyError,TypeError,AttributeError,ValueError):
+        return {"fixture":None,"stake":None,"evidence":None}
+
+def verified_fixture(row, check, now):
+    try:
+        kick=timestamp(row["kickoff_datetime_utc"]); ident=row["research_identity"]
+        reviewed=timestamp(check["reviewed_at"])
+        return bool(kick and reviewed and reviewed<=now<kick and now-reviewed<=timedelta(days=7)
+            and check.get("confirmed") is True and check.get("competition_type")=="league"
+            and check.get("division")==row["division"] and check.get("research_identity")==ident
+            and check.get("match_id")==row["match_id"] and timestamp(check.get("kickoff_datetime_utc"))==kick
+            and official_url(check.get("source_url"),ident["league_id"]))
+    except (TypeError,KeyError,AttributeError,ValueError):
+        return False
+
+def enrich(report,cache,registry,now):
+    if report.get("status")!="fresh":return report
+    counts=Counter(); priorities={}
+    for r in report["rows"]:
+        ident=r["research_identity"];league=ident["league_id"]
+        r["context_roster_ids"]=sorted(cache.get("leagues",{}).get(league,{}).get("teams",{}))
+        matches=[s for s in registry.get("snapshots",[]) if s.get("league_id")==league and s.get("season")==ident["season"]]
+        snapshot=matches[0] if len(matches)==1 else {}
+        auto=official_context(r,snapshot,now)
+        # Keep the precise official input frozen for independent re-evaluation.
+        r["official_context_snapshot"]=snapshot if auto["fixture"] else None
+        checks=[c for c in registry.get("fixture_checks",[]) if c.get("match_id")==r["match_id"]]
+        check=checks[0] if len(checks)==1 else {}
+        r["official_fixture_check"]=check if verified_fixture(r,check,now) else None
+        r["automatic_context"]={"disparity":disparity(r),"official":auto,"fixture_check":bool(r["official_fixture_check"])}
+        counts["disparity_verified"]+=r["automatic_context"]["disparity"]["decision"] is True
+        counts["fixture_verified"]+=auto["fixture"] is True or bool(r["official_fixture_check"])
+        counts["stake_verified"]+=auto["stake"] is True
+        target=r.get("structural_dossiers",{}).get(r["side"],{})
+        if r.get("structural_status")=="structural_review_pending" and not target.get("certified") and not target.get("ordinary_opponent_profile"):
+            key=(league,ident[r["side"]+"_team_id"])
+            p=priorities.setdefault(key,dict(club=r[r["side"]+"_team"],league_id=league,team_id=key[1],division=r["division"],
+                approved_level=target.get("user_approved_level"),pending=target.get("pending",[]),candidates=0,methods=[],first_kickoff=r["kickoff_datetime_utc"]))
+            p["candidates"]+=1
+            if r["method"] not in p["methods"]:p["methods"].append(r["method"])
+            p["first_kickoff"]=min(p["first_kickoff"],r["kickoff_datetime_utc"])
+    report["context_coverage"]=dict(counts)
+    report["structural_target_priorities"]=sorted(priorities.values(),key=lambda v:(v["approved_level"] is None,v["division"],-v["candidates"],v["first_kickoff"],v["club"]))
+    return report

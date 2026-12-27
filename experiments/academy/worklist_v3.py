@@ -127,6 +127,8 @@ def main():
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--archive-commit", required=True)
     parser.add_argument("--events", type=Path)
+    parser.add_argument("--official-context", type=Path, default=Path("docs/academy-v3-official-context-2026-12-27.json"))
+    parser.add_argument("--official-context-refresh", type=Path)
     parser.add_argument("--stats-cache", type=Path)
     args = parser.parse_args()
     from experiments.model_validation.shadow import valid_source_commit
@@ -137,6 +139,8 @@ def main():
     result = build(scan, archive, cache, scope, now)
     from .structural_dossiers_v3 import enrich
     enrich(result, cache, scope, now)
+    from . import context_v3
+    context_v3.enrich(result,cache,context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh)),now)
     if args.events and args.stats_cache:
         from . import complementary_v3 as optional
         event_data = json.loads(args.events.read_text())
