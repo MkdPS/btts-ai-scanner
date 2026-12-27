@@ -109,7 +109,7 @@ def build(state,work,reviews,archive,now):
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
-            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context")}
+            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points")}
             # Display machine-verified evidence separately, not as strict admission.
             queue.append(item)
     validate(state)
