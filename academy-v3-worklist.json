@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T16:03:00.561301+00:00",
+  "updated_at": "2026-12-27T16:19:05.400196+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -34447,8 +34447,9 @@
     }
   ],
   "excluded": {
-    "team_goal_facts_failed": 183,
-    "ldem_facts_failed": 109,
+    "invalid_or_non_prematch": 1,
+    "team_goal_facts_failed": 181,
+    "ldem_facts_failed": 108,
     "outside_approved_scope": 67
   },
   "counts": {
@@ -42446,5 +42447,5 @@
     "source": "PitchAPI /matches/{id}/stats"
   },
   "source_commit": "ad9dadebe23d3ab65b5f801edf2cc0934bffd5f2",
-  "archive_commit": "f6d34ee3c5966a7145add1d904a0ce9ffac78f70"
+  "archive_commit": "1eff57e5e83fc51f9d150e3ac1e77bf909c04894"
 }
