@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T14:30:40.387747+00:00",
+  "updated_at": "2026-12-27T15:08:08.262936+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -28737,6 +28737,14 @@
       "scanner": "BTTS",
       "selected": false,
       "market_outcome": "lost"
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-27T15:08:08.249658+00:00",
+      "match_id": "m_2HgsHC",
+      "scanner": "BTTS",
+      "selected": false,
+      "market_outcome": "won"
     }
   ],
   "league_summary": {
@@ -62397,8 +62405,15 @@
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
         "observed_at": "2026-12-21T01:14:52.401986+00:00"
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-27T15:08:07.912946+00:00",
+      "settled_at": "2026-12-27T15:08:08.249658+00:00",
+      "final_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_1FBeZI",
@@ -72109,11 +72124,11 @@
         "success_rate": 56.25
       },
       "below_threshold_outcomes": {
-        "won": 190,
+        "won": 191,
         "lost": 131,
-        "pending": 190,
-        "decided": 321,
-        "success_rate": 59.19
+        "pending": 189,
+        "decided": 322,
+        "success_rate": 59.32
       }
     },
     "First Half Goal": {
