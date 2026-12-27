@@ -73,8 +73,18 @@ def disparity(row):
         target,other=d[side],d["away" if side=="home" else "home"]
         years=target["expected_seasons"]
         tm,om=market_rows(target),market_rows(other);tr,orr=rank_rows(target),rank_rows(other)
+        expert=None
+        if row.get("structural_admission_basis")=="expert_with_five_season_evidence":
+            from .structural_dossiers_v3 import expert_match_levels
+            expert=expert_match_levels(row) if row.get("structural_admission") is True else None
+        excluded=expert.get("opponent_d2_season") if expert else None
+        if excluded is not None:
+            # Partial final archive is valid only for this separately approved
+            # D2 case. No D2 ranks enter the D1 comparison.
+            orr={r["season"]:r for r in other.get("official_final_observations",[])+other.get("secondary_final_observations",[])}
         comparisons=[]
         for y in years:
+            if y==excluded:continue
             if not all(y in x for x in (tm,om,tr,orr)):continue
             t,o=tm[y],om[y]
             vals=(t.get("eur_m"),o.get("eur_m"),t.get("rank_max"),o.get("rank_min"),tr[y].get("rank"),orr[y].get("rank"))
@@ -85,13 +95,11 @@ def disparity(row):
         tl=levels.get(target.get("certified_level"));ol=levels.get(other.get("certified_level"))
         certified=(row.get("structural_admission") is True and target.get("certified") is True
                    and tl in (1,2,3) and ((other.get("certified") is True and ol and tl<ol) or other.get("ordinary_opponent_profile")))
-        expert=None
         if row.get("structural_admission_basis")=="expert_with_five_season_evidence":
-            from .structural_dossiers_v3 import expert_match_levels
-            expert=expert_match_levels(row) if row.get("structural_admission") is True else None
             certified=bool(expert)
-        pass_=bool(certified and years==other.get("expected_seasons") and len(years)==len(comparisons)==5
-                   and sum(x["joint_superiority"] for x in comparisons)>=4)
+        expected_count=4 if excluded is not None else 5
+        pass_=bool(certified and years==other.get("expected_seasons") and len(years)==5
+                   and len(comparisons)==expected_count and sum(x["joint_superiority"] for x in comparisons)>=4)
         return {"decision":True if pass_ else None,"comparison":comparisons,
                 "target_level":expert["target_level"] if expert else target.get("certified_level"),
                 "opponent_level":(expert["opponent_level"] if expert["opponent_level"]!="HORS_TOP" else None) if expert else other.get("certified_level"),
@@ -114,6 +122,8 @@ def official_context(row, snapshot, now):
             or any(snapshot.get(k)!=v for k,v in (("league_id",league),("season",ident["season"]),("division",row["division"])))
             or not all(official_url(snapshot.get(k),league) for k in ("table_source","calendar_source","rules_source"))
             or snapshot.get("verified") is not True):return out
+        sources=snapshot.get("calendar_sources",[snapshot["calendar_source"]])
+        if not isinstance(sources,list) or not sources or not all(official_url(v,league) for v in sources):return out
         standings=snapshot["standings"];fixtures=snapshot["fixtures"];boundaries=snapshot["boundaries"]
         if not isinstance(standings,list) or not isinstance(fixtures,list) or not isinstance(boundaries,list):return out
         ids=[t["team_id"] for t in standings]
@@ -127,6 +137,7 @@ def official_context(row, snapshot, now):
         teams=[f[k] for f in fixtures for k in ("home_team_id","away_team_id")]
         if Counter(teams)!=Counter(ids) or len({f["match_id"] for f in fixtures})!=len(fixtures):return out
         for f in fixtures:
+            if "source_url" in f and f["source_url"] not in sources:return out
             k=timestamp(f.get("kickoff_datetime_utc"))
             if not k or f.get("round_id")!=snapshot["round_id"]:return out
             if f.get("status")=="finished":
