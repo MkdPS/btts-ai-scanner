@@ -97,6 +97,50 @@ def queue_missing(r,review,now):
     return list(dict.fromkeys(missing))
 
 
+# Triage is purely advisory: it never changes decide(), a category, or a
+# historical observation. Prioritise work on already approved TOP clubs.
+REVIEW_STAGES = (
+    "certified_context_pending", "certified_opponent_pending",
+    "approved_target_pending", "unclassified_target",
+    "documented_block", "fixture_hold", "history_hold",
+)
+
+
+def review_stage(row):
+    if row.get("fixture_hold"):
+        return "fixture_hold"
+    if row.get("history_refresh_required") is True:
+        return "history_hold"
+    status = row.get("structural_status")
+    dossiers = row.get("structural_dossiers") or {}
+    target = dossiers.get(row.get("side"), {})
+    if (row.get("negative_top_evidence") or target.get("ordinary_opponent_profile")
+            or status in ("documented_non_top12", "user_approved_level_ineligible",
+                          "structural_evidence_conflict")):
+        return "documented_block"
+    if row.get("structural_admission") is True:
+        return "certified_context_pending"
+    if target.get("certified") is True:
+        return "certified_opponent_pending"
+    if target.get("user_approved_level"):
+        return "approved_target_pending"
+    return "unclassified_target"
+
+
+def review_triage(queue):
+    stages = Counter(x["review_stage"] for x in queue)
+    cohorts = {}
+    for method in FACTS:
+        for division in (1, 2):
+            rows = [r for r in queue if r["method"] == method and r["division"] == division]
+            cohorts[f"{method}_D{division}"] = {
+                "total": len(rows),
+                "stages": dict(Counter(r["review_stage"] for r in rows)),
+                "missing_criteria": dict(Counter(c for r in rows for c in set(r["missing"]))),
+            }
+    return {"stages": {s: stages[s] for s in REVIEW_STAGES}, "cohorts": cohorts}
+
+
 def empty():
     return {"protocol":PROTOCOL,"observations":{}}
 
@@ -141,7 +185,9 @@ def build(state,work,reviews,archive,now):
             item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points","history_refresh_required")}
             # Display machine-verified evidence separately, not as strict admission.
             item["missing"]=queue_missing(r,review,now)
+            item["review_stage"]=review_stage(r)
             queue.append(item)
+    queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]), r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     validate(state)
     a=list(archive.values()) if isinstance(archive,dict) else archive
     result=[]
@@ -152,7 +198,7 @@ def build(state,work,reviews,archive,now):
         result.append(item)
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
-                production_selections=0,rows=result,queue=queue,
+                production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,
                 counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
 
 def main():
