@@ -70,3 +70,17 @@ class ComplementaryTests(unittest.TestCase):
         state["attempts"]=48
         collect(report,archive,state,NOW,"key",limited)
         self.assertEqual(state["attempts"],48)
+
+
+    def test_certified_candidates_first_without_increasing_budget(self):
+        ids = ["m_"+str(i) for i in range(12)]
+        archive = {i:match(i) for i in ids}
+        def row(status, selected):
+            return dict(structural_status=status, recent_match_ids={"home":selected,"away":[]})
+        report = {"status":"fresh","rows":[
+            row("structural_review_pending",ids[:6]),
+            row("structural_certified",ids[6:]), row("rejected",["m_forbidden"])]}
+        calls=[]
+        state = collect(report,archive,None,NOW,"key",lambda i,key: (calls.append(i),payload())[1])
+        self.assertEqual(calls,ids[6:]+ids[:2])
+        self.assertEqual(state["attempts"],8)
