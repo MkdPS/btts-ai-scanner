@@ -74,3 +74,20 @@ class CoverageTests(unittest.TestCase):
             self.assertFalse(d["certified"])
         d=dossier("CH",1,"Basel","2026/2027","2026-12-25",self.datasets)
         self.assertFalse(any(r["archive"]=="priority-uefa-club-history-2026-12-26.json" for r in d["sporting_context_observations"]))
+
+    def test_documented_opponents_close_only_bound_profiles(self):
+        now=datetime(2026,12,27,10,tzinfo=timezone.utc)
+        scope={"rows":[dict(country="CH",division=1,provider_id="l_4d6Bwl",status="provider_candidate_with_matches")]}
+        cache={"generated_at":now.isoformat(),"leagues":{"l_4d6Bwl":{"league_id":"l_4d6Bwl","season":"2026/2027",
+            "teams":{"t_0mQK0a":{"team_name":"St. Gallen"},"t_4BMKXx":{"team_name":"Young Boys"},
+                     "wrong":{"team_name":"Servette"}}}}}
+        r=build(scope,cache,now,self.datasets)
+        self.assertEqual((r["certified_clubs"],r["documented_opponents"],r["resolved_profiles"]),(1,1,2))
+        club={c["club"]:c for c in r["leagues"][0]["clubs"]}
+        self.assertEqual(club["St. Gallen"]["status"],"documented_opponent")
+        self.assertFalse(club["St. Gallen"]["certified"])
+        self.assertIsNone(club["St. Gallen"]["certified_level"])
+        self.assertEqual(club["St. Gallen"]["structural_pending"],[])
+        self.assertEqual(club["Servette"]["structural_pending"],["provider_identity_binding"])
+        self.assertEqual([x["club"] for x in r["priority_review_queue"]],["Servette"])
+        self.assertFalse(r["production_activation"])
