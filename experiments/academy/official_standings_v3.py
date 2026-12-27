@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import re
 
 from .complementary_v3 import NoRedirect
+from .recent_standings_results import reconcile_recent, fetch_played
 
 LEAGUE = "l_1LMdEO"
 SOURCE = "https://spfl.co.uk/league/premiership/table"
@@ -113,7 +114,7 @@ def fetch_spfl():
         return raw.decode(response.headers.get_content_charset() or "utf-8")
 
 
-def enrich(report, cache, now, fetch=fetch_spfl):
+def enrich(report, cache, now, fetch=fetch_spfl, *, fetch_recent=fetch_played, api_key=None):
     if report.get("status")!="fresh" or not any(r.get("research_identity",{}).get("league_id")==LEAGUE for r in report.get("rows",[])):
         return report
     try:
@@ -137,11 +138,23 @@ def enrich(report, cache, now, fetch=fetch_spfl):
                  for i,v in by_id.items() if values(v)!=values(own.get(i,{}))]
     reconciled=(local.get("season")==table["season"] and len(local_rows)==len(own)==len(by_id)
                 and set(own)==set(by_id) and not differences)
+    # A same-day result may legitimately be newer than the daily archive.
+    # Keep the original archive comparison visible, and do not patch its statistics.
+    supplement=None
+    if not reconciled and local.get("season")==table["season"] and len(local_rows)==len(own)==len(by_id):
+        supplement=reconcile_recent(own,by_id,cache,table,now,fetch_recent,api_key)
+    reconciled=reconciled or supplement is not None
+    affected={i for i,v in by_id.items() if type(own.get(i,{}).get("played")) is int and v["played"]>own[i]["played"]}
     report["official_table_crosscheck"]={"status":"verified" if reconciled else "source_not_reconciled",
-        **table,"completed_match_reconciled":reconciled,"differences":differences}
+        **table,"completed_match_reconciled":reconciled,"differences":differences,"recent_result_reconciliation":supplement}
     for r in report["rows"]:
         ident=r["research_identity"]
         if ident.get("league_id")!=LEAGUE or ident.get("season")!=table["season"]:continue
+        # Recent form must wait for the full historical refresh. The official
+        # table is not a substitute for the previous-five factual checks.
+        if affected.intersection((ident.get("home_team_id"),ident.get("away_team_id"))):
+            r["history_refresh_required"]=True
+            r["missing"]=list(dict.fromkeys([*(r.get("missing") or []),"recent_history_refresh"]))
         side=r["side"]; target=by_id.get(ident.get(side+"_team_id"));other=by_id.get(ident.get(("away" if side=="home" else "home")+"_team_id"))
         if not target or not other or target is other:continue
         old=r.get("current_points")
