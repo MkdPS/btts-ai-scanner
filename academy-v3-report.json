@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T17:05:11.541537+00:00",
+  "updated_at": "2026-12-27T17:06:51.871520+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-27T17:04:48.965551+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
@@ -402,8 +402,8 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -526,8 +526,8 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -7645,605 +7645,6 @@
             "win": 2,
             "draw": 1,
             "loss": 2
-          }
-        }
-      },
-      "same_day_archived_ids": [],
-      "review_stage": "unclassified_target"
-    },
-    {
-      "match_id": "m_4WWFml",
-      "league": "Premier League",
-      "home_team": "Ipswich Town",
-      "away_team": "Chelsea",
-      "kickoff_datetime_utc": "2026-12-30T20:15:00Z",
-      "method": "team_goal",
-      "side": "away",
-      "division": 1,
-      "missing": [
-        "approved_structural_levels",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "structural_review_pending",
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_2auuWk",
-            "m_0e2RrY",
-            "m_3jkanD",
-            "m_154c6h",
-            "m_1R9McR"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 1,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 1,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_3xkED2",
-            "m_109S60",
-            "m_2nz4Kg",
-            "m_0chCVz",
-            "m_1K4kuY"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 4,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "shots": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots_on_target": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "corners": {
-              "superior_matches": 4,
-              "known_matches": 5,
-              "four_of_five": true
-            },
-            "xg": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [
-            {
-              "season": 2024,
-              "target_rank": 4,
-              "opponent_rank": 19,
-              "target_eur_m": 1190.0,
-              "opponent_eur_m": 270.1,
-              "target_market_rank_max": 2,
-              "opponent_market_rank_min": 19,
-              "joint_superiority": true
-            }
-          ],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": true
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
-        "target": {
-          "team_id": "t_4R934X",
-          "team_name": "Chelsea",
-          "played": 16,
-          "wins": 7,
-          "draws": 2,
-          "losses": 7,
-          "goals_for": 30,
-          "goals_against": 29,
-          "points": 23,
-          "sporting_points": 23,
-          "administrative_delta": 0,
-          "goal_difference": 1,
-          "rank_min": 10,
-          "rank_max": 12
-        },
-        "opponent": {
-          "team_id": "t_2C9laO",
-          "team_name": "Ipswich Town",
-          "played": 17,
-          "wins": 3,
-          "draws": 4,
-          "losses": 10,
-          "goals_for": 18,
-          "goals_against": 35,
-          "points": 13,
-          "sporting_points": 13,
-          "administrative_delta": 0,
-          "goal_difference": -17,
-          "rank_min": 17,
-          "rank_max": 18
-        },
-        "gap_above": 2,
-        "gap_below": 5,
-        "latest_match_date": "2026-12-26"
-      },
-      "history_refresh_required": false,
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-26",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_2auuWk",
-                "date": "2026-12-01",
-                "venue": "away",
-                "opponent_id": "t_0C4xyR",
-                "opponent_name": "Coventry City",
-                "goals_for": 0,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0e2RrY",
-                "date": "2026-12-05",
-                "venue": "away",
-                "opponent_id": "t_19Nr9K",
-                "opponent_name": "Leeds United",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3jkanD",
-                "date": "2026-12-12",
-                "venue": "home",
-                "opponent_id": "t_2eQl9k",
-                "opponent_name": "Newcastle United",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_154c6h",
-                "date": "2026-12-20",
-                "venue": "away",
-                "opponent_id": "t_3eV7Ev",
-                "opponent_name": "Brighton & Hove Albion",
-                "goals_for": 0,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1R9McR",
-                "date": "2026-12-26",
-                "venue": "home",
-                "opponent_id": "t_2ihyjC",
-                "opponent_name": "Brentford",
-                "goals_for": 0,
-                "goals_against": 0,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 1,
-            "goals_against": 11,
-            "scored_matches": 1,
-            "conceded_matches": 4,
-            "win": 0,
-            "draw": 1,
-            "loss": 4
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_0CikU4",
-                "date": "2026-10-23",
-                "venue": "home",
-                "opponent_id": "t_0msSwp",
-                "opponent_name": "Nottingham Forest",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0sKilh",
-                "date": "2026-11-08",
-                "venue": "home",
-                "opponent_id": "t_1iaglr",
-                "opponent_name": "AFC Bournemouth",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2a6aiA",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_4RqKpo",
-                "opponent_name": "Aston Villa",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3jkanD",
-                "date": "2026-12-12",
-                "venue": "home",
-                "opponent_id": "t_2eQl9k",
-                "opponent_name": "Newcastle United",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1R9McR",
-                "date": "2026-12-26",
-                "venue": "home",
-                "opponent_id": "t_2ihyjC",
-                "opponent_name": "Brentford",
-                "goals_for": 0,
-                "goals_against": 0,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 4,
-            "goals_against": 8,
-            "scored_matches": 3,
-            "conceded_matches": 4,
-            "win": 0,
-            "draw": 3,
-            "loss": 2
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_3xkED2",
-                "date": "2026-11-27",
-                "venue": "away",
-                "opponent_id": "t_0msSwp",
-                "opponent_name": "Nottingham Forest",
-                "goals_for": 2,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_109S60",
-                "date": "2026-12-02",
-                "venue": "home",
-                "opponent_id": "t_4bz4EP",
-                "opponent_name": "Crystal Palace",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2nz4Kg",
-                "date": "2026-12-05",
-                "venue": "home",
-                "opponent_id": "t_0BrMnM",
-                "opponent_name": "Liverpool",
-                "goals_for": 3,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0chCVz",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_0UCNPX",
-                "opponent_name": "Manchester City",
-                "goals_for": 3,
-                "goals_against": 3,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1K4kuY",
-                "date": "2026-12-21",
-                "venue": "home",
-                "opponent_id": "t_4RqKpo",
-                "opponent_name": "Aston Villa",
-                "goals_for": 0,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 9,
-            "scored_matches": 4,
-            "conceded_matches": 4,
-            "win": 2,
-            "draw": 1,
-            "loss": 2
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_28lEzC",
-                "date": "2026-09-18",
-                "venue": "away",
-                "opponent_id": "t_2ihyjC",
-                "opponent_name": "Brentford",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3fEVzy",
-                "date": "2026-10-17",
-                "venue": "away",
-                "opponent_id": "t_21IR9d",
-                "opponent_name": "Everton",
-                "goals_for": 2,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2hOf3a",
-                "date": "2026-11-08",
-                "venue": "away",
-                "opponent_id": "t_2xPV6y",
-                "opponent_name": "Sunderland",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3xkED2",
-                "date": "2026-11-27",
-                "venue": "away",
-                "opponent_id": "t_0msSwp",
-                "opponent_name": "Nottingham Forest",
-                "goals_for": 2,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0chCVz",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_0UCNPX",
-                "opponent_name": "Manchester City",
-                "goals_for": 3,
-                "goals_against": 3,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-27",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 7,
-            "goals_against": 10,
-            "scored_matches": 3,
-            "conceded_matches": 4,
-            "win": 1,
-            "draw": 1,
-            "loss": 3
           }
         }
       },
@@ -27531,8 +26932,8 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -27872,6 +27273,605 @@
             "win": 3,
             "draw": 0,
             "loss": 2
+          }
+        }
+      },
+      "same_day_archived_ids": [],
+      "review_stage": "documented_block"
+    },
+    {
+      "match_id": "m_4WWFml",
+      "league": "Premier League",
+      "home_team": "Ipswich Town",
+      "away_team": "Chelsea",
+      "kickoff_datetime_utc": "2026-12-30T20:15:00Z",
+      "method": "team_goal",
+      "side": "away",
+      "division": 1,
+      "missing": [
+        "approved_structural_levels",
+        "relative_strength",
+        "stake",
+        "appropriate_opponent",
+        "opponent_defensive_weakness"
+      ],
+      "structural_status": "user_approved_level_ineligible",
+      "flags": {
+        "previous_setback": true,
+        "previous_venue_eligible": true,
+        "target_scored_four_of_five": true,
+        "opponent_conceded_four_of_five_at_venue": true
+      },
+      "complementary": {
+        "home": {
+          "match_ids": [
+            "m_2auuWk",
+            "m_0e2RrY",
+            "m_3jkanD",
+            "m_154c6h",
+            "m_1R9McR"
+          ],
+          "metrics": {
+            "possession": {
+              "superior_matches": 1,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "shots": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "shots_on_target": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "corners": {
+              "superior_matches": 1,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "xg": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            }
+          },
+          "goal_events": {
+            "first_half": {
+              "known_matches": 5,
+              "positive_matches": 0,
+              "unknown_matches": 0
+            },
+            "second_half": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            },
+            "both_halves": {
+              "known_matches": 5,
+              "positive_matches": 0,
+              "unknown_matches": 0
+            },
+            "trailed": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "came_back": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            }
+          }
+        },
+        "away": {
+          "match_ids": [
+            "m_3xkED2",
+            "m_109S60",
+            "m_2nz4Kg",
+            "m_0chCVz",
+            "m_1K4kuY"
+          ],
+          "metrics": {
+            "possession": {
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
+            },
+            "shots": {
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
+            },
+            "shots_on_target": {
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
+            },
+            "corners": {
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
+            },
+            "xg": {
+              "superior_matches": 2,
+              "known_matches": 5,
+              "four_of_five": false
+            }
+          },
+          "goal_events": {
+            "first_half": {
+              "known_matches": 5,
+              "positive_matches": 2,
+              "unknown_matches": 0
+            },
+            "second_half": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "both_halves": {
+              "known_matches": 5,
+              "positive_matches": 2,
+              "unknown_matches": 0
+            },
+            "trailed": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "came_back": {
+              "known_matches": 5,
+              "positive_matches": 2,
+              "unknown_matches": 0
+            }
+          }
+        }
+      },
+      "automatic_context": {
+        "disparity": {
+          "decision": null,
+          "comparison": [
+            {
+              "season": 2024,
+              "target_rank": 4,
+              "opponent_rank": 19,
+              "target_eur_m": 1190.0,
+              "opponent_eur_m": 270.1,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 19,
+              "joint_superiority": true
+            }
+          ],
+          "target_level": "TOP3",
+          "opponent_level": null,
+          "ordinary_opponent": false
+        },
+        "official": {
+          "fixture": null,
+          "stake": null,
+          "evidence": null
+        },
+        "fixture_check": true
+      },
+      "current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-27T02:54:13.532789+00:00",
+        "target": {
+          "team_id": "t_4R934X",
+          "team_name": "Chelsea",
+          "played": 16,
+          "wins": 7,
+          "draws": 2,
+          "losses": 7,
+          "goals_for": 30,
+          "goals_against": 29,
+          "points": 23,
+          "sporting_points": 23,
+          "administrative_delta": 0,
+          "goal_difference": 1,
+          "rank_min": 10,
+          "rank_max": 12
+        },
+        "opponent": {
+          "team_id": "t_2C9laO",
+          "team_name": "Ipswich Town",
+          "played": 17,
+          "wins": 3,
+          "draws": 4,
+          "losses": 10,
+          "goals_for": 18,
+          "goals_against": 35,
+          "points": 13,
+          "sporting_points": 13,
+          "administrative_delta": 0,
+          "goal_difference": -17,
+          "rank_min": 17,
+          "rank_max": 18
+        },
+        "gap_above": 2,
+        "gap_below": 5,
+        "latest_match_date": "2026-12-26"
+      },
+      "history_refresh_required": false,
+      "history_evidence": {
+        "source": "PitchAPI /leagues",
+        "cutoff_date": "2026-12-26",
+        "home": {
+          "last_five": {
+            "matches": [
+              {
+                "match_id": "m_2auuWk",
+                "date": "2026-12-01",
+                "venue": "away",
+                "opponent_id": "t_0C4xyR",
+                "opponent_name": "Coventry City",
+                "goals_for": 0,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0e2RrY",
+                "date": "2026-12-05",
+                "venue": "away",
+                "opponent_id": "t_19Nr9K",
+                "opponent_name": "Leeds United",
+                "goals_for": 1,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3jkanD",
+                "date": "2026-12-12",
+                "venue": "home",
+                "opponent_id": "t_2eQl9k",
+                "opponent_name": "Newcastle United",
+                "goals_for": 0,
+                "goals_against": 3,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_154c6h",
+                "date": "2026-12-20",
+                "venue": "away",
+                "opponent_id": "t_3eV7Ev",
+                "opponent_name": "Brighton & Hove Albion",
+                "goals_for": 0,
+                "goals_against": 4,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1R9McR",
+                "date": "2026-12-26",
+                "venue": "home",
+                "opponent_id": "t_2ihyjC",
+                "opponent_name": "Brentford",
+                "goals_for": 0,
+                "goals_against": 0,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 1,
+            "goals_against": 11,
+            "scored_matches": 1,
+            "conceded_matches": 4,
+            "win": 0,
+            "draw": 1,
+            "loss": 4
+          },
+          "venue_last_five": {
+            "matches": [
+              {
+                "match_id": "m_0CikU4",
+                "date": "2026-10-23",
+                "venue": "home",
+                "opponent_id": "t_0msSwp",
+                "opponent_name": "Nottingham Forest",
+                "goals_for": 1,
+                "goals_against": 1,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0sKilh",
+                "date": "2026-11-08",
+                "venue": "home",
+                "opponent_id": "t_1iaglr",
+                "opponent_name": "AFC Bournemouth",
+                "goals_for": 1,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_2a6aiA",
+                "date": "2026-11-28",
+                "venue": "home",
+                "opponent_id": "t_4RqKpo",
+                "opponent_name": "Aston Villa",
+                "goals_for": 2,
+                "goals_against": 2,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3jkanD",
+                "date": "2026-12-12",
+                "venue": "home",
+                "opponent_id": "t_2eQl9k",
+                "opponent_name": "Newcastle United",
+                "goals_for": 0,
+                "goals_against": 3,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1R9McR",
+                "date": "2026-12-26",
+                "venue": "home",
+                "opponent_id": "t_2ihyjC",
+                "opponent_name": "Brentford",
+                "goals_for": 0,
+                "goals_against": 0,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 4,
+            "goals_against": 8,
+            "scored_matches": 3,
+            "conceded_matches": 4,
+            "win": 0,
+            "draw": 3,
+            "loss": 2
+          }
+        },
+        "away": {
+          "last_five": {
+            "matches": [
+              {
+                "match_id": "m_3xkED2",
+                "date": "2026-11-27",
+                "venue": "away",
+                "opponent_id": "t_0msSwp",
+                "opponent_name": "Nottingham Forest",
+                "goals_for": 2,
+                "goals_against": 3,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_109S60",
+                "date": "2026-12-02",
+                "venue": "home",
+                "opponent_id": "t_4bz4EP",
+                "opponent_name": "Crystal Palace",
+                "goals_for": 2,
+                "goals_against": 1,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_2nz4Kg",
+                "date": "2026-12-05",
+                "venue": "home",
+                "opponent_id": "t_0BrMnM",
+                "opponent_name": "Liverpool",
+                "goals_for": 3,
+                "goals_against": 0,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0chCVz",
+                "date": "2026-12-12",
+                "venue": "away",
+                "opponent_id": "t_0UCNPX",
+                "opponent_name": "Manchester City",
+                "goals_for": 3,
+                "goals_against": 3,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "certified_top",
+                  "level": "TOP1",
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1K4kuY",
+                "date": "2026-12-21",
+                "venue": "home",
+                "opponent_id": "t_4RqKpo",
+                "opponent_name": "Aston Villa",
+                "goals_for": 0,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 10,
+            "goals_against": 9,
+            "scored_matches": 4,
+            "conceded_matches": 4,
+            "win": 2,
+            "draw": 1,
+            "loss": 2
+          },
+          "venue_last_five": {
+            "matches": [
+              {
+                "match_id": "m_28lEzC",
+                "date": "2026-09-18",
+                "venue": "away",
+                "opponent_id": "t_2ihyjC",
+                "opponent_name": "Brentford",
+                "goals_for": 0,
+                "goals_against": 3,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3fEVzy",
+                "date": "2026-10-17",
+                "venue": "away",
+                "opponent_id": "t_21IR9d",
+                "opponent_name": "Everton",
+                "goals_for": 2,
+                "goals_against": 0,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_2hOf3a",
+                "date": "2026-11-08",
+                "venue": "away",
+                "opponent_id": "t_2xPV6y",
+                "opponent_name": "Sunderland",
+                "goals_for": 0,
+                "goals_against": 1,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3xkED2",
+                "date": "2026-11-27",
+                "venue": "away",
+                "opponent_id": "t_0msSwp",
+                "opponent_name": "Nottingham Forest",
+                "goals_for": 2,
+                "goals_against": 3,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0chCVz",
+                "date": "2026-12-12",
+                "venue": "away",
+                "opponent_id": "t_0UCNPX",
+                "opponent_name": "Manchester City",
+                "goals_for": 3,
+                "goals_against": 3,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "certified_top",
+                  "level": "TOP1",
+                  "as_of": "2026-12-27",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 7,
+            "goals_against": 10,
+            "scored_matches": 3,
+            "conceded_matches": 4,
+            "win": 1,
+            "draw": 1,
+            "loss": 3
           }
         }
       },
@@ -28356,8 +28356,8 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -28464,8 +28464,8 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -28980,8 +28980,8 @@
                 "goals_against": 5,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-27",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -29158,7 +29158,7 @@
         "opponent_defensive_weakness",
         "recent_history_refresh"
       ],
-      "structural_status": "structural_review_pending",
+      "structural_status": "user_approved_level_ineligible",
       "flags": {
         "previous_setback": true,
         "previous_venue_eligible": true,
@@ -29297,7 +29297,7 @@
         "disparity": {
           "decision": null,
           "comparison": [],
-          "target_level": null,
+          "target_level": "TOP3",
           "opponent_level": null,
           "ordinary_opponent": false
         },
@@ -29871,7 +29871,7 @@
           "decision": null,
           "comparison": [],
           "target_level": null,
-          "opponent_level": null,
+          "opponent_level": "TOP3",
           "ordinary_opponent": false
         },
         "official": {
@@ -30443,7 +30443,7 @@
         "disparity": {
           "decision": null,
           "comparison": [],
-          "target_level": null,
+          "target_level": "TOP3",
           "opponent_level": null,
           "ordinary_opponent": false
         },
@@ -30866,8 +30866,8 @@
       "certified_context_pending": 0,
       "certified_opponent_pending": 1,
       "approved_target_pending": 0,
-      "unclassified_target": 41,
-      "documented_block": 6,
+      "unclassified_target": 40,
+      "documented_block": 7,
       "fixture_hold": 0,
       "history_hold": 4
     },
@@ -30876,16 +30876,16 @@
         "total": 25,
         "stages": {
           "certified_opponent_pending": 1,
-          "unclassified_target": 14,
-          "documented_block": 6,
+          "unclassified_target": 13,
+          "documented_block": 7,
           "history_hold": 4
         },
         "missing_criteria": {
-          "stake": 25,
-          "relative_strength": 25,
           "appropriate_opponent": 25,
           "opponent_defensive_weakness": 25,
+          "stake": 25,
           "approved_structural_levels": 25,
+          "relative_strength": 25,
           "league_fixture_verification": 10,
           "recent_history_refresh": 4
         }
@@ -30896,12 +30896,12 @@
           "unclassified_target": 21
         },
         "missing_criteria": {
-          "stake": 21,
-          "relative_strength": 21,
+          "league_fixture_verification": 21,
           "appropriate_opponent": 21,
           "opponent_defensive_weakness": 21,
+          "stake": 21,
           "approved_structural_levels": 21,
-          "league_fixture_verification": 21
+          "relative_strength": 21
         }
       },
       "ldem_D1": {
@@ -30910,11 +30910,11 @@
           "unclassified_target": 4
         },
         "missing_criteria": {
-          "stake": 4,
-          "relative_strength": 4,
+          "league_fixture_verification": 4,
           "outsider_offensive_behaviour": 4,
+          "stake": 4,
           "approved_structural_levels": 4,
-          "league_fixture_verification": 4
+          "relative_strength": 4
         }
       },
       "ldem_D2": {
@@ -30923,11 +30923,11 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
-          "stake": 2,
-          "relative_strength": 2,
+          "league_fixture_verification": 2,
           "outsider_offensive_behaviour": 2,
+          "stake": 2,
           "approved_structural_levels": 2,
-          "league_fixture_verification": 2
+          "relative_strength": 2
         }
       }
     }
@@ -30941,8 +30941,8 @@
     "source": "PitchAPI /matches/{id}/stats",
     "eligible_candidates": 1,
     "deferred_by_stage": {
-      "documented_block": 6,
-      "unclassified_target": 41,
+      "documented_block": 7,
+      "unclassified_target": 40,
       "history_hold": 4
     }
   },
@@ -31113,7 +31113,7 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T17:05:09.785161+00:00"
+      "checked_at": "2026-12-27T17:06:50.472684+00:00"
     }
   },
   "context_coverage": {
@@ -31140,23 +31140,6 @@
         "team_goal"
       ],
       "first_kickoff": "2026-12-29T15:45:00Z"
-    },
-    {
-      "club": "Heart of Midlothian",
-      "league_id": "l_1LMdEO",
-      "team_id": "t_2UPrdj",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 2,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-30T19:45:00Z"
     },
     {
       "club": "Al Hazem",
@@ -31231,23 +31214,6 @@
         "ldem"
       ],
       "first_kickoff": "2026-12-30T12:55:00Z"
-    },
-    {
-      "club": "Chelsea",
-      "league_id": "l_4WFCIZ",
-      "team_id": "t_4R934X",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-30T20:15:00Z"
     },
     {
       "club": "Al-Ettifaq",
