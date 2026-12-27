@@ -70,6 +70,37 @@ class StructuralDossierTests(unittest.TestCase):
         self.assertEqual(report["structural_review"]["unique_clubs"],2)
         self.assertEqual(report["production_selections"],0)
 
+    def test_recent_opponents_certified_only_and_not_admission(self):
+        from unittest.mock import patch
+        identity=dict(league_id="L",season="2026/2027",home_team_id="H",away_team_id="A")
+        games=[dict(match_id="1",opponent_id="T",opponent_name="Top"),
+               dict(match_id="2",opponent_id="O",opponent_name="Ordinary"),
+               dict(match_id="3",opponent_id="U",opponent_name="Unknown"),
+               dict(match_id="4",opponent_id="T",opponent_name="Wrong name")]
+        r=dict(method="team_goal",side="home",match_id="m",kickoff_datetime_utc="2026-12-27T12:00:00+00:00",
+               home_team="Home",away_team="Away",research_identity=identity,
+               history_evidence={"home":{"last_five":{"matches":games},"venue_last_five":{"matches":[games[0]]}}})
+        report=dict(status="fresh",rows=[r],production_selections=0)
+        cache={"leagues":{"L":{"teams":{k:{"team_name":v} for k,v in
+            {"H":"Home","A":"Away","T":"Top","O":"Ordinary","U":"Unknown"}.items()}}}}
+        scope={"rows":[dict(provider_id="L",country="CH",division=1,status="provider_candidate_with_matches")]}
+        def fake(country,division,name,season,cutoff,datasets):
+            return dict(club=name,certified=name=="Top",certified_level="TOP2" if name=="Top" else None,
+                        ordinary_opponent_profile={"profile":"ordinary"} if name=="Ordinary" else None,
+                        user_approved_level="TOP1" if name=="Unknown" else None,
+                        market_observations=[],seasons_with_single_rank_observation=[])
+        with patch("experiments.academy.structural_dossiers_v3.dossier",side_effect=fake), \
+             patch("experiments.academy.structural_dossiers_v3.individual_certification.bound",return_value=True), \
+             patch("experiments.academy.structural_dossiers_v3.opponent_profiles.bound",return_value=True):
+            enrich(report,cache,scope,self.now,self.data,{"records":[]})
+        self.assertEqual([g["opponent_structure"]["status"] for g in games],
+                         ["certified_top","documented_ordinary","unknown","unknown"])
+        self.assertEqual(games[0]["opponent_structure"]["level"],"TOP2")
+        self.assertEqual(report["recent_opposition_coverage"],{"certified_top":1,"documented_ordinary":1,"unknown":2})
+        self.assertEqual(report["structural_review"]["unique_clubs"],2)
+        self.assertFalse(r["structural_admission"])
+        self.assertEqual(report["production_selections"],0)
+
     def test_actual_archives_preserve_approved_and_germany(self):
         data=load()
         for country,club,level in (("CH","Young Boys","TOP1"),("CH","Basel","TOP2"),
