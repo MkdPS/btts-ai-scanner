@@ -4,6 +4,14 @@ from urllib.parse import urlparse
 
 # Crosswalk scoped to the competition of origin; no substring matching.
 CLUBS = {
+    'Manchester City': ('EN', {'Manchester City'}),
+    'Celtic': ('SC', {'Celtic'}),
+    'PSV Eindhoven': ('NL', {'PSV Eindhoven'}),
+    'Arsenal': ('EN', {'Arsenal'}),
+    'Feyenoord': ('NL', {'Feyenoord'}),
+    'Rangers': ('SC', {'Rangers'}),
+    'Juventus': ('IT', {'Juventus'}),
+
     "Manchester United": ("EN", {"Manchester United", "Manchester United FC"}),
     "Basel": ("CH", {"Basel", "FC Basel", "FC Basel 1893"}),
     "Anderlecht": ("BE", {"Anderlecht", "RSC Anderlecht"}),
