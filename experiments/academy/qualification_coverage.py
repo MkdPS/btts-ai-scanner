@@ -2,9 +2,9 @@
 import json
 
 ARCHIVE = "docs/european-qualification-country-lists-2026-12-27.json"
-COUNTS = {"CH": [4,4,5,5,5], "PT": [6,6,6,5,5], "BE": [5,5,5,5,5]}
+COUNTS = {"EN": [7,7,8,7,9], "CH": [4,4,5,5,5], "PT": [6,6,6,5,5], "BE": [5,5,5,5,5]}
 STAGES = {"CL-GS","CL-LS","CL-Q2","CL-Q2nc","CL-Q3nc","CL-PO",
-          "EL-GS","EL-LS","EL-Q2","EL-Q3","EL-PO","ECL-Q2","ECL-Q3","CO-Q2"}
+          "EL-GS","EL-LS","EL-Q2","EL-Q3","EL-PO","ECL-Q2","ECL-Q3","CO-Q2","CO-PO","ECL-PO"}
 
 
 def load(root):
