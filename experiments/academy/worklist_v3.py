@@ -16,6 +16,27 @@ from .protocol import status
 from .protocol_v3 import VERSION, top_facts, ldem_facts, TOP_CONTEXT, LDEM_CONTEXT
 
 
+def form_evidence(rows, team, venue, cached):
+    """Descriptive score ledger, never a qualitative decision."""
+    chronological=sorted((r for r in rows if team in (r["home_team_id"],r["away_team_id"])),key=lambda r:r["date"])
+    def record(r):
+        home=team==r["home_team_id"]
+        other=r["away_team_id" if home else "home_team_id"]
+        gf,ga=(r["score_home"],r["score_away"]) if home else (r["score_away"],r["score_home"])
+        name=cached.get(other,{}).get("team_name")
+        return {"match_id":r["id"],"date":r["date"],"venue":"home" if home else "away",
+                "opponent_id":other,"opponent_name":name if isinstance(name,str) and name else None,
+                "goals_for":gf,"goals_against":ga,"result":"win" if gf>ga else "draw" if gf==ga else "loss"}
+    def window(games):
+        sample=[record(r) for r in games[-5:]]
+        return {"matches":sample,"sample_size":len(sample),
+                "goals_for":sum(r["goals_for"] for r in sample),"goals_against":sum(r["goals_against"] for r in sample),
+                "scored_matches":sum(r["goals_for"]>0 for r in sample),"conceded_matches":sum(r["goals_against"]>0 for r in sample),
+                **{k:sum(r["result"]==k for r in sample) for k in ("win","draw","loss")}}
+    return {"last_five":window(chronological),
+            "venue_last_five":window([r for r in chronological if (r["home_team_id"]==team)==(venue=="home")])}
+
+
 def build(scan, archive, cache, scope, now):
     report = {"protocol": VERSION, "updated_at": now.isoformat(), "status": "unavailable",
               "production_selections": 0, "rows": [], "excluded": {},
@@ -38,6 +59,16 @@ def build(scan, archive, cache, scope, now):
     archived = list(archive.values()) if isinstance(archive, dict) else archive
     ids = {r.get("id") for r in archived if isinstance(r, dict)}
     groups, _ = clean_archive(archived, (start.date()-timedelta(days=1)).isoformat())
+    # A same-day final score is deliberately outside the daily history cutoff.
+    # Detect affected clubs across all covered leagues, even before an official
+    # table is fetched. Do not silently use older form for either method.
+    all_finished,_=clean_archive(archived,start.date().isoformat())
+    same_day={}
+    for group,games in all_finished.items():
+        for g in games:
+            if g["date"]==start.date().isoformat():
+                for team in (g["home_team_id"],g["away_team_id"]):
+                    same_day.setdefault((*group,team),[]).append(g["id"])
     duplicate_ids = Counter(r.get("match_id") for r in raw if isinstance(r, dict))
     excluded = Counter()
     verified = {}
@@ -98,6 +129,9 @@ def build(scan, archive, cache, scope, now):
         recent = {role: [g["id"] for g in sorted(rows, key=lambda x:x["date"])
                          if team in (g["home_team_id"], g["away_team_id"])][-5:]
                   for role,team in (("home",home),("away",away))}
+        evidence={"source":"PitchAPI /leagues","cutoff_date":(start.date()-timedelta(days=1)).isoformat(),
+                  "home":form_evidence(rows,home,"home",cached),"away":form_evidence(rows,away,"away",cached)}
+        today_ids=sorted(set(same_day.get((*group,home),[])+same_day.get((*group,away),[])))
         fixture = Match(kick.date().isoformat(), home, away, (0, 0), None)
         for method, side, flags in (
             ("team_goal", "home", top_facts(fixture, home, h, a)),
@@ -114,7 +148,11 @@ def build(scan, archive, cache, scope, now):
                                   {"method": method, "side": side, "division": division, "flags": flags,
                                    "status": "factual_pass_context_not_certified",
                                    "missing": ["approved_structural_levels", "league_fixture_verification", *(LDEM_CONTEXT if method == "ldem" else TOP_CONTEXT)],
-                                   "recent_match_ids": recent, "complementary_status": "not_collected"})
+                                   "recent_match_ids": recent, "history_evidence": evidence,
+                                   "history_refresh_required":bool(today_ids),"same_day_archived_ids":today_ids,
+                                   "complementary_status": "not_collected"})
+            if today_ids:
+                report["rows"][-1]["missing"].append("recent_history_refresh")
     from . import current_standings
     report["current_standings"] = current_standings.build(archive, cache, scope, now)
     for row in report["rows"]:
