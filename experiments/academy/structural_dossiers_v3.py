@@ -248,6 +248,35 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
               r.get("status") == "provider_candidate_with_matches"}
     unique = {}
     counts = Counter()
+    def resolve(league, season, tid, expected):
+        entry = scoped[league]
+        country, division = entry["country"], entry["division"]
+        teams = cache.get("leagues", {}).get(league, {}).get("teams", {})
+        cached = teams.get(tid, {})
+        name = cached.get("team_name")
+        # Never populate the shared cache using a contradictory scan label.
+        if not isinstance(name, str) or not name.strip() or name != expected:
+            return {"club": expected, "status": "identity_unresolved", "certified": False,
+                    "user_approved_level": None, "market_observations": [],
+                    "seasons_with_single_rank_observation": []}
+        k = (league, season, tid)
+        if k not in unique:
+            item = dossier(country, division, name, season, now.date().isoformat(), datasets)
+            item.update(team_id=tid, league_id=league, season=season)
+            if (item.get("certified") or item.get("ordinary_opponent_profile")) and (
+                    (item.get("certified") and not individual_certification.bound(item, league, tid))
+                    or (item.get("ordinary_opponent_profile") and not opponent_profiles.bound(item, league, tid, season))
+                    or sum(e.get("provider_id")==league for e in scope["rows"]) != 1
+                    or sum((e.get("country"),e.get("division"))==(country,division) for e in scope["rows"]) != 1
+                    or any(other!=tid and isinstance(t,dict) and
+                           names(country,division,t.get("team_name")) & names(country,division,name)
+                           for other,t in teams.items())):
+                item.update(certified=False, certified_level=None, ordinary_opponent_profile=None,
+                            pending=["provider_identity_binding"])
+            unique[k] = item
+        return unique[k]
+
+    candidate_clubs = {}
     for r in report["rows"]:
         ident = r["research_identity"]
         league = ident["league_id"]
@@ -255,33 +284,14 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         country, division = entry["country"], entry["division"]
         club_info = {}
         for role in ("home", "away"):
-            tid = ident[f"{role}_team_id"]
-            k = (league, ident["season"], tid)
-            if k not in unique:
-                cached = cache.get("leagues", {}).get(league, {}).get("teams", {}).get(tid, {})
-                name = cached.get("team_name")
-                if not isinstance(name,str) or not name.strip() or name != r[f"{role}_team"]:
-                    unique[k] = {"club": r[f"{role}_team"], "status": "identity_unresolved",
-                                 "certified": False, "user_approved_level": None, "market_observations": [],
-                                 "seasons_with_single_rank_observation": []}
-                else:
-                    unique[k] = dossier(country, division, name, ident["season"], now.date().isoformat(), datasets)
-                unique[k].update(team_id=tid, league_id=league, season=ident["season"])
-                if (unique[k].get("certified") or unique[k].get("ordinary_opponent_profile")) and (
-                        (unique[k].get("certified") and not individual_certification.bound(unique[k],league,tid))
-                        or (unique[k].get("ordinary_opponent_profile") and not opponent_profiles.bound(unique[k],league,tid,ident["season"]))
-                        or sum(e.get("provider_id")==league for e in scope["rows"]) != 1
-                        or sum((e.get("country"),e.get("division"))==(country,division) for e in scope["rows"]) != 1
-                        or any(other!=tid and isinstance(t,dict) and
-                               names(country,division,t.get("team_name")) & names(country,division,name)
-                               for other,t in cache.get("leagues",{}).get(league,{}).get("teams",{}).items())):
-                    unique[k].update(certified=False, certified_level=None, ordinary_opponent_profile=None, pending=["provider_identity_binding"])
-            club_info[role] = unique[k]
+            club_info[role] = resolve(league, ident["season"], ident[f"{role}_team_id"], r[f"{role}_team"])
         # Prevent reusing a cached dossier under a conflicting scan label.
         for role in ("home", "away"):
             if club_info[role].get("club") != r[f"{role}_team"] and (club_info[role].get("certified") or club_info[role].get("ordinary_opponent_profile")):
                 club_info[role] = dict(club_info[role],certified=False,certified_level=None,
                                        ordinary_opponent_profile=None, pending=["provider_identity_binding"])
+        for role in ("home", "away"):
+            candidate_clubs[(league, ident["season"], ident[f"{role}_team_id"])] = club_info[role]
         target = club_info[r["side"]]
         approved = target["user_approved_level"]
         eligible = LEVELS[:2] if r["side"] == "away" else LEVELS[:4]
@@ -308,7 +318,31 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         if structural_pass and isinstance(r.get("missing"),list):
             r["missing"] = [v for v in r["missing"] if v != "approved_structural_levels"]
         counts[state] += 1
-    clubs = list(unique.values())
+    clubs = list(candidate_clubs.values())
+    # Qualitative review support only: these are present-day structural
+    # certifications, not historic TOP labels at the date of each match.
+    # An unknown opponent remains unknown; nothing here changes admission.
+    coverage = Counter()
+    seen = set()
+    for r in report["rows"]:
+        ident = r["research_identity"]
+        league, season = ident["league_id"], ident["season"]
+        for role in ("home", "away"):
+            for window in ("last_five", "venue_last_five"):
+                for g in (r.get("history_evidence", {}).get(role, {}).get(window, {}).get("matches") or []):
+                    tid, name = g.get("opponent_id"), g.get("opponent_name")
+                    d = resolve(league, season, tid, name)
+                    level = d.get("certified_level") if d.get("certified") is True else None
+                    status = "certified_top" if level in LEVELS else (
+                        "documented_ordinary" if d.get("ordinary_opponent_profile") else "unknown")
+                    g["opponent_structure"] = {"status": status, "level": level if status=="certified_top" else None,
+                                               "as_of": now.date().isoformat(),
+                                               "basis": "current_structural_registry_not_historical_rank"}
+                    key = (league, season, ident[role+"_team_id"], g.get("match_id"))
+                    if key not in seen:
+                        seen.add(key)
+                        coverage[status] += 1
+    report["recent_opposition_coverage"] = dict(coverage)
     report["structural_review"] = {"status_counts": dict(counts), "unique_clubs": len(clubs),
         "clubs_with_approved_level": sum(c["user_approved_level"] is not None for c in clubs),
         "clubs_with_five_single_rank_observations": sum(len(c["seasons_with_single_rank_observation"]) == 5 for c in clubs),
