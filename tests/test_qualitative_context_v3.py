@@ -85,6 +85,45 @@ class QualitativeTests(unittest.TestCase):
         g[1]["venue"]="home"
         self.assertIsNone(evaluate(r,NOW,True)["opponent_defensive_weakness"]["decision"])
 
+    def test_top4_exception_requires_all_three_proofs_and_keeps_category(self):
+        r=row("team_goal")
+        d=r["structural_dossiers"]["away"]
+        d.update(certified=True,certified_level="TOP4",ordinary_opponent_profile=None)
+        for obs in d["official_final_observations"]:obs["rank"]=4
+        for obs in d["season_market_comparisons"]:obs.update(eur_m=40,rank_min=4,rank_max=4)
+        self.assertTrue(disparity(r)["decision"])
+        result=evaluate(r,NOW,True)
+        self.assertTrue(result["appropriate_opponent"]["decision"])
+        self.assertFalse(result["appropriate_opponent"]["ordinary_profile"])
+        self.assertEqual(result["appropriate_opponent"]["profile_basis"],"approved_top4_lower_half_defensive_weakness")
+        self.assertTrue(result["opponent_defensive_weakness"]["decision"])
+        self.assertEqual(d["certified_level"],"TOP4")
+        self.assertTrue(decide(r,review_for(r),NOW))
+        for case in ("upper_half","ambiguous_rank","unofficial","stale","weakness","no_history","no_disparity","no_admission","top3","unknown"):
+            bad=copy.deepcopy(r);rank=bad["current_points"]["opponent"]
+            if case=="upper_half":rank.update(rank_min=4,rank_max=4)
+            if case=="ambiguous_rank":rank.update(rank_min=4,rank_max=5)
+            if case=="unofficial":bad["current_points"]["official"]=False
+            if case=="stale":bad["current_points"]["as_of"]="2026-12-26T10:00:00Z"
+            if case=="weakness":bad["flags"]["opponent_conceded_four_of_five_at_venue"]=False
+            if case=="no_history":bad["history_evidence"]={}
+            if case=="no_admission":bad["structural_admission"]=False
+            if case=="top3":bad["structural_dossiers"]["away"]["certified_level"]="TOP3"
+            if case=="unknown":bad["structural_dossiers"]["away"]["certified"]=False
+            self.assertIsNone(evaluate(bad,NOW,None if case=="no_disparity" else True)["appropriate_opponent"]["decision"],case)
+        # A manual positive cannot bypass the conditional TOP4 gate.
+        bad=copy.deepcopy(r)
+        bad["current_points"]["official"]=False
+        rev=review_for(bad)
+        rev["claims"].append(dict(rev["claims"][0],criterion="appropriate_opponent",decision=True))
+        self.assertFalse(decide(bad,rev,NOW))
+        # No new condition or output key on LDEM.
+        ldem=row("ldem")
+        ldem["structural_dossiers"]["home"].update(certified=True,certified_level="TOP4",ordinary_opponent_profile=None)
+        ldem["current_points"]["official"]=False
+        self.assertEqual(set(evaluate(ldem,NOW,True)),{"outsider_offensive_behaviour"})
+        self.assertTrue(evaluate(ldem,NOW,True)["outsider_offensive_behaviour"]["decision"])
+
     def test_ldem_two_ordinary_not_equal_and_ambiguous_window(self):
         r=row("ldem")
         g=r["history_evidence"]["home"]["last_five"]["matches"]
