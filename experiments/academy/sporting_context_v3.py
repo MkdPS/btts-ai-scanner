@@ -11,6 +11,13 @@ CLUBS = {
     'Feyenoord': ('NL', {'Feyenoord'}),
     'Rangers': ('SC', {'Rangers'}),
     'Juventus': ('IT', {'Juventus'}),
+    'FC Midtjylland': ('DK', {'FC Midtjylland'}),
+    'PAOK Thessaloniki': ('GR', {'PAOK Thessaloniki'}),
+    'Maccabi Haifa': ('IL', {'Maccabi Haifa'}),
+    'FCSB': ('RO', {'FCSB'}),
+    'Fenerbahçe': ('TR', {'Fenerbahçe'}),
+    'Galatasaray': ('TR', {'Galatasaray'}),
+
 
     "Manchester United": ("EN", {"Manchester United", "Manchester United FC"}),
     "Basel": ("CH", {"Basel", "FC Basel", "FC Basel 1893"}),
@@ -102,6 +109,25 @@ def load(root):
             if row.get("competition") not in ("UCL","UEL","UECL"):
                 raise ValueError("Invalid European competition")
             add(row["club"],row["source"],h["review_date"],row["season"],row["competition"],row["status"],file)
+    # Continental evidence is explicit; CAF is not UEFA and cannot trigger an
+    # existing European certification or silently count as a UEFA campaign.
+    file = "priority-caf-club-history-2026-12-27.json"
+    h = json.loads((root/"docs"/file).read_text())
+    if h.get("schema") != "academy-caf-club-history-v1" or h.get("activation") is not False:
+        raise ValueError("Invalid CAF history archive")
+    for row in h["observations"]:
+        comp, status, source = row["competition"], row["status"], row["source"]
+        url = urlparse(source)
+        hosts = {"www.cafonline.com", "www.orlandopiratesfc.com"}
+        if comp == "CAF" and status == "documented_nonparticipation":
+            hosts = {"www.sowetan.co.za"}
+        if (row["club"] != "Orlando Pirates" or year(row["season"]) is None
+                or (comp, status) not in {("CAF_CC","final"),("CAF_CL","second_qualifying_round"),
+                    ("CAF_CL","semi_final"),("CAF_CL","qualifying_only"),("CAF","documented_nonparticipation")}
+                or url.scheme != "https" or url.hostname not in hosts or url.username or url.password):
+            raise ValueError("Invalid CAF campaign evidence")
+        output.append(dict(country="ZA", aliases=["Orlando Pirates"], season_start=year(row["season"]),
+            competition=comp, status=status, source_url=source, review_date=h["review_date"], archive=file))
     for country,aliases,titles,through,url in HISTORICAL:
         output.append(dict(country=country,aliases=sorted(aliases),competition="domestic",
                            status="historical_title_total",titles=titles,through_year=through,
