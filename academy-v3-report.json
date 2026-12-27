@@ -1,233 +1,12 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-27T15:08:27.245638+00:00",
+  "updated_at": "2026-12-27T16:03:02.478366+00:00",
   "status": "fresh",
-  "scan_generated_at": "2026-12-27T15:08:05.834033+00:00",
+  "scan_generated_at": "2026-12-27T16:02:34.468601+00:00",
   "history_generated_at": "2026-12-27T02:54:13.532789+00:00",
   "production_selections": 0,
   "rows": [],
   "queue": [
-    {
-      "match_id": "m_1jQfBs",
-      "league": "Liga Portugal",
-      "home_team": "Santa Clara",
-      "away_team": "Estrela da Amadora",
-      "kickoff_datetime_utc": "2026-12-27T15:30:00Z",
-      "method": "team_goal",
-      "side": "away",
-      "division": 1,
-      "missing": [
-        "approved_structural_levels",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "documented_non_top12",
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_3jwqyI",
-            "m_4fcrbQ",
-            "m_11MHyk",
-            "m_1PC8y8",
-            "m_4E246K"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 4,
-              "positive_matches": 2,
-              "unknown_matches": 1
-            },
-            "second_half": {
-              "known_matches": 4,
-              "positive_matches": 2,
-              "unknown_matches": 1
-            },
-            "both_halves": {
-              "known_matches": 4,
-              "positive_matches": 1,
-              "unknown_matches": 1
-            },
-            "trailed": {
-              "known_matches": 4,
-              "positive_matches": 3,
-              "unknown_matches": 1
-            },
-            "came_back": {
-              "known_matches": 4,
-              "positive_matches": 1,
-              "unknown_matches": 1
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_0FPJr3",
-            "m_18cs8d",
-            "m_07oHYb",
-            "m_1oC23w",
-            "m_2B4Qrr"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": true
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
-        "repair": {
-          "verified_at": "2026-12-27T05:56:00+00:00",
-          "sources": [
-            "https://diadejogo.pt/liga/calendario",
-            "https://www.bdfutbol.com/t/tpor2026-27.html",
-            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
-            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
-          ],
-          "supplemented_matches": 8,
-          "provider_confirmed_matches": 0,
-          "scope": "standings_only",
-          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
-        },
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-27T02:54:13.532789+00:00",
-        "target": {
-          "team_id": "t_4JHbKY",
-          "team_name": "Estrela da Amadora",
-          "played": 15,
-          "wins": 3,
-          "draws": 6,
-          "losses": 6,
-          "goals_for": 22,
-          "goals_against": 27,
-          "points": 15,
-          "sporting_points": 15,
-          "administrative_delta": 0,
-          "goal_difference": -5,
-          "rank_min": 13,
-          "rank_max": 14
-        },
-        "opponent": {
-          "team_id": "t_2TePe3",
-          "team_name": "Santa Clara",
-          "played": 15,
-          "wins": 7,
-          "draws": 5,
-          "losses": 3,
-          "goals_for": 21,
-          "goals_against": 13,
-          "points": 26,
-          "sporting_points": 26,
-          "administrative_delta": 0,
-          "goal_difference": 8,
-          "rank_min": 4,
-          "rank_max": 4
-        },
-        "gap_above": 1,
-        "gap_below": 3,
-        "latest_match_date": "2026-12-22"
-      }
-    },
     {
       "match_id": "m_1i4sM0",
       "league": "Premier League",
@@ -11745,7 +11524,7 @@
     }
   ],
   "counts": {
-    "team_goal_D1": 27,
+    "team_goal_D1": 26,
     "team_goal_D2": 21,
     "ldem_D1": 4,
     "ldem_D2": 2
@@ -11889,7 +11668,7 @@
   },
   "context_coverage": {
     "disparity_verified": 0,
-    "fixture_verified": 17,
+    "fixture_verified": 16,
     "stake_verified": 0
   },
   "structural_target_priorities": [
