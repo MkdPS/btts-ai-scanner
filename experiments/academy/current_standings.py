@@ -1,7 +1,7 @@
 """Current-season standings from the existing PitchAPI archive.
 
-Descriptive only: points deductions, official tie-breaks and split-season
-rules are not inferred. No scraping or promotion to official V3 evidence.
+Descriptive only: documented administrative adjustments are separate;
+official tie-breaks and split-season rules are not inferred. No scraping or promotion to official V3 evidence.
 """
 from collections import Counter
 from datetime import timedelta
@@ -9,6 +9,7 @@ from datetime import timedelta
 from app.prospective_audit import timestamp
 from experiments.model_validation.chronological import clean_archive
 from .standings_repair import reconcile
+from .standings_adjustments import adjustments
 
 
 def build(archive, cache, scope, now):
@@ -33,6 +34,12 @@ def build(archive, cache, scope, now):
         teams = lc.get("teams", {})
         games = groups.get((lid, season), [])
         unavailable = report["unavailable"]
+        if (lc.get("league_id") == lid and season and teams == {}
+                and lc.get("teams_count") == 0 and lc.get("matches_processed") == 0
+                and not games):
+            # A new empty season is not the previous completed season.
+            unavailable[lid] = "empty_current_season_snapshot"
+            continue
         if (lc.get("league_id") != lid or not season or not isinstance(teams, dict)
                 or len(teams) < 6 or lc.get("teams_count") != len(teams)
                 or not games or lc.get("matches_processed") != len(games)):
@@ -62,6 +69,15 @@ def build(archive, cache, scope, now):
             continue
         for m in extra:
             add(m)
+        try:
+            admin = adjustments(lid, season, teams, as_of, now)
+        except ValueError as exc:
+            unavailable[lid] = str(exc)
+            continue
+        for t, s in stats.items():
+            s["sporting_points"] = s["points"]
+            s["administrative_delta"] = admin.get(t, {}).get("points_delta", 0)
+            s["points"] += s["administrative_delta"]
         rows = sorted(stats.values(), key=lambda s:(-s["points"], s["team_id"]))
         for s in rows:
             s["goal_difference"] = s["goals_for"]-s["goals_against"]
@@ -70,8 +86,8 @@ def build(archive, cache, scope, now):
         report["leagues"][lid] = {"league_name":lc.get("league_name"), "division":item["division"],
                                   "season":season, "matches":len(games)+len(extra),
                                   "provider_matches":len(games),
-                                  "source":report["source"] + (" + reviewed final-score supplement" if extra else ""),
-                                  "repair":repair,
+                                  "source":report["source"] + (" + reviewed final-score supplement" if extra else "") + (" + reviewed administrative adjustments" if admin else ""),
+                                  "repair":repair, "administrative_adjustments":list(admin.values()),
                                   "latest_match_date":max(m["date"] for m in games+extra), "standings":rows}
     report["status"] = "reconstructed" if report["leagues"] else "unavailable"
     return report
@@ -90,7 +106,7 @@ def fixture_context(report, row):
     if not target or not other or target is other:
         return None
     points = target["points"]
-    return {"source":league.get("source", report["source"]), "repair":league.get("repair"), "official":False,"as_of":report["as_of"],
+    return {"source":league.get("source", report["source"]), "repair":league.get("repair"), "administrative_adjustments":league.get("administrative_adjustments", []), "official":False,"as_of":report["as_of"],
             "target":target,"opponent":other,
             "gap_above":min((r["points"]-points for r in rows if r["points"]>points),default=None),
             "gap_below":min((points-r["points"] for r in rows if r["points"]<points),default=None),
