@@ -136,3 +136,41 @@ def for_club(history, country, division, exact_names, years, cutoff):
     if len({r["club"] for r in matched}) > 1:
         matched = []
     return covered, matched
+
+
+def membership_path(history, country, exact_names, years, cutoff):
+    """Document each season's actual division, never infer from absence.
+
+    Both full ranked rosters must be validated and disjoint. A positive
+    membership can explain a missing D1 rank without making the D2 rank
+    comparable to a D1 rank or weakening a five-season certification.
+    """
+    if country not in EXPECTED or not _valid_date(cutoff):
+        return []
+    years = sorted(set(years) & EXPECTED[country].keys())
+    result = []
+    for year in years:
+        a, b = (_table(history, country, d, year, cutoff) for d in (1, 2))
+        if not a or not b or a[0] & b[0]:
+            continue
+        hits = [(division, name, table[1]) for division, table in ((1, a), (2, b))
+                for name in sorted(table[0] & exact_names)]
+        if len(hits) != 1:
+            continue
+        division, name, evidence = hits[0]
+        record = dict(season_start=year, division=division, club=name, evidence=evidence)
+        # A regular-stage rank is not a final overall rank. In grouped
+        # competitions preserve membership only; never synthesize a rank.
+        if evidence["stage"] != "separate_regular_groups":
+            matching = [r for archive, reviewed, table in history.get((country, division), [])
+                        if archive == evidence["archive"] and reviewed == evidence["reviewed_date"]
+                        and table.get("season_start") == year and table.get("source_url") == evidence["source_url"]
+                        and (table.get("stage") or "archived_single_stage") == evidence["stage"]
+                        for r in table.get("rows", []) if r.get("club") == name]
+            if len(matching) == 1:
+                record["rank_in_archived_stage"] = matching[0]["rank"]
+        result.append(record)
+    # A name collision across seasons is not a verified club history.
+    if len({r["club"] for r in result}) > 1:
+        return []
+    return result

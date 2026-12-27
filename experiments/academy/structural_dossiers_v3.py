@@ -189,6 +189,8 @@ def dossier(country, division, name, season, cutoff, datasets):
     secondary_years = {r["season"] for r in secondary}
     review_ready = years <= (official_years | secondary_years) and not market_missing
     transition_years, transitions = division_transition_evidence.for_club(history, country, division, exact, years, cutoff)
+    division_path = division_transition_evidence.membership_path(history, country, exact, years, cutoff) if division == 1 else []
+    other_division_years = {r["season_start"] for r in division_path if r["division"] != division}
     result = {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
             "official_final_observations": official,
             "secondary_final_observations": secondary,
@@ -205,6 +207,10 @@ def dossier(country, division, name, season, cutoff, datasets):
             # NOT D2 coverage or an administrative promotion/relégation audit.
             "verified_d1_membership_years": sorted(comparable & (official_years | secondary_years) & years) if division == 1 else [],
             "continuous_d1_five_seasons": division == 1 and years <= comparable & (official_years | secondary_years),
+            "historical_division_path": division_path,
+            "documented_other_division_years": sorted(other_division_years),
+            "missing_market_years_explained_by_other_division": sorted(market_missing & other_division_years),
+            "missing_market_years_unexplained": sorted(market_missing - other_division_years),
             "division_transition_coverage_years": transition_years,
             "division_transition_observations": transitions,
             "season_market_comparisons": seasonal,

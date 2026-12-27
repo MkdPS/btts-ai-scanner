@@ -118,6 +118,10 @@ def build(scope, cache, now, datasets=None):
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
                 european_qualification_coverage=d.get("european_qualification_coverage",[]),
+                historical_division_path=d["historical_division_path"],
+                documented_other_division_years=d["documented_other_division_years"],
+                missing_market_years_explained_by_other_division=d["missing_market_years_explained_by_other_division"],
+                missing_market_years_unexplained=d["missing_market_years_unexplained"],
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
                 certified_level=d["certified_level"] if certified else None,certified=certified))
@@ -139,6 +143,9 @@ def build(scope, cache, now, datasets=None):
             sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
             five_european_qualification_years=sum(len(c.get("european_qualification_coverage",[]))==5 for c in clubs),
             division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
+            five_documented_division_years=sum(len(c.get("historical_division_path",[]))==5 for c in clubs),
+            clubs_with_documented_other_division_years=sum(bool(c.get("documented_other_division_years")) for c in clubs),
+            clubs_with_market_gaps_explained_by_other_division=sum(bool(c.get("missing_market_years_explained_by_other_division")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
     report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)

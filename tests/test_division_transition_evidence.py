@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from experiments.academy.division_transition_evidence import inventory, for_club
+from experiments.academy.division_transition_evidence import inventory, for_club, membership_path
 from experiments.academy.structural_dossiers_v3 import load, dossier
 
 CUTOFF = "2026-12-26"
@@ -82,3 +82,27 @@ class DivisionTransitionEvidenceTests(unittest.TestCase):
         group["group"]="South"
         self.assertEqual(inventory(h,"GR",YEARS,"2026-12-27")[0],[2022,2025])
         self.assertEqual(for_club(self.history,"GR",1,{"PAOK B Thessaloniki"},YEARS,"2026-12-27")[1],[])
+
+
+    def test_scottish_membership_explains_market_gaps_not_certification(self):
+        for name, lower_year in (("Dundee United",2023),("Kilmarnock",2021)):
+            with self.subTest(club=name):
+                d=dossier("SC",1,name,"2026/2027","2026-12-27",self.data)
+                self.assertEqual(len(d["historical_division_path"]),5)
+                self.assertEqual(d["documented_other_division_years"],[lower_year])
+                self.assertEqual(d["missing_market_years_explained_by_other_division"],[lower_year])
+                self.assertEqual(d["missing_market_years_unexplained"],[])
+                lower=next(v for v in d["historical_division_path"] if v["division"]==2)
+                self.assertEqual(lower["rank_in_archived_stage"],1)
+                self.assertFalse(d["final_rank_market_review_ready"])
+                self.assertFalse(d["certified"])
+                self.assertIsNone(d["ordinary_opponent_profile"])
+
+    def test_membership_path_rejects_ambiguous_and_incomplete_rosters(self):
+        path=membership_path(self.history,"SC",{"Dundee United"},YEARS,"2026-12-27")
+        self.assertEqual([r["division"] for r in path],[1,1,2,1,1])
+        h=copy.deepcopy(self.history)
+        next(t for _,_,t in h["SC",2] if t["season_start"]==2023)["rows"].pop()
+        self.assertNotIn(2023,[r["season_start"] for r in membership_path(h,"SC",{"Dundee United"},YEARS,"2026-12-27")])
+        self.assertEqual(membership_path(self.history,"SC",{"Dundee United","Kilmarnock"},YEARS,"2026-12-27"),[])
+        self.assertEqual(membership_path(self.history,"SC",{"Dundee United"},YEARS,"2026-12-20"),[])
