@@ -57,6 +57,8 @@ def market_rows(d):
 def rank_rows(d):
     rows=d.get("official_final_observations") if d.get("official_final_recurrence") else d.get("secondary_final_observations") if d.get("secondary_final_recurrence") else []
     years=d.get("expected_seasons",[])
+    if not rows and d.get("country")=="EN":
+        rows=d.get("official_final_observations",[])+d.get("secondary_final_observations",[])
     rows=[r for r in rows if r.get("season") in years]
     if len({r["season"] for r in rows})!=len(rows):return {}
     return {r["season"]:r for r in rows}
