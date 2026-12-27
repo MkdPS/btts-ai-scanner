@@ -2,6 +2,7 @@ import copy
 import unittest
 from experiments.academy.structural_dossiers_v3 import dossier, load
 from experiments.academy.season_market_evidence import load as market_load
+from experiments.academy.individual_certification import PRIORITY_SEVEN, bound
 
 class PriorityDossiersTests(unittest.TestCase):
     @classmethod
@@ -26,7 +27,7 @@ class PriorityDossiersTests(unittest.TestCase):
                     d=self.get(c,n)
                     rows=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda r:r["season"])
                     self.assertEqual([r["rank"] for r in rows],ranks)
-                    self.assertFalse(d["certified"])
+                    self.assertEqual(d["certified"],(c,n) in PRIORITY_SEVEN)
                     self.assertEqual(len(d["european_qualification_coverage"]),0 if c=="ZA" else 5)
     def test_new_market_tables_and_no_premature_certification(self):
         counts={"IT":5,"DK":1,"GR":3,"IL":1,"NL":5,"RO":3,"SC":5,"TR":3,"ZA":1}
@@ -38,7 +39,7 @@ class PriorityDossiersTests(unittest.TestCase):
         self.assertEqual(d["user_approved_level"],"TOP2")
         self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]],[1,4,4,2,2])
         self.assertEqual(d["division_transition_coverage_years"],[2022,2023,2024,2025])
-        self.assertFalse(d["certified"])
+        self.assertEqual(d["certified_level"],"TOP2")
     def test_split_final_scope_and_tamper(self):
         self.assertEqual(self.get("SC","Celtic","2026-12-26")["secondary_final_observations"],[])
         self.assertEqual(self.get("SC","Celtic",division=2)["secondary_final_observations"],[])
@@ -46,3 +47,22 @@ class PriorityDossiersTests(unittest.TestCase):
         club=next(r for r in broken[5]["priority_final_archive"]["clubs"] if r["club"]=="Celtic")
         club["seasons"][0]["source_url"]="https://example.com/"
         self.assertEqual(self.get("SC","Celtic",data=broken)["secondary_final_observations"],[])
+
+    def test_seven_approved_clubs_cutoff_identity_and_tamper(self):
+        for (c,n),(level,_) in PRIORITY_SEVEN.items():
+            with self.subTest(club=n):
+                d=self.get(c,n)
+                self.assertEqual(d["certified_level"],level)
+                self.assertFalse(self.get(c,n,"2026-12-26")["certified"])
+                self.assertFalse(self.get(c,n,division=2)["certified"])
+                cert=d["individual_certification"]
+                self.assertTrue(bound(d,cert["provider_league_id"],cert["provider_team_id"]))
+                self.assertFalse(bound(d,cert["provider_league_id"],"wrong"))
+                changed=copy.deepcopy(self.data)
+                row=next(r for r in changed[6]["clubs"] if r["club"]==n)
+                row["market_comparisons"][0][3]+=1
+                self.assertFalse(self.get(c,n,data=changed)["certified"])
+        changed=copy.deepcopy(self.data)
+        row=next(r for r in changed[6]["clubs"] if r["club"]=="Juventus")
+        row["ten_year_ranks"][0][1]=2
+        self.assertFalse(self.get("IT","Juventus",data=changed)["certified"])
