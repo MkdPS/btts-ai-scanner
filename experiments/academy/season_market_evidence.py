@@ -34,7 +34,15 @@ CH_ALIASES = {
     "FC Lucerne":"FC Luzern", "FC Stade-Lausanne-Ouchy":"FC Stade Lausanne-Ouchy",
     "FC St. Gallen 1879":"FC Sankt Gallen", "Grasshopper Club Zurich":"Grasshopper Club Zürich",
 }
-CONFIG = {("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
+EN_ALIASES = {
+    "FC Liverpool":"Liverpool", "Liverpool FC":"Liverpool", "Chelsea FC":"Chelsea",
+    "Arsenal FC":"Arsenal", "Everton FC":"Everton", "FC Southampton":"Southampton",
+    "FC Brentford":"Brentford", "Brentford FC":"Brentford", "FC Watford":"Watford",
+    "Burnley FC":"Burnley", "FC Fulham":"Fulham", "Fulham FC":"Fulham",
+    "AFC Sunderland":"Sunderland",
+}
+CONFIG = {("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
+          ("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
           ("PT", 1): ("PO1", "portugal_sporting_history.json", PT_ALIASES),
           ("CH", 1): ("C1", "switzerland_sporting_history.json", CH_ALIASES)}
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
