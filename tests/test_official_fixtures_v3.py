@@ -63,6 +63,55 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(f.collect(report,self.cache,self.registry,self.now,fail),self.registry)
         self.assertEqual(report["official_fixture_collection"]["status"],"unavailable")
 
+    def complete_day(self):
+        day="Sunday 27th December 2026"
+        names=[("Dundee United","Celtic"),*[(str(i),str(i+1)) for i in range(0,10,2)]]
+        html="".join(card(id=f"g{i+100}",home=h,away=a,day=day) for i,(h,a) in enumerate(names))
+        cards=f.parse_spfl(html,self.cache,self.now)
+        raw=[dict(match_id="m" if j==0 else f"m{j}",research_identity=
+                  {k:c[k] for k in ("season","home_team_id","away_team_id")}|{"league_id":f.LEAGUE},
+                  kickoff_datetime_utc=c["kickoff_datetime_utc"],status="not_started",date_missing_from_provider=False)
+             for j,c in enumerate(cards)]
+        points=[32,30,20,19,18,17,16,15,14,13,12,11]
+        order=["a","h",*[str(i) for i in range(10)]]
+        standings=[dict(team_id=t,rank_min=i,rank_max=i,points=pt,played=15) for i,(t,pt) in enumerate(zip(order,points),1)]
+        report={"status":"fresh","rows":[self.row],
+                "official_table_crosscheck":{"status":"verified","official":True,"completed_match_reconciled":True,
+                "source":f.TABLE_SOURCE,"league_id":f.LEAGUE,"season":"2026/2027","as_of":"2026-12-27T13:56:00Z",
+                "standings":standings}}
+        self.row["kickoff_datetime_utc"]=cards[0]["kickoff_datetime_utc"]
+        return html,cards,raw,report
+
+    def test_complete_reconciled_day_automates_defence(self):
+        html,cards,raw,report=self.complete_day()
+        result=f.collect(report,self.cache,self.registry,self.now,lambda:html,scan_matches=raw)
+        self.assertEqual(len(result["snapshots"]),1)
+        self.assertEqual(report["official_round_collection"]["matched_fixtures"],6)
+        context_v3.enrich(report,self.cache,result,self.now)
+        self.assertTrue(self.row["automatic_context"]["official"]["stake"])
+        self.assertEqual(self.row["automatic_context"]["official"]["evidence"]["kind"],"title")
+        self.assertEqual(self.row["missing"],[])
+        self.assertFalse(any(b["kind"]=="champions_league" for b in result["snapshots"][0]["boundaries"]))
+
+    def test_day_snapshot_fails_closed(self):
+        from copy import deepcopy
+        html,cards,raw,report=self.complete_day()
+        for case in ("missing_card","missing_raw","wrong_time","started","nonofficial","previous_day","roster","duplicate_id","manual","season"):
+            c,r,p,reg,cache=deepcopy((cards,raw,report,self.registry,self.cache))
+            if case=="missing_card":c.pop()
+            if case=="missing_raw":r.pop()
+            if case=="wrong_time":r[0]["kickoff_datetime_utc"]="2026-12-27T19:46:00Z"
+            if case=="started":r[0]["status"]="live"
+            if case=="nonofficial":p["official_table_crosscheck"]["completed_match_reconciled"]=False
+            if case=="previous_day":p["official_table_crosscheck"]["as_of"]="2026-12-26T23:59:00Z"
+            if case=="roster":c[0]["home_team_id"]="0"
+            if case=="duplicate_id":r[0]["match_id"]=r[1]["match_id"]
+            if case=="manual":reg["fixture_checks"]=[{"match_id":"m","confirmed":False}]
+            if case=="season":cache["leagues"][f.LEAGUE]["season"]="2027/2028"
+            with self.subTest(case=case):
+                self.assertIsNone(f.assemble_daily_snapshot(p,cache,c,r,reg,self.now))
+                self.assertEqual(p["official_round_collection"]["status"],"not_verified")
+
 
 if __name__=="__main__":
     unittest.main()

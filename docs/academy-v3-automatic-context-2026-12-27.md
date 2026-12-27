@@ -47,3 +47,22 @@ La source de la ligue indique également à Noël un écart de deux points
 entre United et la 17e place, mais il ne s'agit pas d'un classement complet
 et actualisé après les matchs du 26 décembre. Aucun enjeu n'est certifié par
 cette seule information. Le dossier structurel de United demeure incomplet.
+
+## Collecte automatique SPFL — 27 décembre 2026
+
+Le registre d'exécution reçoit automatiquement un instantané de la journée
+du championnat écossais si le classement officiel a été rapproché de tous
+les résultats terminés et daté du jour local, et si six rencontres officielles
+non commencées couvrent exactement douze clubs une seule fois. Les six
+identités et horaires sont confrontés au calendrier complet PitchAPI du même
+jour. Le repère `spfl-complete-date:AAAA-MM-JJ` désigne cette journée complète,
+sans prétendre être le numéro de journée officiel. Les preuves existantes
+ne sont pas remplacées. Aucun instantané n'est projeté sur un jour futur.
+
+Règlement actuel, 29 juillet 2026 :
+https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf
+
+C39 (première place, titre) et C18-C19 (12e relégué, 11e barragiste) : seules
+les frontières du titre et du maintien direct (10e) sont automatisées.
+Les places européennes, le split et les barrages ne sont pas assimilés
+à ces frontières. Aucune modification des critères d'admission V3.

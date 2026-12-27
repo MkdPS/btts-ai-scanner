@@ -185,7 +185,7 @@ def main():
     official_standings_v3.enrich(result,cache,now,api_key=os.environ.get("PITCHAPI_API_KEY"))
     from . import context_v3, official_fixtures_v3
     registry=context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh))
-    registry=official_fixtures_v3.collect(result,cache,registry,now)
+    registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"))
     context_v3.enrich(result,cache,registry,now)
     if args.events and args.stats_cache:
         from . import complementary_v3 as optional
