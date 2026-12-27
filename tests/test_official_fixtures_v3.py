@@ -100,6 +100,51 @@ class FixtureTests(unittest.TestCase):
             r["kickoff_datetime_utc"]=c["kickoff_datetime_utc"]
         return cards,raw,report
 
+    def test_club_pages_complete_imminent_slate_with_bounded_requests(self):
+        from unittest.mock import patch
+        html,cards,raw,report=self.complete_day()
+        day="Sunday 27th December 2026"
+        base="".join(card(id=f"g{i+100}",home=h,away=a,day=day)
+                     for i,(h,a) in enumerate([("Dundee United","Celtic"),("0","1"),("2","3")]))
+        sources={str(i):f"https://spfl.co.uk/clubs/club-{i}/fixtures" for i in (4,6,8)}
+        pages={sources[str(i)]:card(id=f"g{j+100}",home=str(i),away=str(i+1),day=day)
+               for j,i in enumerate((4,6,8),3)}
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            return pages[url]
+        with patch.dict(f.CLUB_SOURCES,sources,clear=True):
+            result=f.collect(report,self.cache,self.registry,self.now,lambda:base,scan_matches=raw,fetch_club=fetch)
+        self.assertEqual(len(result["snapshots"]),1)
+        self.assertEqual(len(calls),3)
+        self.assertEqual(report["official_fixture_collection"]["initial_cards"],3)
+        self.assertEqual(len(result["snapshots"][0]["calendar_sources"]),4)
+        # A conflicting kickoff is not filled by the provider alone.
+        pages[sources["8"]]=card(id="g105",home="8",away="9",day=day,kick="19:46")
+        with patch.dict(f.CLUB_SOURCES,sources,clear=True):
+            result=f.collect(report,self.cache,self.registry,self.now,lambda:base,scan_matches=raw,fetch_club=fetch)
+        self.assertEqual(result["snapshots"],[])
+
+    def test_club_requests_deferred_when_slate_not_imminent(self):
+        _,cards,raw,report=self.complete_day()
+        for r in raw:r["kickoff_datetime_utc"]="2026-12-30T19:45:00Z"
+        def fail(url):self.fail("Unexpected club request")
+        result,diag=f.supplement_cards(cards[:3],self.cache,raw,self.now,fail)
+        self.assertEqual(len(result),3)
+        self.assertEqual(diag["club_requests"],0)
+
+    def test_exact_positive_manual_review_can_coexist_with_round(self):
+        from copy import deepcopy
+        _,cards,raw,report=self.complete_day()
+        check=dict(match_id="m",confirmed=True,competition_type="league",division=1,
+                   research_identity=raw[0]["research_identity"],kickoff_datetime_utc=raw[0]["kickoff_datetime_utc"],
+                   source_url=f.SOURCE,reviewed_at=self.now.isoformat(),official_fixture_id=cards[0]["official_fixture_id"])
+        reg={**self.registry,"fixture_checks":[check]}
+        self.assertIsNotNone(f.assemble_daily_snapshot(report,self.cache,cards,raw,reg,self.now))
+        for bad in ([check,check],[dict(check,confirmed=False)],[dict(check,official_fixture_id="g999")],
+                    [dict(check,reviewed_at="2026-12-01T12:00:00Z")]):
+            self.assertIsNone(f.assemble_daily_snapshot(report,self.cache,cards,raw,{**reg,"fixture_checks":bad},self.now))
+
     def test_spread_out_complete_slate_automates_same_verified_stake(self):
         cards,raw,report=self.split_slate()
         snap=f.assemble_daily_snapshot(report,self.cache,cards,raw,self.registry,self.now)
