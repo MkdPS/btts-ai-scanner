@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T22:24:33.135606+00:00",
+  "updated_at": "2026-12-27T22:33:48.669160+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -15970,11 +15970,8 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
-        "relative_strength",
         "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
+        "appropriate_opponent"
       ],
       "recent_match_ids": {
         "home": [
@@ -16397,7 +16394,7 @@
         "gap_below": 6,
         "archive_target_points_delta": 0
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_expert_documented",
       "structural_dossiers": {
         "home": {
           "club": "Dundee United",
@@ -17483,8 +17480,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "expert_with_five_season_evidence",
       "archive_current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
         "repair": {
@@ -17572,12 +17569,59 @@
       },
       "automatic_context": {
         "disparity": {
-          "decision": null,
-          "comparison": [],
+          "decision": true,
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 1,
+              "opponent_rank": 4,
+              "target_eur_m": 126.68,
+              "opponent_eur_m": 15.05,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": true
+            },
+            {
+              "season": 2022,
+              "target_rank": 1,
+              "opponent_rank": 12,
+              "target_eur_m": 159.9,
+              "opponent_eur_m": 9.85,
+              "target_market_rank_max": 1,
+              "opponent_market_rank_min": 12,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 1,
+              "opponent_rank": 4,
+              "target_eur_m": 180.83,
+              "opponent_eur_m": 11.85,
+              "target_market_rank_max": 1,
+              "opponent_market_rank_min": 9,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 1,
+              "opponent_rank": 7,
+              "target_eur_m": 162.8,
+              "opponent_eur_m": 13.2,
+              "target_market_rank_max": 2,
+              "opponent_market_rank_min": 8,
+              "joint_superiority": true
+            }
+          ],
           "target_level": "TOP1",
           "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
+          "ordinary_opponent": true,
+          "classification_basis": {
+            "target_level": "TOP1",
+            "opponent_level": "HORS_TOP",
+            "target_basis": "data",
+            "opponent_basis": "expert",
+            "opponent_d2_season": 2023
+          }
         },
         "official": {
           "fixture": null,
@@ -17587,10 +17631,26 @@
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": {
+              "rank_min": 4,
+              "rank_max": 4,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-27T13:56:00+00:00"
+            },
+            "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": true,
+            "qualifying_matches": [
+              "m_3EAAjs",
+              "m_0g7IpO",
+              "m_0jo684"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 3
           }
         }
       },
@@ -41583,8 +41643,6 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
-        "relative_strength",
         "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness",
@@ -42011,7 +42069,7 @@
         "gap_below": 9,
         "archive_target_points_delta": 3
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_expert_documented",
       "structural_dossiers": {
         "home": {
           "club": "Heart of Midlothian",
@@ -43058,8 +43116,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "expert_with_five_season_evidence",
       "archive_current_points": {
         "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
         "repair": {
@@ -43146,12 +43204,59 @@
       },
       "automatic_context": {
         "disparity": {
-          "decision": null,
-          "comparison": [],
+          "decision": true,
+          "comparison": [
+            {
+              "season": 2022,
+              "target_rank": 4,
+              "opponent_rank": 10,
+              "target_eur_m": 18.95,
+              "opponent_eur_m": 10.18,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 10,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 3,
+              "opponent_rank": 4,
+              "target_eur_m": 25.18,
+              "opponent_eur_m": 10.95,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 9,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 7,
+              "opponent_rank": 9,
+              "target_eur_m": 22.75,
+              "opponent_eur_m": 12.23,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 8,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 2,
+              "opponent_rank": 10,
+              "target_eur_m": 36.28,
+              "opponent_eur_m": 13.43,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            }
+          ],
           "target_level": "TOP3",
           "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
+          "ordinary_opponent": true,
+          "classification_basis": {
+            "target_level": "TOP3",
+            "opponent_level": "HORS_TOP",
+            "target_basis": "data",
+            "opponent_basis": "expert",
+            "opponent_d2_season": 2021
+          }
         },
         "official": {
           "fixture": null,
@@ -63444,9 +63549,9 @@
   },
   "structural_review": {
     "status_counts": {
-      "structural_review_pending": 41,
+      "structural_review_pending": 39,
       "user_approved_level_ineligible": 8,
-      "structural_expert_documented": 1
+      "structural_expert_documented": 3
     },
     "unique_clubs": 64,
     "clubs_with_approved_level": 6,
@@ -63622,13 +63727,13 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T22:24:33.135606+00:00"
+      "checked_at": "2026-12-27T22:33:48.669160+00:00"
     }
   },
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-27T22:24:33.135606+00:00",
+    "observed_at": "2026-12-27T22:33:48.669160+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -63649,7 +63754,10 @@
     "status": "collected",
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "official_cards": 3,
-    "verified_matches": 0
+    "verified_matches": 0,
+    "initial_cards": 3,
+    "club_requests": 0,
+    "club_sources": []
   },
   "official_round_collection": {
     "status": "not_verified",
@@ -63668,14 +63776,14 @@
     ]
   },
   "context_coverage": {
-    "disparity_verified": 1,
+    "disparity_verified": 3,
     "fixture_verified": 15,
     "stake_verified": 0
   },
   "qualitative_coverage": {
     "outsider_offensive_behaviour": 0,
     "appropriate_opponent": 0,
-    "opponent_defensive_weakness": 2
+    "opponent_defensive_weakness": 3
   },
   "structural_target_priorities": [
     {
@@ -64129,5 +64237,5 @@
     }
   },
   "source_commit": "f4fbb56068149e1cc446f740ed903ebb0321cffd",
-  "archive_commit": "599cff7479fcf966a84f7c23cf05764038e749ab"
+  "archive_commit": "70e7c25471026804c7e8fea85f47060bd73e6802"
 }
