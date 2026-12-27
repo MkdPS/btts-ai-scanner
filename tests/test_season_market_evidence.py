@@ -10,6 +10,22 @@ class SeasonMarketTests(unittest.TestCase):
         self.data=json.loads((ROOT/"docs/belgium-transfermarkt-season-totals-2026-12-26.json").read_text())
         self.sporting=json.loads((ROOT/"experiments/academy/belgium_sporting_history.json").read_text())
 
+    def test_france_five_seasons_rosters_and_final_ranks(self):
+        tables=[t for t in load() if t["country"]=="FR"]
+        self.assertEqual([t["market_clubs"] for t in tables],[20,20,18,18,18])
+        self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
+        self.assertTrue(all(t["effective_date"] is None for t in tables))
+        data=load_dossiers()
+        for club,rank,market in (("Monaco",[3,6,2,3,7],[3,3,2,2,4]),("Nice",[5,9,5,4,16],[7,6,7,8,9])):
+            d=dossier("FR",1,club,"2026/2027","2026-12-27",data)
+            self.assertEqual([x["rank"] for x in d["secondary_final_observations"]],rank)
+            self.assertEqual([x["rank_min"] for x in d["season_market_comparisons"]],market)
+            self.assertTrue(d["final_rank_market_review_ready"])
+            self.assertFalse(d["certified"])
+        d=dossier("FR",1,"Toulouse","2026/2027","2026-12-27",data)
+        self.assertEqual(d["comparable_season_market_years"],[2022,2023,2024,2025])
+        self.assertFalse(d["final_rank_market_review_ready"])
+
     def test_all_five_belgian_rosters_reconciled(self):
         tables=[t for t in load() if t["country"]=="BE"]
         self.assertEqual(len(tables),5)
