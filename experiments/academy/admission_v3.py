@@ -55,6 +55,9 @@ def decide(r,review,now):
         home,away=ident["home_team_id"],ident["away_team_id"]; target=home if side=="home" else away
         fixture=Match(day,home,away,(0,0),None); league=ident["league_id"]
         strength=disparity(r)["decision"]
+        # The expert route always needs the five-season joint disparity proof;
+        # a manual claim cannot substitute for it.
+        if r.get("structural_admission_basis")=="expert_with_five_season_evidence" and strength is not True:return False
         qualitative=evaluate_qualitative(r,now,strength,official["fixture"])
         for criterion in LDEM_CONTEXT if method=="ldem" else TOP_CONTEXT:
             v=(stake(claims,fixture,league,target,defend_only=method=="ldem") if criterion=="stake"
@@ -186,7 +189,7 @@ def build(state,work,reviews,archive,now):
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
-            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids")}
+            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","structural_admission_basis","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids")}
             # Display machine-verified evidence separately, not as strict admission.
             item["missing"]=queue_missing(r,review,now)
             item["review_stage"]=review_stage(r)
