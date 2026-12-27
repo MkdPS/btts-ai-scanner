@@ -123,6 +123,23 @@ def load(root=ROOT):
     return histories, register["clubs"], collect(root)["blocks"], season_market_evidence.load(root), sporting_context_v3.load(root), official_final_evidence.load(root), individual_certification.load(root), qualification_coverage.load(root), opponent_profiles.load(root)
 
 
+def expert_classification(decision, season):
+    """Explicit human approval, not independent sporting/market evidence."""
+    if not decision or decision.get("validation_basis") != "user_expert" or decision.get("season") != season:
+        return None
+    top = decision.get("top")
+    classification = decision.get("expert_classification")
+    if (decision.get("status") == "user_approved_non_top" and top is None and classification == "HORS_TOP") or (
+        decision.get("status") == "user_approved" and type(top) is int and 1 <= top <= 4 and classification == f"TOP{top}"):
+        return {k: decision.get(k) for k in ("expert_classification", "decision_date", "decision_reference", "league_id", "team_id", "season")}
+    return None
+
+
+def expert_bound(d, league, team, season):
+    e = d.get("user_expert_validation")
+    return bool(e and (e["league_id"], e["team_id"], e["season"]) == (league, team, season))
+
+
 def dossier(country, division, name, season, cutoff, datasets):
     history, decisions, market = datasets[:3]
     seasonal_tables = datasets[3] if len(datasets) > 3 else []
@@ -231,6 +248,7 @@ def dossier(country, division, name, season, cutoff, datasets):
             "market_observations": market_rows, "verified_relative_market_seasons": [],
             "missing_verified_relative_market_seasons": sorted(years),
             "recorded_decision": decision, "user_approved_level": approved,
+            "user_expert_validation": expert_classification(decision, season),
             "certified_level": None, "certified": False,
             "pending": pending}
     result["european_qualification_coverage"] = qualification_coverage.for_club(
@@ -279,6 +297,14 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                            for other,t in teams.items())):
                 item.update(certified=False, certified_level=None, ordinary_opponent_profile=None,
                             pending=["provider_identity_binding"])
+            if item.get("user_expert_validation") and (
+                    not expert_bound(item, league, tid, season)
+                    or sum(e.get("provider_id")==league for e in scope["rows"]) != 1
+                    or sum((e.get("country"),e.get("division"))==(country,division) for e in scope["rows"]) != 1
+                    or any(other!=tid and isinstance(t,dict) and
+                           names(country,division,t.get("team_name")) & names(country,division,name)
+                           for other,t in teams.items())):
+                item.update(user_expert_validation=None, user_approved_level=None)
             unique[k] = item
         return unique[k]
 
@@ -308,6 +334,8 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                                target.get("certified_level") in eligible and not hold and not contradiction)
         if hold:
             state = "official_fixture_hold"
+        elif (target.get("user_expert_validation") or {}).get("expert_classification") == "HORS_TOP":
+            state = "user_approved_level_ineligible"
         elif approved is not None and approved not in eligible:
             state = "user_approved_level_ineligible"
         elif contradiction and approved:
@@ -351,6 +379,7 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
     report["recent_opposition_coverage"] = dict(coverage)
     report["structural_review"] = {"status_counts": dict(counts), "unique_clubs": len(clubs),
         "clubs_with_approved_level": sum(c["user_approved_level"] is not None for c in clubs),
+        "clubs_validated_by_user_expert": sum(bool(c.get("user_expert_validation")) for c in clubs),
         "clubs_with_five_single_rank_observations": sum(len(c["seasons_with_single_rank_observation"]) == 5 for c in clubs),
         "clubs_with_five_official_final_years": sum(len(c.get("official_final_years",[]))==5 for c in clubs),
         "clubs_with_market_observations": sum(bool(c["market_observations"]) for c in clubs),
