@@ -79,6 +79,7 @@ jobs:
         continue-on-error: true
         env:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
         run: |
           ARCHIVE_COMMIT=$(git rev-parse HEAD)
           SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
