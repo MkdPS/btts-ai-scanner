@@ -31,6 +31,7 @@ def build(scan, archive, cache, scope, now):
     if not isinstance(raw, list):
         return report
     report["status"] = "fresh"
+    report.update(scan_generated_at=generated.isoformat(),history_generated_at=history_at.isoformat())
     eligible = {r["provider_id"]: r["division"] for r in scope["rows"]
                 if r.get("status") == "provider_candidate_with_matches"
                 and r.get("provider_id") and r.get("division") in (1, 2)}

@@ -26,9 +26,11 @@ BATCH = {
     ("CH","Lugano"): ("TOP3",[4,3,2,4,3]),
     ("BE","Club Brugge"): ("TOP1",[1,4,1,2,1]),
     ("BE","Union Saint-Gilloise"): ("TOP1",[2,3,2,1,2]),
+    ("BE","Genk"): ("TOP2",[6,2,5,3,7]),
 }
 BATCH_DATE = "2026-12-27"
 BATCH_ABSENCES = {
+    ("BE","Genk"): [{"season_start":2022,"source_url":"https://www.uefa.com/uefaconferenceleague/news/0284-18dec670b70f-cae41f85a17c-1000--club-facts-genk/"},{"season_start":2024,"source_url":"https://www.uefa.com/uefaeuropaleague/news/029c-1e982c79daa1-597a684fc805-1000--2025-26-europa-league-meet-the-league-phase-teams/"}],
     ("CH","Lugano"): [{"season_start":2021,"source_url":"https://report.sfl.ch/report/sportlicher-rueckblick/2021-22/ybs-meisterstueck-gegen-manchester-united"}],
     ("BE","Union Saint-Gilloise"): [{"season_start":2021,"source_url":"https://fr.uefa.com/uefaeuropaleague/news/0280-17c8a07e5266-f83e6d9865fb-1000--europa-league-2023-union-saint-gilloise-leverkusen-faits-et-/"}],
 }
@@ -40,6 +42,13 @@ BELGIAN_BATCH_SOURCES = [
     ["https://www.proleague.be/fr/jupliler-pro-league-20252026-kalender?roundId=cd071bd9-ede4-4329-9530-d4da23dc483e","official_league"]
 ]
 
+GENK_SOURCES = [
+    ["https://www.zerozero.pt/equipa/genk/historico-competicoes?id_comp=15&op=titles","independent_secondary_playoff"],
+    ["https://www.sportsmole.co.uk/football/belgian-pro-league/2022-23/table.html","independent_secondary"],
+    BELGIAN_BATCH_SOURCES[2],
+    ["https://fbref.com/en/squads/1e972a99/history/Genk-Stats-and-History","independent_secondary"],
+    ["https://fbref.com/en/squads/1e972a99/history/Genk-Stats-and-History","independent_secondary"],
+]
 
 def load(root):
     p = root / ARCHIVE
@@ -85,7 +94,7 @@ def verify(d, registry, cutoff):
         approved = BATCH.get(key)
         if (not approved or reviewed != BATCH_DATE or
                 decision.get("decision_date") != BATCH_DATE or
-                decision.get("decision_reference") != "user_approved_batch_2026-12-27"
+                decision.get("decision_reference") != ("user_approved_genk_exception_2026-12-27" if key==("BE","Genk") else "user_approved_batch_2026-12-27")
                 or approved[0] != r["level"]):
             return None
         expected = [[y, rank] for y, rank in zip(years, approved[1])]
@@ -97,7 +106,7 @@ def verify(d, registry, cutoff):
                 or r.get("five_year_ranks") != expected):
             return None
         if belgian and r.get("rank_corroboration") != [
-            pair + src for pair, src in zip(expected,BELGIAN_BATCH_SOURCES)
+            pair + src for pair, src in zip(expected,GENK_SOURCES if key==("BE","Genk") else BELGIAN_BATCH_SOURCES)
         ]:
             return None
         waived = key in {("PT","Porto"),("PT","Benfica")}
