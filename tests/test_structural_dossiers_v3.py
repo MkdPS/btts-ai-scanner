@@ -75,6 +75,34 @@ class StructuralDossierTests(unittest.TestCase):
         self.assertIsNone(disparity(dict(r,side="away"))["decision"])
         self.assertFalse(decide(r,{},now))
 
+    def test_d2_opponent_exception_four_joint_d1_seasons_only(self):
+        from experiments.academy.context_v3 import disparity
+        from copy import deepcopy
+        now=datetime(2026,12,27,22,tzinfo=timezone.utc)
+        ident=dict(league_id="l_1LMdEO",season="2026/2027",home_team_id="t_1MaGFI",away_team_id="t_3k7Fcc")
+        r=dict(method="team_goal",side="away",division=1,match_id="m",kickoff_datetime_utc="2026-12-30T19:45:00+00:00",
+               home_team="Dundee United",away_team="Celtic",research_identity=ident,missing=["approved_structural_levels","relative_strength","stake"])
+        cache={"leagues":{"l_1LMdEO":{"teams":{"t_1MaGFI":{"team_name":"Dundee United"},"t_3k7Fcc":{"team_name":"Celtic"}}}}}
+        scope={"rows":[dict(provider_id="l_1LMdEO",country="SC",division=1,status="provider_candidate_with_matches")]}
+        enrich(dict(status="fresh",rows=[r]),cache,scope,now,load(),{"schema":"academy-structural-evidence-v1","records":[]})
+        self.assertTrue(r["structural_admission"])
+        proof=disparity(r)
+        self.assertTrue(proof["decision"])
+        self.assertEqual(proof["classification_basis"]["opponent_d2_season"],2023)
+        self.assertEqual([x["season"] for x in proof["comparison"]],[2021,2022,2024,2025])
+        self.assertFalse(r["structural_dossiers"]["home"]["certified"])
+        self.assertIn("stake",r["missing"])
+        for case in ("ldem","no_d2_proof","missing_rank","not_superior","wrong_id","missing_market","missing_path"):
+            bad=deepcopy(r);d=bad["structural_dossiers"]["home"]
+            if case=="ldem":bad["method"]="ldem"
+            if case=="no_d2_proof":d["historical_division_path"][2]["division"]=1
+            if case=="missing_rank":d["secondary_final_observations"].pop()
+            if case=="not_superior":d["secondary_final_observations"][0]["rank"]=1
+            if case=="wrong_id":d["team_id"]="wrong"
+            if case=="missing_market":d["season_market_comparisons"].pop()
+            if case=="missing_path":d["historical_division_path"].pop()
+            self.assertIsNone(disparity(bad)["decision"],case)
+
     def test_exact_alias_and_separate_evidence(self):
         d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
         self.assertEqual(d["user_approved_level"],"TOP2")
