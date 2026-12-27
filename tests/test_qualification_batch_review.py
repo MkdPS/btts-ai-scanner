@@ -15,12 +15,13 @@ class QualificationBatchTests(unittest.TestCase):
     def test_batch_and_separate_qualification(self):
         report=build()
         self.assertEqual(report["total"],29)
-        self.assertEqual(report["counts"],{"unclassified_review":19,"candidate_awaiting_category_approval":7,"certified":3})
+        self.assertEqual(report["counts"],{"unclassified_review":19,"certified":10})
         self.assertTrue(all(c["qualification_years"]==5 for c in report["clubs"]))
         self.assertFalse(report["production_activation"])
         sporting=self.club("PT","Sporting CP")
         self.assertEqual(sum(r["listed_qualified"] for r in sporting["european_qualification_coverage"]),5)
-        self.assertFalse(sporting["certified"])
+        self.assertTrue(sporting["certified"])
+        self.assertEqual(report["ordinary_screen_counts"],{"category_reviewed":10,"not_retained_by_five_year_recurrence":18,"historical_exception_review_only":1})
         self.assertEqual(self.club("CH","Lugano","2026-12-26")["european_qualification_coverage"],[])
 
     def test_anderlecht_corroboration_required(self):
@@ -37,3 +38,14 @@ class QualificationBatchTests(unittest.TestCase):
         rows.append(copy.deepcopy(t))
         self.assertEqual(len(self.club("BE","Anderlecht")["european_qualification_coverage"]),4)
         self.assertFalse(self.club("BE","Anderlecht")["certified"])
+
+    def test_batch_approval_scope(self):
+        for c,n,l in [("PT","Porto","TOP1"),("PT","Benfica","TOP1"),("PT","Sporting CP","TOP1"),("PT","Braga","TOP3"),("CH","Lugano","TOP3"),("BE","Club Brugge","TOP1"),("BE","Union Saint-Gilloise","TOP1")]:
+            with self.subTest(club=n):
+                self.assertEqual(self.club(c,n)["certified_level"],l)
+                self.assertIsNone(self.club(c,n,"2026-12-26")["user_approved_level"])
+        for c,n in [("PT","Porto"),("PT","Benfica")]:
+            self.assertTrue(self.club(c,n)["individual_certification"]["additional_historical_review_waived_by_user"])
+        self.assertFalse(self.club("BE","Genk")["certified"])
+        self.data[6]["clubs"][3]["five_year_ranks"][0][1]=99
+        self.assertFalse(self.club("PT","Sporting CP")["certified"])
