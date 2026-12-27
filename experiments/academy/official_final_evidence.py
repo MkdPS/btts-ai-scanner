@@ -3,6 +3,7 @@ import json
 from datetime import date
 from urllib.parse import urlparse
 
+BELGIUM_ARCHIVE = "docs/belgium-secondary-finals-2026-12-27.json"
 PORTUGAL_ARCHIVE = "docs/portugal-official-finals-2026-12-27.json"
 PORTUGAL_SOURCES = {
     2021: "https://www.ligaportugal.pt/equipa/106/bsad/ligaportugalbwin/20212022",
@@ -22,6 +23,9 @@ def load(root):
     pt = root / PORTUGAL_ARCHIVE
     if pt.exists():
         data["other_archives"] = {"PT": json.loads(pt.read_text())}
+    be = root / BELGIUM_ARCHIVE
+    if be.exists():
+        data["secondary_archives"] = {"BE": json.loads(be.read_text())}
     return data
 
 
@@ -109,3 +113,50 @@ def recurrence(rows, years):
     return dict(stage="overall_final",seasons=sorted(expected),titles=sum(r["rank"]==1 for r in selected),
                 top_two=sum(r["rank"]<=2 for r in selected),top_three=sum(r["rank"]<=3 for r in selected),
                 top_four=sum(r["rank"]<=4 for r in selected))
+
+
+def secondary_for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
+    """Belgian final standings: independent documentary evidence, never official."""
+    if (country, division) != ("BE", 1):
+        return []
+    archive = archive.get("secondary_archives", {}).get("BE", {})
+    reviewed = archive.get("review_date")
+    try:
+        if date.fromisoformat(reviewed).isoformat() != reviewed or reviewed > cutoff:
+            return []
+    except (TypeError, ValueError):
+        return []
+    if (archive.get("schema"), archive.get("country"), archive.get("division")) != (
+            "academy-secondary-final-ranks-v1", "BE", 1):
+        return []
+    tables = archive.get("seasons", [])
+    result = []
+    for t in tables:
+        y = t.get("season_start")
+        if type(y) is not int or y not in range(2021, 2026) or not first_year-5 <= y < first_year:
+            continue
+        if (t.get("stage") != "overall_final" or
+                t.get("source_url") != f"https://www.rsssf.org/tablesb/belg{y+1}.html" or
+                sum(v.get("season_start") == y for v in tables) != 1):
+            continue
+        rows = t.get("rows", [])
+        n = 18 if y < 2023 else 16
+        if not isinstance(rows, list) or len(rows) != n or any(
+                not isinstance(r, dict) or type(r.get("rank")) is not int or
+                not isinstance(r.get("club"), str) for r in rows):
+            continue
+        roster = {r["club"] for r in rows}
+        if len(roster) != n or {r["rank"] for r in rows} != set(range(1, n+1)):
+            continue
+        reference = [v for _, stamp, v in historical_tables if v.get("season_start") == y
+                     and isinstance(stamp, str) and stamp <= cutoff]
+        if len(reference) != 1 or roster != {r["club"] for r in reference[0]["rows"]}:
+            continue
+        found = [r for r in rows if r["club"] in exact_names]
+        if len(found) == 1:
+            row = found[0]
+            result.append(dict(season=y, stage="overall_final", rank=row["rank"], club=row["club"],
+                               ranking_stage=row["stage"], source_url=t["source_url"],
+                               reviewed_date=reviewed, archive=BELGIUM_ARCHIVE,
+                               source_access="secondary_historical_archive"))
+    return sorted(result, key=lambda r: r["season"])

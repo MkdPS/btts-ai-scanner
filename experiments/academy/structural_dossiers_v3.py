@@ -71,7 +71,9 @@ DECISION_DATE = "2026-12-22"
 
 
 def names(country, division, name):
-    return {name, *ALIASES.get((country, division, name), ())}
+    groups = [{provider, *aliases} for (c, d, provider), aliases in ALIASES.items()
+              if (c, d) == (country, division) and name in {provider, *aliases}]
+    return groups[0] if len(groups) == 1 else {name}
 
 
 def history_country(path, data):
@@ -168,9 +170,17 @@ def dossier(country, division, name, season, cutoff, datasets):
     official = official_final_evidence.for_club(datasets[5] if len(datasets)>5 else {},
         country, division, exact, year, cutoff, history.get((country,division),[]))
     official_years = {r["season"] for r in official}
+    secondary = official_final_evidence.secondary_for_club(datasets[5] if len(datasets)>5 else {},
+        country, division, exact, year, cutoff, history.get((country,division),[]))
+    secondary_years = {r["season"] for r in secondary}
+    review_ready = years <= (official_years | secondary_years) and not market_missing
     transition_years, transitions = division_transition_evidence.for_club(history, country, division, exact, years, cutoff)
     return {"club": name, "country": country, "division": division, "expected_seasons": sorted(years),
             "official_final_observations": official,
+            "secondary_final_observations": secondary,
+            "secondary_final_years": sorted(secondary_years & years),
+            "secondary_final_recurrence": official_final_evidence.recurrence(secondary,years),
+            "final_rank_market_review_ready": review_ready,
             "official_final_years": sorted(official_years & years),
             "missing_official_final_years": sorted(years-official_years),
             "official_final_recurrence": official_final_evidence.recurrence(official,years),
@@ -260,5 +270,6 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         "clubs_with_five_comparable_season_market_years": sum(len(c.get("comparable_season_market_years", [])) == 5 for c in clubs),
         "clubs_with_division_transition_observations": sum(bool(c.get("division_transition_observations")) for c in clubs),
         "clubs_with_documented_market_requirement": sum(c.get("structural_market_requirement",{}).get("status")=="documented" for c in clubs),
+        "clubs_with_final_rank_market_review_ready": sum(bool(c.get("final_rank_market_review_ready")) for c in clubs),
         "certified_clubs": 0}
     return report
