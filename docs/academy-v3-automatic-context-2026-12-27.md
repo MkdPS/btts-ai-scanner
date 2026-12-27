@@ -66,3 +66,26 @@ C39 (première place, titre) et C18-C19 (12e relégué, 11e barragiste) : seules
 les frontières du titre et du maintien direct (10e) sont automatisées.
 Les places européennes, le split et les barrages ne sont pas assimilés
 à ces frontières. Aucune modification des critères d'admission V3.
+
+## Critères qualitatifs — accords du 27 décembre 2026
+
+L'utilisateur valide les propositions uniquement si facilement automatisables.
+Aucun appel API supplémentaire : historique de championnat déjà rapproché,
+niveaux structurels présents certifiés et classement officiel disponible.
+Les cas sans preuve restent en revue, et une revue contradictoire prévaut.
+
+- +0,5 TOP, profil : adversaire ordinaire documenté, disparité validée et
+  classement officiel du jour le situant dans la moitié inférieure. Ce dernier
+  choix est un sous-ensemble prudent et mesurable du milieu/bas de tableau ;
+  les cas de milieu supérieur et de promu non prouvé restent en revue.
+- +0,5 TOP, faiblesse : 4/5 encaissés sur le terrain pertinent inchangé ;
+  au moins deux de ces rencontres avec but encaissé contre un ordinaire
+  documenté ou un TOP certifié de niveau inférieur/égal à cet adversaire.
+- LDEM, comportement : seuils 7 buts, 4/5 et deux derniers à domicile
+  inchangés ; au moins un match avec but marqué contre un TOP certifié de
+  niveau égal/supérieur à l'outsider. Deux profils ordinaires ne prouvent
+  pas à eux seuls un niveau égal.
+- Les catégories sont utilisées à la date du contrôle prospectif, pas
+  comme catégories historiques à la date de chaque rencontre.
+  Les trois règles sont des preuves positives ; absence ne vaut pas échec
+  ni validation. Les contrôles sont recalculés à l'admission.
