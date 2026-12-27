@@ -47,9 +47,11 @@ CONTINENTAL_SEVEN = {
     ("TR","Galatasaray"): ("TOP1",[13,1,1,1,1]),
     ("ZA","Orlando Pirates"): ("TOP2",[6,2,2,2,1]),
 }
-# Four other approved decisions deliberately remain pending D1/D2 inventory.
-CONTINENTAL_CERTIFIABLE = frozenset({("DK","FC Midtjylland"),("TR","Fenerbahçe"),("TR","Galatasaray")})
+# All seven user decisions require full D1/D2 coverage and verified continental evidence.
+CONTINENTAL_CERTIFIABLE = frozenset(CONTINENTAL_SEVEN)
+CAF_ORLANDO_CAMPAIGNS = [(2021,"CAF_CC","final"),(2022,"CAF","documented_nonparticipation"),(2023,"CAF_CL","second_qualifying_round"),(2024,"CAF_CL","semi_final"),(2025,"CAF_CL","qualifying_only")]
 CONTINENTAL_ABSENCES = {
+    ("ZA","Orlando Pirates"): [{"season_start":2022,"source_url":"https://www.sowetan.co.za/sport/soccer/2022-08-03-pule-not-happy-about-orlando-pirates-missing-out-on-caf-competitions/"}],
     ("TR","Galatasaray"): [{"season_start":2022,"source_url":"https://www.uefa.com/uefaeuropaleague/news/024c-0e994121d925-88c848e7a5e0-1000--club-facts-galatasaray/"}],
 }
 PRIORITY_ABSENCES = {
@@ -227,7 +229,17 @@ def verify(d, registry, cutoff):
         q = d.get("european_qualification_coverage",[])
         absences = CONTINENTAL_ABSENCES.get(key,[])
         participation = [y for y in years if y not in {v["season_start"] for v in absences}]
-        if ([v["season_start"] for v in q] != years
+        if key == ("ZA","Orlando Pirates"):
+            # CAF campaigns are independent of UEFA; never treat them as European qualification.
+            caf = [v for v in d["sporting_context_observations"] if v["competition"] in ("CAF","CAF_CL","CAF_CC")]
+            statuses = sorted((v["season_start"],v["competition"],v["status"]) for v in caf)
+            if (q or statuses != CAF_ORLANDO_CAMPAIGNS
+                    or r.get("continental_participation_years") != participation
+                    or r.get("europe_participation_years",[]) != []
+                    or r.get("documented_nonparticipation",[]) != absences
+                    or [dict(season_start=v["season_start"],source_url=v["source_url"]) for v in caf if v["status"]=="documented_nonparticipation"] != absences):
+                return None
+        elif ([v["season_start"] for v in q] != years
                 or [v["season_start"] for v in q if v["listed_qualified"]] != participation
                 or r.get("europe_participation_years") != participation
                 or r.get("documented_nonparticipation",[]) != absences):
@@ -254,6 +266,10 @@ def verify(d, registry, cutoff):
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
         if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES}.get((d["country"],decision["club"])):
             return None
+    if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
+        if europe:
+            return None
+        return {**r,"archive":ARCHIVE,"scope":"club_structural_only"}
     if europe & {v["season_start"] for v in absence}:
         return None
     if europe != set(r.get("europe_participation_years", [])) or (
