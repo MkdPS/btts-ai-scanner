@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-27T22:37:35.583945+00:00",
+  "updated_at": "2026-12-27T22:41:46.717354+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -63727,13 +63727,13 @@
         "t_2UPrdj",
         "t_2pkWY0"
       ],
-      "checked_at": "2026-12-27T22:37:35.583945+00:00"
+      "checked_at": "2026-12-27T22:41:46.717354+00:00"
     }
   },
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-27T22:37:35.583945+00:00",
+    "observed_at": "2026-12-27T22:41:46.717354+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -64223,19 +64223,23 @@
     }
   ],
   "stats_collector": {
-    "status": "daily_cap",
+    "status": "ready",
     "attempted_this_run": 0,
     "attempts_today_utc": 48,
     "daily_limit": 48,
     "per_run_limit": 8,
     "source": "PitchAPI /matches/{id}/stats",
-    "eligible_candidates": 2,
+    "eligible_candidates": 0,
     "deferred_by_stage": {
       "unclassified_target": 35,
       "documented_block": 9,
       "history_hold": 4
+    },
+    "optional_lookahead_hours": 48,
+    "deferred_by_time": {
+      "outside_optional_window": 2
     }
   },
   "source_commit": "6cfbea5c38dd311437bbf9125ff0f658d037634c",
-  "archive_commit": "909997da6556b7fb64c551acf9319f119fc9dbc3"
+  "archive_commit": "106bbdb1af8fa42538f9919711673be9b2652a8e"
 }
