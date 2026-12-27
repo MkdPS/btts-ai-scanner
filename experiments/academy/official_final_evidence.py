@@ -189,8 +189,36 @@ def scotland_finals(archive, exact_names, first_year, cutoff, historical_tables)
     return output
 
 
+def france_finals(historical_tables, names, first_year, cutoff):
+    """Ligue 1 has one full double round-robin table, not a split/playoff table."""
+    result = []
+    for y in range(max(2021, first_year-5), min(2026, first_year)):
+        tables = [(a,stamp,t) for a,stamp,t in historical_tables if t.get("season_start")==y]
+        if len(tables)!=1:
+            continue
+        archive,reviewed,t=tables[0]
+        url=f"https://www.lequipe.fr/Football/ligue-1/saison-{y}-{y+1}/page-classement-equipes/general"
+        n=20 if y<2023 else 18
+        if (archive!="france_sporting_history.json" or not isinstance(reviewed,str) or reviewed>cutoff
+            or t.get("division")!=1 or t.get("stage")!="regular_season"
+            or (t.get("source_type"),t.get("source_url"))!=("secondary_final_table",url)):
+            continue
+        rows=t.get("rows",[])
+        if (len(rows)!=n or any(type(r.get("rank")) is not int or r.get("played")!=2*(n-1)
+            or not isinstance(r.get("club"),str) or not r["club"] for r in rows)
+            or len({r["club"] for r in rows})!=n or {r["rank"] for r in rows}!=set(range(1,n+1))):
+            continue
+        found=[r for r in rows if r["club"] in names]
+        if len(found)==1:
+            result.append(dict(season=y,stage="overall_final",club=found[0]["club"],rank=found[0]["rank"],
+                source_url=url,reviewed_date=reviewed,archive=archive,source_access="secondary_final_table"))
+    return result
+
+
 def secondary_for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
-    """Belgian final standings: independent documentary evidence, never official."""
+    """Complete independent documentary finals, never official standings."""
+    if (country,division)==("FR",1):
+        return france_finals(historical_tables,exact_names,first_year,cutoff)
     if (country,division)==("EN",1):
         return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table")
     if (country,division)==("SC",1):
