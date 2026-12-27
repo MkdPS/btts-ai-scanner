@@ -65,3 +65,20 @@ class DivisionTransitionEvidenceTests(unittest.TestCase):
         self.assertEqual(zulte["from_evidence"]["ranked_clubs"],15)
         self.assertIn("Deinze",zulte["from_evidence"]["roster_caveat"])
         self.assertEqual(inventory(self.history,"BE",YEARS,"2026-12-25")[0],[2022,2023])
+
+    def test_new_country_inventory_and_reserve_identity(self):
+        for country,club in (("GR","PAOK Thessaloniki"),("IL","Maccabi Haifa"),("RO","FCSB"),("ZA","Orlando Pirates")):
+            with self.subTest(country=country):
+                cutoff="2026-12-27"
+                years,observations=for_club(self.history,country,1,{club},YEARS,cutoff)
+                self.assertEqual(years,[2022,2023,2024,2025])
+                self.assertEqual(observations,[])
+                self.assertEqual(inventory(self.history,country,YEARS,CUTOFF)[0],[])
+                h=copy.deepcopy(self.history)
+                next(t for _,_,t in h[country,2] if t["season_start"]==2023)["rows"].pop()
+                self.assertEqual(inventory(h,country,YEARS,cutoff)[0],[2022,2025])
+        h=copy.deepcopy(self.history)
+        group=next(t for _,_,t in h["GR",2] if t["season_start"]==2023 and t["group"]=="North")
+        group["group"]="South"
+        self.assertEqual(inventory(h,"GR",YEARS,"2026-12-27")[0],[2022,2025])
+        self.assertEqual(for_club(self.history,"GR",1,{"PAOK B Thessaloniki"},YEARS,"2026-12-27")[1],[])
