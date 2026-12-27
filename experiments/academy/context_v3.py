@@ -20,6 +20,7 @@ OFFICIAL={
     "l_4d6Bwl":{"sfl.ch"},
     "l_4QexZg":{"ligaportugal.pt"},
     "l_4WFCIZ":{"premierleague.com"},
+    "l_1LMdEO":{"spfl.co.uk"},
     "l_1Isor4":{"bundesliga.com"},
     "l_0ErfuF":{"laliga.com"},
     "l_0ALvwF":{"legaseriea.it"},
