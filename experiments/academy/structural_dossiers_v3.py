@@ -406,6 +406,9 @@ def dossier(country, division, name, season, cutoff, datasets):
             "market_observations": market_rows, "verified_relative_market_seasons": [],
             "missing_verified_relative_market_seasons": sorted(years),
             "recorded_decision": decision, "user_approved_level": approved,
+            # Any contrary/ambiguous recorded decision prevents automatic HORS TOP,
+            # including proposals, duplicate decisions and historical exceptions.
+            "automatic_opponent_decision_hold": any(r.get("country")==country and r.get("club") in exact for r in decisions),
             "user_expert_validation": expert_classification(decision, season),
             "certified_level": None, "certified": False,
             "pending": pending}
