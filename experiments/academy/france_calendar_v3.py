@@ -188,6 +188,10 @@ def enrich(report, now, fetch_html=fetch, render_html=None):
             hits=[c for c in cards if all(c[k]==ident.get(k) for k in ("home_team_id","away_team_id"))]
             if len(hits)!=1:
                 continue
+            from .france_rank_evidence_v3 import freeze
+            evidence=freeze(row,table,local,stamp,now)
+            if evidence:
+                row["france_opponent_rank_evidence"]=evidence
             target=by_id[ident[row["side"]+"_team_id"]]
             nearby={r["team_id"] for r in table if r["team_id"]!=target["team_id"] and
                     abs(r["points"]-target["points"])<=3}

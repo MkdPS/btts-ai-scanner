@@ -122,7 +122,8 @@ def official_opponent_rank(row,opposing_side,now,official_fixture_verified):
             or now-asof>timedelta(hours=24) or asof.date()!=now.date()
             or not official_url(p.get("source"),ident["league_id"])
             or t.get("team_id")!=tid):
-        return None
+        from .france_rank_evidence_v3 import verify as france_rank
+        return france_rank(row,opposing_side,now)
     lo,hi=t.get("rank_min"),t.get("rank_max")
     if type(lo) is int and type(hi) is int and 1<=lo<=hi<=len(roster):
         return {"rank_min":lo,"rank_max":hi,"league_size":len(roster),"source":p["source"],"as_of":p["as_of"]}
