@@ -103,7 +103,139 @@ def english_finals(historical_tables, names, first_year, cutoff, source_type):
     return result
 
 
+# Exact, previously archived single-stage full-season sources.
+ITALY_2021_CORROBORATION = (
+    "AC Milan", "Inter Milan", "Napoli", "Juventus", "Lazio", "Roma", "Fiorentina",
+    "Atalanta BC", "Hellas Verona", "Torino", "Sassuolo", "Udinese", "Bologna",
+    "Empoli", "Sampdoria", "Spezia", "Salernitana", "Cagliari", "Genoa", "Venezia",
+)
+ITALY_2021_SOURCE = "https://www.sportsmole.co.uk/football/Serie-A/2021-22/table.html"
+ROUND_ROBIN_SOURCES = {
+    ("IT",1,2021): ("italy_sporting_history.json",None,"secondary_final_table",20,"https://www.transfermarkt.com/serie-a/spieltagtabelle/wettbewerb/IT1/saison_id/2021"),
+    ('DE',1,2021): ('germany_sporting_history.json',None,'official_final_table',18,'https://www.bundesliga.com/de/bundesliga/liveticker-ergebnisse-tabelle/2021-2022/34'),
+    ('DE',1,2022): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/bundesliga/2022-23/34'),
+    ('DE',1,2023): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/bundesliga/2023-24/34'),
+    ('DE',1,2024): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/bundesliga/2024-2025/34'),
+    ('DE',1,2025): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/bundesliga/2025-2026/34'),
+    ('DE',2,2021): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/2-bundesliga/2021-22/current'),
+    ('DE',2,2022): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/2-bundesliga/2022-23/current'),
+    ('DE',2,2023): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/2-bundesliga/2023-24/current'),
+    ('DE',2,2024): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/2-bundesliga/2024-2025/34'),
+    ('DE',2,2025): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/2-bundesliga/2025-2026/34'),
+    ('ES',1,2021): ('spain_sporting_history.json',None,'official_final_table',20,'https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=110'),
+    ('ES',1,2022): ('spain_sporting_history.json',None,'official_final_table',20,'https://rfef.es/sites/default/files/2023-07/MEMORIA_RFEF_2023%20interactivo%20baja.pdf#page=122'),
+    ('ES',1,2023): ('spain_sporting_history.json',None,'official_final_table',20,'https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=126'),
+    ('ES',1,2024): ('spain_sporting_history.json',None,'official_final_table',20,'https://www.cdleganes.com/public/Attachment/2026/2/informeauditoracdleganes2024_2025definitivo.pdf#page=59'),
+    ('ES',1,2025): ('spain_sporting_history.json',None,'official_final_table',20,'https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf#page=115'),
+    ('ES',2,2021): ('spain_sporting_history.json',None,'official_final_table',22,'https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=111'),
+    ('ES',2,2022): ('spain_sporting_history.json',None,'official_final_table',22,'https://www.realracingclub.es/partidos/temporada-2022-2023-laliga-smartbank-42-r-racing-club-vs-fc-cartagena'),
+    ('ES',2,2023): ('spain_sporting_history.json',None,'official_final_table',22,'https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=127'),
+    ('ES',2,2024): ('spain_sporting_history.json',None,'official_final_table',22,'https://www.realracingclub.es/partidos/temporada-2024-2025-laliga-hypermotion-42-r-racing-club-vs-granada-cf'),
+    ('ES',2,2025): ('spain_sporting_history.json',None,'official_final_table',22,'https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf?cb=8c3e3921#page=116'),
+    ('FR',2,2021): ('france_sporting_history.json',None,'secondary_final_table',20,'https://www.lequipe.fr/Football/ligue-2/saison-2021-2022/page-classement-equipes/general'),
+    ('FR',2,2022): ('france_sporting_history.json',None,'secondary_final_table',20,'https://www.lequipe.fr/Football/ligue-2/saison-2022-2023/page-classement-equipes/general'),
+    ('FR',2,2023): ('france_sporting_history.json',None,'secondary_final_table',20,'https://www.lequipe.fr/Football/ligue-2/saison-2023-2024/page-classement-equipes/general'),
+    ('FR',2,2024): ('france_sporting_history.json',None,'secondary_final_table',18,'https://www.lequipe.fr/Football/ligue-2/saison-2024-2025/page-classement-equipes/general'),
+    ('FR',2,2025): ('france_sporting_history.json',None,'secondary_final_table',18,'https://www.lequipe.fr/Football/ligue-2/saison-2025-2026/page-classement-equipes/general'),
+    ('EN',2,2021): ('england_sporting_history.json','regular_season','secondary_final_table',24,'https://www.rsssf.org/tablese/eng2022.html'),
+    ('EN',2,2022): ('england_sporting_history.json','regular_season','secondary_final_table',24,'https://www.rsssf.org/tablese/eng2023.html'),
+    ('EN',2,2023): ('england_sporting_history.json','regular_season','official_final_table',24,'https://www.efl.com/competitions/efl-championship/2023-24/'),
+    ('EN',2,2024): ('england_sporting_history.json','regular_season','secondary_final_table',24,'https://www.rsssf.org/tablese/eng2025.html'),
+    ('EN',2,2025): ('england_sporting_history.json','regular_season','official_final_table',24,'https://www.efl.com/news/2026/may/02/ipswich-clinch-premier-league-promotion---championship-final-day/'),
+    ('IT',1,2022): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-A/2022-23/table.html'),
+    ('IT',1,2023): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-A/2023-24/table.html'),
+    ('IT',1,2024): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-A/2024-25/table.html'),
+    ('IT',1,2025): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-A/2025-26/table.html'),
+    ('IT',2,2021): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/serie-b/2021-22/table.html'),
+    ('IT',2,2022): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/serie-b/2022-23/table.html'),
+    ('IT',2,2023): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.rsssf.org/tablesi/ital2024.html'),
+    ('IT',2,2024): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-B/2024-25/table.html'),
+    ('IT',2,2025): ('italy_sporting_history.json',None,'secondary_final_table',20,'https://www.sportsmole.co.uk/football/Serie-B/2025-26/table.html'),
+    ('NL',1,2021): ('netherlands_sporting_history.json','regular_season','secondary_final_table',18,'https://www.sportsmole.co.uk/football/Eredivisie/2021-22/table.html'),
+    ('NL',1,2022): ('netherlands_sporting_history.json','regular_season','secondary_final_table',18,'https://www.sportsmole.co.uk/football/eredivisie/2022-23/table.html'),
+    ('NL',1,2023): ('netherlands_sporting_history.json','regular_season','secondary_final_table',18,'https://www.sportsmole.co.uk/football/Eredivisie/2023-24/table.html'),
+    ('NL',1,2024): ('netherlands_sporting_history.json','regular_season','secondary_final_table',18,'https://www.sportsmole.co.uk/football/Eredivisie/2024-25/table.html'),
+    ('NL',1,2025): ('netherlands_sporting_history.json','regular_season','secondary_final_table',18,'https://www.sportsmole.co.uk/football/Eredivisie/2025-26/table.html'),
+    ('TR',1,2021): ('turkey_sporting_history.json','regular_season','official_final_table',20,'https://www.tff.org/Resources/TFF/Auto/f11601a22ab2474299d6ac51e36a69df.pdf'),
+    ('TR',1,2022): ('turkey_sporting_history.json','regular_season','official_final_table',19,'https://www.tff.org/Resources/TFF/Auto/1fbbce6a89c1444abeddf2066d5853b2.pdf'),
+    ('TR',1,2023): ('turkey_sporting_history.json','regular_season','official_final_table',20,'https://www.tff.org/Resources/TFF/Auto/c8702e24d1614305b478ded543786b5c.pdf'),
+    ('TR',1,2024): ('turkey_sporting_history.json','regular_season','official_final_table',19,'https://www.tff.org/Resources/TFF/Auto/9b87492fa64742839861615e03e53fa1.pdf'),
+    ('TR',1,2025): ('turkey_sporting_history.json','regular_season','official_final_table',18,'https://www.tff.org/Resources/TFF/Auto/c2b73a098e3949c5bb776968eea6f931.pdf'),
+    ('ZA',1,2021): ('south_africa_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesz/zaf2022.html'),
+    ('ZA',1,2022): ('south_africa_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesz/zaf2023.html'),
+    ('ZA',1,2023): ('south_africa_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesz/zaf2024.html'),
+    ('ZA',1,2024): ('south_africa_d1_sporting_history.json','regular_season','secondary_final_table',15,'https://www.rsssf.org/tablesz/zaf2025.html'),
+    ('ZA',1,2025): ('south_africa_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesz/zaf2026.html'),
+    ('AE',1,2021): ('uae_d1_sporting_history.json','regular_season','secondary_final_table',14,'https://www.rsssf.org/tablesu/uae2022.html'),
+    ('AE',1,2022): ('uae_d1_sporting_history.json','regular_season','secondary_final_table',14,'https://www.rsssf.org/tablesu/uae2023.html'),
+    ('AE',1,2023): ('uae_d1_sporting_history.json','regular_season','secondary_final_table',14,'https://www.rsssf.org/tablesu/uae2024.html'),
+    ('AE',1,2024): ('uae_d1_sporting_history.json','regular_season','secondary_final_table',14,'https://www.rsssf.org/tablesu/uae2025.html'),
+    ('AE',1,2025): ('uae_d1_sporting_history.json','regular_season','secondary_final_table',14,'https://www.rsssf.org/tablesu/uae2026.html'),
+    ('SA',1,2021): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tabless/sau2022.html'),
+    ('SA',1,2022): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tabless/sau2023.html'),
+    ('SA',1,2023): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2024.html'),
+    ('SA',1,2024): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2025.html'),
+    ('SA',1,2025): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2026.html'),
+    ('CN',1,2022): ('china_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tablesc/china2022.html'),
+    ('CN',1,2023): ('china_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2023.html'),
+    ('CN',1,2024): ('china_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2024.html'),
+    ('CN',1,2025): ('china_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2025.html'),
+}
+
+def archived_round_robin(archive, country, division, exact_names, first_year, cutoff, historical_tables, source_type):
+    """Reuse complete single-stage finals; keep prior club-specific reviews intact."""
+    registered=any(r.get("country")==country and r.get("division")==division and r.get("club") in exact_names
+        for r in archive.get("priority_final_archive",{}).get("clubs",[]))
+    if registered:
+        return []
+    output=[]
+    for y in range(first_year-5,first_year):
+        contract=ROUND_ROBIN_SOURCES.get((country,division,y))
+        if not contract:
+            continue
+        file,stage,kind,n,url=contract
+        if kind!=source_type:
+            continue
+        matches=[(a,stamp,t) for a,stamp,t in historical_tables if t.get("season_start")==y]
+        if len(matches)!=1:
+            continue
+        a,stamp,t=matches[0]
+        try:
+            if date.fromisoformat(stamp).isoformat()!=stamp or stamp>cutoff:
+                continue
+        except (TypeError,ValueError):
+            continue
+        if (a,t.get("stage"),t.get("source_type"),t.get("source_url"),t.get("division"))!=(file,stage,kind,url,division):
+            continue
+        if (country,division,y)==("ZA",1,2024) and cutoff<"2026-12-27":
+            continue
+        rows=t.get("rows",[])
+        if (not isinstance(rows,list) or len(rows)!=n or any(not isinstance(r,dict)
+                or type(r.get("rank")) is not int or r.get("played")!=2*(n-1)
+                or not isinstance(r.get("club"),str) or not r["club"].strip()
+                or r["club"]!=r["club"].strip() for r in rows)
+                or len({r["club"] for r in rows})!=n or {r["rank"] for r in rows}!=set(range(1,n+1))):
+            continue
+        if (country,division,y)==("IT",1,2021):
+            # Transfermarkt is also the market-value source; independently
+            # corroborate every rank before treating this as review-ready.
+            if cutoff<"2026-12-28" or tuple(r["club"] for r in sorted(rows,key=lambda r:r["rank"]))!=ITALY_2021_CORROBORATION:
+                continue
+            url=ITALY_2021_SOURCE
+            stamp="2026-12-28"
+        found=[r for r in rows if r["club"] in exact_names]
+        if len(found)==1:
+            record=dict(season=y,stage="overall_final",club=found[0]["club"],rank=found[0]["rank"],
+                        source_url=url,reviewed_date=stamp,archive=file,source_access=kind)
+            if (country,division,y)==("ZA",1,2024):
+                record["roster_caveat"]="Royal_AM_results_annulled_not_in_ranked_table"
+            output.append(record)
+    return output
+
+
 def for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
+    if any((country,division,y) in ROUND_ROBIN_SOURCES for y in range(first_year-5,first_year)):
+        return archived_round_robin(archive,country,division,exact_names,first_year,cutoff,historical_tables,"official_final_table")
     if (country,division)==("EN",1):
         return english_finals(historical_tables,exact_names,first_year,cutoff,"official_final_table")
     archive_file = SWISS_ARCHIVE
@@ -235,7 +367,8 @@ def secondary_for_club(archive, country, division, exact_names, first_year, cuto
         return reviewed
     if (country, division) != ("BE", 1):
         from . import priority_final_evidence
-        return priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
+        prior=priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
+        return prior or archived_round_robin(archive,country,division,exact_names,first_year,cutoff,historical_tables,"secondary_final_table")
     archive = archive.get("secondary_archives", {}).get("BE", {})
     reviewed = archive.get("review_date")
     try:
