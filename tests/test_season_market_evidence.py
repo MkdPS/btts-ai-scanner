@@ -38,6 +38,32 @@ class SeasonMarketTests(unittest.TestCase):
         next(t for t in sporting["seasons"] if t["division"] == 1 and t["season_start"] == 2021)["rows"][0]["played"] = 37
         self.assertFalse(compare(archive, sporting)[0]["historical_roster_matches_archive"])
 
+
+    def test_germany_five_complete_seasons(self):
+        tables = [t for t in load() if t["country"] == "DE"]
+        self.assertEqual([t["season_start"] for t in tables], list(range(2021, 2026)))
+        self.assertEqual([t["market_clubs"] for t in tables], [18] * 5)
+        self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
+        self.assertTrue(all(t["effective_date"] is None and not t["dated_relative_certified"] for t in tables))
+        ds = load_dossiers()
+        for name in ("Eintracht Frankfurt", "VfB Stuttgart", "RB Leipzig", "Augsburg",
+                     "Union Berlin", "Bayern München", "Borussia Mönchengladbach",
+                     "Bayer Leverkusen", "Borussia Dortmund", "Mainz 05", "Hoffenheim", "Freiburg"):
+            d = dossier("DE", 1, name, "2026/2027", "2026-12-28", ds)
+            self.assertEqual(d["comparable_season_market_years"], list(range(2021, 2026)), name)
+            self.assertTrue(d["final_rank_market_review_ready"], name)
+            self.assertFalse(d["certified"], name)
+        d = dossier("DE", 1, "Bayern München", "2026/2027", "2026-12-28", ds)
+        self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]], [1] * 5)
+        self.assertEqual(dossier("DE", 1, "Bayern München", "2026/2027", "2026-12-27", ds)["comparable_season_market_years"], [])
+        self.assertFalse(dossier("DE", 1, "Werder Bremen", "2026/2027", "2026-12-28", ds)["final_rank_market_review_ready"])
+
+    def test_germany_rejects_nonfinal_round_robin(self):
+        archive = json.loads((ROOT / "docs/germany-transfermarkt-season-totals-2026-12-28.json").read_text())
+        sporting = json.loads((ROOT / "experiments/academy/germany_sporting_history.json").read_text())
+        next(t for t in sporting["seasons"] if t["division"] == 1 and t["season_start"] == 2021)["rows"][0]["played"] = 33
+        self.assertFalse(compare(archive, sporting)[0]["historical_roster_matches_archive"])
+
     def test_france_five_seasons_rosters_and_final_ranks(self):
         tables=[t for t in load() if t["country"]=="FR"]
         self.assertEqual([t["market_clubs"] for t in tables],[20,20,18,18,18])
