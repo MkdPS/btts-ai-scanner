@@ -106,3 +106,26 @@ class DivisionTransitionEvidenceTests(unittest.TestCase):
         self.assertNotIn(2023,[r["season_start"] for r in membership_path(h,"SC",{"Dundee United"},YEARS,"2026-12-27")])
         self.assertEqual(membership_path(self.history,"SC",{"Dundee United","Kilmarnock"},YEARS,"2026-12-27"),[])
         self.assertEqual(membership_path(self.history,"SC",{"Dundee United"},YEARS,"2026-12-20"),[])
+
+    def test_archived_round_robin_fr_de_es_and_aliases(self):
+        for country, club, division, expected in (
+            ("FR","Auxerre",1,[2,1,2,1,1]),
+            ("FR","Saint-Étienne",2,[1,2,2,1,2]),
+            ("DE","Bayern München",1,[1,1,1,1,1]),
+            ("ES","Atlético Madrid",1,[1,1,1,1,1]),
+        ):
+            with self.subTest(country=country,club=club):
+                self.assertEqual(inventory(self.history,country,YEARS,CUTOFF)[0],[2022,2023,2024,2025])
+                d=dossier(country,division,club,"2026/2027",CUTOFF,self.data)
+                self.assertEqual([r["division"] for r in d["historical_division_path"]],expected)
+        for country in ("FR","DE","ES"):
+            h=copy.deepcopy(self.history)
+            next(t for _,_,t in h[country,2] if t["season_start"]==2023)["rows"][0]["played"] -= 1
+            self.assertEqual(inventory(h,country,YEARS,CUTOFF)[0],[2022,2025])
+
+    def test_spanish_reserve_is_not_first_team(self):
+        first=dossier("ES",1,"Real Sociedad","2026/2027",CUTOFF,self.data)
+        reserve=dossier("ES",2,"Real Sociedad B","2026/2027",CUTOFF,self.data)
+        self.assertEqual([r["division"] for r in first["historical_division_path"]],[1]*5)
+        self.assertTrue(reserve["historical_division_path"])
+        self.assertTrue(all(r["division"]==2 for r in reserve["historical_division_path"]))
