@@ -296,7 +296,12 @@ def compare(dataset, sporting):
         or not parse_date(dataset.get("review_date"))):
         raise ValueError("Invalid season-market dataset")
     code, _, aliases = CONFIG[key]
-    if dataset.get("competition_code") != code or sporting.get("country") != key[0]:
+    sporting_country = sporting.get("country")
+    # The earlier Germany-only archive predates the country field; its exact
+    # schema identifies the country. Never accept a contradictory country.
+    if sporting_country is None and sporting.get("schema") == "academy-germany-sporting-history-v1":
+        sporting_country = "DE"
+    if dataset.get("competition_code") != code or sporting_country != key[0]:
         raise ValueError("Competition mismatch")
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
