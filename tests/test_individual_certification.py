@@ -144,10 +144,11 @@ class IndividualCertificationTests(unittest.TestCase):
             self.assertIsNone(dossier("FR",1,name,"2026/2027","2026-12-26",self.data)["ordinary_opponent_profile"])
         self.assertIsNone(dossier("FR",1,"Nice","2026/2027","2026-12-27",self.data)["ordinary_opponent_profile"])
 
-    def test_auto_hors_top_nine_clubs_and_identity_binding(self):
+    def test_auto_hors_top_fifteen_clubs_and_identity_binding(self):
         from experiments.academy.opponent_profiles import bound, AUTO_RULE
         bindings=self.data[8]["automatic_policy"]["bindings"]
-        self.assertEqual(len(bindings),9)
+        self.assertEqual(len(bindings),15)
+        self.assertTrue({'SC Heerenveen','Gaziantep FK','OFI Crete','Panetolikos','Asteras Tripolis','UTA Arad'}.issubset({b['club'] for b in bindings}))
         for b in bindings:
             with self.subTest(club=b["club"]):
                 d=dossier(b["country"],1,b["club"],b["season"],"2026-12-28",self.data)
