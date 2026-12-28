@@ -5,6 +5,51 @@ def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
     return json.loads(p.read_text()) if p.exists() else {}
 
+AUTO_RULE = "user_approved_automatic_hors_top_2026-12-28"
+AUTO_DATE = "2026-12-28"
+
+
+def automatic_profile(d, policy, cutoff, exact_names):
+    """Derive HORS TOP anew each run; identity binding is not a classification."""
+    if (not isinstance(policy,dict) or policy.get("decision_date")!=AUTO_DATE
+            or policy.get("decision_reference")!=AUTO_RULE or cutoff<AUTO_DATE
+            or d.get("automatic_opponent_decision_hold") is not False
+            or d.get("recorded_decision") is not None or d.get("user_expert_validation") is not None
+            or d.get("certified") or d.get("sporting_context_observations")
+            or (d.get("ten_year_official_final_recurrence") or {}).get("top_four",0)>=4):
+        return None
+    years=d["expected_seasons"]
+    bindings=policy.get("bindings",[])
+    matches=[r for r in bindings if (r.get("country"),r.get("division"))==(d["country"],d["division"])
+             and r.get("club") in exact_names]
+    if len(matches)!=1:
+        return None
+    binding=matches[0]
+    identity=(binding.get("league_id"),binding.get("team_id"),binding.get("season"))
+    if (not all(isinstance(v,str) and v for v in identity)
+            or identity[2]!=f"{years[-1]+1}/{years[-1]+2}"
+            or sum((r.get("league_id"),r.get("team_id"),r.get("season"))==identity for r in bindings)!=1):
+        return None
+    finals=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda r:r["season"])
+    finals=[r for r in finals if r["season"] in years]
+    market=sorted([r for r in d["season_market_comparisons"]
+        if r.get("effective_date") is None and r.get("historical_roster_matches_archive") is True],
+        key=lambda r:r["season_start"])
+    q=d["european_qualification_coverage"]
+    if ([r["season"] for r in finals]!=years or [r["season_start"] for r in market]!=years
+            or [r["season_start"] for r in q]!=years
+            or any(type(r.get("rank")) is not int or r["rank"]<=4 for r in finals)
+            or any(type(r.get("rank_min")) is not int or type(r.get("rank_max")) is not int
+                   or not 4<r["rank_min"]<=r["rank_max"]<=r.get("comparison_clubs",0) for r in market)
+            or any(r.get("listed_qualified") is not False for r in q)):
+        return None
+    return binding | dict(scope="documented_opponent_only",classification="HORS_TOP",
+        profile_basis=AUTO_RULE,review_date=AUTO_DATE,
+        five_final_ranks=[r["rank"] for r in finals],
+        five_market_ranks=[[r["rank_min"],r["rank_max"]] for r in market],
+        listed_qualified_years=[],weak_opponent_automatically=False)
+
+
 def verify(d, registry, cutoff):
     from .structural_dossiers_v3 import names
     if (registry.get("schema")!="academy-ordinary-opponents-v1"
@@ -14,6 +59,8 @@ def verify(d, registry, cutoff):
         return None
     rows=[r for r in registry.get("clubs",[]) if r.get("country")==d["country"]
           and r.get("club") in names(d["country"],1,d["club"])]
+    if not rows:
+        return automatic_profile(d,registry.get("automatic_policy"),cutoff,names(d["country"],1,d["club"]))
     if len(rows)!=1: return None
     r=rows[0]; source=r.get("rank_source")
     if source=="mixed_english" and d["country"]=="EN":
