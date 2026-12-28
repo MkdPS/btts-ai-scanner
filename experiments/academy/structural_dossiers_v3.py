@@ -25,6 +25,19 @@ MARKET_CODES = {
 # Exact provider names, not heuristic/substring joins. These are supported by
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
+    # Exact current provider names reconciled with archived country tables.
+    ("IT", 1, "Inter"): ("Inter Milan",),
+    ("IT", 1, "Milan"): ("AC Milan",),
+    ("IT", 1, "Atalanta"): ("Atalanta BC",),
+    ("DK", 1, "FC København"): ("F.C. København",),
+    ("DK", 1, "Silkeborg"): ("Silkeborg IF",),
+    ("DK", 1, "Nordsjælland"): ("FC Nordsjælland",),
+    ("GR", 1, "Olympiacos"): ("Olympiakos Piraeus",),
+    ("IL", 1, "Maccabi Tel Aviv"): ("Maccabi Tel-Aviv",),
+    ("IL", 1, "Hapoel Beer Sheva"): ("Hapoel Be'er-Sheva", "Hapoel Beer-Sheva",),
+    ("IL", 1, "Maccabi Petah Tikva"): ("Maccabi Petah-Tikva",),
+    ("RO", 1, "Farul Constanţa"): ("Farul Constanța", "Farul Constanta",),
+    ("RO", 1, "Sepsi"): ("Sepsi OSK Sfântu Gheorghe", "Sepsi OSK",),
     ("CH", 1, "Young Boys"): ("BSC Young Boys Bern", "BSC Young Boys", "Young Boys Bern"),
     ("CH", 1, "Basel"): ("FC Basel", "FC Basel 1893"),
     ("CH", 1, "St. Gallen"): ("FC Sankt Gallen", "FC St. Gallen"),
