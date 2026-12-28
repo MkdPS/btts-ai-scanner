@@ -7,6 +7,7 @@ timezone; no kickoff or sporting boundary is certified from this page.
 from datetime import timedelta
 from html.parser import HTMLParser
 import re
+import os
 from urllib.error import HTTPError, URLError
 from .official_fixtures_v3 import _fetch_html
 from .france_standings_crosscheck import LEAGUE, ALIASES, validate, require
@@ -91,7 +92,55 @@ def fetch():
     return _fetch_html(SOURCE)
 
 
-def enrich(report, now, fetch_html=fetch):
+def expected_public_page(html):
+    title=re.search(r"<title[^>]*>(.*?)</title>",html,re.I|re.S)
+    # A missing/different title or access challenge is not a rendering problem.
+    return bool(title and re.search(r"ligue\s*1",title[1],re.I)
+                and not re.search(r"captcha|access denied|just a moment|attention required|forbidden|accès refusé",title[1],re.I))
+
+
+def render_public_calendar():
+    """One bounded ordinary render of the public, unauthenticated page.
+
+    Use the runner's installed Chrome, no new browser download, no cookie
+    consent or challenge interaction. Do not pass service tokens to Chrome.
+    Extract only visible, public club/match links from the main content.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            env={k:os.environ[k] for k in ("PATH","HOME","TMPDIR","LANG","LC_ALL","XDG_RUNTIME_DIR") if k in os.environ}
+            browser=pw.chromium.launch(channel="chrome",headless=True,chromium_sandbox=True,timeout=10000,env=env)
+            try:
+                page=browser.new_page(locale="fr-FR",timezone_id="Europe/Paris",accept_downloads=False)
+                response=page.goto(SOURCE,wait_until="domcontentloaded",timeout=12000)
+                if response is None or response.status!=200 or page.url!=SOURCE:
+                    raise ValueError("browser_response_unavailable")
+                if not re.search(r"ligue\s*1",page.title(),re.I):
+                    raise ValueError("browser_unexpected_page")
+                clubs='main a[href^="/fr/club-sheet/l1_championship_club_"]:visible'
+                cards='main a[href^="/fr/match-sheet/l1_championship_match_"]:visible'
+                page.wait_for_function(
+                    """() => document.querySelectorAll('main a[href^="/fr/club-sheet/l1_championship_club_"]').length >= 18 &&
+                             document.querySelectorAll('main a[href^="/fr/match-sheet/l1_championship_match_"]').length >= 9""",
+                    timeout=10000)
+                if page.url!=SOURCE:
+                    raise ValueError("browser_response_unavailable")
+                html="".join(page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)"))
+                html+="".join(page.locator(cards).evaluate_all("(els) => els.map(e => e.outerHTML)"))
+                if len(html.encode("utf-8"))>2_000_000:
+                    raise ValueError("oversized_official_response")
+                return html
+            finally:
+                browser.close()
+    except ValueError:
+        raise
+    except Exception as exc:
+        # Optional driver or browser failures do not disable the worklist.
+        raise ValueError("browser_render_unavailable") from exc
+
+
+def enrich(report, now, fetch_html=fetch, render_html=None):
     rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
     if report.get("status")!="fresh" or not rows:
         return report
@@ -107,7 +156,24 @@ def enrich(report, now, fetch_html=fetch):
         stage="fetch"
         html=fetch_html()
         stage="parse"
-        table, cards, differences=parse(html, local)
+        try:
+            table, cards, differences=parse(html, local)
+        except ValueError as exc:
+            if (str(exc) not in ("incomplete_or_duplicate_table","incomplete_or_duplicate_round")
+                    or not expected_public_page(html)):
+                raise
+            if render_html is None and os.environ.get("ACADEMY_LFP_RENDERED")=="1":
+                render_html=render_public_calendar
+            if render_html is None:
+                raise
+            diag["raw_parse_reason"]=str(exc)
+            diag["collection_mode"]="rendered_public_page"
+            stage="render"
+            rendered=render_html()
+            stage="rendered_parse"
+            table, cards, differences=parse(rendered,local)
+        else:
+            diag["collection_mode"]="raw_html"
         stage="diagnostic"
         diag.update(status="table_disagrees" if differences else "table_agrees",
                     matching_clubs=18-len(differences), differences=differences,
@@ -141,7 +207,8 @@ def enrich(report, now, fetch_html=fetch):
                  "incomplete_or_duplicate_table","incomplete_or_duplicate_round",
                  "unexpected_official_response","oversized_official_response","incomplete_table",
                  "duplicate_club","invalid_stat","invalid_wdl","invalid_goal_difference",
-                 "invalid_points","inconsistent_table_totals","non_integer_stat"}
+                 "invalid_points","inconsistent_table_totals","non_integer_stat",
+                 "browser_response_unavailable","browser_unexpected_page","browser_render_unavailable"}
         reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else "invalid_input_or_format"
         diag.update(failure_stage=stage, reason=reason)
     return report

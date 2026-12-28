@@ -74,11 +74,16 @@ jobs:
             --report .ldem-validation-results/academy-top-v2-report.json \
             --reviews .ldem-validation-results/academy-top-v2-reviews.json \
             --source-commit "$SOURCE_COMMIT" --archive-commit "$ARCHIVE_COMMIT"
+      - name: Install optional public-calendar renderer
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python -m pip install --disable-pip-version-check --quiet playwright==1.66.1
       - name: Build separate corrected V3 factual worklists
         id: academyv3
         continue-on-error: true
         env:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          ACADEMY_LFP_RENDERED: "1"
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
         run: |
           ARCHIVE_COMMIT=$(git rev-parse HEAD)
