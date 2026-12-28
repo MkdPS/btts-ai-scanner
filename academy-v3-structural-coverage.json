@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-28T20:59:52.105654+00:00",
+  "updated_at": "2026-12-28T21:10:32.568797+00:00",
   "cache_generated_at": "2026-12-28T02:56:53.696976+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -15006,10 +15006,17 @@
         {
           "team_id": "t_0HBI4G",
           "club": "Osasuna",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_0HBI4G",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -15074,14 +15081,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -15692,10 +15695,17 @@
         {
           "team_id": "t_17aOG3",
           "club": "Rayo Vallecano",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_17aOG3",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -15760,14 +15770,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -16991,10 +16997,17 @@
         {
           "team_id": "t_32jSEF",
           "club": "Barcelona",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
+          "user_expert_validation": {
+            "expert_classification": "TOP1",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_32jSEF",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -17059,16 +17072,53 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -17198,16 +17248,23 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_3NIiXl",
           "club": "Atlético Madrid",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
+          "user_expert_validation": {
+            "expert_classification": "TOP2",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_3NIiXl",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -17272,16 +17329,53 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -17411,13 +17505,13 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_3TftmE",
           "club": "Valencia",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": {
@@ -17492,14 +17586,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -18510,10 +18600,17 @@
         {
           "team_id": "t_4NZcri",
           "club": "Real Madrid",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
+          "user_expert_validation": {
+            "expert_classification": "TOP1",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_4NZcri",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -18578,16 +18675,53 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -18717,8 +18851,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_4SV4jg",
@@ -19149,10 +19283,17 @@
         {
           "team_id": "t_4aQcO7",
           "club": "Celta Vigo",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_4aQcO7",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -19217,14 +19358,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -19365,21 +19502,21 @@
       "observed_teams": 20,
       "coverage": {
         "identities_resolved": 20,
-        "documented_opponents": 1,
+        "documented_opponents": 5,
         "automatic_hors_top": 1,
-        "resolved_profiles": 1,
+        "resolved_profiles": 8,
         "five_single_rank_years": 13,
         "five_consistent_stage_years": 0,
         "five_official_final_years": 13,
         "five_secondary_final_years": 0,
         "final_rank_market_review_ready": 13,
         "ten_official_final_years": 0,
-        "sporting_screen": 3,
-        "approved_decisions": 0,
+        "sporting_screen": 0,
+        "approved_decisions": 3,
         "market_evidence": 17,
         "five_comparable_market_years": 13,
         "market_requirement_documented": 13,
-        "sporting_context": 0,
+        "sporting_context": 3,
         "five_european_qualification_years": 20,
         "division_transition_evidence": 4,
         "five_documented_division_years": 17,
@@ -22913,10 +23050,17 @@
         {
           "team_id": "t_0oqUbb",
           "club": "RB Leipzig",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
+          "user_expert_validation": {
+            "expert_classification": "TOP2",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_0oqUbb",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -22981,16 +23125,45 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -23120,8 +23293,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_0qsY4J",
@@ -23771,10 +23944,17 @@
         {
           "team_id": "t_1VWvPZ",
           "club": "Union Berlin",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_1VWvPZ",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -23839,14 +24019,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -23984,10 +24160,17 @@
         {
           "team_id": "t_1cpjqO",
           "club": "Bayern München",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
+          "user_expert_validation": {
+            "expert_classification": "TOP1",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_1cpjqO",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -24052,16 +24235,53 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 1,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -24191,8 +24411,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_1pQZDX",
@@ -25349,10 +25569,17 @@
         {
           "team_id": "t_386iz1",
           "club": "Borussia Dortmund",
-          "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP2",
+          "user_expert_validation": {
+            "expert_classification": "TOP2",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_386iz1",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -25417,16 +25644,53 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "round_of_16",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UCL",
+              "status": "final",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-batch-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -25556,8 +25820,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP2",
+          "certified": true
         },
         {
           "team_id": "t_3j2hQL",
@@ -25769,10 +26033,17 @@
         {
           "team_id": "t_3pp390",
           "club": "Mainz 05",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_3pp390",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -25837,14 +26108,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -25982,10 +26249,17 @@
         {
           "team_id": "t_3xyER9",
           "club": "Hoffenheim",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_3xyER9",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -26050,14 +26324,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -26195,10 +26465,17 @@
         {
           "team_id": "t_40kQKX",
           "club": "Freiburg",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_fourteen_2026-12-28",
+            "league_id": "l_1Isor4",
+            "team_id": "t_40kQKX",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -26263,14 +26540,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_es_de_fourteen_2026-12-28",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -26411,21 +26684,21 @@
       "observed_teams": 18,
       "coverage": {
         "identities_resolved": 18,
-        "documented_opponents": 2,
+        "documented_opponents": 6,
         "automatic_hors_top": 2,
-        "resolved_profiles": 2,
+        "resolved_profiles": 9,
         "five_single_rank_years": 12,
         "five_consistent_stage_years": 0,
         "five_official_final_years": 12,
         "five_secondary_final_years": 0,
         "final_rank_market_review_ready": 12,
         "ten_official_final_years": 0,
-        "sporting_screen": 3,
-        "approved_decisions": 0,
+        "sporting_screen": 0,
+        "approved_decisions": 3,
         "market_evidence": 16,
         "five_comparable_market_years": 12,
         "market_requirement_documented": 12,
-        "sporting_context": 0,
+        "sporting_context": 3,
         "five_european_qualification_years": 18,
         "division_transition_evidence": 4,
         "five_documented_division_years": 17,
@@ -75147,9 +75420,9 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 29,
-  "documented_opponents": 40,
-  "resolved_profiles": 69,
+  "certified_clubs": 35,
+  "documented_opponents": 48,
+  "resolved_profiles": 83,
   "priority_review_queue": [
     {
       "country": "FR",
@@ -75221,162 +75494,8 @@
       "country": "DE",
       "division": 1,
       "league_id": "l_1Isor4",
-      "team_id": "t_1cpjqO",
-      "club": "Bayern München",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_386iz1",
-      "club": "Borussia Dortmund",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
       "team_id": "t_0acTGj",
       "club": "Eintracht Frankfurt",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_40kQKX",
-      "club": "Freiburg",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_3xyER9",
-      "club": "Hoffenheim",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_3pp390",
-      "club": "Mainz 05",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_0oqUbb",
-      "club": "RB Leipzig",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DE",
-      "division": 1,
-      "league_id": "l_1Isor4",
-      "team_id": "t_1VWvPZ",
-      "club": "Union Berlin",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -75441,140 +75560,8 @@
       "country": "ES",
       "division": 1,
       "league_id": "l_0ErfuF",
-      "team_id": "t_3NIiXl",
-      "club": "Atlético Madrid",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
-      "team_id": "t_32jSEF",
-      "club": "Barcelona",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
-      "team_id": "t_4aQcO7",
-      "club": "Celta Vigo",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
-      "team_id": "t_0HBI4G",
-      "club": "Osasuna",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
-      "team_id": "t_17aOG3",
-      "club": "Rayo Vallecano",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
       "team_id": "t_0HSzvM",
       "club": "Real Betis",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "ES",
-      "division": 1,
-      "league_id": "l_0ErfuF",
-      "team_id": "t_4NZcri",
-      "club": "Real Madrid",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -76210,7 +76197,7 @@
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 8,
+  "expert_validated_clubs": 21,
   "summary": {
     "scope_leagues": 33,
     "observed_leagues": 25,
@@ -76222,23 +76209,23 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 40,
-      "resolved_profiles": 69,
+      "documented_opponents": 48,
+      "resolved_profiles": 83,
       "five_single_rank_years": 151,
       "five_consistent_stage_years": 100,
       "final_rank_market_review_ready": 118,
-      "approved_decisions": 31,
+      "approved_decisions": 37,
       "market_evidence": 223,
       "five_comparable_market_years": 142,
       "market_requirement_documented": 142,
-      "sporting_context": 33,
+      "sporting_context": 39,
       "five_european_qualification_years": 248,
       "division_transition_evidence": 66,
       "five_documented_division_years": 248,
       "clubs_with_documented_other_division_years": 118,
       "clubs_with_market_gaps_explained_by_other_division": 118,
       "five_secondary_final_years": 65,
-      "sporting_screen": 8,
+      "sporting_screen": 2,
       "automatic_hors_top": 9,
       "five_official_final_years": 54,
       "ten_official_final_years": 5,
@@ -76253,5 +76240,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "7ff8f5ad3fddb5f8f44022269879663746eff64a"
+  "archive_commit": "0bc51a9a91ad916f3c185345dd57e63c158304ea"
 }

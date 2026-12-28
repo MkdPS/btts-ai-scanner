@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T20:59:34.003399+00:00",
+  "updated_at": "2026-12-28T21:10:24.024917+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -17419,25 +17419,25 @@
                 2022,
                 2,
                 2,
-                1000.0
+                1000
               ],
               [
                 2023,
                 2,
                 2,
-                1200.0
+                1200
               ],
               [
                 2024,
                 3,
                 3,
-                1160.0
+                1160
               ],
               [
                 2025,
                 2,
                 2,
-                1330.0
+                1330
               ]
             ],
             "europe_participation_years": [
@@ -18107,7 +18107,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-28T18:47:00+00:00",
+        "as_of": "2026-12-28T21:10:00+00:00",
         "target": {
           "team_id": "t_3k7Fcc",
           "team_name": "Celtic",
@@ -19375,7 +19375,7 @@
               "rank_max": 4,
               "league_size": 12,
               "source": "https://spfl.co.uk/league/premiership/table",
-              "as_of": "2026-12-28T18:47:00+00:00"
+              "as_of": "2026-12-28T21:10:00+00:00"
             },
             "ordinary_profile": true
           },
@@ -19948,7 +19948,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-28T18:47:00+00:00",
+        "as_of": "2026-12-28T21:10:00+00:00",
         "target": {
           "team_id": "t_0DQtXp",
           "team_name": "St. Mirren",
@@ -21143,7 +21143,7 @@
               "rank_max": 11,
               "league_size": 12,
               "source": "https://spfl.co.uk/league/premiership/table",
-              "as_of": "2026-12-28T18:47:00+00:00"
+              "as_of": "2026-12-28T21:10:00+00:00"
             },
             "ordinary_profile": true
           },
@@ -40029,25 +40029,25 @@
                 2022,
                 2,
                 2,
-                1000.0
+                1000
               ],
               [
                 2023,
                 2,
                 2,
-                1200.0
+                1200
               ],
               [
                 2024,
                 3,
                 3,
-                1160.0
+                1160
               ],
               [
                 2025,
                 2,
                 2,
-                1330.0
+                1330
               ]
             ],
             "europe_participation_years": [
@@ -42347,7 +42347,7 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -42423,8 +42423,8 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP2",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -42501,7 +42501,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -42517,7 +42517,7 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -42549,8 +42549,8 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP2",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -42625,7 +42625,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -42657,8 +42657,8 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP2",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -43492,7 +43492,9 @@
             "expert_classification": "HORS_TOP",
             "league_id": "l_0ErfuF",
             "team_id": "t_3TftmE",
-            "season": "2026/2027"
+            "season": "2026/2027",
+            "reconfirmed_on": "2026-12-28",
+            "reconfirmation_reference": "user_approved_es_de_fourteen_2026-12-28"
           },
           "user_approved_level": null,
           "automatic_opponent_decision_hold": true,
@@ -43559,7 +43561,51 @@
             }
           ],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "ES",
+            "club": "Valencia",
+            "division": 1,
+            "five_final_ranks": [
+              9,
+              16,
+              9,
+              12,
+              9
+            ],
+            "five_market_ranks": [
+              [
+                7,
+                7
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                11,
+                11
+              ]
+            ],
+            "listed_qualified_years": [],
+            "rank_source": "official",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_3TftmE",
+            "season": "2026/2027",
+            "classification": "HORS_TOP",
+            "decision_reference": "user_expert_batch_eight_2026-12-27",
+            "review_date": "2026-12-28",
+            "profile_basis": "user_approved_es_de_fourteen_2026-12-28",
+            "weak_opponent_automatically": false,
+            "scope": "documented_opponent_only"
+          },
           "team_id": "t_3TftmE",
           "league_id": "l_0ErfuF",
           "season": "2026/2027"
@@ -55796,7 +55842,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-28T20:59:34.003399+00:00",
+        "observed_at": "2026-12-28T21:10:24.024917+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
         "research_identity": {
@@ -63624,7 +63670,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-28T18:47:00+00:00",
+        "as_of": "2026-12-28T21:10:00+00:00",
         "target": {
           "team_id": "t_0DQtXp",
           "team_name": "St. Mirren",
@@ -64804,7 +64850,7 @@
               "rank_max": 9,
               "league_size": 12,
               "source": "https://spfl.co.uk/league/premiership/table",
-              "as_of": "2026-12-28T18:47:00+00:00"
+              "as_of": "2026-12-28T21:10:00+00:00"
             },
             "ordinary_profile": true
           },
@@ -68467,25 +68513,10 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "expert_documented_ordinary",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_3TftmE",
-                    "league_id": "l_0ErfuF",
-                    "season": "2026/2027",
-                    "classification": "HORS_TOP",
-                    "decision_date": "2026-12-27",
-                    "decision_reference": "user_expert_batch_eight_2026-12-27",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -68514,8 +68545,8 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP1",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -68592,8 +68623,8 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP1",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -68608,7 +68639,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -68684,7 +68715,7 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -68716,7 +68747,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -79777,12 +79808,11 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 539,
-    "certified_top": 37,
-    "documented_ordinary": 46,
+    "unknown": 530,
+    "certified_top": 41,
+    "documented_ordinary": 52,
     "expert_recent_only_ordinary": 3,
-    "expert_documented_top": 4,
-    "expert_documented_ordinary": 1
+    "expert_documented_top": 4
   },
   "structural_review": {
     "status_counts": {
@@ -79810,7 +79840,7 @@
     "season": "2026/2027",
     "source": "https://spfl.co.uk/league/premiership/table",
     "official": true,
-    "as_of": "2026-12-28T18:47:00+00:00",
+    "as_of": "2026-12-28T21:10:00+00:00",
     "standings": [
       {
         "team_id": "t_0TPUj3",
@@ -79928,7 +79958,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T20:59:34.003399+00:00",
+    "observed_at": "2026-12-28T21:10:24.024917+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -79947,7 +79977,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-28T20:59:34.003399+00:00",
+    "observed_at": "2026-12-28T21:10:24.024917+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -80290,7 +80320,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-28T20:59:34.003399+00:00",
+    "observed_at": "2026-12-28T21:10:24.024917+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -80992,5 +81022,5 @@
     }
   },
   "source_commit": "0a48f10b29e91ab239e2e5063a8d04e884515272",
-  "archive_commit": "7ff8f5ad3fddb5f8f44022269879663746eff64a"
+  "archive_commit": "0bc51a9a91ad916f3c185345dd57e63c158304ea"
 }
