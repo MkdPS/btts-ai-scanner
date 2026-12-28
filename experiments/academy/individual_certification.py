@@ -101,6 +101,13 @@ ES_DE_EXCEPTIONS = {
 }
 ES_DE_EXCEPTION_ABSENCES = {key: row[7] for key, row in ES_DE_EXCEPTIONS.items()}
 
+FR_TWO_REF = "user_approved_fr_two_historical_review_2026-12-28"
+FR_TWO = {
+    ("FR", "Monaco"): ["TOP3",["l_3FJFUl","t_13gLEF"],[[2016,1],[2017,2],[2018,17],[2019,9],[2020,3],[2021,3],[2022,6],[2023,2],[2024,3],[2025,7]],"https://www.statmuse.com/fc/club/monaco-333/history",{"title":"Huit championnats de France, dont 2016/17.","source_url":"https://www.asmonaco.com/fr/club/palmares"},["CL-Q3nc","CL-Q3nc","—","CL-LS","CL-LS"],[[2021,"UCL","qualifying_only","https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/"],[2022,"UCL","qualifying_only","https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/"],[2024,"UCL","knockout_playoffs","https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/"],[2025,"UCL","knockout_playoffs","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2024/clubs/"]}]],
+    ("FR", "Nice"): ["TOP4",["l_3FJFUl","t_0QUJ2Y"],[[2016,3],[2017,8],[2018,7],[2019,5],[2020,9],[2021,5],[2022,9],[2023,5],[2024,4],[2025,16]],"https://www.statmuse.com/fc/club/nice-345/history",{"title":"Quatre titres de champion de France (1951, 1952, 1956, 1959).","source_url":"https://www.ogcnice.com/fr/club/histoire/les-50-glorieuses.html"},["—","ECL-PO","—","EL-LS","CL-Q3nc"],[[2022,"UECL","quarter_finals","https://www.uefa.com/uefaconferenceleague/history/seasons/2023/clubs/"],[2024,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/"],[2025,"UCL","qualifying_only","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2022/clubs/"]},{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2024/clubs/"]}]],
+}
+FR_TWO_ABSENCES = {key: row[7] for key, row in FR_TWO.items()}
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -400,6 +407,36 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL", "UEL", "UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
+    elif r.get("review_basis") == FR_TWO_REF:
+        key = (d["country"], decision["club"])
+        approved = FR_TWO.get(key)
+        if not approved:
+            return None
+        level, ids, history, history_source, title, entries, campaigns, absences = approved
+        if (reviewed != ES_DE_DATE or years != list(range(2021, 2026))
+                or decision.get("decision_date") != "2026-12-27"
+                or decision.get("decision_reference") != "user_expert_batch_eight_2026-12-27"
+                or r.get("historical_exception") is not True or r["level"] != level
+                or [r.get("provider_league_id"), r.get("provider_team_id")] != ids
+                or [decision.get("league_id"), decision.get("team_id")] != ids
+                or decision.get("season") != "2026/2027" or not d.get("continuous_d1_five_seasons")):
+            return None
+        actual = [[v["season"], v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        if (actual != history[-5:] or r.get("five_year_ranks") != history[-5:]
+                or r.get("ten_year_ranks") != history or r.get("ten_year_rank_source") != history_source
+                or r.get("historical_title_evidence") != title):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [(v.get("entry_stage") if v["listed_qualified"] else "—") for v in q] != entries
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"], v["competition"], v["status"], v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL", "UEL", "UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -420,7 +457,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES}.get((d["country"],decision["club"])):
+        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
         if europe:
