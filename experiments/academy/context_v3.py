@@ -36,6 +36,15 @@ def official_url(url,league):
     except (TypeError,AttributeError,ValueError):
         return False
 
+def verified_rule_source(snapshot,now):
+    # Explicit user approval applies only to the exact 2026/27 French D1
+    # rule set; it never broadens the official domain whitelist.
+    if snapshot.get("rules_basis") is not None:
+        from .france_stake_rules_v3 import matches_approval
+        return matches_approval(snapshot,now)
+    return official_url(snapshot.get("rules_source"),snapshot.get("league_id"))
+
+
 def load(path):
     if not path or not Path(path).exists():return {"schema":SCHEMA,"snapshots":[],"fixture_checks":[]}
     v=json.loads(Path(path).read_text())
@@ -63,7 +72,8 @@ def active_registry(registry, now):
         return (snapshot.get("verified") is True and stamp is not None
                 and now-stamp>timedelta(hours=24)
                 and all(official_url(snapshot.get(k),snapshot.get("league_id"))
-                        for k in ("table_source","calendar_source","rules_source")))
+                        for k in ("table_source","calendar_source"))
+                and verified_rule_source(snapshot,now))
     return {**registry,"snapshots":[s for s in registry.get("snapshots",[]) if not expired(s)]}
 
 
@@ -141,7 +151,8 @@ def official_context(row, snapshot, now):
         asof=timestamp(snapshot["as_of"])
         if (not kick or not asof or not asof<=now<kick or now-asof>timedelta(hours=24)
             or any(snapshot.get(k)!=v for k,v in (("league_id",league),("season",ident["season"]),("division",row["division"])))
-            or not all(official_url(snapshot.get(k),league) for k in ("table_source","calendar_source","rules_source"))
+            or not all(official_url(snapshot.get(k),league) for k in ("table_source","calendar_source"))
+            or not verified_rule_source(snapshot,now)
             or snapshot.get("verified") is not True):return out
         sources=snapshot.get("calendar_sources",[snapshot["calendar_source"]])
         if not isinstance(sources,list) or not sources or not all(official_url(v,league) for v in sources):return out
@@ -226,7 +237,7 @@ def official_context(row, snapshot, now):
                       "gap_points":gap,"urgency":"maximum" if gap<=1 else "strong",
                       "calendar_mode":mode,"direct_competitor_ids":sorted(competitors),
                       "table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
-                      "rules_source":snapshot["rules_source"],"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
+                      "rules_source":snapshot["rules_source"],"rules_basis":snapshot.get("rules_basis","official"),"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
             break
         return out
     except (KeyError,TypeError,AttributeError,ValueError):
