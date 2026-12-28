@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T10:51:37.843419+00:00",
+  "updated_at": "2026-12-28T11:46:14.797350+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -18107,7 +18107,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-27T13:56:00+00:00",
+        "as_of": "2026-12-28T11:04:00+00:00",
         "target": {
           "team_id": "t_3k7Fcc",
           "team_name": "Celtic",
@@ -19370,7 +19370,13 @@
         "qualitative": {
           "appropriate_opponent": {
             "decision": null,
-            "official_rank": null,
+            "official_rank": {
+              "rank_min": 4,
+              "rank_max": 4,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-28T11:04:00+00:00"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -19942,7 +19948,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-27T13:56:00+00:00",
+        "as_of": "2026-12-28T11:04:00+00:00",
         "target": {
           "team_id": "t_0DQtXp",
           "team_name": "St. Mirren",
@@ -21132,7 +21138,13 @@
         "qualitative": {
           "appropriate_opponent": {
             "decision": null,
-            "official_rank": null,
+            "official_rank": {
+              "rank_min": 11,
+              "rank_max": 11,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-28T11:04:00+00:00"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -55535,7 +55547,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-28T10:51:37.843419+00:00",
+        "observed_at": "2026-12-28T11:46:14.797350+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
         "research_identity": {
@@ -63363,7 +63375,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-27T13:56:00+00:00",
+        "as_of": "2026-12-28T11:04:00+00:00",
         "target": {
           "team_id": "t_0DQtXp",
           "team_name": "St. Mirren",
@@ -64538,7 +64550,13 @@
         "qualitative": {
           "appropriate_opponent": {
             "decision": null,
-            "official_rank": null,
+            "official_rank": {
+              "rank_min": 9,
+              "rank_max": 9,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-28T11:04:00+00:00"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -72068,7 +72086,7 @@
     "ldem_D1": 4,
     "ldem_D2": 2
   },
-  "scan_generated_at": "2026-12-28T10:50:53.510947+00:00",
+  "scan_generated_at": "2026-12-28T11:45:44.934377+00:00",
   "history_generated_at": "2026-12-28T02:56:53.696976+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -79325,7 +79343,7 @@
     "season": "2026/2027",
     "source": "https://spfl.co.uk/league/premiership/table",
     "official": true,
-    "as_of": "2026-12-27T13:56:00+00:00",
+    "as_of": "2026-12-28T11:04:00+00:00",
     "standings": [
       {
         "team_id": "t_0TPUj3",
@@ -79443,7 +79461,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T10:51:37.843419+00:00",
+    "observed_at": "2026-12-28T11:46:14.797350+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -79462,7 +79480,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-28T10:51:37.843419+00:00",
+    "observed_at": "2026-12-28T11:46:14.797350+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -79805,7 +79823,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-28T10:51:37.843419+00:00",
+    "observed_at": "2026-12-28T11:46:14.797350+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -79863,7 +79881,17 @@
     "status": "not_verified",
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
-    "reason": "same_day_reconciled_table_required"
+    "official_today_fixtures": 0,
+    "reason": "complete_next_official_slate_required",
+    "official_upcoming_fixtures": 3,
+    "missing_roster_ids": [
+      "t_0CVgUz",
+      "t_0TPUj3",
+      "t_2UPrdj",
+      "t_2lf4Qe",
+      "t_2tSgyi",
+      "t_33JOEX"
+    ]
   },
   "targeted_calendar_collection": {
     "status": "not_verified",
@@ -80496,6 +80524,6 @@
       "outside_optional_window": 4
     }
   },
-  "source_commit": "983be9a959489e009d018697fde018aed9c6413d",
+  "source_commit": "fe3b90e44c3af1065e617bceb6d4747e6dfb93b7",
   "archive_commit": "8c34273b5c210900083b7872bd1681f59041a7ca"
 }
