@@ -107,7 +107,7 @@
       "division": 2,
       "provider_id": null,
       "matches": null,
-      "status": "hold_user_conditional_exclusion",
+      "status": "excluded_by_user",
       "certified": false,
       "activation": false
     },
@@ -373,6 +373,6 @@
       "activation": false
     }
   ],
-  "limitations": "Dated provider snapshot, not live verification. Historical inventory includes excluded Swiss D2 and conditional Portugal D2. No replacement leagues assumed; no activation.",
-  "scope_decision": "2026-12-22: Austria, Scotland and Greece D2 excluded by user, alongside Switzerland D2; Turkey D2 already outside inventory. Portugal D2 conditional hold. Historical records retained; no production mapping change. 2026-12-27: Belgium, Netherlands and Denmark D2 also excluded by user. Portugal D2 remains conditional."
+  "limitations": "Dated provider snapshot, not live verification. Historical inventory includes excluded Swiss and Portuguese D2. No replacement leagues assumed; no activation.",
+  "scope_decision": "2026-12-22: Austria, Scotland and Greece D2 excluded by user, alongside Switzerland D2; Turkey D2 already outside inventory. Portugal D2 conditional hold. Historical records retained; no production mapping change. 2026-12-27: Belgium, Netherlands and Denmark D2 also excluded by user. 2026-12-28: record the previously reported Portugal D2 exclusion after the unsuccessful coverage check (dated provider intake has no Portugal D2 ID; archived official sample is not a complete feed). Preserve archive; do not resume without explicit user request."
 }
