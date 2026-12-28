@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-28T21:29:10.053035+00:00",
+  "updated_at": "2026-12-28T21:30:05.013815+00:00",
   "cache_generated_at": "2026-12-28T02:56:53.696976+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -8770,7 +8770,7 @@
         {
           "team_id": "t_0QUJ2Y",
           "club": "Nice",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "approved_decision",
           "approved_level": "TOP4",
           "user_expert_validation": {
@@ -8859,16 +8859,37 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2022,
+              "competition": "UECL",
+              "status": "quarter_finals",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UEL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -8998,8 +9019,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP4",
+          "certified": true
         },
         {
           "team_id": "t_0ZkdUF",
@@ -9951,7 +9972,7 @@
         {
           "team_id": "t_13gLEF",
           "club": "Monaco",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "approved_decision",
           "approved_level": "TOP3",
           "user_expert_validation": {
@@ -10040,16 +10061,45 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UCL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2022,
+              "competition": "UCL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2024,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "knockout_playoffs",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "fr-uefa-two-history-2026-12-28.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -10179,8 +10229,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP3",
+          "certified": true
         },
         {
           "team_id": "t_1p1AQf",
@@ -12337,7 +12387,7 @@
         "identities_resolved": 18,
         "documented_opponents": 2,
         "automatic_hors_top": 0,
-        "resolved_profiles": 2,
+        "resolved_profiles": 4,
         "five_single_rank_years": 10,
         "five_consistent_stage_years": 10,
         "five_official_final_years": 0,
@@ -12349,7 +12399,7 @@
         "market_evidence": 17,
         "five_comparable_market_years": 10,
         "market_requirement_documented": 10,
-        "sporting_context": 0,
+        "sporting_context": 2,
         "five_european_qualification_years": 18,
         "division_transition_evidence": 7,
         "five_documented_division_years": 17,
@@ -76708,54 +76758,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 41,
+  "certified_clubs": 43,
   "documented_opponents": 50,
-  "resolved_profiles": 91,
+  "resolved_profiles": 93,
   "priority_review_queue": [
-    {
-      "country": "FR",
-      "division": 1,
-      "league_id": "l_3FJFUl",
-      "team_id": "t_13gLEF",
-      "club": "Monaco",
-      "tier": 1,
-      "approved_level": "TOP3",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "FR",
-      "division": 1,
-      "league_id": "l_3FJFUl",
-      "team_id": "t_0QUJ2Y",
-      "club": "Nice",
-      "tier": 1,
-      "approved_level": "TOP4",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
     {
       "country": "FR",
       "division": 1,
@@ -77452,7 +77458,7 @@
     "coverage": {
       "identities_resolved": 427,
       "documented_opponents": 50,
-      "resolved_profiles": 91,
+      "resolved_profiles": 93,
       "five_single_rank_years": 161,
       "five_consistent_stage_years": 107,
       "final_rank_market_review_ready": 121,
@@ -77460,7 +77466,7 @@
       "market_evidence": 230,
       "five_comparable_market_years": 150,
       "market_requirement_documented": 150,
-      "sporting_context": 45,
+      "sporting_context": 47,
       "five_european_qualification_years": 248,
       "division_transition_evidence": 68,
       "five_documented_division_years": 260,
@@ -77482,5 +77488,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "8bad3ced9165065a4fffb6724d92c53d6cd195a8"
+  "archive_commit": "719c995f1fa4fb09098de03c01f03af2435d99f3"
 }
