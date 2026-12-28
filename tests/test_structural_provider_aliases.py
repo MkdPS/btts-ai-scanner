@@ -18,5 +18,6 @@ class StructuralProviderAliasesTests(unittest.TestCase):
                 self.assertTrue(d["final_rank_market_review_ready"])
                 self.assertEqual([r["rank"] for r in d["secondary_final_observations"]], ranks)
                 self.assertEqual([r["season_start"] for r in d["european_qualification_coverage"] if r["listed_qualified"]], qualified)
-                self.assertFalse(d["certified"])
+                self.assertTrue(d["certified"])
+                self.assertFalse(dossier("IT", 1, name, "2026/2027", "2026-12-27", data)["certified"])
                 self.assertIsNone(d["ordinary_opponent_profile"])
