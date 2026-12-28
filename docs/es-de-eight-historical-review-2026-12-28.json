@@ -1,9 +1,9 @@
 {
   "schema": "academy-club-review-proposals-v1",
   "review_date": "2026-12-28",
-  "mode": "documentary_proposals_only",
+  "mode": "documentary_user_approved",
   "activation": false,
-  "notes": "Complete ten-season rank review; first five independent secondary historical source(s), last five official archives and reconciled seasonal Transfermarkt tables; qualifications from country entry lists. Cup titles are not league titles. No classification or selection changes. Proposed TOP exceptions require explicit approval and subsequent certification; non-TOP not automatically weak.",
+  "notes": "Complete ten-season rank review; first five independent secondary historical source(s), last five official archives and reconciled seasonal Transfermarkt tables; qualifications from country entry lists. Cup titles are not league titles. No classification or selection changes. Proposed TOP exceptions require explicit approval and subsequent certification; non-TOP not automatically weak. All eight user decisions confirmed 2026-12-28; the six TOP levels remain individually scoped exceptions, never a generic threshold change. Initial proposals preserved below.",
   "recent_sources": [
     "experiments/academy/spain_sporting_history.json",
     "experiments/academy/germany_sporting_history.json",
@@ -90,7 +90,10 @@
       "title_source": "https://www.bundesliga.com/en/bundesliga/news/the-incredible-numbers-behind-bayer-leverkusen-s-record-breaking-start-25633",
       "proposal": "TOP2 — exception explicite",
       "reason": "3/5 top 4 récent, 4/10 top 4 D1 et 5/5 top 4 de valeur marchande ; 5/5 qualifications, dont 3 Ligue des champions. La récurrence domestique stricte de 4/5 n'est pas atteinte.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP2",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Real Betis",
@@ -170,7 +173,10 @@
       "title_source": "https://www.laliga.com/noticias/palmares-copa-del-rey",
       "proposal": "TOP3 — exception explicite",
       "reason": "5/5 qualifications, 5/5 places 5–7, mais jamais top 4 ni top 4 de valeur sur cinq saisons. Exception fondée sur la régularité européenne, pas sur un classement top 4.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP3",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Villarreal",
@@ -250,7 +256,10 @@
       "title_source": "https://www.uefa.com/uefaeuropaleague/news/0269-125f1aaaeb0d-c59e8a06ac14-1000--highlights-2021-final/",
       "proposal": "TOP3 — exception explicite",
       "reason": "4/5 qualifications dont deux UCL, 1/5 top 4 et 2/5 top 4 en valeur ; 8/10 places dans le top 7. Ne pas déduire une récurrence top 4.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP4",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Real Sociedad",
@@ -330,7 +339,10 @@
       "title_source": "https://www.laliga.com/noticias/palmares-copa-del-rey",
       "proposal": "HORS_TOP",
       "reason": "4/5 qualifications mais 11e puis 10e sur les deux dernières saisons, 1/10 top 4 D1. Le palmarès de coupe ne remplace pas la récurrence de championnat.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP3",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Eintracht Frankfurt",
@@ -410,7 +422,10 @@
       "title_source": "https://www.uefa.com/uefaeuropaleague/news/0272-1486886cbecc-29a90353e67a-1000--eintracht-frankfurt-meet-the-2021-22-uefa-europa-league-wi/",
       "proposal": "TOP3 — exception explicite",
       "reason": "5/5 qualifications dont deux UCL, titre européen; un seul top 4 en dix saisons et jamais top 4 en valeur récente. Cas le plus fragile des exceptions proposées.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP3",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Athletic Club",
@@ -490,7 +505,10 @@
       "title_source": "https://www.laliga.com/noticias/palmares-copa-del-rey",
       "proposal": "HORS_TOP",
       "reason": "1/5 top 4 et 2/5 qualifications ; 12e dernière saison. Pas de récurrence top 4 sur dix ans.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "TOP4",
+      "historical_exception": true,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "VfB Stuttgart",
@@ -574,7 +592,10 @@
       "title_source": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/all-clubs-that-have-played-in-germany-s-top-flight-bayern-munich-dortmund-24106",
       "proposal": "HORS_TOP",
       "reason": "2/5 top 4, deux saisons de D2 dans la décennie (2016/17, 2019/20) : ne pas comparer leur rang D2 au top 4 D1.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "HORS_TOP",
+      "historical_exception": false,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     },
     {
       "club": "Sevilla",
@@ -654,7 +675,12 @@
       "title_source": "https://www.uefa.com/uefaeuropaleague/news/0278-15f537b7c75c-39eb83ca154a-1000--europa-league-final-sevilla-vs-roma/",
       "proposal": "HORS_TOP",
       "reason": "4/10 top 4 D1 mais quatre dernières saisons 12e, 14e, 17e, 13e ; 0/5 top 4 en valeur récente. L'historique fort ne suffit pas à justifier une exception actuelle.",
-      "approval": "pending_user"
+      "approval": "user_approved",
+      "user_decision": "HORS_TOP",
+      "historical_exception": false,
+      "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28"
     }
-  ]
+  ],
+  "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28",
+  "decision_date": "2026-12-28"
 }
