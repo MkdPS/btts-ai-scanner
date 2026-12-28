@@ -298,6 +298,8 @@ def enrich(report,cache,registry,now):
             p["candidates"]+=1
             if r["method"] not in p["methods"]:p["methods"].append(r["method"])
             p["first_kickoff"]=min(p["first_kickoff"],r["kickoff_datetime_utc"])
+    from .recent_opposition_priorities import build as opposition_priorities
+    report["recent_opposition_priorities"]=opposition_priorities(report,now)
     report["context_coverage"]=dict(counts)
     report["qualitative_coverage"]=dict(qualitative_counts)
     report["structural_target_priorities"]=sorted(priorities.values(),key=lambda v:(v["approved_level"] is None,v["division"],-v["candidates"],v["first_kickoff"],v["club"]))

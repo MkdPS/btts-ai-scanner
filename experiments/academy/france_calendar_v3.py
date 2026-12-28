@@ -7,7 +7,7 @@ timezone; no kickoff or sporting boundary is certified from this page.
 from datetime import timedelta
 from html.parser import HTMLParser
 import re
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from .official_fixtures_v3 import _fetch_html
 from .france_standings_crosscheck import LEAGUE, ALIASES, validate, require
 from app.prospective_audit import timestamp
@@ -98,12 +98,17 @@ def enrich(report, now, fetch_html=fetch):
     diag=dict(status="unavailable", source=SOURCE, admission_use=False,
               observed_at=now.isoformat(), source_updated_at=None, kickoff_verified=False)
     report["france_official_calendar"]=diag
+    stage="archive"
     try:
         current=report["current_standings"]
         stamp=timestamp(current["as_of"])
         require(stamp and stamp<=now and now-stamp<=timedelta(hours=24),"stale_archive")
         local=current["leagues"][LEAGUE]
-        table, cards, differences=parse(fetch_html(), local)
+        stage="fetch"
+        html=fetch_html()
+        stage="parse"
+        table, cards, differences=parse(html, local)
+        stage="diagnostic"
         diag.update(status="table_disagrees" if differences else "table_agrees",
                     matching_clubs=18-len(differences), differences=differences,
                     official_cards=len(cards))
@@ -124,6 +129,19 @@ def enrich(report, now, fetch_html=fetch):
                 source=SOURCE, target_rank=target["rank"], target_points=target["points"],
                 target_card=hits[0], nearby_clubs=[r for r in table if r["team_id"] in nearby],
                 nearby_cards=[c for c in cards if nearby.intersection((c["home_team_id"],c["away_team_id"]))])
-    except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
-        pass
+    except HTTPError as exc:
+        diag.update(failure_stage=stage, reason="http_error", http_status=exc.code)
+    except (URLError, OSError, TimeoutError):
+        diag.update(failure_stage=stage, reason="network_or_timeout")
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        # Publish only known machine-readable reasons, never remote HTML,
+        # response headers or raw exception strings.
+        reasons={"stale_archive","ambiguous_club_alias","wrong_season","invalid_calendar_table",
+                 "unknown_club","non_prematch_or_unknown_card","unknown_card_club",
+                 "incomplete_or_duplicate_table","incomplete_or_duplicate_round",
+                 "unexpected_official_response","oversized_official_response","incomplete_table",
+                 "duplicate_club","invalid_stat","invalid_wdl","invalid_goal_difference",
+                 "invalid_points","inconsistent_table_totals","non_integer_stat"}
+        reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else "invalid_input_or_format"
+        diag.update(failure_stage=stage, reason=reason)
     return report
