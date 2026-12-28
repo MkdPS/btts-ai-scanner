@@ -67,5 +67,16 @@ class ApprovedSpainGermanyBatchTests(unittest.TestCase):
                     self.assertTrue(opponent_profiles.bound(d, league, team, "2026/2027"))
                     self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
                 else:
-                    self.assertEqual(d["user_approved_level"], level)
+                    self.assertEqual(d["certified_level"], level)
+                    self.assertTrue(individual_certification.bound(d, league, team))
                     self.assertIsNone(d["ordinary_opponent_profile"])
+
+    def test_exception_fails_closed(self):
+        d = dossier("ES", 1, "Real Sociedad", "2026/2027", "2026-12-28", self.ds)
+        for key in ("sporting_context_observations", "european_qualification_coverage", "season_market_comparisons"):
+            broken = copy.deepcopy(d)
+            broken[key].pop()
+            self.assertIsNone(individual_certification.verify(broken, self.ds[6], "2026-12-28"), key)
+        broken = copy.deepcopy(d)
+        broken["recorded_decision"]["historical_exception"] = False
+        self.assertIsNone(individual_certification.verify(broken, self.ds[6], "2026-12-28"))
