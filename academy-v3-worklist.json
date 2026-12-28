@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T09:18:14.001579+00:00",
+  "updated_at": "2026-12-28T09:24:10.382725+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -69984,7 +69984,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T09:18:14.001579+00:00",
+    "observed_at": "2026-12-28T09:24:10.382725+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -70005,9 +70005,11 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-28T09:18:14.001579+00:00",
+    "observed_at": "2026-12-28T09:24:10.382725+00:00",
     "source_updated_at": null,
-    "kickoff_verified": false
+    "kickoff_verified": false,
+    "failure_stage": "parse",
+    "reason": "incomplete_or_duplicate_table"
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -70029,6 +70031,59 @@
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "reason": "no_upcoming_same_day_official_cards"
   },
+  "recent_opposition_priorities": [
+    {
+      "league_id": "l_3FJFUl",
+      "season": "2026/2027",
+      "team_id": "t_0xMlRV",
+      "club": "Lyon",
+      "first_kickoff": "2027-01-02T20:00:00Z",
+      "cases": [
+        {
+          "match_id": "m_3pUo04",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_2VNJyu",
+          "event_count": 2,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
+    },
+    {
+      "league_id": "l_3FJFUl",
+      "season": "2026/2027",
+      "team_id": "t_2Vc7mg",
+      "club": "Auxerre",
+      "first_kickoff": "2027-01-02T20:00:00Z",
+      "cases": [
+        {
+          "match_id": "m_3pUo04",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_3MHRhp",
+          "event_count": 1,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
+    },
+    {
+      "league_id": "l_3FJFUl",
+      "season": "2026/2027",
+      "team_id": "t_2s2eyG",
+      "club": "Marseille",
+      "first_kickoff": "2027-01-02T20:00:00Z",
+      "cases": [
+        {
+          "match_id": "m_3pUo04",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_2QI0Cp",
+          "event_count": 1,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
+    }
+  ],
   "context_coverage": {
     "disparity_verified": 2,
     "fixture_verified": 9,
@@ -70655,5 +70710,5 @@
     }
   },
   "source_commit": "858f037e10daf160b64e0586af3cf34a35372dc1",
-  "archive_commit": "17973150065ecd8e64547ec1b981f1462359b42a"
+  "archive_commit": "be27f10302b98f6bc245f747a22d9bd2f45a8b39"
 }
