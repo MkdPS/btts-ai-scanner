@@ -30,13 +30,18 @@ def freshness(work,now):
                 and hist.date()==now.date() and hist<=scan<=stamp<=now and now-scan<=timedelta(minutes=45))
 
 def decide(r,review,now):
-    """Apply explicit reviews or exact user-approved automatic evidence."""
+    """Strict admission only on match day; never use preview for admission."""
+    return _check(r,review,now,match_day_only=True)
+
+
+def _check(r,review,now,*,match_day_only):
+    """Shared current-evidence validation, without projecting future facts."""
     try:
         method,side=r["method"],r["side"]; ident=r["research_identity"]
         kick=timestamp(r["kickoff_datetime_utc"]); checked=timestamp(review.get("reviewed_at"))
         if (method not in FACTS or side not in ("home","away") or (method=="ldem" and side!="away")
             or type(r["division"]) is not int or r["division"] not in (1,2)
-            or not kick or not checked or not checked<=now<kick-timedelta(minutes=10) or now.date()!=kick.date()
+            or not kick or not checked or not checked<=now<kick-timedelta(minutes=10) or (match_day_only and now.date()!=kick.date())
             or checked.date()!=now.date() or review.get("protocol")!=PROTOCOL
             or any(review.get(k)!=r[k] for k in ("match_id","method","side","division","research_identity","kickoff_datetime_utc","flags"))
             or r.get("structural_admission") is not True or r.get("history_refresh_required") is True or r.get("fixture_hold") or r.get("negative_top_evidence")
@@ -117,7 +122,7 @@ def queue_missing(r,review,now):
 # Triage is purely advisory: it never changes decide(), a category, or a
 # historical observation. Prioritise work on already approved TOP clubs.
 REVIEW_STAGES = (
-    "certified_context_pending", "certified_opponent_pending",
+    "awaiting_match_day", "certified_context_pending", "certified_opponent_pending",
     "approved_target_pending", "unclassified_target",
     "documented_block", "fixture_hold", "history_hold",
 )
@@ -201,8 +206,16 @@ def build(state,work,reviews,archive,now):
         else:
             item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","structural_admission_basis","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids")}
             # Display machine-verified evidence separately, not as strict admission.
-            item["missing"]=queue_missing(r,review,now)
-            item["review_stage"]=review_stage(r)
+            kick=timestamp(r["kickoff_datetime_utc"])
+            # This is a separate, non-admission state. Validate *today's*
+            # evidence, never simulate a future timestamp or freeze a pick.
+            ready=bool(counts[k]==1 and kick and now.date()<kick.date()
+                       and not r.get("missing") and _check(r,review,now,match_day_only=False))
+            item["missing"]=[] if ready else queue_missing(r,review,now)
+            item["review_stage"]="awaiting_match_day" if ready else review_stage(r)
+            if ready:
+                item["next_check_date"]=kick.date().isoformat()
+                item["readiness"]="all_current_criteria_verified_recheck_required"
             queue.append(item)
     queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]), r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     validate(state)
@@ -216,7 +229,7 @@ def build(state,work,reviews,archive,now):
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
                 production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,
-                counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,targeted_calendar_collection=work.get("targeted_calendar_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
+                counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,france_official_calendar=work.get("france_official_calendar") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,targeted_calendar_collection=work.get("targeted_calendar_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
 
 def main():
     p=argparse.ArgumentParser()
