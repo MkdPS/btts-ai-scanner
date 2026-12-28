@@ -1,0 +1,69 @@
+import copy
+import json
+import unittest
+from datetime import datetime, timezone
+from experiments.academy import france_calendar_v3 as mod
+from experiments.academy.france_standings_crosscheck import REFERENCE
+
+NAMES = ["PSG","OM","Paris FC","OL","AS Monaco","Rennes","LOSC","FC Lorient","Brest",
+         "RC Lens","OGC Nice","Toulouse FC","Le Mans FC","Troyes","Strasbourg",
+         "AJ Auxerre","Angers SCO","Havre AC"]
+PAIRS = [(8,1),(7,15),(4,10),(11,16),(13,5),(12,3),(6,14),(2,17),(9,0)]
+NOW = datetime(2026,12,28,10,tzinfo=timezone.utc)
+
+def fixture():
+    doc=json.loads(REFERENCE.read_text())
+    rows=[dict(r,team_name=("Paris Saint-Germain" if r["source_name"]=="PSG" else r["source_name"]),rank_min=r["rank"],rank_max=r["rank"]) for r in doc["rows"]]
+    local=dict(season=doc["season"],standings=rows)
+    table="".join(f'<a href="/fr/club-sheet/l1_championship_club_2026_{i}/info">'
+                  f'<div>{i+1}</div><div>{name}</div><div>{r["points"]}</div><div>{r["played"]}</div>'
+                  f'<div>{r["wins"]}-{r["draws"]}-{r["losses"]}</div></a>'
+                  for i,(name,r) in enumerate(zip(NAMES,rows)))
+    cards="".join(f'<a href="/fr/match-sheet/l1_championship_match_{i+100}" '
+                  f'aria-label="{NAMES[h]} contre {NAMES[a]}, à 21H sur Ligue 1+ 3"></a>'
+                  for i,(h,a) in enumerate(PAIRS))
+    row=dict(side="home",research_identity=dict(league_id=mod.LEAGUE,season=local["season"],
+             home_team_id=rows[4]["team_id"],away_team_id=rows[10]["team_id"]),
+             missing=["sporting_stake"],strict_candidate=False)
+    report=dict(status="fresh",rows=[row],current_standings=dict(as_of=NOW.isoformat(),
+                leagues={mod.LEAGUE:local}))
+    return table+cards, local, report
+
+class TestCalendar(unittest.TestCase):
+    def test_exact_reconciliation_and_diagnostic_only(self):
+        html,local,r=fixture()
+        original=copy.deepcopy(r["rows"][0])
+        mod.enrich(r,NOW,lambda:html)
+        self.assertEqual(r["france_official_calendar"]["status"],"table_agrees")
+        self.assertEqual(r["france_official_calendar"]["matching_clubs"],18)
+        d=r["rows"][0].pop("france_calendar_diagnostic")
+        self.assertFalse(d["admission_use"])
+        self.assertFalse(d["kickoff_verified"])
+        self.assertEqual(d["target_points"],23)
+        self.assertEqual(r["rows"][0],original)
+        self.assertGreater(len(d["nearby_cards"]),1)
+
+    def test_wrong_season_missing_duplicate_and_finished_cards(self):
+        html,local,_=fixture()
+        for bad in (html.replace("club_2026_","club_2025_"),
+                    html.replace("match_108","match_107"),
+                    html.replace("Brest contre OM","Brest contre OGC Nice"),
+                    html.replace("à 21H sur","2-1 sur")):
+            with self.assertRaises(ValueError):
+                mod.parse(bad,local)
+
+    def test_point_disagreement_never_produces_diagnostic(self):
+        html,_,r=fixture()
+        mod.enrich(r,NOW,lambda:html.replace("<div>35</div>","<div>34</div>",1))
+        self.assertEqual(r["france_official_calendar"]["status"],"table_disagrees")
+        self.assertNotIn("france_calendar_diagnostic",r["rows"][0])
+
+    def test_unavailable_stays_unavailable(self):
+        _,_,r=fixture()
+        mod.enrich(r,NOW,lambda:"<html>no cards</html>")
+        self.assertEqual(r["france_official_calendar"]["status"],"unavailable")
+
+    def test_no_fetch_for_unrelated_report(self):
+        r=dict(status="fresh",rows=[])
+        mod.enrich(r,NOW,lambda:self.fail("unexpected fetch"))
+        self.assertNotIn("france_official_calendar",r)

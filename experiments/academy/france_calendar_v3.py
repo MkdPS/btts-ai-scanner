@@ -1,0 +1,129 @@
+"""Public LFP calendar + table diagnostic; never supplies admission evidence.
+
+A single read of the official calendar reconciles the whole roster, current
+points and nine cards. Times displayed by the site can depend on browser
+timezone; no kickoff or sporting boundary is certified from this page.
+"""
+from datetime import timedelta
+from html.parser import HTMLParser
+import re
+from urllib.error import URLError
+from .official_fixtures_v3 import _fetch_html
+from .france_standings_crosscheck import LEAGUE, ALIASES, validate, require
+from app.prospective_audit import timestamp
+
+SOURCE = "https://ligue1.com/fr/calendar/ligue1"
+CLUB = re.compile(r"/fr/club-sheet/l1_championship_club_(\d{4})_(\d+)/info")
+MATCH = re.compile(r"/fr/match-sheet/(l1_championship_match_\d+)")
+LABEL = re.compile(r"(.+?) contre (.+?), à (\d{1,2}H(?:\d{2})?)(?: sur .+)?")
+STANDING = re.compile(r"(\d+) (.+?) (\d+) (\d+) (\d+)-(\d+)-(\d+)")
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        attrs = dict(attrs)
+        href = attrs.get("href", "")
+        if CLUB.fullmatch(href) or MATCH.fullmatch(href):
+            self.anchor = (href, attrs.get("aria-label", ""), [])
+
+    def handle_data(self, data):
+        if self.anchor is not None and data.strip():
+            self.anchor[2].append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            self.links.append(self.anchor)
+            self.anchor = None
+
+
+def parse(html, local):
+    archive = validate(local["standings"])
+    by_name = {}
+    for tid, row in archive.items():
+        for name in ALIASES.get(row["team_name"], (row["team_name"],)):
+            require(name not in by_name, "ambiguous_club_alias")
+            by_name[name] = tid
+    parser = Links()
+    parser.feed(html)
+    table, cards = [], []
+    for path, label, words in parser.links:
+        club = CLUB.fullmatch(path)
+        if club:
+            require(local["season"] == f"{club[1]}/{int(club[1])+1}", "wrong_season")
+            row = STANDING.fullmatch(" ".join(words))
+            require(row is not None, "invalid_calendar_table")
+            rank, name, pts, played, wins, draws, losses = row.groups()
+            require(name in by_name, "unknown_club")
+            table.append(dict(team_id=by_name[name], rank=int(rank), points=int(pts),
+                              played=int(played), wins=int(wins), draws=int(draws), losses=int(losses)))
+        else:
+            match = LABEL.fullmatch(label)
+            require(match is not None, "non_prematch_or_unknown_card")
+            home, away, displayed_time = match.groups()
+            require(home in by_name and away in by_name and home != away, "unknown_card_club")
+            cards.append(dict(official_fixture_id=MATCH.fullmatch(path)[1],
+                              home_team_id=by_name[home], away_team_id=by_name[away],
+                              displayed_time=displayed_time, source_url="https://ligue1.com"+path))
+    require(len(table)==18 and {r["team_id"] for r in table}==set(archive)
+            and [r["rank"] for r in table]==list(range(1,19)), "incomplete_or_duplicate_table")
+    require(len(cards)==9 and len({c["official_fixture_id"] for c in cards})==9
+            and {c[k] for c in cards for k in ("home_team_id","away_team_id")}==set(archive),
+            "incomplete_or_duplicate_round")
+    differences = []
+    for row in table:
+        prior=archive[row["team_id"]]
+        fields=[k for k in ("points","played","wins","draws","losses") if row[k]!=prior[k]]
+        if not prior["rank_min"]<=row["rank"]<=prior["rank_max"]:
+            fields.append("rank")
+        if fields:
+            differences.append(dict(team_id=row["team_id"], fields=fields))
+    return table, cards, differences
+
+
+def fetch():
+    return _fetch_html(SOURCE)
+
+
+def enrich(report, now, fetch_html=fetch):
+    rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
+    if report.get("status")!="fresh" or not rows:
+        return report
+    diag=dict(status="unavailable", source=SOURCE, admission_use=False,
+              observed_at=now.isoformat(), source_updated_at=None, kickoff_verified=False)
+    report["france_official_calendar"]=diag
+    try:
+        current=report["current_standings"]
+        stamp=timestamp(current["as_of"])
+        require(stamp and stamp<=now and now-stamp<=timedelta(hours=24),"stale_archive")
+        local=current["leagues"][LEAGUE]
+        table, cards, differences=parse(fetch_html(), local)
+        diag.update(status="table_disagrees" if differences else "table_agrees",
+                    matching_clubs=18-len(differences), differences=differences,
+                    official_cards=len(cards))
+        if differences:
+            return report
+        by_id={r["team_id"]:r for r in table}
+        for row in rows:
+            ident=row["research_identity"]
+            if ident.get("season")!=local["season"] or row.get("side") not in ("home","away"):
+                continue
+            hits=[c for c in cards if all(c[k]==ident.get(k) for k in ("home_team_id","away_team_id"))]
+            if len(hits)!=1:
+                continue
+            target=by_id[ident[row["side"]+"_team_id"]]
+            nearby={r["team_id"] for r in table if r["team_id"]!=target["team_id"] and
+                    abs(r["points"]-target["points"])<=3}
+            row["france_calendar_diagnostic"]=dict(admission_use=False,kickoff_verified=False,
+                source=SOURCE, target_rank=target["rank"], target_points=target["points"],
+                target_card=hits[0], nearby_clubs=[r for r in table if r["team_id"] in nearby],
+                nearby_cards=[c for c in cards if nearby.intersection((c["home_team_id"],c["away_team_id"]))])
+    except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
+        pass
+    return report
