@@ -57,12 +57,28 @@ def verify(d, registry, cutoff):
         or d["division"]!=1 or d["expected_seasons"]!=list(range(2021,2026))
         or d["user_approved_level"] is not None or not d["final_rank_market_review_ready"]):
         return None
-    rows=[r for r in registry.get("clubs",[]) if r.get("country")==d["country"]
+    # This separately dated batch requires the exact explicit user decision,
+    # including identity; not the automatic no-European-entry policy.
+    extra = registry.get("user_approved_es_de_batch", []) if cutoff >= "2026-12-28" else []
+    rows=[r for r in registry.get("clubs",[])+extra if r.get("country")==d["country"]
           and r.get("club") in names(d["country"],1,d["club"])]
     if not rows:
         return automatic_profile(d,registry.get("automatic_policy"),cutoff,names(d["country"],1,d["club"]))
     if len(rows)!=1: return None
     r=rows[0]; source=r.get("rank_source")
+    if r in extra:
+        e=d.get("user_expert_validation") or {}
+        decision=d.get("recorded_decision") or {}
+        if (r.get("review_date")!="2026-12-28"
+                or r.get("profile_basis")!="user_approved_es_de_fourteen_2026-12-28"
+                or r.get("classification")!="HORS_TOP" or r.get("weak_opponent_automatically") is not False
+                or e.get("expert_classification")!="HORS_TOP"
+                or e.get("decision_reference")!=r.get("decision_reference")
+                or (e.get("league_id"),e.get("team_id"),e.get("season"))!=(r.get("league_id"),r.get("team_id"),r.get("season"))
+                or (e.get("decision_reference")!="user_approved_es_de_fourteen_2026-12-28"
+                    and decision.get("reconfirmation_reference")!="user_approved_es_de_fourteen_2026-12-28")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
     if source=="mixed_english" and d["country"]=="EN":
         from .official_final_evidence import recurrence as final_recurrence
         observations=sorted(d["official_final_observations"]+d["secondary_final_observations"],key=lambda x:x["season"])
@@ -79,7 +95,7 @@ def verify(d, registry, cutoff):
         or market!=r["five_market_ranks"] or [v["season_start"] for v in q]!=d["expected_seasons"]
         or [v["season_start"] for v in q if v["listed_qualified"]]!=r["listed_qualified_years"]):
         return None
-    return r | {"scope":"documented_opponent_only","review_date":registry["review_date"]}
+    return r | {"scope":"documented_opponent_only","review_date":r["review_date"] if r in extra else registry["review_date"]}
 
 def bound(d, league, team, season):
     p=d.get("ordinary_opponent_profile")

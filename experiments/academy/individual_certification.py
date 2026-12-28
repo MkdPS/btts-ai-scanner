@@ -78,6 +78,17 @@ HEARTS_CHELSEA_ABSENCES = {
 CHELSEA_TEN_YEAR_RANKS = [[y,r] for y,r in zip(range(2016,2026),[1,5,3,4,4,3,12,6,4,10])]
 CHELSEA_TEN_YEAR_SOURCE = "https://www.footballhistory.org/club/chelsea-statistics.html"
 
+ES_DE_DATE = "2026-12-28"
+ES_DE_BATCH = {
+    ("ES", "Barcelona"): ("TOP1", [2,1,2,1,1], "l_0ErfuF", "t_32jSEF"),
+    ("ES", "Atlético Madrid"): ("TOP2", [3,3,4,3,4], "l_0ErfuF", "t_3NIiXl"),
+    ("ES", "Real Madrid"): ("TOP1", [1,2,1,2,2], "l_0ErfuF", "t_4NZcri"),
+    ("DE", "RB Leipzig"): ("TOP2", [4,3,4,7,3], "l_1Isor4", "t_0oqUbb"),
+    ("DE", "Bayern München"): ("TOP1", [1,1,3,1,1], "l_1Isor4", "t_1cpjqO"),
+    ("DE", "Borussia Dortmund"): ("TOP2", [2,2,5,4,2], "l_1Isor4", "t_386iz1"),
+}
+ES_DE_ABSENCES = {("DE", "RB Leipzig"): [{"season_start": 2025, "source_url": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-host-rb-leipzig-2025-26-new-season-opening-fixture-32821"}]}
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -313,6 +324,39 @@ def verify(d, registry, cutoff):
                 or r.get("europe_participation_years") != participation
                 or r.get("documented_nonparticipation",[]) != absences):
             return None
+    elif r.get("review_basis") == "user_approved_es_de_fourteen_2026-12-28":
+        key = (d["country"], decision["club"])
+        approved = ES_DE_BATCH.get(key)
+        if (not approved or reviewed != ES_DE_DATE or decision.get("decision_date") != ES_DE_DATE
+                or decision.get("decision_reference") != "user_approved_es_de_fourteen_2026-12-28"
+                or r["level"] != approved[0] or years != list(range(2021, 2026))
+                or (r.get("provider_league_id"), r.get("provider_team_id")) != approved[2:]
+                or (decision.get("league_id"), decision.get("team_id")) != approved[2:]
+                or decision.get("season") != "2026/2027" or not d.get("continuous_d1_five_seasons")):
+            return None
+        expected = [[y, rank] for y, rank in zip(years, approved[1])]
+        actual = [[v["season"], v["rank"]] for v in d["official_final_observations"] if v["season"] in years]
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or sum(rank <= 4 for _, rank in expected) < 4):
+            return None
+        absences = ES_DE_ABSENCES.get(key, [])
+        participation = [y for y in years if y not in {v["season_start"] for v in absences}]
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v["season_start"] for v in q if v["listed_qualified"]] != participation
+                or any(not v["entry_stage"].startswith("CL-") for v in q if v["listed_qualified"])
+                or r.get("europe_participation_years") != participation
+                or r.get("documented_nonparticipation", []) != absences):
+            return None
+        markets = [v for v in d["season_market_comparisons"] if v["effective_date"] is None]
+        if len(markets) != 5 or any(not v["historical_roster_matches_archive"] or not 1 <= v["rank_min"] <= v["rank_max"] <= 4 for v in markets):
+            return None
+        campaigns = [v for v in d["sporting_context_observations"] if v["competition"] == "UCL"]
+        if (sorted(v["season_start"] for v in campaigns) != participation
+                or any(v["source_url"] != f'https://www.uefa.com/uefachampionsleague/history/seasons/{v["season_start"]+1}/clubs/'
+                    or v["status"] not in ("final", "semi_final", "quarter_finals", "round_of_16", "group", "league_phase", "knockout_playoffs")
+                    for v in campaigns)):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -333,7 +377,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES}.get((d["country"],decision["club"])):
+        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
         if europe:
