@@ -14,6 +14,7 @@ from app.prospective_audit import timestamp
 
 SCHEMA="academy-v3-official-context-v1"
 APPROVAL_DATE="2026-12-27"
+TARGETED_APPROVAL_DATE="2026-12-28"
 # Competition-specific official domains. An unknown domain never passes.
 OFFICIAL={
     "l_2L6d1F":{"proleague.be"},
@@ -127,9 +128,11 @@ def disparity(row):
         return {"decision":None,"comparison":[]}
 
 def official_context(row, snapshot, now):
-    """Verify fresh official table + entire unplayed round, then find a one-round
-    possible loss/gain of an explicit sporting boundary. Equal-point scenarios
-    and incomplete rounds deliberately remain unknown.
+    """Verify an official table and either a complete round or targeted calendar.
+
+    Since the 28 Dec approval, verify every club within three points of the
+    target (all clubs that can change relative rank in one game), rather than
+    require unrelated fixtures. Unknown tie-breaks cannot prove crossing.
     """
     out={"fixture":None,"stake":None,"evidence":None}
     if now.date().isoformat()<APPROVAL_DATE:return out
@@ -150,10 +153,17 @@ def official_context(row, snapshot, now):
             or [t["rank"] for t in standings]!=list(range(1,len(ids)+1))
             or any(type(t.get("points")) is not int or type(t.get("played")) is not int or t["played"]<0 for t in standings)
             or [t["points"] for t in standings]!=sorted((t["points"] for t in standings),reverse=True)):return out
-        # Exact complete round; already finished fixtures are allowed only
-        # when independently confirmed as included in official standings.
+        simplified=now.date().isoformat()>=TARGETED_APPROVAL_DATE
+        mode=snapshot.get("calendar_mode","complete_round")
+        if mode not in ("complete_round","targeted"):return out
+        targeted=mode=="targeted"
+        if targeted and (not simplified or snapshot.get("completed_match_reconciled") is not True):return out
+        # Verified partial coverage must contain only known teams, each at most
+        # once. The older complete-round input retains its original contract.
         teams=[f[k] for f in fixtures for k in ("home_team_id","away_team_id")]
-        if Counter(teams)!=Counter(ids) or len({f["match_id"] for f in fixtures})!=len(fixtures):return out
+        if (len({f["match_id"] for f in fixtures})!=len(fixtures)
+                or not set(teams)<=set(ids) or any(v!=1 for v in Counter(teams).values())
+                or (not targeted and Counter(teams)!=Counter(ids))):return out
         for f in fixtures:
             if "source_url" in f and f["source_url"] not in sources:return out
             k=timestamp(f.get("kickoff_datetime_utc"))
@@ -166,12 +176,19 @@ def official_context(row, snapshot, now):
         out["fixture"]=True
         t=ident[row["side"]+"_team_id"];rank=ids.index(t)+1;points=standings[rank-1]["points"]
         pts={v["team_id"]:v["points"] for v in standings}
+        # Any absent club farther than three points from the target cannot
+        # change its relative position, whatever the single-game results.
+        # All potentially rank-changing competitors need verified fixtures.
+        omitted=set(ids)-set(teams)
+        competitors={tid for tid,p in pts.items() if tid!=t and abs(p-points)<=3}
+        if targeted and competitors.intersection(omitted):return out
         # Because each club plays at most once in the round, best/worst rank
         # can be computed per fixture without assuming any match probabilities.
         # Ties are counted against the target for a gain/defence proof, and
         # in its favour when proving a possible loss. No tie-break invention.
         def bounds(target_points):
-            total=points+target_points; above_best=above_worst=0
+            total=points+target_points
+            above_best=above_worst=sum(pts[tid]>points for tid in omitted)
             opp=ident["away_team_id" if row["side"]=="home" else "home_team_id"]
             pair={3:0,1:1,0:3}
             for f in fixtures:
@@ -190,7 +207,8 @@ def official_context(row, snapshot, now):
         possibilities={str(n):bounds(n) for n in (0,1,3)}
         for b in boundaries:
             cutoff=b["rank"];kind=b["kind"]
-            if type(cutoff) is not int or not 1<=cutoff<len(ids) or kind not in ("title","champions_league","europa","conference","survival","promotion"):continue
+            kinds=("title","champions_league","europa","conference","survival","promotion")+(("playoff",) if simplified else ())
+            if type(cutoff) is not int or not 1<=cutoff<len(ids) or kind not in kinds:continue
             if rank<=cutoff:
                 rival=standings[cutoff];gap=points-rival["points"];direction="defend"
                 valid=(possibilities["0"]["possible_worst_rank_without_tiebreak"]>cutoff
@@ -199,11 +217,15 @@ def official_context(row, snapshot, now):
                 rival=standings[cutoff-1];gap=rival["points"]-points;direction="gain"
                 valid=possibilities["3"]["possible_best_rank_even_with_adverse_ties"]<=cutoff
             else:continue
-            # Strict point crossing. Gap 3 implies tie-break dependency.
-            if not valid or not 0<gap<3:continue
+            # Gap alone never passes. At 0/3 points a strict crossing can
+            # still be proved in some configurations; equality alone needs
+            # independently documented tie-break evidence/manual review.
+            if not valid or not (0<=gap<=3 if simplified else 0<gap<3):continue
             out.update(stake=True,evidence={"kind":kind,"direction":direction,"boundary_rank":cutoff,
                       "target_rank":rank,"target_points":points,"rival_team_id":rival["team_id"],"rival_points":rival["points"],
-                      "gap_points":gap,"table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
+                      "gap_points":gap,"urgency":"maximum" if gap<=1 else "strong",
+                      "calendar_mode":mode,"direct_competitor_ids":sorted(competitors),
+                      "table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
                       "rules_source":snapshot["rules_source"],"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
             break
         return out
@@ -232,6 +254,19 @@ def enrich(report,cache,registry,now):
         r["context_roster_ids"]=sorted(cache.get("leagues",{}).get(league,{}).get("teams",{}))
         matches=[s for s in registry.get("snapshots",[]) if s.get("league_id")==league and s.get("season")==ident["season"]]
         snapshot=matches[0] if len(matches)==1 else {}
+        # An explicit conflicting fixture review must not be bypassed by a
+        # targeted snapshot. Check all its included fixtures before freezing it.
+        if snapshot.get("calendar_mode")=="targeted":
+            for f in snapshot.get("fixtures",[]):
+                reviews=[c for c in registry.get("fixture_checks",[]) if c.get("match_id")==f.get("match_id")]
+                if not reviews:continue
+                check_row={"match_id":f.get("match_id"),"division":r["division"],
+                           "kickoff_datetime_utc":f.get("kickoff_datetime_utc"),
+                           "research_identity":{"league_id":league,"season":ident["season"],
+                               "home_team_id":f.get("home_team_id"),"away_team_id":f.get("away_team_id")}}
+                if (len(reviews)!=1 or not verified_fixture(check_row,reviews[0],now)
+                    or (f.get("official_fixture_id") is not None and reviews[0].get("official_fixture_id",f["official_fixture_id"])!=f["official_fixture_id"])):
+                    snapshot={};break
         auto=official_context(r,snapshot,now)
         # Keep the precise official input frozen for independent re-evaluation.
         r["official_context_snapshot"]=snapshot if auto["fixture"] else None
