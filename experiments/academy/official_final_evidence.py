@@ -32,6 +32,8 @@ def load(root):
         data["scotland_secondary_archive"] = json.loads(sc.read_text())
     from . import priority_final_evidence
     data["priority_final_archive"] = priority_final_evidence.load(root)
+    from . import split_final_evidence
+    data["split_final_archive"] = split_final_evidence.load(root)
     return data
 
 
@@ -364,6 +366,19 @@ def secondary_for_club(archive, country, division, exact_names, first_year, cuto
             prior={r["season"]:r["rank"] for r in old}
             if any(prior.get(r["season"])!=r["rank"] for r in reviewed):return []
             return old
+        return reviewed
+    if division == 1 and country in ("DK", "GR", "IL", "RO"):
+        from . import priority_final_evidence, split_final_evidence
+        prior = priority_final_evidence.for_club(archive.get("priority_final_archive", {}), country, division, exact_names, first_year, cutoff, historical_tables)
+        reviewed = split_final_evidence.for_club(archive.get("split_final_archive", {}), country, division, exact_names, first_year, cutoff, historical_tables)
+        registered = any(r.get("country") == country and r.get("division") == division and r.get("club") in exact_names for r in archive.get("priority_final_archive", {}).get("clubs", []))
+        if registered and not prior:
+            return []
+        if prior:
+            ranks = {r["season"]:r["rank"] for r in prior}
+            if any(ranks.get(r["season"]) != r["rank"] for r in reviewed):
+                return []
+            return prior
         return reviewed
     if (country, division) != ("BE", 1):
         from . import priority_final_evidence
