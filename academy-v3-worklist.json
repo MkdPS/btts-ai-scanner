@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T21:10:59.467581+00:00",
+  "updated_at": "2026-12-28T21:21:41.678166+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -42407,8 +42407,8 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -55842,7 +55842,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-28T21:10:59.467581+00:00",
+        "observed_at": "2026-12-28T21:21:41.678166+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
         "research_identity": {
@@ -68421,8 +68421,8 @@
                 "goals_against": 2,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -68469,8 +68469,8 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -68485,7 +68485,7 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -68561,8 +68561,8 @@
                 "goals_against": 2,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -68671,8 +68671,8 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -69134,7 +69134,24 @@
             "top_four": 1
           },
           "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
+          "sporting_context_observations": [
+            {
+              "season_start": 2024,
+              "competition": "UEL",
+              "status": "semi_final",
+              "source_url": "https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-eight-history-2026-12-28.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UCL",
+              "status": "league_phase",
+              "source_url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/",
+              "review_date": "2026-12-28",
+              "archive": "es-de-uefa-eight-history-2026-12-28.json"
+            }
+          ],
           "verified_d1_membership_years": [
             2021,
             2022,
@@ -69429,17 +69446,36 @@
             2024,
             2025
           ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "recorded_decision": {
+            "country": "ES",
+            "club": "Athletic Club",
+            "division": 1,
+            "top": 4,
+            "status": "user_approved",
+            "certified": false,
+            "eligible_for_activation": false,
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28",
+            "validation_basis": "user_expert",
+            "expert_classification": "TOP4",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_3kZPrE",
+            "season": "2026/2027",
+            "historical_exception": true
+          },
+          "user_approved_level": "TOP4",
+          "automatic_opponent_decision_hold": true,
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-28",
+            "decision_reference": "user_approved_es_de_eight_exceptions_2026-12-28",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_3kZPrE",
+            "season": "2026/2027"
+          },
+          "certified_level": "TOP4",
+          "certified": true,
+          "pending": [],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -69487,7 +69523,160 @@
               "archive": "docs/european-qualification-es-de-2026-12-28.json"
             }
           ],
-          "individual_certification": null,
+          "individual_certification": {
+            "country": "ES",
+            "division": 1,
+            "club": "Athletic Club",
+            "level": "TOP4",
+            "review_date": "2026-12-28",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "provider_league_id": "l_0ErfuF",
+            "provider_team_id": "t_3kZPrE",
+            "review_basis": "user_approved_es_de_eight_exceptions_2026-12-28",
+            "five_year_ranks": [
+              [
+                2021,
+                8
+              ],
+              [
+                2022,
+                8
+              ],
+              [
+                2023,
+                5
+              ],
+              [
+                2024,
+                4
+              ],
+              [
+                2025,
+                12
+              ]
+            ],
+            "market_comparisons": [
+              [
+                2021,
+                9,
+                9,
+                226.05
+              ],
+              [
+                2022,
+                9,
+                9,
+                222.45
+              ],
+              [
+                2023,
+                6,
+                6,
+                295.65
+              ],
+              [
+                2024,
+                4,
+                4,
+                375.35
+              ],
+              [
+                2025,
+                7,
+                7,
+                237.65
+              ]
+            ],
+            "europe_participation_years": [
+              2024,
+              2025
+            ],
+            "documented_nonparticipation": [
+              {
+                "season_start": 2021,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/",
+                  "https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/",
+                  "https://www.uefa.com/uefaconferenceleague/history/seasons/2022/clubs/"
+                ]
+              },
+              {
+                "season_start": 2022,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/",
+                  "https://www.uefa.com/uefaeuropaleague/history/seasons/2023/clubs/",
+                  "https://www.uefa.com/uefaconferenceleague/history/seasons/2023/clubs/"
+                ]
+              },
+              {
+                "season_start": 2023,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/",
+                  "https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/",
+                  "https://www.uefa.com/uefaconferenceleague/history/seasons/2024/clubs/"
+                ]
+              }
+            ],
+            "historical_exception": true,
+            "ten_year_ranks": [
+              [
+                2016,
+                7
+              ],
+              [
+                2017,
+                16
+              ],
+              [
+                2018,
+                8
+              ],
+              [
+                2019,
+                11
+              ],
+              [
+                2020,
+                10
+              ],
+              [
+                2021,
+                8
+              ],
+              [
+                2022,
+                8
+              ],
+              [
+                2023,
+                5
+              ],
+              [
+                2024,
+                4
+              ],
+              [
+                2025,
+                12
+              ]
+            ],
+            "ten_year_rank_source": "https://www.statmuse.com/fc/club/atl%C3%A9tico-de-bilbao-143/history",
+            "historical_title_evidence": {
+              "title": "Coupe du Roi 2024.",
+              "source_url": "https://www.laliga.com/noticias/palmares-copa-del-rey"
+            },
+            "archive": "docs/individual-club-certifications-2026-12-27.json",
+            "scope": "club_structural_only"
+          },
           "ordinary_opponent_profile": null,
           "team_id": "t_3kZPrE",
           "league_id": "l_0ErfuF",
@@ -69527,7 +69716,7 @@
           "decision": null,
           "comparison": [],
           "target_level": null,
-          "opponent_level": null,
+          "opponent_level": "TOP4",
           "ordinary_opponent": false,
           "classification_basis": null
         },
@@ -69539,10 +69728,18 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": false
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": null,
+            "qualifying_matches": [
+              "m_2s2FJD"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 2
           }
         }
       },
@@ -79808,9 +80005,9 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 530,
-    "certified_top": 41,
-    "documented_ordinary": 52,
+    "unknown": 525,
+    "certified_top": 45,
+    "documented_ordinary": 53,
     "expert_recent_only_ordinary": 3,
     "expert_documented_top": 4
   },
@@ -79822,8 +80019,8 @@
       "documented_non_top12": 1
     },
     "unique_clubs": 80,
-    "clubs_with_approved_level": 4,
-    "clubs_validated_by_user_expert": 6,
+    "clubs_with_approved_level": 5,
+    "clubs_validated_by_user_expert": 7,
     "clubs_with_five_single_rank_observations": 28,
     "clubs_with_five_official_final_years": 4,
     "clubs_with_market_observations": 9,
@@ -79832,7 +80029,7 @@
     "clubs_with_division_transition_observations": 10,
     "clubs_with_documented_market_requirement": 16,
     "clubs_with_final_rank_market_review_ready": 15,
-    "certified_clubs": 2
+    "certified_clubs": 3
   },
   "official_table_crosscheck": {
     "status": "verified",
@@ -79958,7 +80155,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T21:10:59.467581+00:00",
+    "observed_at": "2026-12-28T21:21:41.678166+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -79977,7 +80174,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-28T21:10:59.467581+00:00",
+    "observed_at": "2026-12-28T21:21:41.678166+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -80320,7 +80517,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-28T21:10:59.467581+00:00",
+    "observed_at": "2026-12-28T21:21:41.678166+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -81022,5 +81219,5 @@
     }
   },
   "source_commit": "0640b1cbd913e80c37b8a4ce3725123b4371f331",
-  "archive_commit": "0bc51a9a91ad916f3c185345dd57e63c158304ea"
+  "archive_commit": "21dfa5026277e05d014d17c13e463343dd00aadf"
 }

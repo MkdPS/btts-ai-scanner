@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-28T21:11:15.039332+00:00",
+  "updated_at": "2026-12-28T21:21:49.146395+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-28T21:10:31.324684+00:00",
   "history_generated_at": "2026-12-28T02:56:53.696976+00:00",
@@ -28156,7 +28156,7 @@
           "decision": null,
           "comparison": [],
           "target_level": null,
-          "opponent_level": null,
+          "opponent_level": "TOP4",
           "ordinary_opponent": false,
           "classification_basis": null
         },
@@ -28168,10 +28168,18 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": false
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": null,
+            "qualifying_matches": [
+              "m_2s2FJD"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 2
           }
         }
       },
@@ -28234,8 +28242,8 @@
                 "goals_against": 2,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -28282,8 +28290,8 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -28298,7 +28306,7 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -28374,8 +28382,8 @@
                 "goals_against": 2,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -28484,8 +28492,8 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP3",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -32033,8 +32041,8 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "certified_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-28",
                   "basis": "current_structural_registry_not_historical_rank"
                 }
@@ -35693,10 +35701,10 @@
         "missing_criteria": {
           "appropriate_opponent": 27,
           "stake": 26,
-          "league_fixture_verification": 18,
-          "opponent_defensive_weakness": 25,
           "relative_strength": 26,
-          "approved_structural_levels": 26
+          "approved_structural_levels": 26,
+          "opponent_defensive_weakness": 25,
+          "league_fixture_verification": 18
         }
       },
       "team_goal_D2": {
@@ -35705,12 +35713,12 @@
           "unclassified_target": 24
         },
         "missing_criteria": {
-          "league_fixture_verification": 24,
-          "appropriate_opponent": 24,
-          "opponent_defensive_weakness": 24,
           "relative_strength": 24,
-          "stake": 24,
-          "approved_structural_levels": 24
+          "appropriate_opponent": 24,
+          "approved_structural_levels": 24,
+          "opponent_defensive_weakness": 24,
+          "league_fixture_verification": 24,
+          "stake": 24
         }
       },
       "ldem_D1": {
@@ -35719,11 +35727,11 @@
           "unclassified_target": 4
         },
         "missing_criteria": {
-          "outsider_offensive_behaviour": 4,
-          "league_fixture_verification": 4,
           "relative_strength": 4,
-          "stake": 4,
-          "approved_structural_levels": 4
+          "outsider_offensive_behaviour": 4,
+          "approved_structural_levels": 4,
+          "league_fixture_verification": 4,
+          "stake": 4
         }
       },
       "ldem_D2": {
@@ -35732,11 +35740,11 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
-          "outsider_offensive_behaviour": 2,
-          "league_fixture_verification": 2,
           "relative_strength": 2,
-          "stake": 2,
-          "approved_structural_levels": 2
+          "outsider_offensive_behaviour": 2,
+          "approved_structural_levels": 2,
+          "league_fixture_verification": 2,
+          "stake": 2
         }
       }
     }
@@ -35888,7 +35896,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T21:10:59.467581+00:00",
+    "observed_at": "2026-12-28T21:21:41.678166+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -35909,7 +35917,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-28T21:10:59.467581+00:00",
+    "observed_at": "2026-12-28T21:21:41.678166+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
