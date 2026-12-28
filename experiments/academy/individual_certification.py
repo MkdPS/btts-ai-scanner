@@ -108,6 +108,27 @@ FR_TWO = {
 }
 FR_TWO_ABSENCES = {key: row[7] for key, row in FR_TWO.items()}
 
+FR_IT_NL_REF = "user_approved_fr_it_nl_nineteen_2026-12-28"
+FR_IT_NL_REVIEW = "docs/fr-it-nl-sixteen-historical-review-2026-12-28.json"
+FR_IT_NL_TOPS = {
+    ("FR", "Paris Saint-Germain"): ("TOP1", ["l_3FJFUl","t_41iFW3"], False, [[2016,1,2,"final"],[2017,1,1,"final"],[2018,1,1,"final"],[2019,1,1,"shortened_final"],[2020,1,2,"final"],[2021,1,1,"final"],[2022,1,1,"final"],[2023,1,1,"final"],[2024,1,1,"final"],[2025,1,1,"final"]]),
+    ("FR", "Lille"): ("TOP3", ["l_3FJFUl","t_0tnX1I"], True, [[2016,1,11,"final"],[2017,1,17,"final"],[2018,1,2,"final"],[2019,1,4,"shortened_final"],[2020,1,1,"final"],[2021,1,10,"final"],[2022,1,5,"final"],[2023,1,4,"final"],[2024,1,5,"final"],[2025,1,3,"final"]]),
+    ("FR", "Lyon"): ("TOP3", ["l_3FJFUl","t_0xMlRV"], True, [[2016,1,4,"final"],[2017,1,3,"final"],[2018,1,3,"final"],[2019,1,7,"shortened_final"],[2020,1,4,"final"],[2021,1,8,"final"],[2022,1,7,"final"],[2023,1,6,"final"],[2024,1,6,"final"],[2025,1,4,"final"]]),
+    ("FR", "Marseille"): ("TOP2", ["l_3FJFUl","t_2s2eyG"], True, [[2016,1,5,"final"],[2017,1,4,"final"],[2018,1,5,"final"],[2019,1,2,"shortened_final"],[2020,1,5,"final"],[2021,1,2,"final"],[2022,1,3,"final"],[2023,1,8,"final"],[2024,1,2,"final"],[2025,1,5,"final"]]),
+    ("FR", "Lens"): ("TOP4", ["l_3FJFUl","t_38NVJO"], True, [[2016,2,4,"final"],[2017,2,14,"final"],[2018,2,5,"final"],[2019,2,2,"shortened_final"],[2020,1,7,"final"],[2021,1,7,"final"],[2022,1,2,"final"],[2023,1,7,"final"],[2024,1,8,"final"],[2025,1,2,"final"]]),
+    ("FR", "Rennes"): ("TOP4", ["l_3FJFUl","t_3Ng6PH"], True, [[2016,1,9,"final"],[2017,1,5,"final"],[2018,1,10,"final"],[2019,1,3,"shortened_final"],[2020,1,6,"final"],[2021,1,4,"final"],[2022,1,4,"final"],[2023,1,10,"final"],[2024,1,12,"final"],[2025,1,6,"final"]]),
+    ("IT", "Napoli"): ("TOP2", ["l_0ALvwF","t_2toJRF"], False, [[2016,1,3,"final"],[2017,1,2,"final"],[2018,1,2,"final"],[2019,1,7,"final"],[2020,1,5,"final"],[2021,1,3,"final"],[2022,1,1,"final"],[2023,1,10,"final"],[2024,1,1,"final"],[2025,1,2,"final"]]),
+    ("IT", "Lazio"): ("TOP3", ["l_0ALvwF","t_0KBH0z"], True, [[2016,1,5,"final"],[2017,1,5,"final"],[2018,1,8,"final"],[2019,1,4,"final"],[2020,1,6,"final"],[2021,1,5,"final"],[2022,1,2,"final"],[2023,1,7,"final"],[2024,1,7,"final"],[2025,1,9,"final"]]),
+    ("IT", "Roma"): ("TOP3", ["l_0ALvwF","t_0RhqmW"], True, [[2016,1,2,"final"],[2017,1,3,"final"],[2018,1,6,"final"],[2019,1,5,"final"],[2020,1,7,"final"],[2021,1,6,"final"],[2022,1,6,"final"],[2023,1,6,"final"],[2024,1,5,"final"],[2025,1,3,"final"]]),
+    ("IT", "Fiorentina"): ("TOP4", ["l_0ALvwF","t_3QzSiW"], True, [[2016,1,8,"final"],[2017,1,8,"final"],[2018,1,16,"final"],[2019,1,10,"final"],[2020,1,13,"final"],[2021,1,7,"final"],[2022,1,8,"final"],[2023,1,8,"final"],[2024,1,6,"final"],[2025,1,15,"final"]]),
+    ("IT", "Inter"): ("TOP1", ["l_0ALvwF","t_3CPHHF"], False, [[2016,1,7,"final"],[2017,1,4,"final"],[2018,1,4,"final"],[2019,1,2,"final"],[2020,1,1,"final"],[2021,1,2,"final"],[2022,1,3,"final"],[2023,1,1,"final"],[2024,1,2,"final"],[2025,1,1,"final"]]),
+    ("IT", "Milan"): ("TOP2", ["l_0ALvwF","t_1DYf1D"], True, [[2016,1,6,"final"],[2017,1,6,"final"],[2018,1,5,"final"],[2019,1,6,"final"],[2020,1,2,"final"],[2021,1,1,"final"],[2022,1,4,"final"],[2023,1,2,"final"],[2024,1,8,"final"],[2025,1,5,"final"]]),
+    ("IT", "Atalanta"): ("TOP3", ["l_0ALvwF","t_0r0zEG"], True, [[2016,1,4,"final"],[2017,1,7,"final"],[2018,1,3,"final"],[2019,1,3,"final"],[2020,1,3,"final"],[2021,1,8,"final"],[2022,1,5,"final"],[2023,1,4,"final"],[2024,1,3,"final"],[2025,1,7,"final"]]),
+    ("NL", "Ajax"): ("TOP1", ["l_4H43wr","t_3t08JG"], True, [[2016,1,2,"final"],[2017,1,2,"final"],[2018,1,1,"final"],[2019,1,1,"abandoned_standings"],[2020,1,1,"final"],[2021,1,1,"final"],[2022,1,3,"final"],[2023,1,5,"final"],[2024,1,2,"final"],[2025,1,5,"final"]]),
+    ("NL", "AZ Alkmaar"): ("TOP3", ["l_4H43wr","t_1cDwJb"], True, [[2016,1,6,"final"],[2017,1,3,"final"],[2018,1,4,"final"],[2019,1,2,"abandoned_standings"],[2020,1,3,"final"],[2021,1,5,"final"],[2022,1,4,"final"],[2023,1,4,"final"],[2024,1,5,"final"],[2025,1,7,"final"]]),
+    ("NL", "FC Twente"): ("TOP4", ["l_4H43wr","t_0Q0ym3"], True, [[2016,1,7,"final"],[2017,1,18,"final"],[2018,2,1,"final"],[2019,1,14,"abandoned_standings"],[2020,1,10,"final"],[2021,1,4,"final"],[2022,1,5,"final"],[2023,1,3,"final"],[2024,1,6,"final"],[2025,1,4,"final"]]),
+}
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -144,7 +165,10 @@ GENK_SOURCES = [
 
 def load(root):
     p = root / ARCHIVE
-    return json.loads(p.read_text()) if p.exists() else {}
+    data = json.loads(p.read_text()) if p.exists() else {}
+    supplemental = root / FR_IT_NL_REVIEW
+    data["fr_it_nl_review"] = json.loads(supplemental.read_text()) if supplemental.exists() else {}
+    return data
 
 
 def verify(d, registry, cutoff):
@@ -437,6 +461,50 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL", "UEL", "UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
+    elif r.get("review_basis") == FR_IT_NL_REF:
+        key = (d["country"], decision["club"])
+        approved = FR_IT_NL_TOPS.get(key)
+        review = registry.get("fr_it_nl_review", {})
+        if (not approved or review.get("schema") != "academy-ten-season-club-review-v1"
+                or review.get("review_date") != ES_DE_DATE or review.get("activation") is not False):
+            return None
+        reviewed_rows = [v for v in review.get("clubs", []) if (v.get("country"), v.get("club")) == key]
+        if len(reviewed_rows) != 1:
+            return None
+        h = reviewed_rows[0]
+        level, ids, exception, ranks = approved
+        if (reviewed != ES_DE_DATE or years != list(range(2021, 2026))
+                or decision.get("decision_date") != ES_DE_DATE or decision.get("decision_reference") != FR_IT_NL_REF
+                or h.get("decision_reference") != FR_IT_NL_REF or h.get("classification") != level
+                or h.get("historical_exception") is not exception or r.get("historical_exception") is not exception
+                or decision.get("historical_exception") is not exception or r["level"] != level
+                or [r.get("provider_league_id"), r.get("provider_team_id")] != ids
+                or [decision.get("league_id"), decision.get("team_id")] != ids
+                or decision.get("season") != "2026/2027" or not d.get("continuous_d1_five_seasons")):
+            return None
+        history = h.get("history", [])
+        if ([[v.get("season_start"), v.get("division"), v.get("rank"), v.get("status")] for v in history] != ranks
+                or r.get("ten_year_divisional_history") != history
+                or any(not isinstance(v.get("source_url"), str) or not v["source_url"].startswith("https://") for v in history)
+                or r.get("historical_title_evidence") != h.get("title")):
+            return None
+        expected = [[y, rank] for y, div, rank, status in ranks[-5:] if div == 1 and status == "final"]
+        actual = [[v["season"], v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or exception != (sum(rank <= 4 for _, rank in expected) < 4)):
+            return None
+        campaigns, absences = h.get("official_campaigns", []), h.get("documented_nonparticipation", [])
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [(v.get("entry_stage") if v["listed_qualified"] else "—") for v in q] != h.get("initial_competition_entries")
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"], v["competition"], v["status"], v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL", "UEL", "UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -457,7 +525,10 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
+        if r.get("review_basis") == FR_IT_NL_REF:
+            # Exact historical-review absence list already checked above.
+            pass
+        elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
         if europe:
