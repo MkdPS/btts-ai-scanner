@@ -10,6 +10,34 @@ class SeasonMarketTests(unittest.TestCase):
         self.data=json.loads((ROOT/"docs/belgium-transfermarkt-season-totals-2026-12-26.json").read_text())
         self.sporting=json.loads((ROOT/"experiments/academy/belgium_sporting_history.json").read_text())
 
+
+    def test_spain_five_complete_seasons(self):
+        tables = [t for t in load() if t["country"] == "ES"]
+        self.assertEqual([t["season_start"] for t in tables], list(range(2021, 2026)))
+        self.assertEqual([t["market_clubs"] for t in tables], [20] * 5)
+        self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
+        self.assertTrue(all(t["effective_date"] is None and not t["dated_relative_certified"] for t in tables))
+        self.assertTrue(all(t["source_access"] == "indexed_full_season_table" for t in tables))
+        ds = load_dossiers()
+        for name in ("Osasuna", "Real Betis", "Rayo Vallecano", "Real Sociedad",
+                     "Barcelona", "Atlético Madrid", "Valencia", "Getafe",
+                     "Athletic Club", "Real Madrid", "Villarreal", "Sevilla", "Celta Vigo"):
+            d = dossier("ES", 1, name, "2026/2027", "2026-12-28", ds)
+            self.assertEqual(d["comparable_season_market_years"], list(range(2021, 2026)), name)
+            self.assertTrue(d["final_rank_market_review_ready"], name)
+            self.assertFalse(d["certified"], name)
+        d = dossier("ES", 1, "Real Madrid", "2026/2027", "2026-12-28", ds)
+        self.assertEqual([r["rank_min"] for r in d["season_market_comparisons"]], [1] * 5)
+        self.assertEqual(dossier("ES", 1, "Real Madrid", "2026/2027", "2026-12-27", ds)["comparable_season_market_years"], [])
+        self.assertEqual(dossier("ES", 2, "Real Madrid", "2026/2027", "2026-12-28", ds)["comparable_season_market_years"], [])
+        self.assertFalse(dossier("ES", 1, "Levante", "2026/2027", "2026-12-28", ds)["final_rank_market_review_ready"])
+
+    def test_spain_requires_complete_round_robin_and_roster(self):
+        archive = json.loads((ROOT / "docs/spain-transfermarkt-season-totals-2026-12-28.json").read_text())
+        sporting = json.loads((ROOT / "experiments/academy/spain_sporting_history.json").read_text())
+        next(t for t in sporting["seasons"] if t["division"] == 1 and t["season_start"] == 2021)["rows"][0]["played"] = 37
+        self.assertFalse(compare(archive, sporting)[0]["historical_roster_matches_archive"])
+
     def test_france_five_seasons_rosters_and_final_ranks(self):
         tables=[t for t in load() if t["country"]=="FR"]
         self.assertEqual([t["market_clubs"] for t in tables],[20,20,18,18,18])
