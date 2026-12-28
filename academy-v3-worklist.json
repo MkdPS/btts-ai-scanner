@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T09:33:07.222461+00:00",
+  "updated_at": "2026-12-28T09:36:12.121231+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -48027,8 +48027,7 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "stake",
-        "appropriate_opponent"
+        "stake"
       ],
       "recent_match_ids": {
         "home": [
@@ -49409,6 +49408,439 @@
       "negative_top_evidence": null,
       "structural_admission": true,
       "structural_admission_basis": "expert_with_five_season_evidence",
+      "france_opponent_rank_evidence": {
+        "schema": "academy-lfp-opponent-rank-v1",
+        "scope": "opponent_rank_only",
+        "source": "https://ligue1.com/fr/calendar/ligue1",
+        "observed_at": "2026-12-28T09:36:12.121231+00:00",
+        "source_updated_at": null,
+        "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
+        "research_identity": {
+          "league_id": "l_3FJFUl",
+          "season": "2026/2027",
+          "home_team_id": "t_13gLEF",
+          "away_team_id": "t_0QUJ2Y"
+        },
+        "match_id": "m_3pUo04",
+        "standings": [
+          {
+            "team_id": "t_41iFW3",
+            "rank": 1,
+            "points": 35,
+            "played": 14,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "rank": 2,
+            "points": 26,
+            "played": 14,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "rank": 3,
+            "points": 24,
+            "played": 14,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "rank": 4,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_13gLEF",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "rank": 6,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "rank": 8,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "rank": 9,
+            "points": 21,
+            "played": 14,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5
+          },
+          {
+            "team_id": "t_38NVJO",
+            "rank": 10,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "rank": 11,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_3t6spd",
+            "rank": 12,
+            "points": 18,
+            "played": 14,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "rank": 13,
+            "points": 15,
+            "played": 14,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "rank": 14,
+            "points": 14,
+            "played": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "rank": 16,
+            "points": 13,
+            "played": 14,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "rank": 17,
+            "points": 11,
+            "played": 14,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "rank": 18,
+            "points": 8,
+            "played": 14,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10
+          }
+        ],
+        "archive_standings": [
+          {
+            "team_id": "t_41iFW3",
+            "played": 14,
+            "points": 35,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1,
+            "goals_for": 31,
+            "goals_against": 12,
+            "goal_difference": 19,
+            "administrative_delta": 0,
+            "rank_min": 1,
+            "rank_max": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "played": 14,
+            "points": 26,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5,
+            "goals_for": 29,
+            "goals_against": 18,
+            "goal_difference": 11,
+            "administrative_delta": -1,
+            "rank_min": 2,
+            "rank_max": 2
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "played": 14,
+            "points": 24,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 21,
+            "goals_against": 13,
+            "goal_difference": 8,
+            "administrative_delta": 0,
+            "rank_min": 3,
+            "rank_max": 3
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "played": 14,
+            "points": 23,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5,
+            "goals_for": 20,
+            "goals_against": 15,
+            "goal_difference": 5,
+            "administrative_delta": 0,
+            "rank_min": 4,
+            "rank_max": 6
+          },
+          {
+            "team_id": "t_13gLEF",
+            "played": 14,
+            "points": 23,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 18,
+            "goal_difference": 3,
+            "administrative_delta": 0,
+            "rank_min": 4,
+            "rank_max": 6
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "played": 14,
+            "points": 23,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5,
+            "goals_for": 32,
+            "goals_against": 30,
+            "goal_difference": 2,
+            "administrative_delta": 0,
+            "rank_min": 4,
+            "rank_max": 6
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "played": 14,
+            "points": 22,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4,
+            "goals_for": 16,
+            "goals_against": 13,
+            "goal_difference": 3,
+            "administrative_delta": 0,
+            "rank_min": 7,
+            "rank_max": 8
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "played": 14,
+            "points": 22,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4,
+            "goals_for": 14,
+            "goals_against": 11,
+            "goal_difference": 3,
+            "administrative_delta": 0,
+            "rank_min": 7,
+            "rank_max": 8
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "played": 14,
+            "points": 21,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5,
+            "goals_for": 23,
+            "goals_against": 17,
+            "goal_difference": 6,
+            "administrative_delta": 0,
+            "rank_min": 9,
+            "rank_max": 9
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "played": 14,
+            "points": 20,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6,
+            "goals_for": 22,
+            "goals_against": 19,
+            "goal_difference": 3,
+            "administrative_delta": 0,
+            "rank_min": 10,
+            "rank_max": 11
+          },
+          {
+            "team_id": "t_38NVJO",
+            "played": 14,
+            "points": 20,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6,
+            "goals_for": 25,
+            "goals_against": 20,
+            "goal_difference": 5,
+            "administrative_delta": 0,
+            "rank_min": 10,
+            "rank_max": 11
+          },
+          {
+            "team_id": "t_3t6spd",
+            "played": 14,
+            "points": 18,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4,
+            "goals_for": 20,
+            "goals_against": 20,
+            "goal_difference": 0,
+            "administrative_delta": 0,
+            "rank_min": 12,
+            "rank_max": 12
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "played": 14,
+            "points": 15,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5,
+            "goals_for": 17,
+            "goals_against": 24,
+            "goal_difference": -7,
+            "administrative_delta": 0,
+            "rank_min": 13,
+            "rank_max": 13
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "played": 14,
+            "points": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8,
+            "goals_for": 13,
+            "goals_against": 24,
+            "goal_difference": -11,
+            "administrative_delta": 0,
+            "rank_min": 14,
+            "rank_max": 14
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "played": 14,
+            "points": 13,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9,
+            "goals_for": 21,
+            "goals_against": 27,
+            "goal_difference": -6,
+            "administrative_delta": 0,
+            "rank_min": 15,
+            "rank_max": 16
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "played": 14,
+            "points": 13,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 16,
+            "goals_against": 29,
+            "goal_difference": -13,
+            "administrative_delta": 0,
+            "rank_min": 15,
+            "rank_max": 16
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "played": 14,
+            "points": 11,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9,
+            "goals_for": 13,
+            "goals_against": 30,
+            "goal_difference": -17,
+            "administrative_delta": 0,
+            "rank_min": 17,
+            "rank_max": 17
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "played": 14,
+            "points": 8,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 14,
+            "goals_against": 28,
+            "goal_difference": -14,
+            "administrative_delta": 0,
+            "rank_min": 18,
+            "rank_max": 18
+          }
+        ]
+      },
       "france_calendar_diagnostic": {
         "admission_use": false,
         "kickoff_verified": false,
@@ -49675,9 +50107,20 @@
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null,
-            "official_rank": null,
-            "ordinary_profile": false
+            "decision": true,
+            "official_rank": {
+              "rank_min": 10,
+              "rank_max": 11,
+              "official_rank": 11,
+              "league_size": 18,
+              "source": "https://ligue1.com/fr/calendar/ligue1",
+              "as_of": "2026-12-28T09:36:12.121231+00:00",
+              "source_updated_at": null,
+              "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
+              "basis": "official_observation_reconciled_rank_only"
+            },
+            "ordinary_profile": false,
+            "profile_basis": "approved_top4_lower_half_defensive_weakness"
           },
           "opponent_defensive_weakness": {
             "decision": true,
@@ -70798,7 +71241,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T09:33:07.222461+00:00",
+    "observed_at": "2026-12-28T09:36:12.121231+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -70819,7 +71262,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-28T09:33:07.222461+00:00",
+    "observed_at": "2026-12-28T09:36:12.121231+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "raw_parse_reason": "incomplete_or_duplicate_table",
@@ -70856,7 +71299,7 @@
   },
   "qualitative_coverage": {
     "outsider_offensive_behaviour": 0,
-    "appropriate_opponent": 0,
+    "appropriate_opponent": 1,
     "opponent_defensive_weakness": 3
   },
   "structural_target_priorities": [
@@ -71475,5 +71918,5 @@
     }
   },
   "source_commit": "dc0057623c21ede0ba6f134f28bb2ff035eaa667",
-  "archive_commit": "ce3cf3d61d1c1cb47e4d3b3b95c3a3fdd966aafb"
+  "archive_commit": "c4770a0e8275faf051133059fba145f03f887e0c"
 }
