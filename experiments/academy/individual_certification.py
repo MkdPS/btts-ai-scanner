@@ -89,6 +89,18 @@ ES_DE_BATCH = {
 }
 ES_DE_ABSENCES = {("DE", "RB Leipzig"): [{"season_start": 2025, "source_url": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-host-rb-leipzig-2025-26-new-season-opening-fixture-32821"}]}
 
+# Explicit user-approved exceptions only; no generic change to domestic recurrence.
+ES_DE_EXCEPTION_REF = "user_approved_es_de_eight_exceptions_2026-12-28"
+ES_DE_EXCEPTIONS = {
+    ("DE", "Bayer Leverkusen"): ["TOP2",["l_1Isor4","t_2lHR8t"],[[2016,12],[2017,5],[2018,4],[2019,5],[2020,6],[2021,3],[2022,6],[2023,1],[2024,2],[2025,6]],"https://www.statmuse.com/fc/club/bayer-leverkusen-240/history",{"title":"Champion de Bundesliga 2023/24 (sans défaite).","source_url":"https://www.bundesliga.com/en/bundesliga/news/the-incredible-numbers-behind-bayer-leverkusen-s-record-breaking-start-25633"},["EL-GS","CL-GS","EL-GS","CL-LS","CL-LS"],[[2021,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/"],[2022,"UCL","group","https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/"],[2023,"UEL","final","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/"],[2024,"UCL","round_of_16","https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/"],[2025,"UCL","round_of_16","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[]],
+    ("ES", "Real Betis"): ["TOP3",["l_0ErfuF","t_0HSzvM"],[[2016,15],[2017,6],[2018,10],[2019,15],[2020,6],[2021,5],[2022,6],[2023,7],[2024,6],[2025,5]],"https://www.statmuse.com/fc/club/real-betis-155/history",{"title":"Coupe du Roi 2022.","source_url":"https://www.laliga.com/noticias/palmares-copa-del-rey"},["EL-GS","EL-GS","EL-GS","CO-PO","EL-LS"],[[2021,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/"],[2022,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2023/clubs/"],[2023,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/"],[2024,"UECL","final","https://www.uefa.com/uefaconferenceleague/history/seasons/2025/clubs/"],[2025,"UEL","quarter_finals","https://www.uefa.com/uefaeuropaleague/history/seasons/2026/clubs/"]],[]],
+    ("ES", "Villarreal"): ["TOP4",["l_0ErfuF","t_4SV4jg"],[[2016,5],[2017,5],[2018,14],[2019,5],[2020,7],[2021,7],[2022,5],[2023,8],[2024,5],[2025,3]],"https://www.statmuse.com/fc/club/villarreal-162/history",{"title":"Ligue Europa 2020/21.","source_url":"https://www.uefa.com/uefaeuropaleague/news/0269-125f1aaaeb0d-c59e8a06ac14-1000--highlights-2021-final/"},["CL-GS","ECL-PO","EL-GS","—","CL-LS"],[[2021,"UCL","semi_final","https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/"],[2022,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/seasons/2023/clubs/"],[2023,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/"],[2025,"UCL","league_phase","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2025/clubs/"]}]],
+    ("ES", "Real Sociedad"): ["TOP3",["l_0ErfuF","t_1hKtUw"],[[2016,6],[2017,12],[2018,9],[2019,6],[2020,5],[2021,6],[2022,4],[2023,6],[2024,11],[2025,10]],"https://www.statmuse.com/fc/club/real-sociedad-franchise-157/history",{"title":"Coupe du Roi, éditions 2020 et 2026.","source_url":"https://www.laliga.com/noticias/palmares-copa-del-rey"},["EL-GS","EL-GS","CL-GS","EL-LS","—"],[[2021,"UEL","knockout_playoffs","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/"],[2022,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2023/clubs/"],[2023,"UCL","round_of_16","https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/"],[2024,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/"]],[{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2026/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2026/clubs/"]}]],
+    ("DE", "Eintracht Frankfurt"): ["TOP3",["l_1Isor4","t_0acTGj"],[[2016,11],[2017,8],[2018,7],[2019,9],[2020,5],[2021,11],[2022,7],[2023,6],[2024,3],[2025,8]],"https://www.statmuse.com/fc/club/eintracht-frankfurt-franchise-208/history",{"title":"Ligue Europa 2021/22.","source_url":"https://www.uefa.com/uefaeuropaleague/news/0272-1486886cbecc-29a90353e67a-1000--eintracht-frankfurt-meet-the-2021-22-uefa-europa-league-wi/"},["EL-GS","CL-GS","ECL-PO","EL-LS","CL-LS"],[[2021,"UEL","final","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/"],[2022,"UCL","round_of_16","https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/"],[2023,"UECL","knockout_playoffs","https://www.uefa.com/uefaconferenceleague/history/seasons/2024/clubs/"],[2024,"UEL","quarter_finals","https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/"],[2025,"UCL","league_phase","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[]],
+    ("ES", "Athletic Club"): ["TOP4",["l_0ErfuF","t_3kZPrE"],[[2016,7],[2017,16],[2018,8],[2019,11],[2020,10],[2021,8],[2022,8],[2023,5],[2024,4],[2025,12]],"https://www.statmuse.com/fc/club/atl%C3%A9tico-de-bilbao-143/history",{"title":"Coupe du Roi 2024.","source_url":"https://www.laliga.com/noticias/palmares-copa-del-rey"},["—","—","—","EL-LS","CL-LS"],[[2024,"UEL","semi_final","https://www.uefa.com/uefaeuropaleague/history/seasons/2025/clubs/"],[2025,"UCL","league_phase","https://www.uefa.com/uefachampionsleague/history/seasons/2026/clubs/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2022/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2022/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2022/clubs/"]},{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2023/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2023/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2023/clubs/"]},{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaeuropaleague/history/seasons/2024/clubs/","https://www.uefa.com/uefaconferenceleague/history/seasons/2024/clubs/"]}]],
+}
+ES_DE_EXCEPTION_ABSENCES = {key: row[7] for key, row in ES_DE_EXCEPTIONS.items()}
+
 BATCH_DATE = "2026-12-27"
 UNITED_HISTORY = [[y,r] for y,r in zip(range(2016,2026),[6,2,6,3,2,6,3,8,15,3])]
 UNITED_HISTORY_SOURCE = "https://fbref.com/en/squads/19538871/history/Manchester-United-Stats-and-History"
@@ -357,6 +369,37 @@ def verify(d, registry, cutoff):
                     or v["status"] not in ("final", "semi_final", "quarter_finals", "round_of_16", "group", "league_phase", "knockout_playoffs")
                     for v in campaigns)):
             return None
+    elif r.get("review_basis") == ES_DE_EXCEPTION_REF:
+        key = (d["country"], decision["club"])
+        approved = ES_DE_EXCEPTIONS.get(key)
+        if not approved:
+            return None
+        level, ids, history, history_source, title, entries, campaigns, absences = approved
+        if (reviewed != ES_DE_DATE or years != list(range(2021, 2026))
+                or decision.get("decision_date") != ES_DE_DATE
+                or decision.get("decision_reference") != ES_DE_EXCEPTION_REF
+                or decision.get("historical_exception") is not True
+                or r.get("historical_exception") is not True or r["level"] != level
+                or [r.get("provider_league_id"), r.get("provider_team_id")] != ids
+                or [decision.get("league_id"), decision.get("team_id")] != ids
+                or decision.get("season") != "2026/2027" or not d.get("continuous_d1_five_seasons")):
+            return None
+        actual = [[v["season"], v["rank"]] for v in d["official_final_observations"] if v["season"] in years]
+        if (actual != history[-5:] or r.get("five_year_ranks") != history[-5:]
+                or r.get("ten_year_ranks") != history or r.get("ten_year_rank_source") != history_source
+                or r.get("historical_title_evidence") != title):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [(v.get("entry_stage") if v["listed_qualified"] else "—") for v in q] != entries
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"], v["competition"], v["status"], v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL", "UEL", "UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -377,7 +420,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES}.get((d["country"],decision["club"])):
+        if absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES}.get((d["country"],decision["club"])):
             return None
     if (d["country"],decision["club"],r.get("review_basis")) == ("ZA","Orlando Pirates","user_approved_continental_seven_2026_12_27"):
         if europe:
