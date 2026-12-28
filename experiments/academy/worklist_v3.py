@@ -186,9 +186,9 @@ def main():
     from . import france_standings_crosscheck
     france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"))
     from . import france_calendar_v3
-    france_calendar_v3.enrich(result,now)
     from . import context_v3, official_fixtures_v3
     registry=context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh))
+    france_calendar_v3.enrich(result,now,scan_matches=scan.get("all_matches"),registry=registry)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
     context_v3.enrich(result,cache,registry,now)
     if args.events and args.stats_cache:
