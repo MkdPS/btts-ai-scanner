@@ -116,6 +116,7 @@ def build(scope, cache, now, datasets=None):
                 missing_market_years=d["missing_comparable_season_market_years"],
                 structural_market_requirement=d["structural_market_requirement"],
                 structural_pending=pending, documented_opponent=opponent, profile_resolved=resolved,
+                documented_opponent_basis=(d["ordinary_opponent_profile"].get("profile_basis","reviewed_register") if opponent else None),
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
                 european_qualification_coverage=d.get("european_qualification_coverage",[]),
@@ -129,6 +130,7 @@ def build(scope, cache, now, datasets=None):
         clubs=league["clubs"]
         league["coverage"]=dict(identities_resolved=sum(c["status"] in ("review_pending","certified","documented_opponent") for c in clubs),
             documented_opponents=sum(bool(c.get("documented_opponent")) for c in clubs),
+            automatic_hors_top=sum(c.get("documented_opponent_basis")=="user_approved_automatic_hors_top_2026-12-28" for c in clubs),
             resolved_profiles=sum(bool(c.get("profile_resolved")) for c in clubs),
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
             five_consistent_stage_years=sum(bool(c.get("consistent_stage_recurrence")) for c in clubs),
