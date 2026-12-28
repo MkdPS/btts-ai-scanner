@@ -17,6 +17,7 @@ SOURCE = "https://ligue1.com/fr/calendar/ligue1"
 CLUB = re.compile(r"/fr/club-sheet/l1_championship_club_(\d{4})_(\d+)/info")
 MATCH = re.compile(r"/fr/match-sheet/(l1_championship_match_\d+)")
 LABEL = re.compile(r"(.+?) contre (.+?), à (\d{1,2}H(?:\d{2})?)(?: sur .+)?")
+RESULT = re.compile(r"(.+?) contre (.+?), (\d+) - (\d+)")
 STANDING = re.compile(r"(\d+) (.+?) (\d+) (\d+) (\d+)-(\d+)-(\d+)")
 
 
@@ -66,12 +67,19 @@ def parse(html, local):
                               played=int(played), wins=int(wins), draws=int(draws), losses=int(losses)))
         else:
             match = LABEL.fullmatch(label)
-            require(match is not None, "non_prematch_or_unknown_card")
-            home, away, displayed_time = match.groups()
+            result = RESULT.fullmatch(label)
+            require(match is not None or result is not None, "non_prematch_or_unknown_card")
+            home, away = (match or result).groups()[:2]
             require(home in by_name and away in by_name and home != away, "unknown_card_club")
             cards.append(dict(official_fixture_id=MATCH.fullmatch(path)[1],
                               home_team_id=by_name[home], away_team_id=by_name[away],
-                              displayed_time=displayed_time, source_url="https://ligue1.com"+path))
+                              source_url="https://ligue1.com"+path))
+            if match:
+                cards[-1]["displayed_time"]=match[3]
+            else:
+                # A score label is NOT a final status. Verify against the
+                # finished provider archive before admitting a partial round.
+                cards[-1]["displayed_score"]=[int(result[3]),int(result[4])]
             if attrs.get("data-academy-day") and attrs.get("data-academy-round"):
                 cards[-1].update(displayed_day=attrs["data-academy-day"],
                                  displayed_round=attrs["data-academy-round"])
@@ -159,8 +167,12 @@ def render_public_calendar():
         raise ValueError("browser_render_unavailable") from exc
 
 
-def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None, registry=None):
+def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None, registry=None, archive=None, previous=None):
     rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
+    from .france_partial_slate_v3 import retained_checkpoint
+    checkpoint=retained_checkpoint(previous,now)
+    if checkpoint:
+        report["france_full_slate_evidence"]=checkpoint
     if report.get("status")!="fresh" or not rows:
         return report
     diag=dict(status="unavailable", source=SOURCE, admission_use=False,
@@ -205,7 +217,13 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
             return report
         if diag["collection_mode"]=="rendered_public_page" and registry is not None:
             from .france_slate_v3 import assemble
-            snapshot,why=assemble(table,cards,local,stamp,now,scan_matches,registry)
+            if any("displayed_score" in c for c in cards):
+                from .france_partial_slate_v3 import assemble_partial
+                snapshot,why=assemble_partial(table,cards,local,stamp,now,scan_matches,registry,archive,checkpoint)
+            else:
+                snapshot,why=assemble(table,cards,local,stamp,now,scan_matches,registry)
+                if snapshot:
+                    report["france_full_slate_evidence"]={"schema":"lfp-full-slate-v1","observed_at":now.isoformat(),"snapshot":snapshot}
             diag["slate_status"]=why
             if snapshot:
                 diag.update(kickoff_verified=True,admission_use=True,matched_fixtures=len(snapshot["fixtures"]))
@@ -216,7 +234,7 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
             if ident.get("season")!=local["season"] or row.get("side") not in ("home","away"):
                 continue
             hits=[c for c in cards if all(c[k]==ident.get(k) for k in ("home_team_id","away_team_id"))]
-            if len(hits)!=1:
+            if len(hits)!=1 or "displayed_score" in hits[0]:
                 continue
             from .france_rank_evidence_v3 import freeze
             evidence=freeze(row,table,local,stamp,now)
