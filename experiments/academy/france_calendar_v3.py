@@ -153,6 +153,10 @@ def enrich(report, now, fetch_html=fetch, render_html=None):
         stamp=timestamp(current["as_of"])
         require(stamp and stamp<=now and now-stamp<=timedelta(hours=24),"stale_archive")
         local=current["leagues"][LEAGUE]
+        from .france_stake_rules_v3 import approved_rules
+        rules=approved_rules(LEAGUE,local["season"],1,now)
+        if rules:
+            diag["approved_rules"]=rules
         stage="fetch"
         html=fetch_html()
         stage="parse"
