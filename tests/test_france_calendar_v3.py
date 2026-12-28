@@ -79,3 +79,29 @@ class TestCalendar(unittest.TestCase):
         d=r["france_official_calendar"]
         self.assertEqual((d["failure_stage"],d["reason"],d["http_status"]),("fetch","http_error",403))
         self.assertNotIn("private remote detail",str(d))
+
+    def test_rendered_fallback_only_for_expected_page_with_missing_dom(self):
+        html,_,r=fixture()
+        mod.enrich(r,NOW,lambda:"<title>Calendrier Ligue 1</title>",lambda:html)
+        d=r["france_official_calendar"]
+        self.assertEqual(d["status"],"table_agrees")
+        self.assertEqual(d["collection_mode"],"rendered_public_page")
+        self.assertFalse(d["admission_use"])
+        self.assertFalse(d["kickoff_verified"])
+
+    def test_no_render_for_denial_or_disagreement(self):
+        html,_,r=fixture()
+        mod.enrich(r,NOW,lambda:"<title>Access denied - Ligue 1</title>",lambda:self.fail("rendered denied page"))
+        self.assertEqual(r["france_official_calendar"]["status"],"unavailable")
+        _,_,r=fixture()
+        mod.enrich(r,NOW,lambda:html.replace("<div>35</div>","<div>34</div>",1),
+                   lambda:self.fail("rendered disagreement"))
+        self.assertEqual(r["france_official_calendar"]["status"],"table_disagrees")
+
+    def test_render_failure_stays_diagnostic(self):
+        _,_,r=fixture()
+        def missing():
+            raise ValueError("browser_render_unavailable")
+        mod.enrich(r,NOW,lambda:"<title>Ligue 1</title>",missing)
+        self.assertEqual(r["france_official_calendar"]["failure_stage"],"render")
+        self.assertEqual(r["france_official_calendar"]["reason"],"browser_render_unavailable")
