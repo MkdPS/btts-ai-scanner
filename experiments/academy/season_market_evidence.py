@@ -66,6 +66,15 @@ FR_ALIASES = {
     "AJ Auxerre": "Auxerre",
     "Le Havre AC": "Le Havre"
 }
+DE_ALIASES = {
+    "Bayer 04 Leverkusen": "Bayer Leverkusen",
+    "TSG 1899 Hoffenheim": "TSG Hoffenheim",
+    "1.FSV Mainz 05": "1. FSV Mainz 05",
+    "1.FC Union Berlin": "1. FC Union Berlin",
+    "1.FC Köln": "1. FC Köln",
+    "SV Werder Bremen": "Werder Bremen",
+    "1.FC Heidenheim 1846": "1. FC Heidenheim"
+}
 ES_ALIASES = {
     "Real Madrid": "Real Madrid CF",
     "FC Barcelone": "FC Barcelona",
@@ -92,7 +101,8 @@ ES_ALIASES = {
     "FC Elche": "Elche CF",
     "UD Levante": "Levante UD"
 }
-CONFIG = {("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
+CONFIG = {("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
+          ("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
           ("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
           ("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
           ("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
@@ -322,7 +332,9 @@ def compare(dataset, sporting):
                   and t.get("division") == key[1]
                   and (t.get("stage") in ("regular_stage","regular_season")
                        or (key in (("IT",1),("ES",1)) and t.get("stage") is None and len(t.get("rows",[])) == 20
-                           and all(r.get("played") == 38 for r in t["rows"])))
+                           and all(r.get("played") == 38 for r in t["rows"]))
+                       or (key == ("DE",1) and t.get("stage") is None and len(t.get("rows",[])) == 18
+                           and all(r.get("played") == 34 for r in t["rows"])))
                   and t.get("source_type") in ("official_final_table","secondary_final_table")]
         historical = [r.get("club") for r in tables[0]["rows"]] if len(tables) == 1 else []
         historic_set = set(historical)
