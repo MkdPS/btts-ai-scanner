@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-28T21:27:04.479948+00:00",
+  "updated_at": "2026-12-28T21:27:46.751157+00:00",
   "cache_generated_at": "2026-12-28T02:56:53.696976+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -30271,22 +30271,47 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "missing_rank_years": [],
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 0,
+            "top_two": 0,
+            "top_three": 1,
+            "top_four": 2
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -30295,31 +30320,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -30374,16 +30392,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Atalanta BC",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.transfermarkt.com/serie-a/spieltagtabelle/wettbewerb/IT1/saison_id/2021",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Atalanta BC",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2022-23/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Atalanta BC",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2023-24/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Atalanta BC",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2024-25/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Atalanta BC",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2025-26/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 7
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -30401,22 +30484,47 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "missing_rank_years": [],
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 1,
+            "top_two": 2,
+            "top_three": 2,
+            "top_four": 3
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -30425,37 +30533,30 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
           "profile_resolved": false,
           "documented_opponent_basis": null,
-          "archived_market_count": 0,
+          "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
             {
@@ -30504,16 +30605,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "AC Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.transfermarkt.com/serie-a/spieltagtabelle/wettbewerb/IT1/saison_id/2021",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "AC Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2022-23/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "AC Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2023-24/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "AC Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2024-25/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "AC Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2025-26/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 5
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -32876,25 +33042,50 @@
           "team_id": "t_3CPHHF",
           "club": "Inter",
           "status": "review_pending",
-          "priority": "standard",
+          "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
+          "missing_rank_years": [],
           "consistent_stage_recurrence": [],
           "official_final_years": [],
           "official_final_recurrence": null,
-          "secondary_final_years": [],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
+          "secondary_final_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "secondary_final_recurrence": {
+            "stage": "overall_final",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "titles": 2,
+            "top_two": 4,
+            "top_three": 5,
+            "top_four": 5
+          },
+          "final_rank_market_review_ready": true,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -32903,37 +33094,30 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
           "profile_resolved": false,
           "documented_opponent_basis": null,
-          "archived_market_count": 0,
+          "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
             {
@@ -32982,16 +33166,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Inter Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.transfermarkt.com/serie-a/spieltagtabelle/wettbewerb/IT1/saison_id/2021",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Inter Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2022-23/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Inter Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2023-24/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Inter Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2024-25/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Inter Milan",
+              "evidence": {
+                "archive": "italy_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.sportsmole.co.uk/football/Serie-A/2025-26/table.html",
+                "source_type": "secondary_final_table",
+                "stage": "archived_single_stage",
+                "ranked_clubs": 20
+              },
+              "rank_in_archived_stage": 1
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -34009,21 +34258,21 @@
         "documented_opponents": 2,
         "automatic_hors_top": 2,
         "resolved_profiles": 3,
-        "five_single_rank_years": 8,
+        "five_single_rank_years": 11,
         "five_consistent_stage_years": 0,
         "five_official_final_years": 0,
-        "five_secondary_final_years": 8,
-        "final_rank_market_review_ready": 8,
+        "five_secondary_final_years": 11,
+        "final_rank_market_review_ready": 11,
         "ten_official_final_years": 0,
-        "sporting_screen": 1,
+        "sporting_screen": 2,
         "approved_decisions": 1,
-        "market_evidence": 17,
-        "five_comparable_market_years": 8,
-        "market_requirement_documented": 8,
+        "market_evidence": 20,
+        "five_comparable_market_years": 11,
+        "market_requirement_documented": 11,
         "sporting_context": 1,
         "five_european_qualification_years": 20,
         "division_transition_evidence": 9,
-        "five_documented_division_years": 17,
+        "five_documented_division_years": 20,
         "clubs_with_documented_other_division_years": 9,
         "clubs_with_market_gaps_explained_by_other_division": 9,
         "dated_comparable_market_evidence": 0
@@ -56882,22 +57131,42 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 0,
+              "top_three": 0,
+              "top_four": 0
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -56906,31 +57175,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -56985,16 +57247,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Silkeborg IF",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/359736/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Silkeborg IF",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/387486/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Silkeborg IF",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/413505/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Silkeborg IF",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/444453/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Silkeborg IF",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/473806/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 11
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -57220,22 +57547,42 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 1,
+              "top_three": 1,
+              "top_four": 2
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -57244,31 +57591,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -57323,16 +57663,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "FC Nordsjælland",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/359736/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 10
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "FC Nordsjælland",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/387486/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "FC Nordsjælland",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/413505/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "FC Nordsjælland",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/444453/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "FC Nordsjælland",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/473806/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 6
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -57814,25 +58219,45 @@
           "team_id": "t_4eCFHQ",
           "club": "FC København",
           "status": "review_pending",
-          "priority": "standard",
+          "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 3,
+              "top_three": 4,
+              "top_four": 4
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -57841,31 +58266,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -57920,16 +58338,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "F.C. København",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/359736/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "F.C. København",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/387486/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "F.C. København",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/413505/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "F.C. København",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/444453/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "F.C. København",
+              "evidence": {
+                "archive": "denmark_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.dbu.dk/resultater/pulje/473806/stilling",
+                "source_type": "official_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 12
+              },
+              "rank_in_archived_stage": 7
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -58157,21 +58640,21 @@
         "documented_opponents": 0,
         "automatic_hors_top": 0,
         "resolved_profiles": 1,
-        "five_single_rank_years": 5,
-        "five_consistent_stage_years": 5,
+        "five_single_rank_years": 8,
+        "five_consistent_stage_years": 8,
         "five_official_final_years": 0,
         "five_secondary_final_years": 1,
         "final_rank_market_review_ready": 1,
         "ten_official_final_years": 0,
-        "sporting_screen": 0,
+        "sporting_screen": 1,
         "approved_decisions": 1,
-        "market_evidence": 8,
-        "five_comparable_market_years": 5,
-        "market_requirement_documented": 5,
+        "market_evidence": 10,
+        "five_comparable_market_years": 8,
+        "market_requirement_documented": 8,
         "sporting_context": 1,
         "five_european_qualification_years": 12,
         "division_transition_evidence": 2,
-        "five_documented_division_years": 7,
+        "five_documented_division_years": 10,
         "clubs_with_documented_other_division_years": 2,
         "clubs_with_market_gaps_explained_by_other_division": 2,
         "dated_comparable_market_evidence": 0
@@ -63821,25 +64304,45 @@
           "team_id": "t_3rpdJh",
           "club": "Olympiacos",
           "status": "review_pending",
-          "priority": "standard",
+          "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 3,
+              "top_three": 5,
+              "top_four": 5
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -63848,31 +64351,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -63927,16 +64423,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Olympiakos Piraeus",
+              "evidence": {
+                "archive": "greece_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesg/grk2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Olympiakos Piraeus",
+              "evidence": {
+                "archive": "greece_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesg/grk2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Olympiakos Piraeus",
+              "evidence": {
+                "archive": "greece_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://rsssf.org/tablesg/grk2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Olympiakos Piraeus",
+              "evidence": {
+                "archive": "greece_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesg/grk2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Olympiakos Piraeus",
+              "evidence": {
+                "archive": "greece_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesg/grk2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 2
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -64446,21 +65007,21 @@
         "documented_opponents": 0,
         "automatic_hors_top": 0,
         "resolved_profiles": 1,
-        "five_single_rank_years": 3,
-        "five_consistent_stage_years": 3,
+        "five_single_rank_years": 4,
+        "five_consistent_stage_years": 4,
         "five_official_final_years": 0,
         "five_secondary_final_years": 1,
         "final_rank_market_review_ready": 1,
         "ten_official_final_years": 0,
-        "sporting_screen": 0,
+        "sporting_screen": 1,
         "approved_decisions": 1,
         "market_evidence": 12,
-        "five_comparable_market_years": 7,
-        "market_requirement_documented": 7,
+        "five_comparable_market_years": 8,
+        "market_requirement_documented": 8,
         "sporting_context": 1,
         "five_european_qualification_years": 14,
         "division_transition_evidence": 1,
-        "five_documented_division_years": 5,
+        "five_documented_division_years": 6,
         "clubs_with_documented_other_division_years": 2,
         "clubs_with_market_gaps_explained_by_other_division": 2,
         "dated_comparable_market_evidence": 0
@@ -68012,22 +68573,42 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 1,
+              "top_three": 1,
+              "top_four": 1
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -68036,31 +68617,24 @@
             2024,
             2025
           ],
-          "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years": [],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
+            "status": "documented",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
               2024,
               2025
             ],
+            "missing_seasons": [],
             "source_independent_certification": false
           },
           "structural_pending": [
             "stable_historical_identity_and_final_stages",
             "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
             "independent_structural_certification"
           ],
           "documented_opponent": false,
@@ -68115,16 +68689,81 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Farul Constanța",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Farul Constanța",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Farul Constanța",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Farul Constanța",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 10
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Farul Constanța",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 11
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
@@ -68402,12 +69041,13 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
-            2024,
+            2024
+          ],
+          "missing_rank_years": [
             2025
           ],
           "consistent_stage_recurrence": [],
@@ -68417,7 +69057,12 @@
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "ten_year_official_final_recurrence": null,
-          "comparable_market_years": [],
+          "comparable_market_years": [
+            2021,
+            2022,
+            2023,
+            2024
+          ],
           "comparable_dated_market_years": [],
           "missing_dated_market_years": [
             2021,
@@ -68427,22 +69072,19 @@
             2025
           ],
           "missing_market_years": [
-            2021,
-            2022,
-            2023,
-            2024,
             2025
           ],
           "structural_market_requirement": {
             "policy": "seasonal_comparisons_v1",
             "status": "incomplete",
             "exact_valuation_date_required": false,
-            "documented_seasons": [],
-            "missing_seasons": [
+            "documented_seasons": [
               2021,
               2022,
               2023,
-              2024,
+              2024
+            ],
+            "missing_seasons": [
               2025
             ],
             "source_independent_certification": false
@@ -68505,23 +69147,118 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
-            2022,
-            2023,
-            2024,
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 10
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2025,
+              "division": 2,
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesr/roem2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 22
+              },
+              "rank_in_archived_stage": 2
+            }
+          ],
+          "documented_other_division_years": [
             2025
           ],
+          "missing_market_years_explained_by_other_division": [
+            2025
+          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Sepsi OSK Sfântu Gheorghe",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "romania_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesr/roem2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesr/roem2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 22
+              }
+            }
+          ],
           "certified_level": null,
           "certified": false
         },
@@ -69560,23 +70297,23 @@
         "documented_opponents": 0,
         "automatic_hors_top": 0,
         "resolved_profiles": 1,
-        "five_single_rank_years": 1,
-        "five_consistent_stage_years": 1,
+        "five_single_rank_years": 2,
+        "five_consistent_stage_years": 2,
         "five_official_final_years": 0,
         "five_secondary_final_years": 1,
         "final_rank_market_review_ready": 1,
         "ten_official_final_years": 0,
         "sporting_screen": 0,
         "approved_decisions": 1,
-        "market_evidence": 4,
-        "five_comparable_market_years": 4,
-        "market_requirement_documented": 4,
+        "market_evidence": 6,
+        "five_comparable_market_years": 5,
+        "market_requirement_documented": 5,
         "sporting_context": 1,
         "five_european_qualification_years": 16,
-        "division_transition_evidence": 0,
-        "five_documented_division_years": 1,
-        "clubs_with_documented_other_division_years": 0,
-        "clubs_with_market_gaps_explained_by_other_division": 0,
+        "division_transition_evidence": 1,
+        "five_documented_division_years": 3,
+        "clubs_with_documented_other_division_years": 1,
+        "clubs_with_market_gaps_explained_by_other_division": 1,
         "dated_comparable_market_evidence": 0
       }
     },
@@ -69934,12 +70671,13 @@
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
-            2022,
             2023,
-            2024,
+            2024
+          ],
+          "missing_rank_years": [
+            2022,
             2025
           ],
           "consistent_stage_recurrence": [],
@@ -70039,20 +70777,170 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Maccabi Petah-Tikva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 13
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Maccabi Petah-Tikva",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Maccabi Petah-Tikva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Maccabi Petah-Tikva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2025,
+              "division": 2,
+              "club": "Maccabi Petah-Tikva",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 1
+            }
+          ],
+          "documented_other_division_years": [
             2022,
             2025
           ],
+          "missing_market_years_explained_by_other_division": [
+            2022,
+            2025
+          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Maccabi Petah-Tikva",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "to_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              }
+            },
+            {
+              "club": "Maccabi Petah-Tikva",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              }
+            },
+            {
+              "club": "Maccabi Petah-Tikva",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "to_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              }
+            }
+          ],
           "certified_level": null,
           "certified": false
         },
@@ -70992,18 +71880,32 @@
           "team_id": "t_2saIo8",
           "club": "Maccabi Tel Aviv",
           "status": "review_pending",
-          "priority": "standard",
+          "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 2,
+              "top_three": 5,
+              "top_four": 5
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
@@ -71097,7 +71999,78 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Maccabi Tel-Aviv",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Maccabi Tel-Aviv",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Maccabi Tel-Aviv",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Maccabi Tel-Aviv",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Maccabi Tel-Aviv",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
@@ -71323,18 +72296,32 @@
           "team_id": "t_3A3W9Z",
           "club": "Hapoel Beer Sheva",
           "status": "review_pending",
-          "priority": "standard",
+          "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
-          "rank_observation_years": [],
-          "missing_rank_years": [
+          "rank_observation_years": [
             2021,
             2022,
             2023,
             2024,
             2025
           ],
-          "consistent_stage_recurrence": [],
+          "missing_rank_years": [],
+          "consistent_stage_recurrence": [
+            {
+              "stage": "regular_stage",
+              "seasons": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "top_two": 4,
+              "top_three": 5,
+              "top_four": 5
+            }
+          ],
           "official_final_years": [],
           "official_final_recurrence": null,
           "secondary_final_years": [],
@@ -71428,7 +72415,78 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Hapoel Be'er-Sheva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Hapoel Be'er-Sheva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Hapoel Be'er-Sheva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Hapoel Be'er-Sheva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Hapoel Be'er-Sheva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 1
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
@@ -71933,23 +72991,23 @@
         "documented_opponents": 0,
         "automatic_hors_top": 0,
         "resolved_profiles": 1,
-        "five_single_rank_years": 5,
-        "five_consistent_stage_years": 5,
+        "five_single_rank_years": 7,
+        "five_consistent_stage_years": 7,
         "five_official_final_years": 0,
         "five_secondary_final_years": 1,
         "final_rank_market_review_ready": 1,
         "ten_official_final_years": 0,
-        "sporting_screen": 0,
+        "sporting_screen": 2,
         "approved_decisions": 1,
         "market_evidence": 12,
         "five_comparable_market_years": 7,
         "market_requirement_documented": 7,
         "sporting_context": 1,
         "five_european_qualification_years": 14,
-        "division_transition_evidence": 1,
-        "five_documented_division_years": 5,
-        "clubs_with_documented_other_division_years": 1,
-        "clubs_with_market_gaps_explained_by_other_division": 1,
+        "division_transition_evidence": 2,
+        "five_documented_division_years": 8,
+        "clubs_with_documented_other_division_years": 2,
+        "clubs_with_market_gaps_explained_by_other_division": 2,
         "dated_comparable_market_evidence": 0
       }
     },
@@ -75834,6 +76892,28 @@
       "country": "IT",
       "division": 1,
       "league_id": "l_0ALvwF",
+      "team_id": "t_0r0zEG",
+      "club": "Atalanta",
+      "tier": 2,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "country": "IT",
+      "division": 1,
+      "league_id": "l_0ALvwF",
       "team_id": "t_2O0E6I",
       "club": "Bologna",
       "tier": 2,
@@ -75878,8 +76958,52 @@
       "country": "IT",
       "division": 1,
       "league_id": "l_0ALvwF",
+      "team_id": "t_3CPHHF",
+      "club": "Inter",
+      "tier": 2,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "country": "IT",
+      "division": 1,
+      "league_id": "l_0ALvwF",
       "team_id": "t_0KBH0z",
       "club": "Lazio",
+      "tier": 2,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "country": "IT",
+      "division": 1,
+      "league_id": "l_0ALvwF",
+      "team_id": "t_1DYf1D",
+      "club": "Milan",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -76247,6 +77371,70 @@
         2024,
         2025
       ]
+    },
+    {
+      "country": "DK",
+      "division": 1,
+      "league_id": "l_49Zmno",
+      "team_id": "t_4eCFHQ",
+      "club": "FC København",
+      "tier": 3,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": []
+    },
+    {
+      "country": "GR",
+      "division": 1,
+      "league_id": "l_3xwVF2",
+      "team_id": "t_3rpdJh",
+      "club": "Olympiacos",
+      "tier": 3,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": []
+    },
+    {
+      "country": "IL",
+      "division": 1,
+      "league_id": "l_16Sq13",
+      "team_id": "t_3A3W9Z",
+      "club": "Hapoel Beer Sheva",
+      "tier": 3,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": []
+    },
+    {
+      "country": "IL",
+      "division": 1,
+      "league_id": "l_16Sq13",
+      "team_id": "t_2saIo8",
+      "club": "Maccabi Tel Aviv",
+      "tier": 3,
+      "approved_level": null,
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": []
     }
   ],
   "certified_leagues": 0,
@@ -76265,21 +77453,21 @@
       "identities_resolved": 427,
       "documented_opponents": 50,
       "resolved_profiles": 91,
-      "five_single_rank_years": 151,
-      "five_consistent_stage_years": 100,
-      "final_rank_market_review_ready": 118,
+      "five_single_rank_years": 161,
+      "five_consistent_stage_years": 107,
+      "final_rank_market_review_ready": 121,
       "approved_decisions": 43,
-      "market_evidence": 223,
-      "five_comparable_market_years": 142,
-      "market_requirement_documented": 142,
+      "market_evidence": 230,
+      "five_comparable_market_years": 150,
+      "market_requirement_documented": 150,
       "sporting_context": 45,
       "five_european_qualification_years": 248,
-      "division_transition_evidence": 66,
-      "five_documented_division_years": 248,
-      "clubs_with_documented_other_division_years": 118,
-      "clubs_with_market_gaps_explained_by_other_division": 118,
-      "five_secondary_final_years": 65,
-      "sporting_screen": 2,
+      "division_transition_evidence": 68,
+      "five_documented_division_years": 260,
+      "clubs_with_documented_other_division_years": 120,
+      "clubs_with_market_gaps_explained_by_other_division": 120,
+      "five_secondary_final_years": 68,
+      "sporting_screen": 7,
       "automatic_hors_top": 9,
       "five_official_final_years": 54,
       "ten_official_final_years": 5,
@@ -76294,5 +77482,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "f7191917b25335dd2c1329e1c1fd21505c74122c"
+  "archive_commit": "8bad3ced9165065a4fffb6724d92c53d6cd195a8"
 }
