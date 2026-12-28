@@ -25,6 +25,19 @@ MARKET_CODES = {
 # Exact provider names, not heuristic/substring joins. These are supported by
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
+    # Exact current provider names matched to historical league roster names.
+    ("GR", 1, "OFI Crete"): ("OFI Heraklion",),
+    ("GR", 1, "Panetolikos"): ("Panaitolikos Agriniou",),
+    ("GR", 1, "AEK Athens"): ("AEK (Athinai)",),
+    ("GR", 1, "Panathinaikos"): ("Panathinaïkos",),
+    ("RO", 1, "CFR Cluj"): ("CFR 1907 Cluj",),
+    ("RO", 1, "Universitatea Craiova"): ("CS Universitatea Craiova",),
+    ("RO", 1, "UTA Arad"): ("AFC UTA Arad",),
+    ("NL", 1, "NEC Nijmegen"): ("NEC",),
+    ("NL", 1, "SC Heerenveen"): ("Heerenveen",),
+    ("TR", 1, "Gaziantep FK"): ("Gaziantep Futbol Kulübü",),
+    ("ZA", 1, "AmaZulu FC"): ("AmaZulu",),
+    ("ZA", 1, "Mamelodi Sundowns FC"): ("Mamelodi Sundowns",),
     # Exact current provider names reconciled with archived country tables.
     ("IT", 1, "Inter"): ("Inter Milan",),
     ("IT", 1, "Milan"): ("AC Milan",),
