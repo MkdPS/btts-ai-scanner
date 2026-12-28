@@ -105,3 +105,12 @@ class TestCalendar(unittest.TestCase):
         mod.enrich(r,NOW,lambda:"<title>Ligue 1</title>",missing)
         self.assertEqual(r["france_official_calendar"]["failure_stage"],"render")
         self.assertEqual(r["france_official_calendar"]["reason"],"browser_render_unavailable")
+
+    def test_score_card_is_not_assumed_finished(self):
+        html,local,r=fixture()
+        html=html.replace("Brest contre OM, à 21H sur Ligue 1+ 3","Brest contre OM, 1 - 0")
+        _,cards,_=mod.parse(html,local)
+        self.assertEqual(cards[0]["displayed_score"],[1,0])
+        self.assertNotIn("status",cards[0])
+        mod.enrich(r,NOW,lambda:html)
+        self.assertFalse(r["france_official_calendar"]["kickoff_verified"])
