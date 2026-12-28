@@ -21,7 +21,7 @@ class SpainGermanyQualificationTests(unittest.TestCase):
             self.assertEqual([r["season_start"] for r in q], list(range(2021, 2026)), name)
             self.assertEqual([r["season_start"] for r in q if r["listed_qualified"]], years, name)
             self.assertTrue(all(r["reviewed_date"] == "2026-12-28" for r in q))
-            self.assertIsNone(d["ordinary_opponent_profile"], name)
+            self.assertEqual(d["ordinary_opponent_profile"] is not None, name not in ("Real Madrid", "Bayern München"), name)
         self.assertEqual(dossier("ES", 1, "Getafe", "2026/2027", "2026-12-27", self.ds)["european_qualification_coverage"], [])
 
     def test_three_automatic_opponents_exactly_bound(self):
@@ -43,5 +43,6 @@ class SpainGermanyQualificationTests(unittest.TestCase):
         d = dossier("ES", 1, "Valencia", "2026/2027", "2026-12-28", self.ds)
         self.assertEqual(d["user_expert_validation"]["expert_classification"], "HORS_TOP")
         self.assertTrue(d["final_rank_market_review_ready"])
-        self.assertIsNone(d["ordinary_opponent_profile"])
+        self.assertEqual(d["ordinary_opponent_profile"]["classification"], "HORS_TOP")
+        self.assertEqual(d["ordinary_opponent_profile"]["profile_basis"], "user_approved_es_de_fourteen_2026-12-28")
         self.assertFalse(d["certified"])
