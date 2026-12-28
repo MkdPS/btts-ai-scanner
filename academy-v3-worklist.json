@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T10:13:01.514017+00:00",
+  "updated_at": "2026-12-28T10:13:39.530465+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -50116,7 +50116,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-28T10:13:01.514017+00:00",
+        "observed_at": "2026-12-28T10:13:39.530465+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-28T02:56:53.696976+00:00",
         "research_identity": {
@@ -65352,7 +65352,7 @@
     "ldem_D1": 4,
     "ldem_D2": 2
   },
-  "scan_generated_at": "2026-12-28T10:04:50.356867+00:00",
+  "scan_generated_at": "2026-12-28T10:13:17.180571+00:00",
   "history_generated_at": "2026-12-28T02:56:53.696976+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -72727,7 +72727,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T10:13:01.514017+00:00",
+    "observed_at": "2026-12-28T10:13:39.530465+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -72744,58 +72744,9 @@
       "reference_ahead_clubs": []
     }
   },
-  "france_official_calendar": {
-    "status": "table_agrees",
-    "source": "https://ligue1.com/fr/calendar/ligue1",
-    "admission_use": true,
-    "observed_at": "2026-12-28T10:13:01.514017+00:00",
-    "source_updated_at": null,
-    "kickoff_verified": true,
-    "approved_rules": {
-      "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
-      "rules_basis": "user_approved_flashscore_zones_2026_12_28",
-      "boundaries": [
-        {
-          "rank": 1,
-          "kind": "title"
-        },
-        {
-          "rank": 3,
-          "kind": "champions_league"
-        },
-        {
-          "rank": 4,
-          "kind": "champions_league"
-        },
-        {
-          "rank": 5,
-          "kind": "europa"
-        },
-        {
-          "rank": 6,
-          "kind": "conference"
-        },
-        {
-          "rank": 15,
-          "kind": "survival"
-        },
-        {
-          "rank": 16,
-          "kind": "playoff"
-        }
-      ]
-    },
-    "raw_parse_reason": "incomplete_or_duplicate_table",
-    "collection_mode": "rendered_public_page",
-    "matching_clubs": 18,
-    "differences": [],
-    "official_cards": 9,
-    "slate_status": "verified",
-    "matched_fixtures": 9
-  },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-28T10:13:01.514017+00:00",
+    "observed_at": "2026-12-28T10:13:39.530465+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -73133,6 +73084,55 @@
         }
       ]
     }
+  },
+  "france_official_calendar": {
+    "status": "table_agrees",
+    "source": "https://ligue1.com/fr/calendar/ligue1",
+    "admission_use": true,
+    "observed_at": "2026-12-28T10:13:39.530465+00:00",
+    "source_updated_at": null,
+    "kickoff_verified": true,
+    "approved_rules": {
+      "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+      "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+      "boundaries": [
+        {
+          "rank": 1,
+          "kind": "title"
+        },
+        {
+          "rank": 3,
+          "kind": "champions_league"
+        },
+        {
+          "rank": 4,
+          "kind": "champions_league"
+        },
+        {
+          "rank": 5,
+          "kind": "europa"
+        },
+        {
+          "rank": 6,
+          "kind": "conference"
+        },
+        {
+          "rank": 15,
+          "kind": "survival"
+        },
+        {
+          "rank": 16,
+          "kind": "playoff"
+        }
+      ]
+    },
+    "raw_parse_reason": "incomplete_or_duplicate_table",
+    "collection_mode": "rendered_public_page",
+    "matching_clubs": 18,
+    "differences": [],
+    "official_cards": 9,
+    "slate_status": "verified",
+    "matched_fixtures": 9
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -73780,6 +73780,6 @@
       "outside_optional_window": 4
     }
   },
-  "source_commit": "0e1679a4a1fd37b213d64ea0711a3f3fc3aafea7",
+  "source_commit": "8d9772153e2e2a563cfca644c389ff712720df75",
   "archive_commit": "8cf6689eb918f71b9a0d4a86a940dfdacb67259a"
 }
