@@ -1,8 +1,8 @@
-"""Public LFP calendar + table diagnostic; never supplies admission evidence.
+"""Public LFP calendar + table reconciliation; explicit dated slate required.
 
 A single read of the official calendar reconciles the whole roster, current
-points and nine cards. Times displayed by the site can depend on browser
-timezone; no kickoff or sporting boundary is certified from this page.
+points and nine cards. Only a rendered, explicitly dated and independently
+matched full unstarted slate can supply context; the raw fallback remains diagnostic.
 """
 from datetime import timedelta
 from html.parser import HTMLParser
@@ -32,7 +32,7 @@ class Links(HTMLParser):
         attrs = dict(attrs)
         href = attrs.get("href", "")
         if CLUB.fullmatch(href) or MATCH.fullmatch(href):
-            self.anchor = (href, attrs.get("aria-label", ""), [])
+            self.anchor = (href, attrs.get("aria-label", ""), [], attrs)
 
     def handle_data(self, data):
         if self.anchor is not None and data.strip():
@@ -54,7 +54,7 @@ def parse(html, local):
     parser = Links()
     parser.feed(html)
     table, cards = [], []
-    for path, label, words in parser.links:
+    for path, label, words, attrs in parser.links:
         club = CLUB.fullmatch(path)
         if club:
             require(local["season"] == f"{club[1]}/{int(club[1])+1}", "wrong_season")
@@ -72,6 +72,9 @@ def parse(html, local):
             cards.append(dict(official_fixture_id=MATCH.fullmatch(path)[1],
                               home_team_id=by_name[home], away_team_id=by_name[away],
                               displayed_time=displayed_time, source_url="https://ligue1.com"+path))
+            if attrs.get("data-academy-day") and attrs.get("data-academy-round"):
+                cards[-1].update(displayed_day=attrs["data-academy-day"],
+                                 displayed_round=attrs["data-academy-round"])
     require(len(table)==18 and {r["team_id"] for r in table}==set(archive)
             and [r["rank"] for r in table]==list(range(1,19)), "incomplete_or_duplicate_table")
     require(len(cards)==9 and len({c["official_fixture_id"] for c in cards})==9
@@ -127,7 +130,23 @@ def render_public_calendar():
                 if page.url!=SOURCE:
                     raise ValueError("browser_response_unavailable")
                 html="".join(page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)"))
-                html+="".join(page.locator(cards).evaluate_all("(els) => els.map(e => e.outerHTML)"))
+                html+="".join(page.locator(cards).evaluate_all("""(els) => els.map(e => {
+                    // Date heading is the preceding nonempty sibling of the
+                    // card group, not a global day or a guessed calendar day.
+                    const group=e.parentElement?.parentElement;
+                    let previous=group?.previousElementSibling;
+                    while (previous && !previous.innerText.trim())
+                        previous=previous.previousElementSibling;
+                    const day=previous?.innerText.trim() || "";
+                    const rounds=document.querySelectorAll('main button[aria-label="Sélectionner une journée"]');
+                    const round=rounds.length===1 ? rounds[0].innerText.trim() : "";
+                    const copy=e.cloneNode(true);
+                    if (day && round) {
+                        copy.setAttribute("data-academy-day",day);
+                        copy.setAttribute("data-academy-round",round);
+                    }
+                    return copy.outerHTML;
+                })"""))
                 if len(html.encode("utf-8"))>2_000_000:
                     raise ValueError("oversized_official_response")
                 return html
@@ -140,7 +159,7 @@ def render_public_calendar():
         raise ValueError("browser_render_unavailable") from exc
 
 
-def enrich(report, now, fetch_html=fetch, render_html=None):
+def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None, registry=None):
     rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
     if report.get("status")!="fresh" or not rows:
         return report
@@ -184,6 +203,13 @@ def enrich(report, now, fetch_html=fetch, render_html=None):
                     official_cards=len(cards))
         if differences:
             return report
+        if diag["collection_mode"]=="rendered_public_page" and registry is not None:
+            from .france_slate_v3 import assemble
+            snapshot,why=assemble(table,cards,local,stamp,now,scan_matches,registry)
+            diag["slate_status"]=why
+            if snapshot:
+                diag.update(kickoff_verified=True,admission_use=True,matched_fixtures=len(snapshot["fixtures"]))
+                registry.setdefault("snapshots",[]).append(snapshot)
         by_id={r["team_id"]:r for r in table}
         for row in rows:
             ident=row["research_identity"]
@@ -199,7 +225,7 @@ def enrich(report, now, fetch_html=fetch, render_html=None):
             target=by_id[ident[row["side"]+"_team_id"]]
             nearby={r["team_id"] for r in table if r["team_id"]!=target["team_id"] and
                     abs(r["points"]-target["points"])<=3}
-            row["france_calendar_diagnostic"]=dict(admission_use=False,kickoff_verified=False,
+            row["france_calendar_diagnostic"]=dict(admission_use=diag["admission_use"],kickoff_verified=diag["kickoff_verified"],
                 source=SOURCE, target_rank=target["rank"], target_points=target["points"],
                 target_card=hits[0], nearby_clubs=[r for r in table if r["team_id"] in nearby],
                 nearby_cards=[c for c in cards if nearby.intersection((c["home_team_id"],c["away_team_id"]))])
