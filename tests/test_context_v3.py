@@ -85,3 +85,60 @@ class ContextTests(unittest.TestCase):
                 dict(confirmed=False,reviewed_at="2026-12-19T05:00:00Z"),
                 dict(confirmed=True,reviewed_at="2026-12-20T06:00:00Z")]
         self.assertEqual(active_registry({"fixture_checks":checks},NOW)["fixture_checks"],checks)
+
+    def targeted_case(self):
+        from datetime import timedelta
+        now=NOW+timedelta(days=1)
+        r=copy.deepcopy(self.r);s=copy.deepcopy(self.s)
+        r["kickoff_datetime_utc"]="2026-12-28T16:30:00Z"
+        s.update(as_of="2026-12-28T05:30:00Z",calendar_mode="targeted",completed_match_reconciled=True)
+        s["fixtures"]=s["fixtures"][:1]
+        s["fixtures"][0]["kickoff_datetime_utc"]=r["kickoff_datetime_utc"]
+        return r,s,now
+
+    def test_targeted_gap_zero_to_four_without_guessing_ties(self):
+        r,s,now=self.targeted_case()
+        for gap in (0,1,2,3,4):
+            s["standings"][2]["points"]=32-gap
+            result=official_context(r,s,now)
+            self.assertTrue(result["fixture"])
+            if gap<=2:
+                self.assertTrue(result["stake"],gap)
+                self.assertEqual(result["evidence"]["urgency"],"maximum" if gap<=1 else "strong")
+                self.assertEqual(result["evidence"]["calendar_mode"],"targeted")
+            else:
+                self.assertIsNone(result["stake"],gap)
+        # Same approved threshold for conquest, but LDEM cannot gain a place.
+        s["standings"][2]["points"]=31
+        r["side"]="away"
+        self.assertEqual(official_context(r,s,now)["evidence"]["direction"],"gain")
+        r["method"]="ldem"
+        self.assertIsNone(official_context(r,s,now)["stake"])
+
+    def test_targeted_missing_direct_competitor_and_contradictions(self):
+        r,s,now=self.targeted_case()
+        self.assertTrue(official_context(r,s,now)["stake"])
+        s["standings"][3]["points"]=29  # can overtake the target at 32 with 3, or tie
+        self.assertIsNone(official_context(r,s,now)["stake"])
+        # Once the relevant competitor is verified, no E/F fixture needed.
+        f=copy.deepcopy(self.s["fixtures"][1]);f["kickoff_datetime_utc"]=r["kickoff_datetime_utc"]
+        s["fixtures"].append(f)
+        self.assertTrue(official_context(r,s,now)["stake"])
+        for altered in (dict(s,completed_match_reconciled=False),dict(s,as_of="2026-12-26T05:30:00Z"),
+                        dict(s,season="2027/2028"),dict(s,fixtures=s["fixtures"]+[s["fixtures"][0]]),
+                        dict(s,calendar_source="https://example.org")):
+            self.assertIsNone(official_context(r,altered,now)["stake"])
+        # Old observation dates cannot activate the newly approved mode.
+        self.assertIsNone(official_context(self.r,dict(self.s,calendar_mode="targeted",completed_match_reconciled=True),NOW)["stake"])
+
+    def test_targeted_snapshot_cannot_override_negative_fixture_review(self):
+        from experiments.academy.context_v3 import enrich
+        r,s,now=self.targeted_case()
+        league=r["research_identity"]["league_id"]
+        cache={"leagues":{league:{"teams":dict.fromkeys("ABCDEF",{})}}}
+        r["missing"]=["league_fixture_verification","stake"]
+        report={"status":"fresh","rows":[r]}
+        enrich(report,cache,{"snapshots":[s],"fixture_checks":[{"match_id":"m","confirmed":False}]},now)
+        self.assertIsNone(r["official_context_snapshot"])
+        self.assertIsNone(r["automatic_context"]["official"]["stake"])
+        self.assertIn("stake",r["missing"])
