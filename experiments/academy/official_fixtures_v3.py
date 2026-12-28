@@ -13,7 +13,7 @@ from urllib.error import URLError
 from zoneinfo import ZoneInfo
 from .official_standings_v3 import LEAGUE, ALIASES, SOURCE as TABLE_SOURCE
 from .complementary_v3 import NoRedirect
-from .context_v3 import active_registry, verified_fixture
+from .context_v3 import TARGETED_APPROVAL_DATE, active_registry, verified_fixture
 from app.prospective_audit import timestamp
 
 SOURCE = "https://spfl.co.uk/league/premiership/fixtures"
@@ -302,6 +302,83 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
         diagnostic["reason"]="invalid_round_evidence";return None
 
 
+def assemble_targeted_snapshot(report,cache,cards,scan_matches,registry,now):
+    """Same-day SPFL fallback using exact independent cards, not a guessed round.
+
+    Reuse the reconciled table and cards already fetched. In this adapter only
+    matches on the same local calendar date as the candidate are combined;
+    other split-day rounds require explicit round evidence. The context engine
+    proves coverage of the specific target's direct competitors separately.
+    """
+    diag={"status":"not_verified","source":SOURCE}
+    report["targeted_calendar_collection"]=diag
+    if now.date().isoformat()<TARGETED_APPROVAL_DATE:return None
+    try:
+        table=report.get("official_table_crosscheck",{})
+        lc=cache["leagues"][LEAGUE]; season=lc["season"]; roster=set(lc["teams"])
+        day=now.astimezone(LONDON).date();asof=timestamp(table.get("as_of"))
+        if (season!=RULES_SEASON or len(roster)!=12 or not asof or not asof<=now
+                or now-asof>timedelta(hours=24) or table.get("status")!="verified"
+                or table.get("official") is not True or table.get("completed_match_reconciled") is not True
+                or table.get("source")!=TABLE_SOURCE or table.get("league_id")!=LEAGUE or table.get("season")!=season):
+            diag["reason"]="fresh_reconciled_official_table_required";return None
+        if any(s.get("league_id")==LEAGUE and s.get("season")==season
+               for s in active_registry(registry,now).get("snapshots",[])):
+            diag["reason"]="explicit_snapshot_present";return None
+        standings=table["standings"]
+        if (len(standings)!=12 or {r["team_id"] for r in standings}!=roster
+            or [r["rank_min"] for r in standings]!=list(range(1,13))
+            or any(r["rank_min"]!=r["rank_max"] or type(r["played"]) is not int or type(r["points"]) is not int for r in standings)):
+            diag["reason"]="table_identity_or_rank_mismatch";return None
+        if not isinstance(scan_matches,list):return None
+        raw=[];ids=Counter(r.get("match_id") for r in scan_matches if isinstance(r,dict))
+        for r in scan_matches:
+            if not isinstance(r,dict):continue
+            ident=r.get("research_identity") or {}
+            if ident.get("league_id")!=LEAGUE or ident.get("season")!=season:continue
+            kick=timestamp(r.get("kickoff_datetime_utc"))
+            if not kick:return None
+            # No inference from live points or intervening matches after the
+            # table timestamp. The next fresh reconciliation can unblock it.
+            if asof<kick<=now or (kick<=now and kick.astimezone(LONDON).date()==day and r.get("status")!="finished"):
+                diag["reason"]="match_started_since_table";return None
+            if kick.astimezone(LONDON).date()==day and kick>now:
+                raw.append(r)
+        round_id="spfl-targeted-date:"+day.isoformat()
+        selected=[c for c in cards if timestamp(c["kickoff_datetime_utc"]).astimezone(LONDON).date()==day]
+        if not selected:
+            diag["reason"]="no_upcoming_same_day_official_cards";return None
+        if any(n!=1 for n in Counter(c[k] for c in selected for k in ("home_team_id","away_team_id")).values()):
+            diag["reason"]="conflicting_official_cards";return None
+        matched=[]
+        for c in selected:
+            h,a=c["home_team_id"],c["away_team_id"]
+            if c.get("season")!=season or h==a or not {h,a}<=roster:return None
+            matches=[r for r in raw if all(r["research_identity"].get(k)==c[k] for k in ("season","home_team_id","away_team_id"))
+                  and timestamp(r["kickoff_datetime_utc"])==timestamp(c["kickoff_datetime_utc"])]
+            if len(matches)!=1:continue
+            r=matches[0];mid=r.get("match_id")
+            if (not mid or ids[mid]!=1 or r.get("status")!="not_started" or r.get("date_missing_from_provider") is not False):continue
+            # A second provider fixture for either club today is ambiguous.
+            if any(other is not r and {h,a}.intersection((other["research_identity"].get("home_team_id"),other["research_identity"].get("away_team_id"))) for other in raw):continue
+            reviews=[ev for ev in registry.get("fixture_checks",[]) if ev.get("match_id")==mid]
+            if reviews and (len(reviews)!=1 or not verified_fixture({**r,"division":1},reviews[0],now)
+                or reviews[0].get("official_fixture_id",c["official_fixture_id"])!=c["official_fixture_id"]):continue
+            matched.append({**c,"match_id":mid,"round_id":round_id,"status":"not_started"})
+        if (not matched or len({c["official_fixture_id"] for c in matched})!=len(matched)
+            or any(n!=1 for n in Counter(c[k] for c in matched for k in ("home_team_id","away_team_id")).values())):
+            diag["reason"]="ambiguous_or_missing_cards";return None
+        snapshot=dict(league_id=LEAGUE,season=season,division=1,verified=True,completed_match_reconciled=True,
+            calendar_mode="targeted",as_of=asof.isoformat(),table_source=TABLE_SOURCE,calendar_source=SOURCE,
+            calendar_sources=sorted({c.get("source_url",SOURCE) for c in matched}),rules_source=RULES_SOURCE,round_id=round_id,
+            standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
+            fixtures=matched,boundaries=[dict(rank=1,kind="title"),dict(rank=10,kind="survival")])
+        diag.update(status="collected",matched_fixtures=len(matched),round_id=round_id)
+        return snapshot
+    except (KeyError,AttributeError,TypeError,ValueError):
+        diag["reason"]="invalid_targeted_evidence";return None
+
+
 def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None,fetch_club=None):
     rows=[r for r in report.get("rows",[]) if r.get("research_identity",{}).get("league_id")==LEAGUE]
     if report.get("status")!="fresh" or not rows:
@@ -341,5 +418,7 @@ def collect(report,cache,registry,now,fetch=fetch_spfl,*,scan_matches=None,fetch
     report["official_fixture_collection"]={"status":"collected","source":SOURCE,
         "official_cards":len(cards),"verified_matches":len(checks),**supplement}
     snapshot=assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now)
+    if snapshot is None and now.date().isoformat()>=TARGETED_APPROVAL_DATE:
+        snapshot=assemble_targeted_snapshot(report,cache,cards,scan_matches,registry,now)
     return {**registry,"fixture_checks":[*original,*checks],
             "snapshots":[*registry.get("snapshots",[]),*([snapshot] if snapshot else [])]}

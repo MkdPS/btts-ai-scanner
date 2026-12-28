@@ -211,6 +211,35 @@ class FixtureTests(unittest.TestCase):
             self.assertIsNone(f.assemble_daily_snapshot(report,self.cache,cards,raw,
                 {**self.registry,"snapshots":[blocked]},self.now))
 
+    def test_targeted_collector_reuses_partial_calendar_and_reconciled_table(self):
+        _,cards,raw,report=self.complete_day()
+        self.now=datetime(2026,12,28,17,tzinfo=timezone.utc)
+        day="Monday 28th December 2026"
+        for c,r in zip(cards,raw):
+            c["kickoff_datetime_utc"]="2026-12-28T19:45:00+00:00"
+            r["kickoff_datetime_utc"]=c["kickoff_datetime_utc"]
+        self.row["kickoff_datetime_utc"]=cards[0]["kickoff_datetime_utc"]
+        report["official_table_crosscheck"]["as_of"]="2026-12-28T13:56:00Z"
+        html=card(id="g100",day=day)
+        reg=f.collect(report,self.cache,self.registry,self.now,lambda:html,scan_matches=raw)
+        self.assertEqual(len(reg["snapshots"]),1)
+        self.assertEqual(reg["snapshots"][0]["calendar_mode"],"targeted")
+        self.assertEqual(report["targeted_calendar_collection"]["matched_fixtures"],1)
+        context_v3.enrich(report,self.cache,reg,self.now)
+        self.assertTrue(self.row["automatic_context"]["official"]["stake"])
+        self.assertEqual(self.row["missing"],[])
+        # Another direct competitor now needs its own official card.
+        report["official_table_crosscheck"]["standings"][2]["points"]=30
+        reg=f.collect(report,self.cache,self.registry,self.now,lambda:html,scan_matches=raw)
+        context_v3.enrich(report,self.cache,reg,self.now)
+        self.assertIsNone(self.row["automatic_context"]["official"]["stake"])
+        # Duplicate/contradictory fixture, stale table, and explicit refusal.
+        self.assertIsNone(f.assemble_targeted_snapshot(report,self.cache,cards[:1]*2,raw,self.registry,self.now))
+        bad={**self.registry,"fixture_checks":[{"match_id":"m","confirmed":False}]}
+        self.assertIsNone(f.assemble_targeted_snapshot(report,self.cache,cards[:1],raw,bad,self.now))
+        report["official_table_crosscheck"]["as_of"]="2026-12-26T13:56:00Z"
+        self.assertIsNone(f.assemble_targeted_snapshot(report,self.cache,cards[:1],raw,self.registry,self.now))
+
 
 if __name__=="__main__":
     unittest.main()

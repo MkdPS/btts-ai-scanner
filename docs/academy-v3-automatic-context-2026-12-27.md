@@ -89,3 +89,36 @@ Les cas sans preuve restent en revue, et une revue contradictoire prévaut.
   comme catégories historiques à la date de chaque rencontre.
   Les trois règles sont des preuves positives ; absence ne vaut pas échec
   ni validation. Les contrôles sont recalculés à l'admission.
+
+## Simplification approuvée le 28 décembre 2026 — chantier #127
+
+Pour les nouvelles observations seulement, le moteur accepte une preuve
+`calendar_mode: targeted` (classement officiel complet et rapproché de
+l'historique, `completed_match_reconciled: true`, actualisé depuis moins de
+24h, règles de la saison datées et calendrier officiel des équipes concernées).
+La preuve intégrale de journée reste compatible. On vérifie le match et tous
+les concurrents à +/- 3 points du club cible, car aucun autre club ne peut
+inverser leur ordre relatif avec un seul résultat de championnat. Chaque
+concurrent doit être couvert par exactement un match de la journée confirmé;
+les équipes éloignées n'imposent plus de collecte. Les scénarios victoire,
+nul et défaite respectent les oppositions directes et calculent les rangs
+possibles sans supposer de résultat. Aucune validation sur l'écart seul.
+
+Urgence maximale : 0–1 point ; forte : 2–3 ; au-delà : non admissible.
+Le jour même, une égalité dépendant du départage ne suffit pas à valider
+l'enjeu sans preuve spécifique : une revue indépendante reste nécessaire.
++0,5 TOP défend ou gagne ; LDEM défend seulement. Les barrages peuvent être
+modélisés si leur frontière est documentée pour la saison. Les autres
+critères obligatoires et la règle pré-match restent identiques.
+
+Pilote SPFL : si la journée entière n'est pas vérifiée, une preuve partielle
+est produite à partir du classement officiel déjà rapproché (<24h) et des
+cartes officielles déjà collectées, croisées avec les identités/horaire de
+PitchAPI le même jour local. Aucun appel réseau ajouté. En cas de journées
+réparties sur plusieurs jours, une preuve de tour officiel est nécessaire;
+la collecte pilote ne suppose pas de numéro de journée. Un match commencé
+après la mise à jour ou une contradiction bloque la validation. Le pilote
+conserve seulement les frontières de titre et maintien direct déjà sourcées.
+Les autres championnats nécessitent encore un collecteur indépendant ou une
+preuve ciblée documentée dans le registre. Aucun pari n'est autorisé par le
+seul classement calculé ou par un ancien instantané.

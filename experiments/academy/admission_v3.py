@@ -216,7 +216,7 @@ def build(state,work,reviews,archive,now):
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
                 production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,
-                counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
+                counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,targeted_calendar_collection=work.get("targeted_calendar_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [])
 
 def main():
     p=argparse.ArgumentParser()
