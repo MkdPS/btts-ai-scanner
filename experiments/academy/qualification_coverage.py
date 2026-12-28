@@ -11,6 +11,30 @@ STAGES = {"CL-GS","CL-LS","CL-Q2","CL-Q2nc","CL-Q3nc","CL-PO",
 STAGES.update({'CL-Q1', 'EL-Q3', 'CL-Q2nc', 'EL-Q2', 'CL-Q2', 'ECL-Q3', 'CL-LS', 'CL-Q3nc', 'EL-Q1', 'CL-GS', 'EL-GS', 'EL-LS', 'CO-PO', 'CL-Q3', 'ECL-Q2', 'EL-PO', 'CL-PO', 'ECL-PO', 'CO-Q2'})
 
 
+# Exact, association-scoped aliases for the qualification-list source only.
+# Do not treat orthographic differences as evidence of nonparticipation.
+ENTRY_ALIASES = {
+    "PT": (("Santa Clara", "CD Santa Clara"),),
+    "IT": (("Inter", "Inter Milan"), ("Milan", "AC Milan"), ("Atalanta", "Atalanta BC")),
+    "NL": (("FC Twente", "FC Twente Enschede"),),
+    "TR": (("Beşiktaş", "Besiktas"), ("Başakşehir", "Istanbul Basaksehir")),
+    "DK": (("FC København", "F.C. København"), ("AGF", "AGF Aarhus"),
+           ("Silkeborg", "Silkeborg IF"), ("Nordsjælland", "FC Nordsjælland"), ("Viborg", "Viborg FF")),
+    "GR": (("Olympiacos", "Olympiakos Piraeus"),),
+    "IL": (("Maccabi Tel Aviv", "Maccabi Tel-Aviv"), ("Hapoel Beer Sheva", "Hapoel Beer-Sheva"),
+           ("Maccabi Petah Tikva", "Maccabi Petah-Tikva")),
+    "RO": (("Farul Constanţa", "Farul Constanta"), ("Sepsi", "Sepsi OSK")),
+}
+
+
+def entry_names(country, exact):
+    names = set(exact)
+    for aliases in ENTRY_ALIASES.get(country, ()):
+        if names.intersection(aliases):
+            names.update(aliases)
+    return names
+
+
 def load(root):
     p=root/ARCHIVE
     data = json.loads(p.read_text()) if p.exists() else {}
@@ -28,6 +52,7 @@ def for_club(archive, country, division, exact, years, cutoff):
     if (country not in COUNTS or division != 1 or archive.get("schema")!="academy-european-qualification-country-v1"
             or archive.get("review_date")!=expected_date or cutoff<archive["review_date"]):
         return []
+    exact = entry_names(country, exact)
     output=[]
     for y in sorted(set(years)&set(range(2021,2026))):
         tables=[t for t in archive.get("tables",[]) if (t.get("country"),t.get("season_start"))==(country,y)]
