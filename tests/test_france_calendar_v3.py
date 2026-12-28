@@ -62,8 +62,20 @@ class TestCalendar(unittest.TestCase):
         _,_,r=fixture()
         mod.enrich(r,NOW,lambda:"<html>no cards</html>")
         self.assertEqual(r["france_official_calendar"]["status"],"unavailable")
+        self.assertEqual(r["france_official_calendar"]["reason"],"incomplete_or_duplicate_table")
+        self.assertEqual(r["france_official_calendar"]["failure_stage"],"parse")
 
     def test_no_fetch_for_unrelated_report(self):
         r=dict(status="fresh",rows=[])
         mod.enrich(r,NOW,lambda:self.fail("unexpected fetch"))
         self.assertNotIn("france_official_calendar",r)
+
+    def test_http_status_only_never_raw_error(self):
+        from urllib.error import HTTPError
+        _,_,r=fixture()
+        def fail():
+            raise HTTPError(mod.SOURCE,403,"private remote detail",{},None)
+        mod.enrich(r,NOW,fail)
+        d=r["france_official_calendar"]
+        self.assertEqual((d["failure_stage"],d["reason"],d["http_status"]),("fetch","http_error",403))
+        self.assertNotIn("private remote detail",str(d))
