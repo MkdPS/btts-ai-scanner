@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-28T08:44:56.562152+00:00",
+  "updated_at": "2026-12-28T09:11:32.351211+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -69984,7 +69984,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T08:44:56.562152+00:00",
+    "observed_at": "2026-12-28T09:11:32.351211+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -70015,6 +70015,11 @@
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
     "reason": "same_day_reconciled_table_required"
+  },
+  "targeted_calendar_collection": {
+    "status": "not_verified",
+    "source": "https://spfl.co.uk/league/premiership/fixtures",
+    "reason": "no_upcoming_same_day_official_cards"
   },
   "context_coverage": {
     "disparity_verified": 2,
@@ -70642,5 +70647,5 @@
     }
   },
   "source_commit": "8cf4c8f0448346917ffc36d0b6a21eaf014830e4",
-  "archive_commit": "7202d30df1c18173b73ec1b1683ee5ef181fb0ed"
+  "archive_commit": "bd500587499a00e1693cb4a2ce94410de198d0dd"
 }

@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-28T08:44:58.073148+00:00",
+  "updated_at": "2026-12-28T09:11:33.677484+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-28T08:44:33.313174+00:00",
   "history_generated_at": "2026-12-28T02:56:53.696976+00:00",
@@ -35295,8 +35295,8 @@
           "appropriate_opponent": 28,
           "opponent_defensive_weakness": 26,
           "relative_strength": 26,
-          "league_fixture_verification": 19,
-          "approved_structural_levels": 26
+          "approved_structural_levels": 26,
+          "league_fixture_verification": 19
         }
       },
       "team_goal_D2": {
@@ -35306,11 +35306,11 @@
         },
         "missing_criteria": {
           "relative_strength": 24,
-          "league_fixture_verification": 24,
-          "stake": 24,
-          "appropriate_opponent": 24,
           "approved_structural_levels": 24,
-          "opponent_defensive_weakness": 24
+          "stake": 24,
+          "league_fixture_verification": 24,
+          "opponent_defensive_weakness": 24,
+          "appropriate_opponent": 24
         }
       },
       "ldem_D1": {
@@ -35320,10 +35320,10 @@
         },
         "missing_criteria": {
           "relative_strength": 4,
-          "league_fixture_verification": 4,
+          "approved_structural_levels": 4,
           "stake": 4,
-          "outsider_offensive_behaviour": 4,
-          "approved_structural_levels": 4
+          "league_fixture_verification": 4,
+          "outsider_offensive_behaviour": 4
         }
       },
       "ldem_D2": {
@@ -35333,10 +35333,10 @@
         },
         "missing_criteria": {
           "relative_strength": 2,
-          "league_fixture_verification": 2,
+          "approved_structural_levels": 2,
           "stake": 2,
-          "outsider_offensive_behaviour": 2,
-          "approved_structural_levels": 2
+          "league_fixture_verification": 2,
+          "outsider_offensive_behaviour": 2
         }
       }
     }
@@ -35488,7 +35488,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-28T08:44:56.562152+00:00",
+    "observed_at": "2026-12-28T09:11:32.351211+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -35520,6 +35520,11 @@
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
     "reason": "same_day_reconciled_table_required"
+  },
+  "targeted_calendar_collection": {
+    "status": "not_verified",
+    "source": "https://spfl.co.uk/league/premiership/fixtures",
+    "reason": "no_upcoming_same_day_official_cards"
   },
   "structural_target_priorities": [
     {
