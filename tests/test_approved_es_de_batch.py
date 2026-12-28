@@ -49,11 +49,23 @@ class ApprovedSpainGermanyBatchTests(unittest.TestCase):
         broken["european_qualification_coverage"].pop()
         self.assertIsNone(opponent_profiles.verify(broken, self.ds[8], "2026-12-28"))
 
-    def test_other_eight_remain_unclassified(self):
+    def test_other_eight_remain_unclassified_before_approval(self):
         for country, name in (("DE","Bayer Leverkusen"), ("ES","Real Betis"),
                 ("ES","Villarreal"), ("ES","Real Sociedad"), ("DE","Eintracht Frankfurt"),
                 ("ES","Athletic Club"), ("DE","VfB Stuttgart"), ("ES","Sevilla")):
-            d = dossier(country, 1, name, "2026/2027", "2026-12-28", self.ds)
+            d = dossier(country, 1, name, "2026/2027", "2026-12-27", self.ds)
             self.assertIsNone(d["user_expert_validation"])
             self.assertFalse(d["certified"])
             self.assertIsNone(d["ordinary_opponent_profile"])
+
+    def test_exact_eight_new_decisions(self):
+        for country, name, level, league, team in [["DE","Bayer Leverkusen","TOP2","l_1Isor4","t_2lHR8t"],["ES","Real Betis","TOP3","l_0ErfuF","t_0HSzvM"],["ES","Villarreal","TOP4","l_0ErfuF","t_4SV4jg"],["ES","Real Sociedad","TOP3","l_0ErfuF","t_1hKtUw"],["DE","Eintracht Frankfurt","TOP3","l_1Isor4","t_0acTGj"],["ES","Athletic Club","TOP4","l_0ErfuF","t_3kZPrE"],["DE","VfB Stuttgart","HORS_TOP","l_1Isor4","t_0iJNOA"],["ES","Sevilla","HORS_TOP","l_0ErfuF","t_4XayA9"]]:
+            with self.subTest(club=name):
+                d = dossier(country, 1, name, "2026/2027", "2026-12-28", self.ds)
+                self.assertEqual(d["user_expert_validation"]["expert_classification"], level)
+                if level == "HORS_TOP":
+                    self.assertTrue(opponent_profiles.bound(d, league, team, "2026/2027"))
+                    self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
+                else:
+                    self.assertEqual(d["user_approved_level"], level)
+                    self.assertIsNone(d["ordinary_opponent_profile"])
