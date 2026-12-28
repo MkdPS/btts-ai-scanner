@@ -492,6 +492,12 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                             proof=dict(team_id=tid,league_id=league,season=season,classification=expert,
                                        decision_date=e["decision_date"],decision_reference=e["decision_reference"],
                                        comparative_seasons=d["expected_seasons"])
+                    if status == "unknown":
+                        from .recent_opponent_exceptions import evidence as recent_exception
+                        exception=recent_exception(d,league,season,tid,name,now.date().isoformat())
+                        if exception:
+                            status="expert_recent_only_ordinary"
+                            proof=exception
                     g["opponent_structure"] = {"status": status, "level": level if status in ("certified_top","expert_documented_top") else None,
                                                "as_of": now.date().isoformat(),
                                                "basis": "current_structural_registry_not_historical_rank"}
