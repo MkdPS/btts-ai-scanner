@@ -12,8 +12,38 @@ from app.prospective_audit import timestamp
 from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, valid_date, expert_bound
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
+from .d1_scope import DOCUMENTARY, SEASON
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
+
+# The official league lists were rechecked on 2026-12-28 and match the
+# previously documented exact provider-ID/name crosswalk. This is a dated
+# roster review only, NOT fresh standings, fixture validation or certification.
+PRIORITY_ROSTER_REVIEW = {
+    ("BE", 1, "l_2L6d1F"): ("https://www.proleague.be/jpl-clubs", 18),
+    ("CH", 1, "l_4d6Bwl"): ("https://play.sfl.ch/fr", 12),
+}
+PRIORITY_ROSTER_REVIEWED = "2026-12-28"
+
+
+def priority_roster_comparison(country, division, provider, season, teams, cutoff):
+    proof = PRIORITY_ROSTER_REVIEW.get((country, division, provider))
+    if not proof or season != SEASON or not valid_date(cutoff) or cutoff < PRIORITY_ROSTER_REVIEWED:
+        return None
+    source, expected_count = proof
+    roster = DOCUMENTARY[provider]["roster"]
+    if len(roster) != expected_count or not isinstance(teams, dict):
+        return None
+    missing = sorted(set(roster) - set(teams))
+    extra = sorted(set(teams) - set(roster))
+    mismatched = sorted(tid for tid in set(roster) & set(teams)
+                        if not isinstance(teams[tid], dict)
+                        or teams[tid].get("team_name") != roster[tid][0])
+    return dict(status="matched_dated_official_roster" if not (missing or extra or mismatched) else "roster_mismatch",
+                source_url=source, reviewed_date=PRIORITY_ROSTER_REVIEWED, season=season,
+                expected_teams=expected_count, matched_teams=expected_count-len(missing)-len(mismatched),
+                missing_ids=missing, unexpected_ids=extra, mismatched_name_ids=mismatched,
+                strict_certification=False)
 
 
 def recurrence(d):
@@ -78,6 +108,9 @@ def build(scope, cache, now, datasets=None):
         names_by_id={tid:names(country,division,t.get("team_name")) for tid,t in teams.items()
                      if isinstance(t,dict) and isinstance(t.get("team_name"),str) and t["team_name"].strip()}
         league.update(status="observed_cache_roster",season=season,observed_teams=len(teams))
+        comparison = priority_roster_comparison(country, division, provider, season, teams, now.date().isoformat())
+        if comparison is not None:
+            league["official_roster_comparison"] = comparison
         for tid,t in sorted(teams.items()):
             name=t.get("team_name") if isinstance(t,dict) else None
             if (not isinstance(name,str) or not name.strip() or freq[name]!=1

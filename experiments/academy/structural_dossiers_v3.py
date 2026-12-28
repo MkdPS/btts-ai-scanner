@@ -46,6 +46,8 @@ ALIASES = {
     ("BE", 1, "Sporting Charleroi"): ("Charleroi", "Royal Charleroi SC"),
     ("BE", 1, "Royal Antwerp"): ("Royal Antwerp FC",),
     ("BE", 1, "Westerlo"): ("KVC Westerlo",),
+    # Official Pro League 2026/27 roster and promotion report; archive calls it Lommel SK.
+    ("BE", 1, "Lommel"): ("Lommel SK",),
     ("BE", 1, "OH Leuven"): ("Oud-Heverlee Leuven",),
     ("PT", 1, "Porto"): ("FC Porto",),
     ("PT", 1, "Arouca"): ("FC Arouca",),

@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from experiments.academy.structural_coverage_v3 import build, recurrence
+from experiments.academy.structural_coverage_v3 import build, recurrence, priority_roster_comparison
+from experiments.academy.d1_scope import DOCUMENTARY
 from experiments.academy.structural_dossiers_v3 import load, dossier, ROOT
 
 NOW=datetime(2026,12,26,22,tzinfo=timezone.utc)
@@ -45,6 +46,41 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(r["summary"]["coverage"]["identities_resolved"],1)
         self.cache["generated_at"]=(NOW-timedelta(days=1)).isoformat()
         self.assertEqual(build(self.scope,self.cache,NOW,self.datasets)["status"],"unavailable")
+
+    def test_priority_official_rosters_are_dated_and_exact(self):
+        for country, provider, count in (("CH","l_4d6Bwl",12),("BE","l_2L6d1F",18)):
+            teams = {tid: {"team_name": name[0]} for tid, name in DOCUMENTARY[provider]["roster"].items()}
+            self.assertIsNone(priority_roster_comparison(country,1,provider,"2026/2027",teams,"2026-12-27"))
+            self.assertIsNone(priority_roster_comparison(country,1,provider,"2027/2028",teams,"2026-12-28"))
+            scope = {"rows":[dict(country=country,division=1,provider_id=provider,status="provider_candidate_with_matches")]}
+            now = datetime(2026,12,28,21,tzinfo=timezone.utc)
+            cache = {"generated_at":now.isoformat(),"leagues":{provider:dict(league_id=provider,season="2026/2027",teams=teams)}}
+            league = build(scope,cache,now,self.datasets)["leagues"][0]
+            comparison = league["official_roster_comparison"]
+            self.assertEqual(comparison["status"],"matched_dated_official_roster")
+            self.assertEqual(comparison["matched_teams"],count)
+            self.assertFalse(comparison["strict_certification"])
+            self.assertFalse(league["roster_verified"])
+            self.assertFalse(league["certified"])
+            self.assertFalse(league["activation"])
+            tid = next(iter(teams))
+            broken = dict(teams); broken[tid] = {"team_name":"Wrong club"}
+            self.assertEqual(priority_roster_comparison(country,1,provider,"2026/2027",broken,"2026-12-28")["mismatched_name_ids"],[tid])
+            broken = dict(teams); broken["wrong_id"] = broken.pop(tid)
+            mismatch = priority_roster_comparison(country,1,provider,"2026/2027",broken,"2026-12-28")
+            self.assertEqual(mismatch["status"],"roster_mismatch")
+            self.assertEqual(mismatch["missing_ids"],[tid])
+            self.assertEqual(mismatch["unexpected_ids"],["wrong_id"])
+
+    def test_lommel_alias_recovers_five_archived_d2_memberships(self):
+        d = dossier("BE",1,"Lommel","2026/2027","2026-12-28",self.datasets)
+        self.assertEqual(d["documented_other_division_years"],list(range(2021,2026)))
+        self.assertEqual(d["missing_market_years_explained_by_other_division"],list(range(2021,2026)))
+        self.assertEqual(d["missing_market_years_unexplained"],[])
+        self.assertEqual(d["missing_comparable_season_market_years"],list(range(2021,2026)))
+        self.assertFalse(d["certified"])
+        self.assertIsNone(d["user_approved_level"])
+        self.assertFalse(dossier("BE",1,"Lommel U23","2026/2027","2026-12-28",self.datasets)["historical_division_path"])
 
     def test_complete_recurrence_not_mixed_stages(self):
         rows=[dict(season=y,stage="regular_season",source_type="official_final_table",rank=2)
