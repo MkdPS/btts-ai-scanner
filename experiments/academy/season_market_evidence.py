@@ -66,7 +66,34 @@ FR_ALIASES = {
     "AJ Auxerre": "Auxerre",
     "Le Havre AC": "Le Havre"
 }
-CONFIG = {("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
+ES_ALIASES = {
+    "Real Madrid": "Real Madrid CF",
+    "FC Barcelone": "FC Barcelona",
+    "Atlético de Madrid": "Club Atlético de Madrid",
+    "Atlético Madrid": "Club Atlético de Madrid",
+    "Real Sociedad": "Real Sociedad de Fútbol",
+    "Real Sociedad San Sebastián": "Real Sociedad de Fútbol",
+    "Athletic Bilbao": "Athletic Club",
+    "FC Villarreal": "Villarreal CF",
+    "FC Valencia": "Valencia CF",
+    "Séville FC": "Sevilla FC",
+    "FC Sevilla": "Sevilla FC",
+    "Real Betis Sevilla": "Real Betis Balompié",
+    "Celta Vigo": "RC Celta de Vigo",
+    "Celta de Vigo": "RC Celta de Vigo",
+    "FC Granada": "Granada CF",
+    "FC Getafe": "Getafe CF",
+    "CA Osasuna": "Club Atlético Osasuna",
+    "Rayo Vallecano": "Rayo Vallecano de Madrid",
+    "RCD Espanyol Barcelona": "RCD Espanyol de Barcelona",
+    "Espanyol Barcelona": "RCD Espanyol de Barcelona",
+    "Real Valladolid": "Real Valladolid CF",
+    "FC Girona": "Girona FC",
+    "FC Elche": "Elche CF",
+    "UD Levante": "Levante UD"
+}
+CONFIG = {("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
+          ("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
           ("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
           ("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
           ("PT", 1): ("PO1", "portugal_sporting_history.json", PT_ALIASES),
@@ -294,7 +321,7 @@ def compare(dataset, sporting):
         tables = [t for t in sporting.get("seasons", []) if t.get("season_start") == year
                   and t.get("division") == key[1]
                   and (t.get("stage") in ("regular_stage","regular_season")
-                       or (key == ("IT",1) and t.get("stage") is None and len(t.get("rows",[])) == 20
+                       or (key in (("IT",1),("ES",1)) and t.get("stage") is None and len(t.get("rows",[])) == 20
                            and all(r.get("played") == 38 for r in t["rows"])))
                   and t.get("source_type") in ("official_final_table","secondary_final_table")]
         historical = [r.get("club") for r in tables[0]["rows"]] if len(tables) == 1 else []
