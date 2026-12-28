@@ -141,3 +141,36 @@ class AdmissionV3Tests(unittest.TestCase):
         self.work["scan_generated_at"]="2026-12-26T12:00:00+00:00"
         result=build(empty(),self.work,self.reviews,[],NOW)
         self.assertIsNone(result["review_triage"])
+
+    def test_future_full_evidence_is_waiting_not_admitted(self):
+        day="2026-12-29"
+        kick=day+"T18:00:00+00:00"
+        self.row["kickoff_datetime_utc"]=kick
+        self.review["kickoff_datetime_utc"]=kick
+        self.review["fixture_evidence"]["kickoff_datetime_utc"]=kick
+        for c in self.review["claims"]:c["day"]=day
+        state=empty()
+        result=build(state,self.work,self.reviews,[],NOW)
+        self.assertFalse(decide(self.row,self.review,NOW))
+        self.assertEqual(state["observations"],{})
+        self.assertEqual(result["rows"],[])
+        q=result["queue"][0]
+        self.assertEqual(q["review_stage"],"awaiting_match_day")
+        self.assertEqual(q["missing"],[])
+        self.assertEqual(q["next_check_date"],day)
+        self.assertEqual(result["review_triage"]["stages"]["awaiting_match_day"],1)
+        self.assertEqual(v3_view(result,NOW)["queue"][0]["review_stage"],"awaiting_match_day")
+        # No premature readiness if a matching explicit review is negative.
+        self.review["claims"][0]["decision"]=False
+        q=build(empty(),self.work,self.reviews,[],NOW)["queue"][0]
+        self.assertNotEqual(q["review_stage"],"awaiting_match_day")
+        self.assertIn("relative_strength",q["missing"])
+        self.review["claims"][0]["decision"]=True
+        # Duplicate identity never becomes ready or admitted.
+        dup=build(empty(),dict(self.work,rows=[self.row,self.row]),self.reviews,[],NOW)
+        self.assertTrue(all(q["review_stage"]!="awaiting_match_day" for q in dup["queue"]))
+        # Revalidate on the actual match day; yesterday's reviewed_at is stale.
+        match_day=datetime(2026,12,29,12,tzinfo=timezone.utc)
+        self.assertFalse(decide(self.row,self.review,match_day))
+        self.review["reviewed_at"]=match_day.isoformat()
+        self.assertTrue(decide(self.row,self.review,match_day))
