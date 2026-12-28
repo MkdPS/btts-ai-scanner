@@ -143,3 +143,49 @@ class IndividualCertificationTests(unittest.TestCase):
             self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
             self.assertIsNone(dossier("FR",1,name,"2026/2027","2026-12-26",self.data)["ordinary_opponent_profile"])
         self.assertIsNone(dossier("FR",1,"Nice","2026/2027","2026-12-27",self.data)["ordinary_opponent_profile"])
+
+    def test_auto_hors_top_six_clubs_and_identity_binding(self):
+        from experiments.academy.opponent_profiles import bound, AUTO_RULE
+        bindings=self.data[8]["automatic_policy"]["bindings"]
+        self.assertEqual(len(bindings),6)
+        for b in bindings:
+            with self.subTest(club=b["club"]):
+                d=dossier(b["country"],1,b["club"],b["season"],"2026-12-28",self.data)
+                p=d["ordinary_opponent_profile"]
+                self.assertEqual(p["classification"],"HORS_TOP")
+                self.assertEqual(p["profile_basis"],AUTO_RULE)
+                self.assertFalse(p["weak_opponent_automatically"])
+                self.assertFalse(d["certified"])
+                self.assertTrue(bound(d,b["league_id"],b["team_id"],b["season"]))
+                self.assertFalse(bound(d,b["league_id"],"wrong",b["season"]))
+                self.assertFalse(bound(d,b["league_id"],b["team_id"],"2027/2028"))
+                self.assertIsNone(dossier(b["country"],1,b["club"],b["season"],"2026-12-27",self.data)["ordinary_opponent_profile"])
+
+    def test_auto_hors_top_fails_closed_on_any_violation(self):
+        from experiments.academy.opponent_profiles import verify
+        base=dossier("IT",1,"Torino","2026/2027","2026-12-28",self.data)
+        for fault in ("top_four","market_top_four","positive_qualification","unknown_qualification",
+                      "missing_year","duplicate_year","exception","decision","context","duplicate_binding"):
+            with self.subTest(fault=fault):
+                d=copy.deepcopy(base); registry=copy.deepcopy(self.data[8])
+                if fault=="top_four":d["secondary_final_observations"][0]["rank"]=4
+                elif fault=="market_top_four":d["season_market_comparisons"][0]["rank_min"]=4
+                elif fault=="positive_qualification":d["european_qualification_coverage"][0]["listed_qualified"]=True
+                elif fault=="unknown_qualification":d["european_qualification_coverage"][0]["listed_qualified"]=None
+                elif fault=="missing_year":d["european_qualification_coverage"].pop()
+                elif fault=="duplicate_year":d["secondary_final_observations"].append(d["secondary_final_observations"][0])
+                elif fault=="exception":d["ten_year_official_final_recurrence"]={"top_four":4}
+                elif fault=="decision":d["automatic_opponent_decision_hold"]=True
+                elif fault=="context":d["sporting_context_observations"]=[{"season_start":2021}]
+                elif fault=="duplicate_binding":registry["automatic_policy"]["bindings"].append(registry["automatic_policy"]["bindings"][0])
+                self.assertIsNone(verify(d,registry,"2026-12-28"))
+
+    def test_auto_hors_top_report_only_bound_clubs(self):
+        now=datetime(2026,12,28,10,tzinfo=timezone.utc)
+        scope={"rows":[dict(country="IT",division=1,provider_id="l_0ALvwF",status="provider_candidate_with_matches")]}
+        cache={"generated_at":now.isoformat(),"leagues":{"l_0ALvwF":{"league_id":"l_0ALvwF","season":"2026/2027",
+            "teams":{"t_1fXtzU":{"team_name":"Torino"},"wrong":{"team_name":"Udinese"}}}}}
+        report=build(scope,cache,now,self.data)
+        self.assertEqual(report["documented_opponents"],1)
+        self.assertEqual(report["summary"]["coverage"]["automatic_hors_top"],1)
+        self.assertFalse(report["production_activation"])
