@@ -8,6 +8,9 @@ from datetime import date
 from urllib.parse import urlparse
 
 EXPECTED = {
+    "FR": {2021:(20,20),2022:(20,20),2023:(18,20),2024:(18,18),2025:(18,18)},
+    "DE": {y:(18,18) for y in range(2021,2026)},
+    "ES": {y:(20,22) for y in range(2021,2026)},
     "EN": {y: (20, 24) for y in range(2021, 2026)},
     "IT": {y: (20, 20) for y in range(2021, 2026)},
     "NL": {y: (18, 20) for y in range(2021, 2026)},
@@ -40,12 +43,25 @@ def _source_ok(value):
         return False
 
 
+def _reviewed_round_robin(archive, table, country, division, expected):
+    """Recognize only these archived, fully played single-stage tables."""
+    known = {"DE":"germany_sporting_history.json",
+             "ES":"spain_sporting_history.json",
+             "FR":"france_sporting_history.json"}
+    return (known.get(country) == archive and table.get("stage") in (None, "regular_season")
+            and (country != "FR" or division in (1, 2))
+            and len(table.get("rows", [])) == expected
+            and all(isinstance(row, dict) and row.get("played") == 2*(expected-1)
+                    for row in table["rows"]))
+
+
 def _table(history, country, division, year, cutoff):
     expected = EXPECTED[country][year][division - 1]
     matches = [(archive, reviewed, t) for archive, reviewed, t in history.get((country, division), [])
                if t.get("season_start") == year and t.get("division") == division
                and _valid_date(reviewed) and reviewed <= cutoff
-               and (t.get("stage") in ("regular_stage", "regular_season", "final") or
+               and ((_reviewed_round_robin(archive,t,country,division,expected) if country in ("FR","DE","ES")
+                      else t.get("stage") in ("regular_stage", "regular_season", "final")) or
                     (country=="IT" and archive=="italy_sporting_history.json" and t.get("stage") is None
                      and all(r.get("played")==38 for r in t.get("rows",[]))))]
     # Greece D2 has two separate ranked groups; never fabricate a combined rank.
