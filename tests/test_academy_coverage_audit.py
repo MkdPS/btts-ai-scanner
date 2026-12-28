@@ -28,13 +28,17 @@ class CoverageAuditTests(unittest.TestCase):
     def test_research_priorities_and_archives_are_separate(self):
         r=build()
         self.assertEqual(r["research_worklist"]["counts"],{
-                         "priority":3,"queued_for_review":34,"excluded_by_user":4})
+                         "priority":2,"queued_for_review":31,"excluded_by_user":8})
         leagues={(l["country"],l["division"]):l for l in r["leagues"]}
         self.assertEqual({k for k,l in leagues.items() if l["research_status"]=="priority"},
-                         {("BE",1),("CH",1),("PT",2)})
+                         {("BE",1),("CH",1)})
         self.assertEqual(leagues["CH",2]["research_status"],"excluded_by_user")
         self.assertEqual(leagues["CH",2]["current_roster_review"]["teams"],10)
         pt=leagues["PT",2]
+        self.assertEqual(pt["research_status"],"excluded_by_user")
+        self.assertEqual(pt["current_roster_review"]["reviewed"],"2026-12-21")
+        for country in ("BE","NL","DK"):
+            self.assertEqual(leagues[country,2]["research_status"],"excluded_by_user")
         self.assertIsNone(pt["provider_id"])
         self.assertEqual(pt["technical_scope"],"d2_not_mapped")
         self.assertEqual(len(set(pt["current_roster_review"]["official_roster"])),18)
