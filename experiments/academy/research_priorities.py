@@ -1,12 +1,15 @@
-"""User-directed research worklist, 2026-12-21; independent of production scope.
+"""User-directed priority research worklist, independent of production scope.
 
 Archived mappings and evidence remain intact. Nothing in this module
 certifies a league or authorizes a match. Paused work can be resumed on
 explicit instruction, after checking evidence freshness and availability.
 """
-PRIORITY = frozenset({('PT', 2), ('CH', 1), ('BE', 1)})
-EXCLUDED_RESEARCH = frozenset({('CH', 2), ('TR', 2), ('AT', 2), ('SC', 2), ('GR', 2)})
-DECISION_DATE = '2026-12-21'
+# Priority research only; this is not the separately approved global scanner scope.
+PRIORITY = frozenset({('CH', 1), ('BE', 1)})
+EXCLUDED_RESEARCH = frozenset({('CH', 2), ('TR', 2), ('AT', 2), ('SC', 2), ('GR', 2),
+                               ('PT', 2), ('BE', 2), ('NL', 2), ('DK', 2)})
+DECISION_DATE = '2026-12-28'
+PORTUGAL_D2_ROSTER_REVIEWED = '2026-12-21'
 
 def research_status(country, division):
     key = country, division
@@ -14,6 +17,7 @@ def research_status(country, division):
         return 'excluded_by_user'
     if key in PRIORITY:
         return 'priority'
+    # Retained archival queue: no active priority research without explicit instruction.
     return 'queued_for_review'
 
 # Exact official names from round 1, season 2026/27. No guessed provider IDs.
@@ -48,7 +52,7 @@ def unmapped_roster_review(country, division):
     if (country, division) != ('PT', 2):
         return None
     d = PORTUGAL_D2
-    return dict(season=d['season'], reviewed=DECISION_DATE, teams=len(d['roster']),
+    return dict(season=d['season'], reviewed=PORTUGAL_D2_ROSTER_REVIEWED, teams=len(d['roster']),
                 source=d['roster_source'], rules_sources=d['rules_sources'], rules_note=d['rules_note'],
                 reserve_teams=len(d['reserve_teams']), official_roster=d['roster'],
                 provider_mapping_status=d['provider_mapping_status'],
