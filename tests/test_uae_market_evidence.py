@@ -21,6 +21,7 @@ class UAEMarketEvidenceTest(unittest.TestCase):
     def test_dossiers_ready_but_not_automatically_classified(self):
         data = list(load())
         data[8] = {**data[8], "uae_ordinary_review": {}}
+        data[6] = {**data[6], "uae_top_review": {}}
         for name in ("Ajman","Al Nasr","Al Jazira","Al Ain","Shabab Al Ahli","Bani Yas",
                      "Sharjah","Kalba","Al Wahda","Al Wasl","Khorfakkan"):
             d=dossier("AE",1,name,"2026/2027","2026-12-29",data)

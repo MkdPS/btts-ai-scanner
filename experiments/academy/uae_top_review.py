@@ -1,0 +1,127 @@
+"""Two exact UAE title-contender reviews; the AFC tiers remain distinct."""
+import hashlib
+import json
+from . import uae_ordinary_review as prior
+
+ARCHIVE = "docs/uae-top-delegated-review-2026-12-29.json"
+DATE = "2026-12-29"
+REF = "delegated_uae_two_title_contenders_2026-12-29"
+YEARS = prior.YEARS
+LEAGUE = prior.LEAGUE
+SEASON = prior.SEASON
+# Digest of the previously reviewed five edition lists, including their source URLs.
+ENTRY_DIGEST = "b911da19167073ff6c0473461ddffc6427fbb4445eaf832c2f28c0735b216327"
+TITLE_SOURCE = "https://uaeproleague.ae/en/news-and-gallery/champions-of-the-professional-era-a-legacy-of-adnoc-pro-league-excellence"
+MERGER_SOURCE = "https://assets.the-afc.com/migration/2/0/2020-afc-champions-league-group-stage-programme#page=9"
+TITLE_LIST = "https://www.rsssf.org/tablesu/uaechamp.html"
+# Provider ID, exact final ranks, market ranks and totals.
+SPECS = {
+    "Al Ain": ("t_1atj5j",[1,2,3,5,1],[3,3,1,1,5],[30.67,33.31,53.33,47.39,35.33]),
+    "Shabab Al Ahli": ("t_2LeCEz",[5,1,2,1,2],[4,4,5,2,2],[25.4,30.83,27.22,40.9,46.15]),
+    "Al Jazira": ("t_1TNOYL",[4,5,8,7,4],[7,5,7,6,1],[21.51,25.84,25.82,33.21,49.08]),
+    "Al Wahda": ("t_3yzTAy",[3,3,5,3,5],[2,1,3,4,6],[43.81,49.79,41.97,38.63,34.63]),
+    "Al Wasl": ("t_4VQf4g",[6,4,1,4,3],[5,6,4,5,3],[24.73,24.2,34.97,37.9,45.08]),
+    "Sharjah": ("t_2Z0zC5",[2,7,4,2,8],[1,2,2,3,4],[51.4,40.53,42.21,39.78,38.35]),
+}
+OLDER = {
+    "Al Ain": [(4,None),(1,None),(4,None),(None,2),(6,None)],
+    "Shabab Al Ahli": [(None,None),(5,None),(2,None),(None,1),(3,None)],
+}
+CAMPAIGNS = {
+    "Al Ain": [
+        [2021,"AFC_CL","qualifying_only","https://www.the-afc.com/en/club/afc_champions_league/news/foolad_khouzestan_cruise_past_al_ain_to_join_afc_champions_league_group_stage_cast.html"],
+        [2023,"AFC_CL","winner","https://www.the-afc.com/en/club/afc_champions_league/news/al_ain_claim_historic_second_title.html"],
+        [2024,"AFC_CLE","league_stage","https://www.the-afc.com/en/club/afc_champions_league_elite.html/news/md7-al-ain-fc-uae-1-2-al-rayyan-sc-qat"],
+    ],
+    "Shabab Al Ahli": [
+        [2021,"AFC_CL","group_stage","https://www.the-afc.com/en/club/afc_champions_league/news/group_a_istiklol_leave_it_late_to_seal_dramatic_afc_champions_league_victory_against_shabab_al_ahli.html"],
+        [2022,"AFC_CL","round_of_16","https://www.the-afc.com/en/club/afc_champions_league/news/al_hilal_stay_on_course_to_defend_title.html"],
+        [2023,"AFC_CL","qualifying_only","https://www.the-afc.com/en/club/afc_champions_league/news/playoff_al_nassr_ksa_4-2_shabab_al_ahli_dubai_uae__1.html"],
+        [2024,"AFC_CLE","qualifying_only","https://www.the-afc.com/en/club/afc_champions_league_elite/news/ps2_sassi_strike_sends_al_gharafa_through.html"],
+        [2024,"AFC_CL2","quarter_final","https://www.the-afc.com/en/club/afc_champions_league_two.html/news/penalty-shootout-win-takes-sharjah-through"],
+        [2025,"AFC_CLE","semi_final","https://www.the-afc.com/en/club/afc_champions_league_elite.html/news/soma-strike-takes-machida-zelvia-into-dream-final"],
+    ],
+}
+TITLES = {"Al Ain":[2011,2012,2014,2017,2021,2025],"Shabab Al Ahli":[2022,2024]}
+HOLD = {
+    "Al Jazira":"Two top-four finals in five; market first in the latest season but not recurrent.",
+    "Al Wahda":"Three top-three finishes, four top-four valuation seasons; conflicting sporting recurrence.",
+    "Al Wasl":"Four top-four finishes and one title, but only two top-four valuation seasons.",
+    "Sharjah":"Three top-four finishes, five top-four valuation seasons; continental and historical exception needs separate review.",
+}
+
+def expected_archive():
+    clubs = []
+    for club,(tid,ranks,mr,values) in SPECS.items():
+        level = "TOP1" if club in CAMPAIGNS else None
+        row = dict(club=club,country="AE",division=1,provider_league_id=LEAGUE,provider_team_id=tid,
+                   season=SEASON,level=level,five_year_ranks=[[y,r] for y,r in zip(YEARS,ranks)],
+                   market_comparisons=[[y,m,m,v] for y,m,v in zip(YEARS,mr,values)],
+                   continental_entries=[[y,k] for y,e in zip(YEARS,prior.ENTRIES) for n,k in e if n==club])
+        if level:
+            row.update(historical_exception=False,professional_title_season_starts=TITLES[club],
+                       title_source_url=TITLE_SOURCE,title_list_source_url=TITLE_LIST,
+                       campaign_results=CAMPAIGNS[club],
+                       older_history=[dict(season_start=y,rank=r,interim_rank=i,
+                           stage="pre_merger" if club=="Shabab Al Ahli" and y==2016 else "abandoned" if y==2019 else "overall_final",
+                           source_url=MERGER_SOURCE if club=="Shabab Al Ahli" and y==2016 else f"https://www.rsssf.org/tablesu/uae{y+1}.html")
+                           for y,(r,i) in zip(range(2016,2021),OLDER[club])])
+            if club=="Shabab Al Ahli":
+                row["merger_context"]={"year":2017,"predecessor_titles_separate":True,"source_url":MERGER_SOURCE}
+        else:
+            row["pending_reason"]=HOLD[club]
+        clubs.append(row)
+    return dict(schema="academy-uae-top-delegated-review-v1",review_date=DATE,decision_reference=REF,
+                production_activation=False,afc_entry_archive=prior.ARCHIVE,afc_entry_digest=ENTRY_DIGEST,
+                note="Two TOP1 club-only decisions: two domestic titles, four top-four finishes and four top-four seasonal valuation ranks each. Al Ain also won ACL 2023/24; Shabab Al Ahli reached the Elite semifinals 2025/26. No predecessor rank or abandoned season is counted as a final. Four mixed dossiers remain unclassified.",
+                clubs=clubs)
+
+
+def load(root):
+    p=root/ARCHIVE
+    return {"review":json.loads(p.read_text()) if p.is_file() else {}, "entries":prior.load(root)}
+
+
+def verify(d, registry, cutoff):
+    try:
+        from .structural_dossiers_v3 import names
+        a,e=registry["review"],registry["entries"]
+        if (a!=expected_archive() or cutoff<DATE or (d["country"],d["division"])!=("AE",1)
+                or e["schema"]!="academy-uae-afc-review-v1" or e["production_activation"] is not False
+                or e["review_date"]!=DATE
+                or hashlib.sha256(json.dumps(e["edition_entries"],sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()!=ENTRY_DIGEST
+                or d["expected_seasons"]!=YEARS or d["verified_d1_membership_years"]!=YEARS
+                or d["continuous_d1_five_seasons"] is not True or d["final_rank_market_review_ready"] is not True
+                or d["comparable_season_market_years"]!=YEARS or d["division_transition_observations"]
+                or d["documented_other_division_years"] or d["european_qualification_coverage"]
+                or d["sporting_context_observations"] or d["user_approved_level"] is not None
+                or d["user_expert_validation"] is not None or d["recorded_decision"] is not None
+                or d["automatic_opponent_decision_hold"] is not False or d["certified"]):
+            return None
+        rows=[r for r in a["clubs"] if r["club"] in names("AE",1,d["club"])]
+        if len(rows)!=1 or rows[0]["level"]!="TOP1":
+            return None
+        r=rows[0]
+        finals=sorted([v for v in d["official_final_observations"]+d["secondary_final_observations"] if v["season"] in YEARS],key=lambda v:v["season"])
+        if (any(v["stage"]!="overall_final" for v in finals)
+                or [[v["season"],v["rank"]] for v in finals]!=r["five_year_ranks"]
+                or sum(v["rank"]<=4 for v in finals)!=4 or sum(v["rank"]==1 for v in finals)!=2):
+            return None
+        market=sorted([v for v in d["season_market_comparisons"] if v["effective_date"] is None
+                       and v["historical_roster_matches_archive"] is True],key=lambda v:v["season_start"])
+        if ([[v["season_start"],v["rank_min"],v["rank_max"],v["eur_m"]] for v in market]!=r["market_comparisons"]
+                or sum(v["rank_max"]<=4 for v in market)!=4):
+            return None
+        entries=r["continental_entries"]
+        campaigns=r["campaign_results"]
+        main=[y for y,comp,stage,_ in campaigns if stage!="qualifying_only"]
+        first_tier=[y for y,comp,stage,_ in campaigns if comp in ("AFC_CL","AFC_CLE") and stage!="qualifying_only"]
+        return {**r,"archive":ARCHIVE,"scope":"club_structural_only","review_basis":REF,"review_date":DATE,
+                "decision_authority":"delegated_review_not_explicit_user_approval",
+                "afc_entry_coverage_years":YEARS,"continental_participation_years":main,
+                "afc_first_tier_main_stage_years":first_tier,
+                "afc_second_tier_main_stage_years":[y for y,comp,stage,_ in campaigns if comp=="AFC_CL2" and stage!="qualifying_only"],
+                "afc_qualifying_only_years":[y for y,k in entries if k=="AFC_CL_QUALIFYING_ONLY"],
+                "verified_d1_membership_years":YEARS}
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return None
