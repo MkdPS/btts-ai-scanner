@@ -180,6 +180,8 @@ def load(root):
             raise ValueError("Invalid CAF campaign evidence")
         output.append(dict(country="ZA", aliases=["Orlando Pirates"], season_start=year(row["season"]),
             competition=comp, status=status, source_url=source, review_date=h["review_date"], archive=file))
+    from . import saudi_afc_review
+    output.extend(saudi_afc_review.observations(saudi_afc_review.load(root)))
     for country,aliases,titles,through,url in HISTORICAL:
         output.append(dict(country=country,aliases=sorted(aliases),competition="domestic",
                            status="historical_title_total",titles=titles,through_year=through,
