@@ -1,5 +1,8 @@
 import copy
 import unittest
+from datetime import datetime, timezone
+from experiments.academy.structural_coverage_v3 import build
+from experiments.academy import opponent_profiles
 
 from experiments.academy import china_continental_review as review
 from experiments.academy.structural_dossiers_v3 import dossier, load
@@ -27,6 +30,9 @@ class ChinaContinentalReviewTest(unittest.TestCase):
             self.assertFalse(d["certified"])
             p = d["ordinary_opponent_profile"]
             self.assertEqual((p["classification"],p["league_id"],p["team_id"]),("HORS_TOP",review.LEAGUE,tid))
+            self.assertTrue(opponent_profiles.bound(d,review.LEAGUE,tid,"2026"))
+            self.assertFalse(opponent_profiles.bound(d,review.LEAGUE,tid,"2026/2027"))
+            self.assertFalse(opponent_profiles.bound(d,review.LEAGUE,"wrong","2026"))
             self.assertFalse(p["weak_opponent_automatically"])
             self.assertEqual(p["afc_main_stage_years"], [])
             self.assertEqual(p["decision_authority"], "delegated_review_not_explicit_user_approval")
@@ -73,3 +79,14 @@ class ChinaContinentalReviewTest(unittest.TestCase):
             else:
                 d["club"] = "Shanghai Shenhua"
             self.assertIsNone(review.verify(d,a,review.DATE,top=True))
+
+    def test_calendar_season_provider_coverage(self):
+        now = datetime(2026,12,29,12,tzinfo=timezone.utc)
+        teams = {spec[0]:{"team_name":name} for name,spec in review.SPECS.items()}
+        scope = {"rows":[{"country":"CN","division":1,"provider_id":review.LEAGUE,
+                          "status":"provider_candidate_with_matches"}]}
+        cache = {"generated_at":now.isoformat(),"leagues":{review.LEAGUE:{
+            "league_id":review.LEAGUE,"season":"2026","teams":teams}}}
+        r = build(scope,cache,now,self.datasets)
+        self.assertEqual((r["certified_clubs"],r["documented_opponents"],r["resolved_profiles"]),(1,2,3))
+        self.assertFalse(r["production_activation"])
