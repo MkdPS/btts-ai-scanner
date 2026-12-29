@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T23:37:43.368356+00:00",
+  "updated_at": "2026-12-29T01:38:57.354474+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -964,13 +964,115 @@
         "observed_at": "2026-12-28T00:00:29.212905+00:00"
       },
       "status": "pending"
+    },
+    {
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "league": "Saudi First Division",
+      "home_team": "Al Akhdoud",
+      "away_team": "Al Taee",
+      "kickoff_datetime_utc": "2027-01-04T12:50:00Z",
+      "selected_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 86.12,
+      "unit": "percent",
+      "prediction_type": null,
+      "minute": null,
+      "threshold": 75.0,
+      "decimal_odds": null,
+      "stake_units": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.333,
+          "defence_home": 2.5,
+          "attack_away": 1.25,
+          "defence_away": 3.0,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 16,
+          "away_team_matches": 16,
+          "home_venue_matches": 6,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406138+00:00"
+      },
+      "status": "pending"
+    },
+    {
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "league": "Ligue 2",
+      "home_team": "Annecy FC",
+      "away_team": "Saint-Étienne",
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "selected_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 76.89,
+      "unit": "percent",
+      "prediction_type": null,
+      "minute": null,
+      "threshold": 75.0,
+      "decimal_odds": null,
+      "stake_units": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.714,
+          "defence_home": 1.857,
+          "attack_away": 1.75,
+          "defence_away": 1.5,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 8,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406336+00:00"
+      },
+      "status": "pending"
     }
   ],
   "summary": {
     "BTTS": {
       "won": 10,
       "lost": 9,
-      "pending": 7,
+      "pending": 9,
       "decided": 19,
       "success_rate": 52.63,
       "odds_covered": 0,
@@ -29875,6 +29977,354 @@
       "scanner": "BTTS",
       "selected": false,
       "market_outcome": "won"
+    },
+    {
+      "event": "selection_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "prediction_type": null,
+      "minute": null,
+      "score": 86.12,
+      "unit": "percent",
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "selection_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "prediction_type": null,
+      "minute": null,
+      "score": 76.89,
+      "unit": "percent",
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_23dCyQ",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 43.98,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1eG31A",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 32.26,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "selected": true,
+      "score": 86.12,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_4aO2X8",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 18.07,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_3vRAzF",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 41.94,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2VB617",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 54.94,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2WsL4n",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 15.41,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1ekUK8",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 44.72,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "selected": true,
+      "score": 76.89,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_121ttc",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 60.42,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_348idD",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 71.88,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2WE2Kd",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 57.27,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2SeNTj",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 52.13,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "market_evaluated",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1qZoHc",
+      "scanner": "BTTS",
+      "selected": false,
+      "score": 40.2,
+      "threshold": 75.0,
+      "model_version": "btts-poisson-venue-v1",
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_23dCyQ",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 43.98,
+      "selected": false,
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1eG31A",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 32.26,
+      "selected": false,
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 86.12,
+      "selected": true,
+      "data_quality_score": 99,
+      "event_coverage_percent": 99.3
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_4aO2X8",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 18.07,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_3vRAzF",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 41.94,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2VB617",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 54.94,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2WsL4n",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 15.41,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1ekUK8",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 44.72,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 76.89,
+      "selected": true,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_121ttc",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 60.42,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_348idD",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 71.88,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2WE2Kd",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 57.27,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_2SeNTj",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 52.13,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
+    },
+    {
+      "event": "model_snapshot_recorded",
+      "at": "2026-12-29T01:38:52.447069+00:00",
+      "match_id": "m_1qZoHc",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "score": 40.2,
+      "selected": false,
+      "data_quality_score": 100,
+      "event_coverage_percent": 100.0
     }
   ],
   "league_summary": {
@@ -38959,7 +39409,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_1P5Nza",
@@ -38977,7 +39427,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_1P5Nza",
@@ -38995,7 +39445,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3esKb8",
@@ -46533,7 +46983,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_10kpY9",
@@ -46551,7 +47001,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_10kpY9",
@@ -46569,7 +47019,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_0ptIDd",
@@ -49665,7 +50115,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_0O5DlT",
@@ -49683,7 +50133,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_0O5DlT",
@@ -49701,7 +50151,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_1fjxZw",
@@ -52033,7 +52483,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3IXzGl",
@@ -52051,7 +52501,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3IXzGl",
@@ -52069,7 +52519,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3LHRt1",
@@ -56997,7 +57447,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3AGcms",
@@ -57015,7 +57465,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3AGcms",
@@ -57033,7 +57483,7 @@
       "minute": null,
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_4LujxM",
@@ -63659,7 +64109,7 @@
       },
       "status": "pending",
       "market_outcome": null,
-      "last_checked_at": "2026-12-28T21:52:44.075745+00:00"
+      "last_checked_at": "2026-12-29T01:38:55.196278+00:00"
     },
     {
       "match_id": "m_3WBOwR",
@@ -75036,24 +75486,730 @@
       },
       "status": "pending",
       "market_outcome": null
+    },
+    {
+      "match_id": "m_23dCyQ",
+      "scanner": "BTTS",
+      "league": "Saudi First Division",
+      "home_team": "Al-Raed",
+      "away_team": "Al-Orobah FC",
+      "kickoff_datetime_utc": "2027-01-04T12:25:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 43.98,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.5,
+          "defence_home": 1.25,
+          "attack_away": 1.0,
+          "defence_away": 1.125,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 16,
+          "away_team_matches": 16,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406085+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_1eG31A",
+      "scanner": "BTTS",
+      "league": "Saudi First Division",
+      "home_team": "Al-Jandal",
+      "away_team": "Al Najma",
+      "kickoff_datetime_utc": "2027-01-04T12:35:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 32.26,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.125,
+          "defence_home": 0.875,
+          "attack_away": 1.125,
+          "defence_away": 1.125,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 16,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406110+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "league": "Saudi First Division",
+      "home_team": "Al Akhdoud",
+      "away_team": "Al Taee",
+      "kickoff_datetime_utc": "2027-01-04T12:50:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 86.12,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": true,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.333,
+          "defence_home": 2.5,
+          "attack_away": 1.25,
+          "defence_away": 3.0,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 16,
+          "away_team_matches": 16,
+          "home_venue_matches": 6,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406138+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_4aO2X8",
+      "scanner": "BTTS",
+      "league": "Premier League",
+      "home_team": "Pyramids FC",
+      "away_team": "Al Mokawloon Al Arab",
+      "kickoff_datetime_utc": "2027-01-04T15:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 18.07,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.0,
+          "defence_home": 0.333,
+          "attack_away": 1.143,
+          "defence_away": 0.571,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 12,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406183+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_3vRAzF",
+      "scanner": "BTTS",
+      "league": "Premier League",
+      "home_team": "Zamalek SC",
+      "away_team": "Wadi Degla FC",
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 41.94,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.143,
+          "defence_home": 0.714,
+          "attack_away": 1.333,
+          "defence_away": 1.333,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 12,
+          "home_venue_matches": 7,
+          "away_venue_matches": 6,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406214+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_2VB617",
+      "scanner": "BTTS",
+      "league": "LaLiga2",
+      "home_team": "Leganés",
+      "away_team": "Celta Fortuna",
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 54.94,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.333,
+          "defence_home": 1.444,
+          "attack_away": 1.0,
+          "defence_away": 1.778,
+          "league_average": 1.334
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 19,
+          "away_team_matches": 19,
+          "home_venue_matches": 9,
+          "away_venue_matches": 9,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406248+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_2WsL4n",
+      "scanner": "BTTS",
+      "league": "Premier League",
+      "home_team": "Smouha SC",
+      "away_team": "Modern Sport FC",
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 15.41,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 0.5,
+          "defence_home": 0.5,
+          "attack_away": 1.286,
+          "defence_away": 1.0,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 12,
+          "away_team_matches": 12,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406277+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_1ekUK8",
+      "scanner": "BTTS",
+      "league": "Ligat ha'Al",
+      "home_team": "Hapoel Tel Aviv",
+      "away_team": "Maccabi Tel Aviv",
+      "kickoff_datetime_utc": "2027-01-04T18:30:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 44.72,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.714,
+          "defence_home": 0.429,
+          "attack_away": 2.857,
+          "defence_away": 0.714,
+          "league_average": 1.371
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406303+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "league": "Ligue 2",
+      "home_team": "Annecy FC",
+      "away_team": "Saint-Étienne",
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 76.89,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": true,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.714,
+          "defence_home": 1.857,
+          "attack_away": 1.75,
+          "defence_away": 1.5,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 8,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406336+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_121ttc",
+      "scanner": "BTTS",
+      "league": "Ligue 2",
+      "home_team": "Metz",
+      "away_team": "Nancy",
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 60.42,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.0,
+          "defence_home": 1.625,
+          "attack_away": 1.571,
+          "defence_away": 0.857,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 8,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406362+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_348idD",
+      "scanner": "BTTS",
+      "league": "Ligue 2",
+      "home_team": "Reims",
+      "away_team": "Laval",
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 71.88,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.143,
+          "defence_home": 1.429,
+          "attack_away": 1.286,
+          "defence_away": 2.286,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446852+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_2WE2Kd",
+      "scanner": "BTTS",
+      "league": "LaLiga2",
+      "home_team": "Eldense",
+      "away_team": "AD Ceuta FC",
+      "kickoff_datetime_utc": "2027-01-04T20:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 57.27,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.667,
+          "defence_home": 1.333,
+          "attack_away": 0.889,
+          "defence_away": 2.889,
+          "league_average": 1.334
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 19,
+          "away_team_matches": 19,
+          "home_venue_matches": 9,
+          "away_venue_matches": 9,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446940+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_2SeNTj",
+      "scanner": "BTTS",
+      "league": "LaLiga",
+      "home_team": "Real Betis",
+      "away_team": "Deportivo Alavés",
+      "kickoff_datetime_utc": "2027-01-04T20:00:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 52.13,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.625,
+          "defence_home": 1.25,
+          "attack_away": 1.125,
+          "defence_away": 1.875,
+          "league_average": 1.523
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 17,
+          "away_team_matches": 17,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446993+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
+    },
+    {
+      "match_id": "m_1qZoHc",
+      "scanner": "BTTS",
+      "league": "Liga Portugal",
+      "home_team": "Estoril",
+      "away_team": "Marítimo",
+      "kickoff_datetime_utc": "2027-01-04T20:15:00Z",
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "score": 40.2,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "prediction_type": null,
+      "minute": null,
+      "model_version": "btts-poisson-venue-v1",
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 0.667,
+          "defence_home": 1.167,
+          "attack_away": 1.143,
+          "defence_away": 2.286,
+          "league_average": 1.417
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 13,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.447052+00:00"
+      },
+      "status": "pending",
+      "market_outcome": null
     }
   ],
   "evaluation_summary": {
     "BTTS": {
-      "evaluated": 567,
-      "selected": 26,
-      "below_threshold": 541,
+      "evaluated": 581,
+      "selected": 28,
+      "below_threshold": 553,
       "selected_outcomes": {
         "won": 10,
         "lost": 9,
-        "pending": 7,
+        "pending": 9,
         "decided": 19,
         "success_rate": 52.63
       },
       "below_threshold_outcomes": {
         "won": 199,
         "lost": 146,
-        "pending": 196,
+        "pending": 208,
         "decided": 345,
         "success_rate": 57.68
       }
@@ -125988,15 +127144,791 @@
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
         "observed_at": "2026-12-28T03:21:16.231809+00:00"
       }
+    },
+    {
+      "match_id": "m_23dCyQ",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406085+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T12:25:00Z",
+      "score": 43.98,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.5,
+        "defence_home": 1.25,
+        "attack_away": 1.0,
+        "defence_away": 1.125,
+        "league_average": 1.325
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.5,
+          "defence_home": 1.25,
+          "attack_away": 1.0,
+          "defence_away": 1.125,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 16,
+          "away_team_matches": 16,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406085+00:00"
+      }
+    },
+    {
+      "match_id": "m_1eG31A",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406110+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T12:35:00Z",
+      "score": 32.26,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.125,
+        "defence_home": 0.875,
+        "attack_away": 1.125,
+        "defence_away": 1.125,
+        "league_average": 1.325
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.125,
+          "defence_home": 0.875,
+          "attack_away": 1.125,
+          "defence_away": 1.125,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 16,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406110+00:00"
+      }
+    },
+    {
+      "match_id": "m_0BWBUN",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406138+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T12:50:00Z",
+      "score": 86.12,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": true,
+      "inputs": {
+        "attack_home": 1.333,
+        "defence_home": 2.5,
+        "attack_away": 1.25,
+        "defence_away": 3.0,
+        "league_average": 1.325
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.333,
+          "defence_home": 2.5,
+          "attack_away": 1.25,
+          "defence_away": 3.0,
+          "league_average": 1.325
+        },
+        "data_quality": {
+          "score": 99,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 99,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [
+            "Historique des événements incomplet."
+          ],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 16,
+          "away_team_matches": 16,
+          "home_venue_matches": 6,
+          "away_venue_matches": 8,
+          "event_history_complete": false,
+          "event_coverage_percent": 99.3
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406138+00:00"
+      }
+    },
+    {
+      "match_id": "m_4aO2X8",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406183+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T15:00:00Z",
+      "score": 18.07,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 2.0,
+        "defence_home": 0.333,
+        "attack_away": 1.143,
+        "defence_away": 0.571,
+        "league_average": 1.135
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.0,
+          "defence_home": 0.333,
+          "attack_away": 1.143,
+          "defence_away": 0.571,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 12,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406183+00:00"
+      }
+    },
+    {
+      "match_id": "m_3vRAzF",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406214+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "score": 41.94,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.143,
+        "defence_home": 0.714,
+        "attack_away": 1.333,
+        "defence_away": 1.333,
+        "league_average": 1.135
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.143,
+          "defence_home": 0.714,
+          "attack_away": 1.333,
+          "defence_away": 1.333,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 12,
+          "home_venue_matches": 7,
+          "away_venue_matches": 6,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406214+00:00"
+      }
+    },
+    {
+      "match_id": "m_2VB617",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406248+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "score": 54.94,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.333,
+        "defence_home": 1.444,
+        "attack_away": 1.0,
+        "defence_away": 1.778,
+        "league_average": 1.334
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.333,
+          "defence_home": 1.444,
+          "attack_away": 1.0,
+          "defence_away": 1.778,
+          "league_average": 1.334
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 19,
+          "away_team_matches": 19,
+          "home_venue_matches": 9,
+          "away_venue_matches": 9,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406248+00:00"
+      }
+    },
+    {
+      "match_id": "m_2WsL4n",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406277+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T18:00:00Z",
+      "score": 15.41,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 0.5,
+        "defence_home": 0.5,
+        "attack_away": 1.286,
+        "defence_away": 1.0,
+        "league_average": 1.135
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 0.5,
+          "defence_home": 0.5,
+          "attack_away": 1.286,
+          "defence_away": 1.0,
+          "league_average": 1.135
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 12,
+          "away_team_matches": 12,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406277+00:00"
+      }
+    },
+    {
+      "match_id": "m_1ekUK8",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406303+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T18:30:00Z",
+      "score": 44.72,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 2.714,
+        "defence_home": 0.429,
+        "attack_away": 2.857,
+        "defence_away": 0.714,
+        "league_average": 1.371
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.714,
+          "defence_home": 0.429,
+          "attack_away": 2.857,
+          "defence_away": 0.714,
+          "league_average": 1.371
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406303+00:00"
+      }
+    },
+    {
+      "match_id": "m_3dhQcW",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406336+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "score": 76.89,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": true,
+      "inputs": {
+        "attack_home": 1.714,
+        "defence_home": 1.857,
+        "attack_away": 1.75,
+        "defence_away": 1.5,
+        "league_average": 1.367
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.714,
+          "defence_home": 1.857,
+          "attack_away": 1.75,
+          "defence_away": 1.5,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 8,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406336+00:00"
+      }
+    },
+    {
+      "match_id": "m_121ttc",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.406362+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "score": 60.42,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 2.0,
+        "defence_home": 1.625,
+        "attack_away": 1.571,
+        "defence_away": 0.857,
+        "league_average": 1.367
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.0,
+          "defence_home": 1.625,
+          "attack_away": 1.571,
+          "defence_away": 0.857,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 8,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.406362+00:00"
+      }
+    },
+    {
+      "match_id": "m_348idD",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.446852+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T19:45:00Z",
+      "score": 71.88,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 2.143,
+        "defence_home": 1.429,
+        "attack_away": 1.286,
+        "defence_away": 2.286,
+        "league_average": 1.367
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 2.143,
+          "defence_home": 1.429,
+          "attack_away": 1.286,
+          "defence_away": 2.286,
+          "league_average": 1.367
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 15,
+          "away_team_matches": 15,
+          "home_venue_matches": 7,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446852+00:00"
+      }
+    },
+    {
+      "match_id": "m_2WE2Kd",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.446940+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T20:00:00Z",
+      "score": 57.27,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.667,
+        "defence_home": 1.333,
+        "attack_away": 0.889,
+        "defence_away": 2.889,
+        "league_average": 1.334
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.667,
+          "defence_home": 1.333,
+          "attack_away": 0.889,
+          "defence_away": 2.889,
+          "league_average": 1.334
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 19,
+          "away_team_matches": 19,
+          "home_venue_matches": 9,
+          "away_venue_matches": 9,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446940+00:00"
+      }
+    },
+    {
+      "match_id": "m_2SeNTj",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.446993+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T20:00:00Z",
+      "score": 52.13,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 1.625,
+        "defence_home": 1.25,
+        "attack_away": 1.125,
+        "defence_away": 1.875,
+        "league_average": 1.523
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 1.625,
+          "defence_home": 1.25,
+          "attack_away": 1.125,
+          "defence_away": 1.875,
+          "league_average": 1.523
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 17,
+          "away_team_matches": 17,
+          "home_venue_matches": 8,
+          "away_venue_matches": 8,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.446993+00:00"
+      }
+    },
+    {
+      "match_id": "m_1qZoHc",
+      "scanner": "BTTS",
+      "model_version": "btts-poisson-venue-v1",
+      "prediction_type": null,
+      "minute": null,
+      "evaluated_at": "2026-12-29T01:38:52.447069+00:00",
+      "observed_at": "2026-12-29T01:38:52.447052+00:00",
+      "observed_score": null,
+      "stoppage_time_elapsed": null,
+      "kickoff_datetime_utc": "2027-01-04T20:15:00Z",
+      "score": 40.2,
+      "unit": "percent",
+      "threshold": 75.0,
+      "selected": false,
+      "inputs": {
+        "attack_home": 0.667,
+        "defence_home": 1.167,
+        "attack_away": 1.143,
+        "defence_away": 2.286,
+        "league_average": 1.417
+      },
+      "model_snapshot": {
+        "inputs": {
+          "attack_home": 0.667,
+          "defence_home": 1.167,
+          "attack_away": 1.143,
+          "defence_away": 2.286,
+          "league_average": 1.417
+        },
+        "data_quality": {
+          "score": 100,
+          "level": "high",
+          "components": {
+            "season_sample": 100,
+            "venue_sample": 100,
+            "event_coverage": 100,
+            "history_freshness": 100
+          },
+          "history_age_days": 0.9,
+          "flags": [],
+          "used_to_change_prediction_score": false
+        },
+        "history_sample": {
+          "home_team_matches": 13,
+          "away_team_matches": 13,
+          "home_venue_matches": 6,
+          "away_venue_matches": 7,
+          "event_history_complete": true,
+          "event_coverage_percent": 100.0
+        },
+        "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
+        "observed_at": "2026-12-29T01:38:52.447052+00:00"
+      }
     }
   ],
   "model_snapshot_summary": {
     "BTTS": {
       "btts-poisson-venue-v1": {
-        "snapshots": 563,
-        "selected": 23,
-        "below_threshold": 540,
-        "latest_evaluated_at": "2026-12-28T03:21:16.233561+00:00"
+        "snapshots": 577,
+        "selected": 25,
+        "below_threshold": 552,
+        "latest_evaluated_at": "2026-12-29T01:38:52.447069+00:00"
       }
     },
     "First Half Goal": {
