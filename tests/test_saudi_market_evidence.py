@@ -8,7 +8,10 @@ class SaudiMarketEvidenceTest(unittest.TestCase):
         self.assertEqual(len(tables),5)
         self.assertEqual(sum(t["market_clubs"] for t in tables),86)
         self.assertTrue(all(t["historical_roster_matches_archive"] and t["effective_date"] is None for t in tables))
-        data=load()
+        data=list(load())
+        # Isolate the evidence under test: a separately reviewed AFC record
+        # may certify these profiles, but the alias/market import alone cannot.
+        data[6] = {**data[6], "saudi_afc_review": {}}
         for name in ("Al Hilal","Al Nassr FC","Al Ittihad","Al Shabab","Al-Taawoun","Al-Fayha","Al-Ettifaq","Al Fateh FC"):
             d=dossier("SA",1,name,"2026/2027","2026-12-29",data)
             self.assertTrue(d["final_rank_market_review_ready"],name)
