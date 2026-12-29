@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T09:06:44.822198+00:00",
+  "updated_at": "2026-12-29T09:13:09.523556+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -57505,7 +57505,7 @@
         {
           "team_id": "t_0rrO78",
           "club": "AGF",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "approved_decision",
           "approved_level": "TOP4",
           "user_expert_validation": {
@@ -57594,16 +57594,29 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2021,
+              "competition": "UECL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/50019/",
+              "review_date": "2026-12-29",
+              "archive": "six-leagues-uefa-denmark-two-history-2026-12-29.json"
+            },
+            {
+              "season_start": 2023,
+              "competition": "UECL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/50019/",
+              "review_date": "2026-12-29",
+              "archive": "six-leagues-uefa-denmark-two-history-2026-12-29.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -57733,8 +57746,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP4",
+          "certified": true
         },
         {
           "team_id": "t_0tDIZ5",
@@ -58459,7 +58472,7 @@
         {
           "team_id": "t_4L4qT5",
           "club": "Nordsjælland",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "approved_decision",
           "approved_level": "TOP4",
           "user_expert_validation": {
@@ -58548,16 +58561,21 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
-          "context_observations": [],
+          "context_observations": [
+            {
+              "season_start": 2023,
+              "competition": "UECL",
+              "status": "group",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/79940/",
+              "review_date": "2026-12-29",
+              "archive": "six-leagues-uefa-denmark-two-history-2026-12-29.json"
+            }
+          ],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -58687,8 +58705,8 @@
             2025
           ],
           "division_transition_observations": [],
-          "certified_level": null,
-          "certified": false
+          "certified_level": "TOP4",
+          "certified": true
         },
         {
           "team_id": "t_4Mrl3A",
@@ -59723,7 +59741,7 @@
         "identities_resolved": 12,
         "documented_opponents": 3,
         "automatic_hors_top": 0,
-        "resolved_profiles": 6,
+        "resolved_profiles": 8,
         "five_single_rank_years": 8,
         "five_consistent_stage_years": 8,
         "five_official_final_years": 0,
@@ -59735,7 +59753,7 @@
         "market_evidence": 10,
         "five_comparable_market_years": 8,
         "market_requirement_documented": 8,
-        "sporting_context": 3,
+        "sporting_context": 5,
         "five_european_qualification_years": 12,
         "division_transition_evidence": 2,
         "five_documented_division_years": 10,
@@ -79358,54 +79376,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 68,
+  "certified_clubs": 70,
   "documented_opponents": 68,
-  "resolved_profiles": 136,
+  "resolved_profiles": 138,
   "priority_review_queue": [
-    {
-      "country": "DK",
-      "division": 1,
-      "league_id": "l_49Zmno",
-      "team_id": "t_0rrO78",
-      "club": "AGF",
-      "tier": 1,
-      "approved_level": "TOP4",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "DK",
-      "division": 1,
-      "league_id": "l_49Zmno",
-      "team_id": "t_4L4qT5",
-      "club": "Nordsjælland",
-      "tier": 1,
-      "approved_level": "TOP4",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
     {
       "country": "GR",
       "division": 1,
@@ -79686,7 +79660,7 @@
     "coverage": {
       "identities_resolved": 427,
       "documented_opponents": 68,
-      "resolved_profiles": 136,
+      "resolved_profiles": 138,
       "five_single_rank_years": 173,
       "five_consistent_stage_years": 119,
       "final_rank_market_review_ready": 150,
@@ -79694,7 +79668,7 @@
       "market_evidence": 230,
       "five_comparable_market_years": 150,
       "market_requirement_documented": 150,
-      "sporting_context": 71,
+      "sporting_context": 73,
       "five_european_qualification_years": 248,
       "division_transition_evidence": 68,
       "five_documented_division_years": 272,
@@ -79716,5 +79690,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "65a5adc0a0d8191faa8f08d6efc51e1f445119a3"
+  "archive_commit": "f64a39738b0d17e3df39187dfd52f0b283879608"
 }
