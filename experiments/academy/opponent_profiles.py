@@ -1,6 +1,6 @@
 """Reviewed ordinary-screen opponents, not a TOP classification or proof of disparity."""
 import json
-from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review, uae_ordinary_review
+from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review, uae_ordinary_review, china_continental_review
 
 def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
@@ -8,6 +8,7 @@ def load(root):
     data['south_africa_review'] = south_africa_review.load(root)
     data['saudi_ordinary_review'] = saudi_ordinary_review.load(root)
     data['uae_ordinary_review'] = uae_ordinary_review.load(root)
+    data['china_continental_review'] = china_continental_review.load(root)
     data['south_africa_delegated_review'] = south_africa_delegated_review.load(root)
     return data
 
@@ -76,6 +77,8 @@ def verify(d, registry, cutoff):
     rows=[r for r in registry.get("clubs",[])+extra if r.get("country")==d["country"]
           and r.get("club") in names(d["country"],1,d["club"])]
     if not rows:
+        if d["country"] == "CN":
+            return china_continental_review.verify(d, registry.get("china_continental_review", {}), cutoff, top=False)
         if d["country"] == "ZA":
             return south_africa_delegated_review.verify(d, registry.get("south_africa_delegated_review", {}), registry.get("south_africa_review", {}), cutoff)
         if d["country"] == "AE":

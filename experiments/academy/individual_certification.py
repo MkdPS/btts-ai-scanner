@@ -163,7 +163,7 @@ GENK_SOURCES = [
     ["https://fbref.com/en/squads/1e972a99/history/Genk-Stats-and-History","independent_secondary"],
 ]
 
-from . import south_africa_review, delegated_top_review, saudi_afc_review
+from . import south_africa_review, delegated_top_review, saudi_afc_review, china_continental_review
 
 
 def load(root):
@@ -174,6 +174,7 @@ def load(root):
     data["south_africa_review"] = south_africa_review.load(root)
     data["delegated_top_review"] = delegated_top_review.load(root)
     data["saudi_afc_review"] = saudi_afc_review.load(root)
+    data["china_continental_review"] = china_continental_review.load(root)
     return data
 
 
@@ -230,6 +231,8 @@ def verify(d, registry, cutoff):
     if decision and decision.get("decision_reference") == south_africa_review.REF:
         return south_africa_review.verify(d, registry.get("south_africa_review", {}), cutoff, top=True)
     if not d.get("user_approved_level"):
+        if d["country"] == "CN":
+            return china_continental_review.verify(d, registry.get("china_continental_review", {}), cutoff, top=True)
         if d["country"] == "SA":
             return saudi_afc_review.verify(d, registry.get("saudi_afc_review", {}), cutoff)
         return delegated_top_review.verify(d, registry.get("delegated_top_review", {}), cutoff)
