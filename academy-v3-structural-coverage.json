@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T21:27:51.560273+00:00",
+  "updated_at": "2026-12-29T21:29:30.598407+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -71274,14 +71274,143 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Ahly",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 15
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Ahly",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Ahly",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Ahly",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Ahly",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 3
+            }
+          ],
+          "documented_other_division_years": [
             2022
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2022
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Ahly",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            },
+            {
+              "club": "Al-Ahly",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -71357,16 +71486,123 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 2,
+              "club": "Al-Khlood",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20,
+                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Khlood",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2023,
+              "division": 2,
+              "club": "Al-Khlood",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Khlood",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 9
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Khlood",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 14
+            }
+          ],
+          "documented_other_division_years": [
             2021,
             2022,
             2023
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2021,
+            2022,
+            2023
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Khlood",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -71464,11 +71700,87 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Fat'h",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Fat'h",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Fat'h",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Fat'h",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 10
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Fat'h",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 11
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -71546,15 +71858,106 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
-            2021,
+          "historical_division_path": [
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Riyadh SC",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Riyadh SC",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 14
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Riyadh SC",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Riyadh SC",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 15
+            }
+          ],
+          "documented_other_division_years": [
             2022
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2022
+          ],
+          "missing_market_years_unexplained": [
+            2021
+          ],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Riyadh SC",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -71629,17 +72032,134 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Faysali",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 14
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Faysali",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2023,
+              "division": 2,
+              "club": "Al-Faysali",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2024,
+              "division": 2,
+              "club": "Al-Faysali",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "rank_in_archived_stage": 14
+            },
+            {
+              "season_start": 2025,
+              "division": 2,
+              "club": "Al-Faysali",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "diriyah_identity_source_url": "https://saff.com.sa/en/championship.php?id=334"
+              },
+              "rank_in_archived_stage": 2
+            }
+          ],
+          "documented_other_division_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Faysali",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -71747,11 +72267,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Faiha'a",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 10
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Faiha'a",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Faiha'a",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 9
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Faiha'a",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 13
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Faiha'a",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 10
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -71864,11 +72460,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Shabab",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Shabab",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Shabab",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Shabab",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Shabab",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 13
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -71944,17 +72616,98 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
+          "historical_division_path": [
+            {
+              "season_start": 2024,
+              "division": 2,
+              "club": "NEOM SC",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "NEOM SC",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 8
+            }
+          ],
+          "documented_other_division_years": [
+            2024
+          ],
+          "missing_market_years_explained_by_other_division": [
+            2024
+          ],
           "missing_market_years_unexplained": [
             2021,
             2022,
-            2023,
-            2024
+            2023
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "NEOM SC",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -72098,11 +72851,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Hilal",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Hilal",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Hilal",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Hilal",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Hilal",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 2
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": "delegated_saudi_unambiguous_review_2026-12-29",
           "decision_authority": "delegated_review_not_explicit_user_approval",
@@ -72179,16 +73008,123 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 2,
+              "club": "Al-Qadisiya",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20,
+                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Qadisiya",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2023,
+              "division": 2,
+              "club": "Al-Qadisiya",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Qadisiya",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Qadisiya",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 4
+            }
+          ],
+          "documented_other_division_years": [
             2021,
             2022,
             2023
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2021,
+            2022,
+            2023
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Qadisiya",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -72266,14 +73202,120 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 2,
+              "club": "Al-Khaleej",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20,
+                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Khaleej",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 14
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Khaleej",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Khaleej",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 12
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Khaleej",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 12
+            }
+          ],
+          "documented_other_division_years": [
             2021
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2021
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Khaleej",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20,
+                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -72371,11 +73413,87 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Ittifaq",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 11
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Ittifaq",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Ittifaq",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 6
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Ittifaq",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 7
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Ittifaq",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 7
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -72446,17 +73564,57 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 2,
+              "club": "Al-Draih",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 20,
+                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
+              },
+              "rank_in_archived_stage": 17
+            },
+            {
+              "season_start": 2025,
+              "division": 2,
+              "club": "Al-Draih",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "diriyah_identity_source_url": "https://saff.com.sa/en/championship.php?id=334"
+              },
+              "rank_in_archived_stage": 3
+            }
+          ],
+          "documented_other_division_years": [
             2021,
+            2025
+          ],
+          "missing_market_years_explained_by_other_division": [
+            2021,
+            2025
+          ],
+          "missing_market_years_unexplained": [
+            2022,
+            2023,
+            2024
+          ],
+          "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -72592,11 +73750,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Nasr",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Nasr",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Nasr",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Nasr",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Nasr",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 1
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": "delegated_saudi_unambiguous_review_2026-12-29",
           "decision_authority": "delegated_review_not_explicit_user_approval",
@@ -72674,15 +73908,222 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Hazm",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 16
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Al-Hazm",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Hazm",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 18
+            },
+            {
+              "season_start": 2024,
+              "division": 2,
+              "club": "Al-Hazm",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "rank_in_archived_stage": 3
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Hazm",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 9
+            }
+          ],
+          "documented_other_division_years": [
             2022,
             2024
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2022,
+            2024
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Al-Hazm",
+              "from_season_start": 2021,
+              "to_season_start": 2022,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            },
+            {
+              "club": "Al-Hazm",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            },
+            {
+              "club": "Al-Hazm",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              }
+            },
+            {
+              "club": "Al-Hazm",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "to_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -72759,15 +74200,139 @@
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Abha",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 9
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Abha",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 12
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Abha",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 16
+            },
+            {
+              "season_start": 2024,
+              "division": 2,
+              "club": "Abha",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2025,
+              "division": 2,
+              "club": "Abha",
+              "evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "diriyah_identity_source_url": "https://saff.com.sa/en/championship.php?id=334"
+              },
+              "rank_in_archived_stage": 1
+            }
+          ],
+          "documented_other_division_years": [
             2024,
             2025
           ],
-          "division_transition_coverage_years": [],
-          "division_transition_observations": [],
+          "missing_market_years_explained_by_other_division": [
+            2024,
+            2025
+          ],
+          "missing_market_years_unexplained": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "division_transition_observations": [
+            {
+              "club": "Abha",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "to_evidence": {
+                "archive": "saudi-d2-membership-2026-12-29.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18,
+                "identity_correction": {
+                  "printed_club": "Al-Nojoom",
+                  "verified_club": "NEOM SC",
+                  "rank": 1,
+                  "played": 34,
+                  "points": 79,
+                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
+                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
+                }
+              }
+            }
+          ],
           "certification_basis": null,
           "decision_authority": null,
           "certified_level": null,
@@ -72888,11 +74453,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Ittihad",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Ittihad",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Ittihad",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Ittihad",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 1
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Ittihad",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 5
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -73010,11 +74651,87 @@
             }
           ],
           "european_qualification_coverage": [],
-          "historical_division_path": [],
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 1,
+              "club": "Al-Taawun",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 12
+            },
+            {
+              "season_start": 2022,
+              "division": 1,
+              "club": "Al-Taawun",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 5
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Al-Taawun",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2024,
+              "division": 1,
+              "club": "Al-Taawun",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 8
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Al-Taawun",
+              "evidence": {
+                "archive": "saudi_arabia_d1_sporting_history.json",
+                "reviewed_date": "2026-12-29",
+                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_season",
+                "ranked_clubs": 18
+              },
+              "rank_in_archived_stage": 6
+            }
+          ],
           "documented_other_division_years": [],
           "missing_market_years_explained_by_other_division": [],
           "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [],
+          "division_transition_coverage_years": [
+            2022,
+            2023,
+            2024,
+            2025
+          ],
           "division_transition_observations": [],
           "certification_basis": null,
           "decision_authority": null,
@@ -73044,10 +74761,10 @@
         "market_requirement_documented": 8,
         "sporting_context": 6,
         "five_european_qualification_years": 0,
-        "division_transition_evidence": 0,
-        "five_documented_division_years": 0,
-        "clubs_with_documented_other_division_years": 0,
-        "clubs_with_market_gaps_explained_by_other_division": 0,
+        "division_transition_evidence": 9,
+        "five_documented_division_years": 15,
+        "clubs_with_documented_other_division_years": 10,
+        "clubs_with_market_gaps_explained_by_other_division": 10,
         "dated_comparable_market_evidence": 0
       }
     },
@@ -84929,10 +86646,10 @@
       "market_requirement_documented": 190,
       "sporting_context": 85,
       "five_european_qualification_years": 260,
-      "division_transition_evidence": 73,
-      "five_documented_division_years": 303,
-      "clubs_with_documented_other_division_years": 126,
-      "clubs_with_market_gaps_explained_by_other_division": 126,
+      "division_transition_evidence": 82,
+      "five_documented_division_years": 318,
+      "clubs_with_documented_other_division_years": 136,
+      "clubs_with_market_gaps_explained_by_other_division": 136,
       "five_secondary_final_years": 133,
       "automatic_hors_top": 22,
       "five_official_final_years": 55,
@@ -84950,5 +86667,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "e0b9e38f0ec7e4f003e44058f25fd124ad27fff3"
+  "archive_commit": "f2e2a8188b04be4503d9e7e5690ae62d4febd16c"
 }
