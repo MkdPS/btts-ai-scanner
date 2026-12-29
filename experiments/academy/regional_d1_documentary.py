@@ -59,7 +59,12 @@ def summarize(registry):
             and registry["strict_classifications"] == registry["production_selections"] == 0,
             "documentary only")
     c = registry["country"]
-    require(c in FILES and registry["review_date"] == "2026-12-21", "registry scope")
+    require(c in FILES and registry["review_date"] in (("2026-12-21","2026-12-29") if c=="SA" else ("2026-12-21",)), "registry scope")
+    if c=="SA" and registry["review_date"]=="2026-12-29":
+        source = "https://www.spl.com.sa/en/match/733e8af8982b4eeabffca6799d8f9051/%D9%86%D9%8A%D9%88%D9%85-vs-%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82"
+        require(any(item.get("source_url")==source and "identity correction" in item.get("note","") for item in registry["source_notes"]), "Saudi identity corroboration")
+        rows = [r for t in registry["seasons"] if t.get("season_start")==2025 for r in t["rows"] if r.get("rank")==8]
+        require(len(rows)==1 and (rows[0].get("club"),rows[0].get("source_club"),rows[0].get("played"),rows[0].get("points"),rows[0].get("goals_for")-rows[0].get("goals_against"))==("NEOM SC","Al-Nojoom",34,45,-5), "Saudi corrected rank identity")
     for item in registry["source_notes"]:
         require(set(item) == {"note", "source_url"} and item["note"]
                 and urlparse(item["source_url"]).scheme == "https", "source note")

@@ -25,6 +25,7 @@ MARKET_CODES = {
 # Exact provider names, not heuristic/substring joins. These are supported by
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
+    ("SA", 1, "Neom SC"): ("NEOM SC",),
     # Identity-only Asian crosswalk, reviewed 2026-12-29; not market or category evidence.
     ("SA", 1, "Al Ahli"): ("Al-Ahly",),
     ("SA", 1, "Al Kholood"): ("Al-Khlood",),

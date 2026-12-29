@@ -113,6 +113,7 @@ ITALY_2021_CORROBORATION = (
 )
 ITALY_2021_SOURCE = "https://www.sportsmole.co.uk/football/Serie-A/2021-22/table.html"
 ROUND_ROBIN_SOURCES = {
+    **{("SA",1,y): ("saudi_arabia_d1_sporting_history.json","regular_season","secondary_final_table",16 if y<2023 else 18,f"https://www.rsssf.org/tabless/sau{y+1}.html") for y in range(2021,2026)},
     ("IT",1,2021): ("italy_sporting_history.json",None,"secondary_final_table",20,"https://www.transfermarkt.com/serie-a/spieltagtabelle/wettbewerb/IT1/saison_id/2021"),
     ('DE',1,2021): ('germany_sporting_history.json',None,'official_final_table',18,'https://www.bundesliga.com/de/bundesliga/liveticker-ergebnisse-tabelle/2021-2022/34'),
     ('DE',1,2022): ('germany_sporting_history.json',None,'official_final_table',18,'https://datencenter.dfb.de/datencenter/bundesliga/2022-23/34'),
