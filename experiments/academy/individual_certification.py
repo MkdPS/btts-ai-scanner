@@ -179,6 +179,12 @@ SIX_LEAGUES_TOP1 = {
     ("IL", "Maccabi Tel Aviv"): ["l_16Sq13","t_2saIo8",[3,3,1,1,3],["ECL-Q2","ECL-Q2","ECL-Q2","CL-Q2","CL-Q2"],[[2021,"UECL","knockout_playoffs","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2023,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2024,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/clubs/57477--maccabi-tel-aviv/"],[2025,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/clubs/57477--maccabi-tel-aviv/"]]],
 }
 
+SIX_LEAGUES_TOP2_REF = "reviewed_six_leagues_two_top2_2026-12-29"
+SIX_LEAGUES_TOP2 = {
+    ("RO", "CFR Cluj"): ["l_0kSJLz","t_11HeMJ",[1,3,2,2,3],["CL-Q1","CL-Q1","ECL-Q2","CO-Q2","EL-Q1"],[[2021,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/88131--cfr-cluj/"],[2022,"UECL","knockout_playoffs","https://www.uefa.com/uefaconferenceleague/history/clubs/88131--cfr-cluj/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/88131--cfr-cluj/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/88131--cfr-cluj/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/88131--cfr-cluj/"]]],
+    ("IL", "Hapoel Beer Sheva"): ["l_16Sq13","t_3A3W9Z",[2,2,3,2,1],["ECL-Q2","ECL-Q2","ECL-Q2","CO-Q2","EL-Q1"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2022,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"]]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -513,9 +519,11 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL", "UEL", "UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
-    elif r.get("review_basis") == SIX_LEAGUES_TOP1_REF:
+    elif r.get("review_basis") in (SIX_LEAGUES_TOP1_REF, SIX_LEAGUES_TOP2_REF):
         key = (d["country"], decision["club"])
-        approved = SIX_LEAGUES_TOP1.get(key)
+        is_top1 = r.get("review_basis") == SIX_LEAGUES_TOP1_REF
+        approved = (SIX_LEAGUES_TOP1 if is_top1 else SIX_LEAGUES_TOP2).get(key)
+        expected_level = "TOP1" if is_top1 else "TOP2"
         if not approved:
             return None
         league, team, ranks, entries, campaigns = approved
@@ -523,7 +531,7 @@ def verify(d, registry, cutoff):
                 or decision.get("decision_date") != "2026-12-28"
                 or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
                 or decision.get("historical_exception") is not False
-                or r.get("historical_exception") is not False or r["level"] != "TOP1"
+                or r.get("historical_exception") is not False or r["level"] != expected_level
                 or (r.get("provider_league_id"),r.get("provider_team_id")) != (league,team)
                 or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != (league,team,"2026/2027")
                 or not d.get("continuous_d1_five_seasons")):
@@ -546,7 +554,7 @@ def verify(d, registry, cutoff):
         if sorted(evidence) != sorted(campaigns):
             return None
         markets = [v for v in d["season_market_comparisons"] if v["effective_date"] is None]
-        if len(markets) != 5 or any(not v["historical_roster_matches_archive"] or v["rank_min"] != 1 or v["rank_max"] != 1 for v in markets):
+        if len(markets) != 5 or any(not v["historical_roster_matches_archive"] or not 1 <= v["rank_min"] <= v["rank_max"] <= (1 if is_top1 else 4) for v in markets):
             return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
