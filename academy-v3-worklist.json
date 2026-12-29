@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-29T08:52:22.345940+00:00",
+  "updated_at": "2026-12-29T08:55:00.038964+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1067,25 +1067,10 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP1",
                   "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_2saIo8",
-                    "league_id": "l_16Sq13",
-                    "season": "2026/2027",
-                    "classification": "TOP1",
-                    "decision_date": "2026-12-28",
-                    "decision_reference": "user_approved_six_leagues_twenty_five_2026-12-28",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -1390,25 +1375,10 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP1",
                   "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_2saIo8",
-                    "league_id": "l_16Sq13",
-                    "season": "2026/2027",
-                    "classification": "TOP1",
-                    "decision_date": "2026-12-28",
-                    "decision_reference": "user_approved_six_leagues_twenty_five_2026-12-28",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -57108,7 +57078,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-29T08:52:22.345940+00:00",
+        "observed_at": "2026-12-29T08:55:00.038964+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-29T04:06:27.909603+00:00",
         "research_identity": {
@@ -86923,8 +86893,8 @@
   "recent_opposition_coverage": {
     "unknown": 537,
     "documented_ordinary": 65,
-    "expert_documented_top": 6,
-    "certified_top": 82,
+    "certified_top": 84,
+    "expert_documented_top": 4,
     "expert_recent_only_ordinary": 3
   },
   "structural_review": {
@@ -87072,7 +87042,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-29T08:52:22.345940+00:00",
+    "observed_at": "2026-12-29T08:55:00.038964+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -87091,7 +87061,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-29T08:52:22.345940+00:00",
+    "observed_at": "2026-12-29T08:55:00.038964+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -87434,7 +87404,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-29T08:52:22.345940+00:00",
+    "observed_at": "2026-12-29T08:55:00.038964+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -88128,5 +88098,5 @@
     }
   },
   "source_commit": "915efa74e6fdbebf435da58a14023ddfbaa3e1a9",
-  "archive_commit": "f9347f4cd953e1c4a3e599886397cbcd278b4754"
+  "archive_commit": "d44fd44d5b1024e3a31bead7e5e2582a6894fe05"
 }
