@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T19:48:21.347358+00:00",
+  "updated_at": "2026-12-29T20:32:43.080349+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -80361,7 +80361,7 @@
         {
           "team_id": "t_18PHQT",
           "club": "TS Galaxy",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
@@ -80443,14 +80443,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "delegated_ts_galaxy_review_2026-12-29",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
@@ -81911,9 +81907,9 @@
       "observed_teams": 16,
       "coverage": {
         "identities_resolved": 16,
-        "documented_opponents": 4,
+        "documented_opponents": 5,
         "automatic_hors_top": 0,
-        "resolved_profiles": 8,
+        "resolved_profiles": 9,
         "delegated_top": 0,
         "five_single_rank_years": 9,
         "five_consistent_stage_years": 9,
@@ -83503,8 +83499,8 @@
     }
   ],
   "certified_clubs": 82,
-  "documented_opponents": 81,
-  "resolved_profiles": 163,
+  "documented_opponents": 82,
+  "resolved_profiles": 164,
   "priority_review_queue": [
     {
       "country": "AT",
@@ -83705,28 +83701,6 @@
       ]
     },
     {
-      "country": "ZA",
-      "division": 1,
-      "league_id": "l_1Kknkl",
-      "team_id": "t_18PHQT",
-      "club": "TS Galaxy",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
       "country": "AE",
       "division": 1,
       "league_id": "l_0aEfof",
@@ -83828,8 +83802,8 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 81,
-      "resolved_profiles": 163,
+      "documented_opponents": 82,
+      "resolved_profiles": 164,
       "five_single_rank_years": 203,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 173,
@@ -83860,5 +83834,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "0be18d8dc4ba0e2e754c82cc3eb2154ba8eb4171"
+  "archive_commit": "18dcb29ad484e5665b8e9283ca4361ec1219c082"
 }
