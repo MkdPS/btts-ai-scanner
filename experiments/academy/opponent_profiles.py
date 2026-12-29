@@ -1,9 +1,12 @@
 """Reviewed ordinary-screen opponents, not a TOP classification or proof of disparity."""
 import json
+from . import south_africa_review
 
 def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    data = json.loads(p.read_text()) if p.exists() else {}
+    data['south_africa_review'] = south_africa_review.load(root)
+    return data
 
 AUTO_RULE = "user_approved_automatic_hors_top_2026-12-28"
 AUTO_DATE = "2026-12-28"
@@ -57,6 +60,8 @@ def verify(d, registry, cutoff):
         or d["division"]!=1 or d["expected_seasons"]!=list(range(2021,2026))
         or d["user_approved_level"] is not None or not d["final_rank_market_review_ready"]):
         return None
+    if (d.get("recorded_decision") or {}).get("decision_reference") == south_africa_review.REF:
+        return south_africa_review.verify(d, registry.get("south_africa_review", {}), cutoff, top=False)
     # This separately dated batch requires the exact explicit user decision,
     # including identity; not the automatic no-European-entry policy.
     extra = (registry.get("user_approved_es_de_batch", []) + registry.get("user_approved_es_de_eight_batch", []) + registry.get("user_approved_fr_it_nl_batch", []) + registry.get("user_approved_six_leagues_batch", [])) if cutoff >= "2026-12-28" else []
