@@ -23,6 +23,7 @@ EXPECTED = {
     "GR": {2021:(14,34),2022:(14,30),2023:(14,24),2024:(14,20),2025:(14,20)},
     "IL": {y:(14,16) for y in range(2021,2026)},
     "RO": {2021:(16,20),2022:(16,20),2023:(16,20),2024:(16,20),2025:(16,22)},
+    "AE": {2021:(14,15),2022:(14,17),2023:(14,16),2024:(14,14),2025:(14,15)},
     "ZA": {2021:(16,16),2022:(16,16),2023:(16,16),2024:(15,16),2025:(16,16)},
     "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
 }
@@ -118,6 +119,20 @@ def _table(history, country, division, year, cutoff):
             if cutoff < "2026-12-27":
                 return None
             evidence.update(roster_caveat=caveat,roster_caveat_source=t["source_url"],roster_caveat_reviewed_date="2026-12-27")
+    if country == "AE" and division == 2:
+        if archive != "uae-d2-membership-2026-12-29.json" or reviewed != "2026-12-29":
+            return None
+        if year == 2021:
+            correction = t.get("rank_correction")
+            if correction != {"club":"Masfut", "printed_rank":9, "verified_rank":8,
+                    "secondary_source_url":"https://tribuna.com/en/clubs/al-taawon-uae/table/2021-2022/division-1-uae/"} or not any(r == {"club":"Masfut","rank":8} for r in rows):
+                return None
+            evidence["rank_correction"] = correction
+        if year in (2022,2023,2024):
+            caveat = {2022:"remaining_match_possibly_cancelled",2023:"Ramms_withdrew_unranked",
+                      2024:"three_non_entries_cause_unknown"}[year]
+            evidence.update(roster_caveat=caveat, roster_caveat_source=t["source_url"],
+                            roster_caveat_reviewed_date=reviewed)
     return clubs, evidence
 
 
@@ -177,7 +192,11 @@ def membership_path(history, country, exact_names, years, cutoff):
             continue
         hits = [(division, name, table[1]) for division, table in ((1, a), (2, b))
                 for name in sorted(table[0] & exact_names)]
-        if len(hits) != 1:
+        # Two simultaneous aliases are evidence of an identity collision,
+        # not merely a missing season. Reject the entire ambiguous path.
+        if len(hits) > 1:
+            return []
+        if not hits:
             continue
         division, name, evidence = hits[0]
         record = dict(season_start=year, division=division, club=name, evidence=evidence)
