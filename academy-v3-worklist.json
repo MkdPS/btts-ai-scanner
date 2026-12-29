@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-29T09:16:14.847685+00:00",
+  "updated_at": "2026-12-29T09:17:45.827330+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1159,25 +1159,10 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_2W4Cwa",
-                    "league_id": "l_16Sq13",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-28",
-                    "decision_reference": "user_approved_six_leagues_twenty_five_2026-12-28",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -48696,7 +48681,24 @@
           ],
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
+          "sporting_context_observations": [
+            {
+              "season_start": 2023,
+              "competition": "UECL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/",
+              "review_date": "2026-12-29",
+              "archive": "six-leagues-uefa-greece-israel-two-history-2026-12-29.json"
+            },
+            {
+              "season_start": 2025,
+              "competition": "UECL",
+              "status": "qualifying_only",
+              "source_url": "https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/",
+              "review_date": "2026-12-29",
+              "archive": "six-leagues-uefa-greece-israel-two-history-2026-12-29.json"
+            }
+          ],
           "verified_d1_membership_years": [
             2021,
             2022,
@@ -49029,13 +49031,9 @@
             "team_id": "t_2W4Cwa",
             "season": "2026/2027"
           },
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "certified_level": "TOP4",
+          "certified": true,
+          "pending": [],
           "european_qualification_coverage": [
             {
               "season_start": 2021,
@@ -49083,7 +49081,189 @@
               "archive": "docs/european-qualification-country-lists-2026-12-27.json"
             }
           ],
-          "individual_certification": null,
+          "individual_certification": {
+            "country": "IL",
+            "division": 1,
+            "club": "Beitar Jerusalem",
+            "level": "TOP4",
+            "review_date": "2026-12-29",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "provider_league_id": "l_16Sq13",
+            "provider_team_id": "t_2W4Cwa",
+            "review_basis": "reviewed_greece_israel_two_historical_exceptions_2026-12-29",
+            "five_year_ranks": [
+              [
+                2021,
+                10
+              ],
+              [
+                2022,
+                8
+              ],
+              [
+                2023,
+                11
+              ],
+              [
+                2024,
+                4
+              ],
+              [
+                2025,
+                2
+              ]
+            ],
+            "market_comparisons": [
+              [
+                2021,
+                6,
+                6,
+                9.63
+              ],
+              [
+                2022,
+                5,
+                5,
+                11.49
+              ],
+              [
+                2023,
+                4,
+                4,
+                11.25
+              ],
+              [
+                2024,
+                4,
+                4,
+                14.05
+              ],
+              [
+                2025,
+                4,
+                4,
+                19.7
+              ]
+            ],
+            "europe_participation_years": [
+              2023,
+              2025
+            ],
+            "documented_nonparticipation": [
+              {
+                "season_start": 2021,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/",
+                  "https://www.uefa.com/uefaeuropaleague/history/clubs/59034/",
+                  "https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"
+                ]
+              },
+              {
+                "season_start": 2022,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/",
+                  "https://www.uefa.com/uefaeuropaleague/history/clubs/59034/",
+                  "https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"
+                ]
+              },
+              {
+                "season_start": 2024,
+                "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
+                "official_competition_sources": [
+                  "https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/",
+                  "https://www.uefa.com/uefaeuropaleague/history/clubs/59034/",
+                  "https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"
+                ]
+              }
+            ],
+            "historical_exception": true,
+            "ten_year_divisional_history": [
+              {
+                "season_start": 2016,
+                "division": 1,
+                "rank": 3,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2017.html"
+              },
+              {
+                "season_start": 2017,
+                "division": 1,
+                "rank": 3,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2018.html"
+              },
+              {
+                "season_start": 2018,
+                "division": 1,
+                "rank": 7,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2019.html"
+              },
+              {
+                "season_start": 2019,
+                "division": 1,
+                "rank": 3,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2020.html"
+              },
+              {
+                "season_start": 2020,
+                "division": 1,
+                "rank": 10,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2021.html"
+              },
+              {
+                "season_start": 2021,
+                "division": 1,
+                "rank": 10,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html"
+              },
+              {
+                "season_start": 2022,
+                "division": 1,
+                "rank": 8,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html"
+              },
+              {
+                "season_start": 2023,
+                "division": 1,
+                "rank": 11,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html"
+              },
+              {
+                "season_start": 2024,
+                "division": 1,
+                "rank": 4,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html"
+              },
+              {
+                "season_start": 2025,
+                "division": 1,
+                "rank": 2,
+                "status": "final",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html"
+              }
+            ],
+            "historical_title_evidence": {
+              "title": "Champions d'Israël 1996/97 et 1997/98.",
+              "source_url": "https://www.beitarfc.co.il/news/96-97-98/"
+            },
+            "archive": "docs/individual-club-certifications-2026-12-27.json",
+            "scope": "club_structural_only"
+          },
           "ordinary_opponent_profile": null,
           "team_id": "t_2W4Cwa",
           "league_id": "l_16Sq13",
@@ -49116,7 +49296,7 @@
         "disparity": {
           "decision": null,
           "comparison": [],
-          "target_level": null,
+          "target_level": "TOP4",
           "opponent_level": null,
           "ordinary_opponent": false,
           "classification_basis": null
@@ -57033,7 +57213,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-29T09:16:14.847685+00:00",
+        "observed_at": "2026-12-29T09:17:45.827330+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-29T04:06:27.909603+00:00",
         "research_identity": {
@@ -86848,8 +87028,7 @@
   "recent_opposition_coverage": {
     "unknown": 537,
     "documented_ordinary": 65,
-    "certified_top": 87,
-    "expert_documented_top": 1,
+    "certified_top": 88,
     "expert_recent_only_ordinary": 3
   },
   "structural_review": {
@@ -86871,7 +87050,7 @@
     "clubs_with_division_transition_observations": 12,
     "clubs_with_documented_market_requirement": 18,
     "clubs_with_final_rank_market_review_ready": 18,
-    "certified_clubs": 8
+    "certified_clubs": 9
   },
   "official_table_crosscheck": {
     "status": "verified",
@@ -86997,7 +87176,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-29T09:16:14.847685+00:00",
+    "observed_at": "2026-12-29T09:17:45.827330+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -87016,7 +87195,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-29T09:16:14.847685+00:00",
+    "observed_at": "2026-12-29T09:17:45.827330+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -87359,7 +87538,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-29T09:16:14.847685+00:00",
+    "observed_at": "2026-12-29T09:17:45.827330+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -88053,5 +88232,5 @@
     }
   },
   "source_commit": "15813e9e5b33d771ef526c35954210de95afc24a",
-  "archive_commit": "989536e0793b995f1c5eb6be3345b5998f92349c"
+  "archive_commit": "019ab41494006c9c1e4f127716580057edbb0878"
 }
