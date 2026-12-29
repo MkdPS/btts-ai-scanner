@@ -1,8 +1,8 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-29T17:42:30.254429+00:00",
+  "updated_at": "2026-12-29T18:48:04.928797+00:00",
   "status": "fresh",
-  "scan_generated_at": "2026-12-29T17:41:45.587355+00:00",
+  "scan_generated_at": "2026-12-29T18:47:26.185497+00:00",
   "history_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "production_selections": 0,
   "rows": [],
@@ -27350,616 +27350,6 @@
       "review_stage": "unclassified_target"
     },
     {
-      "match_id": "m_1rktX3",
-      "league": "Liga Portugal",
-      "home_team": "Casa Pia AC",
-      "away_team": "Famalicão",
-      "kickoff_datetime_utc": "2026-12-29T18:45:00Z",
-      "method": "team_goal",
-      "side": "away",
-      "division": 1,
-      "missing": [
-        "approved_structural_levels",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "user_approved_level_ineligible",
-      "structural_admission_basis": null,
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_1Wfs3N",
-            "m_3QYAxM",
-            "m_0qEDO8",
-            "m_3hFxWc",
-            "m_0Jy20t"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 1,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots_on_target": {
-              "superior_matches": 1,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "corners": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 4,
-              "known_matches": 5,
-              "four_of_five": true
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 4,
-              "positive_matches": 3,
-              "unknown_matches": 1
-            },
-            "second_half": {
-              "known_matches": 4,
-              "positive_matches": 0,
-              "unknown_matches": 1
-            },
-            "both_halves": {
-              "known_matches": 4,
-              "positive_matches": 0,
-              "unknown_matches": 1
-            },
-            "trailed": {
-              "known_matches": 4,
-              "positive_matches": 1,
-              "unknown_matches": 1
-            },
-            "came_back": {
-              "known_matches": 4,
-              "positive_matches": 0,
-              "unknown_matches": 1
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_0y9oRC",
-            "m_0WxH2f",
-            "m_3Zac6y",
-            "m_0szjse",
-            "m_1UlitO"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 2,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "shots_on_target": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "corners": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            },
-            "xg": {
-              "superior_matches": 3,
-              "known_matches": 5,
-              "four_of_five": false
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": true,
-        "qualitative": {
-          "appropriate_opponent": {
-            "decision": null
-          },
-          "opponent_defensive_weakness": {
-            "decision": null
-          }
-        }
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": {
-          "verified_at": "2026-12-27T05:56:00+00:00",
-          "sources": [
-            "https://diadejogo.pt/liga/calendario",
-            "https://www.bdfutbol.com/t/tpor2026-27.html",
-            "https://www.rtp.pt/noticias/desporto/1a-liga/nacional/calendario",
-            "https://www.ligaportugal.pt/news/28235/estoril-praia-fc-famalicao-to-kick-off-the-202627-liga-portugal-betclic-season"
-          ],
-          "supplemented_matches": 0,
-          "provider_confirmed_matches": 8,
-          "scope": "standings_only",
-          "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
-        },
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-29T04:06:27.909603+00:00",
-        "target": {
-          "team_id": "t_3cfbYN",
-          "team_name": "Famalicão",
-          "played": 15,
-          "wins": 4,
-          "draws": 5,
-          "losses": 6,
-          "goals_for": 23,
-          "goals_against": 25,
-          "points": 17,
-          "sporting_points": 17,
-          "administrative_delta": 0,
-          "goal_difference": -2,
-          "rank_min": 10,
-          "rank_max": 11
-        },
-        "opponent": {
-          "team_id": "t_4M4lCK",
-          "team_name": "Casa Pia AC",
-          "played": 15,
-          "wins": 2,
-          "draws": 5,
-          "losses": 8,
-          "goals_for": 10,
-          "goals_against": 25,
-          "points": 11,
-          "sporting_points": 11,
-          "administrative_delta": 0,
-          "goal_difference": -15,
-          "rank_min": 16,
-          "rank_max": 16
-        },
-        "gap_above": 1,
-        "gap_below": 1,
-        "latest_match_date": "2026-12-28"
-      },
-      "history_refresh_required": false,
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-28",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_1Wfs3N",
-                "date": "2026-11-07",
-                "venue": "away",
-                "opponent_id": "t_30Ofp1",
-                "opponent_name": "Alverca",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3QYAxM",
-                "date": "2026-11-30",
-                "venue": "home",
-                "opponent_id": "t_2kXart",
-                "opponent_name": "Braga",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP3",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0qEDO8",
-                "date": "2026-12-06",
-                "venue": "away",
-                "opponent_id": "t_1r1ant",
-                "opponent_name": "Rio Ave",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3hFxWc",
-                "date": "2026-12-13",
-                "venue": "home",
-                "opponent_id": "t_2JgxI7",
-                "opponent_name": "Nacional",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0Jy20t",
-                "date": "2026-12-19",
-                "venue": "away",
-                "opponent_id": "t_0LVHGt",
-                "opponent_name": "Arouca",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 5,
-            "goals_against": 6,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 0,
-            "draw": 4,
-            "loss": 1
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_30BH7n",
-                "date": "2026-09-12",
-                "venue": "home",
-                "opponent_id": "t_0dVrhE",
-                "opponent_name": "FC Porto",
-                "goals_for": 1,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3uKXNw",
-                "date": "2026-10-10",
-                "venue": "home",
-                "opponent_id": "t_2TePe3",
-                "opponent_name": "Santa Clara",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0CIfKt",
-                "date": "2026-10-30",
-                "venue": "home",
-                "opponent_id": "t_1TAfIz",
-                "opponent_name": "Sporting CP",
-                "goals_for": 0,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3QYAxM",
-                "date": "2026-11-30",
-                "venue": "home",
-                "opponent_id": "t_2kXart",
-                "opponent_name": "Braga",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP3",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3hFxWc",
-                "date": "2026-12-13",
-                "venue": "home",
-                "opponent_id": "t_2JgxI7",
-                "opponent_name": "Nacional",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 2,
-            "goals_against": 9,
-            "scored_matches": 2,
-            "conceded_matches": 5,
-            "win": 0,
-            "draw": 1,
-            "loss": 4
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_0y9oRC",
-                "date": "2026-11-06",
-                "venue": "home",
-                "opponent_id": "t_0LVHGt",
-                "opponent_name": "Arouca",
-                "goals_for": 1,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0WxH2f",
-                "date": "2026-11-30",
-                "venue": "away",
-                "opponent_id": "t_0Mzm1V",
-                "opponent_name": "Benfica",
-                "goals_for": 0,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3Zac6y",
-                "date": "2026-12-06",
-                "venue": "home",
-                "opponent_id": "t_4gF23N",
-                "opponent_name": "Académico Viseu",
-                "goals_for": 3,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0szjse",
-                "date": "2026-12-13",
-                "venue": "away",
-                "opponent_id": "t_0t0HHy",
-                "opponent_name": "Moreirense",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1UlitO",
-                "date": "2026-12-21",
-                "venue": "home",
-                "opponent_id": "t_0dVrhE",
-                "opponent_name": "FC Porto",
-                "goals_for": 3,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 9,
-            "goals_against": 11,
-            "scored_matches": 4,
-            "conceded_matches": 4,
-            "win": 2,
-            "draw": 1,
-            "loss": 2
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_2WipAO",
-                "date": "2026-09-19",
-                "venue": "away",
-                "opponent_id": "t_2JgxI7",
-                "opponent_name": "Nacional",
-                "goals_for": 4,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4EmSQu",
-                "date": "2026-10-25",
-                "venue": "away",
-                "opponent_id": "t_1r1ant",
-                "opponent_name": "Rio Ave",
-                "goals_for": 4,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3oWCl5",
-                "date": "2026-11-01",
-                "venue": "away",
-                "opponent_id": "t_2kXart",
-                "opponent_name": "Braga",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP3",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0WxH2f",
-                "date": "2026-11-30",
-                "venue": "away",
-                "opponent_id": "t_0Mzm1V",
-                "opponent_name": "Benfica",
-                "goals_for": 0,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0szjse",
-                "date": "2026-12-13",
-                "venue": "away",
-                "opponent_id": "t_0t0HHy",
-                "opponent_name": "Moreirense",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-29",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 9,
-            "scored_matches": 3,
-            "conceded_matches": 3,
-            "win": 2,
-            "draw": 1,
-            "loss": 2
-          }
-        }
-      },
-      "same_day_archived_ids": [],
-      "review_stage": "documented_block"
-    },
-    {
       "match_id": "m_0FhfPd",
       "league": "Premier League",
       "home_team": "Coventry City",
@@ -36930,27 +36320,27 @@
       "certified_opponent_pending": 3,
       "approved_target_pending": 0,
       "unclassified_target": 40,
-      "documented_block": 15,
+      "documented_block": 14,
       "fixture_hold": 0,
       "history_hold": 0
     },
     "cohorts": {
       "team_goal_D1": {
-        "total": 28,
+        "total": 27,
         "stages": {
           "awaiting_match_day": 1,
           "certified_context_pending": 1,
           "certified_opponent_pending": 3,
           "unclassified_target": 8,
-          "documented_block": 15
+          "documented_block": 14
         },
         "missing_criteria": {
-          "appropriate_opponent": 27,
-          "stake": 26,
-          "approved_structural_levels": 26,
+          "stake": 25,
+          "appropriate_opponent": 26,
           "league_fixture_verification": 18,
-          "relative_strength": 26,
-          "opponent_defensive_weakness": 24
+          "approved_structural_levels": 25,
+          "opponent_defensive_weakness": 23,
+          "relative_strength": 25
         }
       },
       "team_goal_D2": {
@@ -36959,12 +36349,12 @@
           "unclassified_target": 27
         },
         "missing_criteria": {
-          "approved_structural_levels": 27,
-          "appropriate_opponent": 27,
-          "stake": 27,
           "league_fixture_verification": 27,
-          "relative_strength": 27,
-          "opponent_defensive_weakness": 27
+          "approved_structural_levels": 27,
+          "opponent_defensive_weakness": 27,
+          "stake": 27,
+          "appropriate_opponent": 27,
+          "relative_strength": 27
         }
       },
       "ldem_D1": {
@@ -36973,10 +36363,10 @@
           "unclassified_target": 3
         },
         "missing_criteria": {
-          "outsider_offensive_behaviour": 3,
+          "league_fixture_verification": 3,
           "approved_structural_levels": 3,
           "stake": 3,
-          "league_fixture_verification": 3,
+          "outsider_offensive_behaviour": 3,
           "relative_strength": 3
         }
       },
@@ -36986,10 +36376,10 @@
           "unclassified_target": 2
         },
         "missing_criteria": {
-          "outsider_offensive_behaviour": 2,
+          "league_fixture_verification": 2,
           "approved_structural_levels": 2,
           "stake": 2,
-          "league_fixture_verification": 2,
+          "outsider_offensive_behaviour": 2,
           "relative_strength": 2
         }
       }
@@ -37004,8 +36394,8 @@
     "source": "PitchAPI /matches/{id}/stats",
     "eligible_candidates": 2,
     "deferred_by_stage": {
-      "documented_block": 15,
-      "unclassified_target": 40
+      "unclassified_target": 40,
+      "documented_block": 14
     },
     "optional_lookahead_hours": 48,
     "deferred_by_time": {
@@ -37013,7 +36403,7 @@
     }
   },
   "counts": {
-    "team_goal_D1": 28,
+    "team_goal_D1": 27,
     "team_goal_D2": 27,
     "ldem_D1": 3,
     "ldem_D2": 2
@@ -37142,7 +36532,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-29T17:42:13.108656+00:00",
+    "observed_at": "2026-12-29T18:47:56.813066+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -37163,7 +36553,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-29T17:42:13.108656+00:00",
+    "observed_at": "2026-12-29T18:47:56.813066+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -37210,7 +36600,7 @@
   },
   "context_coverage": {
     "disparity_verified": 2,
-    "fixture_verified": 10,
+    "fixture_verified": 9,
     "stake_verified": 2
   },
   "qualitative_coverage": {
