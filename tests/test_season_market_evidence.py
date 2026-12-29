@@ -223,7 +223,7 @@ class SeasonMarketTests(unittest.TestCase):
                 compare(broken,sporting)
 
     def test_england_five_complete_seasons(self):
-        tables=[t for t in load() if t["country"]=="EN"]
+        tables=[t for t in load() if (t["country"],t["division"])==("EN",1)]
         self.assertEqual([t["season_start"] for t in tables],list(range(2021,2026)))
         self.assertEqual(sum(t["market_clubs"] for t in tables),100)
         self.assertTrue(all(t["historical_roster_matches_archive"] and t["effective_date"] is None for t in tables))
@@ -234,3 +234,4 @@ class SeasonMarketTests(unittest.TestCase):
             self.assertEqual([v["rank_min"] for v in d["season_market_comparisons"]],expected)
             self.assertTrue(d["certified"])
         self.assertEqual(dossier("EN",1,"Arsenal","2026/2027","2026-12-26",ds)["comparable_season_market_years"],[])
+
