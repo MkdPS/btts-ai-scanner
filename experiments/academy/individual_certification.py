@@ -201,6 +201,14 @@ DK_TWO_EXCEPTIONS = {
     ("DK", "Nordsjælland"): ["t_4L4qT5",[[2016,5],[2017,3],[2018,6],[2019,6],[2020,5],[2021,9],[2022,2],[2023,4],[2024,5],[2025,3]],"https://superstats.dk/hold/fcn/alltime",{"title":"Champion du Danemark 2011/12.","source_url":"https://fcn.dk/klubben/historie"},[None,None,"ECL-Q3",None,None],[[2023,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]}]],
 }
 
+# Named Turkish exceptions only. Earlier league finals cross-checked against RSSSF, recent finals TFF.
+TR_THREE_EXCEPTION_REF = "reviewed_turkey_three_historical_exceptions_2026-12-29"
+TR_THREE_EXCEPTIONS = {
+    ("TR", "Beşiktaş"): ["TOP3","t_0QAIlC",[[2016,1],[2017,4],[2018,3],[2019,3],[2020,1],[2021,6],[2022,3],[2023,6],[2024,4],[2025,4]],["https://www.rsssf.org/tablest/tur2017.html","https://www.rsssf.org/tablest/tur2018.html","https://www.rsssf.org/tablest/tur2019.html","https://www.rsssf.org/tablest/tur2020.html","https://www.rsssf.org/tablest/tur2021.html","https://www.tff.org/Resources/TFF/Auto/f11601a22ab2474299d6ac51e36a69df.pdf","https://www.tff.org/Resources/TFF/Auto/1fbbce6a89c1444abeddf2066d5853b2.pdf","https://www.tff.org/Resources/TFF/Auto/c8702e24d1614305b478ded543786b5c.pdf","https://www.tff.org/Resources/TFF/Auto/9b87492fa64742839861615e03e53fa1.pdf","https://www.tff.org/Resources/TFF/Auto/c2b73a098e3949c5bb776968eea6f931.pdf"],{"title":"Champion de Turquie 2020/21.","source_url":"https://www.rsssf.org/tablest/tur2021.html"},["CL-GS",None,"ECL-Q2","EL-PO","EL-Q2"],[[2021,"UCL","group","https://www.uefa.com/uefachampionsleague/history/clubs/50157/"],[2023,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/50157/"],[2024,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/clubs/50157/"],[2025,"UEL","qualifying_only","https://www.uefa.com/uefaeuropaleague/history/clubs/50157/"]],[{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50157/","https://www.uefa.com/uefaeuropaleague/history/clubs/50157/","https://www.uefa.com/uefaconferenceleague/history/clubs/50157/"]}]],
+    ("TR", "Başakşehir"): ["TOP4","t_0vXWmF",[[2016,2],[2017,3],[2018,2],[2019,1],[2020,12],[2021,4],[2022,5],[2023,4],[2024,5],[2025,5]],["https://www.rsssf.org/tablest/tur2017.html","https://www.rsssf.org/tablest/tur2018.html","https://www.rsssf.org/tablest/tur2019.html","https://www.rsssf.org/tablest/tur2020.html","https://www.rsssf.org/tablest/tur2021.html","https://www.tff.org/Resources/TFF/Auto/f11601a22ab2474299d6ac51e36a69df.pdf","https://www.tff.org/Resources/TFF/Auto/1fbbce6a89c1444abeddf2066d5853b2.pdf","https://www.tff.org/Resources/TFF/Auto/c8702e24d1614305b478ded543786b5c.pdf","https://www.tff.org/Resources/TFF/Auto/9b87492fa64742839861615e03e53fa1.pdf","https://www.tff.org/Resources/TFF/Auto/c2b73a098e3949c5bb776968eea6f931.pdf"],{"title":"Champion de Turquie 2019/20.","source_url":"https://www.uefa.com/uefaconferenceleague/news/0278-15f65ed55b56-5b49e041c82b-1000--istanbul-basaksehir-facts/"},[None,"ECL-Q2",None,"CO-Q2","CO-Q2"],[[2022,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/2600288--istanbul-basaksehir/"],[2024,"UECL","league_phase","https://www.uefa.com/uefaconferenceleague/history/clubs/2600288--istanbul-basaksehir/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2600288--istanbul-basaksehir/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/2600288/","https://www.uefa.com/uefaeuropaleague/history/clubs/2600288/","https://www.uefa.com/uefaconferenceleague/history/clubs/2600288--istanbul-basaksehir/"]},{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/2600288/","https://www.uefa.com/uefaeuropaleague/history/clubs/2600288/","https://www.uefa.com/uefaconferenceleague/history/clubs/2600288--istanbul-basaksehir/"]}]],
+    ("TR", "Trabzonspor"): ["TOP3","t_3DwdkH",[[2016,6],[2017,5],[2018,4],[2019,2],[2020,4],[2021,1],[2022,6],[2023,3],[2024,7],[2025,3]],["https://www.rsssf.org/tablest/tur2017.html","https://www.rsssf.org/tablest/tur2018.html","https://www.rsssf.org/tablest/tur2019.html","https://www.rsssf.org/tablest/tur2020.html","https://www.rsssf.org/tablest/tur2021.html","https://www.tff.org/Resources/TFF/Auto/f11601a22ab2474299d6ac51e36a69df.pdf","https://www.tff.org/Resources/TFF/Auto/1fbbce6a89c1444abeddf2066d5853b2.pdf","https://www.tff.org/Resources/TFF/Auto/c8702e24d1614305b478ded543786b5c.pdf","https://www.tff.org/Resources/TFF/Auto/9b87492fa64742839861615e03e53fa1.pdf","https://www.tff.org/Resources/TFF/Auto/c2b73a098e3949c5bb776968eea6f931.pdf"],{"title":"Champion de Turquie 2021/22.","source_url":"https://www.uefa.com/uefaconferenceleague/news/027c-16df68226612-6b0b14213fbc-1000--club-facts-trabzonspor/"},["ECL-Q3","CL-PO",None,"EL-Q2",None],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"],[2022,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/"],[2024,"UEL","qualifying_only","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/52731/","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"]},{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/52731/","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"]}]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -641,6 +649,38 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL","UEL","UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
+    elif r.get("review_basis") == TR_THREE_EXCEPTION_REF:
+        key = (d["country"], decision["club"])
+        approved = TR_THREE_EXCEPTIONS.get(key)
+        if not approved:
+            return None
+        level, team, history, history_sources, title, entries, campaigns, absences = approved
+        if (reviewed != "2026-12-29" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-28"
+                or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
+                or decision.get("historical_exception") is not True
+                or r.get("historical_exception") is not True or r["level"] != level
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != ("l_0S1uaf",team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != ("l_0S1uaf",team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        actual = [[v["season"],v["rank"]] for v in d["official_final_observations"] if v["season"] in years]
+        if (actual != history[-5:] or r.get("five_year_ranks") != history[-5:]
+                or r.get("ten_year_ranks") != history or r.get("ten_year_rank_sources") != history_sources
+                or r.get("historical_title_evidence") != title):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v.get("entry_stage") if v["listed_qualified"] else None for v in q] != entries
+                or [v["season_start"] for v in q if v["listed_qualified"]] != [v[0] for v in campaigns]
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"],v["competition"],v["status"],v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL","UEL","UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -661,7 +701,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF):
+        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF, TR_THREE_EXCEPTION_REF):
             # Exact reviewed absence list already checked above.
             pass
         elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
