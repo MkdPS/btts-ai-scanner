@@ -209,6 +209,13 @@ TR_THREE_EXCEPTIONS = {
     ("TR", "Trabzonspor"): ["TOP3","t_3DwdkH",[[2016,6],[2017,5],[2018,4],[2019,2],[2020,4],[2021,1],[2022,6],[2023,3],[2024,7],[2025,3]],["https://www.rsssf.org/tablest/tur2017.html","https://www.rsssf.org/tablest/tur2018.html","https://www.rsssf.org/tablest/tur2019.html","https://www.rsssf.org/tablest/tur2020.html","https://www.rsssf.org/tablest/tur2021.html","https://www.tff.org/Resources/TFF/Auto/f11601a22ab2474299d6ac51e36a69df.pdf","https://www.tff.org/Resources/TFF/Auto/1fbbce6a89c1444abeddf2066d5853b2.pdf","https://www.tff.org/Resources/TFF/Auto/c8702e24d1614305b478ded543786b5c.pdf","https://www.tff.org/Resources/TFF/Auto/9b87492fa64742839861615e03e53fa1.pdf","https://www.tff.org/Resources/TFF/Auto/c2b73a098e3949c5bb776968eea6f931.pdf"],{"title":"Champion de Turquie 2021/22.","source_url":"https://www.uefa.com/uefaconferenceleague/news/027c-16df68226612-6b0b14213fbc-1000--club-facts-trabzonspor/"},["ECL-Q3","CL-PO",None,"EL-Q2",None],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"],[2022,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/"],[2024,"UEL","qualifying_only","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/52731/","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"]},{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/52731/","https://www.uefa.com/uefaeuropaleague/history/clubs/52731/","https://www.uefa.com/uefaconferenceleague/history/clubs/52731--trabzonspor/"]}]],
 }
 
+# Named historical exceptions. Aris played in D2 in 2016/17 and 2017/18.
+GR_IL_TWO_EXCEPTION_REF = "reviewed_greece_israel_two_historical_exceptions_2026-12-29"
+GR_IL_TWO_EXCEPTIONS = {
+    ("GR", "Aris Thessaloniki"): ["l_3xwVF2","t_48GNlO",[{"season_start":2016,"division":2,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2017.html"},{"season_start":2017,"division":2,"rank":2,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2018.html"},{"season_start":2018,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2019.html"},{"season_start":2019,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2020.html"},{"season_start":2020,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2021.html"},{"season_start":2021,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2022.html"},{"season_start":2022,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2023.html"},{"season_start":2023,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2024.html"},{"season_start":2024,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2025.html"},{"season_start":2025,"division":1,"rank":5,"status":"final","source_url":"https://www.rsssf.org/tablesg/grk2026.html"}],{"title":"3 titres de champion de Grèce : 1928, 1932, 1946.","source_url":"https://www.arisfc.gr/gr/magazines/MP90.pdf#page=5"},["ECL-Q2","ECL-Q2","ECL-Q2",None,"CO-Q2"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52949--aris-thessaloniki/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52949--aris-thessaloniki/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52949--aris-thessaloniki/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/52949--aris-thessaloniki/"]],[{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/seasons/2025/clubs/","https://www.uefa.com/uefaeuropaleague/history/clubs/52949/","https://www.uefa.com/uefaconferenceleague/history/clubs/52949--aris-thessaloniki/"]}]],
+    ("IL", "Beitar Jerusalem"): ["l_16Sq13","t_2W4Cwa",[{"season_start":2016,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2017.html"},{"season_start":2017,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2018.html"},{"season_start":2018,"division":1,"rank":7,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2019.html"},{"season_start":2019,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2020.html"},{"season_start":2020,"division":1,"rank":10,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2021.html"},{"season_start":2021,"division":1,"rank":10,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2022.html"},{"season_start":2022,"division":1,"rank":8,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2023.html"},{"season_start":2023,"division":1,"rank":11,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2024.html"},{"season_start":2024,"division":1,"rank":4,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2025.html"},{"season_start":2025,"division":1,"rank":2,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2026.html"}],{"title":"Champions d'Israël 1996/97 et 1997/98.","source_url":"https://www.beitarfc.co.il/news/96-97-98/"},[None,None,"ECL-Q2",None,"CO-Q2"],[[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]},{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]},{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]}]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -681,6 +688,39 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL","UEL","UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
+    elif r.get("review_basis") == GR_IL_TWO_EXCEPTION_REF:
+        key = (d["country"], decision["club"])
+        approved = GR_IL_TWO_EXCEPTIONS.get(key)
+        if not approved:
+            return None
+        league, team, history, title, entries, campaigns, absences = approved
+        if (reviewed != "2026-12-29" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-28"
+                or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
+                or decision.get("historical_exception") is not True
+                or r.get("historical_exception") is not True or r["level"] != "TOP4"
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != (league,team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != (league,team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        actual = [[v["season"],v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        expected = [[v["season_start"],v["rank"]] for v in history[-5:] if v["division"] == 1]
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or r.get("ten_year_divisional_history") != history
+                or r.get("historical_title_evidence") != title):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v.get("entry_stage") if v["listed_qualified"] else None for v in q] != entries
+                or [v["season_start"] for v in q if v["listed_qualified"]] != [v[0] for v in campaigns]
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"],v["competition"],v["status"],v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL","UEL","UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -701,7 +741,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF, TR_THREE_EXCEPTION_REF):
+        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF, TR_THREE_EXCEPTION_REF, GR_IL_TWO_EXCEPTION_REF):
             # Exact reviewed absence list already checked above.
             pass
         elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
