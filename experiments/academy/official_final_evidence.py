@@ -367,7 +367,7 @@ def secondary_for_club(archive, country, division, exact_names, first_year, cuto
             if any(prior.get(r["season"])!=r["rank"] for r in reviewed):return []
             return old
         return reviewed
-    if division == 1 and country in ("DK", "GR", "IL", "RO"):
+    if division == 1 and country in ("DK", "GR", "IL", "RO", "AT"):
         from . import priority_final_evidence, split_final_evidence
         prior = priority_final_evidence.for_club(archive.get("priority_final_archive", {}), country, division, exact_names, first_year, cutoff, historical_tables)
         reviewed = split_final_evidence.for_club(archive.get("split_final_archive", {}), country, division, exact_names, first_year, cutoff, historical_tables)

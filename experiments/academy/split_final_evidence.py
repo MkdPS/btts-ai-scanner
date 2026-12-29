@@ -4,7 +4,7 @@ import json
 ARCHIVE = "docs/split-overall-finals-2026-12-28.json"
 REVIEW = "2026-12-28"
 SOURCES = {"DK": ("tablesd/den", 12), "GR": ("tablesg/grk", 14),
-           "IL": ("tablesi/isra", 14), "RO": ("tablesr/roem", 16)}
+           "IL": ("tablesi/isra", 14), "RO": ("tablesr/roem", 16), "AT": ("tableso/oost", 12)}
 
 def load(root):
     path = root / ARCHIVE
@@ -25,6 +25,9 @@ def for_club(archive, country, division, exact_names, first_year, cutoff, histor
         return []
     group = [a for a in archive.get("countries", []) if a.get("country") == country and a.get("division") == 1]
     if len(group) != 1:
+        return []
+    reviewed = group[0].get("review_date", REVIEW)
+    if reviewed != ("2026-12-29" if country == "AT" else REVIEW) or cutoff < reviewed:
         return []
     path, n = SOURCES[country]
     output = []
@@ -49,7 +52,7 @@ def for_club(archive, country, division, exact_names, first_year, cutoff, histor
             start = end+1
         def played(r):
             rank, club = r["rank"], r["club"]
-            if country == "DK": return 32
+            if country in ("DK", "AT"): return 32
             if country == "RO": return 40 if rank <= 6 else 39
             if country == "GR" and y >= 2024: return 32 if rank <= 8 else 36
             if country == "IL" and y == 2024:
@@ -64,5 +67,5 @@ def for_club(archive, country, division, exact_names, first_year, cutoff, histor
         if len(found) == 1:
             r = found[0]
             output.append(dict(season=y,stage="overall_final",club=r["club"],rank=r["rank"],
-                source_url=url,reviewed_date=REVIEW,archive=ARCHIVE,source_access="secondary_full_post_split"))
+                source_url=url,reviewed_date=reviewed,archive=ARCHIVE,source_access="secondary_full_post_split"))
     return output

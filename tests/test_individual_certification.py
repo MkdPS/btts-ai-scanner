@@ -147,7 +147,7 @@ class IndividualCertificationTests(unittest.TestCase):
     def test_auto_hors_top_reviewed_clubs_and_identity_binding(self):
         from experiments.academy.opponent_profiles import bound, AUTO_RULE
         bindings=self.data[8]["automatic_policy"]["bindings"]
-        self.assertEqual(len(bindings),19)
+        self.assertEqual(len(bindings),22)
         self.assertTrue({'SC Heerenveen','Gaziantep FK','OFI Crete','Panetolikos','Asteras Tripolis','UTA Arad','Atromitos','NFC Volos','Botoșani','Bnei Sakhnin'}.issubset({b['club'] for b in bindings}))
         for b in bindings:
             with self.subTest(club=b["club"]):
