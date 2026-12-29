@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T21:01:25.354605+00:00",
+  "updated_at": "2026-12-29T21:07:57.617335+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -70306,9 +70306,7 @@
             "source_independent_certification": false
           },
           "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
+            "provider_identity_binding"
           ],
           "documented_opponent": false,
           "profile_resolved": false,
@@ -70504,7 +70502,7 @@
         {
           "team_id": "t_2rZHg4",
           "club": "Shanghai Port",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
@@ -70572,13 +70570,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
           "context_observations": [],
@@ -70589,10 +70583,10 @@
           "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
-          "certification_basis": null,
-          "decision_authority": null,
-          "certified_level": null,
-          "certified": false
+          "certification_basis": "delegated_china_structural_review_2026-12-29",
+          "decision_authority": "delegated_review_not_explicit_user_approval",
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_36HkS5",
@@ -71006,9 +71000,7 @@
             "source_independent_certification": false
           },
           "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
+            "provider_identity_binding"
           ],
           "documented_opponent": false,
           "profile_resolved": false,
@@ -71128,8 +71120,8 @@
         "identities_resolved": 16,
         "documented_opponents": 0,
         "automatic_hors_top": 0,
-        "resolved_profiles": 0,
-        "delegated_top": 0,
+        "resolved_profiles": 1,
+        "delegated_top": 1,
         "five_single_rank_years": 6,
         "five_consistent_stage_years": 0,
         "five_official_final_years": 0,
@@ -84619,9 +84611,9 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 82,
+  "certified_clubs": 83,
   "documented_opponents": 87,
-  "resolved_profiles": 169,
+  "resolved_profiles": 170,
   "priority_review_queue": [
     {
       "country": "AE",
@@ -84874,9 +84866,7 @@
       "tier": 2,
       "approved_level": null,
       "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
+        "provider_identity_binding"
       ],
       "missing_market_years": [],
       "available_final_years": [
@@ -84893,28 +84883,6 @@
       "league_id": "l_20pNSc",
       "team_id": "t_498hvg",
       "club": "Shandong Taishan",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "CN",
-      "division": 1,
-      "league_id": "l_20pNSc",
-      "team_id": "t_2rZHg4",
-      "club": "Shanghai Port",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -84962,9 +84930,7 @@
       "tier": 2,
       "approved_level": null,
       "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
+        "provider_identity_binding"
       ],
       "missing_market_years": [],
       "available_final_years": [
@@ -85101,7 +85067,7 @@
     "coverage": {
       "identities_resolved": 427,
       "documented_opponents": 87,
-      "resolved_profiles": 169,
+      "resolved_profiles": 170,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 190,
@@ -85118,7 +85084,7 @@
       "five_secondary_final_years": 133,
       "automatic_hors_top": 22,
       "five_official_final_years": 55,
-      "delegated_top": 4,
+      "delegated_top": 5,
       "sporting_screen": 8,
       "ten_official_final_years": 5,
       "dated_comparable_market_evidence": 11
@@ -85132,5 +85098,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "433df492df9a87e853d198844985f5adb2f9473b"
+  "archive_commit": "b94b7da9d6fdc05627519187af52dd7d0f4dc1ba"
 }
