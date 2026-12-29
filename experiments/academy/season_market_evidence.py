@@ -69,6 +69,16 @@ FR_ALIASES = {
     "AJ Auxerre": "Auxerre",
     "Le Havre AC": "Le Havre"
 }
+FR_D2_ALIASES = {**FR_ALIASES, "FC Toulouse":"Toulouse", "Nîmes Olympique":"Nîmes",
+    "Amiens SC":"Amiens", "SM Caen":"Caen", "Dijon FCO":"Dijon",
+    "FC Sochaux-Montbéliard":"Sochaux", "EA Guingamp":"Guingamp", "FC Valenciennes":"Valenciennes",
+    "Chamois Niortais FC":"Niort", "Grenoble Foot 38":"Grenoble", "Pau FC":"Pau",
+    "AS Nancy-Lorraine":"Nancy", "Quevilly Rouen Métropole":"Quevilly-Rouen",
+    "Quevilly - Rouen Métropole":"Quevilly-Rouen", "Rodez AF":"Rodez", "USL Dunkerque":"Dunkerque",
+    "SC Bastia":"Bastia", "FC Girondins Bordeaux":"Bordeaux", "FC Annecy":"Annecy",
+    "Stade Laval":"Laval", "US Concarneau":"Concarneau", "Red Star FC":"Red Star",
+    "FC Martigues":"Martigues", "Stade Reims":"Reims", "Montpellier HSC":"Montpellier",
+    "FC Le Mans":"Le Mans", "US Boulogne":"Boulogne-sur-Mer"}
 DE_ALIASES = {
     "Bayer 04 Leverkusen": "Bayer Leverkusen",
     "TSG 1899 Hoffenheim": "TSG Hoffenheim",
@@ -78,6 +88,12 @@ DE_ALIASES = {
     "SV Werder Bremen": "Werder Bremen",
     "1.FC Heidenheim 1846": "1. FC Heidenheim"
 }
+DE_D2_ALIASES = {**DE_ALIASES, "1.FC Nürnberg":"1. FC Nürnberg",
+    "SSV Jahn Regensburg":"Jahn Regensburg", "SG Dynamo Dresden":"Dynamo Dresden",
+    "FC Ingolstadt 04":"FC Ingolstadt", "FC Hansa Rostock":"Hansa Rostock",
+    "FC Erzgebirge Aue":"Erzgebirge Aue", "1.FC Magdeburg":"1. FC Magdeburg",
+    "1.FC Kaiserslautern":"1. FC Kaiserslautern", "SV 07 Elversberg":"SV Elversberg",
+    "SSV Ulm 1846":"SSV Ulm 1846 Fussball"}
 ES_ALIASES = {
     "Real Madrid": "Real Madrid CF",
     "FC Barcelone": "FC Barcelona",
@@ -159,6 +175,8 @@ CONFIG = {("CN",1): ("CSL","china_d1_sporting_history.json",CN_ALIASES),
           ("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
           ("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
           ("EN",2): ("GB2","england_sporting_history.json",EN_D2_ALIASES),
+          ("FR",2): ("FR2","france_sporting_history.json",FR_D2_ALIASES),
+          ("DE",2): ("L2","germany_sporting_history.json",DE_D2_ALIASES),
           ("BE", 1): ("BE1", "belgium_sporting_history.json", BE_ALIASES),
           ("PT", 1): ("PO1", "portugal_sporting_history.json", PT_ALIASES),
           ("CH", 1): ("C1", "switzerland_sporting_history.json", CH_ALIASES)}
@@ -404,6 +422,22 @@ def compare(dataset, sporting):
             tables = [t for t in tables if len(t.get("rows",[])) == 24
                       and all(r.get("played") == 46 and type(r.get("rank")) is int for r in t["rows"])
                       and {r["rank"] for r in t["rows"]} == set(range(1,25))]
+        if key in (("FR",2),("DE",2)):
+            # Use the same exact independent source contract as final ranks.
+            from .official_final_evidence import ROUND_ROBIN_SOURCES
+            contract = ROUND_ROBIN_SOURCES.get((*key,year))
+            tables = []
+            if contract:
+                _, stage, kind, n, url = contract
+                for t in sporting.get("seasons", []):
+                    if (t.get("season_start"), t.get("division"), t.get("stage"),
+                        t.get("source_type"), t.get("source_url")) != (year,2,stage,kind,url):
+                        continue
+                    rs = t.get("rows",[])
+                    if (len(rs) == n and all(r.get("played") == 2*(n-1)
+                        and type(r.get("rank")) is int for r in rs)
+                        and {r["rank"] for r in rs} == set(range(1,n+1))):
+                        tables.append(t)
         historical = [r.get("club") for r in tables[0]["rows"]] if len(tables) == 1 else []
         historic_set = set(historical)
         raw_values = dict(values)
