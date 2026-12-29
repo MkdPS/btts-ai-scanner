@@ -28,6 +28,11 @@ def automatic_profile(d, policy, cutoff, exact_names):
     if len(matches)!=1:
         return None
     binding=matches[0]
+    # New identity reviews are prospective, not backdated to policy adoption.
+    from .structural_dossiers_v3 import valid_date
+    reviewed = binding.get("review_date", AUTO_DATE)
+    if not valid_date(reviewed) or not AUTO_DATE <= reviewed <= cutoff:
+        return None
     identity=(binding.get("league_id"),binding.get("team_id"),binding.get("season"))
     if (not all(isinstance(v,str) and v for v in identity)
             or identity[2]!=f"{years[-1]+1}/{years[-1]+2}"
@@ -47,7 +52,7 @@ def automatic_profile(d, policy, cutoff, exact_names):
             or any(r.get("listed_qualified") is not False for r in q)):
         return None
     return binding | dict(scope="documented_opponent_only",classification="HORS_TOP",
-        profile_basis=AUTO_RULE,review_date=AUTO_DATE,
+        profile_basis=AUTO_RULE,review_date=reviewed,
         five_final_ranks=[r["rank"] for r in finals],
         five_market_ranks=[[r["rank_min"],r["rank_max"]] for r in market],
         listed_qualified_years=[],weak_opponent_automatically=False)

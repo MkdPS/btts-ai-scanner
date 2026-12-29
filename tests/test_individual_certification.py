@@ -144,23 +144,27 @@ class IndividualCertificationTests(unittest.TestCase):
             self.assertIsNone(dossier("FR",1,name,"2026/2027","2026-12-26",self.data)["ordinary_opponent_profile"])
         self.assertIsNone(dossier("FR",1,"Nice","2026/2027","2026-12-27",self.data)["ordinary_opponent_profile"])
 
-    def test_auto_hors_top_fifteen_clubs_and_identity_binding(self):
+    def test_auto_hors_top_reviewed_clubs_and_identity_binding(self):
         from experiments.academy.opponent_profiles import bound, AUTO_RULE
         bindings=self.data[8]["automatic_policy"]["bindings"]
-        self.assertEqual(len(bindings),15)
-        self.assertTrue({'SC Heerenveen','Gaziantep FK','OFI Crete','Panetolikos','Asteras Tripolis','UTA Arad'}.issubset({b['club'] for b in bindings}))
+        self.assertEqual(len(bindings),19)
+        self.assertTrue({'SC Heerenveen','Gaziantep FK','OFI Crete','Panetolikos','Asteras Tripolis','UTA Arad','Atromitos','NFC Volos','Botoșani','Bnei Sakhnin'}.issubset({b['club'] for b in bindings}))
         for b in bindings:
             with self.subTest(club=b["club"]):
-                d=dossier(b["country"],1,b["club"],b["season"],"2026-12-28",self.data)
+                reviewed=b.get("review_date","2026-12-28")
+                d=dossier(b["country"],1,b["club"],b["season"],reviewed,self.data)
                 p=d["ordinary_opponent_profile"]
                 self.assertEqual(p["classification"],"HORS_TOP")
                 self.assertEqual(p["profile_basis"],AUTO_RULE)
+                self.assertEqual(p["review_date"],reviewed)
                 self.assertFalse(p["weak_opponent_automatically"])
                 self.assertFalse(d["certified"])
                 self.assertTrue(bound(d,b["league_id"],b["team_id"],b["season"]))
                 self.assertFalse(bound(d,b["league_id"],"wrong",b["season"]))
                 self.assertFalse(bound(d,b["league_id"],b["team_id"],"2027/2028"))
                 self.assertIsNone(dossier(b["country"],1,b["club"],b["season"],"2026-12-27",self.data)["ordinary_opponent_profile"])
+                if reviewed=="2026-12-29":
+                    self.assertIsNone(dossier(b["country"],1,b["club"],b["season"],"2026-12-28",self.data)["ordinary_opponent_profile"])
 
     def test_auto_hors_top_fails_closed_on_any_violation(self):
         from experiments.academy.opponent_profiles import verify
