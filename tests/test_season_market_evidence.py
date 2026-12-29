@@ -40,7 +40,7 @@ class SeasonMarketTests(unittest.TestCase):
 
 
     def test_germany_five_complete_seasons(self):
-        tables = [t for t in load() if t["country"] == "DE"]
+        tables = [t for t in load() if (t["country"],t["division"]) == ("DE",1)]
         self.assertEqual([t["season_start"] for t in tables], list(range(2021, 2026)))
         self.assertEqual([t["market_clubs"] for t in tables], [18] * 5)
         self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
@@ -65,7 +65,7 @@ class SeasonMarketTests(unittest.TestCase):
         self.assertFalse(compare(archive, sporting)[0]["historical_roster_matches_archive"])
 
     def test_france_five_seasons_rosters_and_final_ranks(self):
-        tables=[t for t in load() if t["country"]=="FR"]
+        tables=[t for t in load() if (t["country"],t["division"])==("FR",1)]
         self.assertEqual([t["market_clubs"] for t in tables],[20,20,18,18,18])
         self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))
         self.assertTrue(all(t["effective_date"] is None for t in tables))
