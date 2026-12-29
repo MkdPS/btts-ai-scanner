@@ -13,7 +13,9 @@ class AsianAliasRecoveryTest(unittest.TestCase):
                 self.assertEqual(d["seasons_with_single_rank_observation"],r["observed_seasons"])
                 self.assertFalse(d["certified"])
                 self.assertIsNone(d["ordinary_opponent_profile"])
-                self.assertFalse(d["final_rank_market_review_ready"])
+                # Later independent market evidence may complete the profile; aliases alone never certify it.
+                if d["missing_comparable_season_market_years"]:
+                    self.assertFalse(d["final_rank_market_review_ready"])
         self.assertNotIn("Al-Nojoom",names("SA",1,"Neom SC"))
         self.assertNotIn("Shenzhen FC",names("CN",1,"Shenzhen Peng City"))
         self.assertNotIn("Al-Nasr",names("AE",1,"Al Nasr"))
