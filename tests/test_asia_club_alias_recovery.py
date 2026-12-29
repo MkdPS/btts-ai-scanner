@@ -1,0 +1,19 @@
+import json
+import unittest
+from experiments.academy.structural_dossiers_v3 import dossier, load, names, ROOT
+
+class AsianAliasRecoveryTest(unittest.TestCase):
+    def test_existing_sporting_rows_recovered_without_classifying(self):
+        data=load()
+        archive=json.loads((ROOT/"docs/asia-club-alias-review-2026-12-29.json").read_text())
+        self.assertEqual(len(archive["clubs"]),26)
+        for r in archive["clubs"]:
+            with self.subTest(club=r["club"]):
+                d=dossier(r["country"],1,r["club"],"2026/2027","2026-12-29",data)
+                self.assertEqual(d["seasons_with_single_rank_observation"],r["observed_seasons"])
+                self.assertFalse(d["certified"])
+                self.assertIsNone(d["ordinary_opponent_profile"])
+                self.assertFalse(d["final_rank_market_review_ready"])
+        self.assertNotIn("Al-Nojoom",names("SA",1,"Neom SC"))
+        self.assertNotIn("Shenzhen FC",names("CN",1,"Shenzhen Peng City"))
+        self.assertNotIn("Al-Nasr",names("AE",1,"Al Nasr"))
