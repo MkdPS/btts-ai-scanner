@@ -194,6 +194,13 @@ SIX_LEAGUES_FOUR = {
     ("RO", "Universitatea Craiova"): ["TOP3","l_0kSJLz","t_2SZyGH",[3,4,3,3,1],["ECL-Q2","ECL-Q2",None,"CO-Q2","CO-Q2"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2025,"UECL","league_phase","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/2606501--univ-craiova/","https://www.uefa.com/uefaeuropaleague/history/clubs/2606501--univ-craiova/","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"]}]],
 }
 
+# Named historical exceptions approved on 28 December; no general relaxation.
+DK_TWO_EXCEPTION_REF = "reviewed_denmark_two_historical_exceptions_2026-12-29"
+DK_TWO_EXCEPTIONS = {
+    ("DK", "AGF"): ["t_0rrO78",[[2016,11],[2017,7],[2018,8],[2019,3],[2020,4],[2021,10],[2022,3],[2023,5],[2024,6],[2025,1]],"https://superstats.dk/hold/alltime?id=13",{"title":"Champion du Danemark 2025/26.","source_url":"https://agf.dk/klubben/historie"},["ECL-Q2",None,"ECL-Q2",None,None],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50019/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50019/"]],[{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50019--agf/","https://www.uefa.com/uefaeuropaleague/history/clubs/50019--agf/","https://www.uefa.com/uefaconferenceleague/history/clubs/50019/"]},{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50019--agf/","https://www.uefa.com/uefaeuropaleague/history/clubs/50019--agf/","https://www.uefa.com/uefaconferenceleague/history/clubs/50019/"]},{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50019--agf/","https://www.uefa.com/uefaeuropaleague/history/clubs/50019--agf/","https://www.uefa.com/uefaconferenceleague/history/clubs/50019/"]}]],
+    ("DK", "Nordsjælland"): ["t_4L4qT5",[[2016,5],[2017,3],[2018,6],[2019,6],[2020,5],[2021,9],[2022,2],[2023,4],[2024,5],[2025,3]],"https://superstats.dk/hold/fcn/alltime",{"title":"Champion du Danemark 2011/12.","source_url":"https://fcn.dk/klubben/historie"},[None,None,"ECL-Q3",None,None],[[2023,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]},{"season_start":2025,"source_url":"https://mail.kassiesa.net/uefa/history/qual2025.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/79940--nordsj%C3%A6lland/","https://www.uefa.com/uefaeuropaleague/history/clubs/79940--nordsjaelland/","https://www.uefa.com/uefaconferenceleague/history/clubs/79940/"]}]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -602,6 +609,38 @@ def verify(d, registry, cutoff):
                 or any(not v["historical_roster_matches_archive"] or not 1 <= v["rank_min"] <= v["rank_max"] for v in markets)
                 or sum(v["rank_max"] <= 4 for v in markets) < 4):
             return None
+    elif r.get("review_basis") == DK_TWO_EXCEPTION_REF:
+        key = (d["country"], decision["club"])
+        approved = DK_TWO_EXCEPTIONS.get(key)
+        if not approved:
+            return None
+        team, history, history_source, title, entries, campaigns, absences = approved
+        if (reviewed != "2026-12-29" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-28"
+                or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
+                or decision.get("historical_exception") is not True
+                or r.get("historical_exception") is not True or r["level"] != "TOP4"
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != ("l_49Zmno",team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != ("l_49Zmno",team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        actual = [[v["season"],v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        if (actual != history[-5:] or r.get("five_year_ranks") != history[-5:]
+                or r.get("ten_year_ranks") != history or r.get("ten_year_rank_source") != history_source
+                or r.get("historical_title_evidence") != title):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v.get("entry_stage") if v["listed_qualified"] else None for v in q] != entries
+                or [v["season_start"] for v in q if v["listed_qualified"]] != [v[0] for v in campaigns]
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"],v["competition"],v["status"],v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL","UEL","UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -622,7 +661,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF):
+        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF):
             # Exact reviewed absence list already checked above.
             pass
         elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
