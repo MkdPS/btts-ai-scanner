@@ -6,7 +6,7 @@ DATE = "2026-12-29"
 REF = "delegated_china_structural_review_2026-12-29"
 YEARS = list(range(2021, 2026))
 LEAGUE = "l_20pNSc"
-SEASON = "2026/2027"
+SEASON = "2026"
 TITLES = "https://rsssf.org/tablesc/chinachamp.html"
 CUPS = "https://www.rsssf.org/tablesc/chinacuphist.html"
 # Exact named reviews; null means that differing signals require further review.
