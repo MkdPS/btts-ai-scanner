@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T21:21:00.584605+00:00",
+  "updated_at": "2026-12-29T21:27:02.049308+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -71648,7 +71648,7 @@
         {
           "team_id": "t_2TmqKN",
           "club": "Al-Fayha",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
@@ -71730,14 +71730,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "delegated_saudi_two_documented_opponents_2026-12-29",
           "archived_market_count": 0,
           "context_observations": [
             {
@@ -72906,7 +72902,7 @@
         {
           "team_id": "t_4YFW8w",
           "club": "Al-Taawoun",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
@@ -72988,14 +72984,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "delegated_saudi_two_documented_opponents_2026-12-29",
           "archived_market_count": 0,
           "context_observations": [
             {
@@ -73035,9 +73027,9 @@
       "observed_teams": 18,
       "coverage": {
         "identities_resolved": 18,
-        "documented_opponents": 2,
+        "documented_opponents": 4,
         "automatic_hors_top": 0,
-        "resolved_profiles": 4,
+        "resolved_profiles": 6,
         "delegated_top": 2,
         "five_single_rank_years": 8,
         "five_consistent_stage_years": 8,
@@ -84600,8 +84592,8 @@
     }
   ],
   "certified_clubs": 85,
-  "documented_opponents": 89,
-  "resolved_profiles": 174,
+  "documented_opponents": 91,
+  "resolved_profiles": 176,
   "priority_review_queue": [
     {
       "country": "AE",
@@ -84910,50 +84902,6 @@
         2024,
         2025
       ]
-    },
-    {
-      "country": "SA",
-      "division": 1,
-      "league_id": "l_0Lpz1f",
-      "team_id": "t_2TmqKN",
-      "club": "Al-Fayha",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "SA",
-      "division": 1,
-      "league_id": "l_0Lpz1f",
-      "team_id": "t_4YFW8w",
-      "club": "Al-Taawoun",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
     }
   ],
   "certified_leagues": 0,
@@ -84970,8 +84918,8 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 89,
-      "resolved_profiles": 174,
+      "documented_opponents": 91,
+      "resolved_profiles": 176,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 190,
@@ -85002,5 +84950,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "1fbfa0559d88037032954c033cc52097e522ad3c"
+  "archive_commit": "e0b9e38f0ec7e4f003e44058f25fd124ad27fff3"
 }
