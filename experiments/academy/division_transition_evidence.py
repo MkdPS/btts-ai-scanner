@@ -23,6 +23,7 @@ EXPECTED = {
     "GR": {2021:(14,34),2022:(14,30),2023:(14,24),2024:(14,20),2025:(14,20)},
     "IL": {y:(14,16) for y in range(2021,2026)},
     "RO": {2021:(16,20),2022:(16,20),2023:(16,20),2024:(16,20),2025:(16,22)},
+    "SA": {2021:(16,20),2022:(16,18),2023:(18,18),2024:(18,18),2025:(18,18)},
     "AE": {2021:(14,15),2022:(14,17),2023:(14,16),2024:(14,14),2025:(14,15)},
     "ZA": {2021:(16,16),2022:(16,16),2023:(16,16),2024:(15,16),2025:(16,16)},
     "BE": {2021: (18, 8), 2022: (18, 12), 2023: (16, 16), 2024: (16, 15), 2025: (16, 17)},
@@ -119,6 +120,25 @@ def _table(history, country, division, year, cutoff):
             if cutoff < "2026-12-27":
                 return None
             evidence.update(roster_caveat=caveat,roster_caveat_source=t["source_url"],roster_caveat_reviewed_date="2026-12-27")
+    if country == "SA" and division == 2:
+        if (archive != "saudi-d2-membership-2026-12-29.json" or reviewed != "2026-12-29"
+                or t.get("source_url") != f"https://www.rsssf.org/tabless/sau{year+1}.html"):
+            return None
+        if year == 2024:
+            correction = t.get("identity_correction")
+            if (correction != {"printed_club":"Al-Nojoom","verified_club":"NEOM SC","rank":1,"played":34,"points":79,
+                    "official_source_url":"https://www.saff.com.sa/en/championship.php?id=252",
+                    "secondary_source_url":"https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"}
+                    or {"rank":1,"club":"NEOM SC"} not in rows or "Al-Nojoom" in clubs):
+                return None
+            evidence["identity_correction"] = correction
+        if year in (2021,2025):
+            source = ("https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html" if year==2021
+                      else "https://saff.com.sa/en/championship.php?id=334")
+            if (t.get("diriyah_identity_source_url") != source
+                    or {"rank":17 if year==2021 else 3,"club":"Al-Draih"} not in rows):
+                return None
+            evidence["diriyah_identity_source_url"] = source
     if country == "AE" and division == 2:
         if archive != "uae-d2-membership-2026-12-29.json" or reviewed != "2026-12-29":
             return None
