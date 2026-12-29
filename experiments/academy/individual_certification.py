@@ -171,6 +171,14 @@ def load(root):
     return data
 
 
+# Three explicitly user-approved TOP1 dossiers with five independently checked UEFA seasons.
+SIX_LEAGUES_TOP1_REF = "reviewed_six_leagues_three_top1_2026-12-29"
+SIX_LEAGUES_TOP1 = {
+    ("DK", "FC København"): ["l_49Zmno","t_4eCFHQ",[1,1,3,1,7],["ECL-Q2","CL-PO","CL-Q2","CO-Q2","CL-Q2"],[[2021,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/52709/"],[2022,"UCL","group","https://www.uefa.com/uefachampionsleague/history/clubs/52709/"],[2023,"UCL","round_of_16","https://www.uefa.com/uefachampionsleague/history/clubs/52709/"],[2024,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/52709/"],[2025,"UCL","league_phase","https://www.uefa.com/uefachampionsleague/history/clubs/52709/"]]],
+    ("GR", "Olympiacos"): ["l_3xwVF2","t_3rpdJh",[1,3,3,1,2],["CL-Q2","CL-Q2","EL-Q3","EL-LS","CL-LS"],[[2021,"UEL","knockout_playoffs","https://www.uefa.com/uefaeuropaleague/history/clubs/2610/"],[2022,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/2610/"],[2023,"UECL","final","https://www.uefa.com/uefaconferenceleague/history/clubs/2610/"],[2024,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/clubs/2610/"],[2025,"UCL","knockout_playoffs","https://www.uefa.com/uefachampionsleague/history/clubs/2610--olympiacos/"]]],
+    ("IL", "Maccabi Tel Aviv"): ["l_16Sq13","t_2saIo8",[3,3,1,1,3],["ECL-Q2","ECL-Q2","ECL-Q2","CL-Q2","CL-Q2"],[[2021,"UECL","knockout_playoffs","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2023,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/57477/"],[2024,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/clubs/57477--maccabi-tel-aviv/"],[2025,"UEL","league_phase","https://www.uefa.com/uefaeuropaleague/history/clubs/57477--maccabi-tel-aviv/"]]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -504,6 +512,41 @@ def verify(d, registry, cutoff):
                     for v in d["sporting_context_observations"]
                     if v["competition"] in ("UCL", "UEL", "UECL")]
         if sorted(evidence) != sorted(campaigns):
+            return None
+    elif r.get("review_basis") == SIX_LEAGUES_TOP1_REF:
+        key = (d["country"], decision["club"])
+        approved = SIX_LEAGUES_TOP1.get(key)
+        if not approved:
+            return None
+        league, team, ranks, entries, campaigns = approved
+        if (reviewed != "2026-12-29" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-28"
+                or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
+                or decision.get("historical_exception") is not False
+                or r.get("historical_exception") is not False or r["level"] != "TOP1"
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != (league,team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != (league,team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        expected = [[y, rank] for y,rank in zip(years,ranks)]
+        actual = [[v["season"],v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or sum(rank <= 4 for _,rank in expected) < 4):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or any(v["listed_qualified"] is not True for v in q)
+                or [v["entry_stage"] for v in q] != entries
+                or r.get("europe_participation_years") != years
+                or r.get("documented_nonparticipation") != []):
+            return None
+        evidence = [[v["season_start"],v["competition"],v["status"],v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL","UEL","UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
+        markets = [v for v in d["season_market_comparisons"] if v["effective_date"] is None]
+        if len(markets) != 5 or any(not v["historical_roster_matches_archive"] or v["rank_min"] != 1 or v["rank_max"] != 1 for v in markets):
             return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
