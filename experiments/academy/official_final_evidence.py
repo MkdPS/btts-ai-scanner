@@ -80,9 +80,17 @@ ENGLISH_SOURCES = {
 }
 
 
-def english_finals(historical_tables, names, first_year, cutoff, source_type):
+ENGLISH_D2_SOURCES = {
+    2021: ENGLISH_SOURCES[2021], 2022: ENGLISH_SOURCES[2022],
+    2023: ("official_final_table", "https://www.efl.com/competitions/efl-championship/2023-24/"),
+    2024: ("secondary_final_table", "https://www.rsssf.org/tablese/eng2025.html"),
+    2025: ("official_final_table", "https://www.efl.com/news/2026/may/02/ipswich-clinch-premier-league-promotion---championship-final-day/"),
+}
+
+def english_finals(historical_tables, names, first_year, cutoff, source_type, division=1):
     result=[]
-    for y,(kind,url) in ENGLISH_SOURCES.items():
+    n = 20 if division == 1 else 24
+    for y,(kind,url) in (ENGLISH_SOURCES if division == 1 else ENGLISH_D2_SOURCES).items():
         if kind!=source_type or not first_year-5<=y<first_year:
             continue
         tables=[(a,date_,t) for a,date_,t in historical_tables if t.get("season_start")==y]
@@ -90,13 +98,13 @@ def english_finals(historical_tables, names, first_year, cutoff, source_type):
             continue
         archive,reviewed,t=tables[0]
         if (archive!="england_sporting_history.json" or not isinstance(reviewed,str) or reviewed>cutoff
-            or t.get("division")!=1 or t.get("stage")!="regular_season"
+            or t.get("division")!=division or t.get("stage")!="regular_season"
             or (t.get("source_type"),t.get("source_url"))!=(kind,url)):
             continue
         rows=t.get("rows",[])
-        if (len(rows)!=20 or any(type(r.get("rank")) is not int or r.get("played")!=38
+        if (len(rows)!=n or any(type(r.get("rank")) is not int or r.get("played")!=2*(n-1)
                 or not isinstance(r.get("club"),str) or not r["club"] for r in rows)
-                or len({r["club"] for r in rows})!=20 or {r["rank"] for r in rows}!=set(range(1,21))):
+                or len({r["club"] for r in rows})!=n or {r["rank"] for r in rows}!=set(range(1,n+1))):
             continue
         found=[r for r in rows if r["club"] in names]
         if len(found)==1:
@@ -246,8 +254,8 @@ def archived_round_robin(archive, country, division, exact_names, first_year, cu
 def for_club(archive, country, division, exact_names, first_year, cutoff, historical_tables):
     if any((country,division,y) in ROUND_ROBIN_SOURCES for y in range(first_year-5,first_year)):
         return archived_round_robin(archive,country,division,exact_names,first_year,cutoff,historical_tables,"official_final_table")
-    if (country,division)==("EN",1):
-        return english_finals(historical_tables,exact_names,first_year,cutoff,"official_final_table")
+    if country=="EN" and division in (1,2):
+        return english_finals(historical_tables,exact_names,first_year,cutoff,"official_final_table",division)
     archive_file = SWISS_ARCHIVE
     if country == "PT":
         archive = archive.get("other_archives",{}).get("PT",{})
@@ -361,8 +369,8 @@ def secondary_for_club(archive, country, division, exact_names, first_year, cuto
     """Complete independent documentary finals, never official standings."""
     if (country,division)==("FR",1):
         return france_finals(historical_tables,exact_names,first_year,cutoff)
-    if (country,division)==("EN",1):
-        return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table")
+    if country=="EN" and division in (1,2):
+        return english_finals(historical_tables,exact_names,first_year,cutoff,"secondary_final_table",division)
     if (country,division)==("SC",1):
         from . import priority_final_evidence
         old=priority_final_evidence.for_club(archive.get("priority_final_archive",{}),country,division,exact_names,first_year,cutoff,historical_tables)
