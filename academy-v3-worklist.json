@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-29T20:32:33.872886+00:00",
+  "updated_at": "2026-12-29T20:33:11.182729+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -46132,7 +46132,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-29T20:32:33.872886+00:00",
+        "observed_at": "2026-12-29T20:33:11.182729+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-29T04:06:27.909603+00:00",
         "research_identity": {
@@ -69073,10 +69073,9 @@
     }
   ],
   "excluded": {
-    "outside_approved_scope": 37,
-    "invalid_or_non_prematch": 3,
     "team_goal_facts_failed": 201,
-    "ldem_facts_failed": 118
+    "ldem_facts_failed": 118,
+    "outside_approved_scope": 36
   },
   "counts": {
     "team_goal_D1": 27,
@@ -69084,7 +69083,7 @@
     "ldem_D1": 3,
     "ldem_D2": 2
   },
-  "scan_generated_at": "2026-12-29T19:47:45.244459+00:00",
+  "scan_generated_at": "2026-12-29T20:32:47.863156+00:00",
   "history_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -76459,7 +76458,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-29T20:32:33.872886+00:00",
+    "observed_at": "2026-12-29T20:33:11.182729+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -76478,7 +76477,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-29T20:32:33.872886+00:00",
+    "observed_at": "2026-12-29T20:33:11.182729+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -76821,7 +76820,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-29T20:32:33.872886+00:00",
+    "observed_at": "2026-12-29T20:33:11.182729+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -77426,6 +77425,6 @@
       "outside_optional_window": 3
     }
   },
-  "source_commit": "04a4e959777cb60f1f9e920e5bb993d42c8f4984",
+  "source_commit": "4e65b3d35cb70b2dfa9b18fbead86c68cfbfc36b",
   "archive_commit": "18dcb29ad484e5665b8e9283ca4361ec1219c082"
 }
