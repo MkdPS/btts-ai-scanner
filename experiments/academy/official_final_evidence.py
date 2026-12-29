@@ -179,6 +179,8 @@ ROUND_ROBIN_SOURCES = {
     ('SA',1,2023): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2024.html'),
     ('SA',1,2024): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2025.html'),
     ('SA',1,2025): ('saudi_arabia_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tabless/sau2026.html'),
+    # 2021 is explicitly numbered across two final groups, not round-robin.
+    ('CN',1,2021): ('china_2021_sporting_history.json','overall_final','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2021.html'),
     ('CN',1,2022): ('china_d1_sporting_history.json','regular_season','secondary_final_table',18,'https://www.rsssf.org/tablesc/china2022.html'),
     ('CN',1,2023): ('china_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2023.html'),
     ('CN',1,2024): ('china_d1_sporting_history.json','regular_season','secondary_final_table',16,'https://www.rsssf.org/tablesc/china2024.html'),
@@ -213,8 +215,13 @@ def archived_round_robin(archive, country, division, exact_names, first_year, cu
         if (country,division,y)==("ZA",1,2024) and cutoff<"2026-12-27":
             continue
         rows=t.get("rows",[])
+        china_split = (country,division,y) == ("CN",1,2021)
+        if china_split and (stamp != "2026-12-29" or not isinstance(rows,list) or
+                any(not isinstance(r,dict) or type(r.get("rank")) is not int or
+                    r.get("final_group") != ("championship" if r["rank"]<=8 else "relegation") for r in rows)):
+            continue
         if (not isinstance(rows,list) or len(rows)!=n or any(not isinstance(r,dict)
-                or type(r.get("rank")) is not int or r.get("played")!=2*(n-1)
+                or type(r.get("rank")) is not int or r.get("played")!=(22 if china_split else 2*(n-1))
                 or not isinstance(r.get("club"),str) or not r["club"].strip()
                 or r["club"]!=r["club"].strip() for r in rows)
                 or len({r["club"] for r in rows})!=n or {r["rank"] for r in rows}!=set(range(1,n+1))):

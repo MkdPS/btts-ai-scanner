@@ -141,7 +141,14 @@ AE_ALIASES = {
     "Al-Bataeh CSC": "Al-Bataeh", "Dibba Al-Fujairah Club": "Dibba", "Dibba SCC": "Dibba",
     "Dibba Al-Hisn SC": "Dibba Al-Hisn", "Hatta Club": "Hatta",
 }
-CONFIG = {("AE",1): ("UAE1","uae_d1_sporting_history.json",AE_ALIASES),
+CN_ALIASES = {
+    "Guangzhou FC (1954 - 2024)": "Guangzhou FC",
+    "Dalian Professional": "Dalian Pro",
+    "Henan Songshan Longmen": "Henan FC",
+    "Wuhan Yangtze": "Wuhan Yangtze River",
+}
+CONFIG = {("CN",1): ("CSL","china_d1_sporting_history.json",CN_ALIASES),
+          ("AE",1): ("UAE1","uae_d1_sporting_history.json",AE_ALIASES),
           ("SA",1): ("SA1","saudi_arabia_d1_sporting_history.json",SA_ALIASES),
           ("AT",1): ("A1","austria_sporting_history.json",AT_ALIASES),
           ("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
@@ -324,6 +331,8 @@ def source_matches(url, code, year, effective=None):
                     and "saison_id" not in query)
         # Exact season selector in either supported URL form, never a conflicting
         # path/query pair or multiple query season parameters.
+        # The CSL season dropdown uses the preceding year as selector.
+        year = year-1 if code == "CSL" else year
         if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
             return "saison_id" not in query or query["saison_id"] == [str(year)]
         return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
@@ -363,6 +372,7 @@ def compare(dataset, sporting):
                        and stamp <= parse_date(dataset["review_date"])))
         if (type(year) is not int or counts[year,effective] != 1
             or not valid_kind
+            or (key == ("CN",1) and (dated or block.get("displayed_season") != year))
             or not source_matches(block.get("source_url"), code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")
@@ -379,6 +389,8 @@ def compare(dataset, sporting):
         tables = [t for t in sporting.get("seasons", []) if t.get("season_start") == year
                   and t.get("division") == key[1]
                   and (t.get("stage") in ("regular_stage","regular_season")
+                       or (key == ("CN",1) and year == 2021 and t.get("stage") == "overall_final"
+                           and len(t.get("rows",[])) == 16 and all(r.get("played") == 22 for r in t["rows"]))
                        or (key in (("IT",1),("ES",1)) and t.get("stage") is None and len(t.get("rows",[])) == 20
                            and all(r.get("played") == 38 for r in t["rows"]))
                        or (key == ("DE",1) and t.get("stage") is None and len(t.get("rows",[])) == 18
@@ -447,6 +459,12 @@ def load(root=ROOT):
         if key not in CONFIG:
             raise ValueError("Unmapped seasonal comparison competition")
         sporting=json.loads((root/"experiments/academy"/CONFIG[key][1]).read_text())
+        if key == ("CN",1):
+            split = json.loads((root/"experiments/academy/china_2021_sporting_history.json").read_text())
+            if (split.get("country"), split.get("review_date")) != ("CN","2026-12-29"):
+                raise ValueError("Invalid China 2021 split archive")
+            sporting = {**sporting, "review_date":max(sporting["review_date"],split["review_date"]),
+                        "seasons":sporting["seasons"] + split["seasons"]}
         output.extend(compare(data,sporting))
     keys=[(r["country"],r["division"],r["season_start"],r["effective_date"]) for r in output]
     if len(set(keys))!=len(keys):
