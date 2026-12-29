@@ -8,7 +8,7 @@ class AsianAliasRecoveryTest(unittest.TestCase):
         # Isolate the evidence under test: a separately reviewed AFC record
         # may certify these profiles, but the alias/market import alone cannot.
         data[6] = {**data[6], "saudi_afc_review": {}}
-        data[8] = {**data[8], "saudi_ordinary_review": {}}
+        data[8] = {**data[8], "saudi_ordinary_review": {}, "uae_ordinary_review": {}}
         archive=json.loads((ROOT/"docs/asia-club-alias-review-2026-12-29.json").read_text())
         self.assertEqual(len(archive["clubs"]),26)
         for r in archive["clubs"]:
