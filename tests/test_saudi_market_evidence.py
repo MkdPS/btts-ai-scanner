@@ -12,7 +12,7 @@ class SaudiMarketEvidenceTest(unittest.TestCase):
         # Isolate the evidence under test: a separately reviewed AFC record
         # may certify these profiles, but the alias/market import alone cannot.
         data[6] = {**data[6], "saudi_afc_review": {}}
-        data[8] = {**data[8], "saudi_ordinary_review": {}}
+        data[8] = {**data[8], "saudi_ordinary_review": {}, "saudi_remaining_review": {}}
         for name in ("Al Hilal","Al Nassr FC","Al Ittihad","Al Shabab","Al-Taawoun","Al-Fayha","Al-Ettifaq","Al Fateh FC"):
             d=dossier("SA",1,name,"2026/2027","2026-12-29",data)
             self.assertTrue(d["final_rank_market_review_ready"],name)
