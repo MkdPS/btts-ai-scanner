@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T21:08:39.867418+00:00",
+  "updated_at": "2026-12-29T21:11:13.334047+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -70237,7 +70237,7 @@
         {
           "team_id": "t_2G34Jh",
           "club": "Henan",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
@@ -70305,12 +70305,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "provider_identity_binding"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "delegated_china_structural_review_2026-12-29",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
@@ -70931,7 +70929,7 @@
         {
           "team_id": "t_3yOkMc",
           "club": "Tianjin Jinmen Tiger",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
           "user_expert_validation": null,
@@ -70999,12 +70997,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "provider_identity_binding"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "delegated_china_structural_review_2026-12-29",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
@@ -71118,9 +71114,9 @@
       "observed_teams": 16,
       "coverage": {
         "identities_resolved": 16,
-        "documented_opponents": 0,
+        "documented_opponents": 2,
         "automatic_hors_top": 0,
-        "resolved_profiles": 1,
+        "resolved_profiles": 3,
         "delegated_top": 1,
         "five_single_rank_years": 6,
         "five_consistent_stage_years": 0,
@@ -84612,8 +84608,8 @@
     }
   ],
   "certified_clubs": 83,
-  "documented_opponents": 87,
-  "resolved_profiles": 170,
+  "documented_opponents": 89,
+  "resolved_profiles": 172,
   "priority_review_queue": [
     {
       "country": "AE",
@@ -84861,26 +84857,6 @@
       "country": "CN",
       "division": 1,
       "league_id": "l_20pNSc",
-      "team_id": "t_2G34Jh",
-      "club": "Henan",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "provider_identity_binding"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "CN",
-      "division": 1,
-      "league_id": "l_20pNSc",
       "team_id": "t_498hvg",
       "club": "Shandong Taishan",
       "tier": 2,
@@ -84911,26 +84887,6 @@
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
         "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "CN",
-      "division": 1,
-      "league_id": "l_20pNSc",
-      "team_id": "t_3yOkMc",
-      "club": "Tianjin Jinmen Tiger",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "provider_identity_binding"
       ],
       "missing_market_years": [],
       "available_final_years": [
@@ -85066,8 +85022,8 @@
     },
     "coverage": {
       "identities_resolved": 427,
-      "documented_opponents": 87,
-      "resolved_profiles": 170,
+      "documented_opponents": 89,
+      "resolved_profiles": 172,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 190,
@@ -85098,5 +85054,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "b94b7da9d6fdc05627519187af52dd7d0f4dc1ba"
+  "archive_commit": "83b64cad26abfa9c4b3aace98424bdd5a79bf59b"
 }
