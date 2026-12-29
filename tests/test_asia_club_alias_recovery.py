@@ -9,6 +9,8 @@ class AsianAliasRecoveryTest(unittest.TestCase):
         # may certify these profiles, but the alias/market import alone cannot.
         data[6] = {**data[6], "saudi_afc_review": {}}
         data[8] = {**data[8], "saudi_ordinary_review": {}, "uae_ordinary_review": {}}
+        # Keep the older alias-only snapshot separate from the new 2021 split final.
+        data[0] = {k:[r for r in v if r[0] != "china_2021_sporting_history.json"] for k,v in data[0].items()}
         archive=json.loads((ROOT/"docs/asia-club-alias-review-2026-12-29.json").read_text())
         self.assertEqual(len(archive["clubs"]),26)
         for r in archive["clubs"]:
