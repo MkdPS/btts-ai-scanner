@@ -185,6 +185,15 @@ SIX_LEAGUES_TOP2 = {
     ("IL", "Hapoel Beer Sheva"): ["l_16Sq13","t_3A3W9Z",[2,2,3,2,1],["ECL-Q2","ECL-Q2","ECL-Q2","CO-Q2","EL-Q1"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2022,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59340--h-beer-sheva/"]]],
 }
 
+# Four specifically approved regular TOP dossiers; each has one documented absence.
+SIX_LEAGUES_FOUR_REF = "reviewed_six_leagues_four_regular_2026-12-29"
+SIX_LEAGUES_FOUR = {
+    ("DK", "Brøndby IF"): ["TOP3","l_49Zmno","t_4Mrl3A",[4,5,2,3,4],["CL-PO","ECL-Q2",None,"CO-Q2","CO-Q2"],[[2021,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/50021--brondby/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50021--brondby/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50021--brondby/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50021--brondby/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50021--brondby/","https://www.uefa.com/uefaeuropaleague/history/clubs/50021--brondby/","https://www.uefa.com/uefaconferenceleague/history/clubs/50021--brondby/"]}]],
+    ("GR", "AEK Athens"): ["TOP2","l_3xwVF2","t_2jeqmO",[5,1,2,4,1],["ECL-Q2",None,"CL-Q3","CO-Q2","CO-Q2"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50129--aek-athens/"],[2023,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/50129--aek-athens/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50129--aek-athens/"],[2025,"UECL","quarter_finals","https://www.uefa.com/uefaconferenceleague/history/clubs/50129--aek-athens/"]],[{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50129--aek-athens/","https://www.uefa.com/uefaeuropaleague/history/clubs/50129--aek-athens/","https://www.uefa.com/uefaconferenceleague/history/clubs/50129--aek-athens/"]}]],
+    ("GR", "Panathinaikos"): ["TOP3","l_3xwVF2","t_3ImeRW",[4,2,4,2,4],[None,"ECL-Q3","CL-Q2nc","EL-Q2","CL-Q2nc"],[[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50084--panathinaikos/"],[2023,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/50084--panathinaikos/"],[2024,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/50084--panathinaikos/"],[2025,"UEL","round_of_16","https://www.uefa.com/uefaeuropaleague/history/clubs/50084--panathinaikos/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/50084--panathinaikos/","https://www.uefa.com/uefaeuropaleague/history/clubs/50084--panathinaikos/","https://www.uefa.com/uefaconferenceleague/history/clubs/50084--panathinaikos/"]}]],
+    ("RO", "Universitatea Craiova"): ["TOP3","l_0kSJLz","t_2SZyGH",[3,4,3,3,1],["ECL-Q2","ECL-Q2",None,"CO-Q2","CO-Q2"],[[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"],[2025,"UECL","league_phase","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"]],[{"season_start":2023,"source_url":"https://mail.kassiesa.net/uefa/history/qual2023.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/2606501--univ-craiova/","https://www.uefa.com/uefaeuropaleague/history/clubs/2606501--univ-craiova/","https://www.uefa.com/uefaconferenceleague/history/clubs/2606501--univ-craiova/"]}]],
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -556,6 +565,43 @@ def verify(d, registry, cutoff):
         markets = [v for v in d["season_market_comparisons"] if v["effective_date"] is None]
         if len(markets) != 5 or any(not v["historical_roster_matches_archive"] or not 1 <= v["rank_min"] <= v["rank_max"] <= (1 if is_top1 else 4) for v in markets):
             return None
+    elif r.get("review_basis") == SIX_LEAGUES_FOUR_REF:
+        key = (d["country"], decision["club"])
+        approved = SIX_LEAGUES_FOUR.get(key)
+        if not approved:
+            return None
+        level, league, team, ranks, entries, campaigns, absences = approved
+        if (reviewed != "2026-12-29" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-28"
+                or decision.get("decision_reference") != "user_approved_six_leagues_twenty_five_2026-12-28"
+                or decision.get("historical_exception") is not False
+                or r.get("historical_exception") is not False or r["level"] != level
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != (league,team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != (league,team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        expected = [[y, rank] for y,rank in zip(years,ranks)]
+        actual = [[v["season"],v["rank"]] for v in d["secondary_final_observations"] if v["season"] in years]
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or sum(rank <= 4 for _,rank in expected) < 4):
+            return None
+        q = d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v.get("entry_stage") if v["listed_qualified"] else None for v in q] != entries
+                or [v["season_start"] for v in q if v["listed_qualified"]] != [v[0] for v in campaigns]
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence = [[v["season_start"],v["competition"],v["status"],v["source_url"]]
+                    for v in d["sporting_context_observations"]
+                    if v["competition"] in ("UCL","UEL","UECL")]
+        if sorted(evidence) != sorted(campaigns):
+            return None
+        markets = [v for v in d["season_market_comparisons"] if v["effective_date"] is None]
+        if (len(markets) != 5
+                or any(not v["historical_roster_matches_archive"] or not 1 <= v["rank_min"] <= v["rank_max"] for v in markets)
+                or sum(v["rank_max"] <= 4 for v in markets) < 4):
+            return None
     else:
         if not d["official_final_recurrence"] or not d["ten_year_official_final_recurrence"]:
             return None
@@ -576,8 +622,8 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if r.get("review_basis") == FR_IT_NL_REF:
-            # Exact historical-review absence list already checked above.
+        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF):
+            # Exact reviewed absence list already checked above.
             pass
         elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
             return None
