@@ -159,12 +159,15 @@ def build(scope, cache, now, datasets=None):
                 missing_market_years_unexplained=d["missing_market_years_unexplained"],
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
+                certification_basis=(d["individual_certification"].get("review_basis","reviewed_register") if certified else None),
+                decision_authority=(d["individual_certification"].get("decision_authority","explicit_user_approval") if certified else None),
                 certified_level=d["certified_level"] if certified else None,certified=certified))
         clubs=league["clubs"]
         league["coverage"]=dict(identities_resolved=sum(c["status"] in ("review_pending","certified","documented_opponent") for c in clubs),
             documented_opponents=sum(bool(c.get("documented_opponent")) for c in clubs),
             automatic_hors_top=sum(c.get("documented_opponent_basis")=="user_approved_automatic_hors_top_2026-12-28" for c in clubs),
             resolved_profiles=sum(bool(c.get("profile_resolved")) for c in clubs),
+            delegated_top=sum(c.get("decision_authority")=="delegated_review_not_explicit_user_approval" for c in clubs),
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
             five_consistent_stage_years=sum(bool(c.get("consistent_stage_recurrence")) for c in clubs),
             five_official_final_years=sum(len(c.get("official_final_years",[]))==5 for c in clubs),

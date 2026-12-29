@@ -8,6 +8,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 EXPECTED = {
+    "AT": {2021:(12,16),2022:(12,16),2023:(12,16),2024:(12,16),2025:(12,15)},
     "FR": {2021:(20,20),2022:(20,20),2023:(18,20),2024:(18,18),2025:(18,18)},
     "DE": {y:(18,18) for y in range(2021,2026)},
     "ES": {y:(20,22) for y in range(2021,2026)},
@@ -107,6 +108,11 @@ def _table(history, country, division, year, cutoff):
         evidence.update(roster_caveat="Deinze_results_annulled_not_in_ranked_table",
                         roster_caveat_source=BELGIUM_EXCEPTION_SOURCE,
                         roster_caveat_reviewed_date="2026-12-26")
+    if (country, division, year) == ("AT", 2, 2025):
+        if cutoff < "2026-12-29":
+            return None
+        evidence.update(roster_caveat="SV_Stripfing_results_annulled_not_in_ranked_table",
+                        roster_caveat_source=t["source_url"],roster_caveat_reviewed_date="2026-12-29")
     for key, caveat in {("ZA",1,2024):"Royal_AM_results_annulled_not_in_ranked_table",("RO",2,2024):"Mioveni_and_Viitorul_Pandurii_unranked"}.items():
         if (country,division,year) == key:
             if cutoff < "2026-12-27":
