@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-29T21:12:03.860870+00:00",
+  "updated_at": "2026-12-29T21:20:04.035128+00:00",
   "cache_generated_at": "2026-12-29T04:06:27.909603+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -82889,7 +82889,7 @@
         {
           "team_id": "t_1atj5j",
           "club": "Al Ain",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
@@ -82971,13 +82971,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
           "context_observations": [],
@@ -83064,15 +83060,15 @@
             2025
           ],
           "division_transition_observations": [],
-          "certification_basis": null,
-          "decision_authority": null,
-          "certified_level": null,
-          "certified": false
+          "certification_basis": "delegated_uae_two_title_contenders_2026-12-29",
+          "decision_authority": "delegated_review_not_explicit_user_approval",
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_2LeCEz",
           "club": "Shabab Al Ahli",
-          "status": "review_pending",
+          "status": "certified",
           "priority": "sporting_screen",
           "approved_level": null,
           "user_expert_validation": null,
@@ -83154,13 +83150,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
           "context_observations": [],
@@ -83247,10 +83239,10 @@
             2025
           ],
           "division_transition_observations": [],
-          "certification_basis": null,
-          "decision_authority": null,
-          "certified_level": null,
-          "certified": false
+          "certification_basis": "delegated_uae_two_title_contenders_2026-12-29",
+          "decision_authority": "delegated_review_not_explicit_user_approval",
+          "certified_level": "TOP1",
+          "certified": true
         },
         {
           "team_id": "t_2XHif7",
@@ -84573,8 +84565,8 @@
         "identities_resolved": 14,
         "documented_opponents": 5,
         "automatic_hors_top": 0,
-        "resolved_profiles": 5,
-        "delegated_top": 0,
+        "resolved_profiles": 7,
+        "delegated_top": 2,
         "five_single_rank_years": 11,
         "five_consistent_stage_years": 11,
         "five_official_final_years": 0,
@@ -84607,32 +84599,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 83,
+  "certified_clubs": 85,
   "documented_opponents": 89,
-  "resolved_profiles": 172,
+  "resolved_profiles": 174,
   "priority_review_queue": [
-    {
-      "country": "AE",
-      "division": 1,
-      "league_id": "l_0aEfof",
-      "team_id": "t_1atj5j",
-      "club": "Al Ain",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
     {
       "country": "AE",
       "division": 1,
@@ -84683,28 +84653,6 @@
       "league_id": "l_0aEfof",
       "team_id": "t_4VQf4g",
       "club": "Al Wasl",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "AE",
-      "division": 1,
-      "league_id": "l_0aEfof",
-      "team_id": "t_2LeCEz",
-      "club": "Shabab Al Ahli",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -85023,7 +84971,7 @@
     "coverage": {
       "identities_resolved": 427,
       "documented_opponents": 89,
-      "resolved_profiles": 172,
+      "resolved_profiles": 174,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 190,
@@ -85040,7 +84988,7 @@
       "five_secondary_final_years": 133,
       "automatic_hors_top": 22,
       "five_official_final_years": 55,
-      "delegated_top": 5,
+      "delegated_top": 7,
       "sporting_screen": 8,
       "ten_official_final_years": 5,
       "dated_comparable_market_evidence": 11
@@ -85054,5 +85002,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "83b64cad26abfa9c4b3aace98424bdd5a79bf59b"
+  "archive_commit": "1fbfa0559d88037032954c033cc52097e522ad3c"
 }
