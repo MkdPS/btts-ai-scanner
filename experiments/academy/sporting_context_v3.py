@@ -4,6 +4,9 @@ from urllib.parse import urlparse
 
 # Crosswalk scoped to the competition of origin; no substring matching.
 CLUBS = {
+    "FC København": ("DK", {"FC København", "F.C. København"}),
+    "Olympiacos": ("GR", {"Olympiacos", "Olympiakos Piraeus"}),
+    "Maccabi Tel Aviv": ("IL", {"Maccabi Tel Aviv", "Maccabi Tel-Aviv"}),
     "Paris Saint-Germain": ("FR", {"Paris Saint-Germain", "Paris-SG", "Paris Saint Germain"}),
     "Lille": ("FR", {"Lille"}),
     "Lyon": ("FR", {"Lyon"}),
@@ -135,7 +138,7 @@ def load(root):
         add("Union SG",union["source"],e["review_date"],"2021/22","domestic","promotion",file)
     if union.get("europa_group_2022_23") is True:
         add("Union SG",union["source"],e["review_date"],"2022/23","UEL","group",file)
-    for file in ("priority-uefa-club-history-2026-12-26.json","priority-uefa-club-history-2026-12-27.json","priority-uefa-batch-history-2026-12-27.json", "es-de-uefa-batch-history-2026-12-28.json", "es-de-uefa-eight-history-2026-12-28.json", "fr-uefa-two-history-2026-12-28.json", "fr-it-nl-uefa-sixteen-history-2026-12-28.json"):
+    for file in ("priority-uefa-club-history-2026-12-26.json","priority-uefa-club-history-2026-12-27.json","priority-uefa-batch-history-2026-12-27.json", "es-de-uefa-batch-history-2026-12-28.json", "es-de-uefa-eight-history-2026-12-28.json", "fr-uefa-two-history-2026-12-28.json", "fr-it-nl-uefa-sixteen-history-2026-12-28.json", "six-leagues-uefa-three-top1-history-2026-12-29.json"):
         h = json.loads((root/"docs"/file).read_text())
         if h.get("schema")!="academy-uefa-club-history-v1":
             raise ValueError("Invalid UEFA history archive")
