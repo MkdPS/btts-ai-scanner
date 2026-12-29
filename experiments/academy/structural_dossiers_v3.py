@@ -26,6 +26,17 @@ MARKET_CODES = {
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
     # Dated identity-only crosswalk, reviewed 2026-12-29 (see docs/club-alias-review-2026-12-29.json).
+    ("AT", 1, "Sturm Graz"): ("SK Sturm Graz",),
+    ("AT", 1, "Austria Wien"): ("FK Austria Wien",),
+    ("AT", 1, "LASK"): ("LASK Linz",),
+    ("AT", 1, "Salzburg"): ("RB Salzburg",),
+    ("AT", 1, "Rapid Wien"): ("SK Rapid Wien",),
+    ("AT", 1, "Ried"): ("SV Ried",),
+    ("AT", 1, "Altach"): ("SC Rheindorf Altach",),
+    ("AT", 1, "Austria Lustenau"): ("SC Austria Lustenau",),
+    ("AT", 1, "Hartberg"): ("TSV Hartberg",),
+    ("AT", 1, "WSG Tirol"): ("Wattener SG Tirol",),
+    ("AT", 1, "Grazer AK"): ("GAK 1902",),
     ("GR", 1, "Atromitos"): ("Atromitos Athinon",),
     ("GR", 1, "NFC Volos"): ("Volos NFC",),
     ("RO", 1, "Botoșani"): ("FC Botoșani",),

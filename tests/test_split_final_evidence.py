@@ -14,16 +14,17 @@ def history(country):
             return [(p.name,d["review_date"],t) for t in d["seasons"] if t["division"]==1]
     raise AssertionError(country)
 
-def test_all_twenty_split_tables_reconcile_to_regular_rosters():
+def test_all_split_tables_reconcile_to_regular_rosters():
     data=split_final_evidence.load(ROOT)
     for group in data["countries"]:
         country=group["country"]
         h=history(country)
+        reviewed=group.get("review_date","2026-12-28")
         for t in group["seasons"]:
             for row in t["rows"]:
-                evidence=split_final_evidence.for_club(data,country,1,{row["club"]},2026,"2026-12-28",h)
+                evidence=split_final_evidence.for_club(data,country,1,{row["club"]},2026,reviewed,h)
                 assert [v["rank"] for v in evidence if v["season"]==t["season_start"]]==[row["rank"]]
-        assert split_final_evidence.for_club(data,country,1,{group["seasons"][0]["rows"][0]["club"]},2026,"2026-12-27",h)==[]
+        assert split_final_evidence.for_club(data,country,1,{group["seasons"][0]["rows"][0]["club"]},2026,("2026-12-28" if country=="AT" else "2026-12-27"),h)==[]
 
 def test_split_group_and_missing_rank_fail_closed():
     data=split_final_evidence.load(ROOT)
@@ -44,7 +45,7 @@ def test_previous_priority_evidence_unchanged():
 
 class SplitFinalEvidenceTests(unittest.TestCase):
     def test_complete_reconciled_tables(self):
-        test_all_twenty_split_tables_reconcile_to_regular_rosters()
+        test_all_split_tables_reconcile_to_regular_rosters()
 
     def test_malformed_split_fails_closed(self):
         test_split_group_and_missing_rank_fail_closed()

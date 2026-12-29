@@ -101,7 +101,10 @@ ES_ALIASES = {
     "FC Elche": "Elche CF",
     "UD Levante": "Levante UD"
 }
-CONFIG = {("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
+AT_ALIASES = {"FC Red Bull Salzburg":"RB Salzburg", "LASK":"LASK Linz",
+              "WSG Tirol":"Wattener SG Tirol", "SCR Altach":"SC Rheindorf Altach", "Grazer AK":"GAK 1902"}
+CONFIG = {("AT",1): ("A1","austria_sporting_history.json",AT_ALIASES),
+          ("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
           ("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
           ("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
           ("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
@@ -253,7 +256,7 @@ PRIORITY_CONFIG = {('IT', 1): ('IT1', 'italy_sporting_history.json'), ('DK', 1):
 CONFIG.update({k: (code, filename, PRIORITY_ALIASES[k[0]]) for k, (code, filename) in PRIORITY_CONFIG.items()})
 
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
-HOSTS = {"www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
+HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
          "www.transfermarkt.co.uk", "www.transfermarkt.us"}
 
