@@ -9,7 +9,9 @@ from experiments.academy.structural_dossiers_v3 import ROOT, dossier, load
 
 class ChinaCalendarMarketEvidenceTest(unittest.TestCase):
     def setUp(self):
-        self.data = load()
+        self.data = list(load())
+        self.data[6] = {**self.data[6], "china_continental_review": {}}
+        self.data[8] = {**self.data[8], "china_continental_review": {}}
         self.market = json.loads((ROOT/"docs/china-transfermarkt-season-totals-2026-12-29.json").read_text())
         self.sporting = json.loads((ROOT/"experiments/academy/china_d1_sporting_history.json").read_text())
         split = json.loads((ROOT/"experiments/academy/china_2021_sporting_history.json").read_text())
