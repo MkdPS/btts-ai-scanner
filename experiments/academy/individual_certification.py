@@ -163,11 +163,15 @@ GENK_SOURCES = [
     ["https://fbref.com/en/squads/1e972a99/history/Genk-Stats-and-History","independent_secondary"],
 ]
 
+from . import south_africa_review
+
+
 def load(root):
     p = root / ARCHIVE
     data = json.loads(p.read_text()) if p.exists() else {}
     supplemental = root / FR_IT_NL_REVIEW
     data["fr_it_nl_review"] = json.loads(supplemental.read_text()) if supplemental.exists() else {}
+    data["south_africa_review"] = south_africa_review.load(root)
     return data
 
 
@@ -221,6 +225,8 @@ def verify(d, registry, cutoff):
     if registry.get("schema") != SCHEMA or d["division"] != 1:
         return None
     decision = d.get("recorded_decision")
+    if decision and decision.get("decision_reference") == south_africa_review.REF:
+        return south_africa_review.verify(d, registry.get("south_africa_review", {}), cutoff, top=True)
     if not d.get("user_approved_level") or not decision:
         return None
     matches = [r for r in registry.get("clubs", []) if
