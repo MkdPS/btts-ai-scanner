@@ -29,6 +29,7 @@ ALIASES = {
     # Identity-only Asian crosswalk, reviewed 2026-12-29; not market or category evidence.
     ("SA", 1, "Al Ahli"): ("Al-Ahly",),
     ("SA", 1, "Al Kholood"): ("Al-Khlood",),
+    ("SA", 1, "Al Diriyah"): ("Al-Draih",),
     ("SA", 1, "Al Fateh FC"): ("Al-Fat'h",),
     ("SA", 1, "Al Riyadh"): ("Al-Riyadh SC",),
     ("SA", 1, "Al-Faisaly"): ("Al-Faysali",),
@@ -237,7 +238,8 @@ def load(root=ROOT):
                 (path.name, d.get("review_date"), s))
     # Documentary D2 membership tables, not league activation or selection data.
     for filename, countries in (("priority-d2-rosters-2026-12-27.json", ("IL","RO","ZA")),
-                                ("uae-d2-membership-2026-12-29.json", ("AE",))):
+                                ("uae-d2-membership-2026-12-29.json", ("AE",)),
+                                ("saudi-d2-membership-2026-12-29.json", ("SA",))):
         d2path = root / "docs" / filename
         if d2path.exists():
             evidence = json.loads(d2path.read_text())
