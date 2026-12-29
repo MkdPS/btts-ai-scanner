@@ -31,6 +31,9 @@ class SaudiOrdinaryReviewTest(unittest.TestCase):
             self.assertIsNone(self.d(name, season="2027/2028")["ordinary_opponent_profile"])
             self.assertIsNone(self.d(name, division=2)["ordinary_opponent_profile"])
         for name in ("Al Ittihad", "Al Shabab", "Al-Taawoun", "Al-Fayha", "Al Hilal", "Al Nassr FC"):
+            # This earlier no-AFC-entry review must never itself classify these clubs.
+            self.assertIsNone(saudi_ordinary_review.verify(self.d(name), self.data[8]["saudi_ordinary_review"], "2026-12-29"), name)
+        for name in ("Al Ittihad", "Al Shabab", "Al Hilal", "Al Nassr FC"):
             self.assertIsNone(self.d(name)["ordinary_opponent_profile"], name)
         self.assertEqual(self.d("Al Fateh FC")["ordinary_opponent_profile"]["league_title_season_starts"], [2012])
 
