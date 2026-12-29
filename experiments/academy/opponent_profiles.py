@@ -1,12 +1,13 @@
 """Reviewed ordinary-screen opponents, not a TOP classification or proof of disparity."""
 import json
-from . import south_africa_review, saudi_ordinary_review
+from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review
 
 def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
     data = json.loads(p.read_text()) if p.exists() else {}
     data['south_africa_review'] = south_africa_review.load(root)
     data['saudi_ordinary_review'] = saudi_ordinary_review.load(root)
+    data['south_africa_delegated_review'] = south_africa_delegated_review.load(root)
     return data
 
 AUTO_RULE = "user_approved_automatic_hors_top_2026-12-28"
@@ -74,6 +75,8 @@ def verify(d, registry, cutoff):
     rows=[r for r in registry.get("clubs",[])+extra if r.get("country")==d["country"]
           and r.get("club") in names(d["country"],1,d["club"])]
     if not rows:
+        if d["country"] == "ZA":
+            return south_africa_delegated_review.verify(d, registry.get("south_africa_delegated_review", {}), registry.get("south_africa_review", {}), cutoff)
         if d["country"] == "SA":
             return saudi_ordinary_review.verify(d, registry.get("saudi_ordinary_review", {}), cutoff)
         return automatic_profile(d,registry.get("automatic_policy"),cutoff,names(d["country"],1,d["club"]))

@@ -1,4 +1,5 @@
 import unittest
+import copy
 from experiments.academy.structural_dossiers_v3 import dossier, load
 from experiments.academy.opponent_profiles import bound
 
@@ -25,9 +26,13 @@ class AliasRecoveryTests(unittest.TestCase):
                 self.assertFalse(p["weak_opponent_automatically"])
                 self.assertFalse(d["certified"])
     def test_comparative_data_does_not_infer_category(self):
+        # Without the explicit delegated historical/CAF review, the same
+        # comparative data alone must still not infer a category.
+        data=copy.deepcopy(self.data)
+        data[8].pop("south_africa_delegated_review", None)
         for country,name in [("RO","Rapid Bucureşti"),("ZA","TS Galaxy")]:
             with self.subTest(club=name):
-                d=dossier(country,1,name,"2026/2027","2026-12-29",self.data)
+                d=dossier(country,1,name,"2026/2027","2026-12-29",data)
                 self.assertTrue(d["final_rank_market_review_ready"])
                 self.assertIsNone(d["recorded_decision"])
                 self.assertIsNone(d["ordinary_opponent_profile"])
