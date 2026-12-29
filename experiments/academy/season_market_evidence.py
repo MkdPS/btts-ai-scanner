@@ -131,7 +131,18 @@ SA_ALIASES = {
   "NEOM SC": "NEOM SC",
   "Al-Najma SC": "Al-Najma"
 }
-CONFIG = {("SA",1): ("SA1","saudi_arabia_d1_sporting_history.json",SA_ALIASES),
+AE_ALIASES = {
+    "Sharjah FC": "Sharjah", "Al-Wahda FC": "Al-Wahda", "Al-Ain FC": "Al-Ain",
+    "Shabab Al-Ahli Club": "Shabab Al-Ahli Dubai", "Al-Wasl SC": "Al-Wasl",
+    "Al-Nasr SC (UAE)": "Al-Nasr (Dubai)", "Al-Jazira Club": "Al-Jazeera",
+    "FC Baniyas": "Bani Yas", "Khor Fakkan SSC": "Khor Fakkan", "Ajman Club": "Ajman",
+    "Al-Ittihad Kalba SC": "Al-Ittihad (Kalba)", "Kalba FC": "Al-Ittihad (Kalba)",
+    "Al-Orooba FC": "Al-Urooba", "Al-Dhafra FC": "Dhafra", "Emirates Club": "Emirates",
+    "Al-Bataeh CSC": "Al-Bataeh", "Dibba Al-Fujairah Club": "Dibba", "Dibba SCC": "Dibba",
+    "Dibba Al-Hisn SC": "Dibba Al-Hisn", "Hatta Club": "Hatta",
+}
+CONFIG = {("AE",1): ("UAE1","uae_d1_sporting_history.json",AE_ALIASES),
+          ("SA",1): ("SA1","saudi_arabia_d1_sporting_history.json",SA_ALIASES),
           ("AT",1): ("A1","austria_sporting_history.json",AT_ALIASES),
           ("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
           ("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
