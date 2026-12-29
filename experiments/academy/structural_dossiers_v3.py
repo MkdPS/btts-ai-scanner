@@ -25,6 +25,33 @@ MARKET_CODES = {
 # Exact provider names, not heuristic/substring joins. These are supported by
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
+    # Identity-only Asian crosswalk, reviewed 2026-12-29; not market or category evidence.
+    ("SA", 1, "Al Ahli"): ("Al-Ahly",),
+    ("SA", 1, "Al Kholood"): ("Al-Khlood",),
+    ("SA", 1, "Al Fateh FC"): ("Al-Fat'h",),
+    ("SA", 1, "Al Riyadh"): ("Al-Riyadh SC",),
+    ("SA", 1, "Al-Faisaly"): ("Al-Faysali",),
+    ("SA", 1, "Al-Fayha"): ("Faiha'a",),
+    ("SA", 1, "Al Shabab"): ("Al-Shabab",),
+    ("SA", 1, "Al Hilal"): ("Al-Hilal",),
+    ("SA", 1, "Al Qadsiah"): ("Al-Qadisiya",),
+    ("SA", 1, "Al Khaleej"): ("Al-Khaleej",),
+    ("SA", 1, "Al-Ettifaq"): ("Al-Ittifaq",),
+    ("SA", 1, "Al Nassr FC"): ("Al-Nasr",),
+    ("SA", 1, "Al Hazem"): ("Al-Hazm",),
+    ("SA", 1, "Al Ittihad"): ("Al-Ittihad",),
+    ("SA", 1, "Al-Taawoun"): ("Al-Taawun",),
+    ("AE", 1, "Al Nasr"): ("Al-Nasr (Dubai)",),
+    ("AE", 1, "Al Jazira"): ("Al-Jazeera",),
+    ("AE", 1, "Al Ain"): ("Al-Ain",),
+    ("AE", 1, "Shabab Al Ahli"): ("Shabab Al-Ahli Dubai",),
+    ("AE", 1, "Al Dhafra"): ("Dhafra",),
+    ("AE", 1, "Kalba"): ("Al-Ittihad (Kalba)",),
+    ("AE", 1, "Al Wahda"): ("Al-Wahda",),
+    ("AE", 1, "Al Wasl"): ("Al-Wasl",),
+    ("AE", 1, "Khorfakkan"): ("Khor Fakkan",),
+    ("CN", 1, "Henan"): ("Henan FC",),
+    ("CN", 1, "Zhejiang"): ("Zhejiang FC",),
     # Dated identity-only crosswalk, reviewed 2026-12-29 (see docs/club-alias-review-2026-12-29.json).
     ("AT", 1, "Sturm Graz"): ("SK Sturm Graz",),
     ("AT", 1, "Austria Wien"): ("FK Austria Wien",),
