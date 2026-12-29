@@ -25,6 +25,13 @@ MARKET_CODES = {
 # Exact provider names, not heuristic/substring joins. These are supported by
 # the prior documentary crosswalk and the national-level structural register.
 ALIASES = {
+    # Dated identity-only crosswalk, reviewed 2026-12-29 (see docs/club-alias-review-2026-12-29.json).
+    ("GR", 1, "Atromitos"): ("Atromitos Athinon",),
+    ("GR", 1, "NFC Volos"): ("Volos NFC",),
+    ("RO", 1, "Botoșani"): ("FC Botoșani",),
+    ("RO", 1, "Rapid Bucureşti"): ("Fotbal Club Rapid",),
+    ("IL", 1, "Bnei Sakhnin"): ("Bnei-Sakhnin",),
+    ("ZA", 1, "TS Galaxy"): ("TS Galaxy FC",),
     # Exact current provider names matched to historical league roster names.
     ("GR", 1, "OFI Crete"): ("OFI Heraklion",),
     ("GR", 1, "Panetolikos"): ("Panaitolikos Agriniou",),
