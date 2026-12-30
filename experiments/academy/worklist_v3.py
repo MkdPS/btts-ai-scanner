@@ -193,8 +193,8 @@ def main():
         except (OSError,ValueError):
             pass
     from . import france_standings_crosscheck
-    france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),previous=previous)
-    france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),previous=previous,spec=france_standings_crosscheck.ENGLAND)
+    for spec in france_standings_crosscheck.SPECS:
+        france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),previous=previous,spec=spec)
     france_calendar_v3.enrich(result,now,scan_matches=scan.get("all_matches"),registry=registry,archive=archive,previous=previous)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
     context_v3.enrich(result,cache,registry,now)
