@@ -176,3 +176,32 @@ class ContextTests(unittest.TestCase):
             self.assertFalse(structural_opponent_priorities({"status":"fresh","rows":[dict(r,**change)]},NOW))
         conflict=copy.deepcopy(r);conflict["structural_dossiers"]["away"]["pending"]=["other"]
         self.assertFalse(structural_opponent_priorities({"status":"fresh","rows":[r,conflict]},NOW))
+
+
+    def test_stake_diagnostic_distinguishes_gap_and_missing_evidence(self):
+        r,s,now=self.targeted_case()
+        v=official_context(r,s,now)
+        self.assertTrue(v["stake"])
+        self.assertEqual(v["stake_diagnostic"]["status"],"verified")
+        s["standings"][2]["points"]=28
+        v=official_context(r,s,now)
+        self.assertIsNone(v["stake"])
+        self.assertEqual(v["stake_diagnostic"]["status"],"outside_approved_gap")
+        self.assertEqual(v["stake_diagnostic"]["boundaries"][0]["gap_points"],4)
+        s["standings"][2]["points"]=29
+        v=official_context(r,s,now)
+        self.assertIsNone(v["stake"])
+        self.assertEqual(v["stake_diagnostic"]["status"],"crossing_not_proven")
+        s["standings"][3]["points"]=29
+        v=official_context(r,s,now)
+        self.assertIsNone(v["stake"])
+        self.assertEqual(v["stake_diagnostic"],{"status":"missing_direct_competitor_fixtures","team_ids":["D"]})
+        invalid=dict(s,verified=False)
+        v=official_context(r,invalid,now)
+        self.assertIsNone(v["fixture"])
+        self.assertNotIn("stake_diagnostic",v)
+        r,s,now=self.targeted_case()
+        r.update(side="away",method="ldem")
+        v=official_context(r,s,now)
+        self.assertIsNone(v["stake"])
+        self.assertEqual(v["stake_diagnostic"]["status"],"no_eligible_strategic_boundary")
