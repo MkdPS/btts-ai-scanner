@@ -25,6 +25,17 @@ DECISIONS = (
             "https://bx1.be/categories/news/jupiler-pro-league-anderlecht-va-en-appel-de-la-perte-de-son-point-contre-le-club-bruges/",
         ],
     },
+    {
+        "league_id": "l_4DWyTT", "season": "2026/2027", "team_id": "t_4YyS8J",
+        "team_name": "Southampton", "points_delta": -4, "effective_date": "2026-08-14",
+        "reviewed_date": "2026-12-30", "status": "effective",
+        "sources": [
+            "https://www.efl.com/news/2026/may/19/efl-statement-southampton-football-club/",
+            "https://www.efl.com/news/2026/may/21/efl-statement--written-reasons-relating-to-southampton-fc/",
+            "https://www.efl.com/news/2026/june/25/the-2026-27-efl-fixtures-are-here/",
+            "https://www.efl.com/news/2026/september/19/sky-bet-championship--post-match-stat-pack/",
+        ],
+    },
 )
 
 
