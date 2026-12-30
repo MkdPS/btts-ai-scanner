@@ -197,6 +197,8 @@ def main():
         france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),previous=previous,spec=spec)
     for spec in france_standings_crosscheck.ALTERNATIVE_SPECS:
         france_standings_crosscheck.enrich(result,now,token=os.environ.get("APIFOOTBALL_API_KEY"),previous=previous,spec=spec)
+    for spec in france_standings_crosscheck.SPORTMONKS_SPECS:
+        france_standings_crosscheck.enrich(result,now,token=os.environ.get("SPORTMONKS_API_TOKEN"),previous=previous,spec=spec)
     france_calendar_v3.enrich(result,now,scan_matches=scan.get("all_matches"),registry=registry,archive=archive,previous=previous)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
     context_v3.enrich(result,cache,registry,now)
