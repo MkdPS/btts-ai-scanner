@@ -192,7 +192,10 @@ def official_context(row, snapshot, now):
         # All potentially rank-changing competitors need verified fixtures.
         omitted=set(ids)-set(teams)
         competitors={tid for tid,p in pts.items() if tid!=t and abs(p-points)<=3}
-        if targeted and competitors.intersection(omitted):return out
+        if targeted and competitors.intersection(omitted):
+            out["stake_diagnostic"]={"status":"missing_direct_competitor_fixtures",
+                "team_ids":sorted(competitors.intersection(omitted))}
+            return out
         # Because each club plays at most once in the round, best/worst rank
         # can be computed per fixture without assuming any match probabilities.
         # Ties are counted against the target for a gain/defence proof, and
@@ -216,6 +219,7 @@ def official_context(row, snapshot, now):
                     above_worst+=min(int(pts[h]+i>=total)+int(pts[a]+j>=total) for i,j in options)
             return {"possible_worst_rank_without_tiebreak":above_best+1,"possible_best_rank_even_with_adverse_ties":above_worst+1}
         possibilities={str(n):bounds(n) for n in (0,1,3)}
+        reviewed_boundaries=[]
         for b in boundaries:
             cutoff=b["rank"];kind=b["kind"]
             kinds=("title","champions_league","europa","conference","survival","promotion")+(("playoff",) if simplified else ())
@@ -231,7 +235,10 @@ def official_context(row, snapshot, now):
             # Gap alone never passes. At 0/3 points a strict crossing can
             # still be proved in some configurations; equality alone needs
             # independently documented tie-break evidence/manual review.
-            if not valid or not (0<=gap<=3 if simplified else 0<gap<3):continue
+            gap_eligible=(0<=gap<=3 if simplified else 0<gap<3)
+            reviewed_boundaries.append(dict(kind=kind,boundary_rank=cutoff,direction=direction,
+                gap_points=gap,gap_eligible=gap_eligible,crossing_proven=valid))
+            if not valid or not gap_eligible:continue
             out.update(stake=True,evidence={"kind":kind,"direction":direction,"boundary_rank":cutoff,
                       "target_rank":rank,"target_points":points,"rival_team_id":rival["team_id"],"rival_points":rival["points"],
                       "gap_points":gap,"urgency":"maximum" if gap<=1 else "strong",
@@ -239,6 +246,17 @@ def official_context(row, snapshot, now):
                       "table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
                       "rules_source":snapshot["rules_source"],"rules_basis":snapshot.get("rules_basis","official"),"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
             break
+        # Diagnostic only: a missing/negative automated stake is not a manual
+        # override, nor does it relax any of the approved admission gates.
+        if out["stake"] is True:
+            status="verified"
+        elif not reviewed_boundaries:
+            status="no_eligible_strategic_boundary"
+        elif not any(b["gap_eligible"] for b in reviewed_boundaries):
+            status="outside_approved_gap"
+        else:
+            status="crossing_not_proven"
+        out["stake_diagnostic"]={"status":status,"boundaries":reviewed_boundaries}
         return out
     except (KeyError,TypeError,AttributeError,ValueError):
         return {"fixture":None,"stake":None,"evidence":None}
