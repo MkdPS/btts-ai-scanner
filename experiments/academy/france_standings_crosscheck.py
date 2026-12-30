@@ -198,7 +198,33 @@ NETHERLANDS = LeagueSpec("l_4H43wr","DED",18,{
     "ADO Den Haag": ("ADO Den Haag","ADO"),
     "Willem II": ("Willem II Tilburg","Willem II"),
 },"netherlands_table_crosscheck","football_data_ed_daily_cache")
-SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL,NETHERLANDS)
+CHAMPIONSHIP = LeagueSpec("l_4DWyTT","ELC",24,{
+    "Middlesbrough": ("Middlesbrough FC","Middlesbrough"),
+    "Stoke City": ("Stoke City FC","Stoke City"),
+    "Wolverhampton Wanderers": ("Wolverhampton Wanderers FC","Wolverhampton Wanderers","Wolverhampton","Wolves"),
+    "West Bromwich Albion": ("West Bromwich Albion FC","West Bromwich Albion","West Brom"),
+    "Birmingham City": ("Birmingham City FC","Birmingham City"),
+    "Southampton": ("Southampton FC","Southampton"),
+    "West Ham United": ("West Ham United FC","West Ham United","West Ham"),
+    "Swansea City": ("Swansea City AFC","Swansea City FC","Swansea City","Swansea"),
+    "Sheffield United": ("Sheffield United FC","Sheffield United","Sheffield Utd"),
+    "Norwich City": ("Norwich City FC","Norwich City","Norwich"),
+    "Wrexham": ("Wrexham AFC","Wrexham"),
+    "Queens Park Rangers": ("Queens Park Rangers FC","Queens Park Rangers","QPR"),
+    "Bolton Wanderers": ("Bolton Wanderers FC","Bolton Wanderers","Bolton"),
+    "Blackburn Rovers": ("Blackburn Rovers FC","Blackburn Rovers","Blackburn"),
+    "Cardiff City": ("Cardiff City FC","Cardiff City","Cardiff"),
+    "Portsmouth": ("Portsmouth FC","Portsmouth"),
+    "Millwall": ("Millwall FC","Millwall"),
+    "Charlton Athletic": ("Charlton Athletic FC","Charlton Athletic","Charlton"),
+    "Lincoln City": ("Lincoln City FC","Lincoln City","Lincoln"),
+    "Watford": ("Watford FC","Watford"),
+    "Derby County": ("Derby County FC","Derby County"),
+    "Burnley": ("Burnley FC","Burnley"),
+    "Bristol City": ("Bristol City FC","Bristol City"),
+    "Preston North End": ("Preston North End FC","Preston North End","Preston"),
+},"championship_table_crosscheck","football_data_elc_daily_cache")
+SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL,NETHERLANDS,CHAMPIONSHIP)
 
 # The IDs and catalogue season were observed using the account on 2026-12-30.
 # Exact aliases and the full roster must still reconcile; playoffs are not assumed.
