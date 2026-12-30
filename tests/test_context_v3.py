@@ -142,3 +142,37 @@ class ContextTests(unittest.TestCase):
         self.assertIsNone(r["official_context_snapshot"])
         self.assertIsNone(r["automatic_context"]["official"]["stake"])
         self.assertIn("stake",r["missing"])
+
+
+    def test_structural_opponent_priorities_deduplicate_and_fail_closed(self):
+        from experiments.academy.context_v3 import structural_opponent_priorities
+        r=copy.deepcopy(self.r)
+        r.update(home_team="Certified TOP",away_team="Unknown opponent",
+                 structural_status="structural_review_pending",structural_admission=False)
+        ident=r["research_identity"]
+        for side,d in r["structural_dossiers"].items():
+            d.update(team_id=ident[side+"_team_id"],league_id=ident["league_id"],season=ident["season"])
+        o=r["structural_dossiers"]["away"]
+        o.update(certified=False,ordinary_opponent_profile=None,pending=["five_seasons_relative_transfermarkt"],
+                 expected_seasons=YEARS,comparable_season_market_years=YEARS[1:],
+                 historical_division_path=[{"season_start":YEARS[0],"division":2}])
+        # Two rows of one fixture must not become two distinct priorities.
+        rows=[r,copy.deepcopy(r)]
+        second=copy.deepcopy(r)
+        second.update(match_id="m2",kickoff_datetime_utc="2026-12-28T16:30:00Z")
+        rows.append(second)
+        report={"status":"fresh","rows":rows}
+        p=structural_opponent_priorities(report,NOW)
+        self.assertEqual(len(p),1)
+        self.assertEqual(p[0]["fixtures"],2)
+        self.assertEqual(p[0]["first_kickoff"],r["kickoff_datetime_utc"].replace("Z","+00:00"))
+        self.assertEqual(p[0]["missing_market_years"],[YEARS[0]])
+        self.assertEqual(p[0]["documented_other_division_years"],[YEARS[0]])
+        self.assertFalse(p[0]["admission_use"])
+        self.assertFalse(structural_opponent_priorities(dict(report,status="unavailable"),NOW))
+        for change in ({"fixture_hold":"hold"},{"negative_top_evidence":True},
+                       {"history_refresh_required":True},{"structural_status":"user_approved_level_ineligible"},
+                       {"kickoff_datetime_utc":"2026-12-26T16:30:00Z"}):
+            self.assertFalse(structural_opponent_priorities({"status":"fresh","rows":[dict(r,**change)]},NOW))
+        conflict=copy.deepcopy(r);conflict["structural_dossiers"]["away"]["pending"]=["other"]
+        self.assertFalse(structural_opponent_priorities({"status":"fresh","rows":[r,conflict]},NOW))
