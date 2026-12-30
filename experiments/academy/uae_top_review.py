@@ -82,6 +82,43 @@ def load(root):
     return {"review":json.loads(p.read_text()) if p.is_file() else {}, "entries":prior.load(root)}
 
 
+
+def observed_entry_evidence(registry, country, division, league_id, team_id, club, season, cutoff):
+    """Report already reviewed AFC entries, without making a sporting decision.
+    Edition starting years are not domestic qualification seasons.
+    """
+    try:
+        from .structural_dossiers_v3 import names, valid_date
+        if ((country, division, league_id, season) != ("AE", 1, LEAGUE, SEASON)
+                or not valid_date(cutoff) or cutoff < DATE):
+            return None
+        a = registry["entries"]
+        editions = a["edition_entries"]
+        if (a["schema"] != "academy-uae-afc-review-v1"
+                or a["review_date"] != DATE or a["decision_reference"] != prior.REF
+                or a["production_activation"] is not False
+                or hashlib.sha256(json.dumps(editions, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() != ENTRY_DIGEST):
+            return None
+        bindings = {name: spec[0] for name, spec in {**prior.SPECS, **SPECS}.items()}
+        aliases = names(country, division, club)
+        rows = [r for r in a["clubs"] if r["club"] in aliases or r["archived_name"] in aliases]
+        if len(rows) != 1:
+            return None
+        row = rows[0]
+        if ((row["country"], row["division"], row["league_id"], row["team_id"], row["season"])
+                != (country, division, league_id, team_id, season)
+                or bindings.get(row["club"]) != team_id
+                or sum(r["team_id"] == team_id for r in a["clubs"]) != 1):
+            return None
+        records = [dict(edition_start=e["edition_start"], entry=entry, sources=e["sources"])
+                   for e in editions for name, entry in e["entries"] if name == row["club"]]
+        if row["continental_entries"] != [[r["edition_start"], r["entry"]] for r in records]:
+            return None
+        return dict(archive=prior.ARCHIVE, reviewed_at=DATE, edition_years=YEARS,
+                    observed_entries=records, absence_is_not_proof=True, admission_use=False)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
 def verify(d, registry, cutoff):
     try:
         from .structural_dossiers_v3 import names

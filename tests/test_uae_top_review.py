@@ -69,3 +69,29 @@ class UAETopReviewTest(unittest.TestCase):
         r=build(scope,cache,now,self.data)
         self.assertEqual((r["certified_clubs"],r["documented_opponents"],r["resolved_profiles"]),(2,0,2))
         self.assertFalse(r["production_activation"])
+
+    def test_archived_entries_visible_without_classifying(self):
+        now=datetime(2026,12,30,12,tzinfo=timezone.utc)
+        teams={review.SPECS[name][0]:{"team_name":name} for name in ("Al Jazira","Al Wahda","Sharjah")}
+        scope={"rows":[dict(country="AE",division=1,provider_id=review.LEAGUE,status="provider_candidate_with_matches")]}
+        cache={"generated_at":now.isoformat(),"leagues":{review.LEAGUE:dict(league_id=review.LEAGUE,season=review.SEASON,teams=teams)}}
+        r=build(scope,cache,now,self.data)
+        queue={x["club"]:x for x in r["priority_review_queue"]}
+        for club,entries in {"Al Jazira":["AFC_CL"],"Al Wahda":["AFC_CL","AFC_CLE"],
+                             "Sharjah":["AFC_CL","AFC_CL","AFC_CL","AFC_CL2","AFC_CLE"]}.items():
+            proof=queue[club]["archived_afc_entry_evidence"]
+            self.assertEqual([x["entry"] for x in proof["observed_entries"]],entries)
+            self.assertFalse(proof["admission_use"])
+        self.assertEqual(r["resolved_profiles"],0)
+        self.assertFalse(r["production_activation"])
+
+    def test_entry_evidence_requires_exact_identity_and_archive(self):
+        registry=copy.deepcopy(self.data[6]["uae_top_review"])
+        def observed(tid="t_2Z0zC5", cutoff=review.DATE, season=review.SEASON):
+            return review.observed_entry_evidence(registry,"AE",1,review.LEAGUE,tid,"Sharjah",season,cutoff)
+        self.assertIsNotNone(observed())
+        self.assertIsNone(observed(tid="wrong"))
+        self.assertIsNone(observed(cutoff="2026-12-28"))
+        self.assertIsNone(observed(season="2025/2026"))
+        registry["entries"]["edition_entries"][0]["sources"].pop()
+        self.assertIsNone(observed())
