@@ -1,0 +1,63 @@
+name: Belgium exact-name diagnostic
+on:
+  push:
+    branches:
+      - diagnostic/be-name-mapping-2026-12-30
+    paths:
+      - ".github/workflows/be-name-diagnostic.yml"
+permissions:
+  contents: read
+concurrency:
+  group: be-name-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect bounded Belgian roster
+        env:
+          APIFOOTBALL_API_KEY: ${{ secrets.APIFOOTBALL_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from experiments.academy import france_standings_crosscheck as mod
+          from experiments.academy.provider_scope_probe import label, identifier
+          try:
+              token=os.environ.get("APIFOOTBALL_API_KEY")
+              if not token:
+                  print("BE_ROSTER not_configured")
+                  raise SystemExit(1)
+              quota={}
+              payload=mod.fetch_apifootball(token,mod.BELGIUM.source,quota)
+              if not isinstance(payload,list) or len(payload)!=18:
+                  print("BE_ROSTER incomplete")
+                  raise SystemExit(1)
+              fields=("overall_league_position","overall_league_payed","overall_league_W","overall_league_D",
+                      "overall_league_L","overall_league_GF","overall_league_GA","overall_league_PTS")
+              rows=[]
+              for row in payload:
+                  name=label(row.get("team_name"),token)
+                  tid=identifier(row.get("team_id"),token)
+                  country=label(row.get("country_name"),token)
+                  league=label(row.get("league_name"),token)
+                  if not name or not tid or country!="Belgium" or str(row.get("league_id"))!="63" or not league:
+                      print("BE_ROSTER invalid_identity")
+                      raise SystemExit(1)
+                  if not all(mod.numeric(row.get(k)) for k in fields):
+                      print("BE_ROSTER invalid_stats")
+                      raise SystemExit(1)
+                  rows.append({"team_name":name,"team_id":tid,"country_name":country,"league_name":league,
+                               "league_id":63,"league_season":label(row.get("league_season"),token),
+                               **{k:int(row[k]) for k in fields}})
+              print("BE_ROSTER "+json.dumps(rows,ensure_ascii=True,sort_keys=True))
+          except Exception:
+              print("BE_ROSTER unavailable")
+              raise SystemExit(1)
+          PY
