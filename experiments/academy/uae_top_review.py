@@ -172,54 +172,88 @@ WASL_TITLE_YEARS = [1981,1982,1984,1987,1991,1996,2006,2023]
 WASL_OLDER = [(2016,2,"overall_final"),(2017,3,"overall_final"),(2018,9,"overall_final"),(2019,None,"abandoned"),(2020,9,"overall_final")]
 
 
+USER_TOP3_REF = "user_approved_sharjah_al_wahda_top3_exceptions_2026-12-30"
+# Titles below are specifically professional-era titles, not an all-time tally.
+USER_REVIEW_SPECS = {
+    "Al Wasl": dict(ref=WASL_REF, top=4, exception=False, older=WASL_OLDER, interim=8,
+                    entries=[[2024,"AFC_CLE"],[2025,"AFC_CL2"]],
+                    title_evidence=dict(titles=8,season_starts=WASL_TITLE_YEARS,
+                                        source_url=WASL_TITLE_SOURCE,secondary_source=TITLE_LIST)),
+    "Sharjah": dict(ref=USER_TOP3_REF, top=3, exception=True,
+                    older=[(2016,9,"overall_final"),(2017,6,"overall_final"),(2018,1,"overall_final"),
+                           (2019,None,"abandoned"),(2020,4,"overall_final")], interim=4,
+                    entries=[[2021,"AFC_CL"],[2022,"AFC_CL"],[2023,"AFC_CL"],[2024,"AFC_CL2"],[2025,"AFC_CLE"]],
+                    title_evidence=dict(titles=1,season_starts=[2018],scope="professional_era",
+                                        source_url=TITLE_SOURCE,secondary_source=TITLE_LIST)),
+    "Al Wahda": dict(ref=USER_TOP3_REF, top=3, exception=True,
+                    older=[(2016,5,"overall_final"),(2017,2,"overall_final"),(2018,3,"overall_final"),
+                           (2019,None,"abandoned"),(2020,7,"overall_final")], interim=5,
+                    entries=[[2021,"AFC_CL"],[2025,"AFC_CLE"]],
+                    title_evidence=dict(titles=1,season_starts=[2009],scope="professional_era",
+                                        source_url=TITLE_SOURCE,secondary_source=TITLE_LIST)),
+}
+
+
 def verify_user_wasl(d, registry, cutoff):
-    """Certify the user's exact TOP4 decision, not a generic TOP4 rule."""
+    """Compatibility entry point for the existing Al Wasl exact review."""
+    if (d.get("recorded_decision") or {}).get("club") != "Al Wasl":
+        return None
+    return verify_user_review(d, registry, cutoff)
+
+
+def verify_user_review(d, registry, cutoff):
+    """Certify only individually approved UAE decisions against exact evidence."""
     try:
         from .structural_dossiers_v3 import names, valid_date
         decision = d["recorded_decision"]
+        club = decision["club"]
+        spec = USER_REVIEW_SPECS[club]
+        team_id, final_ranks, market_ranks, market_values = SPECS[club]
+        level = f"TOP{spec['top']}"
         if (not valid_date(cutoff) or cutoff < WASL_DATE or (d["country"],d["division"]) != ("AE",1)
-                or d["user_approved_level"] != "TOP4" or decision["club"] != "Al Wasl"
-                or decision["decision_date"] != WASL_DATE or decision["decision_reference"] != WASL_REF
-                or decision["status"] != "user_approved" or decision["top"] != 4
-                or decision["validation_basis"] != "user_expert" or decision["expert_classification"] != "TOP4"
-                or (decision["league_id"],decision["team_id"],decision["season"]) != (LEAGUE,"t_4VQf4g",SEASON)
-                or "Al Wasl" not in names("AE",1,d["club"])
+                or d["user_approved_level"] != level
+                or decision["decision_date"] != WASL_DATE or decision["decision_reference"] != spec["ref"]
+                or decision["status"] != "user_approved" or decision["top"] != spec["top"]
+                or decision["historical_exception"] is not spec["exception"]
+                or decision["validation_basis"] != "user_expert" or decision["expert_classification"] != level
+                or (decision["league_id"],decision["team_id"],decision["season"]) != (LEAGUE,team_id,SEASON)
+                or club not in names("AE",1,d["club"])
                 or d["expected_seasons"] != YEARS or d["verified_d1_membership_years"] != YEARS
                 or d["continuous_d1_five_seasons"] is not True or d["final_rank_market_review_ready"] is not True
                 or d["comparable_season_market_years"] != YEARS or d["division_transition_observations"]
                 or d["documented_other_division_years"] or d["certified"]):
             return None
-        proof = observed_entry_evidence(registry,"AE",1,LEAGUE,"t_4VQf4g",d["club"],SEASON,cutoff)
-        if not proof or [[x["edition_start"],x["entry"]] for x in proof["observed_entries"]] != [[2024,"AFC_CLE"],[2025,"AFC_CL2"]]:
+        proof = observed_entry_evidence(registry,"AE",1,LEAGUE,team_id,d["club"],SEASON,cutoff)
+        if not proof or [[x["edition_start"],x["entry"]] for x in proof["observed_entries"]] != spec["entries"]:
             return None
-        row = next(r for r in registry["entries"]["clubs"] if r["club"] == "Al Wasl")
+        row = next(r for r in registry["entries"]["clubs"] if r["club"] == club)
         older = row["older_history"]
-        if ([(r["season_start"],r["rank"],r["stage"]) for r in older] != WASL_OLDER
+        if ([(r["season_start"],r["rank"],r["stage"]) for r in older] != spec["older"]
                 or any(r["division"] != 1 or r["source_url"] != f"https://www.rsssf.org/tablesu/uae{r['season_start']+1}.html" for r in older)
-                or older[3].get("interim_rank") != 8 or row["title_source_url"] != TITLE_LIST):
+                or older[3].get("interim_rank") != spec["interim"] or row["title_source_url"] != TITLE_LIST):
             return None
         finals = sorted([v for v in d["official_final_observations"]+d["secondary_final_observations"]
                          if v["season"] in YEARS],key=lambda v:v["season"])
         ranks = [[v["season"],v["rank"]] for v in finals]
         if (any(v["stage"] != "overall_final" for v in finals) or ranks != row["five_year_ranks"]
-                or ranks != [[y,r] for y,r in zip(YEARS,SPECS["Al Wasl"][1])]):
+                or ranks != [[y,r] for y,r in zip(YEARS,final_ranks)]):
             return None
         market = sorted([v for v in d["season_market_comparisons"] if v["effective_date"] is None
                          and v["historical_roster_matches_archive"] is True],key=lambda v:v["season_start"])
         values = [[v["season_start"],v["rank_min"],v["rank_max"],v["eur_m"]] for v in market]
-        expected = [[y,r,r,v] for y,r,v in zip(YEARS,SPECS["Al Wasl"][2],SPECS["Al Wasl"][3])]
+        expected = [[y,r,r,v] for y,r,v in zip(YEARS,market_ranks,market_values)]
         if values != expected or values != row["market_comparisons"]:
             return None
-        return dict(club="Al Wasl",country="AE",division=1,level="TOP4",provider_league_id=LEAGUE,
-                    provider_team_id="t_4VQf4g",seasons=YEARS,review_date=WASL_DATE,
-                    review_basis=WASL_REF,decision_authority="explicit_user_approval",
-                    archive=prior.ARCHIVE,scope="club_structural_only",
+        first = [y for y,k in spec["entries"] if k in ("AFC_CL","AFC_CLE")]
+        second = [y for y,k in spec["entries"] if k == "AFC_CL2"]
+        return dict(club=club,country="AE",division=1,level=level,provider_league_id=LEAGUE,
+                    provider_team_id=team_id,seasons=YEARS,review_date=WASL_DATE,
+                    review_basis=spec["ref"],decision_authority="explicit_user_approval",
+                    historical_exception=spec["exception"],archive=prior.ARCHIVE,scope="club_structural_only",
                     five_year_ranks=ranks,market_comparisons=values,older_history=older,
-                    historical_title_evidence=dict(titles=8,season_starts=WASL_TITLE_YEARS,
-                                                  source_url=WASL_TITLE_SOURCE,secondary_source=TITLE_LIST),
-                    afc_entry_evidence=proof,afc_first_tier_main_stage_years=[2024],
-                    afc_second_tier_main_stage_years=[2025],continental_participation_years=[2024,2025],
+                    historical_title_evidence=spec["title_evidence"],
+                    afc_entry_evidence=proof,afc_first_tier_main_stage_years=first,
+                    afc_second_tier_main_stage_years=second,continental_participation_years=sorted(first+second),
                     verified_d1_membership_years=YEARS)
     except (AttributeError,KeyError,TypeError,ValueError,StopIteration):
         return None
-

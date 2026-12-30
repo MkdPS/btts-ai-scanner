@@ -77,12 +77,14 @@ class UAETopReviewTest(unittest.TestCase):
         cache={"generated_at":now.isoformat(),"leagues":{review.LEAGUE:dict(league_id=review.LEAGUE,season=review.SEASON,teams=teams)}}
         r=build(scope,cache,now,self.data)
         queue={x["club"]:x for x in r["priority_review_queue"]}
+        clubs={x["club"]:x for x in r["leagues"][0]["clubs"]}
         for club,entries in {"Al Jazira":["AFC_CL"],"Al Wahda":["AFC_CL","AFC_CLE"],
                              "Sharjah":["AFC_CL","AFC_CL","AFC_CL","AFC_CL2","AFC_CLE"]}.items():
-            proof=queue[club]["archived_afc_entry_evidence"]
+            proof=clubs[club]["archived_afc_entry_evidence"]
             self.assertEqual([x["entry"] for x in proof["observed_entries"]],entries)
             self.assertFalse(proof["admission_use"])
-        self.assertEqual(r["resolved_profiles"],0)
+        self.assertEqual(set(queue),{"Al Jazira"})
+        self.assertEqual(r["resolved_profiles"],2)
         self.assertFalse(r["production_activation"])
 
     def test_entry_evidence_requires_exact_identity_and_archive(self):
@@ -121,3 +123,32 @@ class UAETopReviewTest(unittest.TestCase):
                 row["continental_entries"].pop()
             data[6]={**data[6],"uae_top_review":a}
             self.assertFalse(self.dossier("Al Wasl",review.WASL_DATE,data)["certified"])
+
+    def test_explicit_user_top3_exceptions_only(self):
+        for name,tid,first,second in [("Sharjah","t_2Z0zC5",[2021,2022,2023,2025],[2024]),
+                                      ("Al Wahda","t_3yzTAy",[2021,2025],[])]:
+            d=self.dossier(name,review.WASL_DATE)
+            self.assertEqual(d["certified_level"],"TOP3")
+            c=d["individual_certification"]
+            self.assertTrue(c["historical_exception"])
+            self.assertEqual(c["decision_authority"],"explicit_user_approval")
+            self.assertEqual(c["afc_first_tier_main_stage_years"],first)
+            self.assertEqual(c["afc_second_tier_main_stage_years"],second)
+            self.assertEqual(c["historical_title_evidence"]["scope"],"professional_era")
+            self.assertTrue(individual_certification.bound(d,review.LEAGUE,tid))
+            self.assertFalse(individual_certification.bound(d,review.LEAGUE,"wrong"))
+            self.assertFalse(self.dossier(name,"2026-12-29")["certified"])
+        self.assertFalse(self.dossier("Al Jazira",review.WASL_DATE)["certified"])
+
+    def test_top3_exception_requires_exact_approval_and_archive(self):
+        for name in ("Sharjah","Al Wahda"):
+            d=self.dossier(name,review.WASL_DATE)
+            d["certified"]=False
+            d["recorded_decision"]=dict(d["recorded_decision"],historical_exception=False)
+            self.assertIsNone(review.verify_user_review(d,self.data[6]["uae_top_review"],review.WASL_DATE))
+            data=list(self.data)
+            a=copy.deepcopy(data[6]["uae_top_review"])
+            row=next(x for x in a["entries"]["clubs"] if x["club"]==name)
+            row["five_year_ranks"][0][1]=1
+            data[6]={**data[6],"uae_top_review":a}
+            self.assertFalse(self.dossier(name,review.WASL_DATE,data)["certified"])
