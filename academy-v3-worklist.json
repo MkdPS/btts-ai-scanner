@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T19:21:00.111793+00:00",
+  "updated_at": "2026-12-30T19:24:51.266549+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -16399,25 +16399,10 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -16632,25 +16617,10 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -23704,7 +23674,6 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
         "league_fixture_verification",
         "relative_strength",
         "stake",
@@ -24148,7 +24117,7 @@
         "gap_below": 1,
         "latest_match_date": "2026-12-29"
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_certified",
       "structural_dossiers": {
         "home": {
           "club": "Al Wasl",
@@ -24573,15 +24542,190 @@
             "team_id": "t_4VQf4g",
             "season": "2026/2027"
           },
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "certified_level": "TOP4",
+          "certified": true,
+          "pending": [],
           "european_qualification_coverage": [],
-          "individual_certification": null,
+          "individual_certification": {
+            "club": "Al Wasl",
+            "country": "AE",
+            "division": 1,
+            "level": "TOP4",
+            "provider_league_id": "l_0aEfof",
+            "provider_team_id": "t_4VQf4g",
+            "seasons": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "review_date": "2026-12-30",
+            "review_basis": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+            "decision_authority": "explicit_user_approval",
+            "archive": "docs/uae-afc-delegated-review-2026-12-29.json",
+            "scope": "club_structural_only",
+            "five_year_ranks": [
+              [
+                2021,
+                6
+              ],
+              [
+                2022,
+                4
+              ],
+              [
+                2023,
+                1
+              ],
+              [
+                2024,
+                4
+              ],
+              [
+                2025,
+                3
+              ]
+            ],
+            "market_comparisons": [
+              [
+                2021,
+                5,
+                5,
+                24.73
+              ],
+              [
+                2022,
+                6,
+                6,
+                24.2
+              ],
+              [
+                2023,
+                4,
+                4,
+                34.97
+              ],
+              [
+                2024,
+                5,
+                5,
+                37.9
+              ],
+              [
+                2025,
+                3,
+                3,
+                45.08
+              ]
+            ],
+            "older_history": [
+              {
+                "season_start": 2016,
+                "division": 1,
+                "rank": 2,
+                "stage": "overall_final",
+                "source_url": "https://www.rsssf.org/tablesu/uae2017.html"
+              },
+              {
+                "season_start": 2017,
+                "division": 1,
+                "rank": 3,
+                "stage": "overall_final",
+                "source_url": "https://www.rsssf.org/tablesu/uae2018.html"
+              },
+              {
+                "season_start": 2018,
+                "division": 1,
+                "rank": 9,
+                "stage": "overall_final",
+                "source_url": "https://www.rsssf.org/tablesu/uae2019.html"
+              },
+              {
+                "season_start": 2019,
+                "division": 1,
+                "rank": null,
+                "stage": "abandoned",
+                "interim_rank": 8,
+                "source_url": "https://www.rsssf.org/tablesu/uae2020.html"
+              },
+              {
+                "season_start": 2020,
+                "division": 1,
+                "rank": 9,
+                "stage": "overall_final",
+                "source_url": "https://www.rsssf.org/tablesu/uae2021.html"
+              }
+            ],
+            "historical_title_evidence": {
+              "titles": 8,
+              "season_starts": [
+                1981,
+                1982,
+                1984,
+                1987,
+                1991,
+                1996,
+                2006,
+                2023
+              ],
+              "source_url": "https://www.uaeproleague.ae/en/news-and-gallery/al-wasl-crowned-2023-24-adnoc-pro-league-champions",
+              "secondary_source": "https://www.rsssf.org/tablesu/uaechamp.html"
+            },
+            "afc_entry_evidence": {
+              "archive": "docs/uae-afc-delegated-review-2026-12-29.json",
+              "reviewed_at": "2026-12-29",
+              "edition_years": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "observed_entries": [
+                {
+                  "edition_start": 2024,
+                  "entry": "AFC_CLE",
+                  "sources": [
+                    "https://assets.the-afc.com/ACLE_2024-25/AFC-Club-Competitions_2024-25_Slot-Allocation.pdf#page=1",
+                    "https://www.the-afc.com/en/club/afc_champions_league_elite/archive/202425.html",
+                    "https://www.the-afc.com/en/club/afc_champions_league_elite/news/ps2_sassi_strike_sends_al_gharafa_through.html",
+                    "https://www.the-afc.com/en/club/afc_champions_league_two.html/news/year-in-review-afc-champions-league-two-202425%E2%84%A2",
+                    "https://www.the-afc.com/en/club/afc_challenge_league/news/challengeleague_set_for_take_off.html"
+                  ]
+                },
+                {
+                  "edition_start": 2025,
+                  "entry": "AFC_CL2",
+                  "sources": [
+                    "https://assets.the-afc.com/2025-26_ACL_Elite/AFC-Men%27s-Club-Competitions-2025-26-Slot-Allocation-%26-Entries--10062025.pdf#page=3",
+                    "https://assets.the-afc.com/2025-26_ACL_Elite/Download/Encl---1%29-ACL-Elite-LS---Draw-Results-%26-Match-Schedule.pdf#page=1",
+                    "https://assets.the-afc.com/2025-26_ACL_Two/Downloads/AFC-Champions-League-Two-2026-26-Groupo-Stage---Match-Schedule-2Sep.pdf#page=1",
+                    "https://www.the-afc.com/en/club/afc_challenge_league.html/news/group-stage-showdowns-decided"
+                  ]
+                }
+              ],
+              "absence_is_not_proof": true,
+              "admission_use": false
+            },
+            "afc_first_tier_main_stage_years": [
+              2024
+            ],
+            "afc_second_tier_main_stage_years": [
+              2025
+            ],
+            "continental_participation_years": [
+              2024,
+              2025
+            ],
+            "verified_d1_membership_years": [
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
+          },
           "ordinary_opponent_profile": null,
           "team_id": "t_4VQf4g",
           "league_id": "l_0aEfof",
@@ -25117,8 +25261,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "data",
       "context_roster_ids": [
         "t_06otQF",
         "t_0MrlIc",
@@ -25192,7 +25336,7 @@
               "joint_superiority": true
             }
           ],
-          "target_level": null,
+          "target_level": "TOP4",
           "opponent_level": null,
           "ordinary_opponent": true,
           "classification_basis": null
@@ -46454,25 +46598,10 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -46731,25 +46860,10 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -64464,7 +64578,7 @@
     "ldem_D1": 3,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-30T19:20:34.610187+00:00",
+  "scan_generated_at": "2026-12-30T19:24:23.447933+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -71706,18 +71820,17 @@
     }
   },
   "recent_opposition_coverage": {
-    "certified_top": 102,
+    "certified_top": 106,
     "documented_ordinary": 105,
     "unknown": 303,
-    "expert_documented_top": 4,
     "expert_recent_only_ordinary": 3
   },
   "structural_review": {
     "status_counts": {
       "structural_expert_documented": 2,
-      "structural_review_pending": 31,
+      "structural_review_pending": 30,
       "user_approved_level_ineligible": 5,
-      "structural_certified": 1,
+      "structural_certified": 2,
       "documented_non_top12": 1
     },
     "unique_clubs": 68,
@@ -71731,7 +71844,7 @@
     "clubs_with_division_transition_observations": 17,
     "clubs_with_documented_market_requirement": 29,
     "clubs_with_final_rank_market_review_ready": 29,
-    "certified_clubs": 11
+    "certified_clubs": 12
   },
   "official_table_crosscheck": {
     "status": "verified",
@@ -72098,14 +72211,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-30T13:09:09.575962+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -72418,14 +72531,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-30T13:14:38.828537+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -72712,14 +72825,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -72746,7 +72859,7 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -73030,14 +73143,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73300,14 +73413,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73339,7 +73452,7 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -73681,14 +73794,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-30T18:27:50.054195+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73713,7 +73826,7 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -73892,14 +74005,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-30T13:38:58.268020+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73925,7 +74038,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -74281,7 +74394,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -74464,23 +74577,6 @@
     "outsider_offensive_behaviour": 0
   },
   "structural_target_priorities": [
-    {
-      "club": "Al Wasl",
-      "league_id": "l_0aEfof",
-      "team_id": "t_4VQf4g",
-      "division": 1,
-      "approved_level": "TOP4",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-02T16:00:00Z"
-    },
     {
       "club": "Al Hazem",
       "league_id": "l_0Lpz1f",
@@ -74756,6 +74852,6 @@
       "outside_approved_gap": 1
     }
   },
-  "source_commit": "bee0fdbd2ecb823cf2e2349bfc45454d9c67e23d",
-  "archive_commit": "83e6a9e64e954328dad2f1e9241fa64c0cb12bc9"
+  "source_commit": "086b813815337d2f4da191e98aa503aad34318ae",
+  "archive_commit": "9d85eef98585af568e8129a22a0c9330ed340bcd"
 }

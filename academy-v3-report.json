@@ -1,8 +1,8 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-30T19:21:02.660538+00:00",
+  "updated_at": "2026-12-30T19:24:54.493319+00:00",
   "status": "fresh",
-  "scan_generated_at": "2026-12-30T19:20:34.610187+00:00",
+  "scan_generated_at": "2026-12-30T19:24:23.447933+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "production_selections": 0,
   "rows": [],
@@ -865,6 +865,664 @@
       "stake_research_status": null,
       "next_check_date": "2027-01-02",
       "readiness": "all_current_criteria_verified_recheck_required"
+    },
+    {
+      "match_id": "m_0qKRgb",
+      "league": "Pro League",
+      "home_team": "Al Wasl",
+      "away_team": "Al Nasr",
+      "kickoff_datetime_utc": "2027-01-02T16:00:00Z",
+      "method": "team_goal",
+      "side": "home",
+      "division": 1,
+      "missing": [
+        "league_fixture_verification",
+        "relative_strength",
+        "stake",
+        "appropriate_opponent",
+        "opponent_defensive_weakness"
+      ],
+      "structural_status": "structural_certified",
+      "structural_admission_basis": "data",
+      "flags": {
+        "previous_setback": true,
+        "previous_venue_eligible": true,
+        "target_scored_four_of_five": true,
+        "opponent_conceded_four_of_five_at_venue": true
+      },
+      "complementary": {
+        "home": {
+          "match_ids": [
+            "m_0U5A89",
+            "m_1548Zv",
+            "m_22oz6V",
+            "m_13mghO",
+            "m_2cYh1a"
+          ],
+          "metrics": {
+            "possession": {
+              "superior_matches": 1,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "shots": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "shots_on_target": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "corners": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            },
+            "xg": {
+              "superior_matches": 0,
+              "known_matches": 1,
+              "four_of_five": null
+            }
+          },
+          "goal_events": {
+            "first_half": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "second_half": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "both_halves": {
+              "known_matches": 5,
+              "positive_matches": 3,
+              "unknown_matches": 0
+            },
+            "trailed": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            },
+            "came_back": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            }
+          }
+        },
+        "away": {
+          "match_ids": [
+            "m_2guZG1",
+            "m_31CFnD",
+            "m_3CyJ3u",
+            "m_3VyJ3x",
+            "m_1hjKjY"
+          ],
+          "metrics": {
+            "possession": {
+              "superior_matches": 0,
+              "known_matches": 0,
+              "four_of_five": null
+            },
+            "shots": {
+              "superior_matches": 0,
+              "known_matches": 0,
+              "four_of_five": null
+            },
+            "shots_on_target": {
+              "superior_matches": 0,
+              "known_matches": 0,
+              "four_of_five": null
+            },
+            "corners": {
+              "superior_matches": 0,
+              "known_matches": 0,
+              "four_of_five": null
+            },
+            "xg": {
+              "superior_matches": 0,
+              "known_matches": 0,
+              "four_of_five": null
+            }
+          },
+          "goal_events": {
+            "first_half": {
+              "known_matches": 5,
+              "positive_matches": 2,
+              "unknown_matches": 0
+            },
+            "second_half": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            },
+            "both_halves": {
+              "known_matches": 5,
+              "positive_matches": 1,
+              "unknown_matches": 0
+            },
+            "trailed": {
+              "known_matches": 5,
+              "positive_matches": 4,
+              "unknown_matches": 0
+            },
+            "came_back": {
+              "known_matches": 5,
+              "positive_matches": 0,
+              "unknown_matches": 0
+            }
+          }
+        }
+      },
+      "automatic_context": {
+        "disparity": {
+          "decision": null,
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 6,
+              "opponent_rank": 8,
+              "target_eur_m": 24.73,
+              "opponent_eur_m": 23.47,
+              "target_market_rank_max": 5,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": true
+            },
+            {
+              "season": 2022,
+              "target_rank": 4,
+              "opponent_rank": 9,
+              "target_eur_m": 24.2,
+              "opponent_eur_m": 21.75,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 1,
+              "opponent_rank": 6,
+              "target_eur_m": 34.97,
+              "opponent_eur_m": 26.56,
+              "target_market_rank_max": 4,
+              "opponent_market_rank_min": 6,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 4,
+              "opponent_rank": 6,
+              "target_eur_m": 37.9,
+              "opponent_eur_m": 22.6,
+              "target_market_rank_max": 5,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 3,
+              "opponent_rank": 6,
+              "target_eur_m": 45.08,
+              "opponent_eur_m": 30.18,
+              "target_market_rank_max": 3,
+              "opponent_market_rank_min": 7,
+              "joint_superiority": true
+            }
+          ],
+          "target_level": "TOP4",
+          "opponent_level": null,
+          "ordinary_opponent": true,
+          "classification_basis": null
+        },
+        "official": {
+          "fixture": null,
+          "stake": null,
+          "evidence": null
+        },
+        "fixture_check": false,
+        "qualitative": {
+          "appropriate_opponent": {
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": true
+          },
+          "opponent_defensive_weakness": {
+            "decision": null,
+            "qualifying_matches": [
+              "m_2guZG1"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 2
+          }
+        }
+      },
+      "current_points": {
+        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "repair": null,
+        "administrative_adjustments": [],
+        "official": false,
+        "as_of": "2026-12-30T02:56:54.803344+00:00",
+        "target": {
+          "team_id": "t_4VQf4g",
+          "team_name": "Al Wasl",
+          "played": 12,
+          "wins": 7,
+          "draws": 3,
+          "losses": 2,
+          "goals_for": 29,
+          "goals_against": 15,
+          "points": 24,
+          "sporting_points": 24,
+          "administrative_delta": 0,
+          "goal_difference": 14,
+          "rank_min": 3,
+          "rank_max": 3
+        },
+        "opponent": {
+          "team_id": "t_0RxCtA",
+          "team_name": "Al Nasr",
+          "played": 12,
+          "wins": 4,
+          "draws": 2,
+          "losses": 6,
+          "goals_for": 16,
+          "goals_against": 17,
+          "points": 14,
+          "sporting_points": 14,
+          "administrative_delta": 0,
+          "goal_difference": -1,
+          "rank_min": 8,
+          "rank_max": 8
+        },
+        "gap_above": 2,
+        "gap_below": 1,
+        "latest_match_date": "2026-12-29"
+      },
+      "history_refresh_required": false,
+      "history_evidence": {
+        "source": "PitchAPI /leagues",
+        "cutoff_date": "2026-12-29",
+        "home": {
+          "last_five": {
+            "matches": [
+              {
+                "match_id": "m_0U5A89",
+                "date": "2026-11-19",
+                "venue": "home",
+                "opponent_id": "t_1EVoRS",
+                "opponent_name": "Hatta",
+                "goals_for": 2,
+                "goals_against": 1,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1548Zv",
+                "date": "2026-11-28",
+                "venue": "home",
+                "opponent_id": "t_32XG1M",
+                "opponent_name": "Al Dhafra",
+                "goals_for": 4,
+                "goals_against": 2,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_22oz6V",
+                "date": "2026-12-03",
+                "venue": "away",
+                "opponent_id": "t_3yzTAy",
+                "opponent_name": "Al Wahda",
+                "goals_for": 2,
+                "goals_against": 1,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_13mghO",
+                "date": "2026-12-12",
+                "venue": "home",
+                "opponent_id": "t_2Z0zC5",
+                "opponent_name": "Sharjah",
+                "goals_for": 1,
+                "goals_against": 1,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_2cYh1a",
+                "date": "2026-12-23",
+                "venue": "away",
+                "opponent_id": "t_06otQF",
+                "opponent_name": "Ajman",
+                "goals_for": 2,
+                "goals_against": 2,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 11,
+            "goals_against": 7,
+            "scored_matches": 5,
+            "conceded_matches": 5,
+            "win": 3,
+            "draw": 2,
+            "loss": 0
+          },
+          "venue_last_five": {
+            "matches": [
+              {
+                "match_id": "m_0sUztk",
+                "date": "2026-08-28",
+                "venue": "home",
+                "opponent_id": "t_2LeCEz",
+                "opponent_name": "Shabab Al Ahli",
+                "goals_for": 0,
+                "goals_against": 1,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "certified_top",
+                  "level": "TOP1",
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0VW44K",
+                "date": "2026-09-04",
+                "venue": "home",
+                "opponent_id": "t_4bw6WQ",
+                "opponent_name": "Khorfakkan",
+                "goals_for": 5,
+                "goals_against": 2,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_0U5A89",
+                "date": "2026-11-19",
+                "venue": "home",
+                "opponent_id": "t_1EVoRS",
+                "opponent_name": "Hatta",
+                "goals_for": 2,
+                "goals_against": 1,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1548Zv",
+                "date": "2026-11-28",
+                "venue": "home",
+                "opponent_id": "t_32XG1M",
+                "opponent_name": "Al Dhafra",
+                "goals_for": 4,
+                "goals_against": 2,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_13mghO",
+                "date": "2026-12-12",
+                "venue": "home",
+                "opponent_id": "t_2Z0zC5",
+                "opponent_name": "Sharjah",
+                "goals_for": 1,
+                "goals_against": 1,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 12,
+            "goals_against": 7,
+            "scored_matches": 4,
+            "conceded_matches": 5,
+            "win": 3,
+            "draw": 1,
+            "loss": 1
+          }
+        },
+        "away": {
+          "last_five": {
+            "matches": [
+              {
+                "match_id": "m_2guZG1",
+                "date": "2026-11-21",
+                "venue": "away",
+                "opponent_id": "t_2XHif7",
+                "opponent_name": "Bani Yas",
+                "goals_for": 1,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_31CFnD",
+                "date": "2026-12-04",
+                "venue": "home",
+                "opponent_id": "t_2LeCEz",
+                "opponent_name": "Shabab Al Ahli",
+                "goals_for": 0,
+                "goals_against": 1,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "certified_top",
+                  "level": "TOP1",
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3CyJ3u",
+                "date": "2026-12-13",
+                "venue": "away",
+                "opponent_id": "t_32XG1M",
+                "opponent_name": "Al Dhafra",
+                "goals_for": 0,
+                "goals_against": 1,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3VyJ3x",
+                "date": "2026-12-24",
+                "venue": "home",
+                "opponent_id": "t_4bw6WQ",
+                "opponent_name": "Khorfakkan",
+                "goals_for": 3,
+                "goals_against": 1,
+                "result": "win",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1hjKjY",
+                "date": "2026-12-29",
+                "venue": "away",
+                "opponent_id": "t_2Z0zC5",
+                "opponent_name": "Sharjah",
+                "goals_for": 0,
+                "goals_against": 4,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 4,
+            "goals_against": 9,
+            "scored_matches": 2,
+            "conceded_matches": 5,
+            "win": 1,
+            "draw": 0,
+            "loss": 4
+          },
+          "venue_last_five": {
+            "matches": [
+              {
+                "match_id": "m_0HXG1c",
+                "date": "2026-08-29",
+                "venue": "away",
+                "opponent_id": "t_1atj5j",
+                "opponent_name": "Al Ain",
+                "goals_for": 1,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "certified_top",
+                  "level": "TOP1",
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_06rrcz",
+                "date": "2026-09-10",
+                "venue": "away",
+                "opponent_id": "t_1TNOYL",
+                "opponent_name": "Al Jazira",
+                "goals_for": 1,
+                "goals_against": 1,
+                "result": "draw",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_2guZG1",
+                "date": "2026-11-21",
+                "venue": "away",
+                "opponent_id": "t_2XHif7",
+                "opponent_name": "Bani Yas",
+                "goals_for": 1,
+                "goals_against": 2,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "documented_ordinary",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_3CyJ3u",
+                "date": "2026-12-13",
+                "venue": "away",
+                "opponent_id": "t_32XG1M",
+                "opponent_name": "Al Dhafra",
+                "goals_for": 0,
+                "goals_against": 1,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              },
+              {
+                "match_id": "m_1hjKjY",
+                "date": "2026-12-29",
+                "venue": "away",
+                "opponent_id": "t_2Z0zC5",
+                "opponent_name": "Sharjah",
+                "goals_for": 0,
+                "goals_against": 4,
+                "result": "loss",
+                "opponent_structure": {
+                  "status": "unknown",
+                  "level": null,
+                  "as_of": "2026-12-30",
+                  "basis": "current_structural_registry_not_historical_rank"
+                }
+              }
+            ],
+            "sample_size": 5,
+            "goals_for": 3,
+            "goals_against": 10,
+            "scored_matches": 3,
+            "conceded_matches": 5,
+            "win": 0,
+            "draw": 1,
+            "loss": 4
+          }
+        }
+      },
+      "same_day_archived_ids": [],
+      "review_stage": "certified_context_pending",
+      "stake_research_status": "official_context_unverified"
     },
     {
       "match_id": "m_2SeNTj",
@@ -3044,25 +3702,10 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -3321,25 +3964,10 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -3420,665 +4048,6 @@
       },
       "same_day_archived_ids": [],
       "review_stage": "certified_opponent_pending",
-      "stake_research_status": "official_context_unverified"
-    },
-    {
-      "match_id": "m_0qKRgb",
-      "league": "Pro League",
-      "home_team": "Al Wasl",
-      "away_team": "Al Nasr",
-      "kickoff_datetime_utc": "2027-01-02T16:00:00Z",
-      "method": "team_goal",
-      "side": "home",
-      "division": 1,
-      "missing": [
-        "approved_structural_levels",
-        "league_fixture_verification",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "structural_review_pending",
-      "structural_admission_basis": null,
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_0U5A89",
-            "m_1548Zv",
-            "m_22oz6V",
-            "m_13mghO",
-            "m_2cYh1a"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 1,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_2guZG1",
-            "m_31CFnD",
-            "m_3CyJ3u",
-            "m_3VyJ3x",
-            "m_1hjKjY"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [
-            {
-              "season": 2021,
-              "target_rank": 6,
-              "opponent_rank": 8,
-              "target_eur_m": 24.73,
-              "opponent_eur_m": 23.47,
-              "target_market_rank_max": 5,
-              "opponent_market_rank_min": 6,
-              "joint_superiority": true
-            },
-            {
-              "season": 2022,
-              "target_rank": 4,
-              "opponent_rank": 9,
-              "target_eur_m": 24.2,
-              "opponent_eur_m": 21.75,
-              "target_market_rank_max": 6,
-              "opponent_market_rank_min": 7,
-              "joint_superiority": true
-            },
-            {
-              "season": 2023,
-              "target_rank": 1,
-              "opponent_rank": 6,
-              "target_eur_m": 34.97,
-              "opponent_eur_m": 26.56,
-              "target_market_rank_max": 4,
-              "opponent_market_rank_min": 6,
-              "joint_superiority": true
-            },
-            {
-              "season": 2024,
-              "target_rank": 4,
-              "opponent_rank": 6,
-              "target_eur_m": 37.9,
-              "opponent_eur_m": 22.6,
-              "target_market_rank_max": 5,
-              "opponent_market_rank_min": 7,
-              "joint_superiority": true
-            },
-            {
-              "season": 2025,
-              "target_rank": 3,
-              "opponent_rank": 6,
-              "target_eur_m": 45.08,
-              "opponent_eur_m": 30.18,
-              "target_market_rank_max": 3,
-              "opponent_market_rank_min": 7,
-              "joint_superiority": true
-            }
-          ],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": true,
-          "classification_basis": null
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": false,
-        "qualitative": {
-          "appropriate_opponent": {
-            "decision": null,
-            "official_rank": null,
-            "ordinary_profile": true
-          },
-          "opponent_defensive_weakness": {
-            "decision": null,
-            "qualifying_matches": [
-              "m_2guZG1"
-            ],
-            "minimum": 2,
-            "window": "venue_last_five",
-            "known_levels": 2
-          }
-        }
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-30T02:56:54.803344+00:00",
-        "target": {
-          "team_id": "t_4VQf4g",
-          "team_name": "Al Wasl",
-          "played": 12,
-          "wins": 7,
-          "draws": 3,
-          "losses": 2,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 24,
-          "sporting_points": 24,
-          "administrative_delta": 0,
-          "goal_difference": 14,
-          "rank_min": 3,
-          "rank_max": 3
-        },
-        "opponent": {
-          "team_id": "t_0RxCtA",
-          "team_name": "Al Nasr",
-          "played": 12,
-          "wins": 4,
-          "draws": 2,
-          "losses": 6,
-          "goals_for": 16,
-          "goals_against": 17,
-          "points": 14,
-          "sporting_points": 14,
-          "administrative_delta": 0,
-          "goal_difference": -1,
-          "rank_min": 8,
-          "rank_max": 8
-        },
-        "gap_above": 2,
-        "gap_below": 1,
-        "latest_match_date": "2026-12-29"
-      },
-      "history_refresh_required": false,
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-29",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_0U5A89",
-                "date": "2026-11-19",
-                "venue": "home",
-                "opponent_id": "t_1EVoRS",
-                "opponent_name": "Hatta",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1548Zv",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_32XG1M",
-                "opponent_name": "Al Dhafra",
-                "goals_for": 4,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_22oz6V",
-                "date": "2026-12-03",
-                "venue": "away",
-                "opponent_id": "t_3yzTAy",
-                "opponent_name": "Al Wahda",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_13mghO",
-                "date": "2026-12-12",
-                "venue": "home",
-                "opponent_id": "t_2Z0zC5",
-                "opponent_name": "Sharjah",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2cYh1a",
-                "date": "2026-12-23",
-                "venue": "away",
-                "opponent_id": "t_06otQF",
-                "opponent_name": "Ajman",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 11,
-            "goals_against": 7,
-            "scored_matches": 5,
-            "conceded_matches": 5,
-            "win": 3,
-            "draw": 2,
-            "loss": 0
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_0sUztk",
-                "date": "2026-08-28",
-                "venue": "home",
-                "opponent_id": "t_2LeCEz",
-                "opponent_name": "Shabab Al Ahli",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0VW44K",
-                "date": "2026-09-04",
-                "venue": "home",
-                "opponent_id": "t_4bw6WQ",
-                "opponent_name": "Khorfakkan",
-                "goals_for": 5,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0U5A89",
-                "date": "2026-11-19",
-                "venue": "home",
-                "opponent_id": "t_1EVoRS",
-                "opponent_name": "Hatta",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1548Zv",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_32XG1M",
-                "opponent_name": "Al Dhafra",
-                "goals_for": 4,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_13mghO",
-                "date": "2026-12-12",
-                "venue": "home",
-                "opponent_id": "t_2Z0zC5",
-                "opponent_name": "Sharjah",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 12,
-            "goals_against": 7,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 3,
-            "draw": 1,
-            "loss": 1
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_2guZG1",
-                "date": "2026-11-21",
-                "venue": "away",
-                "opponent_id": "t_2XHif7",
-                "opponent_name": "Bani Yas",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_31CFnD",
-                "date": "2026-12-04",
-                "venue": "home",
-                "opponent_id": "t_2LeCEz",
-                "opponent_name": "Shabab Al Ahli",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3CyJ3u",
-                "date": "2026-12-13",
-                "venue": "away",
-                "opponent_id": "t_32XG1M",
-                "opponent_name": "Al Dhafra",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3VyJ3x",
-                "date": "2026-12-24",
-                "venue": "home",
-                "opponent_id": "t_4bw6WQ",
-                "opponent_name": "Khorfakkan",
-                "goals_for": 3,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1hjKjY",
-                "date": "2026-12-29",
-                "venue": "away",
-                "opponent_id": "t_2Z0zC5",
-                "opponent_name": "Sharjah",
-                "goals_for": 0,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 4,
-            "goals_against": 9,
-            "scored_matches": 2,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 0,
-            "loss": 4
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_0HXG1c",
-                "date": "2026-08-29",
-                "venue": "away",
-                "opponent_id": "t_1atj5j",
-                "opponent_name": "Al Ain",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_06rrcz",
-                "date": "2026-09-10",
-                "venue": "away",
-                "opponent_id": "t_1TNOYL",
-                "opponent_name": "Al Jazira",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2guZG1",
-                "date": "2026-11-21",
-                "venue": "away",
-                "opponent_id": "t_2XHif7",
-                "opponent_name": "Bani Yas",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3CyJ3u",
-                "date": "2026-12-13",
-                "venue": "away",
-                "opponent_id": "t_32XG1M",
-                "opponent_name": "Al Dhafra",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1hjKjY",
-                "date": "2026-12-29",
-                "venue": "away",
-                "opponent_id": "t_2Z0zC5",
-                "opponent_name": "Sharjah",
-                "goals_for": 0,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 3,
-            "goals_against": 10,
-            "scored_matches": 3,
-            "conceded_matches": 5,
-            "win": 0,
-            "draw": 1,
-            "loss": 4
-          }
-        }
-      },
-      "same_day_archived_ids": [],
-      "review_stage": "approved_target_pending",
       "stake_research_status": "official_context_unverified"
     },
     {
@@ -17240,25 +17209,10 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -17473,25 +17427,10 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "expert_documented_top",
+                  "status": "certified_top",
                   "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank",
-                  "expert_evidence": {
-                    "team_id": "t_4VQf4g",
-                    "league_id": "l_0aEfof",
-                    "season": "2026/2027",
-                    "classification": "TOP4",
-                    "decision_date": "2026-12-30",
-                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
-                    "comparative_seasons": [
-                      2021,
-                      2022,
-                      2023,
-                      2024,
-                      2025
-                    ]
-                  }
+                  "basis": "current_structural_registry_not_historical_rank"
                 }
               },
               {
@@ -25609,9 +25548,9 @@
   "review_triage": {
     "stages": {
       "awaiting_match_day": 1,
-      "certified_context_pending": 2,
+      "certified_context_pending": 3,
       "certified_opponent_pending": 2,
-      "approved_target_pending": 1,
+      "approved_target_pending": 0,
       "unclassified_target": 16,
       "documented_block": 18,
       "fixture_hold": 0,
@@ -25622,19 +25561,18 @@
         "total": 27,
         "stages": {
           "awaiting_match_day": 1,
-          "certified_context_pending": 2,
+          "certified_context_pending": 3,
           "certified_opponent_pending": 2,
-          "approved_target_pending": 1,
           "unclassified_target": 4,
           "documented_block": 17
         },
         "missing_criteria": {
           "stake": 25,
           "appropriate_opponent": 26,
-          "opponent_defensive_weakness": 21,
-          "approved_structural_levels": 24,
+          "league_fixture_verification": 12,
           "relative_strength": 24,
-          "league_fixture_verification": 12
+          "opponent_defensive_weakness": 21,
+          "approved_structural_levels": 23
         },
         "stake_research_status": {
           "official_context_unverified": 21,
@@ -25648,12 +25586,12 @@
           "unclassified_target": 10
         },
         "missing_criteria": {
-          "appropriate_opponent": 10,
-          "opponent_defensive_weakness": 10,
           "approved_structural_levels": 10,
           "stake": 10,
-          "league_fixture_verification": 10,
-          "relative_strength": 10
+          "appropriate_opponent": 10,
+          "relative_strength": 10,
+          "opponent_defensive_weakness": 10,
+          "league_fixture_verification": 10
         },
         "stake_research_status": {
           "official_context_unverified": 10
@@ -25668,9 +25606,9 @@
         "missing_criteria": {
           "approved_structural_levels": 3,
           "stake": 3,
-          "league_fixture_verification": 2,
           "relative_strength": 3,
-          "outsider_offensive_behaviour": 3
+          "outsider_offensive_behaviour": 3,
+          "league_fixture_verification": 2
         },
         "stake_research_status": {
           "official_context_unverified": 3
@@ -25839,14 +25777,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-30T13:09:09.575962+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -25892,14 +25830,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-30T13:14:38.828537+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -25916,14 +25854,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -25942,7 +25880,7 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -25956,14 +25894,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -25982,14 +25920,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -26008,7 +25946,7 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -26022,14 +25960,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-30T13:38:58.268020+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -26046,7 +25984,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -26060,7 +25998,7 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -26079,14 +26017,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-30T18:27:50.054195+00:00",
-      "checked_at": "2026-12-30T19:21:00.111793+00:00",
+      "checked_at": "2026-12-30T19:24:51.266549+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -26106,7 +26044,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T19:21:00.111793+00:00",
+    "observed_at": "2026-12-30T19:24:51.266549+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -26174,23 +26112,6 @@
   },
   "targeted_calendar_collection": null,
   "structural_target_priorities": [
-    {
-      "club": "Al Wasl",
-      "league_id": "l_0aEfof",
-      "team_id": "t_4VQf4g",
-      "division": 1,
-      "approved_level": "TOP4",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-02T16:00:00Z"
-    },
     {
       "club": "Al Hazem",
       "league_id": "l_0Lpz1f",
