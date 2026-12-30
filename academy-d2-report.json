@@ -1,26 +1,2627 @@
 {
   "protocol": "academy-d2-promotion-v1",
-  "updated_at": "2026-12-30T02:51:18.582408+00:00",
+  "updated_at": "2026-12-30T03:51:09.896270+00:00",
   "production_selections": 0,
   "review_queue": {
     "new": 0,
-    "coverage": 0,
-    "status": "unavailable",
-    "scan_generated_at": "2026-12-30T02:50:54.253019+00:00",
-    "history_generated_at": "2026-12-29T04:06:27.909603+00:00",
+    "coverage": 32,
+    "status": "fresh",
+    "scan_generated_at": "2026-12-30T03:50:47.172094+00:00",
+    "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
     "queue": {
       "ldem": [],
-      "team_goal": []
+      "team_goal": [
+        {
+          "match_id": "m_0O81tt",
+          "league": "LaLiga2",
+          "home_team": "Eibar",
+          "away_team": "Real Sociedad B",
+          "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-19",
+                true,
+                2,
+                2
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-28",
+                  false,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-28",
+                  true,
+                  3,
+                  0
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-09",
+                  false,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-19",
+                  false,
+                  2,
+                  0
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-28",
+                  true,
+                  3,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 2,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 1
+            }
+          },
+          "review_key": "[\"m_0O81tt\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2IwNWz",
+          "league": "LaLiga2",
+          "home_team": "Girona",
+          "away_team": "Sabadell",
+          "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": false,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-19",
+                true,
+                2,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-27",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  2,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-22",
+                  true,
+                  2,
+                  1
+                ],
+                [
+                  "2026-11-28",
+                  false,
+                  2,
+                  3
+                ],
+                [
+                  "2026-12-06",
+                  true,
+                  2,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-19",
+                  false,
+                  1,
+                  3
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-22",
+                  true,
+                  2,
+                  1
+                ],
+                [
+                  "2026-12-06",
+                  true,
+                  2,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 7,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2IwNWz\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_036H9I",
+          "league": "Ligue 2",
+          "home_team": "Dijon",
+          "away_team": "Nantes",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_2rAdp6",
+            "away_team_id": "t_0JtwBe"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-11",
+                true,
+                2,
+                2
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-07",
+                  false,
+                  2,
+                  0
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  false,
+                  3,
+                  1
+                ],
+                [
+                  "2026-11-06",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-11-20",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  1,
+                  0
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-06",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 3,
+              "home_losses_last_five": 1
+            }
+          },
+          "review_key": "[\"m_036H9I\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_07W7gS",
+          "league": "Ligue 2",
+          "home_team": "Grenoble",
+          "away_team": "Sochaux",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_0M7O86",
+            "away_team_id": "t_4VDrtD"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-14",
+                true,
+                0,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-11-06",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-11-23",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-06",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 4
+            }
+          },
+          "review_key": "[\"m_07W7gS\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_07W7gS",
+          "league": "Ligue 2",
+          "home_team": "Grenoble",
+          "away_team": "Sochaux",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_0M7O86",
+            "away_team_id": "t_4VDrtD"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-14",
+                true,
+                0,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-11-06",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-11-23",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-06",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 4
+            }
+          },
+          "review_key": "[\"m_07W7gS\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_0DELFp",
+          "league": "Ligue 2",
+          "home_team": "Clermont Foot",
+          "away_team": "Pau",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_0VSvmD",
+            "away_team_id": "t_46kxcK"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-12",
+                true,
+                3,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-20",
+                  false,
+                  1,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  3,
+                  4
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  false,
+                  1,
+                  1
+                ],
+                [
+                  "2026-11-07",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-11-20",
+                  false,
+                  2,
+                  4
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  3
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-07",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  3
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_0DELFp\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_0DELFp",
+          "league": "Ligue 2",
+          "home_team": "Clermont Foot",
+          "away_team": "Pau",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_0VSvmD",
+            "away_team_id": "t_46kxcK"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-12",
+                true,
+                3,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-20",
+                  false,
+                  1,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  3,
+                  4
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  false,
+                  1,
+                  1
+                ],
+                [
+                  "2026-11-07",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-11-20",
+                  false,
+                  2,
+                  4
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  3
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-07",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  0,
+                  3
+                ]
+              ],
+              "home_goals_last_five": 5,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_0DELFp\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_0avHjZ",
+          "league": "Ligue 2",
+          "home_team": "Montpellier",
+          "away_team": "Guingamp",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_1ZWgCw",
+            "away_team_id": "t_3pELAG"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-11",
+                true,
+                0,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  3
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  2,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-31",
+                  false,
+                  3,
+                  0
+                ],
+                [
+                  "2026-11-06",
+                  true,
+                  2,
+                  3
+                ],
+                [
+                  "2026-11-21",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  1
+                ],
+                [
+                  "2026-12-14",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-06",
+                  true,
+                  2,
+                  3
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 6,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_0avHjZ\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_0avHjZ",
+          "league": "Ligue 2",
+          "home_team": "Montpellier",
+          "away_team": "Guingamp",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_1ZWgCw",
+            "away_team_id": "t_3pELAG"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-11",
+                true,
+                0,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  3
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  2,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-31",
+                  false,
+                  3,
+                  0
+                ],
+                [
+                  "2026-11-06",
+                  true,
+                  2,
+                  3
+                ],
+                [
+                  "2026-11-21",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  1
+                ],
+                [
+                  "2026-12-14",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-06",
+                  true,
+                  2,
+                  3
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  1,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 6,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_0avHjZ\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_3PPYeN",
+          "league": "Ligue 2",
+          "home_team": "Rodez",
+          "away_team": "Red Star",
+          "kickoff_datetime_utc": "2027-01-02T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_26EC4s",
+            "away_team_id": "t_3c2oAw"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": false,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-12",
+                true,
+                1,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  2,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-11-07",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-11-20",
+                  false,
+                  3,
+                  1
+                ],
+                [
+                  "2026-12-07",
+                  true,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  2,
+                  3
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-10-30",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-07",
+                  true,
+                  0,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 6,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 3
+            }
+          },
+          "review_key": "[\"m_3PPYeN\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2HcNfk",
+          "league": "LaLiga2",
+          "home_team": "Granada",
+          "away_team": "Almería",
+          "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-19",
+                true,
+                1,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-23",
+                  false,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-29",
+                  true,
+                  3,
+                  1
+                ],
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-09",
+                  true,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-12-09",
+                  true,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 3,
+              "home_matches_scored_last_five": 1,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2HcNfk\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2HcNfk",
+          "league": "LaLiga2",
+          "home_team": "Granada",
+          "away_team": "Almería",
+          "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-19",
+                true,
+                1,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-23",
+                  false,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-29",
+                  true,
+                  3,
+                  1
+                ],
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-09",
+                  true,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-12-09",
+                  true,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  0,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 3,
+              "home_matches_scored_last_five": 1,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2HcNfk\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_3C82DE",
+          "league": "LaLiga2",
+          "home_team": "Córdoba",
+          "away_team": "FC Andorra",
+          "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": false,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                1,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-28",
+                  false,
+                  1,
+                  4
+                ],
+                [
+                  "2026-12-14",
+                  false,
+                  2,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-22",
+                  true,
+                  3,
+                  0
+                ],
+                [
+                  "2026-11-29",
+                  false,
+                  3,
+                  1
+                ],
+                [
+                  "2026-12-07",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  1,
+                  4
+                ],
+                [
+                  "2026-12-19",
+                  false,
+                  2,
+                  2
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-12-07",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  1,
+                  4
+                ]
+              ],
+              "home_goals_last_five": 13,
+              "home_matches_scored_last_five": 5,
+              "home_wins_last_five": 3,
+              "home_losses_last_five": 1
+            }
+          },
+          "review_key": "[\"m_3C82DE\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_1gFC61",
+          "league": "LaLiga2",
+          "home_team": "Cádiz",
+          "away_team": "Albacete",
+          "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                1,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  3,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-21",
+                  false,
+                  3,
+                  0
+                ],
+                [
+                  "2026-11-29",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-07",
+                  false,
+                  3,
+                  4
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-29",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 9,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 3
+            }
+          },
+          "review_key": "[\"m_1gFC61\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_1gFC61",
+          "league": "LaLiga2",
+          "home_team": "Cádiz",
+          "away_team": "Albacete",
+          "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                1,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-12-06",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  3,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-21",
+                  false,
+                  3,
+                  0
+                ],
+                [
+                  "2026-11-29",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-07",
+                  false,
+                  3,
+                  4
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-29",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 9,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 3
+            }
+          },
+          "review_key": "[\"m_1gFC61\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_0NO7hT",
+          "league": "LaLiga2",
+          "home_team": "Real Oviedo",
+          "away_team": "Castellón",
+          "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": false,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                1,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-29",
+                  false,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  false,
+                  4,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-22",
+                  false,
+                  0,
+                  3
+                ],
+                [
+                  "2026-11-30",
+                  true,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  1
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-30",
+                  true,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  2,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 4,
+              "home_matches_scored_last_five": 2,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_0NO7hT\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_3v1B5q",
+          "league": "LaLiga2",
+          "home_team": "Las Palmas",
+          "away_team": "Tenerife",
+          "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                0,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-12-09",
+                  false,
+                  2,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  false,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-22",
+                  false,
+                  2,
+                  0
+                ],
+                [
+                  "2026-11-28",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-07",
+                  false,
+                  1,
+                  4
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  1
+                ],
+                [
+                  "2026-12-19",
+                  false,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-28",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 9,
+              "home_matches_scored_last_five": 5,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_3v1B5q\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_3v1B5q",
+          "league": "LaLiga2",
+          "home_team": "Las Palmas",
+          "away_team": "Tenerife",
+          "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                0,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-12-09",
+                  false,
+                  2,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  false,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-22",
+                  false,
+                  2,
+                  0
+                ],
+                [
+                  "2026-11-28",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-07",
+                  false,
+                  1,
+                  4
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  1
+                ],
+                [
+                  "2026-12-19",
+                  false,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-28",
+                  true,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 9,
+              "home_matches_scored_last_five": 5,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_3v1B5q\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_1EcLwT",
+          "league": "LaLiga2",
+          "home_team": "Mallorca",
+          "away_team": "Sporting Gijón",
+          "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": false,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-20",
+                true,
+                3,
+                0
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-29",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-13",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-29",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-06",
+                  false,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-09",
+                  false,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-29",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-13",
+                  true,
+                  1,
+                  0
+                ]
+              ],
+              "home_goals_last_five": 3,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 1
+            }
+          },
+          "review_key": "[\"m_1EcLwT\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2VB617",
+          "league": "LaLiga2",
+          "home_team": "Leganés",
+          "away_team": "Celta Fortuna",
+          "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-21",
+                true,
+                1,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-30",
+                  false,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-20",
+                  false,
+                  3,
+                  1
+                ],
+                [
+                  "2026-11-27",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  3,
+                  3
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  3
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-27",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  3,
+                  3
+                ]
+              ],
+              "home_goals_last_five": 6,
+              "home_matches_scored_last_five": 2,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2VB617\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2VB617",
+          "league": "LaLiga2",
+          "home_team": "Leganés",
+          "away_team": "Celta Fortuna",
+          "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": false,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-21",
+                true,
+                1,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-30",
+                  false,
+                  2,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  1,
+                  1
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-20",
+                  false,
+                  3,
+                  1
+                ],
+                [
+                  "2026-11-27",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  3,
+                  3
+                ],
+                [
+                  "2026-12-20",
+                  false,
+                  0,
+                  3
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-27",
+                  true,
+                  0,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  3,
+                  3
+                ]
+              ],
+              "home_goals_last_five": 6,
+              "home_matches_scored_last_five": 2,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2VB617\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_121ttc",
+          "league": "Ligue 2",
+          "home_team": "Metz",
+          "away_team": "Nancy",
+          "kickoff_datetime_utc": "2027-01-04T19:45:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_0YXPxP",
+            "away_team_id": "t_3eq3Zz"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-11",
+                true,
+                1,
+                1
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-02",
+                  false,
+                  4,
+                  1
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  0,
+                  0
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-30",
+                  true,
+                  1,
+                  3
+                ],
+                [
+                  "2026-11-06",
+                  false,
+                  3,
+                  2
+                ],
+                [
+                  "2026-11-20",
+                  true,
+                  2,
+                  1
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  3,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  2
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-20",
+                  true,
+                  2,
+                  1
+                ],
+                [
+                  "2026-12-12",
+                  true,
+                  1,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 10,
+              "home_matches_scored_last_five": 5,
+              "home_wins_last_five": 3,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_121ttc\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_348idD",
+          "league": "Ligue 2",
+          "home_team": "Reims",
+          "away_team": "Laval",
+          "kickoff_datetime_utc": "2027-01-04T19:45:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_48iHmF",
+            "away_team_id": "t_4Qvzoj"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": true,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": false
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-11",
+                true,
+                2,
+                4
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-07",
+                  false,
+                  0,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  false,
+                  3,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-02",
+                  true,
+                  2,
+                  0
+                ],
+                [
+                  "2026-11-06",
+                  false,
+                  2,
+                  3
+                ],
+                [
+                  "2026-11-21",
+                  true,
+                  0,
+                  1
+                ],
+                [
+                  "2026-12-07",
+                  false,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  2,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-02",
+                  true,
+                  2,
+                  0
+                ],
+                [
+                  "2026-11-21",
+                  true,
+                  0,
+                  1
+                ]
+              ],
+              "home_goals_last_five": 7,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 3,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_348idD\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_3dhQcW",
+          "league": "Ligue 2",
+          "home_team": "Annecy FC",
+          "away_team": "Saint-Étienne",
+          "kickoff_datetime_utc": "2027-01-04T19:45:00+00:00",
+          "research_identity": {
+            "league_id": "l_0275VP",
+            "season": "2026/2027",
+            "home_team_id": "t_3wk0nN",
+            "away_team_id": "t_4EnJ8g"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": false,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-12",
+                false,
+                3,
+                3
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-21",
+                  false,
+                  1,
+                  0
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  3,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-10-31",
+                  true,
+                  0,
+                  3
+                ],
+                [
+                  "2026-11-06",
+                  false,
+                  0,
+                  3
+                ],
+                [
+                  "2026-11-20",
+                  true,
+                  4,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  3,
+                  3
+                ],
+                [
+                  "2026-12-11",
+                  false,
+                  2,
+                  2
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-20",
+                  true,
+                  4,
+                  2
+                ],
+                [
+                  "2026-12-04",
+                  true,
+                  3,
+                  3
+                ]
+              ],
+              "home_goals_last_five": 9,
+              "home_matches_scored_last_five": 3,
+              "home_wins_last_five": 1,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_3dhQcW\",\"team_goal\",\"home\"]",
+          "method": "team_goal",
+          "side": "home",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        },
+        {
+          "match_id": "m_2WE2Kd",
+          "league": "LaLiga2",
+          "home_team": "Eldense",
+          "away_team": "AD Ceuta FC",
+          "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+          "research_identity": {
+            "league_id": "l_3kyHLd",
+            "season": "2026/2027",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j"
+          },
+          "source_commit": "9b9d93f36c34386f14df913f3d2f232663bb04e8",
+          "archive_commit": "63609b3d8a3f0e2d746f4c6c7251d82a384a1a48",
+          "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
+          "checklist": {
+            "flags": {
+              "away_last_nonwin": true,
+              "away_conceded_last_two_away": true,
+              "home_wins_gt_losses_last_five": false,
+              "home_seven_goals_last_five": true,
+              "home_scored_last_two_home": true
+            },
+            "passes": false,
+            "evidence": {
+              "away_last_match": [
+                "2026-12-19",
+                true,
+                0,
+                2
+              ],
+              "away_last_two_away": [
+                [
+                  "2026-11-29",
+                  false,
+                  1,
+                  3
+                ],
+                [
+                  "2026-12-12",
+                  false,
+                  3,
+                  3
+                ]
+              ],
+              "home_last_five": [
+                [
+                  "2026-11-21",
+                  false,
+                  0,
+                  2
+                ],
+                [
+                  "2026-11-28",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-05",
+                  false,
+                  1,
+                  1
+                ],
+                [
+                  "2026-12-14",
+                  true,
+                  1,
+                  2
+                ],
+                [
+                  "2026-12-21",
+                  false,
+                  3,
+                  1
+                ]
+              ],
+              "home_last_two_home": [
+                [
+                  "2026-11-28",
+                  true,
+                  3,
+                  2
+                ],
+                [
+                  "2026-12-14",
+                  true,
+                  1,
+                  2
+                ]
+              ],
+              "home_goals_last_five": 8,
+              "home_matches_scored_last_five": 4,
+              "home_wins_last_five": 2,
+              "home_losses_last_five": 2
+            }
+          },
+          "review_key": "[\"m_2WE2Kd\",\"team_goal\",\"away\"]",
+          "method": "team_goal",
+          "side": "away",
+          "status": "needs_context_and_recheck",
+          "scope": "existing_protocol",
+          "current_rule_constraints": null
+        }
+      ]
     },
     "source_diagnostics": {
-      "new": 172,
+      "new": 174,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 172,
+        "new": 174,
         "excluded": {
           "already_settled_or_kickoff_conflict": 1
         }
