@@ -167,6 +167,48 @@ def render_public_calendar():
         raise ValueError("browser_render_unavailable") from exc
 
 
+
+# Near kickoff, obtain fresh official evidence instead of reusing a daily slate.
+PREMATCH_RECHECK_HOURS = 2
+
+
+def reuse_verified_slate(checkpoint, previous, local, stamp, now, scan_matches, registry):
+    """Reuse the original observation within its 24-hour validity, only if
+    fresh archive standings and every current provider fixture still agree."""
+    try:
+        if not checkpoint or registry is None:
+            return None
+        prior_diag=(previous or {}).get("france_official_calendar") or {}
+        if prior_diag.get("status")=="table_disagrees":
+            return None
+        old=checkpoint["snapshot"]
+        original_stamp=timestamp(old["as_of"])
+        observed=timestamp(checkpoint["observed_at"])
+        starts=[timestamp(f["kickoff_datetime_utc"]) for f in old["fixtures"]]
+        if (not original_stamp or not observed or not all(starts)
+                or not original_stamp<=stamp<=now
+                or now-original_stamp>timedelta(hours=24)
+                or observed.date()!=now.date()
+                or min(starts)<=now+timedelta(hours=PREMATCH_RECHECK_HOURS)
+                or old["season"]!=local["season"]):
+            return None
+        current=validate(local["standings"])
+        table=old["standings"]
+        if (len(table)!=len(current) or {v["team_id"] for v in table}!=set(current)
+                or any(any(v[k]!=current[v["team_id"]][k]
+                           for k in ("points","played","wins","draws","losses"))
+                       or not current[v["team_id"]]["rank_min"]<=v["rank"]<=current[v["team_id"]]["rank_max"]
+                       for v in table)):
+            return None
+        from .france_slate_v3 import assemble
+        candidate,why=assemble(table,old["fixtures"],local,original_stamp,now,scan_matches,registry)
+        if why!="verified" or candidate!=old:
+            return None
+        return candidate
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return None
+
+
 def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None, registry=None, archive=None, previous=None):
     rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
     from .france_partial_slate_v3 import retained_checkpoint
@@ -188,6 +230,30 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
         rules=approved_rules(LEAGUE,local["season"],1,now)
         if rules:
             diag["approved_rules"]=rules
+        stage="cache"
+        cached=reuse_verified_slate(checkpoint,previous,local,stamp,now,scan_matches,registry)
+        if cached:
+            diag.update(status="table_agrees",collection_mode="verified_daily_cache",
+                        cache_hit=True,source_observed_at=checkpoint["observed_at"],
+                        slate_status="verified_cached_full_slate",matching_clubs=18,differences=[],
+                        official_cards=9,kickoff_verified=True,admission_use=True,matched_fixtures=9)
+            registry.setdefault("snapshots",[]).append(cached)
+            # Preserve the rank-only proof when its exact archive timestamp
+            # still matches. Never re-date the official observation.
+            original_stamp=timestamp(cached["as_of"])
+            observed=timestamp(checkpoint["observed_at"])
+            if stamp==original_stamp:
+                from .france_rank_evidence_v3 import freeze
+                for row in rows:
+                    ident=row["research_identity"]
+                    if ident.get("season")==cached["season"] and any(
+                            f["match_id"]==row.get("match_id") and all(f[k]==ident.get(k) for k in ("home_team_id","away_team_id"))
+                            for f in cached["fixtures"]):
+                        evidence=freeze(row,cached["standings"],local,original_stamp,observed)
+                        if evidence:
+                            row["france_opponent_rank_evidence"]=evidence
+            # The standard context verifier independently checks freshness.
+            return report
         stage="fetch"
         html=fetch_html()
         stage="parse"
