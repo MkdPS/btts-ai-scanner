@@ -255,6 +255,69 @@ def verified_fixture(row, check, now):
     except (TypeError,KeyError,AttributeError,ValueError):
         return False
 
+def structural_opponent_priorities(report,now):
+    """Prioritise unresolved opponents of certified targets; never classify clubs."""
+    if report.get("status")!="fresh":
+        return []
+    priorities={}
+    for row in report.get("rows",[]):
+        try:
+            if (row.get("structural_status")!="structural_review_pending"
+                    or row.get("structural_admission") is True
+                    or row.get("fixture_hold") or row.get("negative_top_evidence")
+                    or row.get("history_refresh_required") is True
+                    or row.get("method") not in ("team_goal","ldem")
+                    or row.get("side") not in ("home","away")):
+                continue
+            kick=timestamp(row["kickoff_datetime_utc"])
+            if not kick or kick<=now:
+                continue
+            side=row["side"]; other="away" if side=="home" else "home"
+            ident=row["research_identity"]; league=ident["league_id"]; season=ident["season"]
+            target=row["structural_dossiers"][side]; opponent=row["structural_dossiers"][other]
+            tid=ident[other+"_team_id"]
+            if (target.get("certified") is not True or opponent.get("certified") is True
+                    or opponent.get("ordinary_opponent_profile")
+                    or any(d.get("league_id")!=league or d.get("season")!=season
+                           or d.get("team_id")!=ident[s+"_team_id"]
+                           for s,d in ((side,target),(other,opponent)))):
+                continue
+            key=(league,season,tid)
+            pending=sorted(set(opponent.get("pending") or []))
+            years=opponent.get("expected_seasons") or []
+            market_years=opponent.get("comparable_season_market_years") or []
+            path=opponent.get("historical_division_path") or []
+            evidence=dict(club=row[other+"_team"],league_id=league,season=season,team_id=tid,
+                division=row["division"],approved_level=opponent.get("user_approved_level"),
+                pending=pending,market_years=sorted(set(market_years)),
+                missing_market_years=sorted(set(years)-set(market_years)),
+                documented_other_division_years=sorted({x["season_start"] for x in path
+                    if x["division"]!=row["division"]}))
+            p=priorities.setdefault(key,{"evidence":evidence,"matches":{}})
+            # An inconsistent dossier must not be silently combined.
+            if p["evidence"]!=evidence:
+                p["conflict"]=True
+                continue
+            match=p["matches"].setdefault(row["match_id"],dict(match_id=row["match_id"],
+                kickoff_datetime_utc=kick.isoformat(),certified_target=row[side+"_team"],methods=set()))
+            if match["kickoff_datetime_utc"]!=kick.isoformat() or match["certified_target"]!=row[side+"_team"]:
+                p["conflict"]=True
+                continue
+            match["methods"].add(row["method"])
+        except (KeyError,TypeError,AttributeError,ValueError):
+            continue
+    results=[]
+    for p in priorities.values():
+        if p.get("conflict"):
+            continue
+        matches=sorted((dict(m,methods=sorted(m["methods"])) for m in p["matches"].values()),
+                       key=lambda m:(m["kickoff_datetime_utc"],m["match_id"]))
+        results.append(dict(p["evidence"],matches=matches,fixtures=len(matches),
+                            first_kickoff=matches[0]["kickoff_datetime_utc"],
+                            admission_use=False))
+    return sorted(results,key=lambda p:(p["first_kickoff"],-p["fixtures"],p["league_id"],p["team_id"]))
+
+
 def enrich(report,cache,registry,now):
     if report.get("status")!="fresh":return report
     from .qualitative_context_v3 import evaluate as evaluate_qualitative
@@ -311,6 +374,7 @@ def enrich(report,cache,registry,now):
             p["first_kickoff"]=min(p["first_kickoff"],r["kickoff_datetime_utc"])
     from .recent_opposition_priorities import build as opposition_priorities
     report["recent_opposition_priorities"]=opposition_priorities(report,now)
+    report["structural_opponent_priorities"]=structural_opponent_priorities(report,now)
     report["context_coverage"]=dict(counts)
     report["qualitative_coverage"]=dict(qualitative_counts)
     report["structural_target_priorities"]=sorted(priorities.values(),key=lambda v:(v["approved_level"] is None,v["division"],-v["candidates"],v["first_kickoff"],v["club"]))
