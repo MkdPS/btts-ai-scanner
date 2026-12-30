@@ -107,7 +107,17 @@ def parse_api(payload,local,now):
     start,end=map(date.fromisoformat,(season["startDate"],season["endDate"]))
     require(start<=now.date()<=end and local["season"]==f"{start.year}/{end.year}","wrong_season")
     totals=[x for x in payload["standings"] if x.get("type")=="TOTAL"]
-    require(len(totals)==1 and totals[0].get("group") in (None,""),"ambiguous_total")
+    # Football-data may attach a nonempty label even to the unique regular-season
+    # TOTAL of a LEAGUE. The label is not an identity: insist on the explicit
+    # regular-season stage for labeled tables, never accept a GROUP_* subset,
+    # and still require exact coverage of all 18 local team IDs.
+    require(len(totals)==1,"ambiguous_total")
+    total=totals[0]
+    group,stage=total.get("group"),total.get("stage")
+    require((group in (None,"") and stage in (None,"REGULAR_SEASON")) or
+            (isinstance(group,str) and bool(group.strip()) and
+             not group.strip().upper().startswith("GROUP_") and stage=="REGULAR_SEASON"),
+            "ambiguous_total")
     a=validate(local["standings"])
     by_name={v["team_name"]:k for k,v in a.items()}
     require(len(by_name)==18,"duplicate_archive_names")
