@@ -183,3 +183,15 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(r["d2_documentary_review_statuses"],{"five_d2_seasons_ready_for_equivalence_review":1})
         self.assertEqual(r["resolved_profiles"],0)
         self.assertFalse(r["production_activation"])
+
+    def test_priority_facts_reuse_exact_archives_without_classification(self):
+        from experiments.academy.structural_coverage_v3 import priority_facts
+        d=dossier("AT",1,"LASK","2026/2027","2026-12-30",self.datasets)
+        facts=priority_facts(d)
+        self.assertEqual([x["final_rank"] for x in facts["seasons"]],[8,3,3,7,1])
+        self.assertEqual([x["market_rank"] for x in facts["seasons"]],[[4,4],[3,3],[3,3],[4,4],[4,4]])
+        self.assertTrue(all(x["market_source_url"] and x["final_source_url"] for x in facts["seasons"]))
+        self.assertFalse(facts["admission_use"])
+        self.assertEqual(len(facts["european_entry_coverage"]),5)
+        d["secondary_final_observations"].append(d["secondary_final_observations"][0].copy())
+        self.assertIsNone(priority_facts(d)["seasons"][0]["final_rank"])
