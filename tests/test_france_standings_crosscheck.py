@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from urllib.error import HTTPError
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from experiments.academy import france_standings_crosscheck as mod
 
 NOW=datetime(2026,12,27,22,tzinfo=timezone.utc)
@@ -170,3 +170,46 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
     def test_multiple_totals_still_rejected(self):
         self.payload["standings"].append(copy.deepcopy(self.payload["standings"][0]))
         self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
+
+    def test_daily_cache_recompares_and_keeps_original_observation(self):
+        first=self.enrich("secret")
+        prior=copy.deepcopy(self.report)
+        later=NOW+timedelta(minutes=30)
+        current=copy.deepcopy(self.report)
+        current["current_standings"]["as_of"]=later.isoformat()
+        local=current["current_standings"]["leagues"][mod.LEAGUE]["standings"][1]
+        local.update(points=27,administrative_delta=0)
+        def no_fetch(token):
+            self.fail("same Paris day must not request the provider again")
+        result=mod.enrich(current,later,"secret",no_fetch,self.ref,previous=prior)["france_table_crosscheck"]["independent_api"]
+        self.assertTrue(result["cache_hit"])
+        self.assertEqual(result["observed_at"],first["independent_api"]["observed_at"])
+        self.assertEqual(result["checked_at"],later.isoformat())
+        self.assertEqual((result["status"],result["matching_clubs"]),("disagrees",17))
+        self.assertFalse(result["admission_use"])
+
+    def test_failed_attempt_persists_through_stale_worklist(self):
+        def fail(token):
+            raise HTTPError(mod.SOURCE,429,token,{},None)
+        mod.enrich(self.report,NOW,"secret",fail,self.ref)
+        stale=mod.enrich({"status":"unavailable"},NOW,previous=self.report)
+        self.assertIn("football_data_daily_cache",stale)
+        def no_fetch(token):
+            self.fail("failed daily attempt must not cause repeated requests")
+        result=mod.enrich(self.report,NOW,"secret",no_fetch,self.ref,previous=stale)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual(result["reason"],"daily_attempt_consumed")
+        self.assertTrue(result["cache_hit"])
+
+    def test_new_paris_day_allows_new_attempt(self):
+        self.enrich("secret")
+        prior=copy.deepcopy(self.report)
+        later=NOW+timedelta(hours=1)
+        self.report["current_standings"]["as_of"]=later.isoformat()
+        calls=[]
+        def fetch(token):
+            calls.append(token)
+            return self.payload
+        result=mod.enrich(self.report,later,"secret",fetch,self.ref,previous=prior)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual(calls,["secret"])
+        self.assertFalse(result["cache_hit"])
+        self.assertEqual(self.report["football_data_daily_cache"]["day"],"2026-12-28")

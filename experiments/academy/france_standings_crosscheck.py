@@ -8,6 +8,7 @@ stake or selection, even when all rows agree.
 import json
 from datetime import date, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
 from app.prospective_audit import timestamp
@@ -175,7 +176,20 @@ def parse_api(payload,local,now):
             [r["points"] for r in rows]==sorted((r["points"] for r in rows),reverse=True),"inconsistent_ranks")
     return rows
 
-def enrich(report,now,token=None,fetch=fetch_api,reference=None):
+def enrich(report,now,token=None,fetch=fetch_api,reference=None,previous=None):
+    # Reuse a single daily attempt, even if an intermediate report is stale.
+    # This cache is diagnostic only; compare again against the current archive.
+    day=now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
+    prior=(previous or {}).get("football_data_daily_cache") if isinstance(previous,dict) else None
+    cached=False
+    if isinstance(prior,dict) and prior.get("day")==day:
+        try:
+            observed=timestamp(prior.get("observed_at"))
+            cached=bool(observed and observed<=now and observed.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()==day)
+        except (ValueError,TypeError,AttributeError):
+            pass
+    if cached:
+        report["football_data_daily_cache"]=prior
     if report.get("status")!="fresh":
         return report
     local=(report.get("current_standings") or {}).get("leagues",{}).get(LEAGUE)
@@ -196,16 +210,32 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
         result["flashscore_reference"]={"status":"unavailable"}
     if result["archive_status"]!="reconciled_internal_totals" or not token:
         return report
-    stage="fetch"
+    stage="cache" if cached else "fetch"
+    observed_at=prior["observed_at"] if cached else now.isoformat()
+    if not cached:
+        report["football_data_daily_cache"]={"day":day,"observed_at":observed_at,
+            "season":local["season"]}
     try:
-        payload=fetch(token)
-        stage="parse"
-        rows=parse_api(payload,local,now)
+        if cached:
+            if prior.get("season")!=local["season"] or not isinstance(prior.get("rows"),list):
+                result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":"cache",
+                    "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
+                return report
+            rows=prior["rows"]
+            require([r.get("rank") for r in rows]==list(range(1,19)) and
+                    [r.get("points") for r in rows]==sorted((r["points"] for r in rows),reverse=True),
+                    "inconsistent_ranks")
+        else:
+            payload=fetch(token)
+            stage="parse"
+            rows=parse_api(payload,local,now)
         stage="compare"
         check=compare(local["standings"],rows)
         check.update(classify_differences(check,local,now))
+        if not cached:
+            report["football_data_daily_cache"]["rows"]=rows
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
-            "source":SOURCE,"observed_at":now.isoformat(),"source_updated_at":None,
+            "source":SOURCE,"observed_at":observed_at,"checked_at":now.isoformat(),"cache_hit":cached,"source_updated_at":None,
             "may_be_delayed":True,"official":False,"admission_use":False,**check}
         # A newer completed-match count means recent form may be stale. This is
         # only a block; the secondary source never supplies a replacement result.
