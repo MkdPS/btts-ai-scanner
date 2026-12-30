@@ -213,3 +213,77 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
         self.assertEqual(calls,["secret"])
         self.assertFalse(result["cache_hit"])
         self.assertEqual(self.report["football_data_daily_cache"]["day"],"2026-12-28")
+
+
+class EnglandStandingsCrosscheckTests(unittest.TestCase):
+    def setUp(self):
+        self.spec=mod.ENGLAND
+        self.rows=[]
+        self.table=[]
+        for i,(name,aliases) in enumerate(self.spec.aliases.items()):
+            wins=int(i<10)
+            losses=1-wins
+            vals=dict(played=1,wins=wins,draws=0,losses=losses,
+                      goals_for=wins,goals_against=losses,goal_difference=wins-losses,
+                      points=3*wins,administrative_delta=0)
+            self.rows.append(dict(team_id=str(i),team_name=name,rank_min=1 if wins else 11,
+                                  rank_max=10 if wins else 20,**vals))
+            self.table.append({"position":i+1,"team":{"id":i+1,"name":aliases[0]},
+                               **{field:vals[k] for k,field in zip(mod.FIELDS[:-1],mod.API_FIELDS)}})
+        self.payload={"competition":{"code":"PL","type":"LEAGUE"},
+            "season":{"startDate":"2026-08-21","endDate":"2027-06-06"},
+            "standings":[{"type":"TOTAL","stage":"REGULAR_SEASON","group":"Premier League",
+                          "table":self.table}]}
+        self.row={"research_identity":{"league_id":self.spec.league,"season":"2026/2027",
+            "home_team_id":"0","away_team_id":"19"},"missing":["stake"]}
+        self.report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{self.spec.league:{"season":"2026/2027","standings":self.rows}}},
+            "production_selections":0,"rows":[self.row]}
+
+    def enrich(self,previous=None,fetch=None):
+        return mod.enrich(self.report,NOW,"secret",fetch or (lambda token:self.payload),
+                          previous=previous,spec=self.spec)[self.spec.report_key]["independent_api"]
+
+    def test_exact_premier_league_roster(self):
+        result=self.enrich()
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",20))
+        self.assertEqual(result["source"],self.spec.source)
+        self.assertFalse(result["admission_use"])
+        self.assertNotIn("flashscore_reference",self.report[self.spec.report_key])
+        self.assertNotIn("football_data_daily_cache",self.report)
+        self.assertEqual(self.report["production_selections"],0)
+
+    def test_wrong_competition_and_incomplete_roster(self):
+        self.payload["competition"]["code"]="FL1"
+        self.assertEqual(self.enrich()["reason"],"wrong_competition")
+        self.payload["competition"]["code"]="PL"
+        self.table.pop()
+        self.assertEqual(self.enrich()["reason"],"incomplete_table")
+
+    def test_independent_daily_cache(self):
+        self.enrich()
+        prior=copy.deepcopy(self.report)
+        def no_fetch(token):
+            self.fail("daily PL request must be cached")
+        result=self.enrich(prior,no_fetch)
+        self.assertTrue(result["cache_hit"])
+        self.assertEqual(result["matching_clubs"],20)
+
+    def test_provider_rate_limit_prevents_second_league_call(self):
+        self.report[mod.FRANCE.cache_key]={"rate_limited":True}
+        def no_fetch(token):
+            self.fail("must respect provider-wide HTTP 429")
+        self.assertEqual(self.enrich(fetch=no_fetch)["reason"],"provider_daily_rate_limit")
+
+    def test_ahead_reference_blocks_only_matching_league(self):
+        home,away=self.table[0],self.table[-1]
+        home.update(playedGames=2,won=2,points=6,goalsFor=2,goalDifference=2)
+        away.update(playedGames=2,lost=2,goalsAgainst=2,goalDifference=-2)
+        other=copy.deepcopy(self.row)
+        other["research_identity"]["league_id"]=mod.LEAGUE
+        self.report["rows"].append(other)
+        result=self.enrich()
+        self.assertEqual(result["status"],"disagrees")
+        self.assertTrue(self.row["history_refresh_required"])
+        self.assertIn("recent_history_refresh",self.row["missing"])
+        self.assertNotIn("history_refresh_required",other)

@@ -1,4 +1,4 @@
-"""Automatic, read-only Ligue 1 archive cross-check.
+"""Automatic, read-only Ligue 1 and Premier League archive cross-check.
 
 Flashscore is a dated human-reviewed reference, never scraped or refreshed
 automatically here. The optional official API of football-data.org provides a
@@ -7,6 +7,7 @@ stake or selection, even when all rows agree.
 """
 import json
 from datetime import date, timedelta
+from dataclasses import dataclass
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request, build_opener
@@ -41,6 +42,46 @@ ALIASES = {
     "Le Havre": ("Le Havre AC", "Havre AC", "Le Havre"),
 }
 
+
+# The league identifiers belong to the scanner's reviewed scope; provider codes
+# are separate. Exact aliases only, with full-roster validation in every case.
+@dataclass(frozen=True)
+class LeagueSpec:
+    league: str
+    code: str
+    size: int
+    aliases: dict
+    report_key: str
+    cache_key: str
+
+    @property
+    def source(self):
+        return f"https://api.football-data.org/v4/competitions/{self.code}/standings"
+
+FRANCE = LeagueSpec(LEAGUE,"FL1",18,ALIASES,"france_table_crosscheck","football_data_daily_cache")
+ENGLAND = LeagueSpec("l_4WFCIZ","PL",20,{
+    "Arsenal": ("Arsenal FC","Arsenal"),
+    "Manchester City": ("Manchester City FC","Manchester City","Man City"),
+    "Brighton & Hove Albion": ("Brighton & Hove Albion FC","Brighton & Hove Albion","Brighton Hove","Brighton"),
+    "Liverpool": ("Liverpool FC","Liverpool"),
+    "Leeds United": ("Leeds United FC","Leeds United","Leeds"),
+    "Aston Villa": ("Aston Villa FC","Aston Villa"),
+    "Brentford": ("Brentford FC","Brentford"),
+    "Chelsea": ("Chelsea FC","Chelsea"),
+    "Hull City": ("Hull City AFC","Hull City","Hull"),
+    "Newcastle United": ("Newcastle United FC","Newcastle United","Newcastle"),
+    "Tottenham Hotspur": ("Tottenham Hotspur FC","Tottenham Hotspur","Tottenham","Spurs"),
+    "AFC Bournemouth": ("AFC Bournemouth","Bournemouth"),
+    "Everton": ("Everton FC","Everton"),
+    "Nottingham Forest": ("Nottingham Forest FC","Nottingham Forest","Nottingham"),
+    "Sunderland": ("Sunderland AFC","Sunderland"),
+    "Coventry City": ("Coventry City FC","Coventry City","Coventry"),
+    "Manchester United": ("Manchester United FC","Manchester United","Man United","Man Utd"),
+    "Fulham": ("Fulham FC","Fulham"),
+    "Ipswich Town": ("Ipswich Town FC","Ipswich Town","Ipswich"),
+    "Crystal Palace": ("Crystal Palace FC","Crystal Palace"),
+},"england_table_crosscheck","football_data_pl_daily_cache")
+
 class ValidationFailure(ValueError):
     """Fixed internal validation reason, never an exception from third-party input."""
 
@@ -49,12 +90,12 @@ def require(condition, reason):
     if not condition:
         raise ValidationFailure(reason)
 
-def validate(rows):
-    require(isinstance(rows,list) and len(rows)==18, "incomplete_table")
-    require(len({x["team_id"] for x in rows})==18, "duplicate_club")
+def validate(rows,size=18):
+    require(isinstance(rows,list) and len(rows)==size, "incomplete_table")
+    require(len({x["team_id"] for x in rows})==size, "duplicate_club")
     for x in rows:
         require(all(type(x.get(k)) is int for k in FIELDS), "non_integer_stat")
-        require(0<=x["played"]<=34 and all(x[k]>=0 for k in FIELDS[:6]), "invalid_stat")
+        require(0<=x["played"]<=2*(size-1) and all(x[k]>=0 for k in FIELDS[:6]), "invalid_stat")
         require(x["wins"]+x["draws"]+x["losses"]==x["played"], "invalid_wdl")
         require(x["goals_for"]-x["goals_against"]==x["goal_difference"], "invalid_goal_difference")
         require(x["points"]==3*x["wins"]+x["draws"]+x["administrative_delta"], "invalid_points")
@@ -63,8 +104,8 @@ def validate(rows):
         and sum(x["goal_difference"] for x in rows)==0, "inconsistent_table_totals")
     return {x["team_id"]:x for x in rows}
 
-def compare(archive, reference):
-    a,b=validate(archive),validate(reference)
+def compare(archive, reference,size=18):
+    a,b=validate(archive,size),validate(reference,size)
     require(set(a)==set(b),"roster_mismatch")
     differences=[]
     for tid, r in b.items():
@@ -77,7 +118,7 @@ def compare(archive, reference):
     return {"matching_clubs":len(a)-len(differences),"differences":differences,
             "reference_ahead_clubs":[tid for tid,r in b.items() if r["played"]>a[tid]["played"]]}
 
-def classify_differences(check, local, now):
+def classify_differences(check, local, now, league=LEAGUE):
     """Explain reviewed point deductions without changing either reference."""
     reviewed, unexplained = [], []
     adjustments = local.get("administrative_adjustments") or []
@@ -94,7 +135,7 @@ def classify_differences(check, local, now):
                     reviewed_date = date.fromisoformat(item["reviewed_date"])
                 except (KeyError, ValueError, TypeError):
                     continue
-                if (item.get("league_id") == LEAGUE and item.get("season") == local["season"]
+                if (item.get("league_id") == league and item.get("season") == local["season"]
                         and item.get("team_id") == tid and item.get("status") == "effective"
                         and type(item.get("points_delta")) is int and item["points_delta"] == delta
                         and delta < 0 and diff["reference"]["administrative_delta"] == 0
@@ -129,17 +170,17 @@ def historical_reference(local, reference, now):
     return {"status":status,"observed_date":reference["observed_date"],"source":reference["source"],
             "automatic_refresh":False,"admission_use":False,**result}
 
-def fetch_api(token):
-    request = Request(SOURCE, headers={"Accept":"application/json","X-Auth-Token":token,
+def fetch_api(token,source=SOURCE):
+    request = Request(source, headers={"Accept":"application/json","X-Auth-Token":token,
                                        "User-Agent":"FootballAI-Scanner/1.0"})
     with build_opener(NoRedirect()).open(request,timeout=8) as response:
-        require(response.geturl()==SOURCE and response.headers.get_content_type()=="application/json","unexpected_response")
+        require(response.geturl()==source and response.headers.get_content_type()=="application/json","unexpected_response")
         raw=response.read(500001)
         require(len(raw)<=500000,"oversized_response")
     return json.loads(raw)
 
-def parse_api(payload,local,now):
-    require(payload["competition"]["code"]=="FL1" and payload["competition"]["type"]=="LEAGUE","wrong_competition")
+def parse_api(payload,local,now,spec=FRANCE):
+    require(payload["competition"]["code"]==spec.code and payload["competition"]["type"]=="LEAGUE","wrong_competition")
     season=payload["season"]
     start,end=map(date.fromisoformat,(season["startDate"],season["endDate"]))
     require(start<=now.date()<=end and local["season"]==f"{start.year}/{end.year}","wrong_season")
@@ -147,7 +188,7 @@ def parse_api(payload,local,now):
     # Football-data may attach a nonempty label even to the unique regular-season
     # TOTAL of a LEAGUE. The label is not an identity: insist on the explicit
     # regular-season stage for labeled tables, never accept a GROUP_* subset,
-    # and still require exact coverage of all 18 local team IDs.
+    # and still require exact coverage of all configured local team IDs.
     require(len(totals)==1,"ambiguous_total")
     total=totals[0]
     group,stage=total.get("group"),total.get("stage")
@@ -155,32 +196,33 @@ def parse_api(payload,local,now):
             (isinstance(group,str) and bool(group.strip()) and
              not group.strip().upper().startswith("GROUP_") and stage=="REGULAR_SEASON"),
             "ambiguous_total")
-    a=validate(local["standings"])
+    a=validate(local["standings"],spec.size)
     by_name={v["team_name"]:k for k,v in a.items()}
-    require(len(by_name)==18,"duplicate_archive_names")
+    require(len(by_name)==spec.size,"duplicate_archive_names")
     rows=[]; api_ids=set()
     for r in totals[0]["table"]:
         team=r["team"]
         require(type(team.get("id")) is int and team["id"] not in api_ids,"duplicate_api_team")
         api_ids.add(team["id"])
         names={team.get("name"),team.get("shortName")}
-        matches=[name for name in by_name if names.intersection(ALIASES.get(name,(name,)))]
+        matches=[name for name in by_name if names.intersection(spec.aliases.get(name,(name,)))]
         require(len(matches)==1,"unknown_or_ambiguous_club")
         vals={k:r[source] for k,source in zip(FIELDS[:-1],API_FIELDS)}
         require(all(type(x) is int for x in vals.values()),"non_integer_stat")
         vals["administrative_delta"]=vals["points"]-3*vals["wins"]-vals["draws"]
         require(type(r.get("position")) is int,"invalid_rank")
         rows.append({"team_id":by_name[matches[0]],"rank":r["position"],**vals})
-    validate(rows)
-    require([r["rank"] for r in rows]==list(range(1,19)) and
+    validate(rows,spec.size)
+    require([r["rank"] for r in rows]==list(range(1,spec.size+1)) and
             [r["points"] for r in rows]==sorted((r["points"] for r in rows),reverse=True),"inconsistent_ranks")
     return rows
 
-def enrich(report,now,token=None,fetch=fetch_api,reference=None,previous=None):
+def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FRANCE):
+    source=spec.source
     # Reuse a single daily attempt, even if an intermediate report is stale.
     # This cache is diagnostic only; compare again against the current archive.
     day=now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
-    prior=(previous or {}).get("football_data_daily_cache") if isinstance(previous,dict) else None
+    prior=(previous or {}).get(spec.cache_key) if isinstance(previous,dict) else None
     cached=False
     if isinstance(prior,dict) and prior.get("day")==day:
         try:
@@ -189,66 +231,74 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None,previous=None):
         except (ValueError,TypeError,AttributeError):
             pass
     if cached:
-        report["football_data_daily_cache"]=prior
+        report[spec.cache_key]=prior
     if report.get("status")!="fresh":
         return report
-    local=(report.get("current_standings") or {}).get("leagues",{}).get(LEAGUE)
+    local=(report.get("current_standings") or {}).get("leagues",{}).get(spec.league)
     result={"official":False,"admission_use":False,"observed_at":now.isoformat(),
-            "archive_status":"unavailable","independent_api":{"status":"not_configured","source":SOURCE}}
-    report["france_table_crosscheck"]=result
+            "archive_status":"unavailable","independent_api":{"status":"not_configured","source":source}}
+    report[spec.report_key]=result
     if not local:
         return report
     try:
         stamp=timestamp(report["current_standings"]["as_of"])
         require(stamp and stamp<=now and now-stamp<=timedelta(hours=24),"stale_archive")
-        validate(local["standings"])
+        validate(local["standings"],spec.size)
         result["archive_status"]="reconciled_internal_totals"
-        source=reference if reference is not None else json.loads(REFERENCE.read_text())
-        result["flashscore_reference"]=historical_reference(local,source,now)
+        if spec == FRANCE:
+            historical=reference if reference is not None else json.loads(REFERENCE.read_text())
+            result["flashscore_reference"]=historical_reference(local,historical,now)
     except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:
         # Never use a rejected table or a historical reference as current evidence.
-        result["flashscore_reference"]={"status":"unavailable"}
+        if spec == FRANCE:
+            result["flashscore_reference"]={"status":"unavailable"}
     if result["archive_status"]!="reconciled_internal_totals" or not token:
+        return report
+    # Respect a provider-wide 429 in the previous league check; no extra call.
+    if spec != FRANCE and not cached and (report.get(FRANCE.cache_key) or {}).get("rate_limited") is True:
+        result["independent_api"]={"status":"unavailable","source":source,"reason":"provider_daily_rate_limit"}
         return report
     stage="cache" if cached else "fetch"
     observed_at=prior["observed_at"] if cached else now.isoformat()
     if not cached:
-        report["football_data_daily_cache"]={"day":day,"observed_at":observed_at,
+        report[spec.cache_key]={"day":day,"observed_at":observed_at,
             "season":local["season"]}
     try:
         if cached:
             if prior.get("season")!=local["season"] or not isinstance(prior.get("rows"),list):
-                result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":"cache",
+                result["independent_api"]={"status":"unavailable","source":source,"stage":"cache",
                     "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
                 return report
             rows=prior["rows"]
-            require([r.get("rank") for r in rows]==list(range(1,19)) and
+            require([r.get("rank") for r in rows]==list(range(1,spec.size+1)) and
                     [r.get("points") for r in rows]==sorted((r["points"] for r in rows),reverse=True),
                     "inconsistent_ranks")
         else:
-            payload=fetch(token)
+            payload=fetch(token) if fetch is not None else fetch_api(token,source)
             stage="parse"
-            rows=parse_api(payload,local,now)
+            rows=parse_api(payload,local,now,spec)
         stage="compare"
-        check=compare(local["standings"],rows)
-        check.update(classify_differences(check,local,now))
+        check=compare(local["standings"],rows,spec.size)
+        check.update(classify_differences(check,local,now,spec.league))
         if not cached:
-            report["football_data_daily_cache"]["rows"]=rows
+            report[spec.cache_key]["rows"]=rows
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
-            "source":SOURCE,"observed_at":observed_at,"checked_at":now.isoformat(),"cache_hit":cached,"source_updated_at":None,
+            "source":source,"observed_at":observed_at,"checked_at":now.isoformat(),"cache_hit":cached,"source_updated_at":None,
             "may_be_delayed":True,"official":False,"admission_use":False,**check}
         # A newer completed-match count means recent form may be stale. This is
         # only a block; the secondary source never supplies a replacement result.
         ahead=set(check["reference_ahead_clubs"])
         for row in report.get("rows",[]):
             ident=row.get("research_identity",{})
-            if ident.get("league_id")==LEAGUE and ident.get("season")==local["season"] and ahead.intersection(
+            if ident.get("league_id")==spec.league and ident.get("season")==local["season"] and ahead.intersection(
                     (ident.get("home_team_id"),ident.get("away_team_id"))):
                 row["history_refresh_required"]=True
                 row["missing"]=list(dict.fromkeys([*(row.get("missing") or []),"recent_history_refresh"]))
     except HTTPError as exc:
+        if exc.code==429 and not cached:
+            report[spec.cache_key]["rate_limited"]=True
         # Keep raw exceptions, bodies and headers out of public reports.
-        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+        result["independent_api"]={"status":"unavailable","source":source,"stage":stage,
             "reason":{401:"authentication_failed",403:"access_denied",429:"rate_limited"}.get(exc.code,"http_error"),
             "http_status":exc.code}
     except ValidationFailure as exc:
@@ -258,10 +308,10 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None,previous=None):
             "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
             "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks"}
         reason=str(exc)
-        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+        result["independent_api"]={"status":"unavailable","source":source,"stage":stage,
             "reason":reason if reason in known else "validation_failed"}
     except (URLError,OSError,TimeoutError):
-        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"network_error"}
+        result["independent_api"]={"status":"unavailable","source":source,"stage":stage,"reason":"network_error"}
     except (ValueError,TypeError,KeyError,AttributeError):
-        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"invalid_payload"}
+        result["independent_api"]={"status":"unavailable","source":source,"stage":stage,"reason":"invalid_payload"}
     return report
