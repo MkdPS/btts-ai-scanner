@@ -12,7 +12,7 @@ class SeasonMarketTests(unittest.TestCase):
 
 
     def test_spain_five_complete_seasons(self):
-        tables = [t for t in load() if t["country"] == "ES"]
+        tables = [t for t in load() if (t["country"],t["division"]) == ("ES",1)]
         self.assertEqual([t["season_start"] for t in tables], list(range(2021, 2026)))
         self.assertEqual([t["market_clubs"] for t in tables], [20] * 5)
         self.assertTrue(all(t["historical_roster_matches_archive"] for t in tables))

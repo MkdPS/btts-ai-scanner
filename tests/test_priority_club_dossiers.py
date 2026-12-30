@@ -34,7 +34,7 @@ class PriorityDossiersTests(unittest.TestCase):
     def test_new_market_tables_and_no_premature_certification(self):
         counts={c:5 for c in ("IT","DK","GR","IL","NL","RO","SC","TR","ZA")}
         for c,num in counts.items():
-            rows=[r for r in market_load() if r["country"]==c]
+            rows=[r for r in market_load() if (r["country"],r["division"])==(c,1)]
             self.assertEqual(len(rows),num)
             self.assertTrue(all(r["historical_roster_matches_archive"] and r["effective_date"] is None for r in rows))
         d=self.get("IT","Juventus")

@@ -120,6 +120,12 @@ ES_ALIASES = {
     "FC Elche": "Elche CF",
     "UD Levante": "Levante UD"
 }
+ES_D2_ALIASES = {**ES_ALIASES, "Real Sociedad B":"Real Sociedad de Fútbol B",
+    "Sporting Gijón":"Real Sporting de Gijón", "Real Saragossa":"Real Zaragoza",
+    "FC Málaga":"Málaga CF", "CD Teneriffa":"CD Tenerife", "FC Fuenlabrada":"CF Fuenlabrada",
+    "FC Villarreal B":"Villarreal CF B", "Racing Santander":"Real Racing Club de Santander",
+    "Racing Ferrol":"Racing Club Ferrol", "Deportivo La Coruña":"RC Deportivo",
+    "FC Cádiz":"Cádiz CF", "FC Córdoba":"Córdoba CF", "Cultural Leonesa":"Cultural y Deportiva Leonesa"}
 AT_ALIASES = {"FC Red Bull Salzburg":"RB Salzburg", "LASK":"LASK Linz",
               "WSG Tirol":"Wattener SG Tirol", "SCR Altach":"SC Rheindorf Altach", "Grazer AK":"GAK 1902"}
 SA_ALIASES = {
@@ -172,6 +178,7 @@ CONFIG = {("CN",1): ("CSL","china_d1_sporting_history.json",CN_ALIASES),
           ("AT",1): ("A1","austria_sporting_history.json",AT_ALIASES),
           ("DE",1): ("L1","germany_sporting_history.json",DE_ALIASES),
           ("ES",1): ("ES1","spain_sporting_history.json",ES_ALIASES),
+          ("ES",2): ("ES2","spain_sporting_history.json",ES_D2_ALIASES),
           ("FR",1): ("FR1","france_sporting_history.json",FR_ALIASES),
           ("EN",1): ("GB1","england_sporting_history.json",EN_ALIASES),
           ("EN",2): ("GB2","england_sporting_history.json",EN_D2_ALIASES),
@@ -324,6 +331,17 @@ for _country, _aliases in {'DK': {'Aalborg BK': 'AaB',
 PRIORITY_CONFIG = {('IT', 1): ('IT1', 'italy_sporting_history.json'), ('DK', 1): ('DK1', 'denmark_sporting_history.json'), ('GR', 1): ('GR1', 'greece_sporting_history.json'), ('IL', 1): ('ISR1', 'israel_d1_sporting_history.json'), ('NL', 1): ('NL1', 'netherlands_sporting_history.json'), ('RO', 1): ('RO1', 'romania_d1_sporting_history.json'), ('SC', 1): ('SC1', 'scotland_sporting_history.json'), ('TR', 1): ('TR1', 'turkey_sporting_history.json'), ('ZA', 1): ('SFA1', 'south_africa_d1_sporting_history.json')}
 CONFIG.update({k: (code, filename, PRIORITY_ALIASES[k[0]]) for k, (code, filename) in PRIORITY_CONFIG.items()})
 
+IT_D2_ALIASES = {**PRIORITY_ALIASES["IT"], "Brescia Calcio (- 2025)":"Brescia",
+    "FC Crotone":"Crotone", "Benevento Calcio":"Benevento", "Ascoli Calcio":"Ascoli",
+    "LR Vicenza":"Vicenza", "AC Perugia Calcio":"Perugia", "Reggina 1914":"Reggina",
+    "Ternana Calcio":"Ternana", "AS Cittadella":"Cittadella", "US Alessandria Calcio 1912":"Alessandria",
+    "Genua CFC":"Genoa", "SSC Bari":"Bari", "Palermo FC":"Palermo", "FC Südtirol":"Südtirol",
+    "Modena FC":"Modena", "Sampdoria Genua":"Sampdoria", "US Catanzaro":"Catanzaro",
+    "AC Reggiana 1919":"Reggiana", "Calcio Lecco 1912":"Lecco", "SS Juve Stabia":"Juve Stabia",
+    "Cesena FC":"Cesena", "Carrarese Calcio 1908":"Carrarese", "Mantova 1911":"Mantova",
+    "US Avellino 1912":"Avellino", "Delfino Pescara 1936":"Pescara", "Calcio Padova":"Padova"}
+CONFIG[("IT",2)] = ("IT2","italy_sporting_history.json",IT_D2_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -422,7 +440,7 @@ def compare(dataset, sporting):
             tables = [t for t in tables if len(t.get("rows",[])) == 24
                       and all(r.get("played") == 46 and type(r.get("rank")) is int for r in t["rows"])
                       and {r["rank"] for r in t["rows"]} == set(range(1,25))]
-        if key in (("FR",2),("DE",2)):
+        if key in (("FR",2),("DE",2),("ES",2),("IT",2)):
             # Use the same exact independent source contract as final ranks.
             from .official_final_evidence import ROUND_ROBIN_SOURCES
             contract = ROUND_ROBIN_SOURCES.get((*key,year))
