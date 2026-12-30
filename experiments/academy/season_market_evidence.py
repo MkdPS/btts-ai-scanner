@@ -371,6 +371,25 @@ BR_ALIASES = {
 }
 CONFIG[("BR",1)] = ("BRA1","brazil_d1_sporting_history.json",BR_ALIASES)
 
+AR_ALIASES = {
+    "CA Boca Juniors":"Boca Juniors", "CA River Plate":"River Plate",
+    "CA Rosario Central":"Rosario Central", "Club Estudiantes de La Plata":"Estudiantes La Plata",
+    "CA Independiente":"Independiente", "CS Independiente Rivadavia":"Independiente Rivadavia",
+    "CA Talleres":"Talleres (Córdoba)", "CA Newell's Old Boys":"Newell's Old Boys",
+    "Club Atlético Tigre":"Tigre", "CA San Lorenzo de Almagro":"San Lorenzo de Almagro",
+    "CA Lanús":"Lanús", "CA Platense":"Platense", "Club de Gimnasia y Esgrima La Plata":"Gimnasia La Plata",
+    "Instituto ACC":"Instituto", "CA Belgrano":"Belgrano", "CA Huracán":"Huracán",
+    "Gimnasia y Esgrima de Mendoza":"Gimnasia Mendoza", "CA Barracas Central":"Barracas Central",
+    "CA Unión (Santa Fe)":"Unión (Santa Fe)", "Club Atlético Tucumán":"Atlético Tucumán",
+    "CA Sarmiento (Junin)":"Sarmiento (Junín)", "CA Banfield":"Banfield",
+    "CA Central Córdoba (SdE)":"Central Córdoba (Santiago del Estero)",
+    "Club Deportivo Riestra":"Deportivo Riestra", "CA Aldosivi":"Aldosivi",
+    "AA Estudiantes (Río Cuarto)":"Estudiantes Río Cuarto", "CD Godoy Cruz Antonio Tomba":"Godoy Cruz",
+    "CA San Martín (San Juan)":"San Martín (San Juan)", "CA Colón":"Colón",
+    "Arsenal FC":"Arsenal de Sarandí", "CA Patronato":"Patronato",
+}
+CONFIG[("AR",1)] = ("ARG1","argentina_d1_sporting_history.json",AR_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -401,7 +420,7 @@ def source_matches(url, code, year, effective=None):
         # Exact season selector in either supported URL form, never a conflicting
         # path/query pair or multiple query season parameters.
         # These calendar-year season dropdowns use the preceding year as selector.
-        year = year-1 if code in ("CSL","NO1","JAP1","BRA1") else year
+        year = year-1 if code in ("CSL","NO1","JAP1","BRA1","AR1N","ARG1") else year
         if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
             return "saison_id" not in query or query["saison_id"] == [str(year)]
         return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
@@ -429,7 +448,7 @@ def compare(dataset, sporting):
     if key == ("NO",1):
         from .regional_d1_documentary import summarize
         summarize(sporting)
-    if key in (("JP",1),("BR",1)):
+    if key in (("JP",1),("BR",1),("AR",1)):
         from .calendar_d1_documentary import summarize
         summarize(sporting)
     out = []
@@ -445,12 +464,19 @@ def compare(dataset, sporting):
                       (dated and stamp is not None and type(year) is int
                        and date(year,7,1) <= stamp < date(year+1,7,1)
                        and stamp <= parse_date(dataset["review_date"])))
+        block_code = code
+        if key == ("AR",1):
+            if type(year) is not int or not 2022 <= year <= 2026:
+                raise ValueError("Invalid Argentina season")
+            block_code, phase = ("AR1N","liga_profesional") if year <= 2024 else ("ARG1","apertura")
+            if (block.get("competition_code"),block.get("source_phase")) != (block_code,phase):
+                raise ValueError("Wrong Argentina competition or phase")
         if (type(year) is not int or counts[year,effective] != 1
             or not valid_kind
-            or (key in (("CN",1),("NO",1),("JP",1),("BR",1)) and (dated or block.get("displayed_season") != year))
+            or (key in (("CN",1),("NO",1),("JP",1),("BR",1),("AR",1)) and (dated or block.get("displayed_season") != year))
             or (key == ("JP",1) and year not in range(2021,2026))
             or (key == ("BR",1) and year not in range(2022,2027))
-            or not source_matches(block.get("source_url"), code, year, effective)
+            or not source_matches(block.get("source_url"), block_code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")
         values = {}
@@ -466,6 +492,7 @@ def compare(dataset, sporting):
         tables = [t for t in sporting.get("seasons", []) if t.get("season_start") == year
                   and t.get("division") == key[1]
                   and (t.get("stage") in ("regular_stage","regular_season")
+                       or (key == ("AR",1) and year >= 2025 and t.get("stage") == "annual_regular_group_stages")
                        or (key == ("CN",1) and year == 2021 and t.get("stage") == "overall_final"
                            and len(t.get("rows",[])) == 16 and all(r.get("played") == 22 for r in t["rows"]))
                        or (key in (("IT",1),("ES",1)) and t.get("stage") is None and len(t.get("rows",[])) == 20
@@ -533,6 +560,7 @@ def compare(dataset, sporting):
                 "rank_max":above+equal if roster_match else None})
         out.append({"country":key[0],"division":key[1],"season_start":year,
                     "source_url":block["source_url"],"source_access":block.get("source_access"),
+                    "source_phase":block.get("source_phase"),
                     "review_date":max(dataset["review_date"], sporting["review_date"]),
                     "effective_date":effective,"source_kind":kind,"historical_roster_matches_archive":roster_match,
                     "sporting_roster_source":tables[0]["source_url"] if len(tables)==1 else None,
@@ -581,7 +609,7 @@ def for_club(tables,country,division,names,years,cutoff):
         if len(rows)==1:
             output.append(dict(rows[0],season_start=t["season_start"],source_url=t["source_url"],
                 review_date=t["review_date"],effective_date=t["effective_date"],source_kind=t["source_kind"],
-                source_access=t["source_access"],
+                source_access=t["source_access"],source_phase=t.get("source_phase"),
                 historical_roster_matches_archive=t["historical_roster_matches_archive"],
                 comparison_clubs=t["market_clubs"],
                 missing_historical_clubs=t["missing_clubs"], extra_non_historical_clubs=t["extra_clubs"],
