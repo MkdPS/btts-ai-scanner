@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -129,6 +129,7 @@ def build(scope, cache, now, datasets=None):
                 certified_clubs=0,documented_opponents=0,resolved_profiles=0,
                 priority_review_queue=[],certified_leagues=0,production_activation=False,expert_validated_clubs=0)
     if not stamp or stamp>now or stamp.date()!=now.date():
+        report["external_roster_inventory"]=external_roster_inventory.summarize(ROOT,scope,[],now.date().isoformat())
         return report
     report["status"]="fresh_cache_observations"
     promotion_rules = d2_promotion_rules.load(ROOT,now.date().isoformat())
@@ -241,6 +242,7 @@ def build(scope, cache, now, datasets=None):
             clubs_with_documented_other_division_years=sum(bool(c.get("documented_other_division_years")) for c in clubs),
             clubs_with_market_gaps_explained_by_other_division=sum(bool(c.get("missing_market_years_explained_by_other_division")) for c in clubs),
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
+    report["external_roster_inventory"]=external_roster_inventory.summarize(ROOT,scope,report["leagues"],now.date().isoformat())
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
     report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)
     report["documented_opponents"]=sum(bool(c.get("documented_opponent")) for c in all_clubs)
