@@ -1,0 +1,36 @@
+{
+  "schema": "academy-roster-and-final-table-review-v1",
+  "country": "IT",
+  "division": 2,
+  "review_date": "2026-12-30",
+  "season": "2026/2027",
+  "league_id": "l_0jy5yE",
+  "source_report_commit": "367cb3123e74a17f0f4f92e6c6c26e3c5609b091",
+  "observed_provider_ids": 21,
+  "official_clubs": 20,
+  "official_roster_source": "https://www.lrvicenza.net/ufficializzato-il-calendario-di-serie-bkt-2026-2027/",
+  "identity_conflict": {
+    "names": ["Vicenza", "LR Vicenza"],
+    "provider_ids": ["t_0oRsTk", "t_3ve04n"],
+    "identity_sources": [
+      "https://www.lrvicenza.net/media-kit/",
+      "https://www.legab.it/seriebkt/squadra/lr-vicenza"
+    ],
+    "status": "both_held_pending_provider_identity_reconciliation",
+    "note": "The official calendar contains LR Vicenza and 19 distinct opponents. The club itself uses both Vicenza and LR Vicenza; no second club of that name is in the calendar. No provider ID is chosen, merged, removed, or assumed to have the correct fixture history."
+  },
+  "archived_final_table_crosscheck": {
+    "archive": "experiments/academy/italy_sporting_history.json",
+    "reviewed_fields": ["rank", "club", "played", "wins", "draws", "losses", "goals_for", "goals_against", "points"],
+    "matched_rows": 100,
+    "seasons": [
+      {"season_start": 2021, "rows": 20, "source_url": "https://www.rsssf.org/tablesi/ital2022.html"},
+      {"season_start": 2022, "rows": 20, "source_url": "https://www.rsssf.org/tablesi/ital2023.html"},
+      {"season_start": 2023, "rows": 20, "source_url": "https://www.rsssf.org/tablesi/ital2024.html", "independent_source": false},
+      {"season_start": 2024, "rows": 20, "source_url": "https://www.rsssf.org/tablesi/ital2025.html"},
+      {"season_start": 2025, "rows": 20, "source_url": "https://rsssf.org/tablesi/ital2026.html"}
+    ],
+    "note": "All 100 archived numerical rows and club names matched RSSSF's final regular-season tables; 2023/24 is a recheck of the same source, not independent corroboration. Existing historical archive reused, not duplicated. No five-season D2 continuity inferred for clubs missing one or more D2 seasons."
+  },
+  "production_activation": false
+}

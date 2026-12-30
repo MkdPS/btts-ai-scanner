@@ -89,6 +89,9 @@ ALIASES = {
     ("IT", 1, "Inter"): ("Inter Milan",),
     ("IT", 1, "Milan"): ("AC Milan",),
     ("IT", 1, "Atalanta"): ("Atalanta BC",),
+    # Official club and Serie B names; simultaneous provider IDs remain unresolved.
+    # See docs/italy-d2-roster-crosscheck-2026-12-30.json.
+    ("IT", 2, "Vicenza"): ("LR Vicenza", "L.R. Vicenza"),
     ("DK", 1, "FC København"): ("F.C. København",),
     ("DK", 1, "Silkeborg"): ("Silkeborg IF",),
     ("DK", 1, "Nordsjælland"): ("FC Nordsjælland",),
