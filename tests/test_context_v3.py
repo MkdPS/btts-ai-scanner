@@ -170,6 +170,11 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(p[0]["documented_other_division_years"],[YEARS[0]])
         self.assertFalse(p[0]["admission_use"])
         self.assertFalse(structural_opponent_priorities(dict(report,status="unavailable"),NOW))
+        from unittest.mock import patch
+        with patch("experiments.academy.context_v3.research_deferred_outside_gap", side_effect=lambda candidate,now: candidate["match_id"]=="m"):
+            remaining=structural_opponent_priorities(report,NOW)
+            self.assertEqual(remaining[0]["fixtures"],1)
+            self.assertEqual(remaining[0]["matches"][0]["match_id"],"m2")
         for change in ({"fixture_hold":"hold"},{"negative_top_evidence":True},
                        {"history_refresh_required":True},{"structural_status":"user_approved_level_ineligible"},
                        {"kickoff_datetime_utc":"2026-12-26T16:30:00Z"}):
@@ -205,3 +210,30 @@ class ContextTests(unittest.TestCase):
         v=official_context(r,s,now)
         self.assertIsNone(v["stake"])
         self.assertEqual(v["stake_diagnostic"]["status"],"no_eligible_strategic_boundary")
+
+    def test_research_deferral_is_fresh_and_advisory(self):
+        from experiments.academy.context_v3 import research_deferred_outside_gap, enrich
+        r,s,now=self.targeted_case()
+        s["standings"][2]["points"]=28
+        r["official_context_snapshot"]=s
+        self.assertTrue(research_deferred_outside_gap(r,now))
+        self.assertFalse(research_deferred_outside_gap(dict(r,official_context_snapshot=None),now))
+        self.assertFalse(research_deferred_outside_gap(dict(r,official_context_snapshot=dict(s,as_of="2026-12-26T05:30:00Z")),now))
+        # Never defer unknown gaps or a genuine eligible boundary.
+        s["standings"][2]["points"]=29
+        self.assertFalse(research_deferred_outside_gap(r,now))
+        s["standings"][2]["points"]=28
+        r.update(home_team="A",away_team="B",structural_status="structural_review_pending",
+                 structural_admission=False,missing=["stake","approved_structural_levels"])
+        r["structural_dossiers"]["home"].update(certified=False,certified_level=None)
+        league=r["research_identity"]["league_id"]
+        cache={"leagues":{league:{"teams":dict.fromkeys("ABCDEF",{})}}}
+        report={"status":"fresh","rows":[r]}
+        enrich(report,cache,{"snapshots":[s],"fixture_checks":[]},now)
+        self.assertEqual(report["structural_target_priorities"],[])
+        self.assertEqual(report["context_coverage"]["research_rows_deferred_outside_gap"],1)
+        self.assertIn("stake",r["missing"])
+        s["standings"][2]["points"]=29
+        enrich(report,cache,{"snapshots":[s],"fixture_checks":[]},now)
+        self.assertEqual(len(report["structural_target_priorities"]),1)
+        self.assertNotIn("research_rows_deferred_outside_gap",report["context_coverage"])
