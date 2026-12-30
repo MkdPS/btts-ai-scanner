@@ -390,6 +390,16 @@ AR_ALIASES = {
 }
 CONFIG[("AR",1)] = ("ARG1","argentina_d1_sporting_history.json",AR_ALIASES)
 
+CY_ALIASES = {
+    "Omonia Nikosia":"Omonia Nicosia", "APOEL Nikosia":"APOEL Nicosia", "AEK Larnaka":"AEK Larnaca",
+    "Olympiakos Nikosia":"Olympiakos Nicosia", "Krasava ENY":"FC Krasava ENY Dig. Ipsona",
+    "Akritas Chloraka":"Akritas Chlorakas", "Enosis Neon Paralimni":"Enosi Neon Paralimniou",
+    "Karmiotissa FC":"Karmiotissa Pano Polemidion", "Nea Salamina Famagusta":"Nea Salamina Ammakhostou",
+    "Omonia 29th May":"ALS Omonia 29th May", "Doxa Katokopia":"Doxa Katokopias",
+    "AEZ Zakaki (1956-2026)":"AEZ Zakakiou", "PAEEK Kyrenia":"PAEEK",
+}
+CONFIG[("CY",1)] = ("ZYP1","cyprus_d1_sporting_history.json",CY_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -445,7 +455,7 @@ def compare(dataset, sporting):
         raise ValueError("Competition mismatch")
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
-    if key == ("NO",1):
+    if key in (("NO",1),("CY",1)):
         from .regional_d1_documentary import summarize
         summarize(sporting)
     if key in (("JP",1),("BR",1),("AR",1)):
