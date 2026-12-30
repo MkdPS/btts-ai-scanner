@@ -1,0 +1,32 @@
+name: Provider access diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostic/provider-access-2026-12-30
+    paths:
+      - ".github/workflows/provider-access-check.yml"
+permissions:
+  contents: read
+concurrency:
+  group: provider-access-diagnostic
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run isolated unit tests
+        run: python -m unittest discover -s tests -p test_provider_access_probe.py -v
+      - name: Check provider access once without exposing tokens
+        env:
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+          APIFOOTBALL_API_KEY: ${{ secrets.APIFOOTBALL_API_KEY }}
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python -m experiments.academy.provider_access_probe
