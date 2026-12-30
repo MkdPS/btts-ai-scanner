@@ -273,6 +273,21 @@ def verified_fixture(row, check, now):
     except (TypeError,KeyError,AttributeError,ValueError):
         return False
 
+
+def research_deferred_outside_gap(row, now):
+    """Suppress only optional documentary work for a freshly proven gap.
+    The admission decision and the standing structural inventory stay intact.
+    Missing/expired/conflicting evidence must never suppress research.
+    """
+    snapshot = row.get("official_context_snapshot")
+    if not isinstance(snapshot, dict):
+        return False
+    current = official_context(row, snapshot, now)
+    diagnostic = current.get("stake_diagnostic") or {}
+    return (current.get("fixture") is True and current.get("stake") is None
+            and diagnostic.get("status") == "outside_approved_gap")
+
+
 def structural_opponent_priorities(report,now):
     """Prioritise unresolved opponents of certified targets; never classify clubs."""
     if report.get("status")!="fresh":
@@ -284,6 +299,7 @@ def structural_opponent_priorities(report,now):
                     or row.get("structural_admission") is True
                     or row.get("fixture_hold") or row.get("negative_top_evidence")
                     or row.get("history_refresh_required") is True
+                    or research_deferred_outside_gap(row,now)
                     or row.get("method") not in ("team_goal","ldem")
                     or row.get("side") not in ("home","away")):
                 continue
@@ -383,7 +399,10 @@ def enrich(report,cache,registry,now):
         counts["fixture_verified"]+=auto["fixture"] is True or bool(r["official_fixture_check"])
         counts["stake_verified"]+=auto["stake"] is True
         target=r.get("structural_dossiers",{}).get(r["side"],{})
-        if r.get("structural_status")=="structural_review_pending" and not target.get("certified") and not target.get("ordinary_opponent_profile"):
+        deferred = research_deferred_outside_gap(r,now)
+        if deferred:
+            counts["research_rows_deferred_outside_gap"] += 1
+        if not deferred and r.get("structural_status")=="structural_review_pending" and not target.get("certified") and not target.get("ordinary_opponent_profile"):
             key=(league,ident[r["side"]+"_team_id"])
             p=priorities.setdefault(key,dict(club=r[r["side"]+"_team"],league_id=league,team_id=key[1],division=r["division"],
                 approved_level=target.get("user_approved_level"),pending=target.get("pending",[]),candidates=0,methods=[],first_kickoff=r["kickoff_datetime_utc"]))
