@@ -10,3 +10,23 @@ class AustriaStructuralEvidenceTest(unittest.TestCase):
             self.assertTrue(t["historical_roster_matches_archive"])
             self.assertEqual(t["market_clubs"], 12)
             self.assertIsNone(t["effective_date"])
+
+    def test_explicit_user_approved_four_exact_profiles(self):
+        from experiments.academy.structural_dossiers_v3 import dossier, load, expert_documented_level
+        from experiments.academy.opponent_profiles import bound
+        data=load()
+        for name,tid,level in (("LASK","t_1ta56l","TOP3"),("Rapid Wien","t_3A58ap","TOP3"),
+                               ("Austria Wien","t_1AVPg7","TOP4"),("Wolfsberger AC","t_2rbgXI","HORS_TOP")):
+            d=dossier("AT",1,name,"2026/2027","2026-12-30",data)
+            self.assertEqual(d["user_expert_validation"]["expert_classification"],level)
+            self.assertFalse(d["certified"])
+            d.update(league_id="l_3zsMpo",team_id=tid,season="2026/2027")
+            ident={"league_id":"l_3zsMpo","season":"2026/2027","home_team_id":tid}
+            self.assertEqual(expert_documented_level(d,ident,"home"),level)
+            self.assertIsNone(expert_documented_level(d,dict(ident,home_team_id="wrong"),"home"))
+            self.assertIsNone(dossier("AT",1,name,"2026/2027","2026-12-29",data)["user_expert_validation"])
+            if level=="HORS_TOP":
+                self.assertTrue(bound(d,"l_3zsMpo",tid,"2026/2027"))
+                self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
+            else:
+                self.assertIsNone(d["ordinary_opponent_profile"])

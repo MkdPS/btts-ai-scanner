@@ -79,6 +79,8 @@ def verify(d, registry, cutoff):
     # This separately dated batch requires the exact explicit user decision,
     # including identity; not the automatic no-European-entry policy.
     extra = (registry.get("user_approved_es_de_batch", []) + registry.get("user_approved_es_de_eight_batch", []) + registry.get("user_approved_fr_it_nl_batch", []) + registry.get("user_approved_six_leagues_batch", [])) if cutoff >= "2026-12-28" else []
+    if cutoff >= "2026-12-30":
+        extra += registry.get("user_approved_at_batch", [])
     rows=[r for r in registry.get("clubs",[])+extra if r.get("country")==d["country"]
           and r.get("club") in names(d["country"],1,d["club"])]
     if not rows:
@@ -97,8 +99,9 @@ def verify(d, registry, cutoff):
     if r in extra:
         e=d.get("user_expert_validation") or {}
         decision=d.get("recorded_decision") or {}
-        if (r.get("review_date")!="2026-12-28"
-                or r.get("profile_basis") not in ("user_approved_es_de_fourteen_2026-12-28", "user_approved_es_de_eight_exceptions_2026-12-28", "user_approved_fr_it_nl_nineteen_2026-12-28", "user_approved_six_leagues_twenty_five_2026-12-28")
+        expected_date="2026-12-30" if r.get("profile_basis")=="user_approved_austria_four_2026-12-30" else "2026-12-28"
+        if (r.get("review_date")!=expected_date
+                or r.get("profile_basis") not in ("user_approved_es_de_fourteen_2026-12-28", "user_approved_es_de_eight_exceptions_2026-12-28", "user_approved_fr_it_nl_nineteen_2026-12-28", "user_approved_six_leagues_twenty_five_2026-12-28", "user_approved_austria_four_2026-12-30")
                 or r.get("classification")!="HORS_TOP" or r.get("weak_opponent_automatically") is not False
                 or e.get("expert_classification")!="HORS_TOP"
                 or e.get("decision_reference")!=r.get("decision_reference")
