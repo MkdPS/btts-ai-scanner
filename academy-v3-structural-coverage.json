@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-30T19:35:44.353305+00:00",
+  "updated_at": "2026-12-30T19:39:10.719206+00:00",
   "cache_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -74030,9 +74030,16 @@
           "team_id": "t_1AVPg7",
           "club": "Austria Wien",
           "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "priority": "approved_decision",
+          "approved_level": "TOP4",
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_austria_four_2026-12-30",
+            "league_id": "l_3zsMpo",
+            "team_id": "t_1AVPg7",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -74261,9 +74268,16 @@
           "team_id": "t_1ta56l",
           "club": "LASK",
           "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "priority": "approved_decision",
+          "approved_level": "TOP3",
+          "user_expert_validation": {
+            "expert_classification": "TOP3",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_austria_four_2026-12-30",
+            "league_id": "l_3zsMpo",
+            "team_id": "t_1ta56l",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -74768,10 +74782,17 @@
         {
           "team_id": "t_2rbgXI",
           "club": "Wolfsberger AC",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_austria_four_2026-12-30",
+            "league_id": "l_3zsMpo",
+            "team_id": "t_2rbgXI",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -74850,14 +74871,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_austria_four_2026-12-30",
           "archived_market_count": 1,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -75263,9 +75280,16 @@
           "team_id": "t_3A58ap",
           "club": "Rapid Wien",
           "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "priority": "approved_decision",
+          "approved_level": "TOP3",
+          "user_expert_validation": {
+            "expert_classification": "TOP3",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_austria_four_2026-12-30",
+            "league_id": "l_3zsMpo",
+            "team_id": "t_3A58ap",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -76444,9 +76468,9 @@
       "observed_teams": 12,
       "coverage": {
         "identities_resolved": 12,
-        "documented_opponents": 3,
+        "documented_opponents": 4,
         "automatic_hors_top": 3,
-        "resolved_profiles": 5,
+        "resolved_profiles": 6,
         "delegated_top": 2,
         "five_single_rank_years": 9,
         "five_consistent_stage_years": 9,
@@ -76455,7 +76479,7 @@
         "final_rank_market_review_ready": 9,
         "ten_official_final_years": 0,
         "sporting_screen": 2,
-        "approved_decisions": 0,
+        "approved_decisions": 3,
         "market_evidence": 12,
         "five_comparable_market_years": 9,
         "market_requirement_documented": 9,
@@ -109868,135 +109892,17 @@
     }
   ],
   "certified_clubs": 88,
-  "documented_opponents": 97,
-  "resolved_profiles": 185,
+  "documented_opponents": 98,
+  "resolved_profiles": 186,
   "priority_review_queue": [
-    {
-      "country": "AE",
-      "division": 1,
-      "league_id": "l_0aEfof",
-      "team_id": "t_1TNOYL",
-      "club": "Al Jazira",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": {
-        "archive": "docs/uae-afc-delegated-review-2026-12-29.json",
-        "reviewed_at": "2026-12-29",
-        "edition_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "observed_entries": [
-          {
-            "edition_start": 2022,
-            "entry": "AFC_CL",
-            "sources": [
-              "https://www.the-afc.com/en/club/afc_champions_league_elite/archive/2022.html",
-              "https://www.rsssf.org/tablesa/ascup2022.html",
-              "https://assets.the-afc.com/AFC_Cup_2022/Downloads/AFC-Cup%E2%84%A2-2022-Flowchart.pdf#page=1",
-              "https://www.the-afc.com/en/club/afc_champions_league/news/playoff_baniyas_uae_v_fc_nasaf_uzb_1.html"
-            ]
-          }
-        ],
-        "absence_is_not_proof": true,
-        "admission_use": false
-      },
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2022.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 21.51,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2021"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2023.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 25.84,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2022"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 8,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2024.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 25.82,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2023"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 7,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2025.html",
-            "market_rank": [
-              6,
-              6
-            ],
-            "market_eur_m": 33.21,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2024"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2026.html",
-            "market_rank": [
-              1,
-              1
-            ],
-            "market_eur_m": 49.08,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2025"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": []
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
     {
       "country": "AT",
       "division": 1,
       "league_id": "l_3zsMpo",
       "team_id": "t_1AVPg7",
       "club": "Austria Wien",
-      "tier": 2,
-      "approved_level": null,
+      "tier": 1,
+      "approved_level": "TOP4",
       "pending": [
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
@@ -110135,8 +110041,8 @@
       "league_id": "l_3zsMpo",
       "team_id": "t_1ta56l",
       "club": "LASK",
-      "tier": 2,
-      "approved_level": null,
+      "tier": 1,
+      "approved_level": "TOP3",
       "pending": [
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
@@ -110275,8 +110181,8 @@
       "league_id": "l_3zsMpo",
       "team_id": "t_3A58ap",
       "club": "Rapid Wien",
-      "tier": 2,
-      "approved_level": null,
+      "tier": 1,
+      "approved_level": "TOP3",
       "pending": [
         "stable_historical_identity_and_final_stages",
         "titles_qualifications_and_transitions",
@@ -110410,11 +110316,11 @@
       ]
     },
     {
-      "country": "AT",
+      "country": "AE",
       "division": 1,
-      "league_id": "l_3zsMpo",
-      "team_id": "t_2rbgXI",
-      "club": "Wolfsberger AC",
+      "league_id": "l_0aEfof",
+      "team_id": "t_1TNOYL",
+      "club": "Al Jazira",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -110423,7 +110329,31 @@
         "independent_structural_certification"
       ],
       "missing_market_years": [],
-      "archived_afc_entry_evidence": null,
+      "archived_afc_entry_evidence": {
+        "archive": "docs/uae-afc-delegated-review-2026-12-29.json",
+        "reviewed_at": "2026-12-29",
+        "edition_years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "observed_entries": [
+          {
+            "edition_start": 2022,
+            "entry": "AFC_CL",
+            "sources": [
+              "https://www.the-afc.com/en/club/afc_champions_league_elite/archive/2022.html",
+              "https://www.rsssf.org/tablesa/ascup2022.html",
+              "https://assets.the-afc.com/AFC_Cup_2022/Downloads/AFC-Cup%E2%84%A2-2022-Flowchart.pdf#page=1",
+              "https://www.the-afc.com/en/club/afc_champions_league/news/playoff_baniyas_uae_v_fc_nasaf_uzb_1.html"
+            ]
+          }
+        ],
+        "absence_is_not_proof": true,
+        "admission_use": false
+      },
       "archived_review_facts": {
         "seasons": [
           {
@@ -110431,115 +110361,69 @@
             "division": 1,
             "final_rank": 4,
             "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tableso/oost2022.html",
+            "final_source_url": "https://www.rsssf.org/tablesu/uae2022.html",
             "market_rank": [
-              6,
-              6
+              7,
+              7
             ],
-            "market_eur_m": 20.48,
-            "market_source_url": "https://www.transfermarkt.at/bundesliga/startseite/wettbewerb/A1/saison_id/2021"
+            "market_eur_m": 21.51,
+            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2021"
           },
           {
             "season_start": 2022,
             "division": 1,
-            "final_rank": 7,
+            "final_rank": 5,
             "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tableso/oost2023.html",
+            "final_source_url": "https://www.rsssf.org/tablesu/uae2023.html",
             "market_rank": [
-              6,
-              6
+              5,
+              5
             ],
-            "market_eur_m": 18.45,
-            "market_source_url": "https://www.transfermarkt.at/bundesliga/startseite/wettbewerb/A1/saison_id/2022"
+            "market_eur_m": 25.84,
+            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2022"
           },
           {
             "season_start": 2023,
-            "division": 1,
-            "final_rank": 7,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tableso/oost2024.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 23.18,
-            "market_source_url": "https://www.transfermarkt.at/bundesliga/startseite/wettbewerb/A1/saison_id/2023"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tableso/oost2025.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 36.38,
-            "market_source_url": "https://www.transfermarkt.at/bundesliga/startseite/wettbewerb/A1/saison_id/2024"
-          },
-          {
-            "season_start": 2025,
             "division": 1,
             "final_rank": 8,
             "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tableso/oost2026.html",
+            "final_source_url": "https://www.rsssf.org/tablesu/uae2024.html",
             "market_rank": [
-              5,
-              5
+              7,
+              7
             ],
-            "market_eur_m": 34.67,
-            "market_source_url": "https://www.transfermarkt.at/bundesliga/startseite/wettbewerb/A1/saison_id/2025"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": [
-          {
-            "season_start": 2021,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://bkassies.nl/uefabackup/history/qual2021.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-29",
-            "archive": "docs/european-qualification-at-2026-12-29.json"
-          },
-          {
-            "season_start": 2022,
-            "listed_qualified": true,
-            "entry_stage": "ECL-Q3",
-            "source_url": "https://bkassies.nl/uefabackup/history/qual2022.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-29",
-            "archive": "docs/european-qualification-at-2026-12-29.json"
-          },
-          {
-            "season_start": 2023,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://kassiesa.net/uefa/history/qual2023.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-29",
-            "archive": "docs/european-qualification-at-2026-12-29.json"
+            "market_eur_m": 25.82,
+            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2023"
           },
           {
             "season_start": 2024,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://kassiesa.net/uefa/history/qual2024.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-29",
-            "archive": "docs/european-qualification-at-2026-12-29.json"
+            "division": 1,
+            "final_rank": 7,
+            "final_stage": "overall_final",
+            "final_source_url": "https://www.rsssf.org/tablesu/uae2025.html",
+            "market_rank": [
+              6,
+              6
+            ],
+            "market_eur_m": 33.21,
+            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2024"
           },
           {
             "season_start": 2025,
-            "listed_qualified": true,
-            "entry_stage": "EL-Q3",
-            "source_url": "https://kassiesa.net/uefa/history/qual2025.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-29",
-            "archive": "docs/european-qualification-at-2026-12-29.json"
+            "division": 1,
+            "final_rank": 4,
+            "final_stage": "overall_final",
+            "final_source_url": "https://www.rsssf.org/tablesu/uae2026.html",
+            "market_rank": [
+              1,
+              1
+            ],
+            "market_eur_m": 49.08,
+            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2025"
           }
-        ]
+        ],
+        "admission_use": false,
+        "european_entry_coverage": []
       },
       "available_final_years": [
         2021,
@@ -112384,7 +112268,7 @@
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 85,
+  "expert_validated_clubs": 89,
   "external_roster_inventory": {
     "mode": "documentary_only",
     "archive": "docs/external-d1-rosters-2026-12-30.json",
@@ -127183,12 +127067,12 @@
     },
     "coverage": {
       "identities_resolved": 425,
-      "documented_opponents": 97,
-      "resolved_profiles": 185,
+      "documented_opponents": 98,
+      "resolved_profiles": 186,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 209,
-      "approved_decisions": 81,
+      "approved_decisions": 84,
       "market_evidence": 378,
       "five_comparable_market_years": 209,
       "market_requirement_documented": 209,
@@ -127215,5 +127099,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "d407e41abb25dc4347c0ed88898ab45fefcc3634"
+  "archive_commit": "1fd40991475cf8acf349d2f9a0d9929b8a4b7400"
 }
