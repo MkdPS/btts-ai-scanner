@@ -68,15 +68,8 @@ def recurrence(d):
     return result
 
 
-def d2_review_evidence(d, rules=None):
-    """Expose the exact completed-season evidence for independent D2 review.
-
-    A comparable D2 table is not a reviewed promotion equivalence. Missing
-    seasons in another division are routed to cross-tier review, never imputed.
-    This is documentary routing only; no strict classifier consumes it.
-    """
-    rules = rules or {}
-    seasons = []
+def completed_season_evidence(d):
+    """Reuse exact archived facts, with ambiguous observations left unknown."""
     for year in d["expected_seasons"]:
         finals = [r for r in d["official_final_observations"] + d["secondary_final_observations"]
                   if r["season"] == year]
@@ -87,6 +80,35 @@ def d2_review_evidence(d, rules=None):
         final = finals[0] if len(finals) == 1 else None
         valuation = market[0] if len(market) == 1 else None
         membership = path[0] if len(path) == 1 else None
+        yield year, final, valuation, membership
+
+
+def priority_facts(d):
+    """Documentary facts for a reviewer; not a category or admission rule."""
+    seasons=[]
+    for year,final,valuation,membership in completed_season_evidence(d):
+        seasons.append(dict(season_start=year,
+            division=membership["division"] if membership else (d["division"] if final and valuation else None),
+            final_rank=final["rank"] if final else None,
+            final_stage=final["stage"] if final else None,
+            final_source_url=final["source_url"] if final else None,
+            market_rank=[valuation["rank_min"],valuation["rank_max"]] if valuation else None,
+            market_eur_m=valuation["eur_m"] if valuation else None,
+            market_source_url=valuation["source_url"] if valuation else None))
+    return dict(seasons=seasons,admission_use=False,
+                european_entry_coverage=d.get("european_qualification_coverage",[]))
+
+
+def d2_review_evidence(d, rules=None):
+    """Expose the exact completed-season evidence for independent D2 review.
+
+    A comparable D2 table is not a reviewed promotion equivalence. Missing
+    seasons in another division are routed to cross-tier review, never imputed.
+    This is documentary routing only; no strict classifier consumes it.
+    """
+    rules = rules or {}
+    seasons = []
+    for year,final,valuation,membership in completed_season_evidence(d):
         other = membership is not None and membership["division"] != 2
         if other:
             status = "cross_tier_equivalence_required"
@@ -134,6 +156,7 @@ def build(scope, cache, now, datasets=None):
     report["status"]="fresh_cache_observations"
     promotion_rules = d2_promotion_rules.load(ROOT,now.date().isoformat())
     observed_decisions=set()
+    review_facts={}
     entries=scope["rows"]
     keys=Counter((r["country"],r["division"]) for r in entries)
     ids=Counter(r.get("provider_id") for r in entries if r.get("provider_id"))
@@ -188,6 +211,8 @@ def build(scope, cache, now, datasets=None):
                 observed_decisions.add((country,division,decision["club"]))
             priority="approved_decision" if d["user_approved_level"] else (
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
+            if not resolved and (priority!="standard" or d["final_rank_market_review_ready"]):
+                review_facts[(provider,tid)]=priority_facts(d)
             league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "documented_opponent" if opponent else "review_pending",priority=priority,
                 approved_level=d["user_approved_level"],user_expert_validation=expert,rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
@@ -286,6 +311,7 @@ def build(scope, cache, now, datasets=None):
                 tier=tier,approved_level=c.get("approved_level"),pending=c["structural_pending"],
                 missing_market_years=c["missing_market_years"],
                 archived_afc_entry_evidence=c.get("archived_afc_entry_evidence"),
+                archived_review_facts=review_facts.get((league["provider_id"],c["team_id"])),
                 available_final_years=sorted(set(c["official_final_years"])|set(c["secondary_final_years"]))))
     report["priority_review_queue"]=sorted(queue,key=lambda r:(r["tier"],r["country"],r["division"],r["club"]))
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
