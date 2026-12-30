@@ -652,3 +652,40 @@ class NetherlandsDailyCrosscheckTests(unittest.TestCase):
                           previous=previous,spec=spec)[spec.report_key]["independent_api"]
         self.assertTrue(result["cache_hit"])
         self.assertEqual(result["matching_clubs"],18)
+
+
+class ChampionshipDailyCrosscheckTests(unittest.TestCase):
+    def setUp(self):
+        # Actual local archive from 2026-12-30; synthetic provider-format rows.
+        self.local=json.loads(r'''{"season":"2026/2027","standings":[{"team_id":"t_2LAIkv","team_name":"Middlesbrough","rank_min":1,"rank_max":1,"played":24,"wins":14,"draws":6,"losses":4,"goals_for":44,"goals_against":27,"goal_difference":17,"points":48,"administrative_delta":0},{"team_id":"t_1EHNP6","team_name":"Stoke City","rank_min":2,"rank_max":2,"played":24,"wins":14,"draws":3,"losses":7,"goals_for":36,"goals_against":27,"goal_difference":9,"points":45,"administrative_delta":0},{"team_id":"t_18kSmS","team_name":"Wolverhampton Wanderers","rank_min":3,"rank_max":3,"played":24,"wins":12,"draws":8,"losses":4,"goals_for":40,"goals_against":26,"goal_difference":14,"points":44,"administrative_delta":0},{"team_id":"t_2GnleH","team_name":"West Bromwich Albion","rank_min":4,"rank_max":4,"played":24,"wins":12,"draws":7,"losses":5,"goals_for":34,"goals_against":26,"goal_difference":8,"points":43,"administrative_delta":0},{"team_id":"t_3RXU7k","team_name":"Birmingham City","rank_min":5,"rank_max":6,"played":24,"wins":11,"draws":6,"losses":7,"goals_for":42,"goals_against":30,"goal_difference":12,"points":39,"administrative_delta":0},{"team_id":"t_4YyS8J","team_name":"Southampton","rank_min":5,"rank_max":6,"played":24,"wins":11,"draws":6,"losses":7,"goals_for":41,"goals_against":32,"goal_difference":9,"points":39,"administrative_delta":0},{"team_id":"t_4LT5Yy","team_name":"West Ham United","rank_min":7,"rank_max":7,"played":24,"wins":10,"draws":8,"losses":6,"goals_for":48,"goals_against":29,"goal_difference":19,"points":38,"administrative_delta":0},{"team_id":"t_2SNuEh","team_name":"Swansea City","rank_min":8,"rank_max":8,"played":24,"wins":10,"draws":7,"losses":7,"goals_for":39,"goals_against":32,"goal_difference":7,"points":37,"administrative_delta":0},{"team_id":"t_17wRA8","team_name":"Sheffield United","rank_min":9,"rank_max":10,"played":24,"wins":9,"draws":9,"losses":6,"goals_for":36,"goals_against":28,"goal_difference":8,"points":36,"administrative_delta":0},{"team_id":"t_45x9GW","team_name":"Norwich City","rank_min":9,"rank_max":10,"played":24,"wins":10,"draws":6,"losses":8,"goals_for":46,"goals_against":34,"goal_difference":12,"points":36,"administrative_delta":0},{"team_id":"t_1YgWVR","team_name":"Wrexham","rank_min":11,"rank_max":11,"played":24,"wins":9,"draws":8,"losses":7,"goals_for":28,"goals_against":26,"goal_difference":2,"points":35,"administrative_delta":0},{"team_id":"t_19qFjE","team_name":"Queens Park Rangers","rank_min":12,"rank_max":12,"played":24,"wins":8,"draws":10,"losses":6,"goals_for":34,"goals_against":29,"goal_difference":5,"points":34,"administrative_delta":0},{"team_id":"t_3x7xvo","team_name":"Bolton Wanderers","rank_min":13,"rank_max":13,"played":24,"wins":10,"draws":3,"losses":11,"goals_for":38,"goals_against":44,"goal_difference":-6,"points":33,"administrative_delta":0},{"team_id":"t_1xlP0n","team_name":"Blackburn Rovers","rank_min":14,"rank_max":14,"played":24,"wins":9,"draws":5,"losses":10,"goals_for":32,"goals_against":36,"goal_difference":-4,"points":32,"administrative_delta":0},{"team_id":"t_1RYJBe","team_name":"Cardiff City","rank_min":15,"rank_max":15,"played":24,"wins":8,"draws":7,"losses":9,"goals_for":44,"goals_against":45,"goal_difference":-1,"points":31,"administrative_delta":0},{"team_id":"t_107Djm","team_name":"Portsmouth","rank_min":16,"rank_max":17,"played":24,"wins":8,"draws":6,"losses":10,"goals_for":29,"goals_against":32,"goal_difference":-3,"points":30,"administrative_delta":0},{"team_id":"t_4KTkpO","team_name":"Millwall","rank_min":16,"rank_max":17,"played":24,"wins":8,"draws":6,"losses":10,"goals_for":35,"goals_against":38,"goal_difference":-3,"points":30,"administrative_delta":0},{"team_id":"t_2JTPLO","team_name":"Charlton Athletic","rank_min":18,"rank_max":18,"played":24,"wins":7,"draws":7,"losses":10,"goals_for":24,"goals_against":33,"goal_difference":-9,"points":28,"administrative_delta":0},{"team_id":"t_23E4u0","team_name":"Lincoln City","rank_min":19,"rank_max":20,"played":24,"wins":5,"draws":7,"losses":12,"goals_for":22,"goals_against":38,"goal_difference":-16,"points":22,"administrative_delta":0},{"team_id":"t_35ZYcd","team_name":"Watford","rank_min":19,"rank_max":20,"played":24,"wins":5,"draws":7,"losses":12,"goals_for":26,"goals_against":42,"goal_difference":-16,"points":22,"administrative_delta":0},{"team_id":"t_0S9tP7","team_name":"Derby County","rank_min":21,"rank_max":21,"played":24,"wins":4,"draws":9,"losses":11,"goals_for":23,"goals_against":40,"goal_difference":-17,"points":21,"administrative_delta":0},{"team_id":"t_0VMURm","team_name":"Burnley","rank_min":22,"rank_max":23,"played":24,"wins":3,"draws":11,"losses":10,"goals_for":32,"goals_against":45,"goal_difference":-13,"points":20,"administrative_delta":0},{"team_id":"t_4ACpEL","team_name":"Bristol City","rank_min":22,"rank_max":23,"played":24,"wins":5,"draws":5,"losses":14,"goals_for":21,"goals_against":45,"goal_difference":-24,"points":20,"administrative_delta":0},{"team_id":"t_3KJoux","team_name":"Preston North End","rank_min":24,"rank_max":24,"played":24,"wins":4,"draws":7,"losses":13,"goals_for":29,"goals_against":39,"goal_difference":-10,"points":19,"administrative_delta":0}]}''')
+        self.spec=mod.CHAMPIONSHIP
+        self.payload={"competition":{"code":"ELC","type":"LEAGUE"},
+            "season":{"startDate":"2026-08-01","endDate":"2027-06-01"},
+            "standings":[{"type":"TOTAL","group":None,"table":[
+                {"position":i,"team":{"id":i,"name":self.spec.aliases[r["team_name"]][0]},
+                 **{field:r[k] for k,field in zip(mod.FIELDS[:-1],mod.API_FIELDS)}}
+                for i,r in enumerate(self.local["standings"],1)]}]}
+        self.report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{self.spec.league:self.local}},"rows":[],"production_selections":0}
+
+    def enrich(self, previous=None, fetch=None):
+        return mod.enrich(self.report,NOW,"token",fetch or (lambda _:self.payload),
+                          previous=previous,spec=self.spec)[self.spec.report_key]["independent_api"]
+
+    def test_exact_24_club_roster_and_cache(self):
+        self.assertEqual(self.spec.source,"https://api.football-data.org/v4/competitions/ELC/standings")
+        result=self.enrich()
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",24))
+        self.assertTrue(result["season_explicitly_verified"])
+        self.assertFalse(result["admission_use"])
+        self.assertEqual(self.report["production_selections"],0)
+        cached=self.enrich(copy.deepcopy(self.report),lambda _:self.fail("no duplicate daily request"))
+        self.assertTrue(cached["cache_hit"])
+        self.assertEqual(cached["matching_clubs"],24)
+
+    def test_wrong_competition_and_missing_club_fail_closed(self):
+        self.payload["competition"]["code"]="PL"
+        self.assertEqual(self.enrich()["reason"],"wrong_competition")
+        self.payload["competition"]["code"]="ELC"
+        self.payload["standings"][0]["table"].pop()
+        self.assertEqual(self.enrich()["reason"],"incomplete_table")
