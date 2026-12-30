@@ -124,3 +124,23 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
         result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]["independent_api"]
         self.assertEqual(result["reason"],"validation_failed")
         self.assertNotIn("secret",json.dumps(result))
+
+    def test_unique_labeled_regular_season_full_table(self):
+        total=self.payload["standings"][0]
+        total.update(group="Season standing label",stage="REGULAR_SEASON")
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",18))
+
+    def test_labeled_table_requires_regular_season_and_full_roster(self):
+        total=self.payload["standings"][0]
+        total.update(group="Season standing label",stage="GROUP_STAGE")
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
+        total.update(group="GROUP_A",stage="REGULAR_SEASON")
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
+        total["group"]="Season standing label"
+        total["table"].pop()
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"incomplete_table")
+
+    def test_multiple_totals_still_rejected(self):
+        self.payload["standings"].append(copy.deepcopy(self.payload["standings"][0]))
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
