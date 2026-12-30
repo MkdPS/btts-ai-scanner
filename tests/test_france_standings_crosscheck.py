@@ -466,3 +466,57 @@ class APIFootballCrosscheckTests(unittest.TestCase):
             self.fail("must stop after provider rate limit")
         result=mod.enrich(report,NOW,"secret",no_fetch,spec=mod.SWITZERLAND)[mod.SWITZERLAND.report_key]["independent_api"]
         self.assertEqual(result["reason"],"provider_daily_rate_limit")
+
+
+    def test_authenticated_belgian_snapshot_2026_12_30(self):
+        # Sanitized numeric snapshot and exact names from the one-off diagnostic.
+        fixture=json.loads("""
+{"local":{"season":"2026/2027","standings":[
+{"team_id":"t_3pK6v1","team_name":"Union St.Gilloise","played":16,"wins":13,"draws":3,"losses":0,"goals_for":43,"goals_against":10,"points":42,"administrative_delta":0,"goal_difference":33,"rank_min":1,"rank_max":1},
+{"team_id":"t_1mTmMO","team_name":"Club Brugge","played":16,"wins":11,"draws":3,"losses":2,"goals_for":39,"goals_against":18,"points":36,"administrative_delta":0,"goal_difference":21,"rank_min":2,"rank_max":2},
+{"team_id":"t_2J5yFC","team_name":"Anderlecht","played":16,"wins":10,"draws":3,"losses":3,"goals_for":23,"goals_against":14,"points":32,"administrative_delta":-1,"goal_difference":9,"rank_min":3,"rank_max":4},
+{"team_id":"t_3CeUfH","team_name":"Gent","played":16,"wins":10,"draws":2,"losses":4,"goals_for":28,"goals_against":15,"points":32,"administrative_delta":0,"goal_difference":13,"rank_min":3,"rank_max":4},
+{"team_id":"t_3UiOcj","team_name":"Sporting Charleroi","played":16,"wins":9,"draws":3,"losses":4,"goals_for":32,"goals_against":23,"points":30,"administrative_delta":0,"goal_difference":9,"rank_min":5,"rank_max":5},
+{"team_id":"t_3o2Gex","team_name":"Genk","played":16,"wins":6,"draws":4,"losses":6,"goals_for":27,"goals_against":23,"points":22,"administrative_delta":0,"goal_difference":4,"rank_min":6,"rank_max":6},
+{"team_id":"t_0BmLrB","team_name":"SK Beveren","played":16,"wins":6,"draws":3,"losses":7,"goals_for":19,"goals_against":24,"points":21,"administrative_delta":0,"goal_difference":-5,"rank_min":7,"rank_max":9},
+{"team_id":"t_0xsWjs","team_name":"Standard Liège","played":16,"wins":6,"draws":3,"losses":7,"goals_for":25,"goals_against":27,"points":21,"administrative_delta":0,"goal_difference":-2,"rank_min":7,"rank_max":9},
+{"team_id":"t_2Ylrj9","team_name":"Lommel","played":16,"wins":5,"draws":6,"losses":5,"goals_for":21,"goals_against":20,"points":21,"administrative_delta":0,"goal_difference":1,"rank_min":7,"rank_max":9},
+{"team_id":"t_0n3xxl","team_name":"Zulte Waregem","played":16,"wins":5,"draws":4,"losses":7,"goals_for":24,"goals_against":29,"points":19,"administrative_delta":0,"goal_difference":-5,"rank_min":10,"rank_max":11},
+{"team_id":"t_4GqgXb","team_name":"Cercle Brugge","played":16,"wins":5,"draws":4,"losses":7,"goals_for":22,"goals_against":29,"points":19,"administrative_delta":0,"goal_difference":-7,"rank_min":10,"rank_max":11},
+{"team_id":"t_0wF6Y2","team_name":"Westerlo","played":16,"wins":5,"draws":3,"losses":8,"goals_for":30,"goals_against":37,"points":18,"administrative_delta":0,"goal_difference":-7,"rank_min":12,"rank_max":13},
+{"team_id":"t_11R95l","team_name":"St.Truiden","played":16,"wins":4,"draws":6,"losses":6,"goals_for":36,"goals_against":32,"points":18,"administrative_delta":0,"goal_difference":4,"rank_min":12,"rank_max":13},
+{"team_id":"t_3rAYPk","team_name":"OH Leuven","played":16,"wins":4,"draws":5,"losses":7,"goals_for":16,"goals_against":21,"points":17,"administrative_delta":0,"goal_difference":-5,"rank_min":14,"rank_max":14},
+{"team_id":"t_0E5vxj","team_name":"Royal Antwerp","played":16,"wins":4,"draws":4,"losses":8,"goals_for":23,"goals_against":32,"points":16,"administrative_delta":0,"goal_difference":-9,"rank_min":15,"rank_max":16},
+{"team_id":"t_3HWU9N","team_name":"KV Mechelen","played":16,"wins":4,"draws":4,"losses":8,"goals_for":18,"goals_against":34,"points":16,"administrative_delta":0,"goal_difference":-16,"rank_min":15,"rank_max":16},
+{"team_id":"t_1vesUg","team_name":"RAAL La Louvière","played":16,"wins":3,"draws":3,"losses":10,"goals_for":20,"goals_against":33,"points":12,"administrative_delta":0,"goal_difference":-13,"rank_min":17,"rank_max":17},
+{"team_id":"t_3F5Qx8","team_name":"Kortrijk","played":16,"wins":1,"draws":3,"losses":12,"goals_for":8,"goals_against":33,"points":6,"administrative_delta":0,"goal_difference":-25,"rank_min":18,"rank_max":18}
+]},"api":[
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":10,"overall_league_GF":43,"overall_league_L":0,"overall_league_PTS":42,"overall_league_W":13,"overall_league_payed":16,"overall_league_position":1,"team_id":1373,"team_name":"Royale Union SG"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":18,"overall_league_GF":39,"overall_league_L":2,"overall_league_PTS":36,"overall_league_W":11,"overall_league_payed":16,"overall_league_position":2,"team_id":94,"team_name":"Club Brugge KV"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":2,"overall_league_GA":15,"overall_league_GF":28,"overall_league_L":4,"overall_league_PTS":32,"overall_league_W":10,"overall_league_payed":16,"overall_league_position":3,"team_id":109,"team_name":"Gent"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":14,"overall_league_GF":23,"overall_league_L":3,"overall_league_PTS":32,"overall_league_W":10,"overall_league_payed":16,"overall_league_position":4,"team_id":1361,"team_name":"Anderlecht"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":23,"overall_league_GF":32,"overall_league_L":4,"overall_league_PTS":30,"overall_league_W":9,"overall_league_payed":16,"overall_league_position":5,"team_id":173,"team_name":"Charleroi"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":4,"overall_league_GA":23,"overall_league_GF":27,"overall_league_L":6,"overall_league_PTS":22,"overall_league_W":6,"overall_league_payed":16,"overall_league_position":6,"team_id":1359,"team_name":"Genk"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":27,"overall_league_GF":25,"overall_league_L":7,"overall_league_PTS":21,"overall_league_W":6,"overall_league_payed":16,"overall_league_position":7,"team_id":148,"team_name":"St. Liege"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":24,"overall_league_GF":19,"overall_league_L":7,"overall_league_PTS":21,"overall_league_W":6,"overall_league_payed":16,"overall_league_position":8,"team_id":1371,"team_name":"Beveren"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":6,"overall_league_GA":20,"overall_league_GF":21,"overall_league_L":5,"overall_league_PTS":21,"overall_league_W":5,"overall_league_payed":16,"overall_league_position":9,"team_id":1377,"team_name":"Lommel SK"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":4,"overall_league_GA":29,"overall_league_GF":24,"overall_league_L":7,"overall_league_PTS":19,"overall_league_W":5,"overall_league_payed":16,"overall_league_position":10,"team_id":1364,"team_name":"Waregem"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":4,"overall_league_GA":29,"overall_league_GF":22,"overall_league_L":7,"overall_league_PTS":19,"overall_league_W":5,"overall_league_payed":16,"overall_league_position":11,"team_id":1370,"team_name":"Cercle Brugge KSV"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":37,"overall_league_GF":30,"overall_league_L":8,"overall_league_PTS":18,"overall_league_W":5,"overall_league_payed":16,"overall_league_position":12,"team_id":1379,"team_name":"Westerlo"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":6,"overall_league_GA":32,"overall_league_GF":36,"overall_league_L":6,"overall_league_PTS":18,"overall_league_W":4,"overall_league_payed":16,"overall_league_position":13,"team_id":1368,"team_name":"St. Truiden"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":5,"overall_league_GA":21,"overall_league_GF":16,"overall_league_L":7,"overall_league_PTS":17,"overall_league_W":4,"overall_league_payed":16,"overall_league_position":14,"team_id":1362,"team_name":"Leuven"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":4,"overall_league_GA":32,"overall_league_GF":23,"overall_league_L":8,"overall_league_PTS":16,"overall_league_W":4,"overall_league_payed":16,"overall_league_position":15,"team_id":165,"team_name":"Antwerp"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":4,"overall_league_GA":34,"overall_league_GF":18,"overall_league_L":8,"overall_league_PTS":16,"overall_league_W":4,"overall_league_payed":16,"overall_league_position":16,"team_id":1365,"team_name":"KV Mechelen"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":33,"overall_league_GF":20,"overall_league_L":10,"overall_league_PTS":12,"overall_league_W":3,"overall_league_payed":16,"overall_league_position":17,"team_id":1372,"team_name":"RAAL La Louviere"},
+{"country_name":"Belgium","league_id":63,"league_name":"First Division A","league_season":null,"overall_league_D":3,"overall_league_GA":33,"overall_league_GF":8,"overall_league_L":12,"overall_league_PTS":6,"overall_league_W":1,"overall_league_payed":16,"overall_league_position":18,"team_id":1367,"team_name":"Kortrijk"}
+]}
+""")
+        rows,explicit=mod.parse_apifootball(fixture["api"],fixture["local"],mod.BELGIUM)
+        self.assertFalse(explicit)
+        check=mod.compare(fixture["local"]["standings"],rows,18)
+        self.assertEqual(check["matching_clubs"],18)
+        self.assertEqual(check["differences"],[])
+        wrong=copy.deepcopy(fixture["api"])
+        wrong[0]["team_id"]=999999
+        with self.assertRaisesRegex(mod.ValidationFailure,"unknown_or_ambiguous_club"):
+            mod.parse_apifootball(wrong,fixture["local"],mod.BELGIUM)
