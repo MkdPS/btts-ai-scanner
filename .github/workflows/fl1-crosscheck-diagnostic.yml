@@ -39,23 +39,7 @@ jobs:
           from pathlib import Path
           from experiments.academy import france_standings_crosscheck as mod
           report=json.loads(Path(".diagnostic-results/academy-v3-worklist.json").read_text())
-          def fetch_with_schema(token):
-              payload=mod.fetch_api(token)
-              types={"TOTAL","HOME","AWAY"}
-              groups={None,"","null","REGULAR_SEASON","LEAGUE","TOTAL","Ligue 1","GROUP_A","GROUP_B"}
-              stages={None,"REGULAR_SEASON","GROUP_STAGE","CHAMPIONSHIP_ROUND","RELEGATION_ROUND"}
-              shape=[]
-              for row in payload.get("standings", []):
-                  group=row.get("group")
-                  stage=row.get("stage")
-                  shape.append({"type":row.get("type") if row.get("type") in types else "other",
-                                "group":group if isinstance(group,(str,type(None))) and group in groups else "other",
-                                "stage":stage if isinstance(stage,(str,type(None))) and stage in stages else "other",
-                                "group_matches_competition":group==payload.get("competition",{}).get("name"),
-                                "rows":len(row.get("table",[]))})
-              print(json.dumps({"schema":shape},sort_keys=True))
-              return payload
-          mod.enrich(report,datetime.now(timezone.utc),token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),fetch=fetch_with_schema)
+          mod.enrich(report,datetime.now(timezone.utc),token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"))
           check=report.get("france_table_crosscheck",{})
           independent=check.get("independent_api",{})
           safe={k:independent[k] for k in ("status","stage","reason","http_status","matching_clubs") if k in independent}
