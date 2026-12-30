@@ -60,11 +60,14 @@ class LeagueSpec:
     country: str = ""
     league_names: tuple = ()
     catalogue_season: str = ""
+    provider_season_id: int = 0
 
     @property
     def source(self):
         if self.provider=="apifootball":
             return "https://apiv3.apifootball.com/?"+urlencode({"action":"get_standings","league_id":self.code})
+        if self.provider=="sportmonks":
+            return f"https://api.sportmonks.com/v3/football/standings/seasons/{self.provider_season_id}"
         return f"https://api.football-data.org/v4/competitions/{self.code}/standings"
 
 FRANCE = LeagueSpec(LEAGUE,"FL1",18,ALIASES,"france_table_crosscheck","football_data_daily_cache")
@@ -216,6 +219,22 @@ SWITZERLAND = LeagueSpec("l_4d6Bwl","308",12,{
 },"switzerland_table_crosscheck","apifootball_ch_daily_cache","apifootball","Switzerland",
 ("Super League",),"2026/2027")
 ALTERNATIVE_SPECS=(BELGIUM,SWITZERLAND)
+DENMARK = LeagueSpec("l_49Zmno","271",12,{
+    "FC Midtjylland": ("FC Midtjylland","Midtjylland"),
+    "FC København": ("FC København","København","FC Copenhagen","Copenhagen"),
+    "Viborg": ("Viborg","Viborg FF"),
+    "Nordsjælland": ("Nordsjælland","FC Nordsjælland"),
+    "OB": ("OB","Odense BK","Odense Boldklub"),
+    "Brøndby IF": ("Brøndby IF","Brøndby"),
+    "AGF": ("AGF","AGF Aarhus","Aarhus GF"),
+    "AC Horsens": ("AC Horsens","Horsens"),
+    "Randers FC": ("Randers FC","Randers"),
+    "Silkeborg": ("Silkeborg","Silkeborg IF"),
+    "Lyngby": ("Lyngby","Lyngby BK"),
+    "Sønderjyske": ("Sønderjyske","SønderjyskE","Sønderjyske Fodbold"),
+},"denmark_table_crosscheck","sportmonks_dk_daily_cache","sportmonks","Denmark",
+("Superliga",),"2026/2027",27897)
+SPORTMONKS_SPECS=(DENMARK,)
 # Observed in the authenticated Belgian league 63 response on 2026-12-30.
 # Bind abbreviated names to their provider IDs as well as the league scope.
 BE_REVIEWED_NAMES={(1373,"Royale Union SG"):"Union St.Gilloise",
@@ -425,6 +444,75 @@ def parse_apifootball(payload,local,spec):
     return checked_ranks(rows,spec.size),explicit
 
 
+def fetch_sportmonks(token,source,quota):
+    url=source+"?"+urlencode({"api_token":token,"include":"participant;details","per_page":50})
+    request=Request(url,headers={"Accept":"application/json","User-Agent":"FootballAI-Scanner/1.0"})
+    with build_opener(NoRedirect()).open(request,timeout=8) as response:
+        quota.update(safe_quota(response.headers))
+        require(response.geturl()==url,"unexpected_response")
+        raw=response.read(500001)
+        require(len(raw)<=500000,"oversized_response")
+    payload=json.loads(raw)
+    # Sportmonks supplies per-entity rate-limit metadata in the JSON body.
+    rate=payload.get("rate_limit") if isinstance(payload,dict) else None
+    if isinstance(rate,dict):
+        for key in ("remaining","resets_in_seconds"):
+            value=rate.get(key)
+            if type(value) is int and 0<=value<=10**9:
+                quota[key]=value
+    return payload
+
+# Documented standing type IDs, not inferred from response order.
+# https://docs.sportmonks.com/v3/definitions/types/standings
+SM_FIELDS={129:"played",130:"wins",131:"draws",132:"losses",
+           133:"goals_for",134:"goals_against"}
+
+def parse_sportmonks(payload,local,spec):
+    require(local["season"]==spec.catalogue_season and spec.provider_season_id>0,"wrong_season")
+    require(isinstance(payload,dict) and isinstance(payload.get("data"),list)
+            and len(payload["data"])==spec.size,"incomplete_table")
+    pagination=payload.get("pagination")
+    require(pagination is None or (isinstance(pagination,dict) and pagination.get("has_more") is False),
+            "incomplete_table")
+    a=validate(local["standings"],spec.size)
+    by_name={v["team_name"]:k for k,v in a.items()}
+    require(len(by_name)==spec.size,"duplicate_archive_names")
+    rows=[]; ids=set(); stages=set()
+    for raw in payload["data"]:
+        require(raw.get("league_id")==int(spec.code) and raw.get("sport_id")==1,"wrong_competition")
+        require(raw.get("season_id")==spec.provider_season_id,"wrong_season")
+        require(type(raw.get("stage_id")) is int and raw["stage_id"]>0
+                and "group_id" in raw and raw["group_id"] is None,"ambiguous_total")
+        stages.add(raw["stage_id"])
+        team=raw["participant"]
+        pid=raw.get("participant_id")
+        require(type(pid) is int and pid>0 and team.get("id")==pid and pid not in ids,"duplicate_api_team")
+        ids.add(pid)
+        matches=[name for name in by_name if team.get("name") in spec.aliases.get(name,(name,))]
+        require(len(matches)==1,"unknown_or_ambiguous_club")
+        require(isinstance(raw.get("details"),list),"invalid_details")
+        stats={}
+        for detail in raw["details"]:
+            tid=detail.get("type_id")
+            if tid not in (*SM_FIELDS,179,187):
+                continue
+            require(type(tid) is int and tid not in stats and numeric(detail.get("value"))
+                    and detail.get("standing_id")==raw.get("id"),"invalid_details")
+            stats[tid]=int(detail["value"])
+        require(all(k in stats for k in SM_FIELDS),"invalid_details")
+        require(numeric(raw.get("points")) and numeric(raw.get("position")),"non_integer_stat")
+        vals={name:stats[k] for k,name in SM_FIELDS.items()}
+        vals["points"]=int(raw["points"])
+        vals["goal_difference"]=vals["goals_for"]-vals["goals_against"]
+        require(stats.get(179,vals["goal_difference"])==vals["goal_difference"]
+                and stats.get(187,vals["points"])==vals["points"],"invalid_details")
+        vals["administrative_delta"]=vals["points"]-3*vals["wins"]-vals["draws"]
+        rows.append({"team_id":by_name[matches[0]],"rank":int(raw["position"]),**vals})
+    require(len(stages)==1,"ambiguous_total")
+    validate(rows,spec.size)
+    return checked_ranks(rows,spec.size),True
+
+
 def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FRANCE):
     source=spec.source
     # Reuse a single daily attempt, even if an intermediate report is stale.
@@ -467,7 +555,7 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
     def blocked(container):
         return isinstance(container,dict) and any(
             isinstance(record,dict) and record.get("day")==day and record.get("rate_limited") is True
-            for record in (container.get(item.cache_key) for item in (*SPECS,*ALTERNATIVE_SPECS) if item.provider==spec.provider))
+            for record in (container.get(item.cache_key) for item in (*SPECS,*ALTERNATIVE_SPECS,*SPORTMONKS_SPECS) if item.provider==spec.provider))
     if not cached and (blocked(report) or blocked(previous)):
         result["independent_api"]={"status":"unavailable","source":source,"reason":"provider_daily_rate_limit"}
         return report
@@ -483,21 +571,24 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
                 result["independent_api"]={"status":"unavailable","source":source,"stage":"cache",
                     "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
                 return report
-            if spec.provider=="apifootball":
+            if spec.provider!="football_data":
                 explicit=prior.get("season_explicitly_verified") is True
             rows=prior["rows"]
             rows=checked_ranks(rows,spec.size)
         else:
             quota={}
             try:
-                payload=fetch(token) if fetch is not None else (fetch_apifootball if spec.provider=="apifootball" else fetch_api)(token,source,quota)
+                provider_fetch={"football_data":fetch_api,"apifootball":fetch_apifootball,"sportmonks":fetch_sportmonks}[spec.provider]
+                payload=fetch(token) if fetch is not None else provider_fetch(token,source,quota)
             finally:
                 report[spec.cache_key]["quota"]=quota
-                if quota.get("X-RequestsAvailable")==0:
+                if quota.get("X-RequestsAvailable")==0 or quota.get("remaining")==0:
                     report[spec.cache_key]["rate_limited"]=True
             stage="parse"
             if spec.provider=="apifootball":
                 rows,explicit=parse_apifootball(payload,local,spec)
+            elif spec.provider=="sportmonks":
+                rows,explicit=parse_sportmonks(payload,local,spec)
             else:
                 rows=parse_api(payload,local,now,spec)
         stage="compare"
@@ -536,7 +627,7 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
         known={"incomplete_table","duplicate_club","non_integer_stat","invalid_stat","invalid_wdl",
             "invalid_goal_difference","invalid_points","inconsistent_table_totals","roster_mismatch",
             "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
-            "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks"}
+            "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks","invalid_details"}
         reason=str(exc)
         result["independent_api"]={"status":"unavailable","source":source,"stage":stage,
             "reason":reason if reason in known else "validation_failed"}
