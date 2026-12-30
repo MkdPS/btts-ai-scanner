@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T13:00:53.641450+00:00",
+  "updated_at": "2026-12-30T13:01:37.449949+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -39003,7 +39003,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-30T13:00:53.641450+00:00",
+        "observed_at": "2026-12-30T13:01:37.449949+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-30T02:56:54.803344+00:00",
         "research_identity": {
@@ -67615,7 +67615,6 @@
     }
   ],
   "excluded": {
-    "invalid_or_non_prematch": 2,
     "outside_approved_scope": 39,
     "team_goal_facts_failed": 223,
     "ldem_facts_failed": 128
@@ -67626,7 +67625,7 @@
     "ldem_D1": 3,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-30T12:51:19.225529+00:00",
+  "scan_generated_at": "2026-12-30T13:01:11.836601+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -75001,12 +75000,12 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:00:53.641450+00:00",
+    "observed_at": "2026-12-30T13:01:37.449949+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-      "observed_at": "2026-12-30T13:00:53.641450+00:00",
+      "observed_at": "2026-12-30T13:01:37.449949+00:00",
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
@@ -75044,7 +75043,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-30T13:00:53.641450+00:00",
+    "observed_at": "2026-12-30T13:01:37.449949+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -75387,7 +75386,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T13:00:53.641450+00:00",
+    "observed_at": "2026-12-30T13:01:37.449949+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -75756,6 +75755,6 @@
       "outside_optional_window": 4
     }
   },
-  "source_commit": "d15a2a4ac27fe86f72516ce481d3551558eeb676",
+  "source_commit": "3c82f2d49d35161aa7ea9b8ff65ee36df944cf35",
   "archive_commit": "acac731ee10069ad1ee87cf198fbce098bdc791f"
 }
