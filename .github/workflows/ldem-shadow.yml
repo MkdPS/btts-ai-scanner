@@ -86,6 +86,7 @@ jobs:
           ACADEMY_LFP_RENDERED: "1"
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
           APIFOOTBALL_API_KEY: ${{ secrets.APIFOOTBALL_API_KEY }}
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: |
           ARCHIVE_COMMIT=$(git rev-parse HEAD)
           SOURCE_COMMIT=$(git rev-parse FETCH_HEAD)
