@@ -32,3 +32,16 @@ class PriorityTests(unittest.TestCase):
         self.assertEqual(build({"status":"fresh","rows":[r]},NOW),[])
         r["history_refresh_required"]=True
         self.assertEqual(build({"status":"fresh","rows":[r]},NOW),[])
+
+    def test_verified_gap_defers_only_this_fixture(self):
+        # The real verifier is exercised in test_context_v3; this tests the queue
+        # integration and ensures another candidate remains actionable.
+        from unittest.mock import patch
+        r=self.candidate()
+        other=copy.deepcopy(r)
+        other["match_id"]="different"
+        with patch("experiments.academy.context_v3.research_deferred_outside_gap",
+                   side_effect=lambda candidate,now: candidate["match_id"]==r["match_id"]):
+            q=build({"status":"fresh","rows":[r,other]},NOW)
+        self.assertEqual(len(q),4)
+        self.assertTrue(all(c["match_id"]=="different" for item in q for c in item["cases"]))
