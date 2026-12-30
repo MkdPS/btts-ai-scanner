@@ -357,6 +357,20 @@ JP_ALIASES = {"Urawa Red Diamonds":"Urawa Reds", "Kyoto Sanga":"Kyoto Sanga FC",
               "Júbilo Iwata":"Jubilo Iwata", "Machida Zelvia":"FC Machida Zelvia"}
 CONFIG[("JP",1)] = ("JAP1","japan_d1_sporting_history.json",JP_ALIASES)
 
+BR_ALIASES = {
+    "SE Palmeiras São Paulo":"Palmeiras", "Flamengo Rio de Janeiro":"Flamengo",
+    "EC Cruzeiro Belo Horizonte":"Cruzeiro", "Vasco da Gama Rio de Janeiro":"Vasco da Gama",
+    "Corinthians São Paulo":"Corinthians", "EC Bahia":"Bahia",
+    "Fluminense Football Club":"Fluminense", "Botafogo Rio de Janeiro":"Botafogo",
+    "FC Santos":"Santos FC", "Clube Atlético Mineiro":"Atlético Mineiro",
+    "FC São Paulo":"São Paulo", "Grêmio Porto Alegre":"Grêmio", "SC Internacional":"Internacional",
+    "Coritiba FC":"Coritiba", "Esporte Clube Vitória":"Vitória", "Mirassol FC (SP)":"Mirassol",
+    "Clube do Remo (PA)":"Remo", "Fortaleza Esporte Clube":"Fortaleza", "Ceará SC":"Ceará",
+    "EC Juventude":"Juventude", "AC Goianiense":"Atlético Goianiense", "Criciúma EC":"Criciúma",
+    "Cuiabá EC (MT)":"Cuiabá", "América FC (MG)":"América Mineiro", "Goiás EC":"Goiás", "Avaí FC (SC)":"Avaí",
+}
+CONFIG[("BR",1)] = ("BRA1","brazil_d1_sporting_history.json",BR_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -387,7 +401,7 @@ def source_matches(url, code, year, effective=None):
         # Exact season selector in either supported URL form, never a conflicting
         # path/query pair or multiple query season parameters.
         # These calendar-year season dropdowns use the preceding year as selector.
-        year = year-1 if code in ("CSL","NO1","JAP1") else year
+        year = year-1 if code in ("CSL","NO1","JAP1","BRA1") else year
         if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
             return "saison_id" not in query or query["saison_id"] == [str(year)]
         return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
@@ -415,7 +429,7 @@ def compare(dataset, sporting):
     if key == ("NO",1):
         from .regional_d1_documentary import summarize
         summarize(sporting)
-    if key == ("JP",1):
+    if key in (("JP",1),("BR",1)):
         from .calendar_d1_documentary import summarize
         summarize(sporting)
     out = []
@@ -433,8 +447,9 @@ def compare(dataset, sporting):
                        and stamp <= parse_date(dataset["review_date"])))
         if (type(year) is not int or counts[year,effective] != 1
             or not valid_kind
-            or (key in (("CN",1),("NO",1),("JP",1)) and (dated or block.get("displayed_season") != year))
+            or (key in (("CN",1),("NO",1),("JP",1),("BR",1)) and (dated or block.get("displayed_season") != year))
             or (key == ("JP",1) and year not in range(2021,2026))
+            or (key == ("BR",1) and year not in range(2022,2027))
             or not source_matches(block.get("source_url"), code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")
