@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T13:09:09.575962+00:00",
+  "updated_at": "2026-12-30T13:09:55.222134+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -39003,7 +39003,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-30T13:09:09.575962+00:00",
+        "observed_at": "2026-12-30T13:09:55.222134+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-30T02:56:54.803344+00:00",
         "research_identity": {
@@ -67625,7 +67625,7 @@
     "ldem_D1": 3,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-30T13:05:57.345254+00:00",
+  "scan_generated_at": "2026-12-30T13:09:29.104807+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -74997,57 +74997,6 @@
     "differences": [],
     "recent_result_reconciliation": null
   },
-  "france_table_crosscheck": {
-    "official": false,
-    "admission_use": false,
-    "observed_at": "2026-12-30T13:09:09.575962+00:00",
-    "archive_status": "reconciled_internal_totals",
-    "independent_api": {
-      "status": "disagrees",
-      "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-      "observed_at": "2026-12-30T13:09:09.575962+00:00",
-      "checked_at": "2026-12-30T13:09:09.575962+00:00",
-      "cache_hit": false,
-      "source_updated_at": null,
-      "may_be_delayed": true,
-      "official": false,
-      "admission_use": false,
-      "matching_clubs": 17,
-      "differences": [
-        {
-          "team_id": "t_2s2eyG",
-          "fields": [
-            "points",
-            "administrative_delta"
-          ],
-          "archive": {
-            "points": 26,
-            "administrative_delta": -1
-          },
-          "reference": {
-            "points": 27,
-            "administrative_delta": 0
-          },
-          "kind": "reviewed_deduction_not_reflected_by_api"
-        }
-      ],
-      "reference_ahead_clubs": [],
-      "reviewed_administrative_only_clubs": [
-        "t_2s2eyG"
-      ],
-      "unexplained_difference_clubs": []
-    },
-    "flashscore_reference": {
-      "status": "historical_reference_agrees",
-      "observed_date": "2026-12-27",
-      "source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
-      "automatic_refresh": false,
-      "admission_use": false,
-      "matching_clubs": 18,
-      "differences": [],
-      "reference_ahead_clubs": []
-    }
-  },
   "football_data_daily_cache": {
     "day": "2026-12-30",
     "observed_at": "2026-12-30T13:09:09.575962+00:00",
@@ -75289,9 +75238,60 @@
       }
     ]
   },
+  "france_table_crosscheck": {
+    "official": false,
+    "admission_use": false,
+    "observed_at": "2026-12-30T13:09:55.222134+00:00",
+    "archive_status": "reconciled_internal_totals",
+    "independent_api": {
+      "status": "disagrees",
+      "source": "https://api.football-data.org/v4/competitions/FL1/standings",
+      "observed_at": "2026-12-30T13:09:09.575962+00:00",
+      "checked_at": "2026-12-30T13:09:55.222134+00:00",
+      "cache_hit": true,
+      "source_updated_at": null,
+      "may_be_delayed": true,
+      "official": false,
+      "admission_use": false,
+      "matching_clubs": 17,
+      "differences": [
+        {
+          "team_id": "t_2s2eyG",
+          "fields": [
+            "points",
+            "administrative_delta"
+          ],
+          "archive": {
+            "points": 26,
+            "administrative_delta": -1
+          },
+          "reference": {
+            "points": 27,
+            "administrative_delta": 0
+          },
+          "kind": "reviewed_deduction_not_reflected_by_api"
+        }
+      ],
+      "reference_ahead_clubs": [],
+      "reviewed_administrative_only_clubs": [
+        "t_2s2eyG"
+      ],
+      "unexplained_difference_clubs": []
+    },
+    "flashscore_reference": {
+      "status": "historical_reference_agrees",
+      "observed_date": "2026-12-27",
+      "source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+      "automatic_refresh": false,
+      "admission_use": false,
+      "matching_clubs": 18,
+      "differences": [],
+      "reference_ahead_clubs": []
+    }
+  },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-30T13:09:09.575962+00:00",
+    "observed_at": "2026-12-30T13:09:55.222134+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -75634,7 +75634,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T13:09:09.575962+00:00",
+    "observed_at": "2026-12-30T13:09:55.222134+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -76003,6 +76003,6 @@
       "outside_optional_window": 4
     }
   },
-  "source_commit": "934e1186a696f7880f86409808d9e2c8b301e9c3",
+  "source_commit": "e791f77baa8b6ca95860debdab4955ad5d9a247d",
   "archive_commit": "1b48b9df0265d628484878ea278a31e57f9913c0"
 }
