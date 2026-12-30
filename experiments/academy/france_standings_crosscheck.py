@@ -1,4 +1,4 @@
-"""Automatic, read-only six domestic leagues archive cross-check.
+"""Automatic, read-only domestic leagues archive cross-check.
 
 Flashscore is a dated human-reviewed reference, never scraped or refreshed
 automatically here. The optional official API of football-data.org provides a
@@ -11,10 +11,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request, build_opener
+from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from app.prospective_audit import timestamp
 from .complementary_v3 import NoRedirect
 from .provider_access_probe import safe_quota
+from .provider_standings_probe import numeric
 
 LEAGUE = "l_3FJFUl"
 SOURCE = "https://api.football-data.org/v4/competitions/FL1/standings"
@@ -54,9 +56,15 @@ class LeagueSpec:
     aliases: dict
     report_key: str
     cache_key: str
+    provider: str = "football_data"
+    country: str = ""
+    league_names: tuple = ()
+    catalogue_season: str = ""
 
     @property
     def source(self):
+        if self.provider=="apifootball":
+            return "https://apiv3.apifootball.com/?"+urlencode({"action":"get_standings","league_id":self.code})
         return f"https://api.football-data.org/v4/competitions/{self.code}/standings"
 
 FRANCE = LeagueSpec(LEAGUE,"FL1",18,ALIASES,"france_table_crosscheck","football_data_daily_cache")
@@ -168,6 +176,47 @@ PORTUGAL = LeagueSpec("l_4QexZg","PPL",18,{
     "Estoril": ("GD Estoril Praia", "Estoril Praia", "Estoril"),
 },"portugal_table_crosscheck","football_data_ppl_daily_cache")
 SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL)
+
+# The IDs and catalogue season were observed using the account on 2026-12-30.
+# Exact aliases and the full roster must still reconcile; playoffs are not assumed.
+BELGIUM = LeagueSpec("l_2L6d1F","63",18,{
+    "Union St.Gilloise": ("Union St.Gilloise","Union Saint-Gilloise","Union SG","Royale Union Saint-Gilloise"),
+    "Club Brugge": ("Club Brugge","Club Brugge KV","Club Brugge K.V."),
+    "Anderlecht": ("Anderlecht","RSC Anderlecht"),
+    "Gent": ("Gent","KAA Gent"),
+    "Sporting Charleroi": ("Sporting Charleroi","Charleroi","Royal Charleroi SC"),
+    "Genk": ("Genk","KRC Genk"),
+    "SK Beveren": ("SK Beveren","Beveren","Waasland-Beveren"),
+    "Standard Liège": ("Standard Liège","Standard Liege","Standard","Standard de Liège"),
+    "Lommel": ("Lommel","Lommel SK"),
+    "Zulte Waregem": ("Zulte Waregem","SV Zulte Waregem"),
+    "Cercle Brugge": ("Cercle Brugge","Cercle Brugge KSV"),
+    "Westerlo": ("Westerlo","KVC Westerlo"),
+    "St.Truiden": ("St.Truiden","St. Truiden","St Truiden","Sint-Truiden","Sint-Truidense VV","STVV"),
+    "OH Leuven": ("OH Leuven","Oud-Heverlee Leuven","Oud Heverlee Leuven","Leuven"),
+    "Royal Antwerp": ("Royal Antwerp","Antwerp","Royal Antwerp FC"),
+    "KV Mechelen": ("KV Mechelen","Mechelen"),
+    "RAAL La Louvière": ("RAAL La Louvière","RAAL La Louviere","La Louvière","La Louviere"),
+    "Kortrijk": ("Kortrijk","KV Kortrijk"),
+},"belgium_table_crosscheck","apifootball_be_daily_cache","apifootball","Belgium",
+("First Division A","Jupiler Pro League","Pro League"),"2026/2027")
+SWITZERLAND = LeagueSpec("l_4d6Bwl","308",12,{
+    "Lugano": ("Lugano","FC Lugano"),
+    "Young Boys": ("Young Boys","BSC Young Boys"),
+    "Sion": ("Sion","FC Sion"),
+    "St. Gallen": ("St. Gallen","St.Gallen","St Gallen","FC St. Gallen","FC Sankt Gallen"),
+    "FC Zürich": ("FC Zürich","FC Zurich","Zürich","Zurich"),
+    "Luzern": ("Luzern","FC Luzern","Lucerne"),
+    "Servette": ("Servette","Servette FC"),
+    "Thun": ("Thun","FC Thun"),
+    "Grasshopper": ("Grasshopper","Grasshoppers","Grasshopper Club Zürich","Grasshopper Club Zurich"),
+    "FC Vaduz": ("Vaduz","FC Vaduz"),
+    "Basel": ("Basel","FC Basel","FC Basel 1893"),
+    "Lausanne": ("Lausanne","Lausanne Sport","Lausanne-Sport","FC Lausanne-Sport"),
+},"switzerland_table_crosscheck","apifootball_ch_daily_cache","apifootball","Switzerland",
+("Super League",),"2026/2027")
+ALTERNATIVE_SPECS=(BELGIUM,SWITZERLAND)
+
 
 class ValidationFailure(ValueError):
     """Fixed internal validation reason, never an exception from third-party input."""
@@ -326,6 +375,47 @@ def parse_api(payload,local,now,spec=FRANCE):
     validate(rows,spec.size)
     return checked_ranks(rows,spec.size)
 
+
+def fetch_apifootball(token,source,quota):
+    # Credentials never appear in the report's source or exception diagnostics.
+    url=source+"&"+urlencode({"APIkey":token})
+    request=Request(url,headers={"Accept":"application/json","User-Agent":"FootballAI-Scanner/1.0"})
+    with build_opener(NoRedirect()).open(request,timeout=8) as response:
+        quota.update(safe_quota(response.headers))
+        require(response.geturl()==url,"unexpected_response")
+        raw=response.read(500001)
+        require(len(raw)<=500000,"oversized_response")
+    return json.loads(raw)
+
+def parse_apifootball(payload,local,spec):
+    require(local["season"]==spec.catalogue_season,"wrong_season")
+    require(isinstance(payload,list) and len(payload)==spec.size,"incomplete_table")
+    a=validate(local["standings"],spec.size)
+    by_name={v["team_name"]:k for k,v in a.items()}
+    require(len(by_name)==spec.size,"duplicate_archive_names")
+    fields=("overall_league_payed","overall_league_W","overall_league_D","overall_league_L",
+            "overall_league_GF","overall_league_GA","overall_league_PTS")
+    rows=[]; ids=set(); explicit=True
+    for raw in payload:
+        require(str(raw.get("league_id"))==spec.code and raw.get("country_name")==spec.country
+                and raw.get("league_name") in spec.league_names,"wrong_competition")
+        period=raw.get("league_season")
+        require(period in (None,"",local["season"]),"wrong_season")
+        explicit=explicit and period==local["season"]
+        require(numeric(raw.get("team_id")) and int(raw["team_id"])>0
+                and int(raw["team_id"]) not in ids,"duplicate_api_team")
+        ids.add(int(raw["team_id"]))
+        matches=[name for name in by_name if raw.get("team_name") in spec.aliases.get(name,(name,))]
+        require(len(matches)==1,"unknown_or_ambiguous_club")
+        require(all(numeric(raw.get(k)) for k in (*fields,"overall_league_position")),"non_integer_stat")
+        vals={k:int(raw[f]) for k,f in zip(("played","wins","draws","losses","goals_for","goals_against","points"),fields)}
+        vals["goal_difference"]=vals["goals_for"]-vals["goals_against"]
+        vals["administrative_delta"]=vals["points"]-3*vals["wins"]-vals["draws"]
+        rows.append({"team_id":by_name[matches[0]],"rank":int(raw["overall_league_position"]),**vals})
+    validate(rows,spec.size)
+    return checked_ranks(rows,spec.size),explicit
+
+
 def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FRANCE):
     source=spec.source
     # Reuse a single daily attempt, even if an intermediate report is stale.
@@ -368,10 +458,11 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
     def blocked(container):
         return isinstance(container,dict) and any(
             isinstance(record,dict) and record.get("day")==day and record.get("rate_limited") is True
-            for record in (container.get(item.cache_key) for item in SPECS))
+            for record in (container.get(item.cache_key) for item in (*SPECS,*ALTERNATIVE_SPECS) if item.provider==spec.provider))
     if not cached and (blocked(report) or blocked(previous)):
         result["independent_api"]={"status":"unavailable","source":source,"reason":"provider_daily_rate_limit"}
         return report
+    explicit=spec.provider=="football_data"
     stage="cache" if cached else "fetch"
     observed_at=prior["observed_at"] if cached else now.isoformat()
     if not cached:
@@ -383,30 +474,39 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
                 result["independent_api"]={"status":"unavailable","source":source,"stage":"cache",
                     "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
                 return report
+            if spec.provider=="apifootball":
+                explicit=prior.get("season_explicitly_verified") is True
             rows=prior["rows"]
             rows=checked_ranks(rows,spec.size)
         else:
             quota={}
             try:
-                payload=fetch(token) if fetch is not None else fetch_api(token,source,quota)
+                payload=fetch(token) if fetch is not None else (fetch_apifootball if spec.provider=="apifootball" else fetch_api)(token,source,quota)
             finally:
                 report[spec.cache_key]["quota"]=quota
                 if quota.get("X-RequestsAvailable")==0:
                     report[spec.cache_key]["rate_limited"]=True
             stage="parse"
-            rows=parse_api(payload,local,now,spec)
+            if spec.provider=="apifootball":
+                rows,explicit=parse_apifootball(payload,local,spec)
+            else:
+                rows=parse_api(payload,local,now,spec)
         stage="compare"
         check=compare(local["standings"],rows,spec.size)
         check.update(classify_differences(check,local,now,spec.league))
         if not cached:
             report[spec.cache_key]["rows"]=rows
-        result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
+            report[spec.cache_key]["season_explicitly_verified"]=explicit
+        status="agrees" if not check["differences"] else "disagrees"
+        if not explicit:
+            status+="_season_unverified"
+        result["independent_api"]={"status":status,"season_explicitly_verified":explicit,
             "source":source,"observed_at":observed_at,"checked_at":now.isoformat(),"cache_hit":cached,"source_updated_at":None,
             "may_be_delayed":True,"official":False,"admission_use":False,
             "quota":report[spec.cache_key].get("quota",{}),**check}
         # A newer completed-match count means recent form may be stale. This is
         # only a block; the secondary source never supplies a replacement result.
-        ahead=set(check["reference_ahead_clubs"])
+        ahead=set(check["reference_ahead_clubs"]) if spec.provider=="football_data" else set()
         for row in report.get("rows",[]):
             ident=row.get("research_identity",{})
             if ident.get("league_id")==spec.league and ident.get("season")==local["season"] and ahead.intersection(
