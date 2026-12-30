@@ -1,0 +1,50 @@
+name: FL1 standings cross-check diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostic/fl1-crosscheck-2026-12-30
+    paths:
+      - ".github/workflows/fl1-crosscheck-diagnostic.yml"
+permissions:
+  contents: read
+concurrency:
+  group: fl1-crosscheck-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ldem-validation-results
+          path: .diagnostic-results
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test exact roster and cross-check safeguards
+        run: python -m unittest discover -s tests -p test_france_standings_crosscheck.py -v
+      - name: Diagnose real Ligue 1 archive cross-check
+        env:
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from experiments.academy import france_standings_crosscheck as mod
+          report=json.loads(Path(".diagnostic-results/academy-v3-worklist.json").read_text())
+          mod.enrich(report,datetime.now(timezone.utc),token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"))
+          check=report.get("france_table_crosscheck",{})
+          independent=check.get("independent_api",{})
+          safe={k:independent[k] for k in ("status","stage","reason","http_status","matching_clubs") if k in independent}
+          safe["archive_status"]=check.get("archive_status")
+          safe["ahead_club_count"]=len(independent.get("reference_ahead_clubs",[]))
+          print(json.dumps(safe,sort_keys=True))
+          raise SystemExit(0 if independent.get("status") in ("agrees","disagrees") else 1)
+          PY

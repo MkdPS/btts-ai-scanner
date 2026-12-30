@@ -9,7 +9,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.request import Request, build_opener
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from app.prospective_audit import timestamp
 from .complementary_v3 import NoRedirect
 
@@ -40,9 +40,13 @@ ALIASES = {
     "Le Havre": ("Le Havre AC", "Havre AC", "Le Havre"),
 }
 
+class ValidationFailure(ValueError):
+    """Fixed internal validation reason, never an exception from third-party input."""
+
+
 def require(condition, reason):
     if not condition:
-        raise ValueError(reason)
+        raise ValidationFailure(reason)
 
 def validate(rows):
     require(isinstance(rows,list) and len(rows)==18, "incomplete_table")
@@ -103,7 +107,17 @@ def parse_api(payload,local,now):
     start,end=map(date.fromisoformat,(season["startDate"],season["endDate"]))
     require(start<=now.date()<=end and local["season"]==f"{start.year}/{end.year}","wrong_season")
     totals=[x for x in payload["standings"] if x.get("type")=="TOTAL"]
-    require(len(totals)==1 and totals[0].get("group") in (None,""),"ambiguous_total")
+    # Football-data may attach a nonempty label even to the unique regular-season
+    # TOTAL of a LEAGUE. The label is not an identity: insist on the explicit
+    # regular-season stage for labeled tables, never accept a GROUP_* subset,
+    # and still require exact coverage of all 18 local team IDs.
+    require(len(totals)==1,"ambiguous_total")
+    total=totals[0]
+    group,stage=total.get("group"),total.get("stage")
+    require((group in (None,"") and stage in (None,"REGULAR_SEASON")) or
+            (isinstance(group,str) and bool(group.strip()) and
+             not group.strip().upper().startswith("GROUP_") and stage=="REGULAR_SEASON"),
+            "ambiguous_total")
     a=validate(local["standings"])
     by_name={v["team_name"]:k for k,v in a.items()}
     require(len(by_name)==18,"duplicate_archive_names")
@@ -120,9 +134,9 @@ def parse_api(payload,local,now):
         vals["administrative_delta"]=vals["points"]-3*vals["wins"]-vals["draws"]
         require(type(r.get("position")) is int,"invalid_rank")
         rows.append({"team_id":by_name[matches[0]],"rank":r["position"],**vals})
+    validate(rows)
     require([r["rank"] for r in rows]==list(range(1,19)) and
             [r["points"] for r in rows]==sorted((r["points"] for r in rows),reverse=True),"inconsistent_ranks")
-    validate(rows)
     return rows
 
 def enrich(report,now,token=None,fetch=fetch_api,reference=None):
@@ -146,8 +160,12 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
         result["flashscore_reference"]={"status":"unavailable"}
     if result["archive_status"]!="reconciled_internal_totals" or not token:
         return report
+    stage="fetch"
     try:
-        rows=parse_api(fetch(token),local,now)
+        payload=fetch(token)
+        stage="parse"
+        rows=parse_api(payload,local,now)
+        stage="compare"
         check=compare(local["standings"],rows)
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
             "source":SOURCE,"observed_at":now.isoformat(),"source_updated_at":None,
@@ -161,7 +179,22 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
                     (ident.get("home_team_id"),ident.get("away_team_id"))):
                 row["history_refresh_required"]=True
                 row["missing"]=list(dict.fromkeys([*(row.get("missing") or []),"recent_history_refresh"]))
-    except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
-        # Do not log exceptions or request headers that might expose the token.
-        result["independent_api"]={"status":"unavailable","source":SOURCE}
+    except HTTPError as exc:
+        # Keep raw exceptions, bodies and headers out of public reports.
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+            "reason":{401:"authentication_failed",403:"access_denied",429:"rate_limited"}.get(exc.code,"http_error"),
+            "http_status":exc.code}
+    except ValidationFailure as exc:
+        # Only the fixed literals raised by require() may enter the report.
+        known={"incomplete_table","duplicate_club","non_integer_stat","invalid_stat","invalid_wdl",
+            "invalid_goal_difference","invalid_points","inconsistent_table_totals","roster_mismatch",
+            "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
+            "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks"}
+        reason=str(exc)
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+            "reason":reason if reason in known else "validation_failed"}
+    except (URLError,OSError,TimeoutError):
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"network_error"}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"invalid_payload"}
     return report

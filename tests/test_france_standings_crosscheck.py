@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from experiments.academy import france_standings_crosscheck as mod
 
@@ -103,3 +104,43 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
         self.assertEqual(result["flashscore_reference"]["observed_date"],"2026-12-27")
         self.assertFalse(result["official"])
         self.assertFalse(result["flashscore_reference"]["admission_use"])
+
+    def test_explicit_safe_rejection_reason(self):
+        self.payload["season"]["startDate"]="2027-08-21"
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual((result["stage"],result["reason"]),("parse","wrong_season"))
+        self.assertFalse(self.report["france_table_crosscheck"]["admission_use"])
+
+    def test_rate_limit_diagnostic(self):
+        def fetch(token):
+            raise HTTPError(mod.SOURCE,429,token,{},None)
+        result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual((result["stage"],result["reason"],result["http_status"]),("fetch","rate_limited",429))
+        self.assertNotIn("secret",json.dumps(result))
+
+    def test_untrusted_validation_reason_redacted(self):
+        def fetch(token):
+            raise mod.ValidationFailure(token)
+        result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual(result["reason"],"validation_failed")
+        self.assertNotIn("secret",json.dumps(result))
+
+    def test_unique_labeled_regular_season_full_table(self):
+        total=self.payload["standings"][0]
+        total.update(group="Season standing label",stage="REGULAR_SEASON")
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",18))
+
+    def test_labeled_table_requires_regular_season_and_full_roster(self):
+        total=self.payload["standings"][0]
+        total.update(group="Season standing label",stage="GROUP_STAGE")
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
+        total.update(group="GROUP_A",stage="REGULAR_SEASON")
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
+        total["group"]="Season standing label"
+        total["table"].pop()
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"incomplete_table")
+
+    def test_multiple_totals_still_rejected(self):
+        self.payload["standings"].append(copy.deepcopy(self.payload["standings"][0]))
+        self.assertEqual(self.enrich("secret")["independent_api"]["reason"],"ambiguous_total")
