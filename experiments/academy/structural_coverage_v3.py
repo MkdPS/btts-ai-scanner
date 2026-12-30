@@ -67,6 +67,51 @@ def recurrence(d):
     return result
 
 
+def d2_review_evidence(d):
+    """Expose the exact completed-season evidence for independent D2 review.
+
+    A comparable D2 table is not a reviewed promotion equivalence. Missing
+    seasons in another division are routed to cross-tier review, never imputed.
+    This is documentary routing only; no strict classifier consumes it.
+    """
+    seasons = []
+    for year in d["expected_seasons"]:
+        finals = [r for r in d["official_final_observations"] + d["secondary_final_observations"]
+                  if r["season"] == year]
+        market = [r for r in d["season_market_comparisons"]
+                  if r["season_start"] == year and r["effective_date"] is None
+                  and r["historical_roster_matches_archive"] is True]
+        path = [r for r in d["historical_division_path"] if r["season_start"] == year]
+        final = finals[0] if len(finals) == 1 else None
+        valuation = market[0] if len(market) == 1 else None
+        membership = path[0] if len(path) == 1 else None
+        other = membership is not None and membership["division"] != 2
+        if other:
+            status = "cross_tier_equivalence_required"
+        elif (final and valuation and (membership is None or membership["division"] == 2)):
+            status = "rules_and_equivalence_required"
+        else:
+            status = "missing_or_ambiguous_evidence"
+        seasons.append(dict(season_start=year, status=status,
+            division=membership["division"] if membership else (2 if final and valuation else None),
+            division_evidence=membership,
+            final_rank=final["rank"] if final else None,
+            final_source_url=final["source_url"] if final else None,
+            market_rank=[valuation["rank_min"], valuation["rank_max"]] if valuation else None,
+            market_eur_m=valuation["eur_m"] if valuation else None,
+            market_source_url=valuation["source_url"] if valuation else None))
+    counts = Counter(r["status"] for r in seasons)
+    if counts["rules_and_equivalence_required"] == len(seasons) == 5:
+        status = "five_d2_seasons_ready_for_equivalence_review"
+    elif counts["missing_or_ambiguous_evidence"]:
+        status = "historical_evidence_incomplete"
+    else:
+        status = "cross_tier_review_required"
+    return dict(status=status, seasons=seasons, strict_classification=False,
+                rules_and_equivalence_review_required=True,
+                current_profile_and_eligibility_review_required=True)
+
+
 def build(scope, cache, now, datasets=None):
     if datasets is None:
         datasets=load()
@@ -159,6 +204,7 @@ def build(scope, cache, now, datasets=None):
                 missing_market_years_unexplained=d["missing_market_years_unexplained"],
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
+                d2_review_evidence=d2_review_evidence(d) if division==2 and not resolved else None,
                 certification_basis=(d["individual_certification"].get("review_basis","reviewed_register") if certified else None),
                 decision_authority=(d["individual_certification"].get("decision_authority","explicit_user_approval") if certified else None),
                 certified_level=d["certified_level"] if certified else None,certified=certified))
@@ -190,6 +236,9 @@ def build(scope, cache, now, datasets=None):
     report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)
     report["documented_opponents"]=sum(bool(c.get("documented_opponent")) for c in all_clubs)
     report["resolved_profiles"]=sum(bool(c.get("profile_resolved")) for c in all_clubs)
+    report["d2_documentary_review_statuses"]=dict(Counter(
+        c["d2_review_evidence"]["status"] for l in report["leagues"] if l["division"]==2
+        for c in l["clubs"] if c.get("d2_review_evidence")))
     report["expert_validated_clubs"]=sum(bool(c.get("user_expert_validation")) for c in all_clubs)
     # Only genuinely unresolved candidates enter the priority work queue.
     # An ordinary profile is not a TOP certification or a match admission.
