@@ -13,6 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
+from . import d2_promotion_rules
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -67,13 +68,14 @@ def recurrence(d):
     return result
 
 
-def d2_review_evidence(d):
+def d2_review_evidence(d, rules=None):
     """Expose the exact completed-season evidence for independent D2 review.
 
     A comparable D2 table is not a reviewed promotion equivalence. Missing
     seasons in another division are routed to cross-tier review, never imputed.
     This is documentary routing only; no strict classifier consumes it.
     """
+    rules = rules or {}
     seasons = []
     for year in d["expected_seasons"]:
         finals = [r for r in d["official_final_observations"] + d["secondary_final_observations"]
@@ -92,8 +94,12 @@ def d2_review_evidence(d):
             status = "rules_and_equivalence_required"
         else:
             status = "missing_or_ambiguous_evidence"
+        historical_division = membership["division"] if membership else (2 if final and valuation else None)
+        rule = rules.get((d["country"],year)) if historical_division == 2 else None
         seasons.append(dict(season_start=year, status=status,
-            division=membership["division"] if membership else (2 if final and valuation else None),
+            division=historical_division,
+            promotion_rule=rule,
+            nominal_promotion_zone=d2_promotion_rules.nominal_zone(rule,final["rank"] if final else None),
             division_evidence=membership,
             final_rank=final["rank"] if final else None,
             final_source_url=final["source_url"] if final else None,
@@ -108,6 +114,8 @@ def d2_review_evidence(d):
     else:
         status = "cross_tier_review_required"
     return dict(status=status, seasons=seasons, strict_classification=False,
+                historical_rules_documented_years=[r["season_start"] for r in seasons if r["promotion_rule"]],
+                current_promotion_rule=rules.get((d["country"],max(d["expected_seasons"])+1)),
                 rules_and_equivalence_review_required=True,
                 current_profile_and_eligibility_review_required=True)
 
@@ -123,6 +131,7 @@ def build(scope, cache, now, datasets=None):
     if not stamp or stamp>now or stamp.date()!=now.date():
         return report
     report["status"]="fresh_cache_observations"
+    promotion_rules = d2_promotion_rules.load(ROOT,now.date().isoformat())
     observed_decisions=set()
     entries=scope["rows"]
     keys=Counter((r["country"],r["division"]) for r in entries)
@@ -204,7 +213,7 @@ def build(scope, cache, now, datasets=None):
                 missing_market_years_unexplained=d["missing_market_years_unexplained"],
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
-                d2_review_evidence=d2_review_evidence(d) if division==2 and not resolved else None,
+                d2_review_evidence=d2_review_evidence(d,promotion_rules) if division==2 and not resolved else None,
                 certification_basis=(d["individual_certification"].get("review_basis","reviewed_register") if certified else None),
                 decision_authority=(d["individual_certification"].get("decision_authority","explicit_user_approval") if certified else None),
                 certified_level=d["certified_level"] if certified else None,certified=certified))
@@ -239,6 +248,16 @@ def build(scope, cache, now, datasets=None):
     report["d2_documentary_review_statuses"]=dict(Counter(
         c["d2_review_evidence"]["status"] for l in report["leagues"] if l["division"]==2
         for c in l["clubs"] if c.get("d2_review_evidence")))
+    report["d2_promotion_rules_coverage"]={
+        "league_season_records":len(promotion_rules),
+        "clubs_with_all_five_historical_rules":sum(
+            len(c["d2_review_evidence"]["historical_rules_documented_years"])==5
+            for c in all_clubs if c.get("d2_review_evidence")),
+        "clubs_with_current_rule":sum(
+            bool(c["d2_review_evidence"]["current_promotion_rule"])
+            for c in all_clubs if c.get("d2_review_evidence")),
+        "strict_classification":False,
+    }
     report["expert_validated_clubs"]=sum(bool(c.get("user_expert_validation")) for c in all_clubs)
     # Only genuinely unresolved candidates enter the priority work queue.
     # An ordinary profile is not a TOP certification or a match admission.
