@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T13:34:00.257975+00:00",
+  "updated_at": "2026-12-30T13:38:58.268020+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -39003,7 +39003,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-30T13:34:00.257975+00:00",
+        "observed_at": "2026-12-30T13:38:58.268020+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-30T02:56:54.803344+00:00",
         "research_identity": {
@@ -75241,13 +75241,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
+      "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-30T13:09:09.575962+00:00",
-      "checked_at": "2026-12-30T13:34:00.257975+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -75560,13 +75561,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
+      "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-30T13:14:38.828537+00:00",
-      "checked_at": "2026-12-30T13:34:00.257975+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -75853,13 +75855,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
+      "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T13:34:00.257975+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -75886,7 +75889,7 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -76170,13 +76173,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
+      "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T13:34:00.257975+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -76439,13 +76443,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
+      "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T13:34:00.257975+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -76461,9 +76466,216 @@
       "unexplained_difference_clubs": []
     }
   },
+  "belgium_table_crosscheck": {
+    "official": false,
+    "admission_use": false,
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
+    "archive_status": "reconciled_internal_totals",
+    "independent_api": {
+      "status": "unavailable",
+      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
+      "stage": "parse",
+      "reason": "unknown_or_ambiguous_club"
+    }
+  },
+  "apifootball_be_daily_cache": {
+    "day": "2026-12-30",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
+    "season": "2026/2027",
+    "quota": {}
+  },
+  "switzerland_table_crosscheck": {
+    "official": false,
+    "admission_use": false,
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
+    "archive_status": "reconciled_internal_totals",
+    "independent_api": {
+      "status": "agrees_season_unverified",
+      "season_explicitly_verified": false,
+      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
+      "observed_at": "2026-12-30T13:38:58.268020+00:00",
+      "checked_at": "2026-12-30T13:38:58.268020+00:00",
+      "cache_hit": false,
+      "source_updated_at": null,
+      "may_be_delayed": true,
+      "official": false,
+      "admission_use": false,
+      "quota": {},
+      "matching_clubs": 12,
+      "differences": [],
+      "reference_ahead_clubs": [],
+      "reviewed_administrative_only_clubs": [],
+      "unexplained_difference_clubs": []
+    }
+  },
+  "apifootball_ch_daily_cache": {
+    "day": "2026-12-30",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
+    "season": "2026/2027",
+    "quota": {},
+    "rows": [
+      {
+        "team_id": "t_4BMKXx",
+        "rank": 1,
+        "played": 18,
+        "wins": 13,
+        "draws": 4,
+        "losses": 1,
+        "goals_for": 53,
+        "goals_against": 29,
+        "points": 43,
+        "goal_difference": 24,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_1akMDV",
+        "rank": 2,
+        "played": 18,
+        "wins": 13,
+        "draws": 4,
+        "losses": 1,
+        "goals_for": 45,
+        "goals_against": 22,
+        "points": 43,
+        "goal_difference": 23,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_1zYSCB",
+        "rank": 3,
+        "played": 18,
+        "wins": 11,
+        "draws": 3,
+        "losses": 4,
+        "goals_for": 37,
+        "goals_against": 23,
+        "points": 36,
+        "goal_difference": 14,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_0mQK0a",
+        "rank": 4,
+        "played": 18,
+        "wins": 8,
+        "draws": 3,
+        "losses": 7,
+        "goals_for": 32,
+        "goals_against": 31,
+        "points": 27,
+        "goal_difference": 1,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_46kWss",
+        "rank": 5,
+        "played": 17,
+        "wins": 6,
+        "draws": 7,
+        "losses": 4,
+        "goals_for": 32,
+        "goals_against": 33,
+        "points": 25,
+        "goal_difference": -1,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_3EZS3O",
+        "rank": 6,
+        "played": 18,
+        "wins": 5,
+        "draws": 6,
+        "losses": 7,
+        "goals_for": 34,
+        "goals_against": 38,
+        "points": 21,
+        "goal_difference": -4,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_2wHnOW",
+        "rank": 7,
+        "played": 18,
+        "wins": 5,
+        "draws": 4,
+        "losses": 9,
+        "goals_for": 21,
+        "goals_against": 25,
+        "points": 19,
+        "goal_difference": -4,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_3yN3O4",
+        "rank": 8,
+        "played": 18,
+        "wins": 5,
+        "draws": 3,
+        "losses": 10,
+        "goals_for": 35,
+        "goals_against": 46,
+        "points": 18,
+        "goal_difference": -11,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_4O5rx2",
+        "rank": 9,
+        "played": 18,
+        "wins": 4,
+        "draws": 6,
+        "losses": 8,
+        "goals_for": 25,
+        "goals_against": 39,
+        "points": 18,
+        "goal_difference": -14,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_0EP7Df",
+        "rank": 10,
+        "played": 18,
+        "wins": 4,
+        "draws": 4,
+        "losses": 10,
+        "goals_for": 32,
+        "goals_against": 37,
+        "points": 16,
+        "goal_difference": -5,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_0nmcie",
+        "rank": 11,
+        "played": 17,
+        "wins": 4,
+        "draws": 4,
+        "losses": 9,
+        "goals_for": 25,
+        "goals_against": 33,
+        "points": 16,
+        "goal_difference": -8,
+        "administrative_delta": 0
+      },
+      {
+        "team_id": "t_2tidjE",
+        "rank": 12,
+        "played": 18,
+        "wins": 1,
+        "draws": 8,
+        "losses": 9,
+        "goals_for": 19,
+        "goals_against": 34,
+        "points": 11,
+        "goal_difference": -15,
+        "administrative_delta": 0
+      }
+    ],
+    "season_explicitly_verified": false
+  },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -76806,7 +77018,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T13:34:00.257975+00:00",
+    "observed_at": "2026-12-30T13:38:58.268020+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -77176,5 +77388,5 @@
     }
   },
   "source_commit": "d3952f0cf06e7c55bbb488b4139a35d682a85c48",
-  "archive_commit": "65cb088feded55bb89ec31e15e9d996c14d038eb"
+  "archive_commit": "5cd5d32d54b73ba05d976da3cdb07170897331e1"
 }
