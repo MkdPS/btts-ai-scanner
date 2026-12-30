@@ -76,6 +76,42 @@ def compare(archive, reference):
     return {"matching_clubs":len(a)-len(differences),"differences":differences,
             "reference_ahead_clubs":[tid for tid,r in b.items() if r["played"]>a[tid]["played"]]}
 
+def classify_differences(check, local, now):
+    """Explain reviewed point deductions without changing either reference."""
+    reviewed, unexplained = [], []
+    adjustments = local.get("administrative_adjustments") or []
+    for diff in check["differences"]:
+        tid = diff["team_id"]
+        matched = []
+        if set(diff["fields"]) == {"points", "administrative_delta"}:
+            delta = diff["archive"]["administrative_delta"]
+            for item in adjustments:
+                if not isinstance(item, dict):
+                    continue
+                try:
+                    effective = date.fromisoformat(item["effective_date"])
+                    reviewed_date = date.fromisoformat(item["reviewed_date"])
+                except (KeyError, ValueError, TypeError):
+                    continue
+                if (item.get("league_id") == LEAGUE and item.get("season") == local["season"]
+                        and item.get("team_id") == tid and item.get("status") == "effective"
+                        and type(item.get("points_delta")) is int and item["points_delta"] == delta
+                        and delta < 0 and diff["reference"]["administrative_delta"] == 0
+                        and diff["archive"]["points"] - diff["reference"]["points"] == delta
+                        and effective <= reviewed_date <= now.date()
+                        and isinstance(item.get("sources"), list) and item["sources"]
+                        and all(isinstance(url, str) and url.startswith("https://") for url in item["sources"])):
+                    matched.append(item)
+        if len(matched) == 1:
+            diff["kind"] = "reviewed_deduction_not_reflected_by_api"
+            reviewed.append(tid)
+        else:
+            diff["kind"] = "unexplained"
+            unexplained.append(tid)
+    return {"reviewed_administrative_only_clubs": reviewed,
+            "unexplained_difference_clubs": unexplained}
+
+
 def historical_reference(local, reference, now):
     require(reference["schema"]=="academy-manual-table-crosscheck-v1" and reference["league_id"]==LEAGUE,
             "invalid_reference")
@@ -167,6 +203,7 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
         rows=parse_api(payload,local,now)
         stage="compare"
         check=compare(local["standings"],rows)
+        check.update(classify_differences(check,local,now))
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
             "source":SOURCE,"observed_at":now.isoformat(),"source_updated_at":None,
             "may_be_delayed":True,"official":False,"admission_use":False,**check}
