@@ -342,6 +342,17 @@ IT_D2_ALIASES = {**PRIORITY_ALIASES["IT"], "Brescia Calcio (- 2025)":"Brescia",
     "US Avellino 1912":"Avellino", "Delfino Pescara 1936":"Pescara", "Calcio Padova":"Padova"}
 CONFIG[("IT",2)] = ("IT2","italy_sporting_history.json",IT_D2_ALIASES)
 
+NO_ALIASES = {
+    "FK Bodö/Glimt":"Bodø/Glimt", "Rosenborg BK":"Rosenborg", "Molde FK":"Molde",
+    "Valerenga Oslo":"Vålerenga", "Lilleström SK":"Lillestrøm", "Sarpsborg 08 FF":"Sarpsborg 08",
+    "Viking FK":"Viking", "Odds BK":"Odd", "Aalesunds FK":"Aalesund",
+    "FK Haugesund":"Haugesund", "Kristiansund BK":"Kristiansund", "Strömsgodset IF":"Strømsgodset",
+    "Tromsö IL":"Tromsø", "Hamarkameratene":"HamKam", "FK Jerv":"Jerv", "SK Brann":"Brann",
+    "Stabaek Fotball":"Stabæk", "Fredrikstad FK":"Fredrikstad", "KFUM-Kameratene Oslo":"KFUM",
+    "Bryne FK":"Bryne", "IK Start":"Start",
+}
+CONFIG[("NO",1)] = ("NO1","norway_d1_sporting_history.json",NO_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -372,7 +383,7 @@ def source_matches(url, code, year, effective=None):
         # Exact season selector in either supported URL form, never a conflicting
         # path/query pair or multiple query season parameters.
         # The CSL season dropdown uses the preceding year as selector.
-        year = year-1 if code == "CSL" else year
+        year = year-1 if code in ("CSL","NO1") else year
         if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
             return "saison_id" not in query or query["saison_id"] == [str(year)]
         return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
@@ -397,6 +408,9 @@ def compare(dataset, sporting):
         raise ValueError("Competition mismatch")
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
+    if key == ("NO",1):
+        from .regional_d1_documentary import summarize
+        summarize(sporting)
     out = []
     counts = Counter((b.get("season_start"),b.get("effective_date")) for b in dataset["observations"])
     for block in dataset["observations"]:
@@ -412,7 +426,7 @@ def compare(dataset, sporting):
                        and stamp <= parse_date(dataset["review_date"])))
         if (type(year) is not int or counts[year,effective] != 1
             or not valid_kind
-            or (key == ("CN",1) and (dated or block.get("displayed_season") != year))
+            or (key in (("CN",1),("NO",1)) and (dated or block.get("displayed_season") != year))
             or not source_matches(block.get("source_url"), code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")

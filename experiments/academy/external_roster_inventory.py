@@ -8,7 +8,7 @@ from datetime import date
 import json
 from pathlib import Path
 from urllib.parse import urlparse
-from . import calendar_d1_documentary as calendar, regional_d1_documentary as regional
+from . import calendar_d1_documentary as calendar, regional_d1_documentary as regional, season_market_evidence
 
 ARCHIVE = 'docs/external-d1-rosters-2026-12-30.json'
 REVIEW_DATE = '2026-12-30'
@@ -34,7 +34,7 @@ def summarize(root, scope, observed_leagues, cutoff):
     result=dict(mode='documentary_only',archive=ARCHIVE,review_date=REVIEW_DATE,
                 leagues=[],documented_clubs=0,official_source_clubs=0,
                 secondary_source_clubs=0,clubs_with_five_archived_d1_seasons=0,
-                production_activation=False)
+                clubs_with_five_comparable_market_seasons=0, production_activation=False)
     try:
         if not _day(cutoff) or cutoff<REVIEW_DATE:
             return result
@@ -51,6 +51,10 @@ def summarize(root, scope, observed_leagues, cutoff):
              if r['status']!='excluded_by_user' and scope_counts[r['country'],r['division']]==1}
     observed={(l['country'],l['division']) for l in observed_leagues
               if l['status']=='observed_cache_roster'}
+    try:
+        market_tables=season_market_evidence.load(root)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        market_tables=[]
     for l in reg['leagues']:
         try:
             country=l['country']
@@ -81,7 +85,10 @@ def summarize(root, scope, observed_leagues, cutoff):
                 ranks=[dict(season_start=t['season_start'],rank=r['rank'],stage=t['stage'],
                             source_url=t['source_url']) for t in history['seasons'] for r in t['rows']
                        if club is not None and r['club']==club]
-                records.append(dict(source_name=row['source_name'],historical_club=club,
+                market=season_market_evidence.for_club(market_tables,country,1,[club],years,cutoff) if club else []
+                comparable_years=sorted({m['season_start'] for m in market if m['historical_roster_matches_archive']})
+                records.append(dict(season_market_comparisons=market,comparable_market_years=comparable_years,
+                    missing_comparable_market_years=sorted(set(years)-set(comparable_years)),source_name=row['source_name'],historical_club=club,
                     archived_d1_ranks=ranks,missing_archived_d1_years=sorted(set(years)-{x['season_start'] for x in ranks}),
                     provider_binding=None,classification=None,match_admission=False))
             result['leagues'].append(dict(country=country,division=1,season=season,source_url=l['source_url'],
@@ -89,6 +96,7 @@ def summarize(root, scope, observed_leagues, cutoff):
                 official_source=kind!='secondary_table',
                 historical_archive=filename,expected_historical_years=years,
                 clubs_with_five_archived_d1_seasons=sum(len(r['archived_d1_ranks'])==5 for r in records),
+                clubs_with_five_comparable_market_seasons=sum(len(r['comparable_market_years'])==5 for r in records),
                 status='provider_binding_required',clubs=records,production_activation=False,
                 identity_hold_note=l.get('identity_hold_note')))
         except (OSError,ValueError,TypeError,KeyError,AttributeError):
@@ -97,4 +105,5 @@ def summarize(root, scope, observed_leagues, cutoff):
     result['official_source_clubs']=sum(l['documented_clubs'] for l in result['leagues'] if l['official_source'])
     result['secondary_source_clubs']=result['documented_clubs']-result['official_source_clubs']
     result['clubs_with_five_archived_d1_seasons']=sum(l['clubs_with_five_archived_d1_seasons'] for l in result['leagues'])
+    result['clubs_with_five_comparable_market_seasons']=sum(l['clubs_with_five_comparable_market_seasons'] for l in result['leagues'])
     return result
