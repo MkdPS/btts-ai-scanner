@@ -178,7 +178,27 @@ PORTUGAL = LeagueSpec("l_4QexZg","PPL",18,{
     "Marítimo": ("CS Marítimo", "Marítimo"),
     "Estoril": ("GD Estoril Praia", "Estoril Praia", "Estoril"),
 },"portugal_table_crosscheck","football_data_ppl_daily_cache")
-SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL)
+NETHERLANDS = LeagueSpec("l_4H43wr","ED",18,{
+    "PSV Eindhoven": ("PSV Eindhoven","PSV"),
+    "Ajax": ("AFC Ajax","Ajax Amsterdam","Ajax"),
+    "SC Heerenveen": ("SC Heerenveen","Heerenveen"),
+    "FC Twente": ("FC Twente","FC Twente '65","Twente"),
+    "AZ Alkmaar": ("AZ Alkmaar","AZ"),
+    "Feyenoord": ("Feyenoord Rotterdam","Feyenoord"),
+    "Fortuna Sittard": ("Fortuna Sittard","Fortuna"),
+    "FC Groningen": ("FC Groningen","Groningen"),
+    "NEC Nijmegen": ("NEC Nijmegen","N.E.C. Nijmegen","NEC","N.E.C."),
+    "Go Ahead Eagles": ("Go Ahead Eagles",),
+    "Excelsior": ("SBV Excelsior","Excelsior Rotterdam","Excelsior"),
+    "FC Utrecht": ("FC Utrecht","Utrecht"),
+    "Cambuur": ("SC Cambuur","Cambuur Leeuwarden","Cambuur"),
+    "PEC Zwolle": ("PEC Zwolle","Zwolle"),
+    "Sparta Rotterdam": ("Sparta Rotterdam","Sparta"),
+    "Telstar": ("SC Telstar","Telstar"),
+    "ADO Den Haag": ("ADO Den Haag","ADO"),
+    "Willem II": ("Willem II Tilburg","Willem II"),
+},"netherlands_table_crosscheck","football_data_ed_daily_cache")
+SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL,NETHERLANDS)
 
 # The IDs and catalogue season were observed using the account on 2026-12-30.
 # Exact aliases and the full roster must still reconcile; playoffs are not assumed.
@@ -513,6 +533,56 @@ def parse_sportmonks(payload,local,spec):
     return checked_ranks(rows,spec.size),True
 
 
+FAILURE_REASONS=frozenset({"incomplete_table","duplicate_club","non_integer_stat","invalid_stat","invalid_wdl",
+    "invalid_goal_difference","invalid_points","inconsistent_table_totals","roster_mismatch",
+    "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
+    "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks",
+    "invalid_details","authentication_failed","access_denied","rate_limited","http_error",
+    "validation_failed","network_error","invalid_payload"})
+
+def safe_unknown_identity(pid,name,token):
+    # Only bounded club identities; never raw provider bodies or credential-bearing URLs.
+    if type(pid) is not int or not 0<pid<10**10:
+        return None
+    if (not isinstance(name,str) or not 1<=len(name)<=80 or not any(c.isalpha() for c in name)
+            or not all(c.isalpha() or c.isdecimal() or c in " .-'’&()" for c in name)
+            or (token and token.casefold() in name.casefold())):
+        return {"provider_id":pid}
+    return {"provider_id":pid,"name":name}
+
+def sportmonks_unmatched(payload,local,spec,token):
+    # Only disclose identities from the expected competition and season.
+    data=payload.get("data") if isinstance(payload,dict) else None
+    if not isinstance(data,list) or len(data)!=spec.size:
+        return []
+    names={r["team_name"] for r in local["standings"]}
+    unknown=[]
+    for row in data:
+        if not isinstance(row,dict) or row.get("league_id")!=int(spec.code) or row.get("season_id")!=spec.provider_season_id:
+            return []
+        team=row.get("participant")
+        if not isinstance(team,dict) or team.get("id")!=row.get("participant_id"):
+            return []
+        name=team.get("name")
+        if sum(name in spec.aliases.get(n,(n,)) for n in names)!=1:
+            identity=safe_unknown_identity(row.get("participant_id"),name,token)
+            if identity is not None:
+                unknown.append(identity)
+    return unknown
+
+def cached_failure(record,token):
+    if not isinstance(record,dict) or not isinstance(record.get("reason"),str) or record["reason"] not in FAILURE_REASONS or record.get("stage") not in ("fetch","parse","compare"):
+        return None
+    clean={"stage":record["stage"],"reason":record["reason"]}
+    code=record.get("http_status")
+    if type(code) is int and 100<=code<=599:
+        clean["http_status"]=code
+    unknown=record.get("unmatched_clubs")
+    if isinstance(unknown,list) and len(unknown)<=24:
+        clean["unmatched_clubs"]=[x for r in unknown if isinstance(r,dict)
+            if (x:=safe_unknown_identity(r.get("provider_id"),r.get("name"),token)) is not None]
+    return clean
+
 def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FRANCE):
     source=spec.source
     # Reuse a single daily attempt, even if an intermediate report is stale.
@@ -570,6 +640,9 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
             if prior.get("season")!=local["season"] or not isinstance(prior.get("rows"),list):
                 result["independent_api"]={"status":"unavailable","source":source,"stage":"cache",
                     "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
+                failure=cached_failure(prior.get("failure"),token) if prior.get("season")==local["season"] else None
+                if failure is not None:
+                    result["independent_api"]["previous_failure"]=failure
                 return report
             if spec.provider!="football_data":
                 explicit=prior.get("season_explicitly_verified") is True
@@ -624,15 +697,17 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
             "http_status":exc.code}
     except ValidationFailure as exc:
         # Only the fixed literals raised by require() may enter the report.
-        known={"incomplete_table","duplicate_club","non_integer_stat","invalid_stat","invalid_wdl",
-            "invalid_goal_difference","invalid_points","inconsistent_table_totals","roster_mismatch",
-            "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
-            "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks","invalid_details"}
         reason=str(exc)
         result["independent_api"]={"status":"unavailable","source":source,"stage":stage,
-            "reason":reason if reason in known else "validation_failed"}
+            "reason":reason if reason in FAILURE_REASONS else "validation_failed"}
+        if not cached and stage=="parse" and spec.provider=="sportmonks" and reason=="unknown_or_ambiguous_club":
+            result["independent_api"]["unmatched_clubs"]=sportmonks_unmatched(payload,local,spec,token)
     except (URLError,OSError,TimeoutError):
         result["independent_api"]={"status":"unavailable","source":source,"stage":stage,"reason":"network_error"}
     except (ValueError,TypeError,KeyError,AttributeError):
         result["independent_api"]={"status":"unavailable","source":source,"stage":stage,"reason":"invalid_payload"}
+    if not cached and result["independent_api"]["status"]=="unavailable":
+        failure=cached_failure(result["independent_api"],token)
+        if failure is not None:
+            report[spec.cache_key]["failure"]=failure
     return report
