@@ -357,3 +357,42 @@ class ExtendedStandingsCrosscheckTests(unittest.TestCase):
             quota={}
             self.assertEqual(mod.fetch_api("secret",mod.GERMANY.source,quota),payload)
         self.assertEqual(quota,{"X-RequestsAvailable":3,"X-RequestCounter-Reset":20})
+
+
+    def test_bl1_competition_tie_preserves_reported_rank(self):
+        report,payload=self.fixture(mod.GERMANY)
+        table=payload["standings"][0]["table"]
+        table[1]["position"]=1
+        # The second club has equal points. The next club remains position 3.
+        result=mod.enrich(report,NOW,"secret",lambda token:payload,spec=mod.GERMANY)[mod.GERMANY.report_key]["independent_api"]
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",18))
+        self.assertEqual(report[mod.GERMANY.cache_key]["rows"][1]["rank"],1)
+        prior=copy.deepcopy(report)
+        def no_fetch(token):
+            self.fail("cached tied ranks must not call API again")
+        result=mod.enrich(report,NOW,"secret",no_fetch,previous=prior,spec=mod.GERMANY)[mod.GERMANY.report_key]["independent_api"]
+        self.assertTrue(result["cache_hit"])
+        self.assertEqual(result["matching_clubs"],18)
+
+    def test_rank_gaps_and_unequal_points_ties_still_rejected(self):
+        spec=mod.GERMANY
+        for changes in ({1:1,2:2},{9:9},{1:3}):
+            with self.subTest(changes=changes):
+                report,payload=self.fixture(spec)
+                table=payload["standings"][0]["table"]
+                for index,position in changes.items():
+                    table[index]["position"]=position
+                result=mod.enrich(report,NOW,"secret",lambda token:payload,spec=spec)[spec.report_key]["independent_api"]
+                self.assertEqual(result["reason"],"inconsistent_ranks")
+
+    def test_unordered_transport_does_not_change_provider_ranks(self):
+        report,payload=self.fixture(mod.GERMANY)
+        payload["standings"][0]["table"].reverse()
+        result=mod.enrich(report,NOW,"secret",lambda token:payload,spec=mod.GERMANY)[mod.GERMANY.report_key]["independent_api"]
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",18))
+
+    def test_observed_bl1_rank_sequence(self):
+        ranks=[1,2,3,4,5,6,7,8,9,9,11,12,13,14,15,16,17,18]
+        points=[31,30,30,29,25,21,20,20,19,19,17,17,17,17,13,13,7,6]
+        rows=[{"rank":rank,"points":point} for rank,point in zip(ranks,points)]
+        self.assertEqual(mod.checked_ranks(rows,18),rows)
