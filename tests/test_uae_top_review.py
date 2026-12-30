@@ -95,3 +95,29 @@ class UAETopReviewTest(unittest.TestCase):
         self.assertIsNone(observed(season="2025/2026"))
         registry["entries"]["edition_entries"][0]["sources"].pop()
         self.assertIsNone(observed())
+
+    def test_exact_user_approved_wasl_certification(self):
+        d=self.dossier("Al Wasl",review.WASL_DATE)
+        self.assertEqual(d["certified_level"],"TOP4")
+        self.assertTrue(individual_certification.bound(d,review.LEAGUE,"t_4VQf4g"))
+        self.assertFalse(individual_certification.bound(d,review.LEAGUE,"t_0RxCtA"))
+        c=d["individual_certification"]
+        self.assertEqual(c["historical_title_evidence"]["titles"],8)
+        self.assertEqual(c["afc_first_tier_main_stage_years"],[2024])
+        self.assertEqual(c["afc_second_tier_main_stage_years"],[2025])
+        self.assertEqual(c["decision_authority"],"explicit_user_approval")
+        self.assertFalse(self.dossier("Al Wasl","2026-12-29")["certified"])
+
+    def test_wasl_corrupted_evidence_fails_closed(self):
+        for mutation in ("market","older","entry"):
+            data=list(self.data)
+            a=copy.deepcopy(data[6]["uae_top_review"])
+            row=next(x for x in a["entries"]["clubs"] if x["club"]=="Al Wasl")
+            if mutation=="market":
+                row["market_comparisons"][0][1]=4
+            elif mutation=="older":
+                row["older_history"][3]["rank"]=8
+            else:
+                row["continental_entries"].pop()
+            data[6]={**data[6],"uae_top_review":a}
+            self.assertFalse(self.dossier("Al Wasl",review.WASL_DATE,data)["certified"])
