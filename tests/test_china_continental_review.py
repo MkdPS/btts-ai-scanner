@@ -90,3 +90,20 @@ class ChinaContinentalReviewTest(unittest.TestCase):
         r = build(scope,cache,now,self.datasets)
         self.assertEqual((r["certified_clubs"],r["documented_opponents"],r["resolved_profiles"]),(1,2,3))
         self.assertFalse(r["production_activation"])
+
+    def test_exact_documentary_entries_for_unclassified_clubs(self):
+        a=self.datasets[6]["china_continental_review"]
+        p=review.observed_entry_evidence(a,"CN",1,review.LEAGUE,"t_498hvg",
+                                        "Shandong Taishan",review.SEASON,review.DATE)
+        self.assertEqual(p["league_title_years"],[1999,2006,2008,2010,2021])
+        self.assertEqual([x["entry"] for x in p["observed_entries"]],
+                         ["AFC_CL","AFC_CL","AFC_CLE_WITHDRAWN_DURING_PLAY"])
+        self.assertFalse(p["admission_use"])
+        self.assertIsNone(review.observed_entry_evidence(a,"CN",1,review.LEAGUE,"wrong",
+                                                         "Shandong Taishan",review.SEASON,review.DATE))
+        self.assertIsNone(review.observed_entry_evidence(a,"CN",1,review.LEAGUE,"t_498hvg",
+                                                         "Shandong Taishan","2026/2027",review.DATE))
+        altered=copy.deepcopy(a)
+        altered["edition_entries"][0]["sources"].pop()
+        self.assertIsNone(review.observed_entry_evidence(altered,"CN",1,review.LEAGUE,"t_498hvg",
+                                                         "Shandong Taishan",review.SEASON,review.DATE))

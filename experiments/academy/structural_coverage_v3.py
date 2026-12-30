@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -234,7 +234,9 @@ def build(scope, cache, now, datasets=None):
                 context_observations=d.get("sporting_context_observations",[]),
                 european_qualification_coverage=d.get("european_qualification_coverage",[]),
                 archived_afc_entry_evidence=uae_top_review.observed_entry_evidence(
-                    datasets[6].get("uae_top_review",{}),country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("AE",1) else None,
+                    datasets[6].get("uae_top_review",{}),country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("AE",1) else (
+                    china_continental_review.observed_entry_evidence(datasets[6].get("china_continental_review",{}),
+                        country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("CN",1) else None),
                 historical_division_path=d["historical_division_path"],
                 documented_other_division_years=d["documented_other_division_years"],
                 missing_market_years_explained_by_other_division=d["missing_market_years_explained_by_other_division"],

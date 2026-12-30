@@ -83,6 +83,27 @@ def expected_archive():
                          for y,e,s in zip(YEARS,ENTRIES,SOURCES)],clubs=clubs)))
 
 
+
+def observed_entry_evidence(archive, country, division, league_id, team_id, club, season, cutoff):
+    """Report exact existing AFC entries and title history, without classification."""
+    try:
+        from .structural_dossiers_v3 import names, valid_date
+        if ((country,division,league_id,season) != ("CN",1,LEAGUE,SEASON)
+                or not valid_date(cutoff) or cutoff < DATE or archive != expected_archive()):
+            return None
+        rows=[r for r in archive["clubs"] if r["club"] in names("CN",1,club)]
+        if len(rows) != 1 or rows[0]["team_id"] != team_id:
+            return None
+        row=rows[0]
+        entries=[dict(edition_start=e["edition_start"],entry=kind,sources=e["sources"])
+                 for e in archive["edition_entries"] for name,kind in e["entries"] if name==row["club"]]
+        return dict(archive=ARCHIVE,reviewed_at=DATE,edition_years=YEARS,observed_entries=entries,
+                    league_title_years=row["league_title_years"],title_source_url=row["title_source_url"],
+                    older_history=row["older_history"],absence_is_not_proof=True,admission_use=False)
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return None
+
+
 def verify(d, a, cutoff, *, top):
     try:
         from .structural_dossiers_v3 import names
