@@ -229,6 +229,8 @@ def verify(d, registry, cutoff):
     if registry.get("schema") != SCHEMA or d["division"] != 1:
         return None
     decision = d.get("recorded_decision")
+    if decision and decision.get("decision_reference") == uae_top_review.WASL_REF:
+        return uae_top_review.verify_user_wasl(d, registry.get("uae_top_review", {}), cutoff)
     if decision and decision.get("decision_reference") == south_africa_review.REF:
         return south_africa_review.verify(d, registry.get("south_africa_review", {}), cutoff, top=True)
     if not d.get("user_approved_level"):
