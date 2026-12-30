@@ -6,13 +6,15 @@ from app.prospective_audit import timestamp
 def build(report, now):
     if report.get("status") != "fresh":
         return []
+    from .context_v3 import research_deferred_outside_gap
     priorities = {}
     for row in report.get("rows", []):
         try:
             ctx = row["automatic_context"]
             if (row.get("structural_admission") is not True or
                 ctx["disparity"]["decision"] is not True or row.get("history_refresh_required") is True
-                or not timestamp(row["kickoff_datetime_utc"]) > now):
+                or not timestamp(row["kickoff_datetime_utc"]) > now
+                or research_deferred_outside_gap(row,now)):
                 continue
             method = row["method"]
             if method == "team_goal":
