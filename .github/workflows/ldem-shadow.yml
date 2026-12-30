@@ -5,14 +5,8 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/ldem-shadow.yml"
-      - "experiments/model_validation/ldem_shadow.py"
-      - "experiments/model_validation/ldem_research.py"
-      - "experiments/academy/**"
-      - "app/scan_service.py"
+  # Routine collection is triggered only after a successful published scan.
+  # Academy-only code updates wait for the next scheduled scanner run.
 permissions:
   contents: write
 concurrency:
