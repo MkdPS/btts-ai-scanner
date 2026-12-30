@@ -607,3 +607,47 @@ class SportmonksDenmarkTests(unittest.TestCase):
         self.report.pop(self.spec.cache_key)
         result=self.enrich(previous,lambda _:self.fail("failed daily attempt must be reused"))
         self.assertEqual(result["reason"],"daily_attempt_consumed")
+
+
+    def test_unknown_club_identity_saved_and_replayed_without_refetch(self):
+        self.payload["data"][0]["participant"]["name"]="Unmapped Danish FC"
+        self.payload["data"][1]["participant"]["name"]="secret"
+        result=self.enrich()
+        self.assertEqual(result["reason"],"unknown_or_ambiguous_club")
+        self.assertEqual(result["unmatched_clubs"],[{"provider_id":1,"name":"Unmapped Danish FC"},{"provider_id":2}])
+        previous=copy.deepcopy(self.report)
+        self.report.pop(self.spec.cache_key)
+        cached=self.enrich(previous,lambda _:self.fail("no second daily request"))
+        self.assertEqual(cached["reason"],"daily_attempt_consumed")
+        self.assertEqual(cached["previous_failure"]["reason"],"unknown_or_ambiguous_club")
+        self.assertEqual(cached["previous_failure"]["unmatched_clubs"],result["unmatched_clubs"])
+        self.assertNotIn("secret",json.dumps(previous))
+
+    def test_invalid_cached_failure_metadata_is_not_replayed(self):
+        self.assertIsNone(mod.cached_failure({"stage":"parse","reason":["unexpected"]},"secret"))
+        self.assertEqual(mod.cached_failure({"stage":"parse","reason":"unknown_or_ambiguous_club",
+            "unmatched_clubs":[{"provider_id":3,"name":"https://example.org?token=secret"}]},"secret"),
+            {"stage":"parse","reason":"unknown_or_ambiguous_club","unmatched_clubs":[{"provider_id":3}]})
+
+
+class NetherlandsDailyCrosscheckTests(unittest.TestCase):
+    def test_full_archive_fixture_and_daily_reuse(self):
+        # Local archive snapshot; provider-format payload is synthetic.
+        local=json.loads(r'''{"season":"2026/2027","standings":[{"team_id":"t_1jOgDP","team_name":"PSV Eindhoven","rank_min":1,"rank_max":1,"played":17,"wins":13,"draws":2,"losses":2,"goals_for":55,"goals_against":18,"goal_difference":37,"points":41,"administrative_delta":0},{"team_id":"t_3t08JG","team_name":"Ajax","rank_min":2,"rank_max":2,"played":17,"wins":10,"draws":6,"losses":1,"goals_for":42,"goals_against":17,"goal_difference":25,"points":36,"administrative_delta":0},{"team_id":"t_4OA2eZ","team_name":"SC Heerenveen","rank_min":3,"rank_max":3,"played":17,"wins":10,"draws":4,"losses":3,"goals_for":34,"goals_against":19,"goal_difference":15,"points":34,"administrative_delta":0},{"team_id":"t_0Q0ym3","team_name":"FC Twente","rank_min":4,"rank_max":4,"played":16,"wins":10,"draws":3,"losses":3,"goals_for":39,"goals_against":17,"goal_difference":22,"points":33,"administrative_delta":0},{"team_id":"t_1cDwJb","team_name":"AZ Alkmaar","rank_min":5,"rank_max":5,"played":17,"wins":9,"draws":3,"losses":5,"goals_for":34,"goals_against":22,"goal_difference":12,"points":30,"administrative_delta":0},{"team_id":"t_4KvHFN","team_name":"Feyenoord","rank_min":6,"rank_max":6,"played":17,"wins":7,"draws":5,"losses":5,"goals_for":45,"goals_against":32,"goal_difference":13,"points":26,"administrative_delta":0},{"team_id":"t_4CovDc","team_name":"Fortuna Sittard","rank_min":7,"rank_max":7,"played":17,"wins":6,"draws":6,"losses":5,"goals_for":23,"goals_against":25,"goal_difference":-2,"points":24,"administrative_delta":0},{"team_id":"t_0XuoVw","team_name":"FC Groningen","rank_min":8,"rank_max":9,"played":17,"wins":6,"draws":5,"losses":6,"goals_for":40,"goals_against":39,"goal_difference":1,"points":23,"administrative_delta":0},{"team_id":"t_20mGQ4","team_name":"NEC Nijmegen","rank_min":8,"rank_max":9,"played":17,"wins":6,"draws":5,"losses":6,"goals_for":28,"goals_against":26,"goal_difference":2,"points":23,"administrative_delta":0},{"team_id":"t_0maIeN","team_name":"Go Ahead Eagles","rank_min":10,"rank_max":10,"played":17,"wins":5,"draws":6,"losses":6,"goals_for":27,"goals_against":37,"goal_difference":-10,"points":21,"administrative_delta":0},{"team_id":"t_0YKcf0","team_name":"Excelsior","rank_min":11,"rank_max":11,"played":16,"wins":6,"draws":2,"losses":8,"goals_for":23,"goals_against":34,"goal_difference":-11,"points":20,"administrative_delta":0},{"team_id":"t_0oYO4I","team_name":"FC Utrecht","rank_min":12,"rank_max":13,"played":17,"wins":5,"draws":4,"losses":8,"goals_for":28,"goals_against":44,"goal_difference":-16,"points":19,"administrative_delta":0},{"team_id":"t_0xzKwf","team_name":"Cambuur","rank_min":12,"rank_max":13,"played":17,"wins":5,"draws":4,"losses":8,"goals_for":33,"goals_against":37,"goal_difference":-4,"points":19,"administrative_delta":0},{"team_id":"t_0IKBux","team_name":"PEC Zwolle","rank_min":14,"rank_max":14,"played":17,"wins":4,"draws":5,"losses":8,"goals_for":17,"goals_against":29,"goal_difference":-12,"points":17,"administrative_delta":0},{"team_id":"t_2SrGqX","team_name":"Sparta Rotterdam","rank_min":15,"rank_max":15,"played":16,"wins":4,"draws":4,"losses":8,"goals_for":26,"goals_against":40,"goal_difference":-14,"points":16,"administrative_delta":0},{"team_id":"t_0OrDTY","team_name":"Telstar","rank_min":16,"rank_max":16,"played":17,"wins":3,"draws":5,"losses":9,"goals_for":23,"goals_against":34,"goal_difference":-11,"points":14,"administrative_delta":0},{"team_id":"t_0aaGiw","team_name":"ADO Den Haag","rank_min":17,"rank_max":17,"played":16,"wins":2,"draws":4,"losses":10,"goals_for":19,"goals_against":35,"goal_difference":-16,"points":10,"administrative_delta":0},{"team_id":"t_0Y6Ely","team_name":"Willem II","rank_min":18,"rank_max":18,"played":17,"wins":1,"draws":5,"losses":11,"goals_for":14,"goals_against":45,"goal_difference":-31,"points":8,"administrative_delta":0}]}''')
+        spec=mod.NETHERLANDS
+        payload={"competition":{"code":"ED","type":"LEAGUE"},
+            "season":{"startDate":"2026-08-01","endDate":"2027-06-01"},
+            "standings":[{"type":"TOTAL","group":None,"table":[
+                {"position":i,"team":{"id":i,"name":spec.aliases[r["team_name"]][0]},
+                 **{field:r[k] for k,field in zip(mod.FIELDS[:-1],mod.API_FIELDS)}}
+                for i,r in enumerate(local["standings"],1)]}]}
+        report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{spec.league:local}},"rows":[]}
+        result=mod.enrich(report,NOW,"test-token",lambda _:payload,spec=spec)[spec.report_key]["independent_api"]
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",18))
+        self.assertFalse(result["admission_use"])
+        previous=copy.deepcopy(report)
+        result=mod.enrich(report,NOW,"test-token",lambda _:self.fail("duplicate daily call"),
+                          previous=previous,spec=spec)[spec.report_key]["independent_api"]
+        self.assertTrue(result["cache_hit"])
+        self.assertEqual(result["matching_clubs"],18)
