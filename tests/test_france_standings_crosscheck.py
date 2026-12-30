@@ -270,7 +270,7 @@ class EnglandStandingsCrosscheckTests(unittest.TestCase):
         self.assertEqual(result["matching_clubs"],20)
 
     def test_provider_rate_limit_prevents_second_league_call(self):
-        self.report[mod.FRANCE.cache_key]={"rate_limited":True}
+        self.report[mod.FRANCE.cache_key]={"rate_limited":True,"day":NOW.date().isoformat()}
         def no_fetch(token):
             self.fail("must respect provider-wide HTTP 429")
         self.assertEqual(self.enrich(fetch=no_fetch)["reason"],"provider_daily_rate_limit")
@@ -287,3 +287,73 @@ class EnglandStandingsCrosscheckTests(unittest.TestCase):
         self.assertTrue(self.row["history_refresh_required"])
         self.assertIn("recent_history_refresh",self.row["missing"])
         self.assertNotIn("history_refresh_required",other)
+
+
+class ExtendedStandingsCrosscheckTests(unittest.TestCase):
+    def fixture(self,spec):
+        rows=[]; table=[]
+        for i,(name,aliases) in enumerate(spec.aliases.items()):
+            wins=int(i<spec.size//2)
+            losses=1-wins
+            vals=dict(played=1,wins=wins,draws=0,losses=losses,
+                      goals_for=wins,goals_against=losses,goal_difference=wins-losses,
+                      points=3*wins,administrative_delta=0)
+            rows.append(dict(team_id=str(i),team_name=name,rank_min=1 if wins else spec.size//2+1,
+                             rank_max=spec.size//2 if wins else spec.size,**vals))
+            table.append({"position":i+1,"team":{"id":i+1,"name":aliases[0]},
+                          **{field:vals[k] for k,field in zip(mod.FIELDS[:-1],mod.API_FIELDS)}})
+        payload={"competition":{"code":spec.code,"type":"LEAGUE"},
+            "season":{"startDate":"2026-08-21","endDate":"2027-06-06"},
+            "standings":[{"type":"TOTAL","stage":"REGULAR_SEASON","group":"Season table","table":table}]}
+        report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{spec.league:{"season":"2026/2027","standings":rows}}},
+            "production_selections":0,"rows":[]}
+        return report,payload
+
+    def test_four_more_exact_rosters_and_daily_cache(self):
+        for spec in (mod.SPAIN,mod.GERMANY,mod.ITALY,mod.PORTUGAL):
+            with self.subTest(spec=spec.code):
+                report,payload=self.fixture(spec)
+                result=mod.enrich(report,NOW,"secret",lambda token:payload,spec=spec)[spec.report_key]["independent_api"]
+                self.assertEqual((result["status"],result["matching_clubs"]),("agrees",spec.size))
+                self.assertFalse(result["admission_use"])
+                prior=copy.deepcopy(report)
+                def no_fetch(token):
+                    self.fail("repeat request")
+                result=mod.enrich(report,NOW,"secret",no_fetch,previous=prior,spec=spec)[spec.report_key]["independent_api"]
+                self.assertTrue(result["cache_hit"])
+                payload["standings"][0]["table"][0]["team"]["name"]="Unknown FC"
+                self.assertEqual(mod.enrich(report,NOW,"secret",lambda token:payload,spec=spec)
+                                 [spec.report_key]["independent_api"]["reason"],"unknown_or_ambiguous_club")
+
+    def test_quota_exhausted_blocks_later_leagues_and_preserves_safe_metadata(self):
+        from unittest.mock import patch
+        report,payload=self.fixture(mod.SPAIN)
+        def fetch(token,source,quota):
+            quota.update({"X-RequestsAvailable":0,"X-RequestCounter-Reset":20})
+            return payload
+        with patch.object(mod,"fetch_api",side_effect=fetch):
+            result=mod.enrich(report,NOW,"secret",spec=mod.SPAIN)[mod.SPAIN.report_key]["independent_api"]
+        self.assertEqual(result["status"],"agrees")
+        self.assertEqual(result["quota"]["X-RequestsAvailable"],0)
+        self.assertTrue(report[mod.SPAIN.cache_key]["rate_limited"])
+        later,_=self.fixture(mod.ITALY)
+        def no_fetch(token):
+            self.fail("provider budget exhausted")
+        result=mod.enrich(later,NOW,"secret",no_fetch,previous=report,spec=mod.ITALY)[mod.ITALY.report_key]["independent_api"]
+        self.assertEqual(result["reason"],"provider_daily_rate_limit")
+
+    def test_only_safe_numeric_quota_headers_are_reported(self):
+        from unittest.mock import patch, MagicMock
+        _,payload=self.fixture(mod.GERMANY)
+        response=MagicMock()
+        response.geturl.return_value=mod.GERMANY.source
+        response.headers.get_content_type.return_value="application/json"
+        headers={"X-RequestsAvailable":"3","X-RequestCounter-Reset":"20","Retry-After":"secret"}
+        response.headers.get.side_effect=headers.get
+        response.read.return_value=json.dumps(payload).encode()
+        with patch.object(mod,"build_opener") as opener:
+            opener.return_value.open.return_value.__enter__.return_value=response
+            quota={}
+            self.assertEqual(mod.fetch_api("secret",mod.GERMANY.source,quota),payload)
+        self.assertEqual(quota,{"X-RequestsAvailable":3,"X-RequestCounter-Reset":20})
