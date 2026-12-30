@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-30T18:46:33.371003+00:00",
+  "updated_at": "2026-12-30T19:01:28.517823+00:00",
   "cache_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -1449,7 +1449,14 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_1c1ZPD",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2022,
             2023,
@@ -26273,7 +26280,14 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_1cpTpB",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2023,
@@ -108670,9 +108684,16 @@
           "team_id": "t_4VQf4g",
           "club": "Al Wasl",
           "status": "review_pending",
-          "priority": "sporting_screen",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "priority": "approved_decision",
+          "approved_level": "TOP4",
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+            "league_id": "l_0aEfof",
+            "team_id": "t_4VQf4g",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -109046,8 +109067,8 @@
         "five_secondary_final_years": 11,
         "final_rank_market_review_ready": 11,
         "ten_official_final_years": 0,
-        "sporting_screen": 3,
-        "approved_decisions": 0,
+        "sporting_screen": 2,
+        "approved_decisions": 1,
         "market_evidence": 13,
         "five_comparable_market_years": 11,
         "market_requirement_documented": 11,
@@ -109080,6 +109101,28 @@
       "country": "AE",
       "division": 1,
       "league_id": "l_0aEfof",
+      "team_id": "t_4VQf4g",
+      "club": "Al Wasl",
+      "tier": 1,
+      "approved_level": "TOP4",
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [],
+      "available_final_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "country": "AE",
+      "division": 1,
+      "league_id": "l_0aEfof",
       "team_id": "t_1TNOYL",
       "club": "Al Jazira",
       "tier": 2,
@@ -109104,28 +109147,6 @@
       "league_id": "l_0aEfof",
       "team_id": "t_3yzTAy",
       "club": "Al Wahda",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ]
-    },
-    {
-      "country": "AE",
-      "division": 1,
-      "league_id": "l_0aEfof",
-      "team_id": "t_4VQf4g",
-      "club": "Al Wasl",
       "tier": 2,
       "approved_level": null,
       "pending": [
@@ -109673,7 +109694,7 @@
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 80,
+  "expert_validated_clubs": 83,
   "external_roster_inventory": {
     "mode": "documentary_only",
     "archive": "docs/external-d1-rosters-2026-12-30.json",
@@ -124477,7 +124498,7 @@
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 209,
-      "approved_decisions": 78,
+      "approved_decisions": 79,
       "market_evidence": 378,
       "five_comparable_market_years": 209,
       "market_requirement_documented": 209,
@@ -124491,7 +124512,7 @@
       "five_secondary_final_years": 133,
       "five_official_final_years": 55,
       "delegated_top": 7,
-      "sporting_screen": 8,
+      "sporting_screen": 7,
       "ten_official_final_years": 5,
       "dated_comparable_market_evidence": 11
     }
@@ -124504,5 +124525,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "3d38d7353e29ad7e8818f4c1df0720a0ff57468b"
+  "archive_commit": "d74c8490c3b4620c287ede22b995c7473048da63"
 }

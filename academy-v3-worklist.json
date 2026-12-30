@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T18:46:30.062902+00:00",
+  "updated_at": "2026-12-30T19:01:25.459931+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1409,12 +1409,9 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
         "league_fixture_verification",
-        "relative_strength",
         "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
+        "appropriate_opponent"
       ],
       "recent_match_ids": {
         "home": [
@@ -1853,7 +1850,7 @@
         "gap_below": 3,
         "latest_match_date": "2026-12-29"
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_expert_documented",
       "structural_dossiers": {
         "home": {
           "club": "Fulham",
@@ -2226,10 +2223,33 @@
             2024,
             2025
           ],
-          "recorded_decision": null,
+          "recorded_decision": {
+            "country": "EN",
+            "club": "Fulham",
+            "division": 1,
+            "top": null,
+            "status": "user_approved_non_top",
+            "certified": false,
+            "eligible_for_activation": false,
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "validation_basis": "user_expert",
+            "expert_classification": "HORS_TOP",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_1c1ZPD",
+            "season": "2026/2027",
+            "historical_exception": false
+          },
           "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
+          "automatic_opponent_decision_hold": true,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "league_id": "l_4WFCIZ",
+            "team_id": "t_1c1ZPD",
+            "season": "2026/2027"
+          },
           "certified_level": null,
           "certified": false,
           "pending": [
@@ -2864,8 +2884,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "expert_with_five_season_evidence",
       "context_roster_ids": [
         "t_0BrMnM",
         "t_0C4xyR",
@@ -2892,7 +2912,7 @@
       "official_fixture_check": null,
       "automatic_context": {
         "disparity": {
-          "decision": null,
+          "decision": true,
           "comparison": [
             {
               "season": 2022,
@@ -2937,8 +2957,14 @@
           ],
           "target_level": "TOP2",
           "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
+          "ordinary_opponent": true,
+          "classification_basis": {
+            "target_level": "TOP2",
+            "opponent_level": "HORS_TOP",
+            "target_basis": "data",
+            "opponent_basis": "expert",
+            "opponent_d2_season": 2021
+          }
         },
         "official": {
           "fixture": null,
@@ -2948,10 +2974,20 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": true,
+            "qualifying_matches": [
+              "m_2UcMLw",
+              "m_4XztkO",
+              "m_0or3DK"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 3
           }
         }
       },
@@ -4939,7 +4975,28 @@
         "official": {
           "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "outside_approved_gap",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 4,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 10,
+                "direction": "defend",
+                "gap_points": 26,
+                "gap_eligible": false,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -6882,7 +6939,28 @@
         "official": {
           "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "crossing_not_proven",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 27,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 10,
+                "direction": "defend",
+                "gap_points": 3,
+                "gap_eligible": true,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -19423,10 +19501,25 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_4VQf4g",
+                    "league_id": "l_0aEfof",
+                    "season": "2026/2027",
+                    "classification": "TOP4",
+                    "decision_date": "2026-12-30",
+                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -19641,10 +19734,25 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_4VQf4g",
+                    "league_id": "l_0aEfof",
+                    "season": "2026/2027",
+                    "classification": "TOP4",
+                    "decision_date": "2026-12-30",
+                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -27526,10 +27634,33 @@
             2024,
             2025
           ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
+          "recorded_decision": {
+            "country": "AE",
+            "club": "Al Wasl",
+            "division": 1,
+            "top": 4,
+            "status": "user_approved",
+            "certified": false,
+            "eligible_for_activation": false,
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+            "validation_basis": "user_expert",
+            "expert_classification": "TOP4",
+            "league_id": "l_0aEfof",
+            "team_id": "t_4VQf4g",
+            "season": "2026/2027",
+            "historical_exception": false
+          },
+          "user_approved_level": "TOP4",
+          "automatic_opponent_decision_hold": true,
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+            "league_id": "l_0aEfof",
+            "team_id": "t_4VQf4g",
+            "season": "2026/2027"
+          },
           "certified_level": null,
           "certified": false,
           "pending": [
@@ -47380,10 +47511,25 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_4VQf4g",
+                    "league_id": "l_0aEfof",
+                    "season": "2026/2027",
+                    "classification": "TOP4",
+                    "decision_date": "2026-12-30",
+                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -47642,10 +47788,25 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
+                  "status": "expert_documented_top",
+                  "level": "TOP4",
                   "as_of": "2026-12-30",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_4VQf4g",
+                    "league_id": "l_0aEfof",
+                    "season": "2026/2027",
+                    "classification": "TOP4",
+                    "decision_date": "2026-12-30",
+                    "decision_reference": "user_approved_al_wasl_al_nasr_dubai_2026-12-30",
+                    "comparative_seasons": [
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025
+                    ]
+                  }
                 }
               },
               {
@@ -60515,9 +60676,7 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
         "league_fixture_verification",
-        "relative_strength",
         "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness"
@@ -60959,7 +61118,7 @@
         "gap_below": 2,
         "latest_match_date": "2026-12-21"
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_expert_documented",
       "structural_dossiers": {
         "home": {
           "club": "Real Betis",
@@ -62006,10 +62165,33 @@
             2024,
             2025
           ],
-          "recorded_decision": null,
+          "recorded_decision": {
+            "country": "ES",
+            "club": "Deportivo Alavés",
+            "division": 1,
+            "top": null,
+            "status": "user_approved_non_top",
+            "certified": false,
+            "eligible_for_activation": false,
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "validation_basis": "user_expert",
+            "expert_classification": "HORS_TOP",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_1cpTpB",
+            "season": "2026/2027",
+            "historical_exception": false
+          },
           "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
+          "automatic_opponent_decision_hold": true,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-30",
+            "decision_reference": "user_approved_fulham_alaves_hors_top_2026-12-30",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_1cpTpB",
+            "season": "2026/2027"
+          },
           "certified_level": null,
           "certified": false,
           "pending": [
@@ -62074,8 +62256,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "expert_with_five_season_evidence",
       "context_roster_ids": [
         "t_0HBI4G",
         "t_0HSzvM",
@@ -62102,12 +62284,59 @@
       "official_fixture_check": null,
       "automatic_context": {
         "disparity": {
-          "decision": null,
-          "comparison": [],
+          "decision": true,
+          "comparison": [
+            {
+              "season": 2021,
+              "target_rank": 5,
+              "opponent_rank": 20,
+              "target_eur_m": 259,
+              "opponent_eur_m": 65.35,
+              "target_market_rank_max": 8,
+              "opponent_market_rank_min": 20,
+              "joint_superiority": true
+            },
+            {
+              "season": 2023,
+              "target_rank": 7,
+              "opponent_rank": 10,
+              "target_eur_m": 224.88,
+              "opponent_eur_m": 123.7,
+              "target_market_rank_max": 10,
+              "opponent_market_rank_min": 14,
+              "joint_superiority": true
+            },
+            {
+              "season": 2024,
+              "target_rank": 6,
+              "opponent_rank": 15,
+              "target_eur_m": 291.7,
+              "opponent_eur_m": 92.35,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 15,
+              "joint_superiority": true
+            },
+            {
+              "season": 2025,
+              "target_rank": 5,
+              "opponent_rank": 14,
+              "target_eur_m": 253.05,
+              "opponent_eur_m": 82.68,
+              "target_market_rank_max": 6,
+              "opponent_market_rank_min": 19,
+              "joint_superiority": true
+            }
+          ],
           "target_level": "TOP3",
           "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
+          "ordinary_opponent": true,
+          "classification_basis": {
+            "target_level": "TOP3",
+            "opponent_level": "HORS_TOP",
+            "target_basis": "data",
+            "opponent_basis": "expert",
+            "opponent_d2_season": 2022
+          }
         },
         "official": {
           "fixture": null,
@@ -62117,10 +62346,18 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": null,
+            "qualifying_matches": [
+              "m_2gB2TY"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 4
           }
         }
       },
@@ -65199,7 +65436,7 @@
     "ldem_D1": 3,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-30T18:46:05.192762+00:00",
+  "scan_generated_at": "2026-12-30T19:00:59.116642+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -72441,22 +72678,23 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 314,
+    "unknown": 310,
     "certified_top": 106,
     "documented_ordinary": 114,
+    "expert_documented_top": 4,
     "expert_recent_only_ordinary": 3
   },
   "structural_review": {
     "status_counts": {
-      "structural_review_pending": 34,
-      "structural_expert_documented": 1,
+      "structural_review_pending": 32,
+      "structural_expert_documented": 3,
       "user_approved_level_ineligible": 5,
       "structural_certified": 1,
       "documented_non_top12": 1
     },
     "unique_clubs": 70,
-    "clubs_with_approved_level": 10,
-    "clubs_validated_by_user_expert": 9,
+    "clubs_with_approved_level": 11,
+    "clubs_validated_by_user_expert": 12,
     "clubs_with_five_single_rank_observations": 29,
     "clubs_with_five_official_final_years": 4,
     "clubs_with_market_observations": 9,
@@ -72832,14 +73070,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-30T13:09:09.575962+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73152,14 +73390,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-30T13:14:38.828537+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73446,14 +73684,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -73480,7 +73718,7 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -73764,14 +74002,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -74034,14 +74272,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-30T13:19:39.428565+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -74073,7 +74311,7 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -74415,14 +74653,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-30T18:27:50.054195+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -74447,7 +74685,7 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -74626,14 +74864,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-30T13:38:58.268020+00:00",
-      "checked_at": "2026-12-30T18:46:30.062902+00:00",
+      "checked_at": "2026-12-30T19:01:25.459931+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -74659,7 +74897,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -75015,7 +75253,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-30T18:46:30.062902+00:00",
+    "observed_at": "2026-12-30T19:01:25.459931+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -75054,7 +75292,7 @@
     },
     "failure_stage": "fetch",
     "reason": "http_error",
-    "http_status": 502
+    "http_status": 404
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -75079,47 +75317,26 @@
     "matched_fixtures": 6,
     "slate_kind": "same_date"
   },
-  "recent_opposition_priorities": [],
-  "structural_opponent_priorities": [
+  "recent_opposition_priorities": [
     {
-      "club": "Fulham",
-      "league_id": "l_4WFCIZ",
+      "league_id": "l_0ErfuF",
       "season": "2026/2027",
-      "team_id": "t_1c1ZPD",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification",
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions"
-      ],
-      "market_years": [
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "missing_market_years": [
-        2021
-      ],
-      "documented_other_division_years": [
-        2021
-      ],
-      "matches": [
+      "team_id": "t_0NnBSa",
+      "club": "Levante",
+      "first_kickoff": "2027-01-04T20:00:00Z",
+      "cases": [
         {
-          "match_id": "m_0nUyN8",
-          "kickoff_datetime_utc": "2026-12-30T19:30:00+00:00",
-          "certified_target": "Arsenal",
-          "methods": [
-            "team_goal"
-          ]
+          "match_id": "m_2SeNTj",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_4DCoM4",
+          "event_count": 3,
+          "additional_qualifying_matches_needed": 1
         }
-      ],
-      "fixtures": 1,
-      "first_kickoff": "2026-12-30T19:30:00+00:00",
-      "admission_use": false
-    },
+      ]
+    }
+  ],
+  "structural_opponent_priorities": [
     {
       "club": "Ipswich Town",
       "league_id": "l_4WFCIZ",
@@ -75201,58 +75418,36 @@
       "fixtures": 1,
       "first_kickoff": "2027-01-03T16:00:00+00:00",
       "admission_use": false
-    },
-    {
-      "club": "Deportivo Alavés",
-      "league_id": "l_0ErfuF",
-      "season": "2026/2027",
-      "team_id": "t_1cpTpB",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification",
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions"
-      ],
-      "market_years": [
-        2021,
-        2023,
-        2024,
-        2025
-      ],
-      "missing_market_years": [
-        2022
-      ],
-      "documented_other_division_years": [
-        2022
-      ],
-      "matches": [
-        {
-          "match_id": "m_2SeNTj",
-          "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
-          "certified_target": "Real Betis",
-          "methods": [
-            "team_goal"
-          ]
-        }
-      ],
-      "fixtures": 1,
-      "first_kickoff": "2027-01-04T20:00:00+00:00",
-      "admission_use": false
     }
   ],
   "context_coverage": {
-    "disparity_verified": 2,
+    "disparity_verified": 4,
     "fixture_verified": 8,
     "stake_verified": 0
   },
   "qualitative_coverage": {
     "appropriate_opponent": 0,
-    "opponent_defensive_weakness": 6,
+    "opponent_defensive_weakness": 7,
     "outsider_offensive_behaviour": 0
   },
   "structural_target_priorities": [
+    {
+      "club": "Al Wasl",
+      "league_id": "l_0aEfof",
+      "team_id": "t_4VQf4g",
+      "division": 1,
+      "approved_level": "TOP4",
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "independent_structural_certification"
+      ],
+      "candidates": 1,
+      "methods": [
+        "team_goal"
+      ],
+      "first_kickoff": "2027-01-02T16:00:00Z"
+    },
     {
       "club": "Al Hazem",
       "league_id": "l_0Lpz1f",
@@ -75290,23 +75485,6 @@
         "team_goal"
       ],
       "first_kickoff": "2027-01-02T16:30:00Z"
-    },
-    {
-      "club": "Al Wasl",
-      "league_id": "l_0aEfof",
-      "team_id": "t_4VQf4g",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-02T16:00:00Z"
     },
     {
       "club": "Racing Santander",
@@ -75535,13 +75713,13 @@
     "eligible_candidates": 2,
     "deferred_by_stage": {
       "documented_block": 19,
-      "unclassified_target": 17
+      "unclassified_target": 16
     },
     "optional_lookahead_hours": 48,
     "deferred_by_time": {
-      "outside_optional_window": 4
+      "outside_optional_window": 5
     }
   },
-  "source_commit": "2e5c1f0f466dd12bf9225bad514d53f69ee3ea65",
-  "archive_commit": "3d38d7353e29ad7e8818f4c1df0720a0ff57468b"
+  "source_commit": "ba395ecf0cae2ddd8470db11454037661527870b",
+  "archive_commit": "d74c8490c3b4620c287ede22b995c7473048da63"
 }
