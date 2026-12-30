@@ -9,7 +9,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.request import Request, build_opener
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from app.prospective_audit import timestamp
 from .complementary_v3 import NoRedirect
 
@@ -40,9 +40,13 @@ ALIASES = {
     "Le Havre": ("Le Havre AC", "Havre AC", "Le Havre"),
 }
 
+class ValidationFailure(ValueError):
+    """Fixed internal validation reason, never an exception from third-party input."""
+
+
 def require(condition, reason):
     if not condition:
-        raise ValueError(reason)
+        raise ValidationFailure(reason)
 
 def validate(rows):
     require(isinstance(rows,list) and len(rows)==18, "incomplete_table")
@@ -146,8 +150,12 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
         result["flashscore_reference"]={"status":"unavailable"}
     if result["archive_status"]!="reconciled_internal_totals" or not token:
         return report
+    stage="fetch"
     try:
-        rows=parse_api(fetch(token),local,now)
+        payload=fetch(token)
+        stage="parse"
+        rows=parse_api(payload,local,now)
+        stage="compare"
         check=compare(local["standings"],rows)
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
             "source":SOURCE,"observed_at":now.isoformat(),"source_updated_at":None,
@@ -161,7 +169,22 @@ def enrich(report,now,token=None,fetch=fetch_api,reference=None):
                     (ident.get("home_team_id"),ident.get("away_team_id"))):
                 row["history_refresh_required"]=True
                 row["missing"]=list(dict.fromkeys([*(row.get("missing") or []),"recent_history_refresh"]))
-    except (ValueError,TypeError,KeyError,AttributeError,URLError,OSError,TimeoutError):
-        # Do not log exceptions or request headers that might expose the token.
-        result["independent_api"]={"status":"unavailable","source":SOURCE}
+    except HTTPError as exc:
+        # Keep raw exceptions, bodies and headers out of public reports.
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+            "reason":{401:"authentication_failed",403:"access_denied",429:"rate_limited"}.get(exc.code,"http_error"),
+            "http_status":exc.code}
+    except ValidationFailure as exc:
+        # Only the fixed literals raised by require() may enter the report.
+        known={"incomplete_table","duplicate_club","non_integer_stat","invalid_stat","invalid_wdl",
+            "invalid_goal_difference","invalid_points","inconsistent_table_totals","roster_mismatch",
+            "unexpected_response","oversized_response","wrong_competition","wrong_season","ambiguous_total",
+            "duplicate_archive_names","duplicate_api_team","unknown_or_ambiguous_club","invalid_rank","inconsistent_ranks"}
+        reason=str(exc)
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,
+            "reason":reason if reason in known else "validation_failed"}
+    except (URLError,OSError,TimeoutError):
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"network_error"}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        result["independent_api"]={"status":"unavailable","source":SOURCE,"stage":stage,"reason":"invalid_payload"}
     return report
