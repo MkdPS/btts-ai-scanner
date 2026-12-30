@@ -55,3 +55,50 @@ class FranceSlateTests(unittest.TestCase):
                         scan_matches=self.scan,registry=self.registry)
         self.assertEqual(len(self.registry["snapshots"]),1)
         self.assertTrue(self.report["france_official_calendar"]["kickoff_verified"])
+
+
+    def test_daily_checkpoint_reused_without_extending_observation(self):
+        from datetime import timedelta
+        snap,why=assemble(self.table,self.cards,self.local,NOW,NOW,self.scan,self.registry)
+        self.assertEqual(why,"verified")
+        previous={"france_full_slate_evidence":dict(schema="lfp-full-slate-v1",
+                    observed_at=NOW.isoformat(),snapshot=snap)}
+        later=NOW+timedelta(hours=1)
+        calendar.enrich(self.report,later,lambda:self.fail("duplicate official fetch"),
+                        scan_matches=self.scan,registry=self.registry,previous=previous)
+        self.assertEqual(self.registry["snapshots"],[snap])
+        d=self.report["france_official_calendar"]
+        self.assertTrue(d["cache_hit"])
+        self.assertEqual(d["source_observed_at"],NOW.isoformat())
+        self.assertEqual(self.report["france_full_slate_evidence"],previous["france_full_slate_evidence"])
+        self.assertEqual(self.registry["snapshots"][0]["as_of"],NOW.isoformat())
+
+    def test_cache_refuses_changed_provider_conflicting_table_or_stale_observation(self):
+        from datetime import timedelta
+        snap,why=assemble(self.table,self.cards,self.local,NOW,NOW,self.scan,self.registry)
+        self.assertEqual(why,"verified")
+        previous={"france_full_slate_evidence":dict(schema="lfp-full-slate-v1",
+                    observed_at=NOW.isoformat(),snapshot=snap)}
+        for fault in ("time","id","explicit","table","previous_conflict","stale"):
+            local,scan,registry,p=copy.deepcopy((self.local,self.scan,self.registry,previous))
+            later=NOW+timedelta(hours=1)
+            if fault=="time":scan[0]["kickoff_datetime_utc"]="2027-01-02T21:00:00+00:00"
+            if fault=="id":scan[0]["match_id"]="different"
+            if fault=="explicit":registry["fixture_checks"].append(dict(match_id="m0",confirmed=False))
+            if fault=="table":local["standings"][0]["points"]+=1
+            if fault=="previous_conflict":p["france_official_calendar"]={"status":"table_disagrees"}
+            if fault=="stale":later=NOW+timedelta(hours=25)
+            self.assertIsNone(calendar.reuse_verified_slate(p["france_full_slate_evidence"],p,local,
+                              NOW,later,scan,registry),fault)
+
+
+    def test_cache_requires_prematch_recheck(self):
+        from datetime import timedelta
+        initial=datetime(2027,1,2,17,tzinfo=timezone.utc)
+        snap,why=assemble(self.table,self.cards,self.local,initial,initial,self.scan,self.registry)
+        self.assertEqual(why,"verified")
+        p=dict(schema="lfp-full-slate-v1",observed_at=initial.isoformat(),snapshot=snap)
+        self.assertIsNotNone(calendar.reuse_verified_slate(p,{},self.local,initial,
+                                  initial+timedelta(minutes=30),self.scan,self.registry))
+        self.assertIsNone(calendar.reuse_verified_slate(p,{},self.local,initial,
+                                  initial+timedelta(hours=1),self.scan,self.registry))
