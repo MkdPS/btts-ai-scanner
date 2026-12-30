@@ -1,0 +1,31 @@
+name: Targeted standings access diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostic/provider-scope-2026-12-30
+    paths:
+      - ".github/workflows/provider-standings-check.yml"
+permissions:
+  contents: read
+concurrency:
+  group: provider-standings-diagnostic
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test targeted standings access
+        run: python -m unittest discover -s tests -p test_provider_standings_probe.py -v
+      - name: Verify four targeted read-only endpoints
+        env:
+          APIFOOTBALL_API_KEY: ${{ secrets.APIFOOTBALL_API_KEY }}
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python -m experiments.academy.provider_standings_probe
