@@ -1,10 +1,12 @@
 """Reviewed ordinary-screen opponents, not a TOP classification or proof of disparity."""
 import json
+from . import d2_hors_top
 from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review, uae_ordinary_review, china_continental_review, saudi_remaining_review
 
 def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
     data = json.loads(p.read_text()) if p.exists() else {}
+    data["d2_hors_top"] = d2_hors_top.load(root)
     data['south_africa_review'] = south_africa_review.load(root)
     data['saudi_ordinary_review'] = saudi_ordinary_review.load(root)
     data['saudi_remaining_review'] = saudi_remaining_review.load(root)
@@ -65,6 +67,8 @@ def automatic_profile(d, policy, cutoff, exact_names):
 
 def verify(d, registry, cutoff):
     from .structural_dossiers_v3 import names
+    if d["division"] == 2:
+        return d2_hors_top.verify(d,registry.get("d2_hors_top",{}),cutoff)
     if (registry.get("schema")!="academy-ordinary-opponents-v1"
         or registry.get("review_date")!="2026-12-27" or cutoff<"2026-12-27"
         or d["division"]!=1 or d["expected_seasons"]!=list(range(2021,2026))
