@@ -520,3 +520,90 @@ class APIFootballCrosscheckTests(unittest.TestCase):
         wrong[0]["team_id"]=999999
         with self.assertRaisesRegex(mod.ValidationFailure,"unknown_or_ambiguous_club"):
             mod.parse_apifootball(wrong,fixture["local"],mod.BELGIUM)
+
+
+class SportmonksDenmarkTests(unittest.TestCase):
+    def setUp(self):
+        # Reviewed local archive snapshot from 2026-12-30; API rows below are
+        # deliberately synthetic parser fixtures, not a live provider result.
+        self.local=json.loads(r'''{"season":"2026/2027","standings":[{"team_id":"t_0b9L5I","team_name":"FC Midtjylland","rank_min":1,"rank_max":1,"played":17,"wins":11,"draws":6,"losses":0,"goals_for":34,"goals_against":18,"goal_difference":16,"points":39,"administrative_delta":0},{"team_id":"t_4eCFHQ","team_name":"FC København","rank_min":2,"rank_max":2,"played":17,"wins":10,"draws":4,"losses":3,"goals_for":31,"goals_against":19,"goal_difference":12,"points":34,"administrative_delta":0},{"team_id":"t_4eVDVk","team_name":"Viborg","rank_min":3,"rank_max":3,"played":17,"wins":10,"draws":3,"losses":4,"goals_for":28,"goals_against":15,"goal_difference":13,"points":33,"administrative_delta":0},{"team_id":"t_4L4qT5","team_name":"Nordsjælland","rank_min":4,"rank_max":4,"played":17,"wins":7,"draws":6,"losses":4,"goals_for":32,"goals_against":20,"goal_difference":12,"points":27,"administrative_delta":0},{"team_id":"t_0CWBdu","team_name":"OB","rank_min":5,"rank_max":6,"played":17,"wins":6,"draws":6,"losses":5,"goals_for":22,"goals_against":23,"goal_difference":-1,"points":24,"administrative_delta":0},{"team_id":"t_4Mrl3A","team_name":"Brøndby IF","rank_min":5,"rank_max":6,"played":17,"wins":7,"draws":3,"losses":7,"goals_for":26,"goals_against":26,"goal_difference":0,"points":24,"administrative_delta":0},{"team_id":"t_0rrO78","team_name":"AGF","rank_min":7,"rank_max":7,"played":17,"wins":5,"draws":7,"losses":5,"goals_for":26,"goals_against":24,"goal_difference":2,"points":22,"administrative_delta":0},{"team_id":"t_4POeZG","team_name":"AC Horsens","rank_min":8,"rank_max":8,"played":17,"wins":5,"draws":5,"losses":7,"goals_for":28,"goals_against":27,"goal_difference":1,"points":20,"administrative_delta":0},{"team_id":"t_4EBz7e","team_name":"Randers FC","rank_min":9,"rank_max":9,"played":17,"wins":4,"draws":4,"losses":9,"goals_for":17,"goals_against":29,"goal_difference":-12,"points":16,"administrative_delta":0},{"team_id":"t_3rFzZU","team_name":"Silkeborg","rank_min":10,"rank_max":10,"played":17,"wins":3,"draws":6,"losses":8,"goals_for":20,"goals_against":33,"goal_difference":-13,"points":15,"administrative_delta":0},{"team_id":"t_0tDIZ5","team_name":"Lyngby","rank_min":11,"rank_max":11,"played":17,"wins":2,"draws":6,"losses":9,"goals_for":22,"goals_against":35,"goal_difference":-13,"points":12,"administrative_delta":0},{"team_id":"t_3W62M7","team_name":"Sønderjyske","rank_min":12,"rank_max":12,"played":17,"wins":2,"draws":4,"losses":11,"goals_for":21,"goals_against":38,"goal_difference":-17,"points":10,"administrative_delta":0}]}''')
+        self.spec=mod.DENMARK
+        data=[]
+        for i,row in enumerate(self.local["standings"],1):
+            data.append({"id":100+i,"participant_id":i,"sport_id":1,"league_id":271,
+                "season_id":27897,"stage_id":42,"group_id":None,"position":i,
+                "points":row["points"],"participant":{"id":i,"name":self.spec.aliases[row["team_name"]][-1]},
+                "details":[{"standing_id":100+i,"type_id":k,"value":row[field]}
+                           for k,field in mod.SM_FIELDS.items()]})
+        self.payload={"data":data,"pagination":{"has_more":False}}
+        self.report={"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+            "leagues":{self.spec.league:self.local}},"rows":[],"production_selections":0}
+
+    def enrich(self, previous=None, fetch=None):
+        return mod.enrich(self.report,NOW,"secret",fetch or (lambda _:self.payload),
+                          previous=previous,spec=self.spec)[self.spec.report_key]["independent_api"]
+
+    def test_explicit_season_full_table_and_cache(self):
+        result=self.enrich()
+        self.assertEqual((result["status"],result["matching_clubs"]),("agrees",12))
+        self.assertTrue(result["season_explicitly_verified"])
+        self.assertFalse(result["admission_use"])
+        self.assertNotIn("secret",json.dumps(self.report))
+        previous=copy.deepcopy(self.report)
+        self.report.pop(self.spec.cache_key)
+        result=self.enrich(previous,lambda _:self.fail("daily cache must be reused"))
+        self.assertTrue(result["cache_hit"])
+        self.assertTrue(result["season_explicitly_verified"])
+        self.assertEqual(result["matching_clubs"],12)
+
+    def test_wrong_season_group_or_stage_rejected(self):
+        for field,value,reason in (("season_id",1,"wrong_season"),
+                                  ("group_id",1,"ambiguous_total"),
+                                  ("stage_id",43,"ambiguous_total"),
+                                  ("league_id",999,"wrong_competition")):
+            with self.subTest(field=field):
+                payload=copy.deepcopy(self.payload)
+                payload["data"][0][field]=value
+                with self.assertRaisesRegex(mod.ValidationFailure,reason):
+                    mod.parse_sportmonks(payload,self.local,self.spec)
+
+    def test_duplicate_invalid_or_missing_detail_rejected(self):
+        for mutation in ("duplicate","missing","wrong_standing","wrong_total"):
+            with self.subTest(mutation=mutation):
+                payload=copy.deepcopy(self.payload)
+                row=payload["data"][0]
+                details=row["details"]
+                if mutation=="duplicate":
+                    details.append(copy.deepcopy(details[0]))
+                elif mutation=="missing":
+                    details.pop()
+                elif mutation=="wrong_standing":
+                    details[0]["standing_id"]=0
+                else:
+                    details.append({"standing_id":row["id"],"type_id":187,"value":999})
+                with self.assertRaisesRegex(mod.ValidationFailure,"invalid_details"):
+                    mod.parse_sportmonks(payload,self.local,self.spec)
+
+    def test_unknown_club_incomplete_pagination_or_duplicate_rejected(self):
+        for mutation,reason in (("unknown","unknown_or_ambiguous_club"),
+                                ("pagination","incomplete_table"),
+                                ("duplicate","duplicate_api_team")):
+            with self.subTest(mutation=mutation):
+                payload=copy.deepcopy(self.payload)
+                if mutation=="unknown":
+                    payload["data"][0]["participant"]["name"]="unreviewed club"
+                elif mutation=="pagination":
+                    payload["pagination"]["has_more"]=True
+                else:
+                    payload["data"][1]["participant_id"]=1
+                    payload["data"][1]["participant"]["id"]=1
+                with self.assertRaisesRegex(mod.ValidationFailure,reason):
+                    mod.parse_sportmonks(payload,self.local,self.spec)
+
+    def test_failed_attempt_not_retried_same_day(self):
+        self.payload["data"].pop()
+        self.assertEqual(self.enrich()["status"],"unavailable")
+        previous=copy.deepcopy(self.report)
+        self.report.pop(self.spec.cache_key)
+        result=self.enrich(previous,lambda _:self.fail("failed daily attempt must be reused"))
+        self.assertEqual(result["reason"],"daily_attempt_consumed")
