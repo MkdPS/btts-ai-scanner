@@ -178,7 +178,7 @@ PORTUGAL = LeagueSpec("l_4QexZg","PPL",18,{
     "Marítimo": ("CS Marítimo", "Marítimo"),
     "Estoril": ("GD Estoril Praia", "Estoril Praia", "Estoril"),
 },"portugal_table_crosscheck","football_data_ppl_daily_cache")
-NETHERLANDS = LeagueSpec("l_4H43wr","ED",18,{
+NETHERLANDS = LeagueSpec("l_4H43wr","DED",18,{
     "PSV Eindhoven": ("PSV Eindhoven","PSV"),
     "Ajax": ("AFC Ajax","Ajax Amsterdam","Ajax"),
     "SC Heerenveen": ("SC Heerenveen","Heerenveen"),
