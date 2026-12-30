@@ -39,7 +39,7 @@ class NorwayMarketEvidenceTests(unittest.TestCase):
         result=inventory.summarize(ROOT,scope,[],'2026-12-30')
         no=next(l for l in result['leagues'] if l['country']=='NO')
         self.assertEqual(no['clubs_with_five_comparable_market_seasons'],8)
-        self.assertEqual(result['clubs_with_five_comparable_market_seasons'],8)
+        self.assertEqual(result['clubs_with_five_comparable_market_seasons'],sum(l['clubs_with_five_comparable_market_seasons'] for l in result['leagues']))
         for club in no['clubs']:
             self.assertIsNone(club['classification'])
             self.assertIsNone(club['provider_binding'])
