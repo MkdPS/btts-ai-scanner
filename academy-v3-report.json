@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-30T13:01:54.075823+00:00",
+  "updated_at": "2026-12-30T13:05:34.016680+00:00",
   "status": "fresh",
   "scan_generated_at": "2026-12-30T13:01:11.836601+00:00",
   "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
@@ -26483,8 +26483,8 @@
         "missing_criteria": {
           "stake": 27,
           "appropriate_opponent": 28,
-          "opponent_defensive_weakness": 23,
           "relative_strength": 27,
+          "opponent_defensive_weakness": 23,
           "approved_structural_levels": 27,
           "league_fixture_verification": 20
         }
@@ -26496,11 +26496,11 @@
         },
         "missing_criteria": {
           "appropriate_opponent": 10,
-          "opponent_defensive_weakness": 10,
           "relative_strength": 10,
+          "opponent_defensive_weakness": 10,
+          "stake": 10,
           "approved_structural_levels": 10,
-          "league_fixture_verification": 10,
-          "stake": 10
+          "league_fixture_verification": 10
         }
       },
       "ldem_D1": {
@@ -26511,10 +26511,10 @@
         },
         "missing_criteria": {
           "relative_strength": 3,
+          "stake": 3,
           "approved_structural_levels": 3,
-          "league_fixture_verification": 3,
           "outsider_offensive_behaviour": 3,
-          "stake": 3
+          "league_fixture_verification": 3
         }
       },
       "ldem_D2": {
@@ -26671,12 +26671,12 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T13:01:37.449949+00:00",
+    "observed_at": "2026-12-30T13:05:24.551699+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-      "observed_at": "2026-12-30T13:01:37.449949+00:00",
+      "observed_at": "2026-12-30T13:05:24.551699+00:00",
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
@@ -26696,10 +26696,15 @@
           "reference": {
             "points": 27,
             "administrative_delta": 0
-          }
+          },
+          "kind": "reviewed_deduction_not_reflected_by_api"
         }
       ],
-      "reference_ahead_clubs": []
+      "reference_ahead_clubs": [],
+      "reviewed_administrative_only_clubs": [
+        "t_2s2eyG"
+      ],
+      "unexplained_difference_clubs": []
     },
     "flashscore_reference": {
       "status": "historical_reference_agrees",
@@ -26716,7 +26721,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T13:01:37.449949+00:00",
+    "observed_at": "2026-12-30T13:05:24.551699+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
