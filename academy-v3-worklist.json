@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-30T08:20:00.690856+00:00",
+  "updated_at": "2026-12-30T08:26:56.314436+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -15354,7 +15354,7 @@
                 "goals_against": 1,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -15448,7 +15448,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -15572,7 +15572,7 @@
                 "goals_against": 0,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -18080,7 +18080,7 @@
                 "goals_against": 2,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -18112,7 +18112,7 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -18282,7 +18282,7 @@
                 "goals_against": 1,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -27463,7 +27463,7 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -27677,7 +27677,7 @@
                 "goals_against": 1,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -33762,7 +33762,90 @@
           ],
           "european_qualification_coverage": [],
           "individual_certification": null,
-          "ordinary_opponent_profile": null,
+          "ordinary_opponent_profile": {
+            "country": "FR",
+            "division": 2,
+            "club": "Pau",
+            "league_id": "l_0275VP",
+            "team_id": "t_46kxcK",
+            "season": "2026/2027",
+            "historical_exception": false,
+            "older_history": [
+              {
+                "season_start": 2016,
+                "division": 3,
+                "rank": 14,
+                "stage": "lower_tier_stage",
+                "source_url": "https://www.rsssf.org/tablesf/fran2017.html"
+              },
+              {
+                "season_start": 2017,
+                "division": 3,
+                "rank": 10,
+                "stage": "lower_tier_stage",
+                "source_url": "https://www.rsssf.org/tablesf/fran2018.html"
+              },
+              {
+                "season_start": 2018,
+                "division": 3,
+                "rank": 10,
+                "stage": "lower_tier_stage",
+                "source_url": "https://www.rsssf.org/tablesf/fran2019.html"
+              },
+              {
+                "season_start": 2019,
+                "division": 3,
+                "rank": 1,
+                "stage": "lower_tier_stage",
+                "source_url": "https://media.fff.fr/uploads/document/7055214cc7fcfc6a482932323a6f8b00.pdf#page=9"
+              },
+              {
+                "season_start": 2020,
+                "division": 2,
+                "rank": 14,
+                "stage": "overall_final",
+                "source_url": "https://www.rsssf.org/tablesf/fran2021.html"
+              }
+            ],
+            "context_sources": [],
+            "classification": "HORS_TOP",
+            "scope": "documented_opponent_only",
+            "profile_basis": "user_approved_automatic_d2_hors_top_2026-12-30",
+            "review_date": "2026-12-30",
+            "archive": "docs/d2-hors-top-history-2026-12-30.json",
+            "decision_authority": "user_approved_automatic_rule",
+            "five_final_ranks": [
+              10,
+              13,
+              10,
+              13,
+              9
+            ],
+            "five_market_ranks": [
+              [
+                15,
+                15
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "weak_opponent_automatically": false,
+            "match_admission": false
+          },
           "team_id": "t_46kxcK",
           "league_id": "l_0275VP",
           "season": "2026/2027"
@@ -33800,7 +33883,7 @@
           "comparison": [],
           "target_level": null,
           "opponent_level": null,
-          "ordinary_opponent": false,
+          "ordinary_opponent": true,
           "classification_basis": null
         },
         "official": {
@@ -33811,10 +33894,16 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": null,
+            "qualifying_matches": [],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 0
           }
         }
       },
@@ -40548,7 +40637,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2026-12-30T08:20:00.690856+00:00",
+        "observed_at": "2026-12-30T08:26:56.314436+00:00",
         "source_updated_at": null,
         "archive_as_of": "2026-12-30T02:56:54.803344+00:00",
         "research_identity": {
@@ -48702,7 +48791,7 @@
                 "goals_against": 4,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -48856,7 +48945,7 @@
                 "goals_against": 1,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -48980,7 +49069,7 @@
                 "goals_against": 1,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -61094,7 +61183,7 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -61264,7 +61353,7 @@
                 "goals_against": 2,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -62071,7 +62160,7 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -62195,7 +62284,7 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -63504,7 +63593,7 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "documented_ordinary",
                   "level": null,
                   "as_of": "2026-12-30",
                   "basis": "current_structural_registry_not_historical_rank"
@@ -76268,8 +76357,8 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 334,
-    "documented_ordinary": 104,
+    "unknown": 321,
+    "documented_ordinary": 117,
     "certified_top": 107,
     "expert_recent_only_ordinary": 3
   },
@@ -76418,7 +76507,7 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-30T08:20:00.690856+00:00",
+    "observed_at": "2026-12-30T08:26:56.314436+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "not_configured",
@@ -76437,7 +76526,7 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-30T08:20:00.690856+00:00",
+    "observed_at": "2026-12-30T08:26:56.314436+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
@@ -76780,7 +76869,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2026-12-30T08:20:00.690856+00:00",
+    "observed_at": "2026-12-30T08:26:56.314436+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -77150,5 +77239,5 @@
     }
   },
   "source_commit": "0c7232906974326af9f59be09685f383e317f401",
-  "archive_commit": "367cb3123e74a17f0f4f92e6c6c26e3c5609b091"
+  "archive_commit": "d7e87b75aeb0a31850d1ba34ca19d2afc9b14345"
 }
