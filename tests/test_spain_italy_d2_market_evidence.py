@@ -45,7 +45,11 @@ class SpainItalyD2MarketTests(unittest.TestCase):
             d = dossier("ES", 2, club, "2026/2027", "2026-12-30", ds)
             self.assertTrue(d["final_rank_market_review_ready"])
             self.assertFalse(d["certified"])
-            self.assertIsNone(d["ordinary_opponent_profile"])
+            if club == "Burgos CF":
+                self.assertEqual(d["ordinary_opponent_profile"]["classification"], "HORS_TOP")
+                self.assertFalse(d["ordinary_opponent_profile"]["match_admission"])
+            else:
+                self.assertIsNone(d["ordinary_opponent_profile"])
             self.assertFalse(dossier("ES", 2, club, "2026/2027", "2026-12-29", ds)["final_rank_market_review_ready"])
         d = dossier("IT", 2, "Palermo", "2026/2027", "2026-12-30", ds)
         self.assertEqual(d["comparable_season_market_years"], [2022, 2023, 2024, 2025])

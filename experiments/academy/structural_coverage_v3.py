@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules
+from . import d2_promotion_rules, d2_hors_top
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -213,14 +213,14 @@ def build(scope, cache, now, datasets=None):
                 missing_market_years_unexplained=d["missing_market_years_unexplained"],
                 division_transition_coverage_years=d["division_transition_coverage_years"],
                 division_transition_observations=d["division_transition_observations"],
-                d2_review_evidence=d2_review_evidence(d,promotion_rules) if division==2 and not resolved else None,
+                d2_review_evidence=d2_review_evidence(d,promotion_rules) if division==2 else None,
                 certification_basis=(d["individual_certification"].get("review_basis","reviewed_register") if certified else None),
                 decision_authority=(d["individual_certification"].get("decision_authority","explicit_user_approval") if certified else None),
                 certified_level=d["certified_level"] if certified else None,certified=certified))
         clubs=league["clubs"]
         league["coverage"]=dict(identities_resolved=sum(c["status"] in ("review_pending","certified","documented_opponent") for c in clubs),
             documented_opponents=sum(bool(c.get("documented_opponent")) for c in clubs),
-            automatic_hors_top=sum(c.get("documented_opponent_basis")=="user_approved_automatic_hors_top_2026-12-28" for c in clubs),
+            automatic_hors_top=sum(c.get("documented_opponent_basis") in ("user_approved_automatic_hors_top_2026-12-28",d2_hors_top.REF) for c in clubs),
             resolved_profiles=sum(bool(c.get("profile_resolved")) for c in clubs),
             delegated_top=sum(c.get("decision_authority")=="delegated_review_not_explicit_user_approval" for c in clubs),
             five_single_rank_years=sum(len(c.get("rank_observation_years",[]))==5 for c in clubs),
@@ -247,7 +247,7 @@ def build(scope, cache, now, datasets=None):
     report["resolved_profiles"]=sum(bool(c.get("profile_resolved")) for c in all_clubs)
     report["d2_documentary_review_statuses"]=dict(Counter(
         c["d2_review_evidence"]["status"] for l in report["leagues"] if l["division"]==2
-        for c in l["clubs"] if c.get("d2_review_evidence")))
+        for c in l["clubs"] if c.get("d2_review_evidence") and not c.get("profile_resolved")))
     report["d2_promotion_rules_coverage"]={
         "league_season_records":len(promotion_rules),
         "clubs_with_all_five_historical_rules":sum(
