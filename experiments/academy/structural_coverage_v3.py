@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -208,6 +208,8 @@ def build(scope, cache, now, datasets=None):
                 archived_market_count=len(d["market_observations"]),
                 context_observations=d.get("sporting_context_observations",[]),
                 european_qualification_coverage=d.get("european_qualification_coverage",[]),
+                archived_afc_entry_evidence=uae_top_review.observed_entry_evidence(
+                    datasets[6].get("uae_top_review",{}),country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("AE",1) else None,
                 historical_division_path=d["historical_division_path"],
                 documented_other_division_years=d["documented_other_division_years"],
                 missing_market_years_explained_by_other_division=d["missing_market_years_explained_by_other_division"],
@@ -283,6 +285,7 @@ def build(scope, cache, now, datasets=None):
                 league_id=league["provider_id"],team_id=c["team_id"],club=c["club"],
                 tier=tier,approved_level=c.get("approved_level"),pending=c["structural_pending"],
                 missing_market_years=c["missing_market_years"],
+                archived_afc_entry_evidence=c.get("archived_afc_entry_evidence"),
                 available_final_years=sorted(set(c["official_final_years"])|set(c["secondary_final_years"]))))
     report["priority_review_queue"]=sorted(queue,key=lambda r:(r["tier"],r["country"],r["division"],r["club"]))
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
