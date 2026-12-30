@@ -268,6 +268,28 @@ def fetch_api(token,source=SOURCE,quota=None):
         require(len(raw)<=500000,"oversized_response")
     return json.loads(raw)
 
+def checked_ranks(rows,size):
+    """Preserve provider ranks, accepting only coherent competition-ranking ties.
+
+    A shared rank must begin at its ordinal slot, contain equal points, and
+    consume all subsequent slots. No invented rank or missing club is allowed.
+    """
+    require(len(rows)==size and all(type(r.get("rank")) is int for r in rows),
+            "inconsistent_ranks")
+    ordered=sorted(rows,key=lambda r:r["rank"])
+    previous=None
+    for ordinal,row in enumerate(ordered,1):
+        if previous is not None:
+            require(previous["points"]>=row["points"],"inconsistent_ranks")
+        tied=previous is not None and row["rank"]==previous["rank"]
+        if tied:
+            require(row["points"]==previous["points"],"inconsistent_ranks")
+        else:
+            require(row["rank"]==ordinal,"inconsistent_ranks")
+        previous=row
+    return ordered
+
+
 def parse_api(payload,local,now,spec=FRANCE):
     require(payload["competition"]["code"]==spec.code and payload["competition"]["type"]=="LEAGUE","wrong_competition")
     season=payload["season"]
@@ -302,9 +324,7 @@ def parse_api(payload,local,now,spec=FRANCE):
         require(type(r.get("position")) is int,"invalid_rank")
         rows.append({"team_id":by_name[matches[0]],"rank":r["position"],**vals})
     validate(rows,spec.size)
-    require([r["rank"] for r in rows]==list(range(1,spec.size+1)) and
-            [r["points"] for r in rows]==sorted((r["points"] for r in rows),reverse=True),"inconsistent_ranks")
-    return rows
+    return checked_ranks(rows,spec.size)
 
 def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FRANCE):
     source=spec.source
@@ -364,9 +384,7 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
                     "reason":"daily_attempt_consumed","observed_at":observed_at,"cache_hit":True}
                 return report
             rows=prior["rows"]
-            require([r.get("rank") for r in rows]==list(range(1,spec.size+1)) and
-                    [r.get("points") for r in rows]==sorted((r["points"] for r in rows),reverse=True),
-                    "inconsistent_ranks")
+            rows=checked_ranks(rows,spec.size)
         else:
             quota={}
             try:
