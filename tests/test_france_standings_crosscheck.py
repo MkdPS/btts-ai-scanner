@@ -73,6 +73,32 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
         self.assertEqual(result["status"],"disagrees")
         self.assertEqual(result["matching_clubs"],17)
         self.assertEqual(self.local["standings"][1]["points"],26)
+        self.assertEqual(result["unexplained_difference_clubs"],[self.local["standings"][1]["team_id"]])
+        self.assertEqual(result["reviewed_administrative_only_clubs"],[])
+
+    def test_reviewed_deduction_is_diagnostic_only(self):
+        tid=self.local["standings"][1]["team_id"]
+        self.local["administrative_adjustments"]=[{
+            "league_id":mod.LEAGUE,"season":"2026/2027","team_id":tid,
+            "status":"effective","points_delta":-1,"effective_date":"2026-12-17",
+            "reviewed_date":"2026-12-27","sources":["https://example.org/reviewed-decision"]}]
+        self.payload["standings"][0]["table"][1]["points"]=27
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual(result["reviewed_administrative_only_clubs"],[tid])
+        self.assertEqual(result["unexplained_difference_clubs"],[])
+        self.assertEqual(result["differences"][0]["kind"],"reviewed_deduction_not_reflected_by_api")
+        self.assertEqual((result["status"],result["matching_clubs"]),("disagrees",17))
+        self.assertFalse(result["admission_use"])
+        self.assertEqual(self.local["standings"][1]["points"],26)
+        self.assertEqual(self.report["production_selections"],0)
+        self.assertEqual(self.row["missing"],["stake"])
+        self.local["administrative_adjustments"][0]["reviewed_date"]="2026-12-28"
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual(result["unexplained_difference_clubs"],[tid])
+        self.local["administrative_adjustments"][0]["reviewed_date"]="2026-12-27"
+        self.local["administrative_adjustments"][0]["points_delta"]=-2
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual(result["unexplained_difference_clubs"],[tid])
 
     def test_new_result_requires_history_refresh(self):
         table=self.payload["standings"][0]["table"]
