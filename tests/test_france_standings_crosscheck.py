@@ -396,3 +396,73 @@ class ExtendedStandingsCrosscheckTests(unittest.TestCase):
         points=[31,30,30,29,25,21,20,20,19,19,17,17,17,17,13,13,7,6]
         rows=[{"rank":rank,"points":point} for rank,point in zip(ranks,points)]
         self.assertEqual(mod.checked_ranks(rows,18),rows)
+
+
+class APIFootballCrosscheckTests(unittest.TestCase):
+    def fixture(self,spec):
+        rows=[]; table=[]
+        for i,(name,aliases) in enumerate(spec.aliases.items()):
+            wins=int(i<spec.size//2); losses=1-wins
+            vals=dict(played=1,wins=wins,draws=0,losses=losses,
+                      goals_for=wins,goals_against=losses,goal_difference=wins-losses,
+                      points=3*wins,administrative_delta=0)
+            rows.append(dict(team_id=str(i),team_name=name,rank_min=1 if wins else spec.size//2+1,
+                             rank_max=spec.size//2 if wins else spec.size,**vals))
+            table.append({"league_id":spec.code,"country_name":spec.country,"league_name":spec.league_names[0],
+                          "team_id":str(i+1),"team_name":aliases[0],"overall_league_position":str(i+1),
+                          **{k:str(vals[f]) for k,f in zip(
+                              ("overall_league_payed","overall_league_W","overall_league_D","overall_league_L",
+                               "overall_league_GF","overall_league_GA","overall_league_PTS"),
+                              ("played","wins","draws","losses","goals_for","goals_against","points"))}})
+        row={"research_identity":{"league_id":spec.league,"season":"2026/2027",
+            "home_team_id":"0","away_team_id":str(spec.size-1)},"missing":["stake"]}
+        return {"status":"fresh","current_standings":{"as_of":NOW.isoformat(),
+                "leagues":{spec.league:{"season":"2026/2027","standings":rows}}},"rows":[row],
+                "production_selections":0},table
+
+    def test_exact_roster_without_explicit_season_remains_diagnostic(self):
+        for spec in mod.ALTERNATIVE_SPECS:
+            with self.subTest(spec=spec.code):
+                report,table=self.fixture(spec)
+                result=mod.enrich(report,NOW,"secret",lambda token:table,spec=spec)[spec.report_key]["independent_api"]
+                self.assertEqual((result["status"],result["matching_clubs"]),("agrees_season_unverified",spec.size))
+                self.assertFalse(result["admission_use"])
+                self.assertNotIn("secret",json.dumps(result))
+                prior=copy.deepcopy(report)
+                def no_fetch(token):
+                    self.fail("daily alternative provider cache must be reused")
+                result=mod.enrich(report,NOW,"secret",no_fetch,previous=prior,spec=spec)[spec.report_key]["independent_api"]
+                self.assertTrue(result["cache_hit"])
+                self.assertFalse(result["season_explicitly_verified"])
+
+    def test_wrong_country_roster_or_season_rejected(self):
+        for field,value,reason in (("country_name","Spain","wrong_competition"),
+                ("team_name","Unmapped FC","unknown_or_ambiguous_club"),
+                ("league_season","2025/2026","wrong_season")):
+            with self.subTest(field=field):
+                spec=mod.BELGIUM
+                report,table=self.fixture(spec); table[0][field]=value
+                result=mod.enrich(report,NOW,"secret",lambda token:table,spec=spec)[spec.report_key]["independent_api"]
+                self.assertEqual(result["reason"],reason)
+
+    def test_alternative_ahead_does_not_change_selection_or_history_gate(self):
+        spec=mod.SWITZERLAND; report,table=self.fixture(spec)
+        table[0].update(overall_league_payed="2",overall_league_W="2",overall_league_GF="2",overall_league_PTS="6")
+        table[-1].update(overall_league_payed="2",overall_league_L="2",overall_league_GA="2")
+        result=mod.enrich(report,NOW,"secret",lambda token:table,spec=spec)[spec.report_key]["independent_api"]
+        self.assertEqual(result["status"],"disagrees_season_unverified")
+        self.assertEqual(len(result["reference_ahead_clubs"]),2)
+        self.assertEqual(report["rows"][0]["missing"],["stake"])
+        self.assertNotIn("history_refresh_required",report["rows"][0])
+
+    def test_provider_quotas_are_separate(self):
+        spec=mod.BELGIUM; report,table=self.fixture(spec)
+        report[mod.FRANCE.cache_key]={"rate_limited":True,"day":NOW.date().isoformat()}
+        result=mod.enrich(report,NOW,"secret",lambda token:table,spec=spec)[spec.report_key]["independent_api"]
+        self.assertEqual(result["matching_clubs"],18)
+        report,table=self.fixture(mod.SWITZERLAND)
+        report[mod.BELGIUM.cache_key]={"rate_limited":True,"day":NOW.date().isoformat()}
+        def no_fetch(token):
+            self.fail("must stop after provider rate limit")
+        result=mod.enrich(report,NOW,"secret",no_fetch,spec=mod.SWITZERLAND)[mod.SWITZERLAND.report_key]["independent_api"]
+        self.assertEqual(result["reason"],"provider_daily_rate_limit")
