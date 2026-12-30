@@ -135,3 +135,34 @@ class ComplementaryTests(unittest.TestCase):
         self.assertIn("shots",state["records"]["far"]["metrics"])
         enrich(report,archive,{},state,later)
         self.assertEqual(rows[0]["complementary_status"],"descriptive_only")
+
+
+    def test_optional_stats_deferred_for_documented_gap_not_unknown_stake(self):
+        def row(mid,reason,verified=True,stake=None):
+            return dict(kickoff_datetime_utc="2026-12-27T18:00:00Z",side="home",
+                        structural_admission=True,research_identity={"home_team_id":"H","away_team_id":"A"},
+                        recent_match_ids={"home":[mid],"away":[]},
+                        automatic_context={"official":{"fixture":verified,"stake":stake,
+                            "stake_diagnostic":{"status":reason}}})
+        rows=[row("blocked","outside_approved_gap"),
+              row("unknown","crossing_not_proven"),
+              row("unverified","outside_approved_gap",False),
+              row("verified","outside_approved_gap",True,True)]
+        archive={i:match(i) for i in ("blocked","unknown","unverified","verified")}
+        report={"status":"fresh","rows":rows}
+        calls=[]
+        state=collect(report,archive,None,NOW,"key",lambda i,key:(calls.append(i),payload())[1])
+        self.assertNotIn("blocked",calls)
+        self.assertEqual(set(calls),{"unknown","unverified","verified"})
+        self.assertEqual(report["stats_collector"]["deferred_by_context"],{"outside_approved_gap":1})
+        rows[0]["automatic_context"]["official"]["stake_diagnostic"]["status"]="crossing_not_proven"
+        state=collect(report,archive,state,NOW,"key",lambda i,key:(calls.append(i),payload())[1])
+        self.assertEqual(calls.count("blocked"),1)
+        self.assertEqual(len(calls),4)
+        rows[0]["automatic_context"]["official"]["stake_diagnostic"]["status"]="outside_approved_gap"
+        # A full five-match window can still display retained metrics.
+        for i in ("cached_missing_1","cached_missing_2","cached_missing_3","cached_missing_4"):
+            archive[i]=match(i)
+            rows[0]["recent_match_ids"]["home"].append(i)
+        enrich(report,archive,{},state,NOW)
+        self.assertEqual(rows[0]["complementary"]["home"]["metrics"]["shots"]["known_matches"],1)
