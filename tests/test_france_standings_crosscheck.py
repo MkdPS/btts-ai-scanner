@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from experiments.academy import france_standings_crosscheck as mod
 
@@ -103,3 +104,23 @@ class FranceStandingsCrosscheckTests(unittest.TestCase):
         self.assertEqual(result["flashscore_reference"]["observed_date"],"2026-12-27")
         self.assertFalse(result["official"])
         self.assertFalse(result["flashscore_reference"]["admission_use"])
+
+    def test_explicit_safe_rejection_reason(self):
+        self.payload["season"]["startDate"]="2027-08-21"
+        result=self.enrich("secret")["independent_api"]
+        self.assertEqual((result["stage"],result["reason"]),("parse","wrong_season"))
+        self.assertFalse(self.report["france_table_crosscheck"]["admission_use"])
+
+    def test_rate_limit_diagnostic(self):
+        def fetch(token):
+            raise HTTPError(mod.SOURCE,429,token,{},None)
+        result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual((result["stage"],result["reason"],result["http_status"]),("fetch","rate_limited",429))
+        self.assertNotIn("secret",json.dumps(result))
+
+    def test_untrusted_validation_reason_redacted(self):
+        def fetch(token):
+            raise mod.ValidationFailure(token)
+        result=mod.enrich(self.report,NOW,"secret",fetch,self.ref)["france_table_crosscheck"]["independent_api"]
+        self.assertEqual(result["reason"],"validation_failed")
+        self.assertNotIn("secret",json.dumps(result))
