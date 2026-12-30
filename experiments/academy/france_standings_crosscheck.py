@@ -1,4 +1,4 @@
-"""Automatic, read-only Ligue 1 and Premier League archive cross-check.
+"""Automatic, read-only six domestic leagues archive cross-check.
 
 Flashscore is a dated human-reviewed reference, never scraped or refreshed
 automatically here. The optional official API of football-data.org provides a
@@ -14,6 +14,7 @@ from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
 from app.prospective_audit import timestamp
 from .complementary_v3 import NoRedirect
+from .provider_access_probe import safe_quota
 
 LEAGUE = "l_3FJFUl"
 SOURCE = "https://api.football-data.org/v4/competitions/FL1/standings"
@@ -81,6 +82,92 @@ ENGLAND = LeagueSpec("l_4WFCIZ","PL",20,{
     "Ipswich Town": ("Ipswich Town FC","Ipswich Town","Ipswich"),
     "Crystal Palace": ("Crystal Palace FC","Crystal Palace"),
 },"england_table_crosscheck","football_data_pl_daily_cache")
+
+SPAIN = LeagueSpec("l_0ErfuF","PD",20,{
+    "Barcelona": ("FC Barcelona", "Barcelona"),
+    "Real Madrid": ("Real Madrid CF", "Real Madrid"),
+    "Atlético Madrid": ("Club Atlético de Madrid", "Atlético de Madrid", "Atleti", "Atlético Madrid"),
+    "Real Betis": ("Real Betis Balompié", "Real Betis"),
+    "Sevilla": ("Sevilla FC", "Sevilla"),
+    "Athletic Club": ("Athletic Bilbao", "Athletic Club"),
+    "Villarreal": ("Villarreal CF", "Villarreal"),
+    "Real Sociedad": ("Real Sociedad de Fútbol", "Real Sociedad"),
+    "Deportivo Alavés": ("Alavés", "Deportivo Alavés"),
+    "Rayo Vallecano": ("Rayo Vallecano de Madrid", "Rayo Vallecano"),
+    "Espanyol": ("RCD Espanyol de Barcelona", "RCD Espanyol", "Espanyol"),
+    "Racing Santander": ("Real Racing Club de Santander", "Racing Club de Santander", "Real Racing Club", "Racing Santander"),
+    "Osasuna": ("CA Osasuna", "Osasuna"),
+    "Deportivo A Coruña": ("RC Deportivo de La Coruña", "RC Deportivo", "Deportivo La Coruña", "Deportivo", "Deportivo A Coruña"),
+    "Valencia": ("Valencia CF", "Valencia"),
+    "Getafe": ("Getafe CF", "Getafe"),
+    "Celta Vigo": ("RC Celta de Vigo", "Celta de Vigo", "Celta", "Celta Vigo"),
+    "Levante": ("Levante UD", "Levante"),
+    "Elche": ("Elche CF", "Elche"),
+    "Málaga": ("Málaga CF", "Málaga"),
+},"spain_table_crosscheck","football_data_pd_daily_cache")
+GERMANY = LeagueSpec("l_1Isor4","BL1",18,{
+    "Bayer Leverkusen": ("Bayer 04 Leverkusen", "Leverkusen", "Bayer Leverkusen"),
+    "Borussia Dortmund": ("Dortmund", "Borussia Dortmund"),
+    "Freiburg": ("SC Freiburg", "Freiburg"),
+    "Bayern München": ("FC Bayern München", "Bayern", "Bayern München"),
+    "RB Leipzig": ("RasenBallsport Leipzig", "RB Leipzig"),
+    "Augsburg": ("FC Augsburg", "Augsburg"),
+    "Eintracht Frankfurt": ("Frankfurt", "Eintracht Frankfurt"),
+    "Elversberg": ("SV 07 Elversberg", "SV Elversberg", "Elversberg"),
+    "Werder Bremen": ("SV Werder Bremen", "Bremen", "Werder Bremen"),
+    "Hoffenheim": ("TSG 1899 Hoffenheim", "TSG Hoffenheim", "Hoffenheim"),
+    "VfB Stuttgart": ("Stuttgart", "VfB Stuttgart"),
+    "1. FC Köln": ("FC Köln", "Köln", "1. FC Köln"),
+    "Hamburger SV": ("Hamburg", "Hamburger SV"),
+    "Mainz 05": ("1. FSV Mainz 05", "FSV Mainz 05", "Mainz", "Mainz 05"),
+    "Schalke 04": ("FC Schalke 04", "Schalke", "Schalke 04"),
+    "Paderborn": ("SC Paderborn 07", "SC Paderborn", "Paderborn"),
+    "Union Berlin": ("1. FC Union Berlin", "Union Berlin"),
+    "Borussia Mönchengladbach": ("Mönchengladbach", "Gladbach", "Borussia Mönchengladbach"),
+},"germany_table_crosscheck","football_data_bl1_daily_cache")
+ITALY = LeagueSpec("l_0ALvwF","SA",20,{
+    "Lazio": ("SS Lazio", "Lazio"),
+    "Inter": ("FC Internazionale Milano", "Internazionale", "Inter Milan", "Inter"),
+    "Milan": ("AC Milan", "Milan"),
+    "Roma": ("AS Roma", "Roma"),
+    "Como": ("Como 1907", "Como"),
+    "Frosinone": ("Frosinone Calcio", "Frosinone"),
+    "Juventus": ("Juventus FC", "Juventus"),
+    "Bologna": ("Bologna FC 1909", "Bologna FC", "Bologna"),
+    "Atalanta": ("Atalanta BC", "Atalanta"),
+    "Napoli": ("SSC Napoli", "Napoli"),
+    "Torino": ("Torino FC", "Torino"),
+    "Monza": ("AC Monza", "Monza"),
+    "Genoa": ("Genoa CFC", "Genoa"),
+    "Cagliari": ("Cagliari Calcio", "Cagliari"),
+    "Sassuolo": ("US Sassuolo Calcio", "Sassuolo"),
+    "Lecce": ("US Lecce", "Lecce"),
+    "Udinese": ("Udinese Calcio", "Udinese"),
+    "Fiorentina": ("ACF Fiorentina", "Fiorentina"),
+    "Parma": ("Parma Calcio 1913", "Parma"),
+    "Venezia": ("Venezia FC", "Venezia"),
+},"italy_table_crosscheck","football_data_sa_daily_cache")
+PORTUGAL = LeagueSpec("l_4QexZg","PPL",18,{
+    "FC Porto": ("Porto", "FC Porto"),
+    "Benfica": ("Sport Lisboa e Benfica", "SL Benfica", "Benfica"),
+    "Sporting CP": ("Sporting Clube de Portugal", "Sporting", "Sporting CP"),
+    "Santa Clara": ("CD Santa Clara", "Santa Clara"),
+    "Braga": ("Sporting Clube de Braga", "SC Braga", "Braga"),
+    "Gil Vicente": ("Gil Vicente FC", "Gil Vicente"),
+    "Arouca": ("FC Arouca", "Arouca"),
+    "Académico Viseu": ("Académico de Viseu FC", "Académico Viseu FC", "Académico de Viseu", "Académico Viseu"),
+    "Alverca": ("FC Alverca", "Alverca"),
+    "Famalicão": ("FC Famalicão", "Famalicão"),
+    "Nacional": ("CD Nacional", "Nacional"),
+    "Moreirense": ("Moreirense FC", "Moreirense"),
+    "Vitória de Guimarães": ("Vitória SC", "Vitória Guimarães", "Vitória Sport Clube", "Vitória de Guimarães"),
+    "Estrela da Amadora": ("CF Estrela da Amadora", "CF Estrela Amadora", "Estrela Amadora", "Estrela da Amadora"),
+    "Rio Ave": ("Rio Ave FC", "Rio Ave"),
+    "Casa Pia AC": ("Casa Pia", "Casa Pia AC"),
+    "Marítimo": ("CS Marítimo", "Marítimo"),
+    "Estoril": ("GD Estoril Praia", "Estoril Praia", "Estoril"),
+},"portugal_table_crosscheck","football_data_ppl_daily_cache")
+SPECS=(FRANCE,ENGLAND,SPAIN,GERMANY,ITALY,PORTUGAL)
 
 class ValidationFailure(ValueError):
     """Fixed internal validation reason, never an exception from third-party input."""
@@ -170,10 +257,12 @@ def historical_reference(local, reference, now):
     return {"status":status,"observed_date":reference["observed_date"],"source":reference["source"],
             "automatic_refresh":False,"admission_use":False,**result}
 
-def fetch_api(token,source=SOURCE):
+def fetch_api(token,source=SOURCE,quota=None):
     request = Request(source, headers={"Accept":"application/json","X-Auth-Token":token,
                                        "User-Agent":"FootballAI-Scanner/1.0"})
     with build_opener(NoRedirect()).open(request,timeout=8) as response:
+        if quota is not None:
+            quota.update(safe_quota(response.headers))
         require(response.geturl()==source and response.headers.get_content_type()=="application/json","unexpected_response")
         raw=response.read(500001)
         require(len(raw)<=500000,"oversized_response")
@@ -254,8 +343,13 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
             result["flashscore_reference"]={"status":"unavailable"}
     if result["archive_status"]!="reconciled_internal_totals" or not token:
         return report
-    # Respect a provider-wide 429 in the previous league check; no extra call.
-    if spec != FRANCE and not cached and (report.get(FRANCE.cache_key) or {}).get("rate_limited") is True:
+    # A provider-wide quota exhaustion stops new requests for the Paris day.
+    # Preserve existing cached comparisons; do not retry an exhausted token.
+    def blocked(container):
+        return isinstance(container,dict) and any(
+            isinstance(record,dict) and record.get("day")==day and record.get("rate_limited") is True
+            for record in (container.get(item.cache_key) for item in SPECS))
+    if not cached and (blocked(report) or blocked(previous)):
         result["independent_api"]={"status":"unavailable","source":source,"reason":"provider_daily_rate_limit"}
         return report
     stage="cache" if cached else "fetch"
@@ -274,7 +368,13 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
                     [r.get("points") for r in rows]==sorted((r["points"] for r in rows),reverse=True),
                     "inconsistent_ranks")
         else:
-            payload=fetch(token) if fetch is not None else fetch_api(token,source)
+            quota={}
+            try:
+                payload=fetch(token) if fetch is not None else fetch_api(token,source,quota)
+            finally:
+                report[spec.cache_key]["quota"]=quota
+                if quota.get("X-RequestsAvailable")==0:
+                    report[spec.cache_key]["rate_limited"]=True
             stage="parse"
             rows=parse_api(payload,local,now,spec)
         stage="compare"
@@ -284,7 +384,8 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
             report[spec.cache_key]["rows"]=rows
         result["independent_api"]={"status":"agrees" if not check["differences"] else "disagrees",
             "source":source,"observed_at":observed_at,"checked_at":now.isoformat(),"cache_hit":cached,"source_updated_at":None,
-            "may_be_delayed":True,"official":False,"admission_use":False,**check}
+            "may_be_delayed":True,"official":False,"admission_use":False,
+            "quota":report[spec.cache_key].get("quota",{}),**check}
         # A newer completed-match count means recent form may be stale. This is
         # only a block; the secondary source never supplies a replacement result.
         ahead=set(check["reference_ahead_clubs"])
@@ -295,6 +396,8 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
                 row["history_refresh_required"]=True
                 row["missing"]=list(dict.fromkeys([*(row.get("missing") or []),"recent_history_refresh"]))
     except HTTPError as exc:
+        if not cached:
+            report[spec.cache_key]["quota"]=safe_quota(exc.headers or {})
         if exc.code==429 and not cached:
             report[spec.cache_key]["rate_limited"]=True
         # Keep raw exceptions, bodies and headers out of public reports.
