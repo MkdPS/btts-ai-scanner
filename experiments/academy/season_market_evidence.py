@@ -353,6 +353,10 @@ NO_ALIASES = {
 }
 CONFIG[("NO",1)] = ("NO1","norway_d1_sporting_history.json",NO_ALIASES)
 
+JP_ALIASES = {"Urawa Red Diamonds":"Urawa Reds", "Kyoto Sanga":"Kyoto Sanga FC",
+              "Júbilo Iwata":"Jubilo Iwata", "Machida Zelvia":"FC Machida Zelvia"}
+CONFIG[("JP",1)] = ("JAP1","japan_d1_sporting_history.json",JP_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -382,8 +386,8 @@ def source_matches(url, code, year, effective=None):
                     and "saison_id" not in query)
         # Exact season selector in either supported URL form, never a conflicting
         # path/query pair or multiple query season parameters.
-        # The CSL season dropdown uses the preceding year as selector.
-        year = year-1 if code in ("CSL","NO1") else year
+        # These calendar-year season dropdowns use the preceding year as selector.
+        year = year-1 if code in ("CSL","NO1","JAP1") else year
         if s[1:6] == ["startseite","wettbewerb",code,"saison_id",str(year)]:
             return "saison_id" not in query or query["saison_id"] == [str(year)]
         return (s[1:] in (["startseite","wettbewerb",code], ["startseite","wettbewerb",code,"plus"])
@@ -411,6 +415,9 @@ def compare(dataset, sporting):
     if key == ("NO",1):
         from .regional_d1_documentary import summarize
         summarize(sporting)
+    if key == ("JP",1):
+        from .calendar_d1_documentary import summarize
+        summarize(sporting)
     out = []
     counts = Counter((b.get("season_start"),b.get("effective_date")) for b in dataset["observations"])
     for block in dataset["observations"]:
@@ -426,7 +433,8 @@ def compare(dataset, sporting):
                        and stamp <= parse_date(dataset["review_date"])))
         if (type(year) is not int or counts[year,effective] != 1
             or not valid_kind
-            or (key in (("CN",1),("NO",1)) and (dated or block.get("displayed_season") != year))
+            or (key in (("CN",1),("NO",1),("JP",1)) and (dated or block.get("displayed_season") != year))
+            or (key == ("JP",1) and year not in range(2021,2026))
             or not source_matches(block.get("source_url"), code, year, effective)
             or not isinstance(rows, list)):
             raise ValueError("Invalid or duplicate market comparison season")
