@@ -134,9 +134,9 @@ def parse_api(payload,local,now):
         vals["administrative_delta"]=vals["points"]-3*vals["wins"]-vals["draws"]
         require(type(r.get("position")) is int,"invalid_rank")
         rows.append({"team_id":by_name[matches[0]],"rank":r["position"],**vals})
+    validate(rows)
     require([r["rank"] for r in rows]==list(range(1,19)) and
             [r["points"] for r in rows]==sorted((r["points"] for r in rows),reverse=True),"inconsistent_ranks")
-    validate(rows)
     return rows
 
 def enrich(report,now,token=None,fetch=fetch_api,reference=None):
