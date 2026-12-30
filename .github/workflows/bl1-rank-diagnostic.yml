@@ -1,0 +1,66 @@
+name: BL1 rank diagnostic
+on:
+  push:
+    branches:
+      - diagnostic/bl1-ranks-2026-12-30
+    paths:
+      - ".github/workflows/bl1-rank-diagnostic.yml"
+permissions:
+  contents: read
+concurrency:
+  group: bl1-rank-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ldem-validation-results
+          path: .diagnostic-results
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect bounded BL1 ranking consistency
+        env:
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from experiments.academy import france_standings_crosscheck as mod
+          try:
+              token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN")
+              if not token:
+                  print("BL1_DIAGNOSTIC not_configured")
+                  raise SystemExit(1)
+              quota={}
+              payload=mod.fetch_api(token,mod.GERMANY.source,quota)
+              totals=[x for x in payload["standings"] if x.get("type")=="TOTAL"]
+              table=totals[0]["table"] if len(totals)==1 else []
+              ranks=[r.get("position") for r in table]
+              points=[r.get("points") for r in table]
+              if not all(type(x) is int for x in ranks+points):
+                  print("BL1_DIAGNOSTIC invalid_types")
+                  raise SystemExit(1)
+              ordered=sorted(zip(ranks,points))
+              report=json.loads(Path(".diagnostic-results/academy-v3-worklist.json").read_text())
+              local=report["current_standings"]["leagues"][mod.GERMANY.league]
+              safe={"total_count":len(totals),"row_count":len(table),"ranks":ranks,"points":points,
+                    "sorted_ranks":[a for a,b in ordered],"rank_sorted_points":[b for a,b in ordered],"quota":quota}
+              try:
+                  rows=mod.parse_api(payload,local,datetime.now(timezone.utc),mod.GERMANY)
+                  safe["comparison"]=mod.compare(local["standings"],rows,mod.GERMANY.size)
+              except mod.ValidationFailure:
+                  safe["parse"]="rejected"
+              print("BL1_DIAGNOSTIC "+json.dumps(safe,sort_keys=True))
+          except Exception:
+              print("BL1_DIAGNOSTIC unavailable")
+              raise SystemExit(1)
+          PY
