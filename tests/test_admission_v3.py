@@ -174,3 +174,25 @@ class AdmissionV3Tests(unittest.TestCase):
         self.assertFalse(decide(self.row,self.review,match_day))
         self.review["reviewed_at"]=match_day.isoformat()
         self.assertTrue(decide(self.row,self.review,match_day))
+
+
+    def test_triage_stake_blockers_do_not_change_admission_or_delete_rows(self):
+        rows=[]
+        for i,reason in enumerate(("outside_approved_gap","crossing_not_proven",None)):
+            r=copy.deepcopy(self.row)
+            r.update(match_id=str(i),structural_admission=True,structural_status="structural_certified",
+                     missing=["stake"])
+            if reason:
+                r["automatic_context"]={"official":{"fixture":True,"stake":None,
+                    "stake_diagnostic":{"status":reason}}}
+            else:
+                r.pop("automatic_context",None)
+            rows.append(r)
+        result=build(empty(),dict(self.work,rows=rows),{"protocol":PROTOCOL,"reviews":{}},[],NOW)
+        self.assertEqual(len(result["queue"]),3)
+        self.assertEqual(result["rows"],[])
+        self.assertEqual(result["queue"][-1]["match_id"],"0")
+        expected={"outside_approved_gap":1,"crossing_not_proven":1,"official_context_unverified":1}
+        self.assertEqual(result["review_triage"]["stake_research_status"],expected)
+        self.assertEqual(result["review_triage"]["cohorts"]["ldem_D1"]["stake_research_status"],expected)
+        self.assertTrue(all("stake" in r["missing"] for r in result["queue"]))

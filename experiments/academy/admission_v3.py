@@ -149,6 +149,23 @@ def review_stage(row):
     return "unclassified_target"
 
 
+def stake_research_status(row):
+    """Advisory only. Distinguish missing official evidence from a documented
+    insufficient gap without changing the admission verdict."""
+    if "stake" not in (row.get("missing") or []):
+        return None
+    official=(row.get("automatic_context") or {}).get("official") or {}
+    diagnostic=official.get("stake_diagnostic") or {}
+    status=diagnostic.get("status")
+    if official.get("fixture") is True and official.get("stake") is True:
+        return "review_conflict"
+    if (official.get("fixture") is True and official.get("stake") is None
+            and status in ("outside_approved_gap","crossing_not_proven",
+                           "missing_direct_competitor_fixtures","no_eligible_strategic_boundary")):
+        return status
+    return "official_context_unverified"
+
+
 def review_triage(queue):
     stages = Counter(x["review_stage"] for x in queue)
     cohorts = {}
@@ -159,8 +176,10 @@ def review_triage(queue):
                 "total": len(rows),
                 "stages": dict(Counter(r["review_stage"] for r in rows)),
                 "missing_criteria": dict(Counter(c for r in rows for c in set(r["missing"]))),
+                "stake_research_status": dict(Counter(v for r in rows if (v:=stake_research_status(r)))),
             }
-    return {"stages": {s: stages[s] for s in REVIEW_STAGES}, "cohorts": cohorts}
+    return {"stages": {s: stages[s] for s in REVIEW_STAGES}, "cohorts": cohorts,
+            "stake_research_status":dict(Counter(v for r in queue if (v:=stake_research_status(r))))}
 
 
 def empty():
@@ -213,11 +232,13 @@ def build(state,work,reviews,archive,now):
                        and not r.get("missing") and _check(r,review,now,match_day_only=False))
             item["missing"]=[] if ready else queue_missing(r,review,now)
             item["review_stage"]="awaiting_match_day" if ready else review_stage(r)
+            item["stake_research_status"]=stake_research_status(item)
             if ready:
                 item["next_check_date"]=kick.date().isoformat()
                 item["readiness"]="all_current_criteria_verified_recheck_required"
             queue.append(item)
-    queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]), r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
+    queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]),
+        r["stake_research_status"]=="outside_approved_gap", r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     validate(state)
     a=list(archive.values()) if isinstance(archive,dict) else archive
     result=[]
