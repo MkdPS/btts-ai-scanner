@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from experiments.academy.structural_coverage_v3 import build, recurrence, priority_roster_comparison
+from experiments.academy.structural_coverage_v3 import build, recurrence, priority_roster_comparison, d2_review_evidence
 from experiments.academy.d1_scope import DOCUMENTARY
 from experiments.academy.structural_dossiers_v3 import load, dossier, ROOT
 
@@ -141,4 +141,45 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(club["St. Gallen"]["structural_pending"],[])
         self.assertEqual(club["Servette"]["structural_pending"],["provider_identity_binding"])
         self.assertEqual([x["club"] for x in r["priority_review_queue"]],["Servette"])
+        self.assertFalse(r["production_activation"])
+
+
+    def test_d2_documentary_review_keeps_rules_separate_from_facts(self):
+        ds = self.datasets
+        d = dossier("ES", 2, "Eibar", "2026/2027", "2026-12-30", ds)
+        r = d2_review_evidence(d)
+        self.assertEqual(r["status"], "five_d2_seasons_ready_for_equivalence_review")
+        self.assertEqual([x["final_rank"] for x in r["seasons"]], [3, 5, 3, 9, 8])
+        self.assertTrue(all(x["market_source_url"] and x["final_source_url"] for x in r["seasons"]))
+        self.assertFalse(r["strict_classification"])
+        self.assertTrue(r["rules_and_equivalence_review_required"])
+        self.assertTrue(r["current_profile_and_eligibility_review_required"])
+        self.assertFalse(d["certified"])
+        # Duplicate final evidence is ambiguous, not a basis for promotion.
+        d["official_final_observations"].append(d["official_final_observations"][0].copy())
+        r = d2_review_evidence(d)
+        self.assertEqual(r["status"], "historical_evidence_incomplete")
+        self.assertIsNone(r["seasons"][0]["final_rank"])
+
+    def test_d2_market_missing_and_cross_tier_do_not_become_same_division(self):
+        d = dossier("EN", 2, "Watford", "2026/2027", "2026-12-30", self.datasets)
+        r = d2_review_evidence(d)
+        first = r["seasons"][0]
+        self.assertEqual(first["division"], 1)
+        self.assertEqual(first["status"], "cross_tier_equivalence_required")
+        self.assertIsNone(first["market_rank"])
+        self.assertFalse(r["strict_classification"])
+        self.assertNotEqual(r["status"], "five_d2_seasons_ready_for_equivalence_review")
+        # A previous-date report cannot use the 30 December market archive.
+        d = dossier("ES", 2, "Eibar", "2026/2027", "2026-12-29", self.datasets)
+        self.assertEqual(d2_review_evidence(d)["status"], "historical_evidence_incomplete")
+
+    def test_d2_evidence_report_is_documentary_only(self):
+        now = datetime(2026,12,30,9,tzinfo=timezone.utc)
+        scope = {"rows":[dict(country="ES",division=2,provider_id="D2",status="provider_candidate_with_matches")]}
+        cache = {"generated_at": now.isoformat(), "leagues":{"D2":{"league_id":"D2","season":"2026/2027",
+            "teams":{"E":{"team_name":"Eibar"}}}}}
+        r = build(scope,cache,now,self.datasets)
+        self.assertEqual(r["d2_documentary_review_statuses"],{"five_d2_seasons_ready_for_equivalence_review":1})
+        self.assertEqual(r["resolved_profiles"],0)
         self.assertFalse(r["production_activation"])
