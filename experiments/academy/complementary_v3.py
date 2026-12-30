@@ -177,8 +177,18 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     skipped = Counter(review_stage(r) for r in report["rows"] if review_stage(r) not in eligible_stages)
     candidates = []
     deferred_time = Counter()
+    deferred_context = Counter()
     for r in report["rows"]:
         if review_stage(r) not in eligible_stages:
+            continue
+        # A current, verified official context already showing insufficient
+        # urgency makes optional requests wasteful. Reevaluate every run;
+        # cached metrics and mandatory checks remain unaffected.
+        official=(r.get("automatic_context") or {}).get("official") or {}
+        diagnostic=official.get("stake_diagnostic") or {}
+        if (official.get("fixture") is True and official.get("stake") is None
+                and diagnostic.get("status")=="outside_approved_gap"):
+            deferred_context["outside_approved_gap"] += 1
             continue
         kick = timestamp(r.get("kickoff_datetime_utc"))
         if not kick:
@@ -226,7 +236,8 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
                                  "per_run_limit": RUN_LIMIT, "source": "PitchAPI /matches/{id}/stats",
                                  "eligible_candidates": len(candidates), "deferred_by_stage": dict(skipped),
                                  "optional_lookahead_hours": OPTIONAL_LOOKAHEAD_HOURS,
-                                 "deferred_by_time": dict(deferred_time)}
+                                 "deferred_by_time": dict(deferred_time),
+                                 "deferred_by_context": dict(deferred_context)}
     return state
 
 
