@@ -216,6 +216,11 @@ SWITZERLAND = LeagueSpec("l_4d6Bwl","308",12,{
 },"switzerland_table_crosscheck","apifootball_ch_daily_cache","apifootball","Switzerland",
 ("Super League",),"2026/2027")
 ALTERNATIVE_SPECS=(BELGIUM,SWITZERLAND)
+# Observed in the authenticated Belgian league 63 response on 2026-12-30.
+# Bind abbreviated names to their provider IDs as well as the league scope.
+BE_REVIEWED_NAMES={(1373,"Royale Union SG"):"Union St.Gilloise",
+                   (148,"St. Liege"):"Standard Liège",
+                   (1364,"Waregem"):"Zulte Waregem"}
 
 
 class ValidationFailure(ValueError):
@@ -406,6 +411,10 @@ def parse_apifootball(payload,local,spec):
                 and int(raw["team_id"]) not in ids,"duplicate_api_team")
         ids.add(int(raw["team_id"]))
         matches=[name for name in by_name if raw.get("team_name") in spec.aliases.get(name,(name,))]
+        if spec==BELGIUM:
+            reviewed=BE_REVIEWED_NAMES.get((int(raw["team_id"]),raw.get("team_name")))
+            if reviewed in by_name and reviewed not in matches:
+                matches.append(reviewed)
         require(len(matches)==1,"unknown_or_ambiguous_club")
         require(all(numeric(raw.get(k)) for k in (*fields,"overall_league_position")),"non_integer_stat")
         vals={k:int(raw[f]) for k,f in zip(("played","wins","draws","losses","goals_for","goals_against","points"),fields)}
