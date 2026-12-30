@@ -1,6 +1,6 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2026-12-30T12:11:59.760696+00:00",
+  "updated_at": "2026-12-30T12:50:35.064414+00:00",
   "capture": {
     "new": 0,
     "new_context": 0,
@@ -8,16 +8,16 @@
       "not_same_utc_day_or_history_not_today": 150
     },
     "source": {
-      "new": 172,
+      "new": 169,
       "new_context": 0,
       "excluded": {},
       "archive_exclusions": {
         "outside_domestic_whitelist": 618
       },
       "source_admission": {
-        "new": 172,
+        "new": 169,
         "excluded": {
-          "not_verified_prematch_or_too_late": 1,
+          "not_verified_prematch_or_too_late": 4,
           "already_settled_or_kickoff_conflict": 1
         }
       }
@@ -25,105 +25,6 @@
   },
   "review_queue": {
     "rows": [
-      {
-        "match_id": "m_3dHyZl",
-        "league": "Pro League",
-        "home_team": "Shabab Al Ahli",
-        "away_team": "Kalba",
-        "kickoff_datetime_utc": "2026-12-30T12:55:00+00:00",
-        "research_identity": {
-          "league_id": "l_0aEfof",
-          "season": "2026/2027",
-          "home_team_id": "t_2LeCEz",
-          "away_team_id": "t_34hEDE"
-        },
-        "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
-        "archive_cutoff_utc": "2026-12-29",
-        "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-23",
-            true,
-            1,
-            1
-          ],
-          "away_last_two_away": [
-            [
-              "2026-11-07",
-              false,
-              3,
-              1
-            ],
-            [
-              "2026-12-05",
-              false,
-              1,
-              2
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-11-07",
-              false,
-              0,
-              2
-            ],
-            [
-              "2026-11-20",
-              true,
-              3,
-              1
-            ],
-            [
-              "2026-12-04",
-              false,
-              1,
-              0
-            ],
-            [
-              "2026-12-12",
-              false,
-              3,
-              1
-            ],
-            [
-              "2026-12-25",
-              true,
-              1,
-              2
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-11-20",
-              true,
-              3,
-              1
-            ],
-            [
-              "2026-12-25",
-              true,
-              1,
-              2
-            ]
-          ],
-          "home_goals_last_five": 8,
-          "home_matches_scored_last_five": 4,
-          "home_wins_last_five": 3,
-          "home_losses_last_five": 2
-        },
-        "status": "needs_context_and_recheck",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-30T12:11:32.007204+00:00"
-      },
       {
         "match_id": "m_2nJT9a",
         "league": "Saudi Pro League",
@@ -139,7 +40,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-15",
@@ -238,7 +139,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-29",
@@ -337,7 +238,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-26",
@@ -436,7 +337,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-18",
@@ -535,7 +436,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-11",
@@ -634,7 +535,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-29",
@@ -733,7 +634,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-20",
@@ -822,112 +723,6 @@
     "fixture_holds": [],
     "division_pending": [
       {
-        "match_id": "m_3we3BF",
-        "league": "Saudi First Division",
-        "home_team": "Damac FC",
-        "away_team": "Al Jabalain",
-        "kickoff_datetime_utc": "2026-12-30T12:40:00+00:00",
-        "research_identity": {
-          "league_id": "l_3CB6qX",
-          "season": "2026/2027",
-          "home_team_id": "t_20ijfN",
-          "away_team_id": "t_0WVBwV"
-        },
-        "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
-        "archive_cutoff_utc": "2026-12-29",
-        "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
-        "evidence": {
-          "away_last_match": [
-            "2026-12-23",
-            true,
-            1,
-            1
-          ],
-          "away_last_two_away": [
-            [
-              "2026-12-01",
-              false,
-              2,
-              1
-            ],
-            [
-              "2026-12-16",
-              false,
-              2,
-              3
-            ]
-          ],
-          "home_last_five": [
-            [
-              "2026-11-23",
-              false,
-              2,
-              0
-            ],
-            [
-              "2026-11-29",
-              true,
-              2,
-              2
-            ],
-            [
-              "2026-12-07",
-              false,
-              0,
-              2
-            ],
-            [
-              "2026-12-15",
-              true,
-              1,
-              1
-            ],
-            [
-              "2026-12-23",
-              false,
-              3,
-              0
-            ]
-          ],
-          "home_last_two_home": [
-            [
-              "2026-11-29",
-              true,
-              2,
-              2
-            ],
-            [
-              "2026-12-15",
-              true,
-              1,
-              1
-            ]
-          ],
-          "home_goals_last_five": 8,
-          "home_matches_scored_last_five": 4,
-          "home_wins_last_five": 2,
-          "home_losses_last_five": 1
-        },
-        "status": "division_protocol_pending",
-        "missing": [
-          "TOP1/2 sur cinq saisons",
-          "relative_strength",
-          "stake",
-          "favorite_scoring_capacity",
-          "outsider_offensive_behaviour",
-          "outsider_goal_distribution"
-        ],
-        "source_observed_at": "2026-12-30T12:11:32.007163+00:00",
-        "scope_evidence": {
-          "status": "division_protocol_pending",
-          "division": "sa.2",
-          "source_url": "https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight",
-          "published_date": "2024-08-01",
-          "note": "Yelo First Division : deuxième niveau saoudien officiel, hors périmètre des cinq D2 approuvées."
-        }
-      },
-      {
         "match_id": "m_3bThMa",
         "league": "Saudi First Division",
         "home_team": "Al Anwar",
@@ -942,7 +737,7 @@
         "history_generated_at": "2026-12-30T02:56:54.803344+00:00",
         "archive_cutoff_utc": "2026-12-29",
         "source_commit": "743621fad2c70da447adc3b35e0a33ce6696a793",
-        "archive_commit": "95b1dfb676fe4fb3333e522c370524cc9964aaba",
+        "archive_commit": "ade8b892a14c665a82aaca7687180eab22310acd",
         "evidence": {
           "away_last_match": [
             "2026-12-29",
@@ -2596,7 +2391,7 @@
       "factual_pass": true,
       "strict_reviewed": false,
       "outcome": null,
-      "resolution": "awaiting_result",
+      "resolution": "awaiting_verified_result",
       "evidence": {
         "away_last_match": [
           "2026-12-23",
