@@ -80,7 +80,9 @@ class StakeGapPrecheckTests(unittest.TestCase):
         for row in report["rows"]:
             e=row["stake_gap_precheck"]
             self.assertEqual(e["status"],"outside_reviewed_gaps_only")
-            self.assertEqual(e["rules_basis"],"official_title_and_direct_survival_only")
+            self.assertEqual(e["rules_basis"],"official_title_conference_and_direct_survival")
+            self.assertEqual(e["european_rules_source"],"https://spfl.co.uk/news/fixtures-qa-51267")
+            self.assertTrue(any(v["kind"]=="conference" and v["boundary_rank"]==3 for v in e["reviewed_boundaries"]))
             self.assertEqual(row["missing"],["stake"])
             self.assertFalse(e["admission_use"])
         self.assertTrue(all(v["direction"]=="defend" for v in report["rows"][1]["stake_gap_precheck"]["reviewed_boundaries"]))
