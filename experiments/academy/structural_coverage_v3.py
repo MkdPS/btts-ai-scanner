@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership, south_africa_historical_membership
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -215,7 +215,7 @@ def build(scope, cache, now, datasets=None):
                 review_facts[(provider,tid)]=priority_facts(d)
             archived_current = china_historical_membership.archived_d1_membership(d, now.date().isoformat())
             reused_memberships, reviewed_lower = [], []
-            for registry in (romania_historical_membership, turkey_historical_membership):
+            for registry in (romania_historical_membership, turkey_historical_membership, south_africa_historical_membership):
                 reused, lower = registry.review(datasets[0], country, division, name,
                     d["expected_seasons"], now.date().isoformat(), d["historical_division_path"])
                 reused_memberships.extend(reused)
@@ -256,7 +256,8 @@ def build(scope, cache, now, datasets=None):
                 documentary_lower_tier_membership=lower_tier,
                 documentary_archived_current_division_membership=archived_current,
                 documentary_reused_division_membership=reused_memberships,
-                documentary_foundation_notes=china_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat()),
+                documentary_foundation_notes=china_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat())
+                    + south_africa_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat()),
                 documentary_division_years_including_lower_tiers=documentary_years,
                 documentary_market_gaps_in_lower_tiers=lower_tier_market_gaps,
                 documented_other_division_years=d["documented_other_division_years"],
