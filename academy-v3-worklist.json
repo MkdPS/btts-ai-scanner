@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T03:49:58.543752+00:00",
+  "updated_at": "2026-12-31T04:53:42.765619+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -11996,7 +11996,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T03:49:58.543752+00:00",
+        "reviewed_at": "2026-12-31T04:53:42.765619+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -22745,7 +22745,7 @@
       "league": "Pro League",
       "home_team": "Al Wasl",
       "away_team": "Al Nasr",
-      "kickoff_datetime_utc": "2027-01-02T16:00:00Z",
+      "kickoff_datetime_utc": "2027-01-02T15:45:00Z",
       "research_identity": {
         "league_id": "l_0aEfof",
         "season": "2026/2027",
@@ -41824,7 +41824,7 @@
       "league": "Pro League",
       "home_team": "Hatta",
       "away_team": "Shabab Al Ahli",
-      "kickoff_datetime_utc": "2027-01-03T16:00:00Z",
+      "kickoff_datetime_utc": "2027-01-03T15:45:00Z",
       "research_identity": {
         "league_id": "l_0aEfof",
         "season": "2026/2027",
@@ -70801,9 +70801,9 @@
     }
   ],
   "excluded": {
+    "outside_approved_scope": 47,
     "ldem_facts_failed": 117,
-    "team_goal_facts_failed": 203,
-    "outside_approved_scope": 46
+    "team_goal_facts_failed": 203
   },
   "counts": {
     "team_goal_D1": 31,
@@ -70811,7 +70811,7 @@
     "ldem_D1": 5,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T03:49:31.973655+00:00",
+  "scan_generated_at": "2026-12-31T04:53:15.884853+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -78200,61 +78200,6 @@
     "differences": [],
     "recent_result_reconciliation": null
   },
-  "france_table_crosscheck": {
-    "official": false,
-    "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
-    "archive_status": "reconciled_internal_totals",
-    "independent_api": {
-      "status": "disagrees",
-      "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/FL1/standings",
-      "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
-      "source_updated_at": null,
-      "may_be_delayed": true,
-      "official": false,
-      "admission_use": false,
-      "quota": {
-        "X-RequestCounter-Reset": 60
-      },
-      "matching_clubs": 17,
-      "differences": [
-        {
-          "team_id": "t_2s2eyG",
-          "fields": [
-            "points",
-            "administrative_delta"
-          ],
-          "archive": {
-            "points": 26,
-            "administrative_delta": -1
-          },
-          "reference": {
-            "points": 27,
-            "administrative_delta": 0
-          },
-          "kind": "reviewed_deduction_not_reflected_by_api"
-        }
-      ],
-      "reference_ahead_clubs": [],
-      "reviewed_administrative_only_clubs": [
-        "t_2s2eyG"
-      ],
-      "unexplained_difference_clubs": []
-    },
-    "flashscore_reference": {
-      "status": "historical_reference_agrees",
-      "observed_date": "2026-12-27",
-      "source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
-      "automatic_refresh": false,
-      "admission_use": false,
-      "matching_clubs": 18,
-      "differences": [],
-      "reference_ahead_clubs": []
-    }
-  },
   "football_data_daily_cache": {
     "day": "2026-12-31",
     "observed_at": "2026-12-31T03:49:58.543752+00:00",
@@ -78500,30 +78445,59 @@
     ],
     "season_explicitly_verified": true
   },
-  "england_table_crosscheck": {
+  "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
-      "status": "agrees",
+      "status": "disagrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/PL/standings",
+      "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
       "quota": {
-        "X-RequestCounter-Reset": 59
+        "X-RequestCounter-Reset": 60
       },
-      "matching_clubs": 20,
-      "differences": [],
+      "matching_clubs": 17,
+      "differences": [
+        {
+          "team_id": "t_2s2eyG",
+          "fields": [
+            "points",
+            "administrative_delta"
+          ],
+          "archive": {
+            "points": 26,
+            "administrative_delta": -1
+          },
+          "reference": {
+            "points": 27,
+            "administrative_delta": 0
+          },
+          "kind": "reviewed_deduction_not_reflected_by_api"
+        }
+      ],
       "reference_ahead_clubs": [],
-      "reviewed_administrative_only_clubs": [],
+      "reviewed_administrative_only_clubs": [
+        "t_2s2eyG"
+      ],
       "unexplained_difference_clubs": []
+    },
+    "flashscore_reference": {
+      "status": "historical_reference_agrees",
+      "observed_date": "2026-12-27",
+      "source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+      "automatic_refresh": false,
+      "admission_use": false,
+      "matching_clubs": 18,
+      "differences": [],
+      "reference_ahead_clubs": []
     }
   },
   "football_data_pl_daily_cache": {
@@ -78797,18 +78771,18 @@
     ],
     "season_explicitly_verified": true
   },
-  "spain_table_crosscheck": {
+  "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/PD/standings",
+      "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
@@ -79094,26 +79068,26 @@
     ],
     "season_explicitly_verified": true
   },
-  "germany_table_crosscheck": {
+  "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/BL1/standings",
+      "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
       "quota": {
-        "X-RequestCounter-Reset": 58
+        "X-RequestCounter-Reset": 59
       },
-      "matching_clubs": 18,
+      "matching_clubs": 20,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -79365,18 +79339,18 @@
     ],
     "season_explicitly_verified": true
   },
-  "italy_table_crosscheck": {
+  "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/SA/standings",
+      "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
@@ -79384,7 +79358,7 @@
       "quota": {
         "X-RequestCounter-Reset": 58
       },
-      "matching_clubs": 20,
+      "matching_clubs": 18,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -79662,26 +79636,26 @@
     ],
     "season_explicitly_verified": true
   },
-  "portugal_table_crosscheck": {
+  "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/PPL/standings",
+      "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
       "quota": {
-        "X-RequestCounter-Reset": 57
+        "X-RequestCounter-Reset": 58
       },
-      "matching_clubs": 18,
+      "matching_clubs": 20,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -79933,18 +79907,18 @@
     ],
     "season_explicitly_verified": true
   },
-  "netherlands_table_crosscheck": {
+  "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/DED/standings",
+      "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
@@ -80204,26 +80178,26 @@
     ],
     "season_explicitly_verified": true
   },
-  "championship_table_crosscheck": {
+  "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
-      "source": "https://api.football-data.org/v4/competitions/ELC/standings",
+      "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
       "quota": {
-        "X-RequestCounter-Reset": 56
+        "X-RequestCounter-Reset": 57
       },
-      "matching_clubs": 24,
+      "matching_clubs": 18,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -80553,24 +80527,26 @@
     ],
     "season_explicitly_verified": true
   },
-  "belgium_table_crosscheck": {
+  "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
-      "status": "agrees_season_unverified",
-      "season_explicitly_verified": false,
-      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
+      "status": "agrees",
+      "season_explicitly_verified": true,
+      "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
-      "quota": {},
-      "matching_clubs": 18,
+      "quota": {
+        "X-RequestCounter-Reset": 56
+      },
+      "matching_clubs": 24,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -80820,24 +80796,24 @@
     ],
     "season_explicitly_verified": false
   },
-  "switzerland_table_crosscheck": {
+  "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
-      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
+      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T03:49:58.543752+00:00",
-      "cache_hit": false,
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
       "official": false,
       "admission_use": false,
       "quota": {},
-      "matching_clubs": 12,
+      "matching_clubs": 18,
       "differences": [],
       "reference_ahead_clubs": [],
       "reviewed_administrative_only_clubs": [],
@@ -81009,22 +80985,28 @@
     ],
     "season_explicitly_verified": false
   },
-  "denmark_table_crosscheck": {
+  "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
-      "status": "unavailable",
-      "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
-      "stage": "parse",
-      "reason": "unknown_or_ambiguous_club",
-      "unmatched_clubs": [
-        {
-          "provider_id": 2650,
-          "name": "Lyngby Boldklub"
-        }
-      ]
+      "status": "agrees_season_unverified",
+      "season_explicitly_verified": false,
+      "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
+      "observed_at": "2026-12-31T03:49:58.543752+00:00",
+      "checked_at": "2026-12-31T04:53:42.765619+00:00",
+      "cache_hit": true,
+      "source_updated_at": null,
+      "may_be_delayed": true,
+      "official": false,
+      "admission_use": false,
+      "quota": {},
+      "matching_clubs": 12,
+      "differences": [],
+      "reference_ahead_clubs": [],
+      "reviewed_administrative_only_clubs": [],
+      "unexplained_difference_clubs": []
     }
   },
   "sportmonks_dk_daily_cache": {
@@ -81044,6 +81026,30 @@
           "name": "Lyngby Boldklub"
         }
       ]
+    }
+  },
+  "denmark_table_crosscheck": {
+    "official": false,
+    "admission_use": false,
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
+    "archive_status": "reconciled_internal_totals",
+    "independent_api": {
+      "status": "unavailable",
+      "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
+      "stage": "cache",
+      "reason": "daily_attempt_consumed",
+      "observed_at": "2026-12-31T03:49:58.543752+00:00",
+      "cache_hit": true,
+      "previous_failure": {
+        "stage": "parse",
+        "reason": "unknown_or_ambiguous_club",
+        "unmatched_clubs": [
+          {
+            "provider_id": 2650,
+            "name": "Lyngby Boldklub"
+          }
+        ]
+      }
     }
   },
   "france_full_slate_evidence": {
@@ -81391,7 +81397,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T03:49:58.543752+00:00",
+    "observed_at": "2026-12-31T04:53:42.765619+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -81538,7 +81544,7 @@
       "matches": [
         {
           "match_id": "m_2CUCdD",
-          "kickoff_datetime_utc": "2027-01-03T16:00:00+00:00",
+          "kickoff_datetime_utc": "2027-01-03T15:45:00+00:00",
           "certified_target": "Shabab Al Ahli",
           "methods": [
             "team_goal"
@@ -81546,7 +81552,7 @@
         }
       ],
       "fixtures": 1,
-      "first_kickoff": "2027-01-03T16:00:00+00:00",
+      "first_kickoff": "2027-01-03T15:45:00+00:00",
       "admission_use": false
     },
     {
@@ -81926,6 +81932,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "009c357de857b2049b07516da571a0915c20417c",
+  "source_commit": "5ccd1e047b7229612587b6d4c062f6a3dbe07219",
   "archive_commit": "be8962cf03968ba7b33520c28cd3ee94aef091ba"
 }
