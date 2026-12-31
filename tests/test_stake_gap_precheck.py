@@ -106,25 +106,31 @@ class StakeGapPrecheckTests(unittest.TestCase):
                 self.assertEqual(r["rows"][0]["missing"],["stake"])
 
 
-def england_report():
-    spec=crosscheck.ENGLAND
-    rows=[dict(team_id=f"eng{i}",played=19,wins=19-i,draws=0,losses=i,goals_for=19-i,
-        goals_against=i,points=3*(19-i),goal_difference=19-2*i,administrative_delta=0,
-        rank_min=i+1,rank_max=i+1) for i in range(20)]
+def api_report(spec, boundary_rank, division=1):
+    size=spec.size
+    rows=[dict(team_id=f"club{i}",played=size-1,wins=size-1-i,draws=0,losses=i,goals_for=size-1-i,
+        goals_against=i,points=3*(size-1-i),goal_difference=size-1-2*i,administrative_delta=0,
+        rank_min=i+1,rank_max=i+1) for i in range(size)]
     api_rows=[dict(v,rank=i+1) for i,v in enumerate(rows)]
     ids=[v["team_id"] for v in rows]
-    local=dict(season=SEASON,division=1,standings=rows)
+    local=dict(season=SEASON,division=division,standings=rows)
     check=crosscheck.compare(rows,api_rows,spec.size)
     check.update(crosscheck.classify_differences(check,local,NOW,spec.league))
     check.update(source=spec.source,observed_at=NOW.isoformat(),season_explicitly_verified=True,status="agrees")
-    return dict(status="fresh",rows=[
-        candidate(spec.league,ids,ids[16],ids[2]),
-        candidate(spec.league,ids,ids[17],ids[2]),
-        candidate(spec.league,ids,ids[17],ids[2],"ldem")],
+    candidates=[
+        candidate(spec.league,ids,ids[boundary_rank-1],ids[0]),
+        candidate(spec.league,ids,ids[boundary_rank],ids[0]),
+        candidate(spec.league,ids,ids[boundary_rank],ids[0],"ldem")]
+    for row in candidates: row["division"]=division
+    return dict(status="fresh",rows=candidates,
         current_standings=dict(status="reconstructed",as_of=NOW.isoformat(),leagues={spec.league:local}),
         **{spec.report_key:dict(independent_api=check),
            spec.cache_key:dict(day="2026-12-31",season=SEASON,season_explicitly_verified=True,
                                observed_at=NOW.isoformat(),rows=api_rows)})
+
+
+def england_report():
+    return api_report(crosscheck.ENGLAND,17)
 
 
 class EnglandStakeGapTests(unittest.TestCase):
@@ -164,3 +170,49 @@ class EnglandStakeGapTests(unittest.TestCase):
                 mod.enrich(report,NOW)
                 self.assertEqual(report["stake_gap_research"]["counts"],{"table_or_identity_unverified":3})
                 self.assertTrue(all("stake_gap_precheck" not in row for row in report["rows"]))
+
+
+class DomesticBatchStakeGapTests(unittest.TestCase):
+    def test_exact_boundaries_and_same_checks_for_all_new_leagues(self):
+        for spec,division,bounds in (
+                (crosscheck.SPAIN,1,[(1,"title"),(17,"survival")]),
+                (crosscheck.ITALY,1,[(1,"title"),(17,"survival")]),
+                (crosscheck.GERMANY,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
+                (crosscheck.PORTUGAL,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
+                (crosscheck.NETHERLANDS,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
+                (crosscheck.CHAMPIONSHIP,2,[(2,"promotion"),(8,"playoff"),(21,"survival")])):
+            with self.subTest(league=spec.league):
+                boundary_rank=bounds[-1][0]
+                report=api_report(spec,boundary_rank,division)
+                rules=mod.api_rules(spec.league,SEASON,NOW)
+                self.assertEqual([(b["rank"],b["kind"]) for b in rules["boundaries"]],bounds)
+                mod.enrich(report,NOW)
+                for row in report["rows"]:
+                    result=row["stake_gap_precheck"]
+                    self.assertFalse(result["admission_use"])
+                    self.assertFalse(result["stake_verified"])
+                    self.assertFalse(result["calendar_verified"])
+                    self.assertEqual(row["missing"],["stake"])
+                    self.assertEqual(result["table_source"],spec.source)
+                for row in report["rows"][:2]:
+                    self.assertEqual(row["stake_gap_precheck"]["status"],"potential_gap_calendar_required")
+                self.assertTrue(all(b["direction"]=="defend" for b in report["rows"][2]["stake_gap_precheck"]["reviewed_boundaries"]))
+                for error in ("stale","wrong_source","wrong_division"):
+                    report=api_report(spec,boundary_rank,division)
+                    if error=="stale":
+                        report[spec.cache_key]["observed_at"]=(NOW-timedelta(days=2)).isoformat()
+                    elif error=="wrong_source":
+                        report[spec.report_key]["independent_api"]["source"]=crosscheck.FRANCE.source
+                    else:
+                        report["rows"][0]["division"]=3-division
+                    mod.enrich(report,NOW)
+                    self.assertNotIn("stake_gap_precheck",report["rows"][0])
+
+    def test_championship_eighth_place_not_old_sixth_place(self):
+        report=api_report(crosscheck.CHAMPIONSHIP,8,2)
+        mod.enrich(report,NOW)
+        for row,direction in zip(report["rows"][:2],("defend","gain")):
+            self.assertTrue(any(v["boundary_rank"]==8 and v["direction"]==direction and v["gap_points"]==3
+                                for v in row["stake_gap_precheck"]["reviewed_boundaries"]))
+        self.assertFalse(any(b["boundary_rank"]==6 for row in report["rows"]
+                             for b in row["stake_gap_precheck"]["reviewed_boundaries"]))
