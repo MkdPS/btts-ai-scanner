@@ -114,3 +114,53 @@ class TestCalendar(unittest.TestCase):
         self.assertNotIn("status",cards[0])
         mod.enrich(r,NOW,lambda:html)
         self.assertFalse(r["france_official_calendar"]["kickoff_verified"])
+
+
+    def test_renderer_stage_diagnostics_do_not_admit_or_leak_details(self):
+        import sys
+        from types import ModuleType, SimpleNamespace
+        from unittest.mock import patch, MagicMock
+
+        class FakeTimeout(Exception):
+            pass
+
+        for fault, expected in (
+                ("import","browser_driver_missing"),
+                ("driver","browser_driver_unavailable"),
+                ("launch","browser_launch_unavailable"),
+                ("navigation","browser_navigation_timeout"),
+                ("visible_content","browser_visible_content_timeout"),
+                ("extract","browser_extract_unavailable")):
+            with self.subTest(fault=fault):
+                _,_,report=fixture()
+                registry={"snapshots":[]}
+                module=ModuleType("playwright.sync_api")
+                module.TimeoutError=FakeTimeout
+                context=MagicMock()
+                module.sync_playwright=MagicMock(return_value=context)
+                driver=context.__enter__.return_value
+                browser=driver.chromium.launch.return_value
+                page=browser.new_page.return_value
+                page.goto.return_value=SimpleNamespace(status=200)
+                page.url=mod.SOURCE
+                page.title.return_value="Ligue 1"
+                secret="private upstream detail"
+                if fault=="driver": context.__enter__.side_effect=RuntimeError(secret)
+                if fault=="launch": driver.chromium.launch.side_effect=RuntimeError(secret)
+                if fault=="navigation": page.goto.side_effect=FakeTimeout(secret)
+                if fault=="visible_content": page.wait_for_function.side_effect=FakeTimeout(secret)
+                if fault=="extract": page.locator.side_effect=RuntimeError(secret)
+                with patch.dict(sys.modules,{"playwright":ModuleType("playwright"),
+                                            "playwright.sync_api":None if fault=="import" else module}):
+                    mod.enrich(report,NOW,lambda:"<title>Ligue 1</title>",mod.render_public_calendar,
+                               registry=registry)
+                d=report["france_official_calendar"]
+                self.assertEqual(d["reason"],expected)
+                self.assertEqual(d["failure_stage"],"render")
+                self.assertFalse(d["admission_use"])
+                self.assertEqual(registry["snapshots"],[])
+                self.assertNotIn(secret,str(d))
+                if fault=="visible_content":
+                    self.assertIn("getBoundingClientRect",page.wait_for_function.call_args.args[0])
+                    self.assertIn("=== 18",page.wait_for_function.call_args.args[0])
+                    self.assertIn("=== 9",page.wait_for_function.call_args.args[0])

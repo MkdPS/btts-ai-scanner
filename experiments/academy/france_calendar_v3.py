@@ -117,12 +117,16 @@ def render_public_calendar():
     consent or challenge interaction. Do not pass service tokens to Chrome.
     Extract only visible, public club/match links from the main content.
     """
+    stage="import"
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
+        stage="driver"
         with sync_playwright() as pw:
             env={k:os.environ[k] for k in ("PATH","HOME","TMPDIR","LANG","LC_ALL","XDG_RUNTIME_DIR") if k in os.environ}
+            stage="launch"
             browser=pw.chromium.launch(channel="chrome",headless=True,chromium_sandbox=True,timeout=10000,env=env)
             try:
+                stage="navigation"
                 page=browser.new_page(locale="fr-FR",timezone_id="Europe/Paris",accept_downloads=False)
                 response=page.goto(SOURCE,wait_until="domcontentloaded",timeout=12000)
                 if response is None or response.status!=200 or page.url!=SOURCE:
@@ -131,12 +135,25 @@ def render_public_calendar():
                     raise ValueError("browser_unexpected_page")
                 clubs='main a[href^="/fr/club-sheet/l1_championship_club_"]:visible'
                 cards='main a[href^="/fr/match-sheet/l1_championship_match_"]:visible'
+                stage="visible_content"
                 page.wait_for_function(
-                    """() => document.querySelectorAll('main a[href^="/fr/club-sheet/l1_championship_club_"]').length >= 18 &&
-                             document.querySelectorAll('main a[href^="/fr/match-sheet/l1_championship_match_"]').length >= 9""",
-                    timeout=10000)
+                    """() => {
+                        const visible = e => {
+                            const style=window.getComputedStyle(e);
+                            return style.visibility === "visible" &&
+                                   style.display !== "none" &&
+                                   e.getClientRects().length > 0 &&
+                                   e.getBoundingClientRect().width > 0 &&
+                                   e.getBoundingClientRect().height > 0;
+                        };
+                        const links = selector => [...document.querySelectorAll(selector)].filter(visible);
+                        return links('main a[href^="/fr/club-sheet/l1_championship_club_"]').length === 18 &&
+                               links('main a[href^="/fr/match-sheet/l1_championship_match_"]').length === 9;
+                    }""",
+                    timeout=15000)
                 if page.url!=SOURCE:
                     raise ValueError("browser_response_unavailable")
+                stage="extract"
                 html="".join(page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)"))
                 html+="".join(page.locator(cards).evaluate_all("""(els) => els.map(e => {
                     // Date heading is the preceding nonempty sibling of the
@@ -163,8 +180,20 @@ def render_public_calendar():
     except ValueError:
         raise
     except Exception as exc:
-        # Optional driver or browser failures do not disable the worklist.
-        raise ValueError("browser_render_unavailable") from exc
+        # Emit a bounded diagnostic, never an exception message or URL.
+        # Driver startup, launch, navigation and hydration failures need
+        # different repairs. An unavailable renderer never certifies a slate.
+        reason = {
+            "import":"browser_driver_missing",
+            "driver":"browser_driver_unavailable",
+            "launch":"browser_launch_unavailable",
+            "navigation":"browser_navigation_unavailable",
+            "visible_content":"browser_visible_content_unavailable",
+            "extract":"browser_extract_unavailable",
+        }.get(stage,"browser_render_unavailable")
+        if stage in ("navigation","visible_content") and isinstance(exc,BrowserTimeout):
+            reason = "browser_navigation_timeout" if stage=="navigation" else "browser_visible_content_timeout"
+        raise ValueError(reason) from None
 
 
 
@@ -326,7 +355,10 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                  "unexpected_official_response","oversized_official_response","incomplete_table",
                  "duplicate_club","invalid_stat","invalid_wdl","invalid_goal_difference",
                  "invalid_points","inconsistent_table_totals","non_integer_stat",
-                 "browser_response_unavailable","browser_unexpected_page","browser_render_unavailable"}
+                 "browser_response_unavailable","browser_unexpected_page","browser_render_unavailable",
+                 "browser_driver_missing","browser_driver_unavailable","browser_launch_unavailable",
+                 "browser_navigation_unavailable","browser_visible_content_unavailable","browser_extract_unavailable",
+                 "browser_navigation_timeout","browser_visible_content_timeout"}
         reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else "invalid_input_or_format"
         diag.update(failure_stage=stage, reason=reason)
     return report
