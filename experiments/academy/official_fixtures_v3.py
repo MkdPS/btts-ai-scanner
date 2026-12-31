@@ -27,6 +27,11 @@ CLUB_SOURCES = {name:"https://spfl.co.uk/clubs/"+slug+"/fixtures" for name,slug 
 # direct survival (top 10) is modelled; European berths are not inferred.
 RULES_SOURCE = "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf"
 RULES_SEASON = "2026/2027"
+
+
+def stake_boundaries():
+    return [dict(rank=1,kind="title"),dict(rank=10,kind="survival")]
+
 LONDON = ZoneInfo("Europe/London")
 
 
@@ -295,7 +300,7 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
         snapshot=dict(league_id=LEAGUE,season=season,division=1,verified=True,as_of=asof.isoformat(),
                       table_source=TABLE_SOURCE,calendar_source=SOURCE,calendar_sources=sorted({c.get("source_url",SOURCE) for c in selected}),rules_source=RULES_SOURCE,round_id=round_id,
                       standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
-                      fixtures=matched,boundaries=[dict(rank=1,kind="title"),dict(rank=10,kind="survival")])
+                      fixtures=matched,boundaries=stake_boundaries())
         diagnostic.update(status="verified",reason=None,round_id=round_id,matched_fixtures=6,slate_kind=slate_kind)
         return snapshot
     except (KeyError,AttributeError,TypeError,ValueError):
@@ -372,7 +377,7 @@ def assemble_targeted_snapshot(report,cache,cards,scan_matches,registry,now):
             calendar_mode="targeted",as_of=asof.isoformat(),table_source=TABLE_SOURCE,calendar_source=SOURCE,
             calendar_sources=sorted({c.get("source_url",SOURCE) for c in matched}),rules_source=RULES_SOURCE,round_id=round_id,
             standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
-            fixtures=matched,boundaries=[dict(rank=1,kind="title"),dict(rank=10,kind="survival")])
+            fixtures=matched,boundaries=stake_boundaries())
         diag.update(status="collected",matched_fixtures=len(matched),round_id=round_id)
         return snapshot
     except (KeyError,AttributeError,TypeError,ValueError):

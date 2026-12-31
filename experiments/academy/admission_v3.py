@@ -163,6 +163,11 @@ def stake_research_status(row):
             and status in ("outside_approved_gap","crossing_not_proven",
                            "missing_direct_competitor_fixtures","no_eligible_strategic_boundary")):
         return status
+    preliminary=row.get("stake_gap_precheck") or {}
+    if (preliminary.get("admission_use") is False and preliminary.get("stake_verified") is False
+            and preliminary.get("calendar_verified") is False and preliminary.get("status") in (
+                "potential_gap_calendar_required","outside_reviewed_gaps_only","no_reviewed_eligible_boundary")):
+        return preliminary["status"]
     return "official_context_unverified"
 
 
@@ -223,7 +228,7 @@ def build(state,work,reviews,archive,now):
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
-            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","structural_admission_basis","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids")}
+            item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","structural_admission_basis","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids","stake_gap_precheck")}
             # Display machine-verified evidence separately, not as strict admission.
             kick=timestamp(r["kickoff_datetime_utc"])
             # This is a separate, non-admission state. Validate *today's*
@@ -238,7 +243,7 @@ def build(state,work,reviews,archive,now):
                 item["readiness"]="all_current_criteria_verified_recheck_required"
             queue.append(item)
     queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]),
-        r["stake_research_status"]=="outside_approved_gap", r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
+        r["stake_research_status"] in ("outside_approved_gap","outside_reviewed_gaps_only"), r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     validate(state)
     a=list(archive.values()) if isinstance(archive,dict) else archive
     result=[]
@@ -249,7 +254,7 @@ def build(state,work,reviews,archive,now):
         result.append(item)
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
-                production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,
+                production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,stake_gap_research=work.get("stake_gap_research") if fresh else None,
                 counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,england_table_crosscheck=work.get("england_table_crosscheck") if fresh else None,spain_table_crosscheck=work.get("spain_table_crosscheck") if fresh else None,germany_table_crosscheck=work.get("germany_table_crosscheck") if fresh else None,italy_table_crosscheck=work.get("italy_table_crosscheck") if fresh else None,portugal_table_crosscheck=work.get("portugal_table_crosscheck") if fresh else None,belgium_table_crosscheck=work.get("belgium_table_crosscheck") if fresh else None,switzerland_table_crosscheck=work.get("switzerland_table_crosscheck") if fresh else None,denmark_table_crosscheck=work.get("denmark_table_crosscheck") if fresh else None,netherlands_table_crosscheck=work.get("netherlands_table_crosscheck") if fresh else None,championship_table_crosscheck=work.get("championship_table_crosscheck") if fresh else None,france_official_calendar=work.get("france_official_calendar") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,targeted_calendar_collection=work.get("targeted_calendar_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [],structural_opponent_priorities=work.get("structural_opponent_priorities",[]) if fresh else [])
 
 def main():
