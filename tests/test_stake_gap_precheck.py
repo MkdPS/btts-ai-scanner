@@ -104,3 +104,63 @@ class StakeGapPrecheckTests(unittest.TestCase):
                 self.assertNotIn("stake_gap_precheck",r["rows"][0])
                 self.assertEqual(r["stake_gap_research"]["counts"],{"table_or_identity_unverified":1})
                 self.assertEqual(r["rows"][0]["missing"],["stake"])
+
+
+def england_report():
+    spec=crosscheck.ENGLAND
+    rows=[dict(team_id=f"eng{i}",played=19,wins=19-i,draws=0,losses=i,goals_for=19-i,
+        goals_against=i,points=3*(19-i),goal_difference=19-2*i,administrative_delta=0,
+        rank_min=i+1,rank_max=i+1) for i in range(20)]
+    api_rows=[dict(v,rank=i+1) for i,v in enumerate(rows)]
+    ids=[v["team_id"] for v in rows]
+    local=dict(season=SEASON,division=1,standings=rows)
+    check=crosscheck.compare(rows,api_rows,spec.size)
+    check.update(crosscheck.classify_differences(check,local,NOW,spec.league))
+    check.update(source=spec.source,observed_at=NOW.isoformat(),season_explicitly_verified=True,status="agrees")
+    return dict(status="fresh",rows=[
+        candidate(spec.league,ids,ids[16],ids[2]),
+        candidate(spec.league,ids,ids[17],ids[2]),
+        candidate(spec.league,ids,ids[17],ids[2],"ldem")],
+        current_standings=dict(status="reconstructed",as_of=NOW.isoformat(),leagues={spec.league:local}),
+        **{spec.report_key:dict(independent_api=check),
+           spec.cache_key:dict(day="2026-12-31",season=SEASON,season_explicitly_verified=True,
+                               observed_at=NOW.isoformat(),rows=api_rows)})
+
+
+class EnglandStakeGapTests(unittest.TestCase):
+    def test_title_and_survival_only(self):
+        report=england_report()
+        mod.enrich(report,NOW)
+        results=[row["stake_gap_precheck"] for row in report["rows"]]
+        self.assertEqual([r["status"] for r in results],["potential_gap_calendar_required",
+                         "potential_gap_calendar_required","no_reviewed_eligible_boundary"])
+        self.assertTrue(any(v["direction"]=="defend" and v["boundary_rank"]==17 and v["gap_points"]==3
+                            for v in results[0]["reviewed_boundaries"]))
+        self.assertTrue(any(v["direction"]=="gain" and v["boundary_rank"]==17 and v["gap_points"]==3
+                            for v in results[1]["reviewed_boundaries"]))
+        for row,result in zip(report["rows"],results):
+            self.assertEqual(result["rules_source"],mod.ENGLAND_RULES_SOURCE)
+            self.assertTrue(all(v["boundary_rank"] in (1,17) for v in result["reviewed_boundaries"]))
+            self.assertEqual(row["missing"],["stake"])
+            self.assertFalse(result["stake_verified"])
+            self.assertFalse(result["calendar_verified"])
+            self.assertFalse(result["admission_use"])
+
+    def test_reject_wrong_league_cache_roster_or_season(self):
+        spec=crosscheck.ENGLAND
+        for error in ("wrong_source","short_table","wrong_season","unknown_rule_season","wrong_division"):
+            with self.subTest(error=error):
+                report=england_report()
+                local=report["current_standings"]["leagues"][spec.league]
+                cache=report[spec.cache_key]
+                if error=="wrong_source":
+                    report[spec.report_key]["independent_api"]["source"]=crosscheck.FRANCE.source
+                elif error=="short_table": cache["rows"].pop()
+                elif error=="wrong_season": cache["season"]="2025/2026"
+                elif error=="wrong_division": local["division"]=2
+                else:
+                    cache["season"]=local["season"]="2027/2028"
+                    for row in report["rows"]: row["research_identity"]["season"]="2027/2028"
+                mod.enrich(report,NOW)
+                self.assertEqual(report["stake_gap_research"]["counts"],{"table_or_identity_unverified":3})
+                self.assertTrue(all("stake_gap_precheck" not in row for row in report["rows"]))
