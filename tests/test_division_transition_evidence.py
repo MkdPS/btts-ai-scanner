@@ -129,3 +129,29 @@ class DivisionTransitionEvidenceTests(unittest.TestCase):
         self.assertEqual([r["division"] for r in first["historical_division_path"]],[1]*5)
         self.assertTrue(reserve["historical_division_path"])
         self.assertTrue(all(r["division"]==2 for r in reserve["historical_division_path"]))
+
+    def test_israeli_exact_names_recover_existing_division_paths(self):
+        from experiments.academy.structural_dossiers_v3 import names
+        cases=(
+            ("Hapoel Petah Tikva","Hapoel Petah-Tikva",[2,2,1,2,1]),
+            ("Hapoel Tel Aviv","Hapoel Tel-Aviv",[1,1,1,2,1]),
+            ("Hapoel Ramat Gan","Hapoel Ramat-Gan",[2,2,2,2,2]),
+            ("Ironi Kiryat Shmona","Ironi Kiriat-Shmona",[1,1,2,1,1]),
+        )
+        for club,archived,divisions in cases:
+            with self.subTest(club=club):
+                self.assertEqual(names("IL",1,club),{club,archived})
+                self.assertEqual(names("FR",1,club),{club})
+                d=dossier("IL",1,club,"2026/2027","2026-12-31",self.data)
+                path=d["historical_division_path"]
+                self.assertEqual([r["season_start"] for r in path],list(YEARS))
+                self.assertEqual([r["division"] for r in path],divisions)
+                self.assertEqual([r["club"] for r in path],[archived]*5)
+                other=[y for y,division in zip(YEARS,divisions) if division==2]
+                self.assertEqual(d["documented_other_division_years"],other)
+                self.assertEqual(d["missing_market_years_unexplained"],[])
+                self.assertFalse(d["certified"])
+                self.assertIsNone(d["ordinary_opponent_profile"])
+        maccabi=dossier("IL",1,"Maccabi Petah Tikva","2026/2027","2026-12-31",self.data)
+        self.assertEqual([r["division"] for r in maccabi["historical_division_path"]],[1,2,1,1,2])
+        self.assertNotIn("Maccabi Petah-Tikva",names("IL",1,"Hapoel Petah Tikva"))
