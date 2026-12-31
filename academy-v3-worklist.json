@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T09:23:29.759659+00:00",
+  "updated_at": "2026-12-31T09:26:38.396308+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -10918,7 +10918,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-30T21:42:00+00:00",
+        "as_of": "2026-12-31T09:23:00+00:00",
         "target": {
           "team_id": "t_1MaGFI",
           "team_name": "Dundee United",
@@ -11996,7 +11996,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T09:23:29.759659+00:00",
+        "reviewed_at": "2026-12-31T09:26:38.396308+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -18422,7 +18422,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "stake",
-        "appropriate_opponent",
         "opponent_defensive_weakness"
       ],
       "recent_match_ids": {
@@ -18823,7 +18822,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-30T21:42:00+00:00",
+        "as_of": "2026-12-31T09:23:00+00:00",
         "target": {
           "team_id": "t_2UPrdj",
           "team_name": "Heart of Midlothian",
@@ -20054,8 +20053,14 @@
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null,
-            "official_rank": null,
+            "decision": true,
+            "official_rank": {
+              "rank_min": 11,
+              "rank_max": 11,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-31T09:23:00+00:00"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -50909,8 +50914,32 @@
             2025
           ],
           "official_final_observations": [],
-          "secondary_final_observations": [],
-          "secondary_final_years": [],
+          "secondary_final_observations": [
+            {
+              "season": 2023,
+              "stage": "overall_final",
+              "club": "Hapoel Petah-Tikva",
+              "rank": 14,
+              "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+              "reviewed_date": "2026-12-28",
+              "archive": "docs/split-overall-finals-2026-12-28.json",
+              "source_access": "secondary_full_post_split"
+            },
+            {
+              "season": 2025,
+              "stage": "overall_final",
+              "club": "Hapoel Petah-Tikva",
+              "rank": 6,
+              "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+              "reviewed_date": "2026-12-28",
+              "archive": "docs/split-overall-finals-2026-12-28.json",
+              "source_access": "secondary_full_post_split"
+            }
+          ],
+          "secondary_final_years": [
+            2023,
+            2025
+          ],
           "secondary_final_recurrence": null,
           "final_rank_market_review_ready": false,
           "official_final_years": [],
@@ -50924,23 +50953,177 @@
           "official_final_recurrence": null,
           "ten_year_official_final_recurrence": null,
           "sporting_context_observations": [],
-          "verified_d1_membership_years": [],
+          "verified_d1_membership_years": [
+            2023,
+            2025
+          ],
           "continuous_d1_five_seasons": false,
-          "historical_division_path": [],
-          "documented_other_division_years": [],
-          "missing_market_years_explained_by_other_division": [],
-          "missing_market_years_unexplained": [
+          "historical_division_path": [
+            {
+              "season_start": 2021,
+              "division": 2,
+              "club": "Hapoel Petah-Tikva",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2022.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 4
+            },
+            {
+              "season_start": 2022,
+              "division": 2,
+              "club": "Hapoel Petah-Tikva",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2023,
+              "division": 1,
+              "club": "Hapoel Petah-Tikva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 14
+            },
+            {
+              "season_start": 2024,
+              "division": 2,
+              "club": "Hapoel Petah-Tikva",
+              "evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "rank_in_archived_stage": 2
+            },
+            {
+              "season_start": 2025,
+              "division": 1,
+              "club": "Hapoel Petah-Tikva",
+              "evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "rank_in_archived_stage": 6
+            }
+          ],
+          "documented_other_division_years": [
             2021,
             2022,
             2024
           ],
+          "missing_market_years_explained_by_other_division": [
+            2021,
+            2022,
+            2024
+          ],
+          "missing_market_years_unexplained": [],
           "division_transition_coverage_years": [
             2022,
             2023,
             2024,
             2025
           ],
-          "division_transition_observations": [],
+          "division_transition_observations": [
+            {
+              "club": "Hapoel Petah-Tikva",
+              "from_season_start": 2022,
+              "to_season_start": 2023,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2023.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              }
+            },
+            {
+              "club": "Hapoel Petah-Tikva",
+              "from_season_start": 2023,
+              "to_season_start": 2024,
+              "from_division": 1,
+              "to_division": 2,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              },
+              "to_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              }
+            },
+            {
+              "club": "Hapoel Petah-Tikva",
+              "from_season_start": 2024,
+              "to_season_start": 2025,
+              "from_division": 2,
+              "to_division": 1,
+              "observation": "observed_division_change",
+              "administrative_cause_verified": false,
+              "from_evidence": {
+                "archive": "priority-d2-rosters-2026-12-27.json",
+                "reviewed_date": "2026-12-27",
+                "source_url": "https://www.rsssf.org/tablesi/isra2025.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 16
+              },
+              "to_evidence": {
+                "archive": "israel_d1_sporting_history.json",
+                "reviewed_date": "2026-12-21",
+                "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+                "source_type": "secondary_final_table",
+                "stage": "regular_stage",
+                "ranked_clubs": 14
+              }
+            }
+          ],
           "season_market_comparisons": [
             {
               "club": "Hapoel Petah-Tikva",
@@ -51014,14 +51197,36 @@
             ],
             "source_independent_certification": false
           },
-          "sporting_observations": [],
-          "seasons_with_single_rank_observation": [],
+          "sporting_observations": [
+            {
+              "season": 2023,
+              "stage": "regular_stage",
+              "rank": 14,
+              "club": "Hapoel Petah-Tikva",
+              "source_url": "https://www.rsssf.org/tablesi/isra2024.html",
+              "source_type": "secondary_final_table",
+              "reviewed_date": "2026-12-21",
+              "archive": "israel_d1_sporting_history.json"
+            },
+            {
+              "season": 2025,
+              "stage": "regular_stage",
+              "rank": 6,
+              "club": "Hapoel Petah-Tikva",
+              "source_url": "https://www.rsssf.org/tablesi/isra2026.html",
+              "source_type": "secondary_final_table",
+              "reviewed_date": "2026-12-21",
+              "archive": "israel_d1_sporting_history.json"
+            }
+          ],
+          "seasons_with_single_rank_observation": [
+            2023,
+            2025
+          ],
           "missing_or_ambiguous_rank_seasons": [
             2021,
             2022,
-            2023,
-            2024,
-            2025
+            2024
           ],
           "market_observations": [],
           "verified_relative_market_seasons": [],
@@ -70811,7 +71016,7 @@
     "ldem_D1": 5,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T09:22:53.610609+00:00",
+  "scan_generated_at": "2026-12-31T09:26:12.442157+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -78074,7 +78279,7 @@
     "clubs_with_market_observations": 9,
     "clubs_with_season_market_comparisons": 67,
     "clubs_with_five_comparable_season_market_years": 29,
-    "clubs_with_division_transition_observations": 22,
+    "clubs_with_division_transition_observations": 23,
     "clubs_with_documented_market_requirement": 29,
     "clubs_with_final_rank_market_review_ready": 29,
     "certified_clubs": 13
@@ -78085,7 +78290,7 @@
     "season": "2026/2027",
     "source": "https://spfl.co.uk/league/premiership/table",
     "official": true,
-    "as_of": "2026-12-30T21:42:00+00:00",
+    "as_of": "2026-12-31T09:23:00+00:00",
     "standings": [
       {
         "team_id": "t_0TPUj3",
@@ -78448,14 +78653,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78774,14 +78979,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79071,14 +79276,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79342,14 +79547,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79639,14 +79844,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79910,14 +80115,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80181,14 +80386,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80530,14 +80735,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80799,14 +81004,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80988,14 +81193,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -81031,7 +81236,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -81397,7 +81602,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -81437,7 +81642,7 @@
     "raw_parse_reason": "incomplete_or_duplicate_table",
     "collection_mode": "rendered_public_page",
     "failure_stage": "render",
-    "reason": "browser_launch_unavailable"
+    "reason": "browser_visible_content_timeout"
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -81452,7 +81657,17 @@
     "status": "not_verified",
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
-    "reason": "same_day_reconciled_table_required"
+    "official_today_fixtures": 0,
+    "reason": "complete_next_official_slate_required",
+    "official_upcoming_fixtures": 3,
+    "missing_roster_ids": [
+      "t_0CVgUz",
+      "t_0DQtXp",
+      "t_0TPUj3",
+      "t_1etTie",
+      "t_2uXQev",
+      "t_3k7Fcc"
+    ]
   },
   "targeted_calendar_collection": {
     "status": "not_verified",
@@ -81577,7 +81792,11 @@
         2022,
         2024
       ],
-      "documented_other_division_years": [],
+      "documented_other_division_years": [
+        2021,
+        2022,
+        2024
+      ],
       "matches": [
         {
           "match_id": "m_1bJFHs",
@@ -81599,7 +81818,7 @@
     "stake_verified": 0
   },
   "qualitative_coverage": {
-    "appropriate_opponent": 0,
+    "appropriate_opponent": 1,
     "opponent_defensive_weakness": 5,
     "outsider_offensive_behaviour": 2
   },
@@ -81932,6 +82151,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "4af60447e5c0f7f58deb18e923587a2493fc98de",
-  "archive_commit": "83054b840840cdc9949809f684ed7e55fb288ba3"
+  "source_commit": "590cc6a12ee74a2675e070f1dc6293fa3d1cfe4d",
+  "archive_commit": "b6c97cd2450ef19155f3cf557108076c2afa5ebd"
 }

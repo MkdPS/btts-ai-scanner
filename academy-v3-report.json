@@ -1,8 +1,8 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-31T09:23:43.679169+00:00",
+  "updated_at": "2026-12-31T09:26:59.379400+00:00",
   "status": "fresh",
-  "scan_generated_at": "2026-12-31T09:22:53.610609+00:00",
+  "scan_generated_at": "2026-12-31T09:26:12.442157+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "production_selections": 0,
   "rows": [],
@@ -18,7 +18,6 @@
       "division": 1,
       "missing": [
         "stake",
-        "appropriate_opponent",
         "opponent_defensive_weakness"
       ],
       "structural_status": "structural_expert_documented",
@@ -221,8 +220,14 @@
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null,
-            "official_rank": null,
+            "decision": true,
+            "official_rank": {
+              "rank_min": 11,
+              "rank_max": 11,
+              "league_size": 12,
+              "source": "https://spfl.co.uk/league/premiership/table",
+              "as_of": "2026-12-31T09:23:00+00:00"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -239,7 +244,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-30T21:42:00+00:00",
+        "as_of": "2026-12-31T09:23:00+00:00",
         "target": {
           "team_id": "t_2UPrdj",
           "team_name": "Heart of Midlothian",
@@ -18735,7 +18740,7 @@
       "current_points": {
         "source": "https://spfl.co.uk/league/premiership/table",
         "official": true,
-        "as_of": "2026-12-30T21:42:00+00:00",
+        "as_of": "2026-12-31T09:23:00+00:00",
         "target": {
           "team_id": "t_1MaGFI",
           "team_name": "Dundee United",
@@ -28868,11 +28873,11 @@
           "documented_block": 17
         },
         "missing_criteria": {
-          "appropriate_opponent": 31,
-          "opponent_defensive_weakness": 26,
           "stake": 31,
-          "relative_strength": 28,
+          "opponent_defensive_weakness": 26,
           "league_fixture_verification": 19,
+          "appropriate_opponent": 30,
+          "relative_strength": 28,
           "approved_structural_levels": 27
         },
         "stake_research_status": {
@@ -28885,12 +28890,12 @@
           "unclassified_target": 10
         },
         "missing_criteria": {
-          "relative_strength": 10,
           "league_fixture_verification": 10,
-          "opponent_defensive_weakness": 10,
           "appropriate_opponent": 10,
+          "opponent_defensive_weakness": 10,
           "approved_structural_levels": 10,
-          "stake": 10
+          "stake": 10,
+          "relative_strength": 10
         },
         "stake_research_status": {
           "official_context_unverified": 10
@@ -28903,11 +28908,11 @@
           "documented_block": 2
         },
         "missing_criteria": {
-          "relative_strength": 5,
           "league_fixture_verification": 3,
           "outsider_offensive_behaviour": 3,
           "approved_structural_levels": 5,
-          "stake": 5
+          "stake": 5,
+          "relative_strength": 5
         },
         "stake_research_status": {
           "official_context_unverified": 5
@@ -28954,7 +28959,7 @@
     "season": "2026/2027",
     "source": "https://spfl.co.uk/league/premiership/table",
     "official": true,
-    "as_of": "2026-12-30T21:42:00+00:00",
+    "as_of": "2026-12-31T09:23:00+00:00",
     "standings": [
       {
         "team_id": "t_0TPUj3",
@@ -29072,14 +29077,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29127,14 +29132,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29153,14 +29158,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29179,14 +29184,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29205,14 +29210,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29231,14 +29236,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29257,14 +29262,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29281,14 +29286,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29305,7 +29310,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -29329,14 +29334,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29355,14 +29360,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:23:29.759659+00:00",
+      "checked_at": "2026-12-31T09:26:38.396308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29382,7 +29387,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T09:23:29.759659+00:00",
+    "observed_at": "2026-12-31T09:26:38.396308+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -29422,7 +29427,7 @@
     "raw_parse_reason": "incomplete_or_duplicate_table",
     "collection_mode": "rendered_public_page",
     "failure_stage": "render",
-    "reason": "browser_launch_unavailable"
+    "reason": "browser_visible_content_timeout"
   },
   "context_coverage": {
     "disparity_verified": 3,
@@ -29430,7 +29435,7 @@
     "stake_verified": 0
   },
   "qualitative_coverage": {
-    "appropriate_opponent": 0,
+    "appropriate_opponent": 1,
     "opponent_defensive_weakness": 5,
     "outsider_offensive_behaviour": 2
   },
@@ -29438,7 +29443,17 @@
     "status": "not_verified",
     "source": "https://spfl.co.uk/league/premiership/fixtures",
     "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
-    "reason": "same_day_reconciled_table_required"
+    "official_today_fixtures": 0,
+    "reason": "complete_next_official_slate_required",
+    "official_upcoming_fixtures": 3,
+    "missing_roster_ids": [
+      "t_0CVgUz",
+      "t_0DQtXp",
+      "t_0TPUj3",
+      "t_1etTie",
+      "t_2uXQev",
+      "t_3k7Fcc"
+    ]
   },
   "targeted_calendar_collection": {
     "status": "not_verified",
@@ -29821,7 +29836,11 @@
         2022,
         2024
       ],
-      "documented_other_division_years": [],
+      "documented_other_division_years": [
+        2021,
+        2022,
+        2024
+      ],
       "matches": [
         {
           "match_id": "m_1bJFHs",
