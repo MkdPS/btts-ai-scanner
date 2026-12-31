@@ -400,6 +400,43 @@ CY_ALIASES = {
 }
 CONFIG[("CY",1)] = ("ZYP1","cyprus_d1_sporting_history.json",CY_ALIASES)
 
+# Maghreb: explicit Transfermarkt labels reconciled with complete RSSSF
+# historical memberships, not fuzzy matching. For Rouissat, the independently
+# published final row matches rank 12, 30 games, 9W/9D/12L, 30-35, 36 pts:
+# https://www.lequipe.fr/Football/championnat-d-algerie/saison-2025-2026/page-classement-equipes/general
+# This is a market-table alias, not a provider identity or roster activation.
+MA_ALIASES = {
+    "Wydad Casablanca": "WAC Casablanca",
+    "Raja Club Athletic": "Raja Casablanca",
+    "AS FAR Rabat": "FAR Rabat",
+    "Renaissance de Berkane": "RS Berkane",
+    "Ittihad Tanger": "IR Tanger",
+    "Hassania d'Agadir": "HUS Agadir",
+    "Hassania Union Sport d'Agadir": "HUS Agadir",
+    "SC Chabab Mohammédia": "SCC Mohammedia",
+    "Mouloudia d'Oujda": "MC Oujda",
+    "Difaâ El Jadida": "DH El Jadida",
+    "Olympique Khouribga": "OC Khouribga",
+    "Olympique Safi": "OC Safi",
+    "Club Athletic Youssoufia Berrechid": "CAY Berrechid",
+    "Jeunesse Sportive de Soualem": "JS Soualem",
+    "Union Touarga Sportif": "Union Touarga Sport",
+    "Moghreb Atlético Tétouan": "MA Tétouan",
+    "Renaissance Zemamra": "RCA Zemamra",
+    "KACM Marrakech": "KAC Marrakech",
+    "Union Yacoub El-Mansour": "US Yaacub Mansour"
+}
+DZ_ALIASES = {
+    "NA Hussein Dey": "NA Hussein-Dey",
+    "Olympique de Médéa": "Olympique Médéa",
+    "RC Rélizane": "RC Relizane",
+    "RC Arbaa": "RC Arbaâ",
+    "MC Algiers": "MC Alger",
+    "MB Rouissat": "Olympique Rouissat"
+}
+CONFIG[("MA",1)] = ("MAR1","morocco_d1_sporting_history.json",MA_ALIASES)
+CONFIG[("DZ",1)] = ("ALG1","algeria_d1_sporting_history.json",DZ_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -455,7 +492,7 @@ def compare(dataset, sporting):
         raise ValueError("Competition mismatch")
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
-    if key in (("NO",1),("CY",1)):
+    if key in (("NO",1),("CY",1),("MA",1),("DZ",1)):
         from .regional_d1_documentary import summarize
         summarize(sporting)
     if key in (("JP",1),("BR",1),("AR",1)):
