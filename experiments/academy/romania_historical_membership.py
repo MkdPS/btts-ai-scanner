@@ -3,8 +3,7 @@
 Aliases are scoped to this documentary review, not the strict classifier.
 Dinamo 1948 is not CS Dinamo București (a separate D2 club in 2025/26).
 """
-from datetime import date
-from . import division_transition_evidence as transitions
+from . import documentary_membership_review
 
 REVIEWED = "2026-12-31"
 ALIASES = {
@@ -31,43 +30,6 @@ LOWER = {
 
 
 def review(history, country, division, name, years, cutoff, existing_path):
-    """Return (reused archive memberships, new official lower-tier memberships).
-
-    Only a unique positive entry in validated, disjoint D1/D2 tables is
-    reused. A lower-tier year requires actual federation evidence, never
-    simply absence from higher divisions. Ambiguous aliases fail closed.
-    """
-    if (country, division) != ("RO", 1) or name not in ALIASES:
-        return [], []
-    try:
-        if date.fromisoformat(cutoff) < date.fromisoformat(REVIEWED):
-            return [], []
-    except (TypeError, ValueError):
-        return [], []
-    known = {row["season_start"] for row in existing_path}
-    aliases = ALIASES[name] | {name}
-    reused, lower = [], []
-    for year in sorted(set(years) & transitions.EXPECTED["RO"].keys()):
-        a, b = (transitions._table(history, country, tier, year, cutoff) for tier in (1, 2))
-        if not a or not b or a[0] & b[0]:
-            continue
-        hits = (a[0] | b[0]) & aliases
-        if len(hits) > 1:
-            return [], []
-        if year in known:
-            continue
-        identity = IDENTITY.get(name, [])
-        if hits:
-            path = transitions.membership_path(history, country, aliases, [year], cutoff)
-            if len(path) != 1:
-                return [], []
-            reused.append(dict(path[0], admission_use=False, documentary_alias_review_date=REVIEWED,
-                               identity_source_urls=list(identity)))
-        elif (name, year) in LOWER:
-            historical, url = LOWER[(name, year)]
-            lower.append(dict(season_start=year, division=3, league="Liga III",
-                              historical_name=historical, source_url=url,
-                              source_type="official_federation_season_report",
-                              reviewed_date=REVIEWED, identity_source_urls=list(identity),
-                              admission_use=False))
-    return reused, lower
+    return documentary_membership_review.review(history, country, division, name, years, cutoff, existing_path,
+        target_country="RO", aliases_by_name=ALIASES, identity_by_name=IDENTITY,
+        lower_records=LOWER, reviewed=REVIEWED, lower_league="Liga III")
