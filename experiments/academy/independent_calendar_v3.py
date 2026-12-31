@@ -205,5 +205,8 @@ def enrich(report,now,*,scan_matches=None,previous=None,token=None,fetch=None):
             continue
         roster={r["team_id"] for r in local["standings"]}
         evidence=agreed_cards(record["cards"],p,scan_matches,now,roster)
-        diag["fixtures"].append({**base,"source":record["source"],"observed_at":record["observed_at"],**evidence})
+        from .independent_stake_projection import project
+        projection=project(report,p,evidence,now)
+        diag["fixtures"].append({**base,"source":record["source"],"observed_at":record["observed_at"],
+                                 **evidence,"stake_projections":projection})
     return report

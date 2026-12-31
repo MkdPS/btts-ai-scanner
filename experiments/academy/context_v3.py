@@ -196,29 +196,9 @@ def official_context(row, snapshot, now):
             out["stake_diagnostic"]={"status":"missing_direct_competitor_fixtures",
                 "team_ids":sorted(competitors.intersection(omitted))}
             return out
-        # Because each club plays at most once in the round, best/worst rank
-        # can be computed per fixture without assuming any match probabilities.
-        # Ties are counted against the target for a gain/defence proof, and
-        # in its favour when proving a possible loss. No tie-break invention.
-        def bounds(target_points):
-            total=points+target_points
-            above_best=above_worst=sum(pts[tid]>points for tid in omitted)
-            opp=ident["away_team_id" if row["side"]=="home" else "home_team_id"]
-            pair={3:0,1:1,0:3}
-            for f in fixtures:
-                h,a=f["home_team_id"],f["away_team_id"]
-                if t in (h,a):
-                    v=pts[opp]+pair[target_points]
-                    above_best+=int(v>total);above_worst+=int(v>=total)
-                elif f["status"]=="finished":
-                    above_best+=int(pts[h]>total)+int(pts[a]>total)
-                    above_worst+=int(pts[h]>=total)+int(pts[a]>=total)
-                else:
-                    options=((3,0),(1,1),(0,3))
-                    above_best+=max(int(pts[h]+i>total)+int(pts[a]+j>total) for i,j in options)
-                    above_worst+=min(int(pts[h]+i>=total)+int(pts[a]+j>=total) for i,j in options)
-            return {"possible_worst_rank_without_tiebreak":above_best+1,"possible_best_rank_even_with_adverse_ties":above_worst+1}
-        possibilities={str(n):bounds(n) for n in (0,1,3)}
+        from .stake_rank_scenarios import calculate
+        possibilities=calculate(pts,t,fixtures)
+        if possibilities is None:return out
         reviewed_boundaries=[]
         for b in boundaries:
             cutoff=b["rank"];kind=b["kind"]
