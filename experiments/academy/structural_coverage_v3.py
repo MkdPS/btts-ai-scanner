@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -213,10 +213,12 @@ def build(scope, cache, now, datasets=None):
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
             if not resolved and (priority!="standard" or d["final_rank_market_review_ready"]):
                 review_facts[(provider,tid)]=priority_facts(d)
-            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership)
+            archived_current = china_historical_membership.archived_d1_membership(d, now.date().isoformat())
+            known_path = d["historical_division_path"] + archived_current
+            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership)
                           for row in registry.evidence(country, division, name, d["expected_seasons"],
-                                                      now.date().isoformat(), d["historical_division_path"])]
-            documentary_years = sorted({row["season_start"] for row in d["historical_division_path"] + lower_tier})
+                                                      now.date().isoformat(), known_path)]
+            documentary_years = sorted({row["season_start"] for row in known_path + lower_tier})
             lower_tier_market_gaps = sorted(set(d["missing_comparable_season_market_years"]) &
                                             {row["season_start"] for row in lower_tier})
             league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "documented_opponent" if opponent else "review_pending",priority=priority,
@@ -245,6 +247,8 @@ def build(scope, cache, now, datasets=None):
                         country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("CN",1) else None),
                 historical_division_path=d["historical_division_path"],
                 documentary_lower_tier_membership=lower_tier,
+                documentary_archived_current_division_membership=archived_current,
+                documentary_foundation_notes=china_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat()),
                 documentary_division_years_including_lower_tiers=documentary_years,
                 documentary_market_gaps_in_lower_tiers=lower_tier_market_gaps,
                 documented_other_division_years=d["documented_other_division_years"],
