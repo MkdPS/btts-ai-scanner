@@ -29,7 +29,85 @@ def fixture():
                 leagues={mod.LEAGUE:local}))
     return table+cards, local, report
 
+def current_format(html, *, dated=False):
+    import re
+    html=re.sub(r'/fr/club-sheet/l1_championship_club_2026_(\d+)/info',
+                lambda m:f'/fr/club/{m[1]}/club-{m[1]}/info',html)
+    html=re.sub(r'/fr/match-sheet/l1_championship_match_(\d+)',
+                lambda m:f'/fr/match/{m[1]}/home-away',html)
+    if dated:
+        html=html.replace(' aria-label=', ' data-academy-day="samedi 2 jan." data-academy-round="Journée 15" aria-label=')
+    return "<title>Calendrier des matchs officiels 2026/2027 de la Ligue 1 McDonald's</title>"+html
+
+
 class TestCalendar(unittest.TestCase):
+    def test_current_public_routes_require_actual_season_title(self):
+        html,local,_=fixture()
+        modern=current_format(html,dated=True)
+        table,cards,diff=mod.parse(modern,local)
+        self.assertEqual(len(table),18)
+        self.assertEqual(len(cards),9)
+        self.assertEqual(diff,[])
+        self.assertEqual(cards[0]["official_fixture_id"],"100")
+        self.assertEqual(cards[0]["source_url"],"https://ligue1.com/fr/match/100/home-away")
+        self.assertEqual(cards[0]["displayed_day"],"samedi 2 jan.")
+        from experiments.academy.france_slate_v3 import card_kickoff
+        self.assertEqual(card_kickoff(cards[0],local["season"],NOW),datetime(2027,1,2,20,tzinfo=timezone.utc))
+        for bad in (modern.split("</title>",1)[1], modern.replace("2026/2027","2025/2026"),
+                    modern.replace("/fr/club/1/club-1/","/fr/club/0/club-1/"),
+                    modern.replace("/fr/match/101/","/fr/match/100/")):
+            with self.assertRaises(ValueError):
+                mod.parse(bad,local)
+
+    def test_current_renderer_preserves_title_and_rejects_conflicting_copies(self):
+        import re
+        html,local,r=fixture()
+        modern=current_format(html,dated=True)
+        title=re.search(r'<title>(.*?)</title>',modern)[1]
+        anchors=re.findall(r'<a .*?</a>',modern)
+        clubs,cards=anchors[:18],anchors[18:]
+        normalized=mod.normalize_rendered_links(clubs+clubs[:1],cards+cards[:1],title=title)
+        self.assertEqual(mod.parse(normalized,local),mod.parse(modern,local))
+        with self.assertRaises(ValueError):
+            mod.normalize_rendered_links(clubs,cards)
+        with self.assertRaisesRegex(ValueError,"browser_conflicting_visible_links"):
+            mod.normalize_rendered_links(clubs,cards+[cards[0].replace("21H","20H")],title=title)
+        mod.enrich(r,NOW,lambda:current_format(html),lambda:normalized)
+        self.assertEqual(r["france_official_calendar"]["collection_mode"],"rendered_public_page")
+        self.assertFalse(r["france_official_calendar"]["admission_use"])
+
+    def test_current_dated_full_round_reconciles_and_retains_checkpoint(self):
+        from experiments.academy.france_slate_v3 import card_kickoff
+        from experiments.academy.france_partial_slate_v3 import retained_checkpoint
+        html,local,r=fixture()
+        modern=current_format(html,dated=True)
+        _,cards,_=mod.parse(modern,local)
+        scan=[dict(match_id=f"m_{i}",research_identity={
+                    "league_id":mod.LEAGUE,"season":local["season"],
+                    "home_team_id":c["home_team_id"],"away_team_id":c["away_team_id"]},
+                   kickoff_datetime_utc=card_kickoff(c,local["season"],NOW).isoformat(),
+                   status="not_started",date_missing_from_provider=False)
+              for i,c in enumerate(cards)]
+        registry={"snapshots":[]}
+        mod.enrich(r,NOW,lambda:current_format(html),lambda:modern,scan_matches=scan,registry=registry)
+        self.assertTrue(r["france_official_calendar"]["admission_use"])
+        self.assertEqual(len(registry["snapshots"][0]["fixtures"]),9)
+        self.assertIsNotNone(retained_checkpoint(r,NOW+timedelta(minutes=30)))
+        changed=copy.deepcopy(r)
+        changed["france_full_slate_evidence"]["snapshot"]["fixtures"][0]["source_url"]=(
+            "https://ligue1.com/fr/match/999/home-away")
+        self.assertIsNone(retained_checkpoint(changed,NOW+timedelta(minutes=30)))
+
+    def test_checkpoint_accepts_only_exact_current_or_legacy_source_identity(self):
+        from experiments.academy.france_partial_slate_v3 import verified_source_url
+        for ident,url,expected in (
+                ("100","https://ligue1.com/fr/match/100/home-away",True),
+                ("100","https://ligue1.com/fr/match/101/home-away",False),
+                ("100","https://ligue1.com/fr/match/100/home-away/stats",False),
+                ("100","https://other.invalid/fr/match/100/home-away",False),
+                ("l1_championship_match_100","https://ligue1.com/fr/match-sheet/l1_championship_match_100",True)):
+            self.assertEqual(verified_source_url(dict(official_fixture_id=ident,source_url=url)),expected)
+
     def test_partial_calendar_preserves_only_independently_reconciled_rank(self):
         from experiments.academy.france_rank_evidence_v3 import verify
         html,local,r=fixture()
@@ -304,3 +382,4 @@ class TestCalendar(unittest.TestCase):
         self.assertEqual(attempt["prematch_match_ids"],["m_demo"])
         row["fixture_hold"]="conflict"
         self.assertTrue(mod.failure_attempt(previous,NOW,local["season"],[row])[1])
+
