@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T22:07:58.873151+00:00",
+  "updated_at": "2026-12-31T22:15:23.212869+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -5688,7 +5688,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T22:07:58.873151+00:00",
+        "reviewed_at": "2026-12-31T22:15:23.212869+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -67352,7 +67352,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T22:07:16.496845+00:00",
+  "scan_generated_at": "2026-12-31T22:14:39.711452+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -67368,6 +67368,7 @@
         "provider_matches": 180,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-30",
         "standings": [
@@ -67701,6 +67702,7 @@
         "provider_matches": 288,
         "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed administrative adjustments",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [
           {
             "league_id": "l_4DWyTT",
@@ -68115,6 +68117,7 @@
         "provider_matches": 126,
         "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed administrative adjustments",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [
           {
             "league_id": "l_3FJFUl",
@@ -68431,6 +68434,7 @@
         "provider_matches": 135,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-14",
         "standings": [
@@ -68732,6 +68736,7 @@
         "provider_matches": 172,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
         "standings": [
@@ -69065,6 +69070,7 @@
         "provider_matches": 208,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
         "standings": [
@@ -69430,6 +69436,7 @@
         "provider_matches": 126,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -69731,6 +69738,7 @@
         "provider_matches": 144,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -70032,6 +70040,7 @@
         "provider_matches": 160,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -70363,8 +70372,28 @@
         "season": "2026/2027",
         "matches": 190,
         "provider_matches": 190,
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed roster identity consolidation",
         "repair": null,
+        "identity_repair": {
+          "scope": "standings_only",
+          "admission_use": false,
+          "canonical_team_id": "t_3ve04n",
+          "alias_team_id": "t_0oRsTk",
+          "original_names": [
+            "LR Vicenza",
+            "Vicenza"
+          ],
+          "original_club_count": 21,
+          "consolidated_club_count": 20,
+          "original_played": [
+            11,
+            8
+          ],
+          "source": "https://www.legab.it/news/serie-bkt-2026-2027-curiosita-e-statistiche-delle-20-squadre",
+          "reviewed_reference": "https://www.newsnetcalcio24.com/calcio/classifiche/serie-b-2/",
+          "reviewed_date": "2026-12-31",
+          "history_and_fixture_ids_unchanged": true
+        },
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-27",
         "standings": [
@@ -70675,34 +70704,18 @@
           {
             "team_id": "t_3ve04n",
             "team_name": "LR Vicenza",
-            "played": 11,
+            "played": 19,
             "wins": 2,
-            "draws": 3,
-            "losses": 6,
-            "goals_for": 14,
-            "goals_against": 24,
-            "points": 9,
-            "sporting_points": 9,
+            "draws": 7,
+            "losses": 10,
+            "goals_for": 21,
+            "goals_against": 37,
+            "points": 13,
+            "sporting_points": 13,
             "administrative_delta": 0,
-            "goal_difference": -10,
+            "goal_difference": -16,
             "rank_min": 20,
             "rank_max": 20
-          },
-          {
-            "team_id": "t_0oRsTk",
-            "team_name": "Vicenza",
-            "played": 8,
-            "wins": 0,
-            "draws": 4,
-            "losses": 4,
-            "goals_for": 7,
-            "goals_against": 13,
-            "points": 4,
-            "sporting_points": 4,
-            "administrative_delta": 0,
-            "goal_difference": -6,
-            "rank_min": 21,
-            "rank_max": 21
           }
         ]
       },
@@ -70726,6 +70739,7 @@
           "scope": "standings_only",
           "issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"
         },
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-30",
         "standings": [
@@ -71027,6 +71041,7 @@
         "provider_matches": 144,
         "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed administrative adjustments",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [
           {
             "league_id": "l_2L6d1F",
@@ -71343,6 +71358,7 @@
         "provider_matches": 151,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -71644,6 +71660,7 @@
         "provider_matches": 96,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-13",
         "standings": [
@@ -71849,6 +71866,7 @@
         "provider_matches": 107,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -72065,6 +72083,7 @@
           "provider_confirmed_matches": 0,
           "scope": "standings_only"
         },
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-30",
         "standings": [
@@ -72270,6 +72289,7 @@
         "provider_matches": 102,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-07",
         "standings": [
@@ -72475,6 +72495,7 @@
         "provider_matches": 144,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
         "standings": [
@@ -72776,6 +72797,7 @@
         "provider_matches": 105,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-23",
         "standings": [
@@ -73013,6 +73035,7 @@
         "provider_matches": 240,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-11-08",
         "standings": [
@@ -73282,6 +73305,7 @@
         "provider_matches": 144,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
         "standings": [
@@ -73583,6 +73607,7 @@
         "provider_matches": 159,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
         "standings": [
@@ -73852,6 +73877,7 @@
         "provider_matches": 112,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-30",
         "standings": [
@@ -74089,6 +74115,7 @@
         "provider_matches": 98,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-20",
         "standings": [
@@ -74358,6 +74385,7 @@
         "provider_matches": 84,
         "source": "PitchAPI /leagues (reconstructed from completed matches)",
         "repair": null,
+        "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-30",
         "standings": [
@@ -91547,14 +91575,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91873,14 +91901,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92170,14 +92198,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92441,14 +92469,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92738,14 +92766,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93009,14 +93037,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93280,14 +93308,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93629,14 +93657,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93898,14 +93926,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -94087,14 +94115,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:07:58.873151+00:00",
+      "checked_at": "2026-12-31T22:15:23.212869+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -94130,7 +94158,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -94496,7 +94524,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T22:07:58.873151+00:00",
+    "observed_at": "2026-12-31T22:15:23.212869+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -95226,6 +95254,26 @@
       "quota": {
         "X-RequestCounter-Reset": 60
       }
+    },
+    "l_4H43wr": {
+      "day": "2026-12-31",
+      "season": "2026/2027",
+      "observed_at": "2026-12-31T22:15:23.212869+00:00",
+      "source": "https://api.football-data.org/v4/competitions/DED/matches?season=2026&dateFrom=2026-12-31&dateTo=2027-01-08",
+      "status": "collected",
+      "cards": [
+        {
+          "provider_match_id": 558791,
+          "matchday": 18,
+          "home_team_id": "t_0Q0ym3",
+          "away_team_id": "t_4CovDc",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-08T19:00:00+00:00"
+        }
+      ],
+      "quota": {
+        "X-RequestCounter-Reset": 60
+      }
     }
   },
   "independent_calendar_research": {
@@ -95240,10 +95288,10 @@
     "official": false,
     "max_new_per_cycle": 2,
     "daily_limit": 8,
-    "attempted_today": 2,
+    "attempted_today": 3,
     "counts": {
-      "awaiting_daily_collection": 6,
-      "compared": 2,
+      "awaiting_daily_collection": 5,
+      "compared": 3,
       "independent_calendar_not_configured": 17
     },
     "leagues": {
@@ -95324,7 +95372,14 @@
       "l_4H43wr": {
         "season": "2026/2027",
         "admission_use": false,
-        "status": "awaiting_daily_collection"
+        "status": "compared",
+        "primary_fixtures": 0,
+        "secondary_fixtures": 0,
+        "exact_matches": 0,
+        "primary_unconfirmed_match_ids": [],
+        "secondary_unconfirmed": [],
+        "source": "https://api.football-data.org/v4/competitions/DED/matches?season=2026&dateFrom=2026-12-31&dateTo=2027-01-08",
+        "observed_at": "2026-12-31T22:15:23.212869+00:00"
       },
       "l_3zsMpo": {
         "season": "2026/2027",
@@ -95412,6 +95467,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "2dad6a4208bc523187359d189384b0344de1a5ab",
-  "archive_commit": "e3e5c083e7c7c268e6f789faec7149919f3df714"
+  "source_commit": "2de2ffb9721629cefe86d61aa5fd16b8cd1c46fd",
+  "archive_commit": "3c4c8b919b579b61fd1a56967985b3c9496bd4c5"
 }
