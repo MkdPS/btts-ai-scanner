@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership, south_africa_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership, d1_archive_alias_review, documentary_history_audit
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership, south_africa_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership, d1_archive_alias_review, documentary_history_audit, structural_review_triage
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -346,6 +346,7 @@ def build(scope, cache, now, datasets=None):
                 archived_afc_entry_evidence=c.get("archived_afc_entry_evidence"),
                 archived_review_facts=review_facts.get((league["provider_id"],c["team_id"])),
                 available_final_years=sorted(set(c["official_final_years"])|set(c["secondary_final_years"]))))
+            queue[-1]["review_triage"]=structural_review_triage.triage(queue[-1],c.get("d2_review_evidence"),now.date().isoformat())
     report["priority_review_queue"]=sorted(queue,key=lambda r:(r["tier"],r["country"],r["division"],r["club"]))
     report["summary"]=dict(scope_leagues=len(report["leagues"]),
         observed_leagues=sum(l["status"]=="observed_cache_roster" for l in report["leagues"]),
