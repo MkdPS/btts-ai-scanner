@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -213,7 +213,7 @@ def build(scope, cache, now, datasets=None):
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
             if not resolved and (priority!="standard" or d["final_rank_market_review_ready"]):
                 review_facts[(provider,tid)]=priority_facts(d)
-            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership)
+            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership)
                           for row in registry.evidence(country, division, name, d["expected_seasons"],
                                                       now.date().isoformat(), d["historical_division_path"])]
             documentary_years = sorted({row["season_start"] for row in d["historical_division_path"] + lower_tier})
