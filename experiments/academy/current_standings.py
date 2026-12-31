@@ -12,6 +12,53 @@ from .standings_repair import reconcile
 from .standings_adjustments import adjustments
 
 
+# Season-specific, user-confirmed identity; the league's official 20-club
+# roster calls the same club both L.R. Vicenza and Vicenza.
+VICENZA_LEAGUE = "l_0jy5yE"
+VICENZA_SEASON = "2026/2027"
+VICENZA_CANONICAL = "t_3ve04n"
+VICENZA_ALIAS = "t_0oRsTk"
+VICENZA_SOURCE = "https://www.legab.it/news/serie-bkt-2026-2027-curiosita-e-statistiche-delle-20-squadre"
+VICENZA_REFERENCE = "https://www.newsnetcalcio24.com/calcio/classifiche/serie-b-2/"
+
+
+def consolidate_vicenza(lid, season, teams, games, stats, now):
+    """Repair only a descriptive table; never rewrite match or history IDs."""
+    if (lid, season)!=(VICENZA_LEAGUE,VICENZA_SEASON):
+        return stats, None
+    ids={VICENZA_CANONICAL,VICENZA_ALIAS}
+    present=ids.intersection(teams)
+    if len(teams)==20 and len(present)==1:
+        return stats, None  # A provider correction needs no second merge.
+    if (now.date().isoformat()<"2026-12-31" or len(teams)!=21 or present!=ids
+            or teams[VICENZA_CANONICAL].get("team_name")!="LR Vicenza"
+            or teams[VICENZA_ALIAS].get("team_name")!="Vicenza"):
+        raise ValueError("serie_b_roster_identity_unresolved")
+    def canonical(t):
+        return VICENZA_CANONICAL if t==VICENZA_ALIAS else t
+    pairs=[(g["date"],canonical(g["home_team_id"]),canonical(g["away_team_id"])) for g in games]
+    # The two raw IDs must have disjoint appearances. Also refuse duplicate
+    # home/away pairings or self-play after mapping, rather than dropping games.
+    team_days=Counter((d,t) for d,h,a in pairs for t in (h,a))
+    directed=Counter((h,a) for _,h,a in pairs)
+    if (any(h==a for _,h,a in pairs) or any(v!=1 for v in team_days.values())
+            or any(v!=1 for v in directed.values())):
+        raise ValueError("serie_b_alias_fixture_conflict")
+    combined=dict(stats[VICENZA_CANONICAL])
+    for key in ("played","wins","draws","losses","goals_for","goals_against","points"):
+        combined[key]+=stats[VICENZA_ALIAS][key]
+    if combined["played"]>38:
+        raise ValueError("serie_b_alias_fixture_conflict")
+    cleaned={t:dict(v) for t,v in stats.items() if t!=VICENZA_ALIAS}
+    cleaned[VICENZA_CANONICAL]=combined
+    return cleaned,dict(scope="standings_only",admission_use=False,
+        canonical_team_id=VICENZA_CANONICAL,alias_team_id=VICENZA_ALIAS,
+        original_names=["LR Vicenza","Vicenza"],original_club_count=21,consolidated_club_count=20,
+        original_played=[stats[t]["played"] for t in (VICENZA_CANONICAL,VICENZA_ALIAS)],
+        source=VICENZA_SOURCE,reviewed_reference=VICENZA_REFERENCE,reviewed_date="2026-12-31",
+        history_and_fixture_ids_unchanged=True)
+
+
 def build(archive, cache, scope, now):
     report = {"source": "PitchAPI /leagues (reconstructed from completed matches)",
               "official": False, "as_of": cache.get("generated_at"), "status": "unavailable",
@@ -78,6 +125,18 @@ def build(archive, cache, scope, now):
             s["sporting_points"] = s["points"]
             s["administrative_delta"] = admin.get(t, {}).get("points_delta", 0)
             s["points"] += s["administrative_delta"]
+        try:
+            stats, identity_repair = consolidate_vicenza(lid,season,teams,games,stats,now)
+        except ValueError as exc:
+            unavailable[lid] = str(exc)
+            continue
+        if identity_repair:
+            # Merge the sporting totals too. No administrative delta is
+            # inferred: both raw entries must have no existing adjustment.
+            if any(t in admin for t in (VICENZA_CANONICAL,VICENZA_ALIAS)):
+                unavailable[lid] = "serie_b_alias_admin_conflict"
+                continue
+            stats[VICENZA_CANONICAL]["sporting_points"]=stats[VICENZA_CANONICAL]["points"]
         rows = sorted(stats.values(), key=lambda s:(-s["points"], s["team_id"]))
         for s in rows:
             s["goal_difference"] = s["goals_for"]-s["goals_against"]
@@ -86,8 +145,8 @@ def build(archive, cache, scope, now):
         report["leagues"][lid] = {"league_name":lc.get("league_name"), "division":item["division"],
                                   "season":season, "matches":len(games)+len(extra),
                                   "provider_matches":len(games),
-                                  "source":report["source"] + (" + reviewed final-score supplement" if extra else "") + (" + reviewed administrative adjustments" if admin else ""),
-                                  "repair":repair, "administrative_adjustments":list(admin.values()),
+                                  "source":report["source"] + (" + reviewed final-score supplement" if extra else "") + (" + reviewed administrative adjustments" if admin else "") + (" + reviewed roster identity consolidation" if identity_repair else ""),
+                                  "repair":repair, "identity_repair":identity_repair, "administrative_adjustments":list(admin.values()),
                                   "latest_match_date":max(m["date"] for m in games+extra), "standings":rows}
     report["status"] = "reconstructed" if report["leagues"] else "unavailable"
     return report
@@ -101,8 +160,16 @@ def fixture_context(report, row):
         return None
     rows = league["standings"]
     by_id = {r["team_id"]: r for r in rows}
-    target = by_id.get(identity.get(row.get("side", "")+"_team_id"))
-    other = by_id.get(identity.get("away_team_id" if row.get("side") == "home" else "home_team_id"))
+    target_id=identity.get(row.get("side", "")+"_team_id")
+    other_id=identity.get("away_team_id" if row.get("side") == "home" else "home_team_id")
+    repair=league.get("identity_repair")
+    if repair:
+        # Either raw ID can look up the same descriptive points, but the
+        # fixture identity and recent history remain deliberately untouched.
+        target_id=repair["canonical_team_id"] if target_id==repair["alias_team_id"] else target_id
+        other_id=repair["canonical_team_id"] if other_id==repair["alias_team_id"] else other_id
+    target = by_id.get(target_id)
+    other = by_id.get(other_id)
     if not target or not other or target is other:
         return None
     points = target["points"]
