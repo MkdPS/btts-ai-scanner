@@ -30,6 +30,48 @@ def fixture():
     return table+cards, local, report
 
 class TestCalendar(unittest.TestCase):
+    def test_partial_calendar_preserves_only_independently_reconciled_rank(self):
+        from experiments.academy.france_rank_evidence_v3 import verify
+        html,local,r=fixture()
+        table_only=html[:html.index('<a href="/fr/match-sheet/')]
+        def candidate(report):
+            row=report["rows"][0]
+            row.update(match_id="m_demo",method="team_goal",division=1,structural_admission=True,
+                       kickoff_datetime_utc=(NOW+timedelta(days=2)).isoformat(),
+                       context_roster_ids=[x["team_id"] for x in local["standings"]])
+            row["current_points"]={"as_of":NOW.isoformat(),
+                "target":local["standings"][4],"opponent":local["standings"][10]}
+            return row
+        row=candidate(r)
+        check={"match_id":row["match_id"],"research_identity":row["research_identity"],
+               "kickoff_datetime_utc":row["kickoff_datetime_utc"],"reviewed_at":NOW.isoformat(),
+               "source_url":mod.SOURCE,"confirmed":True,"competition_type":"league","division":1}
+        registry={"snapshots":[],"fixture_checks":[check]}
+        mod.enrich(r,NOW,lambda:"<title>Ligue 1</title>",lambda:table_only,registry=registry)
+        self.assertEqual(r["france_official_calendar"]["status"],"unavailable")
+        self.assertFalse(r["france_official_calendar"]["admission_use"])
+        self.assertEqual(registry["snapshots"],[])
+        self.assertEqual(r["france_rank_only_research"]["verified_rows"],1)
+        self.assertFalse(r["france_rank_only_research"]["stake_verified"])
+        rank=verify(row,"away",NOW)
+        self.assertIsNotNone(rank)
+        self.assertEqual(rank["rank_min"],11)
+        _,_,later=fixture()
+        late_row=candidate(later)
+        mod.enrich(later,NOW+timedelta(minutes=30),lambda:self.fail("duplicate fetch"),
+                   registry=registry,previous=r)
+        self.assertTrue(later["france_rank_only_research"]["cache_hit"])
+        self.assertEqual(verify(late_row,"away",NOW+timedelta(minutes=30))["as_of"],NOW.isoformat())
+        _,_,conflict=fixture()
+        conflict_row=candidate(conflict)
+        conflict_html=table_only.replace("<div>35</div>","<div>34</div>",1)
+        mod.enrich(conflict,NOW,lambda:"<title>Ligue 1</title>",lambda:conflict_html,registry=registry)
+        self.assertNotIn("france_opponent_rank_evidence",conflict_row)
+        _,_,unchecked=fixture()
+        unchecked_row=candidate(unchecked)
+        mod.enrich(unchecked,NOW,lambda:"<title>Ligue 1</title>",lambda:table_only,registry={"snapshots":[]})
+        self.assertNotIn("france_opponent_rank_evidence",unchecked_row)
+
     def test_exact_reconciliation_and_diagnostic_only(self):
         html,local,r=fixture()
         original=copy.deepcopy(r["rows"][0])
