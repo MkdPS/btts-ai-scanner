@@ -23532,6 +23532,339 @@
       },
       "factual_pass": false,
       "context": null
+    },
+    "[\"m_39gQ9N\",\"BTTS\"]": {
+      "source": {
+        "match_id": "m_39gQ9N",
+        "market": "BTTS",
+        "model_version": "btts-poisson-venue-v1",
+        "league": "Saudi Pro League",
+        "home_team": "Al-Ettifaq",
+        "away_team": "Al-Fayha",
+        "kickoff_datetime_utc": "2026-12-31T13:10:00+00:00",
+        "observed_at": "2026-12-31T03:49:31.949228+00:00",
+        "scan_generated_at": "2026-12-31T03:49:31.973655+00:00",
+        "captured_at": "2026-12-31T03:49:54.787714+00:00",
+        "source_commit": "009c357de857b2049b07516da571a0915c20417c",
+        "current": 40.92,
+        "calibrated_current": 57.71393652779737,
+        "research_identity": {
+          "league_id": "l_0Lpz1f",
+          "season": "2026/2027",
+          "home_team_id": "t_3ZMZNl",
+          "away_team_id": "t_2TmqKN"
+        },
+        "archive_commit": "be8962cf03968ba7b33520c28cd3ee94aef091ba",
+        "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
+        "archive_cutoff_utc": "2026-12-30",
+        "checklist": {
+          "flags": {
+            "away_last_nonwin": true,
+            "away_conceded_last_two_away": true,
+            "home_wins_gt_losses_last_five": false,
+            "home_seven_goals_last_five": false,
+            "home_scored_last_two_home": true
+          },
+          "passes": false,
+          "evidence": {
+            "away_last_match": [
+              "2026-12-16",
+              true,
+              2,
+              4
+            ],
+            "away_last_two_away": [
+              [
+                "2026-11-27",
+                false,
+                0,
+                2
+              ],
+              [
+                "2026-12-10",
+                false,
+                1,
+                1
+              ]
+            ],
+            "home_last_five": [
+              [
+                "2026-10-31",
+                false,
+                1,
+                1
+              ],
+              [
+                "2026-11-28",
+                true,
+                1,
+                3
+              ],
+              [
+                "2026-12-03",
+                false,
+                0,
+                1
+              ],
+              [
+                "2026-12-12",
+                true,
+                2,
+                1
+              ],
+              [
+                "2026-12-15",
+                false,
+                1,
+                3
+              ]
+            ],
+            "home_last_two_home": [
+              [
+                "2026-11-28",
+                true,
+                1,
+                3
+              ],
+              [
+                "2026-12-12",
+                true,
+                2,
+                1
+              ]
+            ],
+            "home_goals_last_five": 5,
+            "home_matches_scored_last_five": 4,
+            "home_wins_last_five": 1,
+            "home_losses_last_five": 3
+          }
+        },
+        "context": null
+      },
+      "factual_pass": false,
+      "context": null
+    },
+    "[\"m_2nJT9a\",\"BTTS\"]": {
+      "source": {
+        "match_id": "m_2nJT9a",
+        "market": "BTTS",
+        "model_version": "btts-poisson-venue-v1",
+        "league": "Saudi Pro League",
+        "home_team": "Al Kholood",
+        "away_team": "Al Hazem",
+        "kickoff_datetime_utc": "2026-12-31T15:10:00+00:00",
+        "observed_at": "2026-12-31T03:49:31.949310+00:00",
+        "scan_generated_at": "2026-12-31T03:49:31.973655+00:00",
+        "captured_at": "2026-12-31T03:49:54.787714+00:00",
+        "source_commit": "009c357de857b2049b07516da571a0915c20417c",
+        "current": 81.44,
+        "calibrated_current": 66.87776343909134,
+        "research_identity": {
+          "league_id": "l_0Lpz1f",
+          "season": "2026/2027",
+          "home_team_id": "t_1LMW5W",
+          "away_team_id": "t_47e0om"
+        },
+        "archive_commit": "be8962cf03968ba7b33520c28cd3ee94aef091ba",
+        "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
+        "archive_cutoff_utc": "2026-12-30",
+        "checklist": {
+          "flags": {
+            "away_last_nonwin": true,
+            "away_conceded_last_two_away": true,
+            "home_wins_gt_losses_last_five": true,
+            "home_seven_goals_last_five": true,
+            "home_scored_last_two_home": true
+          },
+          "passes": true,
+          "evidence": {
+            "away_last_match": [
+              "2026-12-15",
+              true,
+              1,
+              6
+            ],
+            "away_last_two_away": [
+              [
+                "2026-12-05",
+                false,
+                6,
+                2
+              ],
+              [
+                "2026-12-12",
+                false,
+                1,
+                2
+              ]
+            ],
+            "home_last_five": [
+              [
+                "2026-11-27",
+                true,
+                2,
+                1
+              ],
+              [
+                "2026-12-04",
+                false,
+                3,
+                1
+              ],
+              [
+                "2026-12-07",
+                false,
+                1,
+                1
+              ],
+              [
+                "2026-12-11",
+                true,
+                2,
+                2
+              ],
+              [
+                "2026-12-16",
+                false,
+                2,
+                1
+              ]
+            ],
+            "home_last_two_home": [
+              [
+                "2026-11-27",
+                true,
+                2,
+                1
+              ],
+              [
+                "2026-12-11",
+                true,
+                2,
+                2
+              ]
+            ],
+            "home_goals_last_five": 10,
+            "home_matches_scored_last_five": 5,
+            "home_wins_last_five": 3,
+            "home_losses_last_five": 0
+          }
+        },
+        "context": null
+      },
+      "factual_pass": true,
+      "context": null
+    },
+    "[\"m_3cy5c4\",\"BTTS\"]": {
+      "source": {
+        "match_id": "m_3cy5c4",
+        "market": "BTTS",
+        "model_version": "btts-poisson-venue-v1",
+        "league": "Saudi Pro League",
+        "home_team": "Al Ittihad",
+        "away_team": "Al-Taawoun",
+        "kickoff_datetime_utc": "2026-12-31T17:00:00+00:00",
+        "observed_at": "2026-12-31T03:49:31.951412+00:00",
+        "scan_generated_at": "2026-12-31T03:49:31.973655+00:00",
+        "captured_at": "2026-12-31T03:49:54.787714+00:00",
+        "source_commit": "009c357de857b2049b07516da571a0915c20417c",
+        "current": 41.66,
+        "calibrated_current": 57.88838385972112,
+        "research_identity": {
+          "league_id": "l_0Lpz1f",
+          "season": "2026/2027",
+          "home_team_id": "t_4BG5Jn",
+          "away_team_id": "t_4YFW8w"
+        },
+        "archive_commit": "be8962cf03968ba7b33520c28cd3ee94aef091ba",
+        "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
+        "archive_cutoff_utc": "2026-12-30",
+        "checklist": {
+          "flags": {
+            "away_last_nonwin": false,
+            "away_conceded_last_two_away": false,
+            "home_wins_gt_losses_last_five": true,
+            "home_seven_goals_last_five": true,
+            "home_scored_last_two_home": true
+          },
+          "passes": false,
+          "evidence": {
+            "away_last_match": [
+              "2026-12-18",
+              true,
+              2,
+              0
+            ],
+            "away_last_two_away": [
+              [
+                "2026-11-28",
+                false,
+                1,
+                3
+              ],
+              [
+                "2026-12-12",
+                false,
+                0,
+                0
+              ]
+            ],
+            "home_last_five": [
+              [
+                "2026-11-27",
+                true,
+                1,
+                0
+              ],
+              [
+                "2026-12-04",
+                false,
+                2,
+                2
+              ],
+              [
+                "2026-12-11",
+                true,
+                1,
+                1
+              ],
+              [
+                "2026-12-17",
+                false,
+                2,
+                0
+              ],
+              [
+                "2026-12-21",
+                true,
+                4,
+                4
+              ]
+            ],
+            "home_last_two_home": [
+              [
+                "2026-12-11",
+                true,
+                1,
+                1
+              ],
+              [
+                "2026-12-21",
+                true,
+                4,
+                4
+              ]
+            ],
+            "home_goals_last_five": 10,
+            "home_matches_scored_last_five": 5,
+            "home_wins_last_five": 2,
+            "home_losses_last_five": 0
+          }
+        },
+        "context": null
+      },
+      "factual_pass": false,
+      "context": null
     }
   }
 }
