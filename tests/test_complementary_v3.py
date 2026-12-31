@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.error import HTTPError
 from experiments.academy.complementary_v3 import event_facts, parse_stats, collect, enrich
 
@@ -166,3 +166,45 @@ class ComplementaryTests(unittest.TestCase):
             rows[0]["recent_match_ids"]["home"].append(i)
         enrich(report,archive,{},state,NOW)
         self.assertEqual(rows[0]["complementary"]["home"]["metrics"]["shots"]["known_matches"],1)
+
+    def test_complete_finished_stats_reused_longer_but_identity_change_refreshes(self):
+        from experiments.academy.complementary_v3 import COMPLETE_STATS_CACHE_DAYS
+        archive={"m_1":match()}
+        row=dict(kickoff_datetime_utc=(NOW+timedelta(days=1)).isoformat(),structural_admission=True,
+                 recent_match_ids={"home":["m_1"],"away":[]})
+        report={"status":"fresh","rows":[row]}
+        complete=payload()
+        complete["data"]["periods"][0]["groups"][0]["items"].append({"key":"shotsOnTarget","home":5,"away":3})
+        calls=[]
+        def fetch(i,key):
+            calls.append(i)
+            return complete
+        state=collect(report,archive,None,NOW,"key",fetch)
+        self.assertEqual(len(state["records"]["m_1"]["metrics"]),5)
+        later=NOW+timedelta(days=14)
+        row["kickoff_datetime_utc"]=(later+timedelta(days=1)).isoformat()
+        state=collect(report,archive,state,later,"key",fetch)
+        self.assertEqual(calls,["m_1"])
+        self.assertEqual(report["stats_collector"]["cache_reused_this_run"],{"complete":1})
+        self.assertEqual(state["records"]["m_1"]["fetched_at"],NOW.isoformat())
+        archive["m_1"]["score_home"]=3
+        state=collect(report,archive,state,later,"key",fetch)
+        self.assertEqual(len(calls),2)
+        expiry=later+timedelta(days=COMPLETE_STATS_CACHE_DAYS)
+        row["kickoff_datetime_utc"]=(expiry+timedelta(days=1)).isoformat()
+        collect(report,archive,state,expiry,"key",fetch)
+        self.assertEqual(len(calls),3)
+
+    def test_partial_and_invalid_cache_do_not_get_complete_reuse(self):
+        from experiments.academy.complementary_v3 import cache_reuse, identity
+        m=match()
+        prior={"identity":identity(m),"fetched_at":NOW.isoformat(),"status":"available",
+               "metrics":{"possession":[55,45],"shots":[12,7],"shots_on_target":[5,3],"corners":[4,4],"xg":[1.75,.66]}}
+        self.assertEqual(cache_reuse(prior,m,NOW+timedelta(days=8)),"complete")
+        prior["metrics"]["possession"]=[120,-20]
+        self.assertIsNone(cache_reuse(prior,m,NOW+timedelta(days=8)))
+        self.assertEqual(cache_reuse(prior,m,NOW+timedelta(days=2)),"partial")
+        prior["metrics"]={"shots":[True,3]}
+        self.assertIsNone(cache_reuse(prior,m,NOW+timedelta(days=1)))
+        self.assertEqual(cache_reuse(prior,m,NOW),"same_day_attempt")
+
