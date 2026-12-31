@@ -15,6 +15,7 @@ from app.prospective_audit import timestamp
 SCHEMA="academy-v3-official-context-v1"
 APPROVAL_DATE="2026-12-27"
 TARGETED_APPROVAL_DATE="2026-12-28"
+SPFL_EUROPE_SOURCE="https://spfl.co.uk/news/fixtures-qa-51267"
 # Competition-specific official domains. An unknown domain never passes.
 OFFICIAL={
     "l_2L6d1F":{"proleague.be"},
@@ -26,6 +27,7 @@ OFFICIAL={
     "l_0ErfuF":{"laliga.com"},
     "l_0ALvwF":{"legaseriea.it"},
     "l_3FJFUl":{"ligue1.com","ligue1.fr","lfp.fr"},
+    "l_0aEfof":{"uaeproleague.ae"},
 }
 
 def official_url(url,league):
@@ -42,6 +44,16 @@ def verified_rule_source(snapshot,now):
     if snapshot.get("rules_basis") is not None:
         from .france_stake_rules_v3 import matches_approval
         return matches_approval(snapshot,now)
+    # Scottish 2026/27 league places 2–3 qualify for Conference League;
+    # rank 3 is the conservative boundary. Cup/UEFA redistribution is not inferred.
+    if snapshot.get("league_id")=="l_1LMdEO":
+        boundaries=snapshot.get("boundaries")
+        if isinstance(boundaries,list):
+            european=[b for b in boundaries if isinstance(b,dict) and b.get("kind") in ("champions_league","europa","conference")]
+            if european and (snapshot.get("season")!="2026/2027" or snapshot.get("division")!=1
+                    or european!=[{"rank":3,"kind":"conference"}]
+                    or snapshot.get("european_rules_source")!=SPFL_EUROPE_SOURCE):
+                return False
     return official_url(snapshot.get("rules_source"),snapshot.get("league_id"))
 
 
@@ -382,7 +394,9 @@ def enrich(report,cache,registry,now):
         deferred = research_deferred_outside_gap(r,now)
         if deferred:
             counts["research_rows_deferred_outside_gap"] += 1
-        if not deferred and r.get("structural_status")=="structural_review_pending" and not target.get("certified") and not target.get("ordinary_opponent_profile"):
+        if r.get("fixture_hold"):
+            counts["research_rows_deferred_fixture_hold"] += 1
+        if not deferred and not r.get("fixture_hold") and r.get("structural_status")=="structural_review_pending" and not target.get("certified") and not target.get("ordinary_opponent_profile"):
             key=(league,ident[r["side"]+"_team_id"])
             p=priorities.setdefault(key,dict(club=r[r["side"]+"_team"],league_id=league,team_id=key[1],division=r["division"],
                 approved_level=target.get("user_approved_level"),pending=target.get("pending",[]),candidates=0,methods=[],first_kickoff=r["kickoff_datetime_utc"]))
