@@ -122,3 +122,9 @@ conserve seulement les frontières de titre et maintien direct déjà sourcées.
 Les autres championnats nécessitent encore un collecteur indépendant ou une
 preuve ciblée documentée dans le registre. Aucun pari n'est autorisé par le
 seul classement calculé ou par un ancien instantané.
+
+## Priorisation des vérifications ciblées — 31 décembre 2026
+
+Le champ `stake_gap_research.calendar_priorities` groupe les dossiers par identité de rencontre et fusionne les concurrents directs à vérifier. Il ne retient en priorité que les écarts potentiels 0–3 points associés à une validation structurelle compatible, sans contradiction ou blocage déjà connu. Les autres critères en attente restent explicites. Le calcul n'effectue aucun appel réseau et ne change ni l'admission ni les preuves d'enjeu.
+
+Rejeu local en lecture seule du worklist du 31 décembre à 17:26:50 UTC (archive `ed1f775f331ce5cbef2a9c664cca2f25a252a4ce`) : 42 dossiers, 7 écarts potentiels, 6 structures encore bloquées, 1 rencontre prioritaire à vérifier. Aucun enjeu ou résultat rétrospectivement validé. Ce lot de 42 dossiers ne constitue pas encore la comparaison complète de 50 dossiers demandée dans #127.

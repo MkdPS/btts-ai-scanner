@@ -187,5 +187,7 @@ def enrich(report,now):
             counts[evidence["status"]]+=1
         else:
             counts["table_or_identity_unverified"]+=1
-    report["stake_gap_research"]=dict(admission_use=False,counts=dict(counts))
+    from .stake_calendar_priorities import build as calendar_priorities
+    report["stake_gap_research"]=dict(admission_use=False,counts=dict(counts),
+        calendar_priorities=calendar_priorities(report.get("rows", []), now))
     return report
