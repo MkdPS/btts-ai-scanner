@@ -5,6 +5,7 @@ points and nine cards. Only a rendered, explicitly dated and independently
 matched full unstarted slate can supply context; the raw fallback remains diagnostic.
 """
 from datetime import timedelta
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 import re
 import os
@@ -191,6 +192,16 @@ def render_public_calendar():
             "visible_content":"browser_visible_content_unavailable",
             "extract":"browser_extract_unavailable",
         }.get(stage,"browser_render_unavailable")
+        if stage=="launch":
+            # Classify only fixed indicators. Never expose the launch command,
+            # local paths, stderr or arbitrary error text in the report.
+            detail=str(exc).lower()
+            if isinstance(exc,BrowserTimeout):
+                reason="browser_launch_timeout"
+            elif "no usable sandbox" in detail or "failed to move to new namespace" in detail:
+                reason="browser_sandbox_unavailable"
+            elif "executable doesn't exist" in detail or ("chromium distribution" in detail and "not found" in detail):
+                reason="browser_executable_missing"
         if stage in ("navigation","visible_content") and isinstance(exc,BrowserTimeout):
             reason = "browser_navigation_timeout" if stage=="navigation" else "browser_visible_content_timeout"
         raise ValueError(reason) from None
@@ -199,6 +210,56 @@ def render_public_calendar():
 
 # Near kickoff, obtain fresh official evidence instead of reusing a daily slate.
 PREMATCH_RECHECK_HOURS = 2
+
+FAILURE_CACHE_POLICY = "lfp_daily_failure_v1"
+FAILURE_CACHE_STAGES = frozenset({"fetch","parse","render","rendered_parse"})
+FAILURE_CACHE_REASONS=frozenset({"http_error","network_or_timeout","invalid_input_or_format",
+    "incomplete_or_duplicate_table","incomplete_or_duplicate_round","unexpected_official_response",
+    "browser_response_unavailable","browser_unexpected_page","browser_render_unavailable",
+    "browser_driver_missing","browser_driver_unavailable","browser_launch_unavailable",
+    "browser_launch_timeout","browser_sandbox_unavailable","browser_executable_missing",
+    "browser_navigation_unavailable","browser_visible_content_unavailable","browser_extract_unavailable",
+    "browser_navigation_timeout","browser_visible_content_timeout"})
+
+
+def failure_attempt(previous, now, season, rows):
+    """One regular failed collection per Paris day, plus one pre-match attempt
+    per upcoming candidate. A cached failure never supplies admission evidence.
+    """
+    day=now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
+    near=set()
+    for row in rows:
+        try:
+            ident=row["research_identity"]
+            kick=timestamp(row["kickoff_datetime_utc"])
+            mid=row["match_id"]
+            if (ident.get("season")==season and isinstance(mid,str) and mid and
+                    kick and now<kick<=now+timedelta(hours=PREMATCH_RECHECK_HOURS)):
+                near.add(mid)
+        except (KeyError,TypeError,AttributeError,ValueError):
+            continue
+    old=(previous or {}).get("france_official_calendar") if isinstance(previous,dict) else None
+    prior=old.get("failure_attempt") if isinstance(old,dict) else None
+    if isinstance(prior,dict):
+        try:
+            observed=timestamp(prior.get("observed_at"))
+            ids=prior.get("prematch_match_ids")
+            if (old.get("status")=="unavailable" and old.get("admission_use") is False
+                    and old.get("source")==SOURCE and old.get("failure_stage") in FAILURE_CACHE_STAGES
+                    and prior.get("policy")==FAILURE_CACHE_POLICY and prior.get("day")==day
+                    and prior.get("season")==season and observed and observed<=now
+                    and observed.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()==day
+                    and isinstance(ids,list) and all(isinstance(v,str) and v for v in ids)
+                    and len(ids)==len(set(ids)) and len(ids)<=100):
+                if not near-set(ids):
+                    return dict(policy=FAILURE_CACHE_POLICY,day=day,season=season,
+                                observed_at=observed.isoformat(),prematch_match_ids=sorted(ids)),True
+                near.update(ids)
+        except (TypeError,ValueError,AttributeError):
+            pass
+    return dict(policy=FAILURE_CACHE_POLICY,day=day,season=season,
+                observed_at=now.isoformat(),prematch_match_ids=sorted(near)),False
+
 
 
 def reuse_verified_slate(checkpoint, previous, local, stamp, now, scan_matches, registry):
@@ -250,6 +311,7 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
               observed_at=now.isoformat(), source_updated_at=None, kickoff_verified=False)
     report["france_official_calendar"]=diag
     stage="archive"
+    attempt=None
     try:
         current=report["current_standings"]
         stamp=timestamp(current["as_of"])
@@ -282,6 +344,21 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                         if evidence:
                             row["france_opponent_rank_evidence"]=evidence
             # The standard context verifier independently checks freshness.
+            return report
+        attempt,skip=failure_attempt(previous,now,local["season"],rows)
+        if skip:
+            # Keep the original failure timestamp and safe enumerated reason;
+            # do not publish a new source observation or retry the renderer.
+            prior=previous["france_official_calendar"]
+            diag.update(collection_mode="failed_daily_cache",cache_hit=True,
+                        source_observed_at=attempt["observed_at"],failure_attempt=attempt,
+                        failure_stage=prior["failure_stage"],reason="daily_failure_attempt_consumed")
+            # Only copy fixed known enum values, never arbitrary previous text.
+            for key in ("reason","previous_failure_reason"):
+                value=prior.get(key)
+                if isinstance(value,str) and value in FAILURE_CACHE_REASONS:
+                    diag["previous_failure_reason"]=value
+                    break
             return report
         stage="fetch"
         html=fetch_html()
@@ -357,8 +434,11 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                  "invalid_points","inconsistent_table_totals","non_integer_stat",
                  "browser_response_unavailable","browser_unexpected_page","browser_render_unavailable",
                  "browser_driver_missing","browser_driver_unavailable","browser_launch_unavailable",
+                 "browser_launch_timeout","browser_sandbox_unavailable","browser_executable_missing",
                  "browser_navigation_unavailable","browser_visible_content_unavailable","browser_extract_unavailable",
                  "browser_navigation_timeout","browser_visible_content_timeout"}
         reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else "invalid_input_or_format"
         diag.update(failure_stage=stage, reason=reason)
+    if attempt is not None and diag.get("status")=="unavailable" and stage in FAILURE_CACHE_STAGES:
+        diag["failure_attempt"]=attempt
     return report

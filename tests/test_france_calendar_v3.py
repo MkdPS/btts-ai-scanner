@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from experiments.academy import france_calendar_v3 as mod
 from experiments.academy.france_standings_crosscheck import REFERENCE
 
@@ -128,6 +128,9 @@ class TestCalendar(unittest.TestCase):
                 ("import","browser_driver_missing"),
                 ("driver","browser_driver_unavailable"),
                 ("launch","browser_launch_unavailable"),
+                ("sandbox","browser_sandbox_unavailable"),
+                ("executable","browser_executable_missing"),
+                ("launch_timeout","browser_launch_timeout"),
                 ("navigation","browser_navigation_timeout"),
                 ("visible_content","browser_visible_content_timeout"),
                 ("extract","browser_extract_unavailable")):
@@ -147,6 +150,9 @@ class TestCalendar(unittest.TestCase):
                 secret="private upstream detail"
                 if fault=="driver": context.__enter__.side_effect=RuntimeError(secret)
                 if fault=="launch": driver.chromium.launch.side_effect=RuntimeError(secret)
+                if fault=="sandbox": driver.chromium.launch.side_effect=RuntimeError("No usable sandbox! "+secret)
+                if fault=="executable": driver.chromium.launch.side_effect=RuntimeError("Executable doesn\x27t exist "+secret)
+                if fault=="launch_timeout": driver.chromium.launch.side_effect=FakeTimeout(secret)
                 if fault=="navigation": page.goto.side_effect=FakeTimeout(secret)
                 if fault=="visible_content": page.wait_for_function.side_effect=FakeTimeout(secret)
                 if fault=="extract": page.locator.side_effect=RuntimeError(secret)
@@ -164,3 +170,64 @@ class TestCalendar(unittest.TestCase):
                     self.assertIn("getBoundingClientRect",page.wait_for_function.call_args.args[0])
                     self.assertIn("=== 18",page.wait_for_function.call_args.args[0])
                     self.assertIn("=== 9",page.wait_for_function.call_args.args[0])
+
+    def test_failed_calendar_attempt_reused_until_prematch_and_next_paris_day(self):
+        def report_at(now, kickoff):
+            _,_,r=fixture()
+            r["current_standings"]["as_of"]=now.isoformat()
+            r["rows"][0].update(match_id="m_demo",kickoff_datetime_utc=kickoff.isoformat())
+            return r
+        calls=[]
+        def fetch():
+            calls.append("fetch")
+            return "<title>Calendrier Ligue 1</title>"
+        def render():
+            calls.append("render")
+            raise ValueError("browser_launch_unavailable")
+        kickoff=NOW+timedelta(hours=6)
+        first=report_at(NOW,kickoff)
+        mod.enrich(first,NOW,fetch,render,registry={"snapshots":[]})
+        self.assertEqual(calls,["fetch","render"])
+        self.assertEqual(first["france_official_calendar"]["failure_attempt"]["prematch_match_ids"],[])
+        prev=first
+        for hours,count in ((1,2),(4,4),(5,4)):
+            now=NOW+timedelta(hours=hours)
+            current=report_at(now,kickoff)
+            registry={"snapshots":[]}
+            mod.enrich(current,now,fetch,render,registry=registry,previous=prev)
+            self.assertEqual(len(calls),count)
+            d=current["france_official_calendar"]
+            self.assertFalse(d["admission_use"])
+            self.assertFalse(d["kickoff_verified"])
+            self.assertEqual(registry["snapshots"],[])
+            self.assertNotIn("france_opponent_rank_evidence",current["rows"][0])
+            self.assertEqual(current["rows"][0]["missing"],["sporting_stake"])
+            if hours in (1,5):
+                self.assertEqual(d["reason"],"daily_failure_attempt_consumed")
+                self.assertEqual(d["previous_failure_reason"],"browser_launch_unavailable")
+            if hours in (4,5):
+                self.assertEqual(d["failure_attempt"]["prematch_match_ids"],["m_demo"])
+            prev=current
+        # 23:00 UTC is midnight in Paris in December.
+        now=NOW.replace(hour=23)
+        current=report_at(now,now+timedelta(days=1))
+        mod.enrich(current,now,fetch,render,previous=prev)
+        self.assertEqual(len(calls),6)
+        self.assertEqual(current["france_official_calendar"]["failure_attempt"]["day"],"2026-12-29")
+
+    def test_failed_attempt_does_not_reuse_wrong_season_or_future_observation(self):
+        _,_,r=fixture()
+        mod.enrich(r,NOW,lambda:"<html>no cards</html>")
+        for invalid in ("season","observed_at","policy"):
+            prev=copy.deepcopy(r)
+            prior=prev["france_official_calendar"]["failure_attempt"]
+            prior[invalid]="2028/2029" if invalid=="season" else (
+                (NOW+timedelta(hours=1)).isoformat() if invalid=="observed_at" else "other")
+            _,_,current=fixture()
+            calls=[]
+            def collect():
+                calls.append(True)
+                return "<html>no cards</html>"
+            mod.enrich(current,NOW,collect,previous=prev)
+            self.assertEqual(calls,[True])
+            self.assertEqual(current["france_official_calendar"]["reason"],"incomplete_or_duplicate_table")
