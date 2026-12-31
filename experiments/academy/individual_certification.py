@@ -224,6 +224,17 @@ GR_IL_TWO_EXCEPTIONS = {
     ("IL", "Beitar Jerusalem"): ["l_16Sq13","t_2W4Cwa",[{"season_start":2016,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2017.html"},{"season_start":2017,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2018.html"},{"season_start":2018,"division":1,"rank":7,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2019.html"},{"season_start":2019,"division":1,"rank":3,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2020.html"},{"season_start":2020,"division":1,"rank":10,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2021.html"},{"season_start":2021,"division":1,"rank":10,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2022.html"},{"season_start":2022,"division":1,"rank":8,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2023.html"},{"season_start":2023,"division":1,"rank":11,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2024.html"},{"season_start":2024,"division":1,"rank":4,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2025.html"},{"season_start":2025,"division":1,"rank":2,"status":"final","source_url":"https://www.rsssf.org/tablesi/isra2026.html"}],{"title":"Champions d'Israël 1996/97 et 1997/98.","source_url":"https://www.beitarfc.co.il/news/96-97-98/"},[None,None,"ECL-Q2",None,"CO-Q2"],[[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]],[{"season_start":2021,"source_url":"https://mail.kassiesa.net/uefa/history/qual2021.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]},{"season_start":2022,"source_url":"https://mail.kassiesa.net/uefa/history/qual2022.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]},{"season_start":2024,"source_url":"https://mail.kassiesa.net/uefa/history/qual2024.html","official_competition_sources":["https://www.uefa.com/uefachampionsleague/history/clubs/59034--beitar/","https://www.uefa.com/uefaeuropaleague/history/clubs/59034/","https://www.uefa.com/uefaconferenceleague/history/clubs/59034--beitar-jerusalem/"]}]],
 }
 
+# Exact user-approved historical exceptions. The 2016/17 LASK rank is D2.
+AT_THREE_REF = "reviewed_austria_three_historical_exceptions_2026-12-31"
+AT_THREE = {
+    "Austria Wien": ("TOP4", "t_1AVPg7", [2,7,4,7,8,3,5,8,3,4], ["ECL-Q2","EL-PO","ECL-Q2","CO-Q2","CO-Q2"],
+        [[2021,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50110/"],[2022,"UECL","group","https://www.uefa.com/uefaconferenceleague/history/clubs/50110/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50110/"],[2024,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50110/"],[2025,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50110/"]], [], {"titles":24,"through_year":2021,"source_url":"https://www.uefa.com/uefaconferenceleague/news/0278-15f6116adc2c-a16bcb798ad8-1000--austria-wien-facts/"}, [[2021,5,5,23.9],[2022,5,5,25.08],[2023,6,6,22.93],[2024,6,6,24.53],[2025,6,6,31.88]]),
+    "Rapid Wien": ("TOP3", "t_3A58ap", [5,3,7,2,2,5,4,4,5,5], ["CL-Q2nc","ECL-Q2","ECL-Q3","EL-Q2","CO-Q2"],
+        [[2021,"UECL","knockout_playoffs","https://www.uefa.com/uefaconferenceleague/history/clubs/50042--rapid-wien/"],[2022,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50042--rapid-wien/"],[2023,"UECL","qualifying_only","https://www.uefa.com/uefaconferenceleague/history/clubs/50042--rapid-wien/"],[2024,"UECL","quarter_finals","https://www.uefa.com/uefaconferenceleague/history/clubs/50042--rapid-wien/"],[2025,"UECL","league_phase","https://www.uefa.com/uefaconferenceleague/history/clubs/50042--rapid-wien/"]], [], {"titles":32,"through_year":2021,"source_url":"https://www.uefa.com/uefaconferenceleague/news/0277-158ca3fa7567-2f20deec5171-1000--club-facts-rapid-wien/"}, [[2021,2,2,45.28],[2022,4,4,34.1],[2023,4,4,37.38],[2024,3,3,50.8],[2025,2,2,88.2]]),
+    "LASK": ("TOP3", "t_1ta56l", [1,4,2,4,4,8,3,3,7,1], ["ECL-Q3",None,"EL-PO","EL-PO",None],
+        [[2021,"UECL","round_of_16","https://www.uefa.com/uefaconferenceleague/history/clubs/63405--lask/"],[2023,"UEL","group","https://www.uefa.com/uefaeuropaleague/history/clubs/63405--lask/"],[2024,"UECL","league_phase","https://www.uefa.com/uefaconferenceleague/history/clubs/63405--lask/"]], [{"season_start":2022,"source_url":"https://www.uefa.com/uefaeuropaleague/news/0254-0e99d1927920-f37ee8bf2534-1000--club-facts-lask/"},{"season_start":2025,"source_url":"https://www.lask.at/de/m/news/lask-scheitert-im-europacup-play-off"}], {"titles":2,"through_year":2026,"source_url":"https://www.lask.at/de/m/club"}, [[2021,4,4,30.8],[2022,3,3,40.78],[2023,3,3,47.85],[2024,4,4,37.35],[2025,4,4,49.63]]),
+}
+
 def verify(d, registry, cutoff):
     """Only explicit reviewed snapshots, never derive a level from ranks alone."""
     if registry.get("schema") != SCHEMA or d["division"] != 1:
@@ -708,6 +719,49 @@ def verify(d, registry, cutoff):
                     if v["competition"] in ("UCL","UEL","UECL")]
         if sorted(evidence) != sorted(campaigns):
             return None
+    elif r.get("review_basis") == AT_THREE_REF:
+        club = decision["club"]
+        approved = AT_THREE.get(club)
+        if d["country"] != "AT" or not approved:
+            return None
+        level,team,ranks,entries,campaigns,absences,title,markets = approved
+        if (reviewed != "2026-12-31" or years != list(range(2021,2026))
+                or decision.get("decision_date") != "2026-12-30"
+                or decision.get("decision_reference") != "user_approved_austria_four_2026-12-30"
+                or decision.get("historical_exception") is not True
+                or r.get("historical_exception") is not True or r["level"] != level
+                or (r.get("provider_league_id"),r.get("provider_team_id")) != ("l_3zsMpo",team)
+                or (decision.get("league_id"),decision.get("team_id"),decision.get("season")) != ("l_3zsMpo",team,"2026/2027")
+                or not d.get("continuous_d1_five_seasons")):
+            return None
+        history=[dict(season_start=y,division=2 if club=="LASK" and y==2016 else 1,
+                      rank=rank,source_url=f"https://www.rsssf.org/tableso/oost{y+1}.html")
+                 for y,rank in zip(range(2016,2026),ranks)]
+        expected=[[v["season_start"],v["rank"]] for v in history[-5:]]
+        actual=sorted([v["season"],v["rank"]] for v in d["secondary_final_observations"]
+                      if v["season"] in years and v["stage"]=="overall_final")
+        if (actual != expected or r.get("five_year_ranks") != expected
+                or r.get("ten_year_divisional_history") != history
+                or r.get("historical_title_evidence") != title
+                or r.get("market_comparisons") != markets):
+            return None
+        q=d["european_qualification_coverage"]
+        if ([v["season_start"] for v in q] != years
+                or [v.get("entry_stage") if v["listed_qualified"] else None for v in q] != entries
+                or [v["season_start"] for v in q if v["listed_qualified"]] != [v[0] for v in campaigns]
+                or r.get("europe_participation_years") != [v[0] for v in campaigns]
+                or r.get("documented_nonparticipation") != absences):
+            return None
+        evidence=d["sporting_context_observations"]
+        actual_campaigns=sorted([v["season_start"],v["competition"],v["status"],v["source_url"]]
+                                for v in evidence if v["competition"] in ("UCL","UEL","UECL"))
+        actual_absences=sorted([dict(season_start=v["season_start"],source_url=v["source_url"])
+                              for v in evidence if v["competition"]=="UEFA" and v["status"]=="documented_nonparticipation"],
+                              key=lambda v:v["season_start"])
+        titles=[dict(titles=v["titles"],through_year=v["through_year"],source_url=v["source_url"])
+                for v in evidence if v["status"]=="historical_title_total"]
+        if actual_campaigns != campaigns or actual_absences != absences or titles != [title]:
+            return None
     elif r.get("review_basis") == GR_IL_TWO_EXCEPTION_REF:
         key = (d["country"], decision["club"])
         approved = GR_IL_TWO_EXCEPTIONS.get(key)
@@ -761,7 +815,7 @@ def verify(d, registry, cutoff):
         expected_absence = {("EN","Manchester United"): [{"season_start":2025,"source_url":UNITED_ABSENCE}],
                             ("CH","Basel"): [{"season_start":2024,"source_url":BASEL_ABSENCE}],
                             ("BE","Anderlecht"): [{"season_start":2023,"source_url":ANDERLECHT_ABSENCE}]}
-        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF, TR_THREE_EXCEPTION_REF, GR_IL_TWO_EXCEPTION_REF):
+        if r.get("review_basis") in (FR_IT_NL_REF, SIX_LEAGUES_FOUR_REF, DK_TWO_EXCEPTION_REF, TR_THREE_EXCEPTION_REF, GR_IL_TWO_EXCEPTION_REF, AT_THREE_REF):
             # Exact reviewed absence list already checked above.
             pass
         elif absence != {**expected_absence, **BATCH_ABSENCES, **PRIORITY_ABSENCES, **CONTINENTAL_ABSENCES, **HEARTS_CHELSEA_ABSENCES, **ES_DE_ABSENCES, **ES_DE_EXCEPTION_ABSENCES, **FR_TWO_ABSENCES}.get((d["country"],decision["club"])):
