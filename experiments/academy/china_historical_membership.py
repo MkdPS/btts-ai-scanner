@@ -32,7 +32,7 @@ GROUPS = (
     (2021, 3, "official_season_report", "https://www.thecfa.cn/zyls1/20211209/30172.html", (
         ("Qingdao Hainiu", "Qingdao Hainiu"), ("Qingdao West Coast", "Qingdao Youth Island"))),
     (2021, 4, "official_group_assignment", "https://www.thecfa.cn/lstz/20211112/30112.html", (
-        ("Yunnan Yukun", "Yunnan Yukun Steel"))),
+        ("Yunnan Yukun", "Yunnan Yukun Steel"),)),
     (2022, 2, "secondary_final_table", SOURCES[2022], (
         ("Qingdao Hainiu", "Qingdao Hainiu"), ("Qingdao West Coast", "Qingdao Youth Island"),
         ("Shenzhen Peng City", "Sichuan Jiuniu"), ("Liaoning Tieren", "Liaoning Shenyang Urban"))),
