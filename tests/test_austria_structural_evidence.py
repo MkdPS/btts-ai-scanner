@@ -30,3 +30,21 @@ class AustriaStructuralEvidenceTest(unittest.TestCase):
                 self.assertFalse(d["ordinary_opponent_profile"]["weak_opponent_automatically"])
             else:
                 self.assertIsNone(d["ordinary_opponent_profile"])
+
+    def test_three_reviewed_uefa_histories_are_separate_from_admission(self):
+        from experiments.academy.structural_dossiers_v3 import dossier, load
+        data=load()
+        for name,expected in (("Austria Wien",5),("Rapid Wien",5),("LASK",3)):
+            with self.subTest(club=name):
+                d=dossier("AT",1,name,"2026/2027","2026-12-31",data)
+                evidence=d["sporting_context_observations"]
+                campaigns=[v for v in evidence if v["competition"] in ("UCL","UEL","UECL")]
+                self.assertEqual(len(campaigns),expected)
+                self.assertEqual(len({v["season_start"] for v in campaigns}),expected)
+                titles=[v for v in evidence if v["status"]=="historical_title_total"]
+                self.assertEqual(len(titles),1)
+                absences=[v["season_start"] for v in evidence if v["status"]=="documented_nonparticipation"]
+                self.assertEqual(sorted(absences),[2022,2025] if name=="LASK" else [])
+                self.assertFalse(d["certified"])
+                prior=dossier("AT",1,name,"2026/2027","2026-12-30",data)
+                self.assertFalse(any(v["archive"]=="austria-uefa-three-history-2026-12-31.json" for v in prior["sporting_context_observations"]))
