@@ -14,6 +14,16 @@ from .france_slate_v3 import PARIS,SOURCE,DAYS,MONTHS,card_kickoff
 from .france_stake_rules_v3 import LEAGUE,approved_rules,matches_approval
 
 
+def verified_source_url(card):
+    ident, url = card.get("official_fixture_id"), card.get("source_url")
+    if not isinstance(ident,str) or not isinstance(url,str):
+        return False
+    if re.fullmatch(r"l1_championship_match_\d+",ident):
+        return url == "https://ligue1.com/fr/match-sheet/" + ident
+    return bool(re.fullmatch(r"\d+",ident) and
+                re.fullmatch(r"https://ligue1\.com/fr/match/" + re.escape(ident) + r"/[a-z0-9-]+", url))
+
+
 def retained_checkpoint(previous,now):
     try:
         p=(previous or {}).get("france_full_slate_evidence")
@@ -36,7 +46,7 @@ def retained_checkpoint(previous,now):
             or len({x["official_fixture_id"] for x in f})!=9 or len({x["match_id"] for x in f})!=9
             or any(x["played"]!=nr-1 for x in t)
             or any(x.get("round_id")!=round_id or x.get("displayed_round")!=f"Journée {nr}"
-                   or x.get("status")!="not_started" or x.get("source_url")!="https://ligue1.com/fr/match-sheet/"+x["official_fixture_id"]
+                   or x.get("status")!="not_started" or not verified_source_url(x)
                    or card_kickoff(x,season,obs)!=k for x,k in zip(f,starts))):
             return None
         return p
@@ -131,3 +141,4 @@ def assemble_partial(table,cards,local,stamp,now,scan_matches,registry,archive,c
                     calendar_sources=[c["source_url"] for c in cards],standings=table,fixtures=matched,**rules),"verified_partial_round"
     except (ValueError,TypeError,KeyError,AttributeError,IndexError):
         return None,"invalid_partial_round_evidence"
+
