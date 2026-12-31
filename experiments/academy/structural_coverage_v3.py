@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership, south_africa_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership, d1_archive_alias_review
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, romania_historical_membership, turkey_historical_membership, south_africa_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership, d1_archive_alias_review, documentary_history_audit
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -193,7 +193,7 @@ def build(scope, cache, now, datasets=None):
             name=t.get("team_name") if isinstance(t,dict) else None
             if (not isinstance(name,str) or not name.strip() or freq[name]!=1
                 or any(other!=tid and aliases & names_by_id.get(tid,set()) for other,aliases in names_by_id.items())):
-                league["clubs"].append(dict(team_id=tid,club=name,status="identity_unresolved",certified=False))
+                league["clubs"].append(dict(team_id=tid,club=name,status="identity_unresolved",certified=False, documentary_history_audit=documentary_history_audit.unresolved_identity()))
                 continue
             d=dossier(country,division,name,season,now.date().isoformat(),datasets)
             certified=bound(d,provider,tid)
@@ -221,13 +221,17 @@ def build(scope, cache, now, datasets=None):
                 reused_memberships.extend(reused)
                 reviewed_lower.extend(lower)
             known_path = d["historical_division_path"] + archived_current + reused_memberships
-            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership)
+            lower_tier = [row for registry in (italy_lower_tier_membership, england_lower_tier_membership, france_lower_tier_membership, spain_lower_tier_membership, germany_lower_tier_membership, china_historical_membership, saudi_lower_tier_membership, d1_remaining_lower_tier_membership, documentary_history_audit)
                           for row in registry.evidence(country, division, name, d["expected_seasons"],
                                                       now.date().isoformat(), known_path)]
             lower_tier += reviewed_lower
             documentary_years = sorted({row["season_start"] for row in known_path + lower_tier})
             lower_tier_market_gaps = sorted(set(d["missing_comparable_season_market_years"]) &
                                             {row["season_start"] for row in lower_tier + [r for r in reused_memberships if r["division"] > division]})
+            foundation = (china_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat())
+                + south_africa_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat())
+                + documentary_history_audit.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat()))
+            history_audit = documentary_history_audit.disposition(d["expected_seasons"], documentary_years, foundation, now.date().isoformat())
             league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "documented_opponent" if opponent else "review_pending",priority=priority,
                 approved_level=d["user_approved_level"],user_expert_validation=expert,rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
@@ -256,8 +260,8 @@ def build(scope, cache, now, datasets=None):
                 documentary_lower_tier_membership=lower_tier,
                 documentary_archived_current_division_membership=archived_current,
                 documentary_reused_division_membership=reused_memberships,
-                documentary_foundation_notes=china_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat())
-                    + south_africa_historical_membership.foundation_notes(country, division, name, d["expected_seasons"], now.date().isoformat()),
+                documentary_foundation_notes=foundation,
+                documentary_history_audit=history_audit,
                 documentary_division_years_including_lower_tiers=documentary_years,
                 documentary_market_gaps_in_lower_tiers=lower_tier_market_gaps,
                 documented_other_division_years=d["documented_other_division_years"],
@@ -299,6 +303,7 @@ def build(scope, cache, now, datasets=None):
             dated_comparable_market_evidence=sum(bool(c.get("comparable_dated_market_years")) for c in clubs))
     report["external_roster_inventory"]=external_roster_inventory.summarize(ROOT,scope,report["leagues"],now.date().isoformat())
     all_clubs=[c for l in report["leagues"] for c in l["clubs"]]
+    report["documentary_history_audit"]=documentary_history_audit.summarize(report["leagues"])
     report["certified_clubs"]=sum(bool(c.get("certified")) for c in all_clubs)
     report["documented_opponents"]=sum(bool(c.get("documented_opponent")) for c in all_clubs)
     report["resolved_profiles"]=sum(bool(c.get("profile_resolved")) for c in all_clubs)
