@@ -136,7 +136,7 @@ def england_report():
 
 
 class EnglandStakeGapTests(unittest.TestCase):
-    def test_title_and_survival_only(self):
+    def test_title_initial_ucl_and_survival(self):
         report=england_report()
         mod.enrich(report,NOW)
         results=[row["stake_gap_precheck"] for row in report["rows"]]
@@ -148,7 +148,7 @@ class EnglandStakeGapTests(unittest.TestCase):
                             for v in results[1]["reviewed_boundaries"]))
         for row,result in zip(report["rows"],results):
             self.assertEqual(result["rules_source"],mod.ENGLAND_RULES_SOURCE)
-            self.assertTrue(all(v["boundary_rank"] in (1,17) for v in result["reviewed_boundaries"]))
+            self.assertTrue(all(v["boundary_rank"] in (1,4,17) for v in result["reviewed_boundaries"]))
             self.assertEqual(row["missing"],["stake"])
             self.assertFalse(result["stake_verified"])
             self.assertFalse(result["calendar_verified"])
@@ -177,9 +177,9 @@ class EnglandStakeGapTests(unittest.TestCase):
 class DomesticBatchStakeGapTests(unittest.TestCase):
     def test_exact_boundaries_and_same_checks_for_all_new_leagues(self):
         for spec,division,bounds in (
-                (crosscheck.SPAIN,1,[(1,"title"),(17,"survival")]),
-                (crosscheck.ITALY,1,[(1,"title"),(17,"survival")]),
-                (crosscheck.GERMANY,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
+                (crosscheck.SPAIN,1,[(1,"title"),(4,"champions_league"),(17,"survival")]),
+                (crosscheck.ITALY,1,[(1,"title"),(4,"champions_league"),(17,"survival")]),
+                (crosscheck.GERMANY,1,[(1,"title"),(4,"champions_league"),(15,"survival"),(16,"playoff")]),
                 (crosscheck.PORTUGAL,1,[(1,"title"),(2,"champions_league"),(3,"champions_league"),(15,"survival"),(16,"playoff")]),
                 (crosscheck.NETHERLANDS,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
                 (crosscheck.CHAMPIONSHIP,2,[(2,"promotion"),(8,"playoff"),(21,"survival")])):
@@ -209,6 +209,26 @@ class DomesticBatchStakeGapTests(unittest.TestCase):
                         report["rows"][0]["division"]=3-division
                     mod.enrich(report,NOW)
                     self.assertNotIn("stake_gap_precheck",report["rows"][0])
+
+    def test_initial_top_four_ucl_research_never_admits(self):
+        for spec in (crosscheck.ENGLAND,crosscheck.SPAIN,crosscheck.ITALY,crosscheck.GERMANY):
+            with self.subTest(league=spec.league):
+                report=api_report(spec,4)
+                mod.enrich(report,NOW)
+                for row,direction in zip(report["rows"][:2],("defend","gain")):
+                    e=row["stake_gap_precheck"]
+                    self.assertEqual(e["status"],"potential_gap_calendar_required")
+                    self.assertEqual(e["european_rules_source"],mod.UEFA_INITIAL_ACCESS_SOURCE)
+                    self.assertEqual(e["european_rules_corroboration"],mod.UEFA_RANKING_SOURCE)
+                    self.assertTrue(any(v["boundary_rank"]==4 and v["kind"]=="champions_league"
+                                        and v["direction"]==direction and v["gap_points"]==3
+                                        for v in e["reviewed_boundaries"]))
+                    self.assertFalse(any(v["boundary_rank"] in (5,6,7) for v in e["reviewed_boundaries"]))
+                    self.assertFalse(e["stake_verified"])
+                    self.assertFalse(e["calendar_verified"])
+                    self.assertFalse(e["admission_use"])
+                    self.assertEqual(row["missing"],["stake"])
+                self.assertTrue(all(v["direction"]=="defend" for v in report["rows"][2]["stake_gap_precheck"]["reviewed_boundaries"]))
 
     def test_portugal_initial_champions_league_boundaries_are_research_only(self):
         for rank in (2,3):

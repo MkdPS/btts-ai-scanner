@@ -22,6 +22,15 @@ ENGLAND_RULES_SOURCE = "https://www.premierleague.com/en/news/58905"
 # Extra performance places, domestic cup transfers and UEFA adjustments
 # are conditional; no rank 4/5/6 European boundary is inferred here.
 PORTUGAL_EUROPE_SOURCE = "https://www.ligaportugal.pt/opiniao/1033/o-sexto-lugar-no-ranking-uefa"
+# UEFA circular 54 (9 September 2026), enclosure 2: initial 2027/28
+# access list. The four highest-ranked associations have CH/N2/N3/N4
+# in the Champions League league phase. The PDF is a mirrored copy of
+# the UEFA document; UEFA's frozen 2025/26 association ranking corroborates it.
+# This is a conservative research boundary, NOT an admission source.
+UEFA_INITIAL_ACCESS_SOURCE = "https://rankinguefa.pl/wp-content/uploads/2026/09/20260909_Circular_2026_54_en_enclosure_2_2027-28-access-list.pdf"
+UEFA_RANKING_SOURCE = "https://www.uefa.com/nationalassociations/uefarankings/country/?year=2026"
+INITIAL_TOP4_UCL = frozenset((crosscheck.ENGLAND.league, crosscheck.SPAIN.league,
+                             crosscheck.ITALY.league, crosscheck.GERMANY.league))
 RULES_SEASON = "2026/2027"
 REVIEWED_ON = "2026-12-31"
 # (division, source, basis, boundary ranks/kinds)
@@ -64,6 +73,12 @@ def api_rules(league,season,now):
                           rules_basis="official_domestic_and_initial_champions_league_boundaries")
             result["boundaries"].extend([dict(rank=2,kind="champions_league"),
                                          dict(rank=3,kind="champions_league")])
+            result["boundaries"].sort(key=lambda b:b["rank"])
+        elif league in INITIAL_TOP4_UCL:
+            result.update(european_rules_source=UEFA_INITIAL_ACCESS_SOURCE,
+                          european_rules_corroboration=UEFA_RANKING_SOURCE,
+                          rules_basis="official_domestic_and_initial_champions_league_boundary")
+            result["boundaries"].append(dict(rank=4,kind="champions_league"))
             result["boundaries"].sort(key=lambda b:b["rank"])
         return result
     return None
@@ -174,6 +189,7 @@ def gap_evidence(row, table, now):
                     target_points=p,target_rank_min=rank_min,target_rank_max=rank_max,
                     reviewed_boundaries=gaps,rules_source=rules["rules_source"],rules_basis=rules["rules_basis"],
                     **({"european_rules_source":rules["european_rules_source"]} if "european_rules_source" in rules else {}),
+                    **({"european_rules_corroboration":rules["european_rules_corroboration"]} if "european_rules_corroboration" in rules else {}),
                     direct_competitor_ids=sorted(tid for tid,v in points.items() if tid!=target and abs(v-p)<=3),
                     **source)
     except (KeyError,TypeError,AttributeError,ValueError,IndexError):
