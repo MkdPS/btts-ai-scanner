@@ -513,6 +513,17 @@ def fetch_sportmonks(token,source,quota):
 SM_FIELDS={129:"played",130:"wins",131:"draws",132:"losses",
            133:"goals_for",134:"goals_against"}
 
+def sportmonks_name_matches(spec,by_name,pid,name):
+    matches=[n for n in by_name if name in spec.aliases.get(n,(n,))]
+    # Reviewed provider identity from the 2026-12-31 Danish diagnostic.
+    # Do not generalize this alias to another club, competition or season.
+    if (spec.league,spec.code,spec.provider_season_id,pid,name)==(
+            "l_49Zmno","271",27897,2650,"Lyngby Boldklub") and by_name.get("Lyngby")=="t_0tDIZ5":
+        if "Lyngby" not in matches:
+            matches.append("Lyngby")
+    return matches
+
+
 def parse_sportmonks(payload,local,spec):
     require(local["season"]==spec.catalogue_season and spec.provider_season_id>0,"wrong_season")
     require(isinstance(payload,dict) and isinstance(payload.get("data"),list)
@@ -534,7 +545,7 @@ def parse_sportmonks(payload,local,spec):
         pid=raw.get("participant_id")
         require(type(pid) is int and pid>0 and team.get("id")==pid and pid not in ids,"duplicate_api_team")
         ids.add(pid)
-        matches=[name for name in by_name if team.get("name") in spec.aliases.get(name,(name,))]
+        matches=sportmonks_name_matches(spec,by_name,pid,team.get("name"))
         require(len(matches)==1,"unknown_or_ambiguous_club")
         require(isinstance(raw.get("details"),list),"invalid_details")
         stats={}
@@ -581,7 +592,7 @@ def sportmonks_unmatched(payload,local,spec,token):
     data=payload.get("data") if isinstance(payload,dict) else None
     if not isinstance(data,list) or len(data)!=spec.size:
         return []
-    names={r["team_name"] for r in local["standings"]}
+    by_name={r["team_name"]:r["team_id"] for r in local["standings"]}
     unknown=[]
     for row in data:
         if not isinstance(row,dict) or row.get("league_id")!=int(spec.code) or row.get("season_id")!=spec.provider_season_id:
@@ -590,7 +601,7 @@ def sportmonks_unmatched(payload,local,spec,token):
         if not isinstance(team,dict) or team.get("id")!=row.get("participant_id"):
             return []
         name=team.get("name")
-        if sum(name in spec.aliases.get(n,(n,)) for n in names)!=1:
+        if len(sportmonks_name_matches(spec,by_name,row.get("participant_id"),name))!=1:
             identity=safe_unknown_identity(row.get("participant_id"),name,token)
             if identity is not None:
                 unknown.append(identity)
