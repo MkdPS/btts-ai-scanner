@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T17:31:15.005641+00:00",
+  "updated_at": "2026-12-31T17:40:59.309599+00:00",
   "selections": [
     {
       "match_id": "m_3aIT3x",
@@ -779,7 +779,15 @@
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
         "observed_at": "2026-12-25T00:52:39.406753+00:00"
       },
-      "status": "pending"
+      "status": "won",
+      "last_checked_at": "2026-12-31T17:40:58.864370+00:00",
+      "settled_at": "2026-12-31T17:40:59.084721+00:00",
+      "final_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goal_minutes": [],
+      "goal_times": []
     },
     {
       "match_id": "m_3SxhbL",
@@ -1236,11 +1244,11 @@
   ],
   "summary": {
     "BTTS": {
-      "won": 10,
+      "won": 11,
       "lost": 11,
-      "pending": 10,
-      "decided": 21,
-      "success_rate": 47.62,
+      "pending": 9,
+      "decided": 22,
+      "success_rate": 50.0,
       "odds_covered": 0,
       "odds_coverage_percent": 0.0,
       "net_units": null,
@@ -31960,14 +31968,34 @@
       "scanner": "BTTS",
       "selected": false,
       "market_outcome": "won"
+    },
+    {
+      "event": "selection_settled",
+      "at": "2026-12-31T17:40:59.084721+00:00",
+      "match_id": "m_2nJT9a",
+      "scanner": "BTTS",
+      "from_status": "pending",
+      "to_status": "won",
+      "final_score": {
+        "home": 1,
+        "away": 3
+      }
+    },
+    {
+      "event": "market_evaluation_settled",
+      "at": "2026-12-31T17:40:59.297858+00:00",
+      "match_id": "m_2nJT9a",
+      "scanner": "BTTS",
+      "selected": true,
+      "market_outcome": "won"
     }
   ],
   "league_summary": {
     "Saudi Pro League": {
       "BTTS": {
-        "won": 1,
+        "won": 2,
         "lost": 0,
-        "decided": 1,
+        "decided": 2,
         "success_rate": 100.0
       }
     },
@@ -71645,8 +71673,15 @@
         "method": "Poisson simplified from home/away goals scored and conceded; xG excluded.",
         "observed_at": "2026-12-25T00:52:39.406753+00:00"
       },
-      "status": "pending",
-      "market_outcome": null
+      "status": "settled",
+      "market_outcome": "won",
+      "last_checked_at": "2026-12-31T17:40:59.085805+00:00",
+      "settled_at": "2026-12-31T17:40:59.297858+00:00",
+      "final_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goal_times": []
     },
     {
       "match_id": "m_3cy5c4",
@@ -80101,11 +80136,11 @@
       "selected": 31,
       "below_threshold": 584,
       "selected_outcomes": {
-        "won": 10,
+        "won": 11,
         "lost": 11,
-        "pending": 10,
-        "decided": 21,
-        "success_rate": 47.62
+        "pending": 9,
+        "decided": 22,
+        "success_rate": 50.0
       },
       "below_threshold_outcomes": {
         "won": 239,
