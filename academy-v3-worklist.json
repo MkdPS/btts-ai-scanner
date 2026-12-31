@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T22:15:23.212869+00:00",
+  "updated_at": "2026-12-31T22:21:04.852916+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -5688,7 +5688,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T22:15:23.212869+00:00",
+        "reviewed_at": "2026-12-31T22:21:04.852916+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -37476,6 +37476,20 @@
             "gap_eligible": false
           },
           {
+            "kind": "champions_league",
+            "boundary_rank": 2,
+            "direction": "gain",
+            "gap_points": 22,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 12,
+            "gap_eligible": false
+          },
+          {
             "kind": "survival",
             "boundary_rank": 15,
             "direction": "defend",
@@ -37491,7 +37505,8 @@
           }
         ],
         "rules_source": "https://www.ligaportugal.pt/pages/sobre-a-liga",
-        "rules_basis": "official_domestic_title_survival_and_playoff_only",
+        "rules_basis": "official_domestic_and_initial_champions_league_boundaries",
+        "european_rules_source": "https://www.ligaportugal.pt/opiniao/1033/o-sexto-lugar-no-ranking-uefa",
         "direct_competitor_ids": [
           "t_0LVHGt",
           "t_30Ofp1",
@@ -49070,6 +49085,20 @@
             "gap_eligible": false
           },
           {
+            "kind": "champions_league",
+            "boundary_rank": 2,
+            "direction": "gain",
+            "gap_points": 28,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 18,
+            "gap_eligible": false
+          },
+          {
             "kind": "survival",
             "boundary_rank": 15,
             "direction": "defend",
@@ -49085,7 +49114,8 @@
           }
         ],
         "rules_source": "https://www.ligaportugal.pt/pages/sobre-a-liga",
-        "rules_basis": "official_domestic_title_survival_and_playoff_only",
+        "rules_basis": "official_domestic_and_initial_champions_league_boundaries",
+        "european_rules_source": "https://www.ligaportugal.pt/opiniao/1033/o-sexto-lugar-no-ranking-uefa",
         "direct_competitor_ids": [
           "t_0t0HHy",
           "t_1r1ant",
@@ -67352,7 +67382,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T22:14:39.711452+00:00",
+  "scan_generated_at": "2026-12-31T22:20:37.932736+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -91575,14 +91605,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91901,14 +91931,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92198,14 +92228,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92469,14 +92499,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92766,14 +92796,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93037,14 +93067,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93308,14 +93338,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93657,14 +93687,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93926,14 +93956,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -94115,14 +94145,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T22:15:23.212869+00:00",
+      "checked_at": "2026-12-31T22:21:04.852916+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -94158,7 +94188,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -94524,7 +94554,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T22:15:23.212869+00:00",
+    "observed_at": "2026-12-31T22:21:04.852916+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -95274,6 +95304,114 @@
       "quota": {
         "X-RequestCounter-Reset": 60
       }
+    },
+    "l_4DWyTT": {
+      "day": "2026-12-31",
+      "season": "2026/2027",
+      "observed_at": "2026-12-31T22:21:04.852916+00:00",
+      "source": "https://api.football-data.org/v4/competitions/ELC/matches?season=2026&dateFrom=2026-12-31&dateTo=2027-01-08",
+      "status": "collected",
+      "cards": [
+        {
+          "provider_match_id": 562059,
+          "matchday": 25,
+          "home_team_id": "t_4KTkpO",
+          "away_team_id": "t_18kSmS",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T12:30:00+00:00"
+        },
+        {
+          "provider_match_id": 562049,
+          "matchday": 25,
+          "home_team_id": "t_2LAIkv",
+          "away_team_id": "t_3KJoux",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562050,
+          "matchday": 25,
+          "home_team_id": "t_4YyS8J",
+          "away_team_id": "t_1RYJBe",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562051,
+          "matchday": 25,
+          "home_team_id": "t_35ZYcd",
+          "away_team_id": "t_19qFjE",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562053,
+          "matchday": 25,
+          "home_team_id": "t_0S9tP7",
+          "away_team_id": "t_1xlP0n",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562054,
+          "matchday": 25,
+          "home_team_id": "t_3RXU7k",
+          "away_team_id": "t_107Djm",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562055,
+          "matchday": 25,
+          "home_team_id": "t_2GnleH",
+          "away_team_id": "t_1EHNP6",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562056,
+          "matchday": 25,
+          "home_team_id": "t_45x9GW",
+          "away_team_id": "t_23E4u0",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562057,
+          "matchday": 25,
+          "home_team_id": "t_2SNuEh",
+          "away_team_id": "t_2JTPLO",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562058,
+          "matchday": 25,
+          "home_team_id": "t_1YgWVR",
+          "away_team_id": "t_3x7xvo",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562060,
+          "matchday": 25,
+          "home_team_id": "t_4ACpEL",
+          "away_team_id": "t_4LT5Yy",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 562052,
+          "matchday": 25,
+          "home_team_id": "t_0VMURm",
+          "away_team_id": "t_17wRA8",
+          "status": "SCHEDULED",
+          "kickoff_datetime_utc": "2027-01-01T17:30:00+00:00"
+        }
+      ],
+      "quota": {
+        "X-RequestCounter-Reset": 60
+      }
     }
   },
   "independent_calendar_research": {
@@ -95288,10 +95426,10 @@
     "official": false,
     "max_new_per_cycle": 2,
     "daily_limit": 8,
-    "attempted_today": 3,
+    "attempted_today": 4,
     "counts": {
-      "awaiting_daily_collection": 5,
-      "compared": 3,
+      "awaiting_daily_collection": 4,
+      "compared": 4,
       "independent_calendar_not_configured": 17
     },
     "leagues": {
@@ -95303,7 +95441,124 @@
       "l_4DWyTT": {
         "season": "2026/2027",
         "admission_use": false,
-        "status": "awaiting_daily_collection"
+        "status": "compared",
+        "primary_fixtures": 12,
+        "secondary_fixtures": 12,
+        "exact_matches": 0,
+        "primary_unconfirmed_match_ids": [
+          "m_0REzlh",
+          "m_0sthY8",
+          "m_0zswgb",
+          "m_1DDcpX",
+          "m_1mhPWZ",
+          "m_2ecA0j",
+          "m_2z2ikp",
+          "m_3IARcZ",
+          "m_3W1RrB",
+          "m_41dbVg",
+          "m_4DPCKn",
+          "m_4fKVwW"
+        ],
+        "secondary_unconfirmed": [
+          {
+            "provider_match_id": 562059,
+            "home_team_id": "t_4KTkpO",
+            "away_team_id": "t_18kSmS",
+            "kickoff_datetime_utc": "2027-01-01T12:30:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562049,
+            "home_team_id": "t_2LAIkv",
+            "away_team_id": "t_3KJoux",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562050,
+            "home_team_id": "t_4YyS8J",
+            "away_team_id": "t_1RYJBe",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562051,
+            "home_team_id": "t_35ZYcd",
+            "away_team_id": "t_19qFjE",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562053,
+            "home_team_id": "t_0S9tP7",
+            "away_team_id": "t_1xlP0n",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562054,
+            "home_team_id": "t_3RXU7k",
+            "away_team_id": "t_107Djm",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562055,
+            "home_team_id": "t_2GnleH",
+            "away_team_id": "t_1EHNP6",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562056,
+            "home_team_id": "t_45x9GW",
+            "away_team_id": "t_23E4u0",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562057,
+            "home_team_id": "t_2SNuEh",
+            "away_team_id": "t_2JTPLO",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562058,
+            "home_team_id": "t_1YgWVR",
+            "away_team_id": "t_3x7xvo",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562060,
+            "home_team_id": "t_4ACpEL",
+            "away_team_id": "t_4LT5Yy",
+            "kickoff_datetime_utc": "2027-01-01T15:00:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          },
+          {
+            "provider_match_id": 562052,
+            "home_team_id": "t_0VMURm",
+            "away_team_id": "t_17wRA8",
+            "kickoff_datetime_utc": "2027-01-01T17:30:00+00:00",
+            "status": "SCHEDULED",
+            "reason": "different_or_unconfirmed_kickoff"
+          }
+        ],
+        "source": "https://api.football-data.org/v4/competitions/ELC/matches?season=2026&dateFrom=2026-12-31&dateTo=2027-01-08",
+        "observed_at": "2026-12-31T22:21:04.852916+00:00"
       },
       "l_3FJFUl": {
         "season": "2026/2027",
@@ -95467,6 +95722,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "2de2ffb9721629cefe86d61aa5fd16b8cd1c46fd",
-  "archive_commit": "3c4c8b919b579b61fd1a56967985b3c9496bd4c5"
+  "source_commit": "441b0b415a770b4976364ac619d7254ad9d3a9b3",
+  "archive_commit": "38f894c61efa98598b6c13ab450c6aa78e74f59d"
 }
