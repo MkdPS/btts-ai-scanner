@@ -163,7 +163,7 @@ GENK_SOURCES = [
     ["https://fbref.com/en/squads/1e972a99/history/Genk-Stats-and-History","independent_secondary"],
 ]
 
-from . import south_africa_review, delegated_top_review, saudi_afc_review, china_continental_review, uae_top_review
+from . import south_africa_review, delegated_top_review, saudi_afc_review, china_continental_review, uae_top_review, afc_user_top3_exceptions
 
 
 def load(root):
@@ -176,6 +176,7 @@ def load(root):
     data["saudi_afc_review"] = saudi_afc_review.load(root)
     data["china_continental_review"] = china_continental_review.load(root)
     data["uae_top_review"] = uae_top_review.load(root)
+    data["afc_user_top3_exceptions"] = afc_user_top3_exceptions.load(root)
     return data
 
 
@@ -240,6 +241,8 @@ def verify(d, registry, cutoff):
     if registry.get("schema") != SCHEMA or d["division"] != 1:
         return None
     decision = d.get("recorded_decision")
+    if decision and decision.get("decision_reference") == afc_user_top3_exceptions.REF:
+        return afc_user_top3_exceptions.verify(d, registry.get("afc_user_top3_exceptions", {}), cutoff)
     if decision and decision.get("decision_reference") in (uae_top_review.WASL_REF,uae_top_review.USER_TOP3_REF):
         return uae_top_review.verify_user_review(d, registry.get("uae_top_review", {}), cutoff)
     if decision and decision.get("decision_reference") == south_africa_review.REF:
