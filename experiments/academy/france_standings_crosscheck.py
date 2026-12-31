@@ -660,6 +660,10 @@ def enrich(report,now,token=None,fetch=None,reference=None,previous=None,spec=FR
     # A provider-wide quota exhaustion stops new requests for the Paris day.
     # Preserve existing cached comparisons; do not retry an exhausted token.
     def blocked(container):
+        if spec.provider=="football_data":
+            from .independent_calendar_v3 import provider_blocked
+            if provider_blocked(container,now):
+                return True
         return isinstance(container,dict) and any(
             isinstance(record,dict) and record.get("day")==day and record.get("rate_limited") is True
             for record in (container.get(item.cache_key) for item in (*SPECS,*ALTERNATIVE_SPECS,*SPORTMONKS_SPECS) if item.provider==spec.provider))
