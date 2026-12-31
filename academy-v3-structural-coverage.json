@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2026-12-31T17:23:01.516164+00:00",
+  "updated_at": "2026-12-31T17:26:52.363046+00:00",
   "cache_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -106802,10 +106802,17 @@
         {
           "team_id": "t_04DXRm",
           "club": "Beijing Guoan",
-          "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP4",
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-31",
+            "decision_reference": "user_approved_five_d1_reviews_2026-12-31",
+            "league_id": "l_20pNSc",
+            "team_id": "t_04DXRm",
+            "season": "2026"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -106870,13 +106877,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
           "context_observations": [],
@@ -107040,10 +107043,10 @@
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "d2_review_evidence": null,
-          "certification_basis": null,
-          "decision_authority": null,
-          "certified_level": null,
-          "certified": false
+          "certification_basis": "user_approved_five_d1_reviews_2026-12-31",
+          "decision_authority": "explicit_user_approval",
+          "certified_level": "TOP4",
+          "certified": true
         },
         {
           "team_id": "t_04rFpy",
@@ -108356,10 +108359,17 @@
         {
           "team_id": "t_2pSgPK",
           "club": "Shanghai Shenhua",
-          "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "status": "certified",
+          "priority": "approved_decision",
+          "approved_level": "TOP4",
+          "user_expert_validation": {
+            "expert_classification": "TOP4",
+            "decision_date": "2026-12-31",
+            "decision_reference": "user_approved_five_d1_reviews_2026-12-31",
+            "league_id": "l_20pNSc",
+            "team_id": "t_2pSgPK",
+            "season": "2026"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -108424,13 +108434,9 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
+          "structural_pending": [],
           "documented_opponent": false,
-          "profile_resolved": false,
+          "profile_resolved": true,
           "documented_opponent_basis": null,
           "archived_market_count": 0,
           "context_observations": [],
@@ -108594,10 +108600,10 @@
           "division_transition_coverage_years": [],
           "division_transition_observations": [],
           "d2_review_evidence": null,
-          "certification_basis": null,
-          "decision_authority": null,
-          "certified_level": null,
-          "certified": false
+          "certification_basis": "user_approved_five_d1_reviews_2026-12-31",
+          "decision_authority": "explicit_user_approval",
+          "certified_level": "TOP4",
+          "certified": true
         },
         {
           "team_id": "t_2rZHg4",
@@ -110093,7 +110099,7 @@
         "identities_resolved": 16,
         "documented_opponents": 2,
         "automatic_hors_top": 0,
-        "resolved_profiles": 4,
+        "resolved_profiles": 6,
         "delegated_top": 1,
         "five_single_rank_years": 6,
         "five_consistent_stage_years": 0,
@@ -110102,7 +110108,7 @@
         "final_rank_market_review_ready": 6,
         "ten_official_final_years": 0,
         "sporting_screen": 1,
-        "approved_decisions": 1,
+        "approved_decisions": 3,
         "market_evidence": 14,
         "five_comparable_market_years": 6,
         "market_requirement_documented": 6,
@@ -111562,10 +111568,17 @@
         {
           "team_id": "t_2gdTKw",
           "club": "Al Shabab",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-31",
+            "decision_reference": "user_approved_five_d1_reviews_2026-12-31",
+            "league_id": "l_0Lpz1f",
+            "team_id": "t_2gdTKw",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -111644,14 +111657,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_five_d1_reviews_2026-12-31",
           "archived_market_count": 0,
           "context_observations": [
             {
@@ -114454,9 +114463,9 @@
       "observed_teams": 18,
       "coverage": {
         "identities_resolved": 18,
-        "documented_opponents": 4,
+        "documented_opponents": 5,
         "automatic_hors_top": 0,
-        "resolved_profiles": 7,
+        "resolved_profiles": 8,
         "delegated_top": 2,
         "five_single_rank_years": 8,
         "five_consistent_stage_years": 8,
@@ -116679,10 +116688,17 @@
         {
           "team_id": "t_1zLfCo",
           "club": "Rapid Bucureşti",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-31",
+            "decision_reference": "user_approved_five_d1_reviews_2026-12-31",
+            "league_id": "l_0kSJLz",
+            "team_id": "t_1zLfCo",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -116761,14 +116777,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_five_d1_reviews_2026-12-31",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [
@@ -118798,9 +118810,9 @@
       "observed_teams": 16,
       "coverage": {
         "identities_resolved": 16,
-        "documented_opponents": 3,
+        "documented_opponents": 4,
         "automatic_hors_top": 2,
-        "resolved_profiles": 6,
+        "resolved_profiles": 7,
         "delegated_top": 0,
         "five_single_rank_years": 7,
         "five_consistent_stage_years": 7,
@@ -127414,10 +127426,17 @@
         {
           "team_id": "t_1TNOYL",
           "club": "Al Jazira",
-          "status": "review_pending",
+          "status": "documented_opponent",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2026-12-31",
+            "decision_reference": "user_approved_five_d1_reviews_2026-12-31",
+            "league_id": "l_0aEfof",
+            "team_id": "t_1TNOYL",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2022,
@@ -127496,14 +127515,10 @@
             "missing_seasons": [],
             "source_independent_certification": false
           },
-          "structural_pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "independent_structural_certification"
-          ],
-          "documented_opponent": false,
-          "profile_resolved": false,
-          "documented_opponent_basis": null,
+          "structural_pending": [],
+          "documented_opponent": true,
+          "profile_resolved": true,
+          "documented_opponent_basis": "user_approved_five_d1_reviews_2026-12-31",
           "archived_market_count": 0,
           "context_observations": [],
           "european_qualification_coverage": [],
@@ -129951,9 +129966,9 @@
       "observed_teams": 14,
       "coverage": {
         "identities_resolved": 14,
-        "documented_opponents": 5,
+        "documented_opponents": 6,
         "automatic_hors_top": 0,
-        "resolved_profiles": 10,
+        "resolved_profiles": 11,
         "delegated_top": 2,
         "five_single_rank_years": 11,
         "five_consistent_stage_years": 11,
@@ -129991,471 +130006,10 @@
       "status": "scope_hold"
     }
   ],
-  "certified_clubs": 93,
-  "documented_opponents": 98,
-  "resolved_profiles": 191,
+  "certified_clubs": 95,
+  "documented_opponents": 101,
+  "resolved_profiles": 196,
   "priority_review_queue": [
-    {
-      "country": "AE",
-      "division": 1,
-      "league_id": "l_0aEfof",
-      "team_id": "t_1TNOYL",
-      "club": "Al Jazira",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": {
-        "archive": "docs/uae-afc-delegated-review-2026-12-29.json",
-        "reviewed_at": "2026-12-29",
-        "edition_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "observed_entries": [
-          {
-            "edition_start": 2022,
-            "entry": "AFC_CL",
-            "sources": [
-              "https://www.the-afc.com/en/club/afc_champions_league_elite/archive/2022.html",
-              "https://www.rsssf.org/tablesa/ascup2022.html",
-              "https://assets.the-afc.com/AFC_Cup_2022/Downloads/AFC-Cup%E2%84%A2-2022-Flowchart.pdf#page=1",
-              "https://www.the-afc.com/en/club/afc_champions_league/news/playoff_baniyas_uae_v_fc_nasaf_uzb_1.html"
-            ]
-          }
-        ],
-        "absence_is_not_proof": true,
-        "admission_use": false
-      },
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2022.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 21.51,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2021"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2023.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 25.84,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2022"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 8,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2024.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 25.82,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2023"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 7,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2025.html",
-            "market_rank": [
-              6,
-              6
-            ],
-            "market_eur_m": 33.21,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2024"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesu/uae2026.html",
-            "market_rank": [
-              1,
-              1
-            ],
-            "market_eur_m": 49.08,
-            "market_source_url": "https://www.transfermarkt.fr/uae-pro-league/startseite/wettbewerb/UAE1/saison_id/2025"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": []
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "review_triage": {
-        "status": "structural_exception_decision_required",
-        "admission_use": false,
-        "final_top_four_years": 2,
-        "market_top_four_years": 1,
-        "strong_exception_review_candidate": false
-      }
-    },
-    {
-      "country": "CN",
-      "division": 1,
-      "league_id": "l_20pNSc",
-      "team_id": "t_04DXRm",
-      "club": "Beijing Guoan",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": {
-        "archive": "docs/china-afc-delegated-review-2026-12-29.json",
-        "reviewed_at": "2026-12-29",
-        "edition_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "observed_entries": [
-          {
-            "edition_start": 2021,
-            "entry": "AFC_CL",
-            "sources": [
-              "https://www.the-afc.com/en/club/afc_champions_league/news/latest_update_on_afc_champions_league_east_1.html",
-              "https://www.the-afc.com/en/club/afc_champions_league/news/playoff_kaya_fc-iloilo_beat_shanghai_port_fc_to_create_afc_champions_league_history.html",
-              "https://www.rsssf.org/tablesa/ascup2021.html"
-            ]
-          },
-          {
-            "edition_start": 2025,
-            "entry": "AFC_CL2",
-            "sources": [
-              "https://www.the-afc.com/en/more/afc_competitions.html/news/afc-men%25E2%2580%2599s-club-competitions%25E2%2580%2599-202526-line-ups-revealed",
-              "https://assets.the-afc.com/2025-26_ACL_Elite/Download/Encl---1%29-ACL-Elite-LS---Draw-Results-%26-Match-Schedule.pdf#page=1"
-            ]
-          }
-        ],
-        "league_title_years": [
-          2009
-        ],
-        "title_source_url": "https://rsssf.org/tablesc/chinachamp.html",
-        "older_history": [
-          {
-            "season_start": 2016,
-            "rank": 5,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2016.html"
-          },
-          {
-            "season_start": 2017,
-            "rank": 9,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2017.html"
-          },
-          {
-            "season_start": 2018,
-            "rank": 4,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2018.html"
-          },
-          {
-            "season_start": 2019,
-            "rank": 2,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2019.html"
-          },
-          {
-            "season_start": 2020,
-            "rank": 3,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2020.html"
-          }
-        ],
-        "absence_is_not_proof": true,
-        "admission_use": false
-      },
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2021.html",
-            "market_rank": [
-              2,
-              2
-            ],
-            "market_eur_m": 33.73,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2020"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 7,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2022.html",
-            "market_rank": [
-              8,
-              8
-            ],
-            "market_eur_m": 9.15,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2021"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 6,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2023.html",
-            "market_rank": [
-              2,
-              2
-            ],
-            "market_eur_m": 29.25,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2022"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2024.html",
-            "market_rank": [
-              8,
-              8
-            ],
-            "market_eur_m": 11.31,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2023"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2025.html",
-            "market_rank": [
-              3,
-              3
-            ],
-            "market_eur_m": 14.01,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2024"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": []
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "review_triage": {
-        "status": "structural_exception_decision_required",
-        "admission_use": false,
-        "final_top_four_years": 2,
-        "market_top_four_years": 3,
-        "strong_exception_review_candidate": false
-      }
-    },
-    {
-      "country": "CN",
-      "division": 1,
-      "league_id": "l_20pNSc",
-      "team_id": "t_2pSgPK",
-      "club": "Shanghai Shenhua",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": {
-        "archive": "docs/china-afc-delegated-review-2026-12-29.json",
-        "reviewed_at": "2026-12-29",
-        "edition_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "observed_entries": [
-          {
-            "edition_start": 2024,
-            "entry": "AFC_CLE",
-            "sources": [
-              "https://www.the-afc.com/en/club/afc_champions_league_elite/news/aclelite_league_stage_hopefuls_learn_opponents.html",
-              "https://www.the-afc.com/en/club/afc_champions_league_two/news/entries_confirmed_for_afc_champions_league_two_2024-25.html",
-              "https://www.the-afc.com/en/club/afc_champions_league_elite.html/news/latest-update-on-afc-champions-league-elite%E2%84%A2"
-            ]
-          },
-          {
-            "edition_start": 2025,
-            "entry": "AFC_CLE",
-            "sources": [
-              "https://www.the-afc.com/en/more/afc_competitions.html/news/afc-men%25E2%2580%2599s-club-competitions%25E2%2580%2599-202526-line-ups-revealed",
-              "https://assets.the-afc.com/2025-26_ACL_Elite/Download/Encl---1%29-ACL-Elite-LS---Draw-Results-%26-Match-Schedule.pdf#page=1"
-            ]
-          }
-        ],
-        "league_title_years": [
-          1995
-        ],
-        "title_source_url": "https://rsssf.org/tablesc/chinachamp.html",
-        "older_history": [
-          {
-            "season_start": 2016,
-            "rank": 4,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2016.html"
-          },
-          {
-            "season_start": 2017,
-            "rank": 11,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2017.html"
-          },
-          {
-            "season_start": 2018,
-            "rank": 7,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2018.html"
-          },
-          {
-            "season_start": 2019,
-            "rank": 13,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2019.html"
-          },
-          {
-            "season_start": 2020,
-            "rank": 7,
-            "stage": "overall_final",
-            "source_url": "https://www.rsssf.org/tablesc/china2020.html"
-          }
-        ],
-        "absence_is_not_proof": true,
-        "admission_use": false
-      },
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 9,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2021.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 14.83,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2020"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 10,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2022.html",
-            "market_rank": [
-              4,
-              4
-            ],
-            "market_eur_m": 13.98,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2021"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2023.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 15.48,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2022"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 2,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2024.html",
-            "market_rank": [
-              4,
-              4
-            ],
-            "market_eur_m": 13.98,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2023"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 2,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesc/china2025.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 12.43,
-            "market_source_url": "https://www.transfermarkt.fr/chinese-super-league/startseite/wettbewerb/CSL/saison_id/2024"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": []
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "review_triage": {
-        "status": "structural_exception_decision_required",
-        "admission_use": false,
-        "final_top_four_years": 2,
-        "market_top_four_years": 2,
-        "strong_exception_review_candidate": false
-      }
-    },
     {
       "country": "DE",
       "division": 2,
@@ -131840,259 +131394,11 @@
         ],
         "market_not_proven_outside_top_four_years": []
       }
-    },
-    {
-      "country": "RO",
-      "division": 1,
-      "league_id": "l_0kSJLz",
-      "team_id": "t_1zLfCo",
-      "club": "Rapid Bucureşti",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": null,
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 9,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesr/roem2022.html",
-            "market_rank": [
-              7,
-              7
-            ],
-            "market_eur_m": 12.86,
-            "market_source_url": "https://www.transfermarkt.fr/superliga/startseite/wettbewerb/RO1/plus/?saison_id=2021"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesr/roem2023.html",
-            "market_rank": [
-              5,
-              5
-            ],
-            "market_eur_m": 19.05,
-            "market_source_url": "https://www.transfermarkt.fr/superliga/startseite/wettbewerb/RO1/plus/?saison_id=2022"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 6,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesr/roem2024.html",
-            "market_rank": [
-              2,
-              2
-            ],
-            "market_eur_m": 30.05,
-            "market_source_url": "https://www.transfermarkt.co.uk/liga-1/startseite/wettbewerb/RO1/saison_id/2023"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesr/roem2025.html",
-            "market_rank": [
-              3,
-              3
-            ],
-            "market_eur_m": 37,
-            "market_source_url": "https://www.transfermarkt.com/superliga/startseite/wettbewerb/RO1/saison_id/2024"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 5,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tablesr/roem2026.html",
-            "market_rank": [
-              4,
-              4
-            ],
-            "market_eur_m": 32.43,
-            "market_source_url": "https://www.transfermarkt.co.uk/liga-1/startseite/wettbewerb/RO1/saison_id/2025"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": [
-          {
-            "season_start": 2021,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://mail.kassiesa.net/uefa/history/qual2021.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-27",
-            "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-          },
-          {
-            "season_start": 2022,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://mail.kassiesa.net/uefa/history/qual2022.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-27",
-            "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-          },
-          {
-            "season_start": 2023,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://mail.kassiesa.net/uefa/history/qual2023.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-27",
-            "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-          },
-          {
-            "season_start": 2024,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://mail.kassiesa.net/uefa/history/qual2024.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-27",
-            "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-          },
-          {
-            "season_start": 2025,
-            "listed_qualified": false,
-            "entry_stage": null,
-            "source_url": "https://mail.kassiesa.net/uefa/history/qual2025.html",
-            "source_kind": "secondary_qualification_list",
-            "reviewed_date": "2026-12-27",
-            "archive": "docs/european-qualification-country-lists-2026-12-27.json"
-          }
-        ]
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "review_triage": {
-        "status": "structural_exception_decision_required",
-        "admission_use": false,
-        "final_top_four_years": 0,
-        "market_top_four_years": 3,
-        "strong_exception_review_candidate": false
-      }
-    },
-    {
-      "country": "SA",
-      "division": 1,
-      "league_id": "l_0Lpz1f",
-      "team_id": "t_2gdTKw",
-      "club": "Al Shabab",
-      "tier": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "independent_structural_certification"
-      ],
-      "missing_market_years": [],
-      "archived_afc_entry_evidence": null,
-      "archived_review_facts": {
-        "seasons": [
-          {
-            "season_start": 2021,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tabless/sau2022.html",
-            "market_rank": [
-              3,
-              3
-            ],
-            "market_eur_m": 38,
-            "market_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2021"
-          },
-          {
-            "season_start": 2022,
-            "division": 1,
-            "final_rank": 4,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tabless/sau2023.html",
-            "market_rank": [
-              4,
-              4
-            ],
-            "market_eur_m": 47.58,
-            "market_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2022"
-          },
-          {
-            "season_start": 2023,
-            "division": 1,
-            "final_rank": 8,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tabless/sau2024.html",
-            "market_rank": [
-              6,
-              6
-            ],
-            "market_eur_m": 56.63,
-            "market_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2023"
-          },
-          {
-            "season_start": 2024,
-            "division": 1,
-            "final_rank": 6,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tabless/sau2025.html",
-            "market_rank": [
-              6,
-              6
-            ],
-            "market_eur_m": 65.15,
-            "market_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2024"
-          },
-          {
-            "season_start": 2025,
-            "division": 1,
-            "final_rank": 13,
-            "final_stage": "overall_final",
-            "final_source_url": "https://www.rsssf.org/tabless/sau2026.html",
-            "market_rank": [
-              8,
-              8
-            ],
-            "market_eur_m": 40.67,
-            "market_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025"
-          }
-        ],
-        "admission_use": false,
-        "european_entry_coverage": []
-      },
-      "available_final_years": [
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "review_triage": {
-        "status": "structural_exception_decision_required",
-        "admission_use": false,
-        "final_top_four_years": 2,
-        "market_top_four_years": 2,
-        "strong_exception_review_candidate": false
-      }
     }
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 91,
+  "expert_validated_clubs": 96,
   "external_roster_inventory": {
     "mode": "documentary_only",
     "archive": "docs/external-d1-rosters-2026-12-30.json",
@@ -151802,12 +151108,12 @@
     },
     "coverage": {
       "identities_resolved": 425,
-      "documented_opponents": 98,
-      "resolved_profiles": 191,
+      "documented_opponents": 101,
+      "resolved_profiles": 196,
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 209,
-      "approved_decisions": 86,
+      "approved_decisions": 88,
       "market_evidence": 378,
       "five_comparable_market_years": 209,
       "market_requirement_documented": 209,
@@ -151838,5 +151144,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "9905ad572e59e2467b4d9e991a9e89ef28ac2b0d"
+  "archive_commit": "ed1f775f331ce5cbef2a9c664cca2f25a252a4ce"
 }
