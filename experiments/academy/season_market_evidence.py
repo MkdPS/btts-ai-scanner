@@ -437,6 +437,10 @@ DZ_ALIASES = {
 CONFIG[("MA",1)] = ("MAR1","morocco_d1_sporting_history.json",MA_ALIASES)
 CONFIG[("DZ",1)] = ("ALG1","algeria_d1_sporting_history.json",DZ_ALIASES)
 
+# Cymru Premier: exact national source names, no fuzzy matching.
+WA_ALIASES = {"Penybont FC":"Pen-y-Bont","Newtown AFC":"Newtown","Llanelli Town AFC":"Llanelli Town"}
+CONFIG[("WA",1)] = ("WAL1","wales_d1_sporting_history.json",WA_ALIASES)
+
 SUPPLEMENTAL_COMPETITIONS = {("CH",1): ("C2","Super League"), ("PT",1): ("PO2","Liga Portugal")}
 HOSTS = {"www.transfermarkt.at", "www.transfermarkt.com", "transfermarkt.com", "www.transfermarkt.fr",
          "www.transfermarkt.de", "www.transfermarkt.be", "www.transfermarkt.ch",
@@ -492,7 +496,7 @@ def compare(dataset, sporting):
         raise ValueError("Competition mismatch")
     if not parse_date(sporting.get("review_date")):
         raise ValueError("Unknown sporting archive review date")
-    if key in (("NO",1),("CY",1),("MA",1),("DZ",1)):
+    if key in (("NO",1),("CY",1),("MA",1),("DZ",1),("WA",1)):
         from .regional_d1_documentary import summarize
         summarize(sporting)
     if key in (("JP",1),("BR",1),("AR",1)):
