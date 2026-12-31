@@ -46,7 +46,7 @@ class Links(HTMLParser):
             self.anchor = None
 
 
-def parse(html, local):
+def parse(html, local, *, rank_only=False):
     archive = validate(local["standings"])
     by_name = {}
     for tid, row in archive.items():
@@ -66,7 +66,7 @@ def parse(html, local):
             require(name in by_name, "unknown_club")
             table.append(dict(team_id=by_name[name], rank=int(rank), points=int(pts),
                               played=int(played), wins=int(wins), draws=int(draws), losses=int(losses)))
-        else:
+        elif not rank_only:
             match = LABEL.fullmatch(label)
             result = RESULT.fullmatch(label)
             require(match is not None or result is not None, "non_prematch_or_unknown_card")
@@ -86,9 +86,10 @@ def parse(html, local):
                                  displayed_round=attrs["data-academy-round"])
     require(len(table)==18 and {r["team_id"] for r in table}==set(archive)
             and [r["rank"] for r in table]==list(range(1,19)), "incomplete_or_duplicate_table")
-    require(len(cards)==9 and len({c["official_fixture_id"] for c in cards})==9
-            and {c[k] for c in cards for k in ("home_team_id","away_team_id")}==set(archive),
-            "incomplete_or_duplicate_round")
+    if not rank_only:
+        require(len(cards)==9 and len({c["official_fixture_id"] for c in cards})==9
+                and {c[k] for c in cards for k in ("home_team_id","away_team_id")}==set(archive),
+                "incomplete_or_duplicate_round")
     differences = []
     for row in table:
         prior=archive[row["team_id"]]
@@ -117,7 +118,8 @@ def normalize_rendered_links(clubs, cards):
     """
     distinct = {}
     total_bytes = 0
-    for kind, anchors, expected in (("club", clubs, 18), ("match", cards, 9)):
+    kinds=(("club", clubs, 18),) if cards is None else (("club", clubs, 18), ("match", cards, 9))
+    for kind, anchors, expected in kinds:
         if not isinstance(anchors, list) or not expected <= len(anchors) <= expected * 4:
             raise ValueError("browser_extract_unavailable")
         for html in anchors:
@@ -173,7 +175,8 @@ def render_public_calendar():
                 clubs='main a[href^="/fr/club-sheet/l1_championship_club_"]:visible'
                 cards='main a[href^="/fr/match-sheet/l1_championship_match_"]:visible'
                 stage="visible_content"
-                page.wait_for_function(
+                try:
+                    page.wait_for_function(
                     """() => {
                         const visible = e => {
                             const style=window.getComputedStyle(e);
@@ -187,7 +190,18 @@ def render_public_calendar():
                         return links('main a[href^="/fr/club-sheet/l1_championship_club_"]').size === 18 &&
                                links('main a[href^="/fr/match-sheet/l1_championship_match_"]').size === 9;
                     }""",
-                    timeout=15000)
+                        timeout=15000)
+                except BrowserTimeout:
+                    # The same public page may expose a complete table but an
+                    # incomplete matchweek. Extract only that table; no retry
+                    # or additional browser request and no calendar proof.
+                    if page.url!=SOURCE:
+                        raise ValueError("browser_response_unavailable")
+                    club_anchors=page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)")
+                    try:
+                        return normalize_rendered_links(club_anchors,None)
+                    except ValueError:
+                        raise ValueError("browser_visible_content_timeout") from None
                 if page.url!=SOURCE:
                     raise ValueError("browser_response_unavailable")
                 stage="extract"
@@ -209,7 +223,12 @@ def render_public_calendar():
                     }
                     return copy.outerHTML;
                 })""")
-                return normalize_rendered_links(club_anchors, card_anchors)
+                try:
+                    return normalize_rendered_links(club_anchors, card_anchors)
+                except ValueError:
+                    # Do not let conflicting fixture cards suppress a wholly
+                    # consistent table. There is still no calendar proof.
+                    return normalize_rendered_links(club_anchors,None)
             finally:
                 browser.close()
     except ValueError:
@@ -336,6 +355,62 @@ def reuse_verified_slate(checkpoint, previous, local, stamp, now, scan_matches, 
         return None
 
 
+def rank_only_checkpoint(report, rows, local, stamp, now, registry, *, html=None, previous=None):
+    """Reuse a complete official table without certifying a matchweek.
+
+    The same-source observation must reconcile all 18 clubs to the current
+    completed-match archive. Only candidates with an independently verified
+    exact official fixture can use this narrower rank-only evidence.
+    """
+    from .context_v3 import verified_fixture
+    from .france_rank_evidence_v3 import freeze
+    try:
+        if registry is None:
+            return False
+        if html is not None:
+            table,_,diff=parse(html,local,rank_only=True)
+            if diff:
+                return False
+            observed=now
+        else:
+            prior=(previous or {}).get("france_rank_only_checkpoint")
+            if not isinstance(prior,dict) or prior.get("source")!=SOURCE or prior.get("season")!=local["season"]:
+                return False
+            observed=timestamp(prior.get("observed_at"))
+            if (not observed or not stamp<=observed<=now or observed.date()!=now.date()
+                    or timestamp(prior.get("archive_as_of"))!=stamp or now-stamp>timedelta(hours=24)):
+                return False
+            table=prior["standings"]
+        current=validate(local["standings"])
+        if (len(table)!=18 or len({v["team_id"] for v in table})!=18
+                or {v["team_id"] for v in table}!=set(current)
+                or [v["rank"] for v in table]!=list(range(1,19))
+                or any(any(type(v[k]) is not int or v[k]!=current[v["team_id"]][k]
+                           for k in ("points","played","wins","draws","losses"))
+                       or not current[v["team_id"]]["rank_min"]<=v["rank"]<=current[v["team_id"]]["rank_max"]
+                       for v in table)):
+            return False
+        report["france_rank_only_checkpoint"]=dict(source=SOURCE,season=local["season"],
+            archive_as_of=stamp.isoformat(),observed_at=observed.isoformat(),standings=table)
+        count=0
+        for row in rows:
+            ident=row["research_identity"]
+            if ident.get("season")!=local["season"]:
+                continue
+            hits=[c for c in registry.get("fixture_checks",[]) if c.get("match_id")==row.get("match_id")]
+            if len(hits)!=1 or not verified_fixture(row,hits[0],now):
+                continue
+            evidence=freeze(row,table,local,stamp,observed)
+            if evidence:
+                row["france_opponent_rank_evidence"]=evidence
+                count+=1
+        report["france_rank_only_research"]=dict(source=SOURCE,scope="opponent_rank_only",official_calendar_verified=False,
+            stake_verified=False,observed_at=observed.isoformat(),verified_rows=count,cache_hit=html is None)
+        return True
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return False
+
+
 def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None, registry=None, archive=None, previous=None):
     rows=[r for r in report.get("rows",[]) if (r.get("research_identity") or {}).get("league_id")==LEAGUE]
     from .france_partial_slate_v3 import retained_checkpoint
@@ -396,6 +471,7 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                 if isinstance(value,str) and value in FAILURE_CACHE_REASONS:
                     diag["previous_failure_reason"]=value
                     break
+            rank_only_checkpoint(report,rows,local,stamp,now,registry,previous=previous)
             return report
         stage="fetch"
         html=fetch_html()
@@ -409,13 +485,22 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
             if render_html is None and os.environ.get("ACADEMY_LFP_RENDERED")=="1":
                 render_html=render_public_calendar
             if render_html is None:
+                rank_only_checkpoint(report,rows,local,stamp,now,registry,html=html)
                 raise
             diag["raw_parse_reason"]=str(exc)
             diag["collection_mode"]="rendered_public_page"
             stage="render"
-            rendered=render_html()
+            try:
+                rendered=render_html()
+            except (ValueError,URLError,OSError,TimeoutError):
+                rank_only_checkpoint(report,rows,local,stamp,now,registry,html=html)
+                raise
             stage="rendered_parse"
-            table, cards, differences=parse(rendered,local)
+            try:
+                table, cards, differences=parse(rendered,local)
+            except ValueError:
+                rank_only_checkpoint(report,rows,local,stamp,now,registry,html=rendered)
+                raise
         else:
             diag["collection_mode"]="raw_html"
         stage="diagnostic"
