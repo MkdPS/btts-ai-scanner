@@ -6,6 +6,9 @@ from urllib.parse import urlparse
 CLUBS = {
     "Salzburg": ("AT", {"Salzburg", "RB Salzburg", "FC Salzburg"}),
     "Sturm Graz": ("AT", {"Sturm Graz", "SK Sturm Graz"}),
+    "Austria Wien": ("AT", {"Austria Wien", "FK Austria Wien"}),
+    "Rapid Wien": ("AT", {"Rapid Wien", "SK Rapid Wien"}),
+    "LASK": ("AT", {"LASK", "LASK Linz"}),
     "Aris Thessaloniki": ("GR", {"Aris Thessaloniki"}),
     "Beitar Jerusalem": ("IL", {"Beitar Jerusalem"}),
     "Beşiktaş": ("TR", {"Beşiktaş"}),
@@ -153,7 +156,7 @@ def load(root):
         add("Union SG",union["source"],e["review_date"],"2021/22","domestic","promotion",file)
     if union.get("europa_group_2022_23") is True:
         add("Union SG",union["source"],e["review_date"],"2022/23","UEL","group",file)
-    for file in ("priority-uefa-club-history-2026-12-26.json","priority-uefa-club-history-2026-12-27.json","priority-uefa-batch-history-2026-12-27.json", "es-de-uefa-batch-history-2026-12-28.json", "es-de-uefa-eight-history-2026-12-28.json", "fr-uefa-two-history-2026-12-28.json", "fr-it-nl-uefa-sixteen-history-2026-12-28.json", "six-leagues-uefa-three-top1-history-2026-12-29.json", "six-leagues-uefa-two-top2-history-2026-12-29.json", "six-leagues-uefa-four-regular-history-2026-12-29.json", "six-leagues-uefa-denmark-two-history-2026-12-29.json", "six-leagues-uefa-turkey-three-history-2026-12-29.json", "six-leagues-uefa-greece-israel-two-history-2026-12-29.json", "austria-uefa-two-history-2026-12-29.json"):
+    for file in ("priority-uefa-club-history-2026-12-26.json","priority-uefa-club-history-2026-12-27.json","priority-uefa-batch-history-2026-12-27.json", "es-de-uefa-batch-history-2026-12-28.json", "es-de-uefa-eight-history-2026-12-28.json", "fr-uefa-two-history-2026-12-28.json", "fr-it-nl-uefa-sixteen-history-2026-12-28.json", "six-leagues-uefa-three-top1-history-2026-12-29.json", "six-leagues-uefa-two-top2-history-2026-12-29.json", "six-leagues-uefa-four-regular-history-2026-12-29.json", "six-leagues-uefa-denmark-two-history-2026-12-29.json", "six-leagues-uefa-turkey-three-history-2026-12-29.json", "six-leagues-uefa-greece-israel-two-history-2026-12-29.json", "austria-uefa-two-history-2026-12-29.json", "austria-uefa-three-history-2026-12-31.json"):
         h = json.loads((root/"docs"/file).read_text())
         if h.get("schema")!="academy-uefa-club-history-v1":
             raise ValueError("Invalid UEFA history archive")
@@ -161,6 +164,35 @@ def load(root):
             if row.get("competition") not in ("UCL","UEL","UECL"):
                 raise ValueError("Invalid European competition")
             add(row["club"],row["source"],h["review_date"],row["season"],row["competition"],row["status"],file)
+    # Reviewed Austrian nonparticipation and title facts are kept distinct
+    # from competition campaigns. Only these explicitly bound sources qualify.
+    file = "austria-uefa-three-history-2026-12-31.json"
+    h = json.loads((root/"docs"/file).read_text())
+    if h.get("production_activation") is not False or h.get("review_date") != "2026-12-31":
+        raise ValueError("Invalid Austrian documentary review")
+    absence_sources = {
+        ("LASK","2022/23"): "https://www.uefa.com/uefaeuropaleague/news/0254-0e99d1927920-f37ee8bf2534-1000--club-facts-lask/",
+        ("LASK","2025/26"): "https://www.lask.at/de/m/news/lask-scheitert-im-europacup-play-off",
+    }
+    for row in h["documented_nonparticipation"]:
+        if absence_sources.get((row["club"],row["season"])) != row["source"]:
+            raise ValueError("Invalid Austrian absence evidence")
+        country, aliases = CLUBS[row["club"]]
+        output.append(dict(country=country,aliases=sorted(aliases),season_start=year(row["season"]),
+            competition="UEFA",status="documented_nonparticipation",source_url=row["source"],
+            review_date=h["review_date"],archive=file))
+    title_sources = {
+        "Austria Wien": (24,2021,"https://www.uefa.com/uefaconferenceleague/news/0278-15f6116adc2c-a16bcb798ad8-1000--austria-wien-facts/"),
+        "Rapid Wien": (32,2021,"https://www.uefa.com/uefaconferenceleague/news/0277-158ca3fa7567-2f20deec5171-1000--club-facts-rapid-wien/"),
+        "LASK": (2,2026,"https://www.lask.at/de/m/club"),
+    }
+    for row in h["historical_titles"]:
+        if title_sources.get(row["club"]) != (row["titles"],row["through_year"],row["source"]):
+            raise ValueError("Invalid Austrian title evidence")
+        country, aliases = CLUBS[row["club"]]
+        output.append(dict(country=country,aliases=sorted(aliases),competition="domestic",
+            status="historical_title_total",titles=row["titles"],through_year=row["through_year"],
+            source_url=row["source"],review_date=h["review_date"],archive=file))
     # Continental evidence is explicit; CAF is not UEFA and cannot trigger an
     # existing European certification or silently count as a UEFA campaign.
     file = "priority-caf-club-history-2026-12-27.json"
