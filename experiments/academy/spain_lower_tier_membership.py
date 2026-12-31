@@ -34,8 +34,17 @@ GROUPS = (
 )
 
 
+# Current D1 clubs with positive historical third-tier records.
+D1_GROUPS = (
+    (2021, 3, "1", None, ("Deportivo A Coruña", "Racing Santander")),
+    (2022, 3, "1", None, ("Deportivo A Coruña",)),
+    (2023, 3, "1", None, ("Deportivo A Coruña",)),
+    (2023, 3, "2", None, ("Málaga",)),
+)
+
+
 def evidence(country, division, name, years, cutoff, existing_path):
-    if (country, division) != ("ES", 2):
+    if country != "ES" or division not in (1, 2):
         return []
     try:
         if date.fromisoformat(cutoff) < date.fromisoformat(REVIEWED):
@@ -48,6 +57,6 @@ def evidence(country, division, name, years, cutoff, existing_path):
               league="Primera Federación" if tier == 3 else "Segunda Federación",
               group=group, source_type="official_final_table" if official else "secondary_final_table",
               source_url=official or SOURCES[year], reviewed_date=REVIEWED, admission_use=False)
-         for year, tier, group, official, clubs in GROUPS
+         for year, tier, group, official, clubs in (GROUPS if division == 2 else D1_GROUPS)
          if year in years and year not in known and name in clubs),
         key=lambda row: row["season_start"])

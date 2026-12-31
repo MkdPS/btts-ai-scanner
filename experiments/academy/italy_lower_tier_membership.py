@@ -1,4 +1,4 @@
-"""Reviewed Italian Serie C membership, documentary only.
+"""Reviewed Italian Serie C and Serie D membership, documentary only.
 
 Positive membership evidence does not establish a final rank, market value,
 promotion equivalence or eligibility. Exact observed D2 names only; known
@@ -27,8 +27,15 @@ GROUPS = (
 )
 
 
+# Arezzo's two earlier seasons; source explicitly identifies tier and group.
+SERIE_D = (
+    (2021, "https://www.national-football-teams.com/club/22786/2022_1/Ss_Arezzo.html"),
+    (2022, "https://www.national-football-teams.com/club/22786/2022_1/Ss_Arezzo.html"),
+)
+
+
 def evidence(country, division, name, years, cutoff, existing_path):
-    """Only add a positive third-tier membership to a missing path year."""
+    """Only add a positive lower-tier membership to a missing path year."""
     if (country, division) != ("IT", 2):
         return []
     try:
@@ -44,4 +51,10 @@ def evidence(country, division, name, years, cutoff, existing_path):
         result.append(dict(season_start=year, division=3, league="Serie C",
                            group=group, source_type=source_type, source_url=url,
                            reviewed_date=REVIEWED, admission_use=False))
+    if name == "Arezzo":
+        for year, url in SERIE_D:
+            if year in years and year not in known:
+                result.append(dict(season_start=year, division=4, league="Serie D",
+                                   group="E", source_type="secondary_documentary_table", source_url=url,
+                                   reviewed_date=REVIEWED, admission_use=False))
     return sorted(result, key=lambda row: row["season_start"])
