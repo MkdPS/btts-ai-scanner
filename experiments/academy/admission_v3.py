@@ -15,6 +15,7 @@ from .protocol import evidence_ok, claim
 from .protocol_v3 import TOP_CONTEXT, LDEM_CONTEXT, stake, outcome
 from .context_v3 import disparity, official_context, verified_fixture
 from .qualitative_context_v3 import evaluate as evaluate_qualitative
+from . import automation_status_v3
 
 PROTOCOL="academy-v3-prospective"
 FACTS={
@@ -193,6 +194,7 @@ def empty():
 def validate(state):
     if state.get("protocol")!=PROTOCOL or not isinstance(state.get("observations"),dict):
         raise ValueError("Invalid V3 state; never reset")
+    automation_status_v3.validate_rechecks(state)
     for k,item in state["observations"].items():
         at=timestamp(item.get("admitted_at"))
         if not at or key(item["row"])!=k or not decide(item["row"],item["review"],at):
@@ -244,6 +246,7 @@ def build(state,work,reviews,archive,now):
             queue.append(item)
     queue.sort(key=lambda r: (REVIEW_STAGES.index(r["review_stage"]),
         r["stake_research_status"] in ("outside_approved_gap","outside_reviewed_gaps_only"), r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
+    automation_status_v3.update_rechecks(state,work,active,fresh,now)
     validate(state)
     a=list(archive.values()) if isinstance(archive,dict) else archive
     result=[]
@@ -251,8 +254,11 @@ def build(state,work,reviews,archive,now):
         r=p["row"]; score=score_for(r,a,now)
         item={v:r[v] for v in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division")}
         item.update(admitted_at=p["admitted_at"],outcome=outcome(r["method"],r["side"],score),final_score=score,current_verified=k in active)
+        item["prematch_recheck"]=automation_status_v3.check_status(k,r,state,now)
         result.append(item)
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",
+                prematch_control=dict(window_minutes=60,cutoff_minutes=10,extra_api_calls=0,
+                    source="existing_scanner_cycle",fresh_scan=fresh),performance=automation_status_v3.performance(result),
                 scan_generated_at=work.get("scan_generated_at"),history_generated_at=work.get("history_generated_at"),
                 production_selections=0,rows=result,queue=queue,review_triage=review_triage(queue) if fresh else None,stats_collector=work.get("stats_collector") if fresh else None,stake_gap_research=work.get("stake_gap_research") if fresh else None,
                 counts=work.get("counts",{}) if fresh else None,official_table_crosscheck=work.get("official_table_crosscheck") if fresh else None,france_table_crosscheck=work.get("france_table_crosscheck") if fresh else None,england_table_crosscheck=work.get("england_table_crosscheck") if fresh else None,spain_table_crosscheck=work.get("spain_table_crosscheck") if fresh else None,germany_table_crosscheck=work.get("germany_table_crosscheck") if fresh else None,italy_table_crosscheck=work.get("italy_table_crosscheck") if fresh else None,portugal_table_crosscheck=work.get("portugal_table_crosscheck") if fresh else None,belgium_table_crosscheck=work.get("belgium_table_crosscheck") if fresh else None,switzerland_table_crosscheck=work.get("switzerland_table_crosscheck") if fresh else None,denmark_table_crosscheck=work.get("denmark_table_crosscheck") if fresh else None,netherlands_table_crosscheck=work.get("netherlands_table_crosscheck") if fresh else None,championship_table_crosscheck=work.get("championship_table_crosscheck") if fresh else None,france_official_calendar=work.get("france_official_calendar") if fresh else None,context_coverage=work.get("context_coverage") if fresh else None,qualitative_coverage=work.get("qualitative_coverage") if fresh else None,official_round_collection=work.get("official_round_collection") if fresh else None,targeted_calendar_collection=work.get("targeted_calendar_collection") if fresh else None,structural_target_priorities=work.get("structural_target_priorities",[]) if fresh else [],structural_opponent_priorities=work.get("structural_opponent_priorities",[]) if fresh else [])
