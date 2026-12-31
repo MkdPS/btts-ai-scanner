@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T09:31:46.912764+00:00",
+  "updated_at": "2026-12-31T09:37:24.712976+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -11996,7 +11996,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T09:31:46.912764+00:00",
+        "reviewed_at": "2026-12-31T09:37:24.712976+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -12022,6 +12022,44 @@
             "decision": null
           }
         }
+      },
+      "stake_gap_precheck": {
+        "status": "outside_reviewed_gaps_only",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_1LMdEO",
+        "season": "2026/2027",
+        "target_team_id": "t_1MaGFI",
+        "target_points": 29,
+        "target_rank_min": 4,
+        "target_rank_max": 4,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 22,
+            "gap_eligible": false
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 10,
+            "direction": "defend",
+            "gap_points": 8,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
+        "rules_basis": "official_title_and_direct_survival_only",
+        "direct_competitor_ids": [
+          "t_33JOEX"
+        ],
+        "table_source": "https://spfl.co.uk/league/premiership/table",
+        "observed_at": "2026-12-31T09:23:00+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "official_table_reconciled",
+        "reviewed_administrative_clubs": []
       },
       "complementary": {
         "home": {
@@ -20073,6 +20111,42 @@
             "known_levels": 3
           }
         }
+      },
+      "stake_gap_precheck": {
+        "status": "outside_reviewed_gaps_only",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_1LMdEO",
+        "season": "2026/2027",
+        "target_team_id": "t_2UPrdj",
+        "target_points": 39,
+        "target_rank_min": 3,
+        "target_rank_max": 3,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 12,
+            "gap_eligible": false
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 10,
+            "direction": "defend",
+            "gap_points": 18,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf",
+        "rules_basis": "official_title_and_direct_survival_only",
+        "direct_competitor_ids": [],
+        "table_source": "https://spfl.co.uk/league/premiership/table",
+        "observed_at": "2026-12-31T09:23:00+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "official_table_reconciled",
+        "reviewed_administrative_clubs": []
       },
       "complementary": {
         "home": {
@@ -30199,6 +30273,84 @@
           }
         }
       },
+      "stake_gap_precheck": {
+        "status": "outside_reviewed_gaps_only",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "target_team_id": "t_3t6spd",
+        "target_points": 18,
+        "target_rank_min": 12,
+        "target_rank_max": 12,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 17,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 6,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "gain",
+            "gap_points": 5,
+            "gap_eligible": false
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "gain",
+            "gap_points": 5,
+            "gap_eligible": false
+          },
+          {
+            "kind": "conference",
+            "boundary_rank": 6,
+            "direction": "gain",
+            "gap_points": 5,
+            "gap_eligible": false
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 15,
+            "direction": "defend",
+            "gap_points": 5,
+            "gap_eligible": false
+          },
+          {
+            "kind": "playoff",
+            "boundary_rank": 16,
+            "direction": "defend",
+            "gap_points": 7,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "direct_competitor_ids": [
+          "t_0EMLtg",
+          "t_0GDAiO",
+          "t_0QUJ2Y",
+          "t_38NVJO"
+        ],
+        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
+        "observed_at": "2026-12-31T03:49:58.543752+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "independent_api_reconciled",
+        "reviewed_administrative_clubs": [
+          "t_2s2eyG"
+        ]
+      },
       "complementary": {
         "home": {
           "match_ids": [
@@ -32354,6 +32506,88 @@
           }
         }
       },
+      "stake_gap_precheck": {
+        "status": "potential_gap_calendar_required",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "target_team_id": "t_0QUJ2Y",
+        "target_points": 20,
+        "target_rank_min": 10,
+        "target_rank_max": 11,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 15,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 4,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "gain",
+            "gap_points": 3,
+            "gap_eligible": true
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "gain",
+            "gap_points": 3,
+            "gap_eligible": true
+          },
+          {
+            "kind": "conference",
+            "boundary_rank": 6,
+            "direction": "gain",
+            "gap_points": 3,
+            "gap_eligible": true
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 15,
+            "direction": "defend",
+            "gap_points": 7,
+            "gap_eligible": false
+          },
+          {
+            "kind": "playoff",
+            "boundary_rank": 16,
+            "direction": "defend",
+            "gap_points": 9,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "direct_competitor_ids": [
+          "t_0EMLtg",
+          "t_0tnX1I",
+          "t_0xMlRV",
+          "t_13gLEF",
+          "t_2lHmy6",
+          "t_38NVJO",
+          "t_3Ng6PH",
+          "t_3t6spd"
+        ],
+        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
+        "observed_at": "2026-12-31T03:49:58.543752+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "independent_api_reconciled",
+        "reviewed_administrative_clubs": [
+          "t_2s2eyG"
+        ]
+      },
       "complementary": {
         "home": {
           "match_ids": [
@@ -34505,6 +34739,103 @@
             "known_levels": 4
           }
         }
+      },
+      "stake_gap_precheck": {
+        "status": "potential_gap_calendar_required",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "target_team_id": "t_13gLEF",
+        "target_points": 23,
+        "target_rank_min": 4,
+        "target_rank_max": 6,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 12,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 1,
+            "gap_eligible": true
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "defend",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "gain",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "defend",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "gain",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "conference",
+            "boundary_rank": 6,
+            "direction": "defend",
+            "gap_points": 1,
+            "gap_eligible": true
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 15,
+            "direction": "defend",
+            "gap_points": 10,
+            "gap_eligible": false
+          },
+          {
+            "kind": "playoff",
+            "boundary_rank": 16,
+            "direction": "defend",
+            "gap_points": 12,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "direct_competitor_ids": [
+          "t_0EMLtg",
+          "t_0LMnwp",
+          "t_0QUJ2Y",
+          "t_0tnX1I",
+          "t_0xMlRV",
+          "t_2lHmy6",
+          "t_2s2eyG",
+          "t_38NVJO",
+          "t_3Ng6PH"
+        ],
+        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
+        "observed_at": "2026-12-31T03:49:58.543752+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "independent_api_reconciled",
+        "reviewed_administrative_clubs": [
+          "t_2s2eyG"
+        ]
       },
       "complementary": {
         "home": {
@@ -37171,6 +37502,103 @@
             "decision": null
           }
         }
+      },
+      "stake_gap_precheck": {
+        "status": "potential_gap_calendar_required",
+        "admission_use": false,
+        "calendar_verified": false,
+        "stake_verified": false,
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "target_team_id": "t_0xMlRV",
+        "target_points": 23,
+        "target_rank_min": 4,
+        "target_rank_max": 6,
+        "reviewed_boundaries": [
+          {
+            "kind": "title",
+            "boundary_rank": 1,
+            "direction": "gain",
+            "gap_points": 12,
+            "gap_eligible": false
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 3,
+            "direction": "gain",
+            "gap_points": 1,
+            "gap_eligible": true
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "defend",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "champions_league",
+            "boundary_rank": 4,
+            "direction": "gain",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "defend",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "europa",
+            "boundary_rank": 5,
+            "direction": "gain",
+            "gap_points": 0,
+            "gap_eligible": true
+          },
+          {
+            "kind": "conference",
+            "boundary_rank": 6,
+            "direction": "defend",
+            "gap_points": 1,
+            "gap_eligible": true
+          },
+          {
+            "kind": "survival",
+            "boundary_rank": 15,
+            "direction": "defend",
+            "gap_points": 10,
+            "gap_eligible": false
+          },
+          {
+            "kind": "playoff",
+            "boundary_rank": 16,
+            "direction": "defend",
+            "gap_points": 12,
+            "gap_eligible": false
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "direct_competitor_ids": [
+          "t_0EMLtg",
+          "t_0LMnwp",
+          "t_0QUJ2Y",
+          "t_0tnX1I",
+          "t_13gLEF",
+          "t_2lHmy6",
+          "t_2s2eyG",
+          "t_38NVJO",
+          "t_3Ng6PH"
+        ],
+        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
+        "observed_at": "2026-12-31T03:49:58.543752+00:00",
+        "archive_as_of": "2026-12-31T02:56:42.963877+00:00",
+        "basis": "independent_api_reconciled",
+        "reviewed_administrative_clubs": [
+          "t_2s2eyG"
+        ]
       },
       "complementary": {
         "home": {
@@ -71016,7 +71444,7 @@
     "ldem_D1": 5,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T09:31:19.739131+00:00",
+  "scan_generated_at": "2026-12-31T09:36:59.524413+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -78653,14 +79081,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78979,14 +79407,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79276,14 +79704,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79547,14 +79975,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -79844,14 +80272,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80115,14 +80543,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80386,14 +80814,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -80735,14 +81163,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -81004,14 +81432,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -81193,14 +81621,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T09:31:46.912764+00:00",
+      "checked_at": "2026-12-31T09:37:24.712976+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -81236,7 +81664,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -81602,7 +82030,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T09:31:46.912764+00:00",
+    "observed_at": "2026-12-31T09:37:24.712976+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -81639,17 +82067,19 @@
         }
       ]
     },
-    "raw_parse_reason": "incomplete_or_duplicate_table",
-    "collection_mode": "rendered_public_page",
-    "failure_stage": "render",
-    "reason": "browser_visible_content_timeout",
+    "collection_mode": "failed_daily_cache",
+    "cache_hit": true,
+    "source_observed_at": "2026-12-31T09:31:46.912764+00:00",
     "failure_attempt": {
       "policy": "lfp_daily_failure_v1",
       "day": "2026-12-31",
       "season": "2026/2027",
       "observed_at": "2026-12-31T09:31:46.912764+00:00",
       "prematch_match_ids": []
-    }
+    },
+    "failure_stage": "render",
+    "reason": "daily_failure_attempt_consumed",
+    "previous_failure_reason": "browser_visible_content_timeout"
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -82140,6 +82570,13 @@
       "first_kickoff": "2027-01-04T19:45:00Z"
     }
   ],
+  "stake_gap_research": {
+    "admission_use": false,
+    "counts": {
+      "outside_reviewed_gaps_only": 3,
+      "potential_gap_calendar_required": 3
+    }
+  },
   "stats_collector": {
     "status": "ready",
     "attempted_this_run": 0,
@@ -82158,6 +82595,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "b57e9f8d0dfd77f893cadfa4611c5974b08d8a61",
-  "archive_commit": "3d4d0f845f0690e568affdb87f4c1e28cd27054a"
+  "source_commit": "21e12e3fb55d042a113391e61c67d8b56bb06522",
+  "archive_commit": "e41775544e480904076034baf0193b39eba8733a"
 }
