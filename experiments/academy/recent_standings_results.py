@@ -1,5 +1,7 @@
 """Strict same-day supplement for official standings only; no archive writes."""
 import json
+from datetime import timedelta
+from hashlib import sha256
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener
 from .complementary_v3 import NoRedirect
@@ -72,7 +74,33 @@ def _apply(local,official,results,affected):
     return all(all(row[k]==official[i][k] for k in row) for i,row in reconstructed.items())
 
 
-def reconcile_recent(local,official,cache,table,now,fetch=None,api_key=None):
+def _fingerprint(local, official, day, season):
+    fields=("played","goal_difference","points")
+    values=[(i, [local[i][k] for k in fields], [official[i][k] for k in fields]) for i in sorted(local)]
+    return sha256(json.dumps([day,season,values],separators=(",",":")).encode()).hexdigest()
+
+
+def _cached_results(record, day, season, teams):
+    rows=record.get("results")
+    if not isinstance(rows,list) or not 1<=len(rows)<=6:
+        return None
+    ids=set()
+    for r in rows:
+        if not isinstance(r,dict):
+            return None
+        mid=r.get("provider_match_id")
+        if (not isinstance(mid,str) or not mid or mid in ids
+                or r.get("date")!=day or r.get("season")!=season
+                or any(not isinstance(r.get(k),str) or r[k] not in teams for k in ("home_team_id","away_team_id"))
+                or r["home_team_id"]==r["away_team_id"]
+                or any(type(r.get(k)) is not int or r[k]<0 for k in ("score_home","score_away"))
+                or r.get("sources")!=[PROVIDER_SOURCE]):
+            return None
+        ids.add(mid)
+    return rows
+
+
+def reconcile_recent(local,official,cache,table,now,fetch=None,api_key=None,*,previous=None,attempt=None,priority_since=None):
     """Only permit same-day additions which exactly explain the whole official table."""
     stamp=timestamp(table.get("as_of")); day=now.date().isoformat(); season=table.get("season")
     if not stamp or stamp.date()!=now.date() or stamp>now or set(local)!=set(official) or len(local)!=12:return None
@@ -85,9 +113,34 @@ def reconcile_recent(local,official,cache,table,now,fetch=None,api_key=None):
               and teams.get(r["home_team_id"],{}).get("team_name")==r["home_name"] and teams.get(r["away_team_id"],{}).get("team_name")==r["away_name"]]
     if reviewed and _apply(local,official,reviewed,affected):
         return dict(status="reconciled",scope="standings_only",source="independently_reviewed_final_result",results=reviewed,affected_team_ids=sorted(affected),checked_at=now.isoformat())
+    # Identical same-day table differences should not download the full
+    # season again on each scanner cycle. Never reuse raw provider bodies.
+    signature=_fingerprint(local,official,day,season)
+    if isinstance(previous,dict) and previous.get("fingerprint")==signature:
+        observed=timestamp(previous.get("observed_at"))
+        if observed and observed<=now and observed.date()==now.date():
+            if previous.get("status")=="reconciled":
+                results=_cached_results(previous,day,season,teams)
+                if results and _apply(local,official,results,affected):
+                    if attempt is not None:
+                        attempt.update(fingerprint=signature,observed_at=observed.isoformat(),
+                            status="reconciled",results=results,cache_hit=True)
+                    return dict(status="reconciled",scope="standings_only",
+                        source="PitchAPI finished scores crosschecked against SPFL",results=results,
+                        affected_team_ids=sorted(affected),checked_at=observed.isoformat(),cache_hit=True)
+            elif (previous.get("status")=="unreconciled" and now-observed<timedelta(hours=2)
+                    and not (priority_since and observed<priority_since<=now)):
+                if attempt is not None:
+                    attempt.update(fingerprint=signature,observed_at=observed.isoformat(),
+                        status="unreconciled",cache_hit=True)
+                return None
     if not api_key or fetch is None:return None
+    if attempt is not None:
+        attempt.update(fingerprint=signature,observed_at=now.isoformat(),status="unreconciled",cache_hit=False)
     try:
         results=_provider_results(fetch(season,api_key),day,season,teams)
         if not _apply(local,official,results,affected):return None
     except (ValueError,TypeError,KeyError,AttributeError,OSError):return None
+    if attempt is not None:
+        attempt.update(status="reconciled",results=results)
     return dict(status="reconciled",scope="standings_only",source="PitchAPI finished scores crosschecked against SPFL",results=results,affected_team_ids=sorted(affected),checked_at=now.isoformat())

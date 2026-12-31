@@ -182,7 +182,6 @@ def main():
     from .structural_dossiers_v3 import enrich
     enrich(result, cache, scope, now)
     from . import official_standings_v3
-    official_standings_v3.enrich(result,cache,now,api_key=os.environ.get("PITCHAPI_API_KEY"))
     from . import france_calendar_v3
     from . import context_v3, official_fixtures_v3
     registry=context_v3.merge_registries(context_v3.load(args.official_context),context_v3.load(args.official_context_refresh))
@@ -192,6 +191,7 @@ def main():
             previous=json.loads(args.report.read_text())
         except (OSError,ValueError):
             pass
+    official_standings_v3.enrich(result,cache,now,api_key=os.environ.get("PITCHAPI_API_KEY"),previous=previous)
     from . import france_standings_crosscheck
     for spec in france_standings_crosscheck.SPECS:
         france_standings_crosscheck.enrich(result,now,token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"),previous=previous,spec=spec)
