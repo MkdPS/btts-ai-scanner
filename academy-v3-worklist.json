@@ -1,2814 +1,9 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2026-12-31T14:50:35.863395+00:00",
+  "updated_at": "2026-12-31T15:45:29.048308+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
-    {
-      "match_id": "m_2nJT9a",
-      "league": "Saudi Pro League",
-      "home_team": "Al Kholood",
-      "away_team": "Al Hazem",
-      "kickoff_datetime_utc": "2026-12-31T15:10:00Z",
-      "research_identity": {
-        "league_id": "l_0Lpz1f",
-        "season": "2026/2027",
-        "home_team_id": "t_1LMW5W",
-        "away_team_id": "t_47e0om"
-      },
-      "method": "ldem",
-      "side": "away",
-      "division": 1,
-      "flags": {
-        "favorite_previous_setback": true,
-        "favorite_conceded_two_away": true,
-        "favorite_scored_four_of_five": true,
-        "outsider_wins_gt_losses": true,
-        "outsider_seven_goals": true,
-        "outsider_scored_four_of_five": true,
-        "outsider_scored_two_home": true
-      },
-      "status": "factual_pass_context_not_certified",
-      "missing": [
-        "approved_structural_levels",
-        "league_fixture_verification",
-        "relative_strength",
-        "stake",
-        "outsider_offensive_behaviour"
-      ],
-      "recent_match_ids": {
-        "home": [
-          "m_0GnKag",
-          "m_3xKVtz",
-          "m_1dSJTb",
-          "m_1LTWmd",
-          "m_2ABZa5"
-        ],
-        "away": [
-          "m_3uEX3L",
-          "m_2oM7SE",
-          "m_0dDDc2",
-          "m_01wwTB",
-          "m_3wJ89U"
-        ]
-      },
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-30",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_0GnKag",
-                "date": "2026-11-27",
-                "venue": "home",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3xKVtz",
-                "date": "2026-12-04",
-                "venue": "away",
-                "opponent_id": "t_2jwuK5",
-                "opponent_name": "Neom SC",
-                "goals_for": 3,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1dSJTb",
-                "date": "2026-12-07",
-                "venue": "away",
-                "opponent_id": "t_4B7gJT",
-                "opponent_name": "Abha",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1LTWmd",
-                "date": "2026-12-11",
-                "venue": "home",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2ABZa5",
-                "date": "2026-12-16",
-                "venue": "away",
-                "opponent_id": "t_1QQ2Rd",
-                "opponent_name": "Al Fateh FC",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 6,
-            "scored_matches": 5,
-            "conceded_matches": 5,
-            "win": 3,
-            "draw": 2,
-            "loss": 0
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_3lY8uI",
-                "date": "2026-09-09",
-                "venue": "home",
-                "opponent_id": "t_2gdTKw",
-                "opponent_name": "Al Shabab",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4CtDvN",
-                "date": "2026-10-09",
-                "venue": "home",
-                "opponent_id": "t_398m23",
-                "opponent_name": "Al Qadsiah",
-                "goals_for": 0,
-                "goals_against": 5,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0rzjtH",
-                "date": "2026-10-24",
-                "venue": "home",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0GnKag",
-                "date": "2026-11-27",
-                "venue": "home",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1LTWmd",
-                "date": "2026-12-11",
-                "venue": "home",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 6,
-            "goals_against": 12,
-            "scored_matches": 3,
-            "conceded_matches": 5,
-            "win": 2,
-            "draw": 1,
-            "loss": 2
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_3uEX3L",
-                "date": "2026-10-29",
-                "venue": "away",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2oM7SE",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_3sZ7Ha",
-                "opponent_name": "Al Nassr FC",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP2",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0dDDc2",
-                "date": "2026-12-05",
-                "venue": "away",
-                "opponent_id": "t_1nhtp3",
-                "opponent_name": "Al Riyadh",
-                "goals_for": 6,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_01wwTB",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3wJ89U",
-                "date": "2026-12-15",
-                "venue": "home",
-                "opponent_id": "t_398m23",
-                "opponent_name": "Al Qadsiah",
-                "goals_for": 1,
-                "goals_against": 6,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 15,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 0,
-            "loss": 4
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_28es0k",
-                "date": "2026-09-11",
-                "venue": "away",
-                "opponent_id": "t_11bUft",
-                "opponent_name": "Al Ahli",
-                "goals_for": 1,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_43CxLb",
-                "date": "2026-10-19",
-                "venue": "away",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3uEX3L",
-                "date": "2026-10-29",
-                "venue": "away",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0dDDc2",
-                "date": "2026-12-05",
-                "venue": "away",
-                "opponent_id": "t_1nhtp3",
-                "opponent_name": "Al Riyadh",
-                "goals_for": 6,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_01wwTB",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 12,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 0,
-            "loss": 4
-          }
-        }
-      },
-      "history_refresh_required": false,
-      "same_day_archived_ids": [],
-      "complementary_status": "descriptive_only",
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-31T02:56:42.963877+00:00",
-        "target": {
-          "team_id": "t_47e0om",
-          "team_name": "Al Hazem",
-          "played": 16,
-          "wins": 3,
-          "draws": 4,
-          "losses": 9,
-          "goals_for": 22,
-          "goals_against": 31,
-          "points": 13,
-          "sporting_points": 13,
-          "administrative_delta": 0,
-          "goal_difference": -9,
-          "rank_min": 14,
-          "rank_max": 15
-        },
-        "opponent": {
-          "team_id": "t_1LMW5W",
-          "team_name": "Al Kholood",
-          "played": 16,
-          "wins": 6,
-          "draws": 5,
-          "losses": 5,
-          "goals_for": 27,
-          "goals_against": 32,
-          "points": 23,
-          "sporting_points": 23,
-          "administrative_delta": 0,
-          "goal_difference": -5,
-          "rank_min": 7,
-          "rank_max": 8
-        },
-        "gap_above": 1,
-        "gap_below": 1,
-        "latest_match_date": "2026-12-21"
-      },
-      "structural_status": "structural_review_pending",
-      "structural_dossiers": {
-        "home": {
-          "club": "Al Kholood",
-          "country": "SA",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [],
-          "secondary_final_observations": [
-            {
-              "season": 2024,
-              "stage": "overall_final",
-              "club": "Al-Khlood",
-              "rank": 9,
-              "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Al-Khlood",
-              "rank": 14,
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2024,
-            2025
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "verified_d1_membership_years": [
-            2024,
-            2025
-          ],
-          "continuous_d1_five_seasons": false,
-          "historical_division_path": [
-            {
-              "season_start": 2021,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 20,
-                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
-              },
-              "rank_in_archived_stage": 8
-            },
-            {
-              "season_start": 2022,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 7
-            },
-            {
-              "season_start": 2023,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 3
-            },
-            {
-              "season_start": 2024,
-              "division": 1,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 9
-            },
-            {
-              "season_start": 2025,
-              "division": 1,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 14
-            }
-          ],
-          "documented_other_division_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "missing_market_years_explained_by_other_division": [
-            2021,
-            2022,
-            2023
-          ],
-          "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [
-            {
-              "club": "Al-Khlood",
-              "from_season_start": 2023,
-              "to_season_start": 2024,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            }
-          ],
-          "season_market_comparisons": [
-            {
-              "club": "Al-Khlood",
-              "eur_m": 16.98,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2024",
-              "rank_min": 14,
-              "rank_max": 14,
-              "season_start": 2024,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2024",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Khlood",
-              "eur_m": 20.38,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "rank_min": 11,
-              "rank_max": 11,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2024,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2024,
-              2025
-            ],
-            "missing_seasons": [
-              2021,
-              2022,
-              2023
-            ],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2024,
-              "stage": "regular_season",
-              "rank": 9,
-              "club": "Al-Khlood",
-              "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 14,
-              "club": "Al-Khlood",
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2024,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [
-            2021,
-            2022,
-            2023
-          ],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "european_qualification_coverage": [],
-          "individual_certification": null,
-          "ordinary_opponent_profile": null,
-          "team_id": "t_1LMW5W",
-          "league_id": "l_0Lpz1f",
-          "season": "2026/2027"
-        },
-        "away": {
-          "club": "Al Hazem",
-          "country": "SA",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [],
-          "secondary_final_observations": [
-            {
-              "season": 2021,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 16,
-              "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2023,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 18,
-              "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 9,
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "verified_d1_membership_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "continuous_d1_five_seasons": false,
-          "historical_division_path": [
-            {
-              "season_start": 2021,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 16
-              },
-              "rank_in_archived_stage": 16
-            },
-            {
-              "season_start": 2022,
-              "division": 2,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 2
-            },
-            {
-              "season_start": 2023,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 18
-            },
-            {
-              "season_start": 2024,
-              "division": 2,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              },
-              "rank_in_archived_stage": 3
-            },
-            {
-              "season_start": 2025,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 9
-            }
-          ],
-          "documented_other_division_years": [
-            2022,
-            2024
-          ],
-          "missing_market_years_explained_by_other_division": [
-            2022,
-            2024
-          ],
-          "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2021,
-              "to_season_start": 2022,
-              "from_division": 1,
-              "to_division": 2,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 16
-              },
-              "to_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2022,
-              "to_season_start": 2023,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2023,
-              "to_season_start": 2024,
-              "from_division": 1,
-              "to_division": 2,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2024,
-              "to_season_start": 2025,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            }
-          ],
-          "season_market_comparisons": [
-            {
-              "club": "Al-Hazm",
-              "eur_m": 9.45,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2021",
-              "rank_min": 12,
-              "rank_max": 12,
-              "season_start": 2021,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2021",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 16,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Hazm",
-              "eur_m": 15.83,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2023",
-              "rank_min": 12,
-              "rank_max": 12,
-              "season_start": 2023,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2023",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Hazm",
-              "eur_m": 11.35,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "rank_min": 18,
-              "rank_max": 18,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
-            2022,
-            2024
-          ],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2021,
-              2023,
-              2025
-            ],
-            "missing_seasons": [
-              2022,
-              2024
-            ],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2021,
-              "stage": "regular_season",
-              "rank": 16,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2023,
-              "stage": "regular_season",
-              "rank": 18,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 9,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2021,
-            2023,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [
-            2022,
-            2024
-          ],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "european_qualification_coverage": [],
-          "individual_certification": null,
-          "ordinary_opponent_profile": null,
-          "team_id": "t_47e0om",
-          "league_id": "l_0Lpz1f",
-          "season": "2026/2027"
-        }
-      },
-      "fixture_hold": null,
-      "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
-      "context_roster_ids": [
-        "t_11bUft",
-        "t_1LMW5W",
-        "t_1QQ2Rd",
-        "t_1nhtp3",
-        "t_2JaVsB",
-        "t_2TmqKN",
-        "t_2gdTKw",
-        "t_2jwuK5",
-        "t_2r8ytM",
-        "t_398m23",
-        "t_3ME0TB",
-        "t_3ZMZNl",
-        "t_3rDSe9",
-        "t_3sZ7Ha",
-        "t_47e0om",
-        "t_4B7gJT",
-        "t_4BG5Jn",
-        "t_4YFW8w"
-      ],
-      "official_context_snapshot": null,
-      "official_fixture_check": null,
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": false,
-        "qualitative": {
-          "outsider_offensive_behaviour": {
-            "decision": null
-          }
-        }
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_0GnKag",
-            "m_3xKVtz",
-            "m_1dSJTb",
-            "m_1LTWmd",
-            "m_2ABZa5"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 5,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_3uEX3L",
-            "m_2oM7SE",
-            "m_0dDDc2",
-            "m_01wwTB",
-            "m_3wJ89U"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            }
-          }
-        }
-      }
-    },
-    {
-      "match_id": "m_2nJT9a",
-      "league": "Saudi Pro League",
-      "home_team": "Al Kholood",
-      "away_team": "Al Hazem",
-      "kickoff_datetime_utc": "2026-12-31T15:10:00Z",
-      "research_identity": {
-        "league_id": "l_0Lpz1f",
-        "season": "2026/2027",
-        "home_team_id": "t_1LMW5W",
-        "away_team_id": "t_47e0om"
-      },
-      "method": "team_goal",
-      "side": "away",
-      "division": 1,
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "status": "factual_pass_context_not_certified",
-      "missing": [
-        "approved_structural_levels",
-        "league_fixture_verification",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "recent_match_ids": {
-        "home": [
-          "m_0GnKag",
-          "m_3xKVtz",
-          "m_1dSJTb",
-          "m_1LTWmd",
-          "m_2ABZa5"
-        ],
-        "away": [
-          "m_3uEX3L",
-          "m_2oM7SE",
-          "m_0dDDc2",
-          "m_01wwTB",
-          "m_3wJ89U"
-        ]
-      },
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-30",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_0GnKag",
-                "date": "2026-11-27",
-                "venue": "home",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3xKVtz",
-                "date": "2026-12-04",
-                "venue": "away",
-                "opponent_id": "t_2jwuK5",
-                "opponent_name": "Neom SC",
-                "goals_for": 3,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1dSJTb",
-                "date": "2026-12-07",
-                "venue": "away",
-                "opponent_id": "t_4B7gJT",
-                "opponent_name": "Abha",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1LTWmd",
-                "date": "2026-12-11",
-                "venue": "home",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2ABZa5",
-                "date": "2026-12-16",
-                "venue": "away",
-                "opponent_id": "t_1QQ2Rd",
-                "opponent_name": "Al Fateh FC",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 6,
-            "scored_matches": 5,
-            "conceded_matches": 5,
-            "win": 3,
-            "draw": 2,
-            "loss": 0
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_3lY8uI",
-                "date": "2026-09-09",
-                "venue": "home",
-                "opponent_id": "t_2gdTKw",
-                "opponent_name": "Al Shabab",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4CtDvN",
-                "date": "2026-10-09",
-                "venue": "home",
-                "opponent_id": "t_398m23",
-                "opponent_name": "Al Qadsiah",
-                "goals_for": 0,
-                "goals_against": 5,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0rzjtH",
-                "date": "2026-10-24",
-                "venue": "home",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 0,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0GnKag",
-                "date": "2026-11-27",
-                "venue": "home",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 1,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1LTWmd",
-                "date": "2026-12-11",
-                "venue": "home",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 6,
-            "goals_against": 12,
-            "scored_matches": 3,
-            "conceded_matches": 5,
-            "win": 2,
-            "draw": 1,
-            "loss": 2
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_3uEX3L",
-                "date": "2026-10-29",
-                "venue": "away",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2oM7SE",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_3sZ7Ha",
-                "opponent_name": "Al Nassr FC",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP2",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0dDDc2",
-                "date": "2026-12-05",
-                "venue": "away",
-                "opponent_id": "t_1nhtp3",
-                "opponent_name": "Al Riyadh",
-                "goals_for": 6,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_01wwTB",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3wJ89U",
-                "date": "2026-12-15",
-                "venue": "home",
-                "opponent_id": "t_398m23",
-                "opponent_name": "Al Qadsiah",
-                "goals_for": 1,
-                "goals_against": 6,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 15,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 0,
-            "loss": 4
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_28es0k",
-                "date": "2026-09-11",
-                "venue": "away",
-                "opponent_id": "t_11bUft",
-                "opponent_name": "Al Ahli",
-                "goals_for": 1,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_43CxLb",
-                "date": "2026-10-19",
-                "venue": "away",
-                "opponent_id": "t_2r8ytM",
-                "opponent_name": "Al Hilal",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "certified_top",
-                  "level": "TOP1",
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3uEX3L",
-                "date": "2026-10-29",
-                "venue": "away",
-                "opponent_id": "t_3ME0TB",
-                "opponent_name": "Al Khaleej",
-                "goals_for": 2,
-                "goals_against": 4,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0dDDc2",
-                "date": "2026-12-05",
-                "venue": "away",
-                "opponent_id": "t_1nhtp3",
-                "opponent_name": "Al Riyadh",
-                "goals_for": 6,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_01wwTB",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_3ZMZNl",
-                "opponent_name": "Al-Ettifaq",
-                "goals_for": 1,
-                "goals_against": 2,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2026-12-31",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 10,
-            "goals_against": 12,
-            "scored_matches": 4,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 0,
-            "loss": 4
-          }
-        }
-      },
-      "history_refresh_required": false,
-      "same_day_archived_ids": [],
-      "complementary_status": "descriptive_only",
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
-        "administrative_adjustments": [],
-        "official": false,
-        "as_of": "2026-12-31T02:56:42.963877+00:00",
-        "target": {
-          "team_id": "t_47e0om",
-          "team_name": "Al Hazem",
-          "played": 16,
-          "wins": 3,
-          "draws": 4,
-          "losses": 9,
-          "goals_for": 22,
-          "goals_against": 31,
-          "points": 13,
-          "sporting_points": 13,
-          "administrative_delta": 0,
-          "goal_difference": -9,
-          "rank_min": 14,
-          "rank_max": 15
-        },
-        "opponent": {
-          "team_id": "t_1LMW5W",
-          "team_name": "Al Kholood",
-          "played": 16,
-          "wins": 6,
-          "draws": 5,
-          "losses": 5,
-          "goals_for": 27,
-          "goals_against": 32,
-          "points": 23,
-          "sporting_points": 23,
-          "administrative_delta": 0,
-          "goal_difference": -5,
-          "rank_min": 7,
-          "rank_max": 8
-        },
-        "gap_above": 1,
-        "gap_below": 1,
-        "latest_match_date": "2026-12-21"
-      },
-      "structural_status": "structural_review_pending",
-      "structural_dossiers": {
-        "home": {
-          "club": "Al Kholood",
-          "country": "SA",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [],
-          "secondary_final_observations": [
-            {
-              "season": 2024,
-              "stage": "overall_final",
-              "club": "Al-Khlood",
-              "rank": 9,
-              "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Al-Khlood",
-              "rank": 14,
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2024,
-            2025
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "verified_d1_membership_years": [
-            2024,
-            2025
-          ],
-          "continuous_d1_five_seasons": false,
-          "historical_division_path": [
-            {
-              "season_start": 2021,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 20,
-                "diriyah_identity_source_url": "https://www.national-football-teams.com/club/21375/2021_1/Al_Diriyah_Club.html"
-              },
-              "rank_in_archived_stage": 8
-            },
-            {
-              "season_start": 2022,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 7
-            },
-            {
-              "season_start": 2023,
-              "division": 2,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 3
-            },
-            {
-              "season_start": 2024,
-              "division": 1,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 9
-            },
-            {
-              "season_start": 2025,
-              "division": 1,
-              "club": "Al-Khlood",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 14
-            }
-          ],
-          "documented_other_division_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "missing_market_years_explained_by_other_division": [
-            2021,
-            2022,
-            2023
-          ],
-          "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [
-            {
-              "club": "Al-Khlood",
-              "from_season_start": 2023,
-              "to_season_start": 2024,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            }
-          ],
-          "season_market_comparisons": [
-            {
-              "club": "Al-Khlood",
-              "eur_m": 16.98,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2024",
-              "rank_min": 14,
-              "rank_max": 14,
-              "season_start": 2024,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2024",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Khlood",
-              "eur_m": 20.38,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "rank_min": 11,
-              "rank_max": 11,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2024,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
-            2021,
-            2022,
-            2023
-          ],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2024,
-              2025
-            ],
-            "missing_seasons": [
-              2021,
-              2022,
-              2023
-            ],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2024,
-              "stage": "regular_season",
-              "rank": 9,
-              "club": "Al-Khlood",
-              "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 14,
-              "club": "Al-Khlood",
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2024,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [
-            2021,
-            2022,
-            2023
-          ],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "european_qualification_coverage": [],
-          "individual_certification": null,
-          "ordinary_opponent_profile": null,
-          "team_id": "t_1LMW5W",
-          "league_id": "l_0Lpz1f",
-          "season": "2026/2027"
-        },
-        "away": {
-          "club": "Al Hazem",
-          "country": "SA",
-          "division": 1,
-          "expected_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_observations": [],
-          "secondary_final_observations": [
-            {
-              "season": 2021,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 16,
-              "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2023,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 18,
-              "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            },
-            {
-              "season": 2025,
-              "stage": "overall_final",
-              "club": "Al-Hazm",
-              "rank": 9,
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json",
-              "source_access": "secondary_final_table"
-            }
-          ],
-          "secondary_final_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "secondary_final_recurrence": null,
-          "final_rank_market_review_ready": false,
-          "official_final_years": [],
-          "missing_official_final_years": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "official_final_recurrence": null,
-          "ten_year_official_final_recurrence": null,
-          "sporting_context_observations": [],
-          "verified_d1_membership_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "continuous_d1_five_seasons": false,
-          "historical_division_path": [
-            {
-              "season_start": 2021,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 16
-              },
-              "rank_in_archived_stage": 16
-            },
-            {
-              "season_start": 2022,
-              "division": 2,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 2
-            },
-            {
-              "season_start": 2023,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 18
-            },
-            {
-              "season_start": 2024,
-              "division": 2,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              },
-              "rank_in_archived_stage": 3
-            },
-            {
-              "season_start": 2025,
-              "division": 1,
-              "club": "Al-Hazm",
-              "evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "rank_in_archived_stage": 9
-            }
-          ],
-          "documented_other_division_years": [
-            2022,
-            2024
-          ],
-          "missing_market_years_explained_by_other_division": [
-            2022,
-            2024
-          ],
-          "missing_market_years_unexplained": [],
-          "division_transition_coverage_years": [
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "division_transition_observations": [
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2021,
-              "to_season_start": 2022,
-              "from_division": 1,
-              "to_division": 2,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 16
-              },
-              "to_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2022,
-              "to_season_start": 2023,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2023.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2023,
-              "to_season_start": 2024,
-              "from_division": 1,
-              "to_division": 2,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              },
-              "to_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              }
-            },
-            {
-              "club": "Al-Hazm",
-              "from_season_start": 2024,
-              "to_season_start": 2025,
-              "from_division": 2,
-              "to_division": 1,
-              "observation": "observed_division_change",
-              "administrative_cause_verified": false,
-              "from_evidence": {
-                "archive": "saudi-d2-membership-2026-12-29.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2025.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18,
-                "identity_correction": {
-                  "printed_club": "Al-Nojoom",
-                  "verified_club": "NEOM SC",
-                  "rank": 1,
-                  "played": 34,
-                  "points": 79,
-                  "official_source_url": "https://www.saff.com.sa/en/championship.php?id=252",
-                  "secondary_source_url": "https://www.transfermarkt.com/saudi-first-division-league/tabelle/wettbewerb/SA2L/saison_id/2024"
-                }
-              },
-              "to_evidence": {
-                "archive": "saudi_arabia_d1_sporting_history.json",
-                "reviewed_date": "2026-12-29",
-                "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-                "source_type": "secondary_final_table",
-                "stage": "regular_season",
-                "ranked_clubs": 18
-              }
-            }
-          ],
-          "season_market_comparisons": [
-            {
-              "club": "Al-Hazm",
-              "eur_m": 9.45,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2021",
-              "rank_min": 12,
-              "rank_max": 12,
-              "season_start": 2021,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2021",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 16,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Hazm",
-              "eur_m": 15.83,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2023",
-              "rank_min": 12,
-              "rank_max": 12,
-              "season_start": 2023,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2023",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            },
-            {
-              "club": "Al-Hazm",
-              "eur_m": 11.35,
-              "row_source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "rank_min": 18,
-              "rank_max": 18,
-              "season_start": 2025,
-              "source_url": "https://www.transfermarkt.at/saudi-pro-league/startseite/wettbewerb/SA1/saison_id/2025",
-              "review_date": "2026-12-29",
-              "effective_date": null,
-              "source_kind": "season_page_total_market_value",
-              "source_access": "direct_browser_visible_season_table",
-              "source_phase": null,
-              "historical_roster_matches_archive": true,
-              "comparison_clubs": 18,
-              "missing_historical_clubs": [],
-              "extra_non_historical_clubs": [],
-              "prior_source_roster_conflict": false,
-              "raw_missing_clubs": [],
-              "raw_extra_clubs": [],
-              "reconstructed_from_supplements": false,
-              "dated_relative_certified": false
-            }
-          ],
-          "comparable_season_market_years": [
-            2021,
-            2023,
-            2025
-          ],
-          "comparable_dated_market_years": [],
-          "missing_comparable_season_market_years": [
-            2022,
-            2024
-          ],
-          "structural_market_requirement": {
-            "policy": "seasonal_comparisons_v1",
-            "status": "incomplete",
-            "exact_valuation_date_required": false,
-            "documented_seasons": [
-              2021,
-              2023,
-              2025
-            ],
-            "missing_seasons": [
-              2022,
-              2024
-            ],
-            "source_independent_certification": false
-          },
-          "sporting_observations": [
-            {
-              "season": 2021,
-              "stage": "regular_season",
-              "rank": 16,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2022.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2023,
-              "stage": "regular_season",
-              "rank": 18,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2024.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            },
-            {
-              "season": 2025,
-              "stage": "regular_season",
-              "rank": 9,
-              "club": "Al-Hazm",
-              "source_url": "https://www.rsssf.org/tabless/sau2026.html",
-              "source_type": "secondary_final_table",
-              "reviewed_date": "2026-12-29",
-              "archive": "saudi_arabia_d1_sporting_history.json"
-            }
-          ],
-          "seasons_with_single_rank_observation": [
-            2021,
-            2023,
-            2025
-          ],
-          "missing_or_ambiguous_rank_seasons": [
-            2022,
-            2024
-          ],
-          "market_observations": [],
-          "verified_relative_market_seasons": [],
-          "missing_verified_relative_market_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
-          "recorded_decision": null,
-          "user_approved_level": null,
-          "automatic_opponent_decision_hold": false,
-          "user_expert_validation": null,
-          "certified_level": null,
-          "certified": false,
-          "pending": [
-            "stable_historical_identity_and_final_stages",
-            "titles_qualifications_and_transitions",
-            "five_seasons_relative_transfermarkt",
-            "independent_structural_certification"
-          ],
-          "european_qualification_coverage": [],
-          "individual_certification": null,
-          "ordinary_opponent_profile": null,
-          "team_id": "t_47e0om",
-          "league_id": "l_0Lpz1f",
-          "season": "2026/2027"
-        }
-      },
-      "fixture_hold": null,
-      "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
-      "context_roster_ids": [
-        "t_11bUft",
-        "t_1LMW5W",
-        "t_1QQ2Rd",
-        "t_1nhtp3",
-        "t_2JaVsB",
-        "t_2TmqKN",
-        "t_2gdTKw",
-        "t_2jwuK5",
-        "t_2r8ytM",
-        "t_398m23",
-        "t_3ME0TB",
-        "t_3ZMZNl",
-        "t_3rDSe9",
-        "t_3sZ7Ha",
-        "t_47e0om",
-        "t_4B7gJT",
-        "t_4BG5Jn",
-        "t_4YFW8w"
-      ],
-      "official_context_snapshot": null,
-      "official_fixture_check": null,
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": false,
-        "qualitative": {
-          "appropriate_opponent": {
-            "decision": null
-          },
-          "opponent_defensive_weakness": {
-            "decision": null
-          }
-        }
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_0GnKag",
-            "m_3xKVtz",
-            "m_1dSJTb",
-            "m_1LTWmd",
-            "m_2ABZa5"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 5,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_3uEX3L",
-            "m_2oM7SE",
-            "m_0dDDc2",
-            "m_01wwTB",
-            "m_3wJ89U"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            }
-          }
-        }
-      }
-    },
     {
       "match_id": "m_0sthY8",
       "league": "Championship",
@@ -8493,7 +5688,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2026-12-31T14:50:35.863395+00:00",
+        "reviewed_at": "2026-12-31T15:45:29.048308+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -8570,27 +5765,27 @@
           "metrics": {
             "possession": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots_on_target": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "corners": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "xg": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             }
           },
@@ -11986,27 +9181,27 @@
           "metrics": {
             "possession": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "shots": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "shots_on_target": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "corners": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "xg": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             }
           },
@@ -16761,29 +13956,29 @@
           ],
           "metrics": {
             "possession": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
             },
             "shots": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
             },
             "shots_on_target": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "corners": {
-              "superior_matches": 1,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 2,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "xg": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
             }
           },
           "goal_events": {
@@ -16824,29 +14019,29 @@
           ],
           "metrics": {
             "possession": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
+              "superior_matches": 1,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "shots": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
+              "superior_matches": 2,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "corners": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
+              "superior_matches": 1,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "xg": {
-              "superior_matches": 0,
-              "known_matches": 1,
-              "four_of_five": null
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
             }
           },
           "goal_events": {
@@ -21187,28 +18382,28 @@
           ],
           "metrics": {
             "possession": {
-              "superior_matches": 1,
-              "known_matches": 1,
+              "superior_matches": 3,
+              "known_matches": 3,
               "four_of_five": null
             },
             "shots": {
-              "superior_matches": 0,
-              "known_matches": 1,
+              "superior_matches": 2,
+              "known_matches": 3,
               "four_of_five": null
             },
             "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 1,
+              "superior_matches": 2,
+              "known_matches": 3,
               "four_of_five": null
             },
             "corners": {
-              "superior_matches": 0,
-              "known_matches": 1,
+              "superior_matches": 2,
+              "known_matches": 3,
               "four_of_five": null
             },
             "xg": {
-              "superior_matches": 0,
-              "known_matches": 1,
+              "superior_matches": 2,
+              "known_matches": 3,
               "four_of_five": null
             }
           },
@@ -40430,27 +37625,27 @@
           "metrics": {
             "possession": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "shots": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "shots_on_target": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "corners": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             },
             "xg": {
               "superior_matches": 0,
-              "known_matches": 1,
+              "known_matches": 2,
               "four_of_five": null
             }
           },
@@ -68685,17 +65880,17 @@
     }
   ],
   "excluded": {
-    "team_goal_facts_failed": 203,
+    "team_goal_facts_failed": 202,
     "ldem_facts_failed": 116,
     "outside_approved_scope": 46
   },
   "counts": {
-    "team_goal_D1": 29,
+    "team_goal_D1": 28,
     "team_goal_D2": 10,
-    "ldem_D1": 5,
+    "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2026-12-31T14:50:09.301265+00:00",
+  "scan_generated_at": "2026-12-31T15:44:53.281369+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -75937,28 +73132,28 @@
     }
   },
   "recent_opposition_coverage": {
-    "unknown": 300,
-    "certified_top": 128,
-    "documented_ordinary": 129,
+    "unknown": 291,
+    "documented_ordinary": 126,
+    "certified_top": 125,
     "expert_recent_only_ordinary": 3
   },
   "structural_review": {
     "status_counts": {
-      "structural_review_pending": 33,
+      "structural_review_pending": 31,
       "user_approved_level_ineligible": 6,
       "structural_expert_documented": 2,
       "structural_certified": 2,
       "documented_non_top12": 1
     },
-    "unique_clubs": 73,
+    "unique_clubs": 71,
     "clubs_with_approved_level": 12,
     "clubs_validated_by_user_expert": 14,
     "clubs_with_five_single_rank_observations": 27,
     "clubs_with_five_official_final_years": 4,
     "clubs_with_market_observations": 9,
-    "clubs_with_season_market_comparisons": 65,
+    "clubs_with_season_market_comparisons": 63,
     "clubs_with_five_comparable_season_market_years": 27,
-    "clubs_with_division_transition_observations": 23,
+    "clubs_with_division_transition_observations": 21,
     "clubs_with_documented_market_requirement": 27,
     "clubs_with_final_rank_market_review_ready": 27,
     "certified_clubs": 13
@@ -76332,14 +73527,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -76658,14 +73853,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -76955,14 +74150,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -77226,14 +74421,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -77523,14 +74718,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -77794,14 +74989,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78065,14 +75260,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78414,14 +75609,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78683,14 +75878,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78872,14 +76067,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T14:50:35.863395+00:00",
+      "checked_at": "2026-12-31T15:45:29.048308+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -78915,7 +76110,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -79281,7 +76476,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T14:50:35.863395+00:00",
+    "observed_at": "2026-12-31T15:45:29.048308+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
@@ -79506,30 +76701,11 @@
     "stake_verified": 0
   },
   "qualitative_coverage": {
-    "outsider_offensive_behaviour": 2,
     "appropriate_opponent": 1,
-    "opponent_defensive_weakness": 5
+    "opponent_defensive_weakness": 5,
+    "outsider_offensive_behaviour": 2
   },
   "structural_target_priorities": [
-    {
-      "club": "Al Hazem",
-      "league_id": "l_0Lpz1f",
-      "team_id": "t_47e0om",
-      "division": 1,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 2,
-      "methods": [
-        "ldem",
-        "team_goal"
-      ],
-      "first_kickoff": "2026-12-31T15:10:00Z"
-    },
     {
       "club": "Sunderland",
       "league_id": "l_4WFCIZ",
@@ -79830,23 +77006,23 @@
     }
   },
   "stats_collector": {
-    "status": "ready",
-    "attempted_this_run": 0,
-    "attempts_today_utc": 0,
+    "status": "run_cap",
+    "attempted_this_run": 8,
+    "attempts_today_utc": 8,
     "daily_limit": 48,
     "per_run_limit": 8,
     "source": "PitchAPI /matches/{id}/stats",
-    "eligible_candidates": 0,
+    "eligible_candidates": 2,
     "deferred_by_stage": {
-      "unclassified_target": 21,
+      "unclassified_target": 19,
       "documented_block": 17
     },
     "optional_lookahead_hours": 48,
     "deferred_by_time": {
-      "outside_optional_window": 6
+      "outside_optional_window": 4
     },
     "deferred_by_context": {}
   },
-  "source_commit": "c9e7a7b61b17345deeb612b98057a53ea77eceb3",
+  "source_commit": "067a8c853060c6d3fe7d744c11a2c32978d4d641",
   "archive_commit": "71d5cfec0ba41338bf3902075b3fa317e25d75af"
 }
