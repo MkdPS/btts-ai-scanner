@@ -13,7 +13,7 @@ from urllib.error import URLError
 from zoneinfo import ZoneInfo
 from .official_standings_v3 import LEAGUE, ALIASES, SOURCE as TABLE_SOURCE
 from .complementary_v3 import NoRedirect
-from .context_v3 import TARGETED_APPROVAL_DATE, active_registry, verified_fixture
+from .context_v3 import TARGETED_APPROVAL_DATE, SPFL_EUROPE_SOURCE, active_registry, verified_fixture
 from app.prospective_audit import timestamp
 
 SOURCE = "https://spfl.co.uk/league/premiership/fixtures"
@@ -24,13 +24,14 @@ CLUB_SOURCES = {name:"https://spfl.co.uk/clubs/"+slug+"/fixtures" for name,slug 
     ("Heart of Midlothian","heart-of-midlothian"),("Dundee FC","dundee"))}
 # Regulation dated 29 July 2026, linked by the SPFL's 2026/27 rules page.
 # C39: title; C18-C19: 12th relegated, 11th playoff. Only guaranteed
-# direct survival (top 10) is modelled; European berths are not inferred.
+# direct survival (top 10) is modelled. The SPFL's 18 June 2026 FAQ
+# explicitly confirms Conference League access from second and third; no cup redistribution.
 RULES_SOURCE = "https://spfl.co.uk/admin/filemanager/images/shares/pdfs/MASTER%20-%20Rules%20and%20Regulations%20(CLEAN%20-%2029%20July%202026).pdf"
 RULES_SEASON = "2026/2027"
 
 
 def stake_boundaries():
-    return [dict(rank=1,kind="title"),dict(rank=10,kind="survival")]
+    return [dict(rank=1,kind="title"),dict(rank=3,kind="conference"),dict(rank=10,kind="survival")]
 
 LONDON = ZoneInfo("Europe/London")
 
@@ -298,7 +299,7 @@ def assemble_daily_snapshot(report,cache,cards,scan_matches,registry,now):
         if len({r["match_id"] for r in matched})!=6:
             diagnostic["reason"]="provider_fixture_id_conflict";return None
         snapshot=dict(league_id=LEAGUE,season=season,division=1,verified=True,as_of=asof.isoformat(),
-                      table_source=TABLE_SOURCE,calendar_source=SOURCE,calendar_sources=sorted({c.get("source_url",SOURCE) for c in selected}),rules_source=RULES_SOURCE,round_id=round_id,
+                      table_source=TABLE_SOURCE,calendar_source=SOURCE,calendar_sources=sorted({c.get("source_url",SOURCE) for c in selected}),rules_source=RULES_SOURCE,european_rules_source=SPFL_EUROPE_SOURCE,round_id=round_id,
                       standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
                       fixtures=matched,boundaries=stake_boundaries())
         diagnostic.update(status="verified",reason=None,round_id=round_id,matched_fixtures=6,slate_kind=slate_kind)
@@ -375,7 +376,7 @@ def assemble_targeted_snapshot(report,cache,cards,scan_matches,registry,now):
             diag["reason"]="ambiguous_or_missing_cards";return None
         snapshot=dict(league_id=LEAGUE,season=season,division=1,verified=True,completed_match_reconciled=True,
             calendar_mode="targeted",as_of=asof.isoformat(),table_source=TABLE_SOURCE,calendar_source=SOURCE,
-            calendar_sources=sorted({c.get("source_url",SOURCE) for c in matched}),rules_source=RULES_SOURCE,round_id=round_id,
+            calendar_sources=sorted({c.get("source_url",SOURCE) for c in matched}),rules_source=RULES_SOURCE,european_rules_source=SPFL_EUROPE_SOURCE,round_id=round_id,
             standings=[dict(team_id=r["team_id"],rank=r["rank_min"],points=r["points"],played=r["played"]) for r in standings],
             fixtures=matched,boundaries=stake_boundaries())
         diag.update(status="collected",matched_fixtures=len(matched),round_id=round_id)

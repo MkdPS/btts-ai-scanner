@@ -111,7 +111,8 @@ def table_evidence(report, league, season, now):
                                for k in ("points","played","goal_difference")) for v in ref)):
                 return None
             rules=dict(rules_source=spfl_fixtures.RULES_SOURCE,
-                       rules_basis="official_title_and_direct_survival_only",
+                       rules_basis="official_title_conference_and_direct_survival",
+                       european_rules_source=spfl_fixtures.SPFL_EUROPE_SOURCE,
                        boundaries=spfl_fixtures.stake_boundaries())
             return rows,rules,dict(table_source=spfl.SOURCE,observed_at=table["as_of"],
                                   archive_as_of=current["as_of"],basis="official_table_reconciled",
@@ -160,6 +161,7 @@ def gap_evidence(row, table, now):
                     league_id=ident["league_id"],season=ident["season"],target_team_id=target,
                     target_points=p,target_rank_min=rank_min,target_rank_max=rank_max,
                     reviewed_boundaries=gaps,rules_source=rules["rules_source"],rules_basis=rules["rules_basis"],
+                    **({"european_rules_source":rules["european_rules_source"]} if "european_rules_source" in rules else {}),
                     direct_competitor_ids=sorted(tid for tid,v in points.items() if tid!=target and abs(v-p)<=3),
                     **source)
     except (KeyError,TypeError,AttributeError,ValueError,IndexError):
