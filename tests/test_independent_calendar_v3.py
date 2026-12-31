@@ -34,6 +34,60 @@ def inputs():
 
 
 class IndependentCalendarTests(unittest.TestCase):
+    def test_background_daily_collection_finds_missing_primary_fixtures_without_admission(self):
+        report,payload,scan=inputs()
+        report["stake_gap_research"]["calendar_priorities"]["fixtures"]=[]
+        report["current_standings"]["leagues"]["another_league"]={"season":SEASON,"standings":[]}
+        calls=[]
+        def fetch(token,source,quota):
+            calls.append(source)
+            return payload
+        mod.enrich(report,NOW,scan_matches=scan[:1],token="test-secret",fetch=fetch,coverage=True)
+        audit=report["independent_calendar_coverage"]
+        entry=audit["leagues"][FRANCE.league]
+        self.assertEqual((entry["primary_fixtures"],entry["secondary_fixtures"],entry["exact_matches"]),(1,2,1))
+        self.assertEqual(entry["secondary_unconfirmed"][0]["reason"],"not_in_primary_scan")
+        self.assertFalse(entry["admission_use"])
+        self.assertEqual(audit["leagues"]["another_league"]["status"],"independent_calendar_not_configured")
+        later,_,_=inputs()
+        later["stake_gap_research"]["calendar_priorities"]["fixtures"]=[]
+        mod.enrich(later,NOW,scan_matches=scan,previous=report,token="test-secret",fetch=fetch,coverage=True)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(later["independent_calendar_coverage"]["leagues"][FRANCE.league]["exact_matches"],2)
+
+    def test_background_priorities_and_budget_share_cache(self):
+        report,payload,scan=inputs()
+        other=next(spec for spec in mod.SPECS.values() if spec.league!=FRANCE.league)
+        local={"season":SEASON,"standings":[{"team_id":f"o{i}","team_name":name,**dict.fromkeys(FIELDS,0)}
+                                          for i,name in enumerate(other.aliases)]}
+        report["current_standings"]["leagues"][other.league]=local
+        comp={"code":other.code,"type":"LEAGUE"}
+        empty={"competition":comp,"filters":{"season":"2026"},"resultSet":{"count":0},"matches":[]}
+        calls=[]
+        def fetch(token,source,quota):
+            calls.append(source)
+            return payload if f"/{FRANCE.code}/" in source else empty
+        mod.enrich(report,NOW,scan_matches=scan,token="test-secret",fetch=fetch,coverage=True)
+        self.assertEqual(len(calls),2)
+        self.assertIn(f"/{FRANCE.code}/",calls[0])
+        self.assertEqual(report["independent_calendar_coverage"]["attempted_today"],2)
+        self.assertEqual(report["independent_calendar_coverage"]["leagues"][other.league]["secondary_fixtures"],0)
+        self.assertEqual(report["independent_calendar_research"]["max_daily_requests"],8)
+
+    def test_background_respects_exhausted_quota_and_detects_time_disagreement(self):
+        report,payload,scan=inputs()
+        report["stake_gap_research"]["calendar_priorities"]["fixtures"]=[]
+        cards=mod.parse(payload,report["current_standings"]["leagues"][FRANCE.league],FRANCE,*mod.query(FRANCE,SEASON,NOW)[1:])
+        scan[0]["kickoff_datetime_utc"]="2027-01-02T20:15:00Z"
+        compare=mod.calendar_comparison(cards,FRANCE.league,SEASON,scan,NOW,{f"t{i}" for i in range(FRANCE.size)})
+        self.assertEqual(compare["exact_matches"],1)
+        self.assertEqual(compare["primary_unconfirmed_match_ids"],["m1"])
+        self.assertEqual(compare["secondary_unconfirmed"][0]["reason"],"different_or_unconfirmed_kickoff")
+        previous={FRANCE.cache_key:{"day":mod.day_of(NOW),"rate_limited":True}}
+        mod.enrich(report,NOW,scan_matches=scan,token="test-secret",previous=previous,
+                   fetch=lambda *a:self.fail("rate limit ignored"),coverage=True)
+        self.assertEqual(report["independent_calendar_research"]["new_requests"],0)
+
     def test_exact_deduplicated_calendar_and_daily_cache(self):
         report,payload,scan=inputs()
         calls=[]
