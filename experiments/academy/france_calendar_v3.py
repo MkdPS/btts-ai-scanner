@@ -111,6 +111,42 @@ def expected_public_page(html):
                 and not re.search(r"captcha|access denied|just a moment|attention required|forbidden|accès refusé",title[1],re.I))
 
 
+def normalize_rendered_links(clubs, cards):
+    """Collapse identical visible presentation copies, never conflicting facts.
+    The original parser still requires 18 unique clubs and nine unique matches.
+    """
+    distinct = {}
+    total_bytes = 0
+    for kind, anchors, expected in (("club", clubs, 18), ("match", cards, 9)):
+        if not isinstance(anchors, list) or not expected <= len(anchors) <= expected * 4:
+            raise ValueError("browser_extract_unavailable")
+        for html in anchors:
+            if not isinstance(html, str):
+                raise ValueError("browser_extract_unavailable")
+            total_bytes += len(html.encode("utf-8"))
+            if total_bytes > 2_000_000:
+                raise ValueError("oversized_official_response")
+            parser = Links()
+            parser.feed(html)
+            if len(parser.links) != 1:
+                raise ValueError("browser_extract_unavailable")
+            path, label, words, attrs = parser.links[0]
+            if not (CLUB if kind == "club" else MATCH).fullmatch(path):
+                raise ValueError("browser_extract_unavailable")
+            # All semantically relevant displayed fields must match. Never
+            # choose between differing dates, scores, clubs or rank values.
+            value = (label, tuple(words), attrs.get("data-academy-day"), attrs.get("data-academy-round"))
+            if path in distinct:
+                if distinct[path][0] != value:
+                    raise ValueError("browser_conflicting_visible_links")
+            else:
+                distinct[path] = (value, html)
+        pattern = CLUB if kind == "club" else MATCH
+        if sum(bool(pattern.fullmatch(path)) for path in distinct) != expected:
+            raise ValueError("browser_extract_unavailable")
+    return "".join(html for _, html in distinct.values())
+
+
 def render_public_calendar():
     """One bounded ordinary render of the public, unauthenticated page.
 
@@ -147,16 +183,16 @@ def render_public_calendar():
                                    e.getBoundingClientRect().width > 0 &&
                                    e.getBoundingClientRect().height > 0;
                         };
-                        const links = selector => [...document.querySelectorAll(selector)].filter(visible);
-                        return links('main a[href^="/fr/club-sheet/l1_championship_club_"]').length === 18 &&
-                               links('main a[href^="/fr/match-sheet/l1_championship_match_"]').length === 9;
+                        const links = selector => new Set([...document.querySelectorAll(selector)].filter(visible).map(e => e.getAttribute('href')));
+                        return links('main a[href^="/fr/club-sheet/l1_championship_club_"]').size === 18 &&
+                               links('main a[href^="/fr/match-sheet/l1_championship_match_"]').size === 9;
                     }""",
                     timeout=15000)
                 if page.url!=SOURCE:
                     raise ValueError("browser_response_unavailable")
                 stage="extract"
-                html="".join(page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)"))
-                html+="".join(page.locator(cards).evaluate_all("""(els) => els.map(e => {
+                club_anchors=page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)")
+                card_anchors=page.locator(cards).evaluate_all("""(els) => els.map(e => {
                     // Date heading is the preceding nonempty sibling of the
                     // card group, not a global day or a guessed calendar day.
                     const group=e.parentElement?.parentElement;
@@ -172,10 +208,8 @@ def render_public_calendar():
                         copy.setAttribute("data-academy-round",round);
                     }
                     return copy.outerHTML;
-                })"""))
-                if len(html.encode("utf-8"))>2_000_000:
-                    raise ValueError("oversized_official_response")
-                return html
+                })""")
+                return normalize_rendered_links(club_anchors, card_anchors)
             finally:
                 browser.close()
     except ValueError:
@@ -210,6 +244,7 @@ def render_public_calendar():
 
 # Near kickoff, obtain fresh official evidence instead of reusing a daily slate.
 PREMATCH_RECHECK_HOURS = 2
+PREMATCH_FAILURE_RETRY_MINUTES = 60
 
 FAILURE_CACHE_POLICY = "lfp_daily_failure_v1"
 FAILURE_CACHE_STAGES = frozenset({"fetch","parse","render","rendered_parse"})
@@ -219,12 +254,12 @@ FAILURE_CACHE_REASONS=frozenset({"http_error","network_or_timeout","invalid_inpu
     "browser_driver_missing","browser_driver_unavailable","browser_launch_unavailable",
     "browser_launch_timeout","browser_sandbox_unavailable","browser_executable_missing",
     "browser_navigation_unavailable","browser_visible_content_unavailable","browser_extract_unavailable",
-    "browser_navigation_timeout","browser_visible_content_timeout"})
+    "browser_navigation_timeout","browser_visible_content_timeout","browser_conflicting_visible_links"})
 
 
 def failure_attempt(previous, now, season, rows):
     """One regular failed collection per Paris day, plus one pre-match attempt
-    per upcoming candidate. A cached failure never supplies admission evidence.
+    per structurally eligible fixture in the final hour. A cached failure never supplies admission evidence.
     """
     day=now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     near=set()
@@ -234,7 +269,9 @@ def failure_attempt(previous, now, season, rows):
             kick=timestamp(row["kickoff_datetime_utc"])
             mid=row["match_id"]
             if (ident.get("season")==season and isinstance(mid,str) and mid and
-                    kick and now<kick<=now+timedelta(hours=PREMATCH_RECHECK_HOURS)):
+                    row.get("structural_admission") is True and not row.get("fixture_hold")
+                    and not row.get("negative_top_evidence") and not row.get("history_refresh_required")
+                    and kick and timedelta(minutes=10)<kick-now<=timedelta(minutes=PREMATCH_FAILURE_RETRY_MINUTES)):
                 near.add(mid)
         except (KeyError,TypeError,AttributeError,ValueError):
             continue
@@ -436,7 +473,7 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                  "browser_driver_missing","browser_driver_unavailable","browser_launch_unavailable",
                  "browser_launch_timeout","browser_sandbox_unavailable","browser_executable_missing",
                  "browser_navigation_unavailable","browser_visible_content_unavailable","browser_extract_unavailable",
-                 "browser_navigation_timeout","browser_visible_content_timeout"}
+                 "browser_navigation_timeout","browser_visible_content_timeout","browser_conflicting_visible_links"}
         reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else "invalid_input_or_format"
         diag.update(failure_stage=stage, reason=reason)
     if attempt is not None and diag.get("status")=="unavailable" and stage in FAILURE_CACHE_STAGES:

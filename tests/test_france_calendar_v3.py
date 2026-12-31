@@ -175,7 +175,7 @@ class TestCalendar(unittest.TestCase):
         def report_at(now, kickoff):
             _,_,r=fixture()
             r["current_standings"]["as_of"]=now.isoformat()
-            r["rows"][0].update(match_id="m_demo",kickoff_datetime_utc=kickoff.isoformat())
+            r["rows"][0].update(match_id="m_demo",kickoff_datetime_utc=kickoff.isoformat(),structural_admission=True)
             return r
         calls=[]
         def fetch():
@@ -190,7 +190,7 @@ class TestCalendar(unittest.TestCase):
         self.assertEqual(calls,["fetch","render"])
         self.assertEqual(first["france_official_calendar"]["failure_attempt"]["prematch_match_ids"],[])
         prev=first
-        for hours,count in ((1,2),(4,4),(5,4)):
+        for hours,count in ((1,2),(4,2),(5,4),(5.5,4)):
             now=NOW+timedelta(hours=hours)
             current=report_at(now,kickoff)
             registry={"snapshots":[]}
@@ -202,10 +202,10 @@ class TestCalendar(unittest.TestCase):
             self.assertEqual(registry["snapshots"],[])
             self.assertNotIn("france_opponent_rank_evidence",current["rows"][0])
             self.assertEqual(current["rows"][0]["missing"],["sporting_stake"])
-            if hours in (1,5):
+            if hours in (1,4,5.5):
                 self.assertEqual(d["reason"],"daily_failure_attempt_consumed")
                 self.assertEqual(d["previous_failure_reason"],"browser_launch_unavailable")
-            if hours in (4,5):
+            if hours in (5,5.5):
                 self.assertEqual(d["failure_attempt"]["prematch_match_ids"],["m_demo"])
             prev=current
         # 23:00 UTC is midnight in Paris in December.
@@ -231,3 +231,34 @@ class TestCalendar(unittest.TestCase):
             mod.enrich(current,NOW,collect,previous=prev)
             self.assertEqual(calls,[True])
             self.assertEqual(current["france_official_calendar"]["reason"],"incomplete_or_duplicate_table")
+
+    def test_exact_visible_presentation_copies_only(self):
+        import re
+        html,local,_=fixture()
+        anchors=re.findall(r'<a .*?</a>',html)
+        clubs,cards=anchors[:18],anchors[18:]
+        normalized=mod.normalize_rendered_links(clubs+clubs[:1],cards+cards[:1])
+        self.assertEqual(mod.parse(normalized,local),mod.parse(html,local))
+        with self.assertRaisesRegex(ValueError,"browser_conflicting_visible_links"):
+            mod.normalize_rendered_links(clubs+clubs[:1],cards+[cards[0].replace("21H","20H")])
+        with self.assertRaisesRegex(ValueError,"browser_conflicting_visible_links"):
+            mod.normalize_rendered_links(clubs+[clubs[0].replace("<div>35</div>","<div>34</div>")],cards)
+        with self.assertRaises(ValueError):
+            mod.normalize_rendered_links(clubs[:-1]+clubs[:1],cards)
+
+    def test_failed_calendar_final_hour_only_for_eligible_fixture(self):
+        _,local,r=fixture()
+        row=r["rows"][0]
+        row.update(match_id="m_demo",kickoff_datetime_utc=(NOW+timedelta(minutes=50)).isoformat(),
+                   structural_admission=False)
+        previous={"france_official_calendar":{"status":"unavailable","admission_use":False,
+            "source":mod.SOURCE,"failure_stage":"render","failure_attempt":{
+                "policy":mod.FAILURE_CACHE_POLICY,"day":"2026-12-28","season":local["season"],
+                "observed_at":(NOW-timedelta(hours=1)).isoformat(),"prematch_match_ids":[]}}}
+        self.assertTrue(mod.failure_attempt(previous,NOW,local["season"],[row])[1])
+        row["structural_admission"]=True
+        attempt,skip=mod.failure_attempt(previous,NOW,local["season"],[row,copy.deepcopy(row)])
+        self.assertFalse(skip)
+        self.assertEqual(attempt["prematch_match_ids"],["m_demo"])
+        row["fixture_hold"]="conflict"
+        self.assertTrue(mod.failure_attempt(previous,NOW,local["season"],[row])[1])
