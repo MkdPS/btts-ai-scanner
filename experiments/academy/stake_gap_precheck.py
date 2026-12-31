@@ -13,6 +13,22 @@ from . import france_standings_crosscheck as crosscheck
 from . import official_standings_v3 as spfl
 from . import official_fixtures_v3 as spfl_fixtures
 
+# Premier League title and bottom-three relegation, confirmed by the league's
+# own published competition format. European places are deliberately omitted.
+ENGLAND_RULES_SOURCE = "https://www.premierleague.com/en/news/58905"
+ENGLAND_RULES_SEASON = "2026/2027"
+API_SPECS = {spec.league: spec for spec in (crosscheck.FRANCE, crosscheck.ENGLAND)}
+
+
+def api_rules(league,season,now):
+    if league==fr_rules.LEAGUE:
+        return fr_rules.approved_rules(league,season,1,now)
+    if league==crosscheck.ENGLAND.league and season==ENGLAND_RULES_SEASON and now.date().isoformat()>="2026-12-31":
+        return dict(rules_source=ENGLAND_RULES_SOURCE,
+                    rules_basis="official_title_and_direct_survival_only",
+                    boundaries=[dict(rank=1,kind="title"),dict(rank=17,kind="survival")])
+    return None
+
 
 def fresh(value, now):
     stamp=timestamp(value)
@@ -28,20 +44,21 @@ def table_evidence(report, league, season, now):
                 or local["season"]!=season or local["division"]!=1):
             return None
         rows=local["standings"]
-        if league==fr_rules.LEAGUE:
-            rules=fr_rules.approved_rules(league,season,1,now)
+        if league in API_SPECS:
+            spec=API_SPECS[league]
+            rules=api_rules(league,season,now)
             if not rules:
                 return None
-            api=report["france_table_crosscheck"]["independent_api"]
-            cached=report["football_data_daily_cache"]
+            api=report[spec.report_key]["independent_api"]
+            cached=report[spec.cache_key]
             day=now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
-            if (api.get("source")!=crosscheck.SOURCE or api.get("season_explicitly_verified") is not True
+            if (api.get("source")!=spec.source or api.get("season_explicitly_verified") is not True
                     or api.get("status") not in ("agrees","disagrees") or cached.get("day")!=day
                     or cached.get("season")!=season or cached.get("season_explicitly_verified") is not True
                     or cached.get("observed_at")!=api.get("observed_at") or not fresh(cached["observed_at"],now)):
                 return None
-            ref=crosscheck.checked_ranks(cached["rows"],18)
-            check=crosscheck.compare(rows,ref,18)
+            ref=crosscheck.checked_ranks(cached["rows"],spec.size)
+            check=crosscheck.compare(rows,ref,spec.size)
             check.update(crosscheck.classify_differences(check,local,now,league))
             if (check["reference_ahead_clubs"] or check["unexplained_difference_clubs"]
                     or any(check[k]!=api.get(k) for k in (
@@ -132,7 +149,7 @@ def enrich(report,now):
             continue
         ident=row.get("research_identity") or {}
         league,season=ident.get("league_id"),ident.get("season")
-        if league not in (fr_rules.LEAGUE,spfl.LEAGUE):
+        if league not in API_SPECS and league!=spfl.LEAGUE:
             continue
         key=(league,season)
         if key not in tables:
