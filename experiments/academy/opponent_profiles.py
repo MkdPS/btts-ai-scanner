@@ -1,7 +1,7 @@
 """Reviewed ordinary-screen opponents, not a TOP classification or proof of disparity."""
 import json
 from . import d2_hors_top
-from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review, uae_ordinary_review, china_continental_review, saudi_remaining_review
+from . import south_africa_review, saudi_ordinary_review, south_africa_delegated_review, uae_ordinary_review, china_continental_review, saudi_remaining_review, user_confirmed_five_review
 
 def load(root):
     p=root/"docs/ordinary-opponents-2026-12-27.json"
@@ -10,6 +10,7 @@ def load(root):
     data['south_africa_review'] = south_africa_review.load(root)
     data['saudi_ordinary_review'] = saudi_ordinary_review.load(root)
     data['saudi_remaining_review'] = saudi_remaining_review.load(root)
+    data['user_confirmed_five_review'] = user_confirmed_five_review.load(root)
     data['uae_ordinary_review'] = uae_ordinary_review.load(root)
     data['china_continental_review'] = china_continental_review.load(root)
     data['south_africa_delegated_review'] = south_africa_delegated_review.load(root)
@@ -74,6 +75,8 @@ def verify(d, registry, cutoff):
         or d["division"]!=1 or d["expected_seasons"]!=list(range(2021,2026))
         or d["user_approved_level"] is not None or not d["final_rank_market_review_ready"]):
         return None
+    if (d.get("recorded_decision") or {}).get("decision_reference") == user_confirmed_five_review.REF:
+        return user_confirmed_five_review.verify(d, registry.get("user_confirmed_five_review", {}), cutoff, top=False)
     if (d.get("recorded_decision") or {}).get("decision_reference") == south_africa_review.REF:
         return south_africa_review.verify(d, registry.get("south_africa_review", {}), cutoff, top=False)
     # This separately dated batch requires the exact explicit user decision,
