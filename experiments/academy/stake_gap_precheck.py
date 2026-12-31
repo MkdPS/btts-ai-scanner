@@ -13,20 +13,47 @@ from . import france_standings_crosscheck as crosscheck
 from . import official_standings_v3 as spfl
 from . import official_fixtures_v3 as spfl_fixtures
 
-# Premier League title and bottom-three relegation, confirmed by the league's
-# own published competition format. European places are deliberately omitted.
+# Reviewed 2026/27 domestic boundaries only. European slots can change
+# with cup results and UEFA redistributions and are not inferred here.
+# The EFL expanded Championship playoffs from four to six clubs this season.
 ENGLAND_RULES_SOURCE = "https://www.premierleague.com/en/news/58905"
-ENGLAND_RULES_SEASON = "2026/2027"
-API_SPECS = {spec.league: spec for spec in (crosscheck.FRANCE, crosscheck.ENGLAND)}
+RULES_SEASON = "2026/2027"
+REVIEWED_ON = "2026-12-31"
+# (division, source, basis, boundary ranks/kinds)
+DOMESTIC_RULES = {
+    crosscheck.ENGLAND.league: (1, ENGLAND_RULES_SOURCE,
+        "official_title_and_direct_survival_only", ((1,"title"),(17,"survival"))),
+    crosscheck.SPAIN.league: (1, "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "official_title_and_direct_survival_only", ((1,"title"),(17,"survival"))),
+    crosscheck.ITALY.league: (1, "https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf#page=43",
+        "official_title_and_direct_survival_only", ((1,"title"),(17,"survival"))),
+    crosscheck.GERMANY.league: (1, "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+        "official_domestic_title_survival_and_playoff_only", ((1,"title"),(15,"survival"),(16,"playoff"))),
+    crosscheck.PORTUGAL.league: (1, "https://www.ligaportugal.pt/pages/sobre-a-liga",
+        "official_domestic_title_survival_and_playoff_only", ((1,"title"),(15,"survival"),(16,"playoff"))),
+    # KNVB's prior rules give direct relegation at 17/18; its 2026/27
+    # official schedule expressly confirms the rank-16 relegation playoff.
+    # https://www.knvb.nl/nieuws/betaald-voetbal/eredivisie/66189/virtuele-schemas-europees-ticket-en-play-offs
+    crosscheck.NETHERLANDS.league: (1, "https://www.knvb.nl/downloads/bestand/30062/definitiefcompetitieprogrammavriendenloterijeredivisie",
+        "official_domestic_title_survival_and_playoff_only", ((1,"title"),(15,"survival"),(16,"playoff"))),
+    # EFL rules 7.8 and 10.1.2(b) retain two automatic promotion and three
+    # relegation positions; the March 2026 change expands only the playoff.
+    # https://www.efl.com/documents/efl-handbook.pdf
+    crosscheck.CHAMPIONSHIP.league: (2, "https://www.efl.com/news/2026/march/05/efl-statement--sky-bet-championship-play-off-format/",
+        "official_domestic_promotion_playoff_and_survival_only", ((2,"promotion"),(8,"playoff"),(21,"survival"))),
+}
+API_SPECS = {spec.league: spec for spec in crosscheck.SPECS
+             if spec.league==fr_rules.LEAGUE or spec.league in DOMESTIC_RULES}
 
 
 def api_rules(league,season,now):
     if league==fr_rules.LEAGUE:
         return fr_rules.approved_rules(league,season,1,now)
-    if league==crosscheck.ENGLAND.league and season==ENGLAND_RULES_SEASON and now.date().isoformat()>="2026-12-31":
-        return dict(rules_source=ENGLAND_RULES_SOURCE,
-                    rules_basis="official_title_and_direct_survival_only",
-                    boundaries=[dict(rank=1,kind="title"),dict(rank=17,kind="survival")])
+    record=DOMESTIC_RULES.get(league)
+    if record and season==RULES_SEASON and now.date().isoformat()>=REVIEWED_ON:
+        division,source,basis,boundaries=record
+        return dict(division=division,rules_source=source,rules_basis=basis,
+                    boundaries=[dict(rank=rank,kind=kind) for rank,kind in boundaries])
     return None
 
 
@@ -41,13 +68,13 @@ def table_evidence(report, league, season, now):
         current=report["current_standings"]
         local=current["leagues"][league]
         if (current.get("status")!="reconstructed" or not fresh(current["as_of"],now)
-                or local["season"]!=season or local["division"]!=1):
+                or local["season"]!=season):
             return None
         rows=local["standings"]
         if league in API_SPECS:
             spec=API_SPECS[league]
             rules=api_rules(league,season,now)
-            if not rules:
+            if not rules or local["division"]!=rules.get("division",1):
                 return None
             api=report[spec.report_key]["independent_api"]
             cached=report[spec.cache_key]
@@ -69,7 +96,7 @@ def table_evidence(report, league, season, now):
             return rows,rules,dict(table_source=api["source"],observed_at=cached["observed_at"],
                 archive_as_of=current["as_of"],basis="independent_api_reconciled",
                 reviewed_administrative_clubs=check["reviewed_administrative_only_clubs"])
-        if league==spfl.LEAGUE and season==spfl_fixtures.RULES_SEASON:
+        if league==spfl.LEAGUE and season==spfl_fixtures.RULES_SEASON and local["division"]==1:
             table=report["official_table_crosscheck"]
             if (table.get("status")!="verified" or table.get("official") is not True
                     or table.get("completed_match_reconciled") is not True
@@ -102,7 +129,7 @@ def gap_evidence(row, table, now):
         ident=row["research_identity"]
         side=row["side"]
         kick=timestamp(row["kickoff_datetime_utc"])
-        if (row["division"]!=1 or side not in ("home","away") or row["method"] not in ("team_goal","ldem")
+        if (row["division"]!=rules.get("division",1) or side not in ("home","away") or row["method"] not in ("team_goal","ldem")
                 or not kick or not now<kick<=now+timedelta(days=7)):
             return None
         ids={v["team_id"] for v in standings}
