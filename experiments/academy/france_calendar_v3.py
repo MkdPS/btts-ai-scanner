@@ -7,6 +7,7 @@ matched full unstarted slate can supply context; the raw fallback remains diagno
 from datetime import timedelta
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
+from html import escape, unescape
 import re
 import os
 from urllib.error import HTTPError, URLError
@@ -17,6 +18,27 @@ from app.prospective_audit import timestamp
 SOURCE = "https://ligue1.com/fr/calendar/ligue1"
 CLUB = re.compile(r"/fr/club-sheet/l1_championship_club_(\d{4})_(\d+)/info")
 MATCH = re.compile(r"/fr/match-sheet/(l1_championship_match_\d+)")
+NEW_CLUB = re.compile(r"/fr/club/(\d+)/[a-z0-9-]+/info")
+NEW_MATCH = re.compile(r"/fr/match/(\d+)/[a-z0-9-]+")
+CALENDAR_TITLE = re.compile(r"Calendrier des matchs officiels (\d{4})/(\d{4}) de la Ligue 1 McDonald['’]s")
+
+
+def club_path(path):
+    return CLUB.fullmatch(path) or NEW_CLUB.fullmatch(path)
+
+
+def match_path(path):
+    return MATCH.fullmatch(path) or NEW_MATCH.fullmatch(path)
+
+
+def calendar_season(html):
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    match = CALENDAR_TITLE.fullmatch(unescape(title[1]).strip()) if title else None
+    if match and int(match[2]) == int(match[1]) + 1:
+        return f"{match[1]}/{match[2]}"
+    return None
+
+
 LABEL = re.compile(r"(.+?) contre (.+?), à (\d{1,2}H(?:\d{2})?)(?: sur .+)?")
 RESULT = re.compile(r"(.+?) contre (.+?), (\d+) - (\d+)")
 STANDING = re.compile(r"(\d+) (.+?) (\d+) (\d+) (\d+)-(\d+)-(\d+)")
@@ -33,7 +55,7 @@ class Links(HTMLParser):
             return
         attrs = dict(attrs)
         href = attrs.get("href", "")
-        if CLUB.fullmatch(href) or MATCH.fullmatch(href):
+        if club_path(href) or match_path(href):
             self.anchor = (href, attrs.get("aria-label", ""), [], attrs)
 
     def handle_data(self, data):
@@ -56,10 +78,19 @@ def parse(html, local, *, rank_only=False):
     parser = Links()
     parser.feed(html)
     table, cards = [], []
+    seen_club_ids = set()
     for path, label, words, attrs in parser.links:
-        club = CLUB.fullmatch(path)
+        club = club_path(path)
+        modern_club = NEW_CLUB.fullmatch(path)
+        modern_match = NEW_MATCH.fullmatch(path)
+        if modern_club or (modern_match and not rank_only):
+            require(calendar_season(html) == local["season"], "wrong_season")
         if club:
-            require(local["season"] == f"{club[1]}/{int(club[1])+1}", "wrong_season")
+            if modern_club:
+                require(club[1] not in seen_club_ids, "incomplete_or_duplicate_table")
+                seen_club_ids.add(club[1])
+            else:
+                require(local["season"] == f"{club[1]}/{int(club[1])+1}", "wrong_season")
             row = STANDING.fullmatch(" ".join(words))
             require(row is not None, "invalid_calendar_table")
             rank, name, pts, played, wins, draws, losses = row.groups()
@@ -72,7 +103,7 @@ def parse(html, local, *, rank_only=False):
             require(match is not None or result is not None, "non_prematch_or_unknown_card")
             home, away = (match or result).groups()[:2]
             require(home in by_name and away in by_name and home != away, "unknown_card_club")
-            cards.append(dict(official_fixture_id=MATCH.fullmatch(path)[1],
+            cards.append(dict(official_fixture_id=match_path(path)[1],
                               home_team_id=by_name[home], away_team_id=by_name[away],
                               source_url="https://ligue1.com"+path))
             if match:
@@ -112,7 +143,7 @@ def expected_public_page(html):
                 and not re.search(r"captcha|access denied|just a moment|attention required|forbidden|accès refusé",title[1],re.I))
 
 
-def normalize_rendered_links(clubs, cards):
+def normalize_rendered_links(clubs, cards, title=None):
     """Collapse identical visible presentation copies, never conflicting facts.
     The original parser still requires 18 unique clubs and nine unique matches.
     """
@@ -133,7 +164,7 @@ def normalize_rendered_links(clubs, cards):
             if len(parser.links) != 1:
                 raise ValueError("browser_extract_unavailable")
             path, label, words, attrs = parser.links[0]
-            if not (CLUB if kind == "club" else MATCH).fullmatch(path):
+            if not (club_path if kind == "club" else match_path)(path):
                 raise ValueError("browser_extract_unavailable")
             # All semantically relevant displayed fields must match. Never
             # choose between differing dates, scores, clubs or rank values.
@@ -143,10 +174,14 @@ def normalize_rendered_links(clubs, cards):
                     raise ValueError("browser_conflicting_visible_links")
             else:
                 distinct[path] = (value, html)
-        pattern = CLUB if kind == "club" else MATCH
-        if sum(bool(pattern.fullmatch(path)) for path in distinct) != expected:
+        pattern = club_path if kind == "club" else match_path
+        if sum(bool(pattern(path)) for path in distinct) != expected:
             raise ValueError("browser_extract_unavailable")
-    return "".join(html for _, html in distinct.values())
+    prefix = f"<title>{escape(title)}</title>" if isinstance(title, str) else ""
+    if any(NEW_CLUB.fullmatch(path) or NEW_MATCH.fullmatch(path) for path in distinct):
+        if calendar_season(prefix) is None:
+            raise ValueError("wrong_season")
+    return prefix + "".join(html for _, html in distinct.values())
 
 
 def render_public_calendar():
@@ -172,8 +207,8 @@ def render_public_calendar():
                     raise ValueError("browser_response_unavailable")
                 if not re.search(r"ligue\s*1",page.title(),re.I):
                     raise ValueError("browser_unexpected_page")
-                clubs='main a[href^="/fr/club-sheet/l1_championship_club_"]:visible'
-                cards='main a[href^="/fr/match-sheet/l1_championship_match_"]:visible'
+                clubs='main a[href^="/fr/club-sheet/l1_championship_club_"]:visible, main a[href^="/fr/club/"][href$="/info"]:visible'
+                cards='main a[href^="/fr/match-sheet/l1_championship_match_"]:visible, main a[href^="/fr/match/"]:visible'
                 stage="visible_content"
                 try:
                     page.wait_for_function(
@@ -187,8 +222,8 @@ def render_public_calendar():
                                    e.getBoundingClientRect().height > 0;
                         };
                         const links = selector => new Set([...document.querySelectorAll(selector)].filter(visible).map(e => e.getAttribute('href')));
-                        return links('main a[href^="/fr/club-sheet/l1_championship_club_"]').size === 18 &&
-                               links('main a[href^="/fr/match-sheet/l1_championship_match_"]').size === 9;
+                        return links('main a[href^="/fr/club-sheet/l1_championship_club_"], main a[href^="/fr/club/"][href$="/info"]').size === 18 &&
+                               links('main a[href^="/fr/match-sheet/l1_championship_match_"], main a[href^="/fr/match/"]').size === 9;
                     }""",
                         timeout=15000)
                 except BrowserTimeout:
@@ -199,7 +234,7 @@ def render_public_calendar():
                         raise ValueError("browser_response_unavailable")
                     club_anchors=page.locator(clubs).evaluate_all("(els) => els.map(e => e.outerHTML)")
                     try:
-                        return normalize_rendered_links(club_anchors,None)
+                        return normalize_rendered_links(club_anchors,None,title=page.title())
                     except ValueError:
                         raise ValueError("browser_visible_content_timeout") from None
                 if page.url!=SOURCE:
@@ -224,11 +259,11 @@ def render_public_calendar():
                     return copy.outerHTML;
                 })""")
                 try:
-                    return normalize_rendered_links(club_anchors, card_anchors)
+                    return normalize_rendered_links(club_anchors, card_anchors,title=page.title())
                 except ValueError:
                     # Do not let conflicting fixture cards suppress a wholly
                     # consistent table. There is still no calendar proof.
-                    return normalize_rendered_links(club_anchors,None)
+                    return normalize_rendered_links(club_anchors,None,title=page.title())
             finally:
                 browser.close()
     except ValueError:
@@ -478,6 +513,13 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
         stage="parse"
         try:
             table, cards, differences=parse(html, local)
+            # The current public routes can appear in raw HTML without the
+            # date headings. Obtain one ordinary render if configured, but
+            # do not render on a genuine table disagreement.
+            if (not differences and (render_html is not None or os.environ.get("ACADEMY_LFP_RENDERED")=="1")
+                    and any(c["official_fixture_id"].isdigit() and
+                            not (c.get("displayed_day") and c.get("displayed_round")) for c in cards)):
+                raise ValueError("incomplete_or_duplicate_round")
         except ValueError as exc:
             if (str(exc) not in ("incomplete_or_duplicate_table","incomplete_or_duplicate_round")
                     or not expected_public_page(html)):
@@ -564,3 +606,4 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
     if attempt is not None and diag.get("status")=="unavailable" and stage in FAILURE_CACHE_STAGES:
         diag["failure_attempt"]=attempt
     return report
+
