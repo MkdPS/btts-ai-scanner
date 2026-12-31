@@ -1,8 +1,104 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2026-12-31T17:31:39.977144+00:00",
+  "updated_at": "2026-12-31T17:41:18.479891+00:00",
   "status": "fresh",
-  "scan_generated_at": "2026-12-31T17:31:12.599209+00:00",
+  "prematch_control": {
+    "window_minutes": 60,
+    "cutoff_minutes": 10,
+    "extra_api_calls": 0,
+    "source": "existing_scanner_cycle",
+    "fresh_scan": true
+  },
+  "performance": {
+    "scope": "prospective_research_only",
+    "cohorts": [
+      {
+        "method": "team_goal",
+        "division": 1,
+        "observed": 0,
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "settled": 0,
+        "success_rate_percent": null,
+        "final_hour_verified": {
+          "observed": 0,
+          "wins": 0,
+          "losses": 0,
+          "pending": 0,
+          "settled": 0,
+          "success_rate_percent": null
+        },
+        "priced_settled": 0,
+        "theoretical_roi_percent": null,
+        "odds_status": "not_connected_for_v3_markets"
+      },
+      {
+        "method": "team_goal",
+        "division": 2,
+        "observed": 0,
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "settled": 0,
+        "success_rate_percent": null,
+        "final_hour_verified": {
+          "observed": 0,
+          "wins": 0,
+          "losses": 0,
+          "pending": 0,
+          "settled": 0,
+          "success_rate_percent": null
+        },
+        "priced_settled": 0,
+        "theoretical_roi_percent": null,
+        "odds_status": "not_connected_for_v3_markets"
+      },
+      {
+        "method": "ldem",
+        "division": 1,
+        "observed": 0,
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "settled": 0,
+        "success_rate_percent": null,
+        "final_hour_verified": {
+          "observed": 0,
+          "wins": 0,
+          "losses": 0,
+          "pending": 0,
+          "settled": 0,
+          "success_rate_percent": null
+        },
+        "priced_settled": 0,
+        "theoretical_roi_percent": null,
+        "odds_status": "not_connected_for_v3_markets"
+      },
+      {
+        "method": "ldem",
+        "division": 2,
+        "observed": 0,
+        "wins": 0,
+        "losses": 0,
+        "pending": 0,
+        "settled": 0,
+        "success_rate_percent": null,
+        "final_hour_verified": {
+          "observed": 0,
+          "wins": 0,
+          "losses": 0,
+          "pending": 0,
+          "settled": 0,
+          "success_rate_percent": null
+        },
+        "priced_settled": 0,
+        "theoretical_roi_percent": null,
+        "odds_status": "not_connected_for_v3_markets"
+      }
+    ]
+  },
+  "scan_generated_at": "2026-12-31T17:40:56.601660+00:00",
   "history_generated_at": "2026-12-31T02:56:42.963877+00:00",
   "production_selections": 0,
   "rows": [],
@@ -27662,8 +27758,8 @@
           "documented_block": 15
         },
         "missing_criteria": {
-          "stake": 28,
           "appropriate_opponent": 27,
+          "stake": 28,
           "relative_strength": 25,
           "league_fixture_verification": 16,
           "opponent_defensive_weakness": 22,
@@ -27681,11 +27777,11 @@
           "unclassified_target": 10
         },
         "missing_criteria": {
-          "opponent_defensive_weakness": 10,
           "appropriate_opponent": 10,
-          "stake": 10,
+          "opponent_defensive_weakness": 10,
           "approved_structural_levels": 10,
           "relative_strength": 10,
+          "stake": 10,
           "league_fixture_verification": 10
         },
         "stake_research_status": {
@@ -27700,10 +27796,10 @@
           "documented_block": 2
         },
         "missing_criteria": {
-          "stake": 4,
-          "approved_structural_levels": 4,
           "outsider_offensive_behaviour": 2,
+          "approved_structural_levels": 4,
           "relative_strength": 4,
+          "stake": 4,
           "league_fixture_verification": 2
         },
         "stake_research_status": {
@@ -27924,14 +28020,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -27979,14 +28075,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28005,14 +28101,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28031,14 +28127,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28057,14 +28153,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28083,14 +28179,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28109,14 +28205,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28133,14 +28229,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28157,7 +28253,7 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "unavailable",
@@ -28181,14 +28277,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28207,14 +28303,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T03:49:58.543752+00:00",
-      "checked_at": "2026-12-31T17:31:37.945859+00:00",
+      "checked_at": "2026-12-31T17:41:16.872567+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -28234,7 +28330,7 @@
     "status": "unavailable",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": false,
-    "observed_at": "2026-12-31T17:31:37.945859+00:00",
+    "observed_at": "2026-12-31T17:41:16.872567+00:00",
     "source_updated_at": null,
     "kickoff_verified": false,
     "approved_rules": {
