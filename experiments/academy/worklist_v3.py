@@ -202,6 +202,8 @@ def main():
     france_calendar_v3.enrich(result,now,scan_matches=scan.get("all_matches"),registry=registry,archive=archive,previous=previous)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
     context_v3.enrich(result,cache,registry,now)
+    from . import stake_gap_precheck
+    stake_gap_precheck.enrich(result,now)
     if args.events and args.stats_cache:
         from . import complementary_v3 as optional
         event_data = json.loads(args.events.read_text())
