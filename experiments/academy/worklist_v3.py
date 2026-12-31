@@ -71,17 +71,24 @@ def build(scan, archive, cache, scope, now):
                     same_day.setdefault((*group,team),[]).append(g["id"])
     duplicate_ids = Counter(r.get("match_id") for r in raw if isinstance(r, dict))
     excluded = Counter()
+    from .factual_gate_audit import record, mark, variant, form_summary
+    audit=[]
     verified = {}
     for r in raw:
         if not isinstance(r, dict):
             continue
+        traced=record(r,duplicate_ids,now)
+        if traced is not None:
+            audit.append(traced)
         identity = r.get("research_identity") or {}
         league, season, home, away = (identity.get(k) for k in ("league_id", "season", "home_team_id", "away_team_id"))
         if league not in eligible:
             excluded["outside_approved_scope"] += 1
+            mark(traced,"outside_approved_scope")
             continue
         if not all(isinstance(s, str) and s for s in (league, season, home, away)) or home == away:
             excluded["invalid_identity"] += 1
+            mark(traced,"invalid_identity")
             continue
         kick = timestamp(r.get("kickoff_datetime_utc"))
         match_id = r.get("match_id")
@@ -89,6 +96,7 @@ def build(scan, archive, cache, scope, now):
             or not kick or not now+timedelta(minutes=10) <= kick < now+timedelta(days=7)
             or r.get("status") != "not_started" or r.get("date_missing_from_provider") is not False):
             excluded["invalid_or_non_prematch"] += 1
+            mark(traced,"invalid_or_non_prematch")
             continue
         group = (league, season)
         if group not in verified:
@@ -104,6 +112,7 @@ def build(scan, archive, cache, scope, now):
         data = verified[group]
         if data is None:
             excluded["archive_cache_mismatch"] += 1
+            mark(traced,"archive_cache_mismatch")
             continue
         rows, computed, cached = data
         # The scan and archived league history must agree with the cache for both clubs.
@@ -121,6 +130,7 @@ def build(scan, archive, cache, scope, now):
                 "home_venue_matches": cached[home]["home"]["matches"], "away_venue_matches": cached[away]["away"]["matches"],
             }.items())):
             excluded["team_history_mismatch"] += 1
+            mark(traced,"team_history_mismatch")
             continue
         def history(team):
             return [Match(g["date"], g["home_team_id"], g["away_team_id"], (g["score_home"], g["score_away"]), None)
@@ -132,6 +142,9 @@ def build(scan, archive, cache, scope, now):
         evidence={"source":"PitchAPI /leagues","cutoff_date":(start.date()-timedelta(days=1)).isoformat(),
                   "home":form_evidence(rows,home,"home",cached),"away":form_evidence(rows,away,"away",cached)}
         today_ids=sorted(set(same_day.get((*group,home),[])+same_day.get((*group,away),[])))
+        if traced is not None:
+            traced.update(status="evaluated",division=eligible[league],history_refresh_required=bool(today_ids),
+                          form_summary=form_summary(evidence))
         fixture = Match(kick.date().isoformat(), home, away, (0, 0), None)
         for method, side, flags in (
             ("team_goal", "home", top_facts(fixture, home, h, a)),
@@ -139,6 +152,8 @@ def build(scan, archive, cache, scope, now):
             ("ldem", "away", ldem_facts(fixture, h, a)),
         ):
             factual = status(flags)
+            if traced is not None:
+                traced["variants"].append(variant(method,side,flags))
             if factual != "passed":
                 excluded[f"{method}_facts_{factual}"] += 1
                 continue
@@ -158,6 +173,9 @@ def build(scan, archive, cache, scope, now):
     for row in report["rows"]:
         row["current_points"] = current_standings.fixture_context(report["current_standings"], row)
     report["excluded"] = dict(excluded)
+    report["factual_audit"]={"schema":"academy-v3-factual-audit-v1","admission_use":False,
+        "scope":"unique_identified_upcoming_fixtures","traceable_fixtures":len(audit),
+        "fixtures":sorted(audit,key=lambda v:(v["kickoff_datetime_utc"],v["match_id"]))}
     report["rows"].sort(key=lambda r: (r["kickoff_datetime_utc"], r["match_id"], r["method"], r["side"]))
     return report
 
