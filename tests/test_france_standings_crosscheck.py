@@ -556,6 +556,27 @@ class SportmonksDenmarkTests(unittest.TestCase):
         self.assertTrue(result["season_explicitly_verified"])
         self.assertEqual(result["matching_clubs"],12)
 
+    def test_lyngby_full_name_requires_reviewed_id_pair(self):
+        row=self.payload["data"][10]
+        row["participant_id"]=2650
+        row["participant"]={"id":2650,"name":"Lyngby Boldklub"}
+        rows,explicit=mod.parse_sportmonks(self.payload,self.local,self.spec)
+        self.assertTrue(explicit)
+        self.assertEqual(mod.compare(self.local["standings"],rows,12)["matching_clubs"],12)
+        self.assertEqual(mod.sportmonks_unmatched(self.payload,self.local,self.spec,"secret"),[])
+        for mutation in ("provider_id","archive_id"):
+            payload=copy.deepcopy(self.payload)
+            local=copy.deepcopy(self.local)
+            if mutation=="provider_id":
+                payload["data"][10]["participant_id"]=2651
+                payload["data"][10]["participant"]["id"]=2651
+            else:
+                local["standings"][10]["team_id"]="other_archive_team"
+            with self.subTest(mutation=mutation):
+                with self.assertRaisesRegex(mod.ValidationFailure,"unknown_or_ambiguous_club"):
+                    mod.parse_sportmonks(payload,local,self.spec)
+                self.assertEqual(len(mod.sportmonks_unmatched(payload,local,self.spec,"secret")),1)
+
     def test_wrong_season_group_or_stage_rejected(self):
         for field,value,reason in (("season_id",1,"wrong_season"),
                                   ("group_id",1,"ambiguous_total"),
