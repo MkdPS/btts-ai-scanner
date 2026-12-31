@@ -16,6 +16,10 @@ DAILY_LIMIT, RUN_LIMIT = 48, 8
 # Only optional metrics are deferred. Mandatory history and calendar checks
 # keep their full horizon; cached optional evidence remains visible.
 OPTIONAL_LOOKAHEAD_HOURS = 48
+# Full verified historical statistics, unlike live standings, rarely change.
+# Retain a bounded recheck for corrections even when the archive score is unchanged.
+COMPLETE_STATS_CACHE_DAYS = 90
+PARTIAL_STATS_CACHE_DAYS = 7
 SCHEMA = "academy-v3-stats-cache-v1"
 EVENT_FIELDS = ("first_half", "second_half", "both_halves", "trailed", "came_back")
 IDENTITY = ("id", "date", "league_id", "season", "home_team_id", "away_team_id", "score_home", "score_away")
@@ -143,6 +147,38 @@ def identity(row):
     return {k: row[k] for k in IDENTITY}
 
 
+def validated_cached_metrics(raw):
+    """Only numeric, previously normalized valid metric pairs are reusable."""
+    if not isinstance(raw,dict):
+        return {}
+    result={}
+    for metric,pair in raw.items():
+        if (metric not in METRICS or not isinstance(pair,list) or len(pair)!=2
+                or any(type(v) not in (int,float) or pair_value(v,metric) is None for v in pair)):
+            continue
+        if metric=="possession" and abs(sum(pair)-100)>1:
+            continue
+        result[metric]=pair
+    return result
+
+
+def cache_reuse(prior, row, now):
+    if not isinstance(prior,dict):
+        return None
+    stamp=timestamp(prior.get("fetched_at"))
+    if not stamp or stamp>now or prior.get("identity")!=identity(row):
+        return None
+    metrics=validated_cached_metrics(prior.get("metrics"))
+    if prior.get("status")=="available" and set(metrics)==set(METRICS):
+        if now-stamp<timedelta(days=COMPLETE_STATS_CACHE_DAYS):
+            return "complete"
+    elif metrics and now-stamp<timedelta(days=PARTIAL_STATS_CACHE_DAYS):
+        return "partial"
+    if stamp.date()==now.date():
+        return "same_day_attempt"
+    return None
+
+
 def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     day = now.date().isoformat()
     if state is None:
@@ -203,19 +239,20 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
     ids = list(dict.fromkeys(i for r in candidates
                             for side in ("home", "away") for i in r["recent_match_ids"][side]))
     attempted = 0
+    reused = Counter()
     stop = state.get("stop_reason")
     status = "missing_key" if not api_key else (stop or "ready")
     if api_key and not stop and report["status"] == "fresh":
         for i in ids:
+            row = archive[i]
+            prior = records.get(i, {})
+            reason=cache_reuse(prior,row,now)
+            if reason:
+                reused[reason]+=1
+                continue
             if attempted >= RUN_LIMIT or state["attempts"] >= DAILY_LIMIT:
                 status = "daily_cap" if state["attempts"] >= DAILY_LIMIT else "run_cap"
                 break
-            row = archive[i]
-            prior = records.get(i, {})
-            stamp = timestamp(prior.get("fetched_at"))
-            if stamp and stamp <= now and prior.get("identity") == identity(row):
-                if stamp.date() == now.date() or (prior.get("metrics") and now-stamp < timedelta(days=7)):
-                    continue
             attempted += 1
             state["attempts"] += 1
             record = {"identity": identity(row), "fetched_at": now.isoformat(), "metrics": {}, "status": "unavailable"}
@@ -236,6 +273,9 @@ def collect(report, archive, state, now, api_key, fetch=fetch_stats):
                                  "per_run_limit": RUN_LIMIT, "source": "PitchAPI /matches/{id}/stats",
                                  "eligible_candidates": len(candidates), "deferred_by_stage": dict(skipped),
                                  "optional_lookahead_hours": OPTIONAL_LOOKAHEAD_HOURS,
+                                 "complete_stats_cache_days": COMPLETE_STATS_CACHE_DAYS,
+                                 "partial_stats_cache_days": PARTIAL_STATS_CACHE_DAYS,
+                                 "cache_reused_this_run": dict(reused),
                                  "deferred_by_time": dict(deferred_time),
                                  "deferred_by_context": dict(deferred_context)}
     return state
@@ -255,7 +295,7 @@ def enrich(report, archive, events, state, now):
                 stamp = timestamp(rec.get("fetched_at"))
                 if not stamp or stamp > now or rec.get("identity") != identity(match):
                     continue
-                metrics = rec.get("metrics", {})
+                metrics = validated_cached_metrics(rec.get("metrics"))
                 pairs[i] = {m: p if team == match["home_team_id"] else p[::-1]
                             for m,p in metrics.items() if m in METRICS and isinstance(p, list) and len(p)==2}
             evidence[role] = {"match_ids": ids, "metrics": complementary(ids,pairs),
@@ -265,3 +305,4 @@ def enrich(report, archive, events, state, now):
                                 for k in EVENT_FIELDS}}
         row.update(complementary_status="descriptive_only", complementary=evidence)
     return report
+
