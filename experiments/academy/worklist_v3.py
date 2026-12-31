@@ -221,6 +221,8 @@ def main():
     from . import france_reviewed_round
     france_reviewed_round.apply(result,registry,scan.get("all_matches"),now)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
+    from . import reviewed_league_calendar
+    reviewed_league_calendar.apply(result,registry,scan.get("all_matches"),now)
     context_v3.enrich(result,cache,registry,now)
     from . import stake_gap_precheck
     stake_gap_precheck.enrich(result,now)
