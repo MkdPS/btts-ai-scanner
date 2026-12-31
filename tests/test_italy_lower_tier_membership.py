@@ -32,7 +32,7 @@ class ItalyLowerTierMembershipTests(unittest.TestCase):
             ("IT", 2, "Modena", "invalid"),
         ]:
             self.assertEqual(evidence(country, division, name, [2021], cutoff, []), [])
-        self.assertEqual(evidence("IT", 2, "Arezzo", [2021, 2022], "2026-12-31", []), [])
+        self.assertEqual([r["division"] for r in evidence("IT", 2, "Arezzo", [2021, 2022], "2026-12-31", [])], [4, 4])
 
     def test_group_assignment_is_not_final_rank(self):
         row, = evidence("IT", 2, "Benevento", [2025], "2026-12-31", [])
