@@ -99,6 +99,12 @@ ALIASES = {
     ("IL", 1, "Maccabi Tel Aviv"): ("Maccabi Tel-Aviv",),
     ("IL", 1, "Hapoel Beer Sheva"): ("Hapoel Be'er-Sheva", "Hapoel Beer-Sheva",),
     ("IL", 1, "Maccabi Petah Tikva"): ("Maccabi Petah-Tikva",),
+    # Reviewed club identities, not interchangeable with Maccabi/reserve teams.
+    # Federation club directory and exact names in the existing RSSSF D1/D2 rosters.
+    ("IL", 1, "Hapoel Petah Tikva"): ("Hapoel Petah-Tikva",),
+    ("IL", 1, "Hapoel Tel Aviv"): ("Hapoel Tel-Aviv",),
+    ("IL", 1, "Hapoel Ramat Gan"): ("Hapoel Ramat-Gan",),
+    ("IL", 1, "Ironi Kiryat Shmona"): ("Ironi Kiriat-Shmona",),
     ("RO", 1, "Farul Constanţa"): ("Farul Constanța", "Farul Constanta",),
     ("RO", 1, "Sepsi"): ("Sepsi OSK Sfântu Gheorghe", "Sepsi OSK",),
     ("CH", 1, "Young Boys"): ("BSC Young Boys Bern", "BSC Young Boys", "Young Boys Bern"),
