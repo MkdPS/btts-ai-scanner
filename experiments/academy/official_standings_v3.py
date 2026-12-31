@@ -9,6 +9,7 @@ from urllib.request import Request, build_opener
 from urllib.error import URLError
 from zoneinfo import ZoneInfo
 import re
+from app.prospective_audit import timestamp
 
 from .complementary_v3 import NoRedirect
 from .recent_standings_results import reconcile_recent, fetch_played
@@ -114,7 +115,7 @@ def fetch_spfl():
         return raw.decode(response.headers.get_content_charset() or "utf-8")
 
 
-def enrich(report, cache, now, fetch=fetch_spfl, *, fetch_recent=fetch_played, api_key=None):
+def enrich(report, cache, now, fetch=fetch_spfl, *, fetch_recent=fetch_played, api_key=None, previous=None):
     if report.get("status")!="fresh" or not any(r.get("research_identity",{}).get("league_id")==LEAGUE for r in report.get("rows",[])):
         return report
     try:
@@ -141,12 +142,30 @@ def enrich(report, cache, now, fetch=fetch_spfl, *, fetch_recent=fetch_played, a
     # A same-day result may legitimately be newer than the daily archive.
     # Keep the original archive comparison visible, and do not patch its statistics.
     supplement=None
+    recent_attempt={}
     if not reconciled and local.get("season")==table["season"] and len(local_rows)==len(own)==len(by_id):
-        supplement=reconcile_recent(own,by_id,cache,table,now,fetch_recent,api_key)
+        # One retry in the existing last-hour cycle for a structurally eligible
+        # fixture, without creating any additional scheduled scan.
+        priority_since=None
+        for row in report.get("rows",[]):
+            ident=row.get("research_identity") or {}
+            kick=timestamp(row.get("kickoff_datetime_utc"))
+            if (ident.get("league_id")==LEAGUE and ident.get("season")==table["season"]
+                    and row.get("structural_admission") is True and not row.get("fixture_hold")
+                    and not row.get("negative_top_evidence") and not row.get("history_refresh_required")
+                    and kick and timedelta(minutes=10)<kick-now<=timedelta(minutes=60)):
+                start=kick-timedelta(minutes=60)
+                priority_since=max(priority_since,start) if priority_since else start
+        prior_table=previous.get("official_table_crosscheck") if isinstance(previous,dict) else None
+        supplement=reconcile_recent(own,by_id,cache,table,now,fetch_recent,api_key,
+            previous=prior_table.get("recent_result_cache") if isinstance(prior_table,dict) else None,
+            attempt=recent_attempt,priority_since=priority_since)
     reconciled=reconciled or supplement is not None
     affected={i for i,v in by_id.items() if type(own.get(i,{}).get("played")) is int and v["played"]>own[i]["played"]}
     report["official_table_crosscheck"]={"status":"verified" if reconciled else "source_not_reconciled",
         **table,"completed_match_reconciled":reconciled,"differences":differences,"recent_result_reconciliation":supplement}
+    if recent_attempt:
+        report["official_table_crosscheck"]["recent_result_cache"]=recent_attempt
     for r in report["rows"]:
         ident=r["research_identity"]
         if ident.get("league_id")!=LEAGUE or ident.get("season")!=table["season"]:continue
