@@ -13,7 +13,7 @@ from .structural_dossiers_v3 import dossier, load, names, ROOT, DECISION_DATE, v
 from .individual_certification import bound
 from .opponent_profiles import bound as opponent_bound
 from .d1_scope import DOCUMENTARY, SEASON
-from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review
+from . import d2_promotion_rules, d2_hors_top, external_roster_inventory, uae_top_review, china_continental_review, italy_lower_tier_membership
 
 FINAL_TYPES = {"official_final_table","secondary_final_table"}
 
@@ -213,6 +213,11 @@ def build(scope, cache, now, datasets=None):
                 "sporting_screen" if any(r["top_four"]>=4 for r in ([official] if official else [secondary] if secondary else [] if country=="BE" else rec)) else "standard")
             if not resolved and (priority!="standard" or d["final_rank_market_review_ready"]):
                 review_facts[(provider,tid)]=priority_facts(d)
+            lower_tier = italy_lower_tier_membership.evidence(country, division, name,
+                d["expected_seasons"], now.date().isoformat(), d["historical_division_path"])
+            documentary_years = sorted({row["season_start"] for row in d["historical_division_path"] + lower_tier})
+            lower_tier_market_gaps = sorted(set(d["missing_comparable_season_market_years"]) &
+                                            {row["season_start"] for row in lower_tier})
             league["clubs"].append(dict(team_id=tid,club=name,status="certified" if certified else "documented_opponent" if opponent else "review_pending",priority=priority,
                 approved_level=d["user_approved_level"],user_expert_validation=expert,rank_observation_years=d["seasons_with_single_rank_observation"],
                 missing_rank_years=d["missing_or_ambiguous_rank_seasons"],consistent_stage_recurrence=rec,
@@ -238,6 +243,9 @@ def build(scope, cache, now, datasets=None):
                     china_continental_review.observed_entry_evidence(datasets[6].get("china_continental_review",{}),
                         country,division,provider,tid,name,season,now.date().isoformat()) if (country,division)==("CN",1) else None),
                 historical_division_path=d["historical_division_path"],
+                documentary_lower_tier_membership=lower_tier,
+                documentary_division_years_including_lower_tiers=documentary_years,
+                documentary_market_gaps_in_lower_tiers=lower_tier_market_gaps,
                 documented_other_division_years=d["documented_other_division_years"],
                 missing_market_years_explained_by_other_division=d["missing_market_years_explained_by_other_division"],
                 missing_market_years_unexplained=d["missing_market_years_unexplained"],
@@ -267,6 +275,10 @@ def build(scope, cache, now, datasets=None):
             sporting_context=sum(bool(c.get("context_observations")) for c in clubs),
             five_european_qualification_years=sum(len(c.get("european_qualification_coverage",[]))==5 for c in clubs),
             division_transition_evidence=sum(bool(c.get("division_transition_observations")) for c in clubs),
+            five_documented_division_years_including_lower_tiers=sum(len(c.get("documentary_division_years_including_lower_tiers",[]))==5 for c in clubs),
+            clubs_with_documentary_lower_tier_membership=sum(bool(c.get("documentary_lower_tier_membership")) for c in clubs),
+            lower_tier_membership_club_seasons=sum(len(c.get("documentary_lower_tier_membership",[])) for c in clubs),
+            clubs_with_documentary_market_gaps_in_lower_tiers=sum(bool(c.get("documentary_market_gaps_in_lower_tiers")) for c in clubs),
             five_documented_division_years=sum(len(c.get("historical_division_path",[]))==5 for c in clubs),
             clubs_with_documented_other_division_years=sum(bool(c.get("documented_other_division_years")) for c in clubs),
             clubs_with_market_gaps_explained_by_other_division=sum(bool(c.get("missing_market_years_explained_by_other_division")) for c in clubs),
