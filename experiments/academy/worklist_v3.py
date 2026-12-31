@@ -204,6 +204,9 @@ def main():
     context_v3.enrich(result,cache,registry,now)
     from . import stake_gap_precheck
     stake_gap_precheck.enrich(result,now)
+    from . import independent_calendar_v3
+    independent_calendar_v3.enrich(result,now,scan_matches=scan.get("all_matches"),previous=previous,
+        token=os.environ.get("FOOTBALL_DATA_ORG_TOKEN"))
     if args.events and args.stats_cache:
         from . import complementary_v3 as optional
         event_data = json.loads(args.events.read_text())
