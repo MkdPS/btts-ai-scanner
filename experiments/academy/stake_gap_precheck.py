@@ -17,6 +17,11 @@ from . import official_fixtures_v3 as spfl_fixtures
 # with cup results and UEFA redistributions and are not inferred here.
 # The EFL expanded Championship playoffs from four to six clubs this season.
 ENGLAND_RULES_SOURCE = "https://www.premierleague.com/en/news/58905"
+# The league's March 2026 announcement documents the initial 2027/28
+# Champions League allocation: two direct places and a third in qualifying.
+# Extra performance places, domestic cup transfers and UEFA adjustments
+# are conditional; no rank 4/5/6 European boundary is inferred here.
+PORTUGAL_EUROPE_SOURCE = "https://www.ligaportugal.pt/opiniao/1033/o-sexto-lugar-no-ranking-uefa"
 RULES_SEASON = "2026/2027"
 REVIEWED_ON = "2026-12-31"
 # (division, source, basis, boundary ranks/kinds)
@@ -52,8 +57,15 @@ def api_rules(league,season,now):
     record=DOMESTIC_RULES.get(league)
     if record and season==RULES_SEASON and now.date().isoformat()>=REVIEWED_ON:
         division,source,basis,boundaries=record
-        return dict(division=division,rules_source=source,rules_basis=basis,
+        result=dict(division=division,rules_source=source,rules_basis=basis,
                     boundaries=[dict(rank=rank,kind=kind) for rank,kind in boundaries])
+        if league==crosscheck.PORTUGAL.league:
+            result.update(european_rules_source=PORTUGAL_EUROPE_SOURCE,
+                          rules_basis="official_domestic_and_initial_champions_league_boundaries")
+            result["boundaries"].extend([dict(rank=2,kind="champions_league"),
+                                         dict(rank=3,kind="champions_league")])
+            result["boundaries"].sort(key=lambda b:b["rank"])
+        return result
     return None
 
 
