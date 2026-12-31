@@ -180,7 +180,7 @@ class DomesticBatchStakeGapTests(unittest.TestCase):
                 (crosscheck.SPAIN,1,[(1,"title"),(17,"survival")]),
                 (crosscheck.ITALY,1,[(1,"title"),(17,"survival")]),
                 (crosscheck.GERMANY,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
-                (crosscheck.PORTUGAL,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
+                (crosscheck.PORTUGAL,1,[(1,"title"),(2,"champions_league"),(3,"champions_league"),(15,"survival"),(16,"playoff")]),
                 (crosscheck.NETHERLANDS,1,[(1,"title"),(15,"survival"),(16,"playoff")]),
                 (crosscheck.CHAMPIONSHIP,2,[(2,"promotion"),(8,"playoff"),(21,"survival")])):
             with self.subTest(league=spec.league):
@@ -209,6 +209,22 @@ class DomesticBatchStakeGapTests(unittest.TestCase):
                         report["rows"][0]["division"]=3-division
                     mod.enrich(report,NOW)
                     self.assertNotIn("stake_gap_precheck",report["rows"][0])
+
+    def test_portugal_initial_champions_league_boundaries_are_research_only(self):
+        for rank in (2,3):
+            report=api_report(crosscheck.PORTUGAL,rank,1)
+            mod.enrich(report,NOW)
+            for row,direction in zip(report["rows"][:2],("defend","gain")):
+                e=row["stake_gap_precheck"]
+                self.assertEqual(e["european_rules_source"],mod.PORTUGAL_EUROPE_SOURCE)
+                self.assertTrue(any(v["boundary_rank"]==rank and v["kind"]=="champions_league"
+                                    and v["direction"]==direction and v["gap_points"]==3
+                                    for v in e["reviewed_boundaries"]))
+                self.assertFalse(any(v["boundary_rank"] in (4,5,6) for v in e["reviewed_boundaries"]))
+                self.assertFalse(e["stake_verified"])
+                self.assertFalse(e["admission_use"])
+            self.assertTrue(all(v["direction"]=="defend" for v in report["rows"][2]["stake_gap_precheck"]["reviewed_boundaries"]))
+        self.assertIsNone(mod.api_rules(crosscheck.PORTUGAL.league,"2025/2026",NOW))
 
     def test_championship_eighth_place_not_old_sixth_place(self):
         report=api_report(crosscheck.CHAMPIONSHIP,8,2)
