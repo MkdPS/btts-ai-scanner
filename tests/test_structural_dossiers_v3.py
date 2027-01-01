@@ -21,6 +21,23 @@ class StructuralDossierTests(unittest.TestCase):
                           observations=[dict(club="FC Basel",eur_m=40.0)])]
         self.data=(self.history,self.decisions,self.market)
 
+    def test_levante_user_hors_top_is_d1_season_bound_and_not_certified(self):
+        datasets = load()
+        season = "2026/2027"
+        club = "Levante"
+        approved = dossier("ES", 1, club, season, "2027-01-01", datasets)
+        self.assertEqual(approved["user_expert_validation"]["expert_classification"], "HORS_TOP")
+        self.assertEqual(approved["user_expert_validation"]["team_id"], "t_0NnBSa")
+        self.assertEqual(approved["user_expert_validation"]["league_id"], "l_0ErfuF")
+        self.assertIsNone(approved["user_approved_level"])
+        self.assertFalse(approved["certified"])
+        self.assertIsNone(approved["certified_level"])
+        for division, check_season, cutoff in ((2, season, "2027-01-01"),
+                                               (1, season, "2026-12-31"),
+                                               (1, "2027/2028", "2027-08-01")):
+            rejected = dossier("ES", division, club, check_season, cutoff, datasets)
+            self.assertIsNone(rejected["user_expert_validation"])
+
     def test_wolves_user_top1_is_d2_season_bound_and_not_match_admission(self):
         datasets = load()
         club = "Wolverhampton Wanderers"
