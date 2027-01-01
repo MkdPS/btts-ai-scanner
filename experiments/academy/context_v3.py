@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 import json
 from pathlib import Path
 from app.prospective_audit import timestamp
+from .protocol_v3 import ldem_gain_allowed
 
 SCHEMA="academy-v3-official-context-v1"
 APPROVAL_DATE="2026-12-27"
@@ -212,6 +213,8 @@ def official_context(row, snapshot, now):
         possibilities=calculate(pts,t,fixtures)
         if possibilities is None:return out
         reviewed_boundaries=[]
+        verified_stakes=[]
+        expanded_ldem=row["method"]=="ldem" and ldem_gain_allowed(now.date().isoformat())
         for b in boundaries:
             cutoff=b["rank"];kind=b["kind"]
             kinds=("title","champions_league","europa","conference","survival","promotion")+(("playoff",) if simplified else ())
@@ -220,7 +223,7 @@ def official_context(row, snapshot, now):
                 rival=standings[cutoff];gap=points-rival["points"];direction="defend"
                 valid=(possibilities["0"]["possible_worst_rank_without_tiebreak"]>cutoff
                        and possibilities["3"]["possible_best_rank_even_with_adverse_ties"]<=cutoff)
-            elif row["method"]=="team_goal":
+            elif row["method"]=="team_goal" or expanded_ldem:
                 rival=standings[cutoff-1];gap=rival["points"]-points;direction="gain"
                 valid=possibilities["3"]["possible_best_rank_even_with_adverse_ties"]<=cutoff
             else:continue
@@ -231,13 +234,19 @@ def official_context(row, snapshot, now):
             reviewed_boundaries.append(dict(kind=kind,boundary_rank=cutoff,direction=direction,
                 gap_points=gap,gap_eligible=gap_eligible,crossing_proven=valid))
             if not valid or not gap_eligible:continue
-            out.update(stake=True,evidence={"kind":kind,"direction":direction,"boundary_rank":cutoff,
+            evidence={"kind":kind,"direction":direction,"boundary_rank":cutoff,
                       "target_rank":rank,"target_points":points,"rival_team_id":rival["team_id"],"rival_points":rival["points"],
                       "gap_points":gap,"urgency":"maximum" if gap<=1 else "strong",
                       "calendar_mode":mode,"direct_competitor_ids":sorted(competitors),
                       "table_source":snapshot["table_source"],"calendar_source":snapshot["calendar_source"],
-                      "rules_source":snapshot["rules_source"],"rules_basis":snapshot.get("rules_basis","official"),"as_of":snapshot["as_of"],"rank_scenarios":possibilities})
-            break
+                      "rules_source":snapshot["rules_source"],"rules_basis":snapshot.get("rules_basis","official"),"as_of":snapshot["as_of"],"rank_scenarios":possibilities}
+            verified_stakes.append(evidence)
+            if not expanded_ldem:break
+        if verified_stakes:
+            # Keep one exclusive cohort; preserve both directions as evidence.
+            selected=next((v for v in verified_stakes if v["direction"]=="defend"),verified_stakes[0])
+            out.update(stake=True,evidence=selected)
+            if expanded_ldem:out["verified_stakes"]=verified_stakes
         # Diagnostic only: a missing/negative automated stake is not a manual
         # override, nor does it relax any of the approved admission gates.
         if out["stake"] is True:

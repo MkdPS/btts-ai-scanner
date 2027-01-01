@@ -96,4 +96,15 @@ def performance(rows):
         cohorts.append(dict(method=method,division=division,**_counts(items),
             final_hour_verified=_counts(verified),priced_settled=0,
             theoretical_roi_percent=None,odds_status="not_connected_for_v3_markets"))
-    return dict(scope="prospective_research_only",cohorts=cohorts)
+    # Exclusive prospectively frozen direction groups. Legacy records without
+    # a direction stay unknown; never infer or count a match in two groups.
+    stake_cohorts=[]
+    for division in (1,2):
+        for direction in ("defend","gain","unknown"):
+            items=[r for r in rows if r.get("method")=="ldem" and r.get("division")==division
+                   and (r.get("stake_direction") if r.get("stake_direction") in ("defend","gain") else "unknown")==direction]
+            verified=[r for r in items if (r.get("prematch_recheck") or {}).get("status")=="verified"]
+            stake_cohorts.append(dict(method="ldem",division=division,stake_direction=direction,
+                **_counts(items),final_hour_verified=_counts(verified),priced_settled=0,
+                theoretical_roi_percent=None,odds_status="not_connected_for_v3_markets"))
+    return dict(scope="prospective_research_only",cohorts=cohorts,ldem_stake_cohorts=stake_cohorts)

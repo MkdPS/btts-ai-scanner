@@ -12,7 +12,7 @@ from collections import Counter
 from app.prospective_audit import timestamp
 from experiments.team_goal_a.backtest import Match
 from .protocol import evidence_ok, claim
-from .protocol_v3 import TOP_CONTEXT, LDEM_CONTEXT, stake, outcome
+from .protocol_v3 import TOP_CONTEXT, LDEM_CONTEXT, stake, outcome, ldem_gain_allowed
 from .context_v3 import disparity, official_context, verified_fixture
 from .qualitative_context_v3 import evaluate as evaluate_qualitative
 from . import automation_status_v3
@@ -76,7 +76,7 @@ def _check(r,review,now,*,match_day_only):
                 !="approved_top4_lower_half_defensive_weakness"):
                 return False
         for criterion in LDEM_CONTEXT if method=="ldem" else TOP_CONTEXT:
-            v=(stake(claims,fixture,league,target,defend_only=method=="ldem") if criterion=="stake"
+            v=(stake(claims,fixture,league,target,defend_only=method=="ldem" and not ldem_gain_allowed(now.date().isoformat())) if criterion=="stake"
                else claim(claims,fixture,league,home if criterion.startswith("outsider_") else target,criterion))
             # A matching explicit claim (even negative or invalid) cannot be
             # overridden by automatic support. Only absent claims may be filled.
@@ -90,6 +90,22 @@ def _check(r,review,now,*,match_day_only):
         return True
     except (TypeError,KeyError,AttributeError,ValueError):
         return False
+
+def admitted_stake_direction(row,review,now):
+    """Called only after decide() passes. Respect the manual-claim precedence."""
+    if row["method"]!="ldem" or not ldem_gain_allowed(now.date().isoformat()):
+        return None
+    ident=row["research_identity"]
+    home,away=ident["home_team_id"],ident["away_team_id"]
+    day=timestamp(row["kickoff_datetime_utc"]).date().isoformat()
+    exact=[c for c in review["claims"] if isinstance(c,dict)
+           and (c.get("league"),c.get("day"),c.get("home"),c.get("away"),c.get("team"),c.get("criterion"))
+           ==(ident["league_id"],day,home,away,away,"stake")]
+    if exact:
+        return exact[0]["direction"] if len(exact)==1 else None
+    official=official_context(row,row.get("official_context_snapshot") or {},now)
+    return (official.get("evidence") or {}).get("direction") if official["stake"] is True else None
+
 
 def queue_missing(r,review,now):
     """Keep automatic successes distinct from manual evidence conflicts."""
@@ -106,7 +122,7 @@ def queue_missing(r,review,now):
             provided=any(isinstance(c,dict) and (c.get("league"),c.get("day"),c.get("home"),c.get("away"),c.get("team"),c.get("criterion"))
                          ==(league,day,home,away,team,criterion) for c in claims)
             if provided:
-                verdict=(stake(claims,fixture,league,target,defend_only=r["method"]=="ldem") if criterion=="stake"
+                verdict=(stake(claims,fixture,league,target,defend_only=r["method"]=="ldem" and not ldem_gain_allowed(now.date().isoformat())) if criterion=="stake"
                          else claim(claims,fixture,league,team,criterion))
                 if verdict is not True:missing.append(criterion)
         ev=review.get("fixture_evidence")
@@ -199,6 +215,9 @@ def validate(state):
         at=timestamp(item.get("admitted_at"))
         if not at or key(item["row"])!=k or not decide(item["row"],item["review"],at):
             raise ValueError("Invalid frozen V3 observation")
+        if "stake_direction" in item and (item["stake_direction"] not in ("defend","gain") or
+                item["stake_direction"]!=admitted_stake_direction(item["row"],item["review"],at)):
+            raise ValueError("Invalid frozen LDEM stake direction")
 
 def score_for(r,archive,now):
     kick=timestamp(r["kickoff_datetime_utc"]); ident=r["research_identity"]
@@ -228,6 +247,8 @@ def build(state,work,reviews,archive,now):
             p=state["observations"].get(k)
             if p is None:
                 p=state["observations"][k]={"row":r,"review":review,"admitted_at":now.isoformat()}
+                direction=admitted_stake_direction(r,review,now)
+                if direction in ("defend","gain"):p["stake_direction"]=direction
             if p["row"]["kickoff_datetime_utc"]==r["kickoff_datetime_utc"] and p["row"]["research_identity"]==r["research_identity"]:active.add(k)
         else:
             item={k:r.get(k) for k in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division","missing","structural_status","structural_admission_basis","flags","complementary","automatic_context","current_points","history_refresh_required","history_evidence","same_day_archived_ids","stake_gap_precheck")}
@@ -254,6 +275,7 @@ def build(state,work,reviews,archive,now):
         r=p["row"]; score=score_for(r,a,now)
         item={v:r[v] for v in ("match_id","league","home_team","away_team","kickoff_datetime_utc","method","side","division")}
         item.update(admitted_at=p["admitted_at"],outcome=outcome(r["method"],r["side"],score),final_score=score,current_verified=k in active)
+        if r["method"]=="ldem":item["stake_direction"]=p.get("stake_direction")
         item["prematch_recheck"]=automation_status_v3.check_status(k,r,state,now)
         result.append(item)
     return dict(protocol=PROTOCOL,updated_at=now.isoformat(),status="fresh" if fresh else "unavailable",

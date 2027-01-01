@@ -1,6 +1,7 @@
 """Deduplicate targeted calendar research; not an admission or API request."""
 from collections import Counter
 from datetime import datetime, timedelta
+from .protocol_v3 import ldem_gain_allowed
 
 
 def _instant(value):
@@ -63,7 +64,7 @@ def build(rows, now):
         gaps = [b for b in ev.get("reviewed_boundaries", []) if b.get("gap_eligible") is True
                 and type(b.get("gap_points")) is int and 0 <= b["gap_points"] <= 3
                 and b.get("direction") in ("defend", "gain")
-                and (method != "ldem" or b["direction"] == "defend")]
+                and (method != "ldem" or ldem_gain_allowed(now.date().isoformat()) or b["direction"] == "defend")]
         if (ev.get("admission_use") is not False or ev.get("stake_verified") is not False
                 or (ev.get("league_id"), ev.get("season"), ev.get("target_team_id")) != (league, season, target)
                 or not isinstance(competitors, list) or not all(isinstance(v, str) and v and v != target for v in competitors)
