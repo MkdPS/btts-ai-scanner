@@ -107,6 +107,11 @@ def parse(payload,local,spec,start,end):
     return cards
 
 
+def utc_day(value):
+    kick=timestamp(value)
+    return kick.astimezone(timezone.utc).date() if kick else None
+
+
 def agreed_cards(cards,priority,scan_matches,now,roster):
     """Match exact UTC kickoffs and independently identify direct rivals' round."""
     base={"admission_use":False,"stake_verified":False,"official":False}
@@ -127,6 +132,20 @@ def agreed_cards(cards,priority,scan_matches,now,roster):
         hits=[c for c in cards if all(c[k]==priority[k] for k in ("home_team_id","away_team_id"))
               and timestamp(c["kickoff_datetime_utc"])==timestamp(priority["kickoff_datetime_utc"])]
         if len(hits)!=1 or hits[0]["status"]!="TIMED":
+            # A SCHEDULED fixture confirms at most the date. Surface the
+            # targeted manual check, never the official/verified stake.
+            comparison=calendar_comparison(cards,priority["league_id"],priority["season"],scan_matches,now,roster)
+            pending=[c for c in comparison.get("secondary_unconfirmed",[])
+                     if c.get("primary_match_id")==priority["match_id"]
+                     and c["reason"]=="scheduled_date_agreement_time_pending"
+                     and all(c[k]==priority[k] for k in ("home_team_id","away_team_id"))]
+            scan=[r for r in scan_matches if isinstance(r,dict) and r.get("match_id")==priority["match_id"]]
+            if (len(pending)==len(scan)==1
+                    and timestamp(scan[0].get("kickoff_datetime_utc"))==timestamp(priority["kickoff_datetime_utc"])):
+                return {**base,"status":"candidate_not_confirmed",
+                        "reason":"scheduled_date_agreement_time_pending",
+                        "manual_time_confirmation_required":True,
+                        "provider_match_id":pending[0]["provider_match_id"]}
             return {**base,"status":"candidate_not_confirmed"}
         target=hits[0]; round_cards=[c for c in cards if c["matchday"]==target["matchday"]]
         required=set(priority["direct_competitor_ids"])|{priority["home_team_id"],priority["away_team_id"]}
@@ -169,7 +188,14 @@ def calendar_comparison(cards,league,season,scan_matches,now,roster):
         return (v["home_team_id"],v["away_team_id"],timestamp(v["kickoff_datetime_utc"]))
     try:
         # Non-TIMED cards and duplicate pairs remain unconfirmed, not deleted.
-        secondary=[c for c in cards if future(c)]
+        # SCHEDULED timestamps may be placeholders (including midnight).
+        # Compare dates in UTC without treating them as precise kickoffs.
+        def in_window(c):
+            if c["status"]=="SCHEDULED":
+                day=utc_day(c.get("kickoff_datetime_utc"))
+                return day is not None and now.astimezone(timezone.utc).date()<=day<=end.astimezone(timezone.utc).date()
+            return future(c)
+        secondary=[c for c in cards if in_window(c)]
         if (len(cards)>80 or len({c["provider_match_id"] for c in cards})!=len(cards)
                 or any(not {c["home_team_id"],c["away_team_id"]}<=roster
                     or c["home_team_id"]==c["away_team_id"] or not timestamp(c["kickoff_datetime_utc"])
@@ -190,6 +216,11 @@ def calendar_comparison(cards,league,season,scan_matches,now,roster):
         mids=Counter(r.get("match_id") for r in scan_matches if isinstance(r,dict))
         matched=set()
         source_unconfirmed=[]
+        scheduled_date_matches=set()
+        def daily_pair(v):
+            return (*key(v)[:2],utc_day(v["kickoff_datetime_utc"]))
+        primary_days=Counter(daily_pair(r) for r in primary)
+        secondary_days=Counter(daily_pair(c) for c in secondary)
         for c in secondary:
             k=key(c)
             if (c["status"]=="TIMED" and primary_pairs[k]==secondary_pairs[k]==1):
@@ -197,13 +228,24 @@ def calendar_comparison(cards,league,season,scan_matches,now,roster):
                 if hit["status"]=="not_started" and hit["date_missing"] is False and mids[hit["match_id"]]==1:
                     matched.add(hit["match_id"])
                     continue
+            reason="different_or_unconfirmed_kickoff" if any(key(r)[:2]==k[:2] for r in primary) else "not_in_primary_scan"
+            detail={}
+            d=daily_pair(c)
+            if (c["status"]=="SCHEDULED" and primary_days[d]==secondary_days[d]==1):
+                hit=next(r for r in primary if daily_pair(r)==d)
+                if (hit["status"]=="not_started" and hit["date_missing"] is False
+                        and hit["match_id"] and mids[hit["match_id"]]==1):
+                    reason="scheduled_date_agreement_time_pending"
+                    scheduled_date_matches.add(hit["match_id"])
+                    detail["primary_match_id"]=hit["match_id"]
             source_unconfirmed.append({"provider_match_id":c["provider_match_id"],
                 "home_team_id":c["home_team_id"],"away_team_id":c["away_team_id"],
                 "kickoff_datetime_utc":c["kickoff_datetime_utc"],"status":c["status"],
-                "reason":"different_or_unconfirmed_kickoff" if any(key(r)[:2]==k[:2] for r in primary) else "not_in_primary_scan"})
+                "reason":reason,**detail})
         primary_unconfirmed=sorted({r["match_id"] for r in primary if r["match_id"] not in matched})
         return {"status":"compared","primary_fixtures":len(primary),"secondary_fixtures":len(secondary),
-                "exact_matches":len(matched),"primary_unconfirmed_match_ids":primary_unconfirmed,
+                "exact_matches":len(matched),"scheduled_date_matches":len(scheduled_date_matches),
+                "scheduled_date_match_ids":sorted(scheduled_date_matches),"primary_unconfirmed_match_ids":primary_unconfirmed,
                 "secondary_unconfirmed":source_unconfirmed}
     except (ValueError,TypeError,KeyError,AttributeError):
         return {"status":"unavailable"}
