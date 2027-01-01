@@ -124,6 +124,45 @@ class QualitativeTests(unittest.TestCase):
         self.assertEqual(set(evaluate(ldem,NOW,True)),{"outsider_offensive_behaviour"})
         self.assertTrue(evaluate(ldem,NOW,True)["outsider_offensive_behaviour"]["decision"])
 
+
+    def test_explicit_alaves_midtable_case_only(self):
+        now=datetime(2027,1,1,20,tzinfo=timezone.utc)
+        r=row("team_goal")
+        league="l_0ErfuF"; home="t_0HSzvM"; away="t_1cpTpB"
+        r.update(match_id="m_2SeNTj",kickoff_datetime_utc="2027-01-04T20:00:00Z",
+                 research_identity=dict(league_id=league,season="2026/2027",home_team_id=home,away_team_id=away),
+                 context_roster_ids=[home,away,*[f"O{i}" for i in range(5)],*[f"X{i}" for i in range(13)]])
+        for side,tid in (("home",home),("away",away)):
+            r["structural_dossiers"][side].update(team_id=tid,league_id=league)
+        r["history_evidence"]["cutoff_date"]="2026-12-31"
+        for g in r["history_evidence"]["away"]["venue_last_five"]["matches"]:
+            g["opponent_structure"]["as_of"]="2027-01-01"
+        r["current_points"].update(official=True,as_of="2027-01-01T10:00:00Z",
+            source="https://www.laliga.com/clasificacion",
+            opponent=dict(team_id=away,rank_min=9,rank_max=9))
+        result=evaluate(r,now,True)
+        self.assertTrue(result["appropriate_opponent"]["decision"])
+        self.assertEqual(result["appropriate_opponent"]["profile_basis"],"approved_alaves_midtable_case")
+        self.assertTrue(result["opponent_defensive_weakness"]["decision"])
+        self.assertIn("stake",r["missing"])
+        for case in ("another_fixture","another_season","other_team","other_league","rank8","tie",
+                     "unofficial","stale","weakness","no_history","no_disparity","no_admission","after_kickoff"):
+            bad=copy.deepcopy(r)
+            rank=bad["current_points"]["opponent"]
+            if case=="another_fixture":bad["match_id"]="different"
+            if case=="another_season":bad["research_identity"]["season"]="2027/2028"
+            if case=="other_team":bad["research_identity"]["away_team_id"]="different"
+            if case=="other_league":bad["research_identity"]["league_id"]="different"
+            if case=="rank8":rank.update(rank_min=8,rank_max=8)
+            if case=="tie":rank.update(rank_min=9,rank_max=10)
+            if case=="unofficial":bad["current_points"]["official"]=False
+            if case=="stale":bad["current_points"]["as_of"]="2026-12-31T10:00:00Z"
+            if case=="weakness":bad["flags"]["opponent_conceded_four_of_five_at_venue"]=False
+            if case=="no_history":bad["history_evidence"]={}
+            if case=="no_admission":bad["structural_admission"]=False
+            if case=="after_kickoff":bad["kickoff_datetime_utc"]="2027-01-01T18:00:00Z"
+            self.assertIsNone(evaluate(bad,now,None if case=="no_disparity" else True)["appropriate_opponent"]["decision"],case)
+
     def test_ldem_two_ordinary_not_equal_and_ambiguous_window(self):
         r=row("ldem")
         g=r["history_evidence"]["home"]["last_five"]["matches"]
