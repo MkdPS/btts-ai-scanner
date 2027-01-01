@@ -398,9 +398,14 @@ def expert_match_levels(row):
         if (a.get("country"),a.get("division"),a.get("expected_seasons"))!=(
             b.get("country"),b.get("division"),b.get("expected_seasons")) or a.get("division")!=division:
             return None
-        if division==2 and (row.get("method") not in ("team_goal","ldem")
-                or not all(five_same_division_d2_years(d) for d in (a,b))):
-            return None
+        mixed = None
+        if division==2:
+            if row.get("method") not in ("team_goal","ldem"):
+                return None
+            if not all(five_same_division_d2_years(d) for d in (a,b)):
+                from .d2_relegation_disparity import evidence
+                mixed=evidence(row)
+                if not mixed:return None
         def profile(d,role):
             league,team,season=ident["league_id"],ident[role+"_team_id"],ident["season"]
             if (d.get("league_id"),d.get("team_id"),d.get("season"))!=(league,team,season):
@@ -412,6 +417,7 @@ def expert_match_levels(row):
             level=expert_documented_level(d,ident,role)
             return level,"expert" if level else None
         tl,tb=profile(a,side); ol,ob=profile(b,other)
+        if mixed:tl,tb=mixed["target_level"],"expert"
         d2_year=None
         if ol is None and row.get("method")=="team_goal":
             d2_year=expert_d2_opponent_year(b,ident,other)
@@ -422,6 +428,7 @@ def expert_match_levels(row):
             return None
         result=dict(target_level=tl,opponent_level=ol,target_basis=tb,opponent_basis=ob)
         if d2_year is not None:result["opponent_d2_season"]=d2_year
+        if mixed:result["d2_relegation_evidence"]=mixed
         return result
     except (TypeError,KeyError,AttributeError,ValueError):
         return None
@@ -600,6 +607,8 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         return unique[k]
 
     candidate_clubs = {}
+    from .d2_relegation_disparity import load as load_d2_market, market_pair, evidence as d2_relegation_evidence
+    current_d2_markets=load_d2_market() if any(r.get("division")==2 for r in report["rows"]) else []
     for r in report["rows"]:
         ident = r["research_identity"]
         league = ident["league_id"]
@@ -621,6 +630,14 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
         hold = fixture_hold(r, registry, now)
         contradiction = negative_top_evidence(ident, registry, now.date().isoformat()) if division == 1 and r["side"] == "away" else None
         opponent = club_info["away" if r["side"] == "home" else "home"]
+        if division==2:
+            r.pop("d2_current_market",None)
+            r.pop("d2_relegation_review",None)
+            market=market_pair(r,cache,now,current_d2_markets)
+            if market:
+                r["d2_current_market"]=market
+                proof=d2_relegation_evidence(dict(r,structural_dossiers=club_info))
+                if proof:r["d2_relegation_review"]={**proof,"match_admission":False}
         data_pass = bool(target.get("certified") and (opponent.get("certified") or opponent.get("ordinary_opponent_profile")) and
                                target.get("certified_level") in eligible and not hold and not contradiction)
         expert_pass = bool(not hold and not contradiction and expert_match_levels(dict(r,structural_dossiers=club_info)))

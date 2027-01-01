@@ -121,6 +121,12 @@ def disparity(row):
         if row.get("structural_admission_basis")=="expert_with_five_season_evidence":
             from .structural_dossiers_v3 import expert_match_levels
             expert=expert_match_levels(row) if row.get("structural_admission") is True else None
+        if expert and expert.get("d2_relegation_evidence"):
+            mixed=expert["d2_relegation_evidence"]
+            return dict(decision=True,comparison=mixed["comparisons"],comparison_basis=mixed["policy"],
+                        target_level=expert["target_level"],
+                        opponent_level=None if expert["opponent_level"]=="HORS_TOP" else expert["opponent_level"],
+                        ordinary_opponent=expert["opponent_level"]=="HORS_TOP",classification_basis=expert)
         excluded=expert.get("opponent_d2_season") if expert else None
         if excluded is not None:
             # Partial final archive is valid only for this separately approved

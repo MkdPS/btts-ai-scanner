@@ -1,0 +1,73 @@
+import copy
+import unittest
+from datetime import datetime, timezone
+from experiments.academy import d2_relegation_disparity as mixed
+from experiments.academy.structural_dossiers_v3 import dossier, load, enrich, expert_match_levels
+from experiments.academy.context_v3 import disparity
+from experiments.academy.admission_v3 import decide
+
+
+class RelegationDisparityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ds=load()
+        cls.now=datetime(2027,1,1,12,tzinfo=timezone.utc)
+        cls.league="l_4DWyTT"
+        cls.season="2026/2027"
+        cls.snapshots=mixed.load()
+        cls.cache={"leagues":{cls.league:{"league_id":cls.league,"season":cls.season,
+                   "teams":{r["team_id"]:{"team_name":r["team_name"]} for r in cls.snapshots[0]["rows"]}}}}
+        cls.scope={"rows":[dict(provider_id=cls.league,country="EN",division=2,status="provider_candidate_with_matches")]}
+
+    def row(self):
+        return dict(method="ldem",division=2,side="away",match_id="synthetic_relegation_test",
+                    kickoff_datetime_utc="2027-01-02T12:30:00+00:00",home_team="Millwall",away_team="Wolverhampton Wanderers",
+                    research_identity=dict(league_id=self.league,season=self.season,home_team_id="t_4KTkpO",away_team_id="t_18kSmS"),
+                    missing=["approved_structural_levels","relative_strength","stake"])
+
+    def test_actual_documentary_path_and_market_snapshot_do_not_certify_match(self):
+        row=self.row()
+        enrich(dict(status="fresh",rows=[row]),self.cache,self.scope,self.now,self.ds,
+               {"schema":"academy-structural-evidence-v1","records":[]})
+        ev=mixed.evidence(row)
+        self.assertIsNotNone(ev)
+        self.assertEqual(sum(c["superior_division"] for c in ev["comparisons"]),5)
+        self.assertEqual((ev["target_eur_m"],ev["opponent_eur_m"]),(231.38,85.83))
+        self.assertFalse(row["structural_admission"])
+        self.assertFalse(row["d2_relegation_review"]["match_admission"])
+        self.assertIsNone(expert_match_levels(row))
+        self.assertIsNone(disparity(row)["decision"])
+        # A synthetic, independently accepted opponent profile demonstrates
+        # the wiring; it is deliberately not inserted into the real registry.
+        row["structural_dossiers"]["home"]["ordinary_opponent_profile"]=dict(
+            league_id=self.league,team_id="t_4KTkpO",season=self.season,classification="HORS_TOP")
+        row.update(structural_admission=True,structural_admission_basis="expert_with_five_season_evidence")
+        self.assertEqual(disparity(row)["comparison_basis"],mixed.POLICY)
+        self.assertTrue(disparity(row)["decision"])
+        self.assertTrue(disparity(dict(row,method="team_goal"))["decision"])
+        self.assertFalse(decide(row,{},self.now))
+        for case in ("two_equal_divisions","not_recently_relegated","no_approval","altered_values","wrong_binding","expired","ldem_home"):
+            bad=copy.deepcopy(row);a=bad["structural_dossiers"]["away"];b=bad["structural_dossiers"]["home"]
+            if case=="two_equal_divisions":
+                for p in b["historical_division_path"][:2]:p["division"]=1
+            if case=="not_recently_relegated":a["historical_division_path"][-1]["division"]=2
+            if case=="no_approval":a["user_expert_validation"]=None
+            if case=="altered_values":bad["d2_current_market"]["clubs"]["t_18kSmS"]["eur_m"]=999
+            if case=="wrong_binding":a["team_id"]="other"
+            if case=="expired":bad["kickoff_datetime_utc"]="2027-02-01T12:30:00+00:00"
+            if case=="ldem_home":bad["side"]="home"
+            self.assertIsNone(disparity(bad)["decision"],case)
+
+    def test_market_requires_complete_current_same_league_roster(self):
+        row=self.row()
+        self.assertIsNotNone(mixed.market_pair(row,self.cache,self.now,self.snapshots))
+        bad=copy.deepcopy(self.cache);bad["leagues"][self.league]["teams"].pop("t_4KTkpO")
+        self.assertIsNone(mixed.market_pair(row,bad,self.now,self.snapshots))
+        bad=copy.deepcopy(self.snapshots);bad[0]["rows"][0]["team_name"]="wrong"
+        self.assertIsNone(mixed.market_pair(row,self.cache,self.now,bad))
+        self.assertIsNone(mixed.market_pair(dict(row,kickoff_datetime_utc="2027-02-01T12:30:00+00:00"),
+                                           self.cache,self.now,self.snapshots))
+
+
+if __name__ == "__main__":
+    unittest.main()
