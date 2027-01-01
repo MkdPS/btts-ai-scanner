@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2027-01-01T20:36:20.412307+00:00",
+  "updated_at": "2027-01-01T20:43:16.782597+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1509,7 +1509,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2027-01-01T20:36:20.412307+00:00",
+        "reviewed_at": "2027-01-01T20:43:16.782597+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -11624,9 +11624,7 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "approved_structural_levels",
         "league_fixture_verification",
-        "relative_strength",
         "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness"
@@ -12145,7 +12143,7 @@
         "valid_until_exclusive": "2027-02-01",
         "match_admission": false
       },
-      "structural_status": "structural_review_pending",
+      "structural_status": "structural_expert_documented",
       "structural_dossiers": {
         "home": {
           "club": "Girona",
@@ -12628,8 +12626,8 @@
       },
       "fixture_hold": null,
       "negative_top_evidence": null,
-      "structural_admission": false,
-      "structural_admission_basis": null,
+      "structural_admission": true,
+      "structural_admission_basis": "expert_with_five_season_evidence",
       "context_roster_ids": [
         "t_06N2GA",
         "t_09S6wR",
@@ -12658,12 +12656,91 @@
       "official_fixture_check": null,
       "automatic_context": {
         "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
+          "decision": true,
+          "comparison": [
+            {
+              "season": 2021,
+              "target_division": 2,
+              "opponent_division": 3,
+              "superior_division": false
+            },
+            {
+              "season": 2022,
+              "target_division": 1,
+              "opponent_division": 3,
+              "superior_division": true
+            },
+            {
+              "season": 2023,
+              "target_division": 1,
+              "opponent_division": 3,
+              "superior_division": true
+            },
+            {
+              "season": 2024,
+              "target_division": 1,
+              "opponent_division": 4,
+              "superior_division": true
+            },
+            {
+              "season": 2025,
+              "target_division": 1,
+              "opponent_division": 3,
+              "superior_division": true
+            }
+          ],
+          "comparison_basis": "user_approved_d2_relegation_disparity_2027-01-01",
+          "target_level": "TOP1",
           "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
+          "ordinary_opponent": true,
+          "classification_basis": {
+            "target_level": "TOP1",
+            "opponent_level": "HORS_TOP",
+            "target_basis": "expert",
+            "opponent_basis": "expert",
+            "d2_relegation_evidence": {
+              "policy": "user_approved_d2_relegation_disparity_2027-01-01",
+              "target_level": "TOP1",
+              "comparisons": [
+                {
+                  "season": 2021,
+                  "target_division": 2,
+                  "opponent_division": 3,
+                  "superior_division": false
+                },
+                {
+                  "season": 2022,
+                  "target_division": 1,
+                  "opponent_division": 3,
+                  "superior_division": true
+                },
+                {
+                  "season": 2023,
+                  "target_division": 1,
+                  "opponent_division": 3,
+                  "superior_division": true
+                },
+                {
+                  "season": 2024,
+                  "target_division": 1,
+                  "opponent_division": 4,
+                  "superior_division": true
+                },
+                {
+                  "season": 2025,
+                  "target_division": 1,
+                  "opponent_division": 3,
+                  "superior_division": true
+                }
+              ],
+              "target_eur_m": 63.65,
+              "opponent_eur_m": 12.6,
+              "market_source": "https://www.transfermarkt.fr/laliga2/startseite/wettbewerb/ES2/saison_id/2026",
+              "market_source_basis": "direct_browser_visible_current_season_table",
+              "market_observed_date": "2027-01-01",
+              "valid_until_exclusive": "2027-02-01"
+            }
+          }
         },
         "official": {
           "fixture": null,
@@ -12673,10 +12750,18 @@
         "fixture_check": false,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null
+            "decision": null,
+            "official_rank": null,
+            "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null
+            "decision": null,
+            "qualifying_matches": [
+              "m_1EQca2"
+            ],
+            "minimum": 2,
+            "window": "venue_last_five",
+            "known_levels": 1
           }
         }
       },
@@ -67996,7 +68081,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2027-01-01T20:35:58.727084+00:00",
+  "scan_generated_at": "2027-01-01T20:42:57.684565+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -90234,8 +90319,8 @@
   "structural_review": {
     "status_counts": {
       "user_approved_level_ineligible": 7,
-      "structural_review_pending": 29,
-      "structural_expert_documented": 2,
+      "structural_review_pending": 28,
+      "structural_expert_documented": 3,
       "structural_certified": 2,
       "documented_non_top12": 1
     },
@@ -90621,14 +90706,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -90947,14 +91032,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91244,14 +91329,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91515,14 +91600,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91812,14 +91897,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92083,14 +92168,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92354,14 +92439,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92703,14 +92788,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92972,14 +93057,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93161,14 +93246,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93353,14 +93438,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:36:20.412307+00:00",
+      "checked_at": "2027-01-01T20:43:16.782597+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93722,7 +93807,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2027-01-01T20:36:20.412307+00:00",
+    "observed_at": "2027-01-01T20:43:16.782597+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -93924,6 +94009,57 @@
           "additional_qualifying_matches_needed": 1
         }
       ]
+    },
+    {
+      "league_id": "l_3kyHLd",
+      "season": "2026/2027",
+      "team_id": "t_0gbI47",
+      "club": "Eldense",
+      "first_kickoff": "2027-01-02T15:15:00Z",
+      "cases": [
+        {
+          "match_id": "m_2IwNWz",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_4PAjc4",
+          "event_count": 2,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
+    },
+    {
+      "league_id": "l_3kyHLd",
+      "season": "2026/2027",
+      "team_id": "t_3Z6Ymw",
+      "club": "Cádiz",
+      "first_kickoff": "2027-01-02T15:15:00Z",
+      "cases": [
+        {
+          "match_id": "m_2IwNWz",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_3chH6O",
+          "event_count": 2,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
+    },
+    {
+      "league_id": "l_3kyHLd",
+      "season": "2026/2027",
+      "team_id": "t_4FyD35",
+      "club": "Albacete",
+      "first_kickoff": "2027-01-02T15:15:00Z",
+      "cases": [
+        {
+          "match_id": "m_2IwNWz",
+          "method": "team_goal",
+          "criterion": "opponent_defensive_weakness",
+          "recent_match_id": "m_431VBQ",
+          "event_count": 2,
+          "additional_qualifying_matches_needed": 1
+        }
+      ]
     }
   ],
   "structural_opponent_priorities": [
@@ -93970,7 +94106,7 @@
     }
   ],
   "context_coverage": {
-    "disparity_verified": 3,
+    "disparity_verified": 4,
     "fixture_verified": 16,
     "stake_verified": 2,
     "research_rows_deferred_fixture_hold": 2,
@@ -93982,51 +94118,6 @@
     "outsider_offensive_behaviour": 2
   },
   "structural_target_priorities": [
-    {
-      "club": "Girona",
-      "league_id": "l_3kyHLd",
-      "team_id": "t_1pKstK",
-      "division": 2,
-      "approved_level": "TOP1",
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-02T15:15:00Z",
-      "d2_history_review": {
-        "known_division_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "missing_division_years": [],
-        "d1_membership_years": [
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "same_d2_membership_years": [
-          2021
-        ],
-        "missing_d2_market_explained_by_other_division": [
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "missing_d2_market_unexplained": [],
-        "admission_use": false
-      }
-    },
     {
       "club": "Sunderland",
       "league_id": "l_4WFCIZ",
@@ -95739,6 +95830,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "ff71d20cfd318959169c2020c1ef9420b8d09080",
-  "archive_commit": "1e65cd12114494cf3a7acdd49ca16f149271c7cd"
+  "source_commit": "39be7ea3c5545857da5d7940cd99e344ceb57326",
+  "archive_commit": "1d8f25c7a53544e4ed9883e76f1c06c6c19e6adb"
 }
