@@ -37,12 +37,13 @@ def recent_level(g,now,roster,ident=None):
     if st.get("status")=="documented_ordinary" and st.get("level") is None:
         return "ordinary"
     if st.get("status")=="expert_recent_only_ordinary" and st.get("level") is None:
-        from .recent_opponent_exceptions import approved
+        from .recent_opponent_exceptions import approved, recent_game_matches
         if not isinstance(ident,dict):
             return None
         expected=approved(ident.get("league_id"),ident.get("season"),g.get("opponent_id"),
                           g.get("opponent_name"),now.date().isoformat())
-        if expected is not None and st.get("expert_evidence")==expected:
+        if (expected is not None and st.get("expert_evidence")==expected
+                and recent_game_matches(expected,g,ident=ident)):
             return "ordinary"
         return None
     if st.get("status") in ("expert_documented_top","expert_documented_ordinary"):
