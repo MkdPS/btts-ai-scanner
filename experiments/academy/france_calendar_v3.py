@@ -558,6 +558,14 @@ def enrich(report, now, fetch_html=fetch, render_html=None, *, scan_matches=None
                 snapshot,why=assemble_partial(table,cards,local,stamp,now,scan_matches,registry,archive,checkpoint)
             else:
                 snapshot,why=assemble(table,cards,local,stamp,now,scan_matches,registry)
+                if not snapshot and why in ('missing_or_invalid_card_date','provider_identity_or_time_mismatch'):
+                    from .france_reviewed_round import reconcile_rendered_clock
+                    resolved=reconcile_rendered_clock(cards,local['season'],now)
+                    if resolved:
+                        normalized,clock_evidence=resolved
+                        snapshot,why=assemble(table,normalized,local,stamp,now,scan_matches,registry)
+                        if snapshot:
+                            diag['reviewed_clock_reconciliation']=clock_evidence
                 if snapshot:
                     report["france_full_slate_evidence"]={"schema":"lfp-full-slate-v1","observed_at":now.isoformat(),"snapshot":snapshot}
             diag["slate_status"]=why
