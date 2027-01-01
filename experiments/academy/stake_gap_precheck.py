@@ -8,6 +8,7 @@ from collections import Counter
 from datetime import timedelta
 from zoneinfo import ZoneInfo
 from app.prospective_audit import timestamp
+from .protocol_v3 import ldem_gain_allowed
 from . import france_stake_rules_v3 as fr_rules
 from . import france_standings_crosscheck as crosscheck
 from . import official_standings_v3 as spfl
@@ -178,7 +179,7 @@ def gap_evidence(row, table, now):
                 gap=p-ordered[rank]
                 gaps.append(dict(kind=boundary["kind"],boundary_rank=rank,direction="defend",
                                  gap_points=gap,gap_eligible=0<=gap<=3))
-            if rank_max>rank and row["method"]=="team_goal":
+            if rank_max>rank and (row["method"]=="team_goal" or (row["method"]=="ldem" and ldem_gain_allowed(now.date().isoformat()))):
                 gap=ordered[rank-1]-p
                 gaps.append(dict(kind=boundary["kind"],boundary_rank=rank,direction="gain",
                                  gap_points=gap,gap_eligible=0<=gap<=3))

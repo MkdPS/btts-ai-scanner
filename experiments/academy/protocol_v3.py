@@ -8,6 +8,12 @@ from math import isfinite
 from .protocol import LEVELS, claim, prior_matches, status
 
 VERSION = "academy-v3"
+LDEM_GAIN_APPROVAL_DATE = "2027-01-01"
+
+
+def ldem_gain_allowed(day):
+    """Preserve the defend-only policy for pre-approval observations."""
+    return day >= LDEM_GAIN_APPROVAL_DATE
 METRICS = ("possession", "shots", "shots_on_target", "corners", "xg")
 TOP_CONTEXT = ("relative_strength", "stake", "appropriate_opponent", "opponent_defensive_weakness")
 LDEM_CONTEXT = ("relative_strength", "stake", "outsider_offensive_behaviour")
@@ -94,7 +100,7 @@ def evaluate(fixture, league, method, target, home_history, away_history, levels
     flags["opponent_structural_level_known"] = True if other in LEVELS else None
     for criterion in criteria:
         if criterion == "stake":
-            flags[criterion] = stake(reviews, fixture, league, target, defend_only=method == "ldem")
+            flags[criterion] = stake(reviews, fixture, league, target, defend_only=method == "ldem" and not ldem_gain_allowed(fixture.day))
         else:
             team = opponent if criterion.startswith("outsider_") else target
             flags[criterion] = claim(reviews, fixture, league, team, criterion)
