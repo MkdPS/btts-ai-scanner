@@ -26,6 +26,7 @@ OFFICIAL={
     "l_1LMdEO":{"spfl.co.uk"},
     "l_1Isor4":{"bundesliga.com"},
     "l_0ErfuF":{"laliga.com"},
+    "l_3kyHLd":{"laliga.com"},  # Official Segunda fixtures only; stake rules remain separate.
     "l_0ALvwF":{"legaseriea.it"},
     "l_3FJFUl":{"ligue1.com","ligue1.fr","lfp.fr"},
     "l_0aEfof":{"uaeproleague.ae"},
@@ -40,6 +41,10 @@ def official_url(url,league):
         return False
 
 def verified_rule_source(snapshot,now):
+    # Segunda promotion/playoff boundaries also require reserve-team eligibility.
+    # The reviewed calendar does not authorise an official stake snapshot.
+    if snapshot.get('league_id') == 'l_3kyHLd':
+        return False
     # Explicit user approval applies only to the exact 2026/27 French D1
     # rule set; it never broadens the official domain whitelist.
     if snapshot.get("rules_basis") is not None:
