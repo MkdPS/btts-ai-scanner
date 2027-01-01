@@ -222,7 +222,11 @@ def main():
     france_reviewed_round.apply(result,registry,scan.get("all_matches"),now)
     registry=official_fixtures_v3.collect(result,cache,registry,now,scan_matches=scan.get("all_matches"),fetch_club=official_fixtures_v3.fetch_spfl_club)
     from . import reviewed_league_calendar
-    reviewed_league_calendar.apply(result,registry,scan.get("all_matches"),now)
+    from .live_segunda_context import fetch_table as fetch_segunda, fetch_finals as fetch_segunda_finals
+    key=os.environ.get("PITCHAPI_API_KEY")
+    reviewed_league_calendar.apply(result,registry,scan.get("all_matches"),now,
+        archive=archive,fetch_segunda=fetch_segunda,
+        fetch_segunda_recent=(lambda when:fetch_segunda_finals(when,key)) if key else None)
     context_v3.enrich(result,cache,registry,now)
     from . import stake_gap_precheck
     stake_gap_precheck.enrich(result,now)
