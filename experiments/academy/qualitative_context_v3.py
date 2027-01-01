@@ -130,6 +130,30 @@ def official_opponent_rank(row,opposing_side,now,official_fixture_verified):
     return None
 
 
+# Explicit user decision on 1 January 2027: this one mid-table opponent
+# may be appropriate, but only with the same independent pre-match evidence.
+_ALAVES_PROFILE_APPROVAL = {
+    "match_id":"m_2SeNTj", "league_id":"l_0ErfuF", "season":"2026/2027",
+    "home_team_id":"t_0HSzvM", "away_team_id":"t_1cpTpB",
+    "decision_date":"2027-01-01", "reference":"user_alaves_middle_table_betis_only_2027-01-01",
+}
+
+
+def approved_midtable_case(row,rank,level,now,disparity_decision,defense):
+    """No other club, match, rank, method or unverified table is admitted."""
+    a=_ALAVES_PROFILE_APPROVAL
+    ident=row.get("research_identity") or {}
+    kick=timestamp(row.get("kickoff_datetime_utc"))
+    return bool(now.date().isoformat()>=a["decision_date"] and kick and now<kick
+        and row.get("match_id")==a["match_id"] and row.get("method")=="team_goal"
+        and row.get("division")==1 and row.get("side")=="home"
+        and all(ident.get(k)==a[k] for k in ("league_id","season","home_team_id","away_team_id"))
+        and row.get("structural_admission") is True and disparity_decision is True
+        and level=="ordinary" and rank is not None
+        and (rank["rank_min"],rank["rank_max"],rank["league_size"])==(9,9,20)
+        and defense is True)
+
+
 def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
     """Return each criterion's positive proof independently, never a new score."""
     out={}
@@ -178,6 +202,10 @@ def evaluate(row,now,disparity_decision=None,official_fixture_verified=None):
                     "known_levels":sum(recent_level(g,now,roster,ident) is not None for g in games)}
             if level==4 and common and out["opponent_defensive_weakness"]["decision"] is True:
                 out["appropriate_opponent"].update(decision=True,profile_basis="approved_top4_lower_half_defensive_weakness")
+            if approved_midtable_case(row,rank,level,now,disparity_decision,
+                                      out["opponent_defensive_weakness"]["decision"]):
+                out["appropriate_opponent"].update(decision=True,profile_basis="approved_alaves_midtable_case",
+                    decision_reference=_ALAVES_PROFILE_APPROVAL["reference"])
         else:
             games=history_window(row,other,"last_five",now)
             if games is None:return out
