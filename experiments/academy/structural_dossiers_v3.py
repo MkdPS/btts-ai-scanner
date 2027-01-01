@@ -279,6 +279,43 @@ def expert_bound(d, league, team, season):
     return bool(e and (e["league_id"], e["team_id"], e["season"]) == (league, team, season))
 
 
+def five_same_division_d2_years(d):
+    """Strict D2 equivalence path: five actual seasons in this division.
+
+    Relegation/promotion histories remain documented but cannot silently
+    substitute D1 or D3 ranks/market values for a D2 comparison.
+    """
+    try:
+        years = d["expected_seasons"]
+        cutoff = int(d["season"].split("/")[0])
+        if (d["division"] != 2 or d["season"] != f"{cutoff}/{cutoff+1}"
+                or years != list(range(cutoff-5, cutoff))
+                or d["final_rank_market_review_ready"] is not True
+                or d["comparable_season_market_years"] != years
+                or d["documented_other_division_years"]):
+            return False
+        path = d["historical_division_path"]
+        if ([p["season_start"] for p in path] != years or any(
+                p["division"] != 2 or p["club"] not in names(d["country"], 2, d["club"])
+                or p["evidence"]["source_type"] not in ("official_final_table", "secondary_final_table")
+                or not source_ok(p["evidence"]["source_url"]) for p in path)):
+            return False
+        finals = sorted((f for f in d["official_final_observations"] + d["secondary_final_observations"]
+                         if f["season"] in years), key=lambda f: f["season"])
+        market = sorted((m for m in d["season_market_comparisons"] if m["effective_date"] is None
+                         and m["historical_roster_matches_archive"] is True), key=lambda m: m["season_start"])
+        return ([f["season"] for f in finals] == years and [m["season_start"] for m in market] == years
+                and all(f["stage"] == "overall_final" and type(f["rank"]) is int and f["rank"] > 0
+                        and f["club"] in names(d["country"], 2, d["club"]) and source_ok(f["source_url"])
+                        for f in finals)
+                and all(type(m["rank_min"]) is int and type(m["rank_max"]) is int
+                        and 0 < m["rank_min"] <= m["rank_max"] <= m["comparison_clubs"]
+                        and f["rank"] <= m["comparison_clubs"] and source_ok(m["source_url"])
+                        for f, m in zip(finals, market)))
+    except (KeyError, TypeError, AttributeError, ValueError):
+        return False
+
+
 def expert_documented_level(d, ident, side):
     """Use a specifically approved expert category only with five actual comparative seasons.
     Never mark the category as independently DATA-certified.
@@ -289,7 +326,8 @@ def expert_documented_level(d, ident, side):
     e=d.get("user_expert_validation") or {}
     if (not expert_bound(d,league,team,season)
         or (d.get("league_id"),d.get("team_id"),d.get("season"))!=(league,team,season)
-        or d.get("division")!=1 or d.get("final_rank_market_review_ready") is not True):
+        or d.get("division") not in (1,2) or d.get("final_rank_market_review_ready") is not True
+        or (d["division"]==2 and not five_same_division_d2_years(d))):
         return None
     years=d.get("expected_seasons")
     if (not isinstance(years,list) or len(years)!=5 or any(type(y) is not int for y in years)
@@ -352,12 +390,16 @@ def expert_match_levels(row):
     try:
         ident=row["research_identity"]; side=row["side"]
         other="away" if side=="home" else "home"
-        if row.get("division")!=1 or side not in ("home","away") or (
+        division=row.get("division")
+        if division not in (1,2) or side not in ("home","away") or (
             row.get("method")=="ldem" and side!="away"):
             return None
         a,b=row["structural_dossiers"][side],row["structural_dossiers"][other]
         if (a.get("country"),a.get("division"),a.get("expected_seasons"))!=(
-            b.get("country"),b.get("division"),b.get("expected_seasons")):
+            b.get("country"),b.get("division"),b.get("expected_seasons")) or a.get("division")!=division:
+            return None
+        if division==2 and (row.get("method") not in ("team_goal","ldem")
+                or not all(five_same_division_d2_years(d) for d in (a,b))):
             return None
         def profile(d,role):
             league,team,season=ident["league_id"],ident[role+"_team_id"],ident["season"]
