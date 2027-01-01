@@ -35,10 +35,25 @@ SC_RESULTS = (
 )
 
 
+# RFEF concluded the interrupted round-12 match with its 2–2 score.
+# This supplement repairs standings only; the raw archive and form stay untouched.
+ES2_LEAGUE = "l_3kyHLd"
+ES2_VERIFIED_AT = datetime(2027, 1, 1, 20, 48, tzinfo=timezone.utc)
+ES2_SOURCES = (
+    "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+    "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+    "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+    "https://www.laliga.com/laliga-hypermotion/clasificacion",
+)
+ES2_RESULTS = (
+    ("2026-11-02", "t_0xIzhj", "Tenerife", "t_4HU7yw", "FC Andorra", 2, 2),
+)
+
+
 def reconcile(lid, season, teams, games, now, cutoff):
     """Return additional results and an audit, or raise on any ambiguity.
 
-    The same home/away pairing is unique in the Portuguese regular season.
+    The same home/away pairing is unique in the Portuguese and Spanish regular seasons.
     A later provider backfill supersedes the supplement only if date and score
     agree. No synthetic match identity is generated.
     """
@@ -47,6 +62,8 @@ def reconcile(lid, season, teams, games, now, cutoff):
     elif (lid, season) == (SC_LEAGUE, SEASON):
         # Scotland permits repeated home/away pairings. Match the exact date.
         results, verified_at, sources, unique_pair = SC_RESULTS, SC_VERIFIED_AT, SC_SOURCES, False
+    elif (lid, season) == (ES2_LEAGUE, SEASON):
+        results, verified_at, sources, unique_pair = ES2_RESULTS, ES2_VERIFIED_AT, ES2_SOURCES, True
     else:
         return [], None
     if now < verified_at:
@@ -67,5 +84,5 @@ def reconcile(lid, season, teams, games, now, cutoff):
     return additional, {
         "verified_at": verified_at.isoformat(), "sources": list(sources),
         "supplemented_matches": len(additional), "provider_confirmed_matches": confirmed,
-        "scope": "standings_only", **({"issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"} if unique_pair else {}),
+        "scope": "standings_only", **({"issue": "https://github.com/MkdPS/btts-ai-scanner/issues/89"} if lid == LEAGUE else {}),
     }
