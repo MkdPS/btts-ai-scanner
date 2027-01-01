@@ -12,24 +12,39 @@ from app.prospective_audit import timestamp
 from .context_v3 import official_url, verified_fixture
 
 UAE = Path(__file__).resolve().parents[2] / 'docs/uae-reviewed-calendar.json'
+ES2 = Path(__file__).resolve().parents[2] / 'docs/spain-d2-reviewed-calendar.json'
+# Independent profiles prevent cross-league or wrong-round substitutions.
+UAE_PROFILE = ('l_0aEfof', 1, 'ADNOC Pro League', 'Asia/Dubai', 7, None, 'reviewed_league_calendar')
+ES2_PROFILE = ('l_3kyHLd', 2, 'LALIGA HYPERMOTION', 'Europe/Madrid', 11, '2026/2027', 'spain_d2_reviewed_calendar')
 IDENTITY = ('league_id', 'season', 'home_team_id', 'away_team_id')
 
 
-def apply(report, registry, scan_matches, now, path=UAE):
+def apply(report, registry, scan_matches, now, path=None):
+    if path is None:
+        _apply(report, registry, scan_matches, now, UAE, UAE_PROFILE)
+        _apply(report, registry, scan_matches, now, ES2, ES2_PROFILE)
+    else:
+        _apply(report, registry, scan_matches, now, path, ES2_PROFILE if path == ES2 else UAE_PROFILE)
+
+
+def _apply(report, registry, scan_matches, now, path, profile):
+    expected_league, expected_division, competition, zone, count, expected_season, report_key = profile
     if report.get('status') != 'fresh' or not isinstance(scan_matches, list):
         return
     try:
         d = json.loads(path.read_text())
         league, season, division = d['league_id'], d['season'], d['division']
         obs = timestamp(d['observed_at'])
-        if (d['schema'] != 'academy-reviewed-league-calendar-v1' or league != 'l_0aEfof' or division != 1
-                or d['competition'] != 'ADNOC Pro League' or d['timezone'] != 'Asia/Dubai'
+        if (d['schema'] != 'academy-reviewed-league-calendar-v1' or league != expected_league or division != expected_division
+                or d['competition'] != competition or d['timezone'] != zone
+                or (expected_season and season != expected_season)
+                or (league == 'l_3kyHLd' and d['round'] != 20)
                 or not obs or not obs <= now or now-obs > timedelta(days=7)
                 or not all(official_url(d[k], league) for k in ('source_url','corroborating_source'))):
             return
         facts = d['fixtures']
-        if (not isinstance(facts,list) or len(facts)!=7 or len({f['match_id'] for f in facts})!=7
-                or len({f['research_identity'][k] for f in facts for k in ('home_team_id','away_team_id')})!=14):
+        if (not isinstance(facts,list) or len(facts)!=count or len({f['match_id'] for f in facts})!=count
+                or len({f['research_identity'][k] for f in facts for k in ('home_team_id','away_team_id')})!=2*count):
             return
         for f in facts:
             i=f['research_identity']; kick=timestamp(f['kickoff_datetime_utc']); local=timestamp(f['official_local_kickoff'])
@@ -79,7 +94,7 @@ def apply(report, registry, scan_matches, now, path=UAE):
                     r['fixture_hold']=holds[r['match_id']]
                 if 'league_fixture_verification' not in r.get('missing',[]):
                     r.setdefault('missing',[]).append('league_fixture_verification')
-        report['reviewed_league_calendar']=dict(league_id=league,round=d['round'],source_url=d['source_url'],
+        report[report_key]=dict(league_id=league,round=d['round'],source_url=d['source_url'],
             observed_at=obs.isoformat(),counts=dict(counts),fixtures=details,new_api_calls=0)
     except (OSError,ValueError,TypeError,KeyError,AttributeError):
         return
