@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2027-01-01T20:43:16.782597+00:00",
+  "updated_at": "2027-01-01T20:53:46.972679+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1509,7 +1509,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2027-01-01T20:43:16.782597+00:00",
+        "reviewed_at": "2027-01-01T20:53:46.972679+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -11624,7 +11624,6 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "league_fixture_verification",
         "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness"
@@ -12025,8 +12024,19 @@
       "same_day_archived_ids": [],
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "administrative_adjustments": [],
         "official": false,
         "as_of": "2027-01-01T02:56:17.325731+00:00",
@@ -12653,7 +12663,22 @@
         "t_4YXkkv"
       ],
       "official_context_snapshot": null,
-      "official_fixture_check": null,
+      "official_fixture_check": {
+        "match_id": "m_2IwNWz",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_1pKstK",
+          "away_team_id": "t_0zUYIo"
+        },
+        "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+        "division": 2,
+        "competition_type": "league",
+        "confirmed": true,
+        "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+        "corroborating_source": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "reviewed_at": "2027-01-01T20:48:00+00:00"
+      },
       "automatic_context": {
         "disparity": {
           "decision": true,
@@ -12747,7 +12772,7 @@
           "stake": null,
           "evidence": null
         },
-        "fixture_check": false,
+        "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null,
@@ -26679,7 +26704,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -27081,8 +27105,19 @@
       "same_day_archived_ids": [],
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "administrative_adjustments": [],
         "official": false,
         "as_of": "2027-01-01T02:56:17.325731+00:00",
@@ -27105,14 +27140,14 @@
         "opponent": {
           "team_id": "t_4HU7yw",
           "team_name": "FC Andorra",
-          "played": 18,
+          "played": 19,
           "wins": 7,
-          "draws": 1,
+          "draws": 2,
           "losses": 10,
-          "goals_for": 23,
-          "goals_against": 30,
-          "points": 22,
-          "sporting_points": 22,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 23,
+          "sporting_points": 23,
           "administrative_delta": 0,
           "goal_difference": -7,
           "rank_min": 16,
@@ -27786,7 +27821,22 @@
         "t_4YXkkv"
       ],
       "official_context_snapshot": null,
-      "official_fixture_check": null,
+      "official_fixture_check": {
+        "match_id": "m_3C82DE",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3qiVeP",
+          "away_team_id": "t_4HU7yw"
+        },
+        "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+        "division": 2,
+        "competition_type": "league",
+        "confirmed": true,
+        "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+        "corroborating_source": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "reviewed_at": "2027-01-01T20:48:00+00:00"
+      },
       "automatic_context": {
         "disparity": {
           "decision": null,
@@ -27812,7 +27862,7 @@
           "stake": null,
           "evidence": null
         },
-        "fixture_check": false,
+        "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null
@@ -31820,7 +31870,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -32222,8 +32271,19 @@
       "same_day_archived_ids": [],
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "administrative_adjustments": [],
         "official": false,
         "as_of": "2027-01-01T02:56:17.325731+00:00",
@@ -32992,7 +33052,22 @@
         "t_4YXkkv"
       ],
       "official_context_snapshot": null,
-      "official_fixture_check": null,
+      "official_fixture_check": {
+        "match_id": "m_1gFC61",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3Z6Ymw",
+          "away_team_id": "t_4FyD35"
+        },
+        "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+        "division": 2,
+        "competition_type": "league",
+        "confirmed": true,
+        "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+        "corroborating_source": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "reviewed_at": "2027-01-01T20:48:00+00:00"
+      },
       "automatic_context": {
         "disparity": {
           "decision": null,
@@ -33028,7 +33103,7 @@
           "stake": null,
           "evidence": null
         },
-        "fixture_check": false,
+        "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null
@@ -41581,7 +41656,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -41983,8 +42057,19 @@
       "same_day_archived_ids": [],
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "administrative_adjustments": [],
         "official": false,
         "as_of": "2027-01-01T02:56:17.325731+00:00",
@@ -42007,17 +42092,17 @@
         "opponent": {
           "team_id": "t_0xIzhj",
           "team_name": "Tenerife",
-          "played": 18,
+          "played": 19,
           "wins": 5,
-          "draws": 8,
+          "draws": 9,
           "losses": 5,
-          "goals_for": 19,
-          "goals_against": 22,
-          "points": 23,
-          "sporting_points": 23,
+          "goals_for": 21,
+          "goals_against": 24,
+          "points": 24,
+          "sporting_points": 24,
           "administrative_delta": 0,
           "goal_difference": -3,
-          "rank_min": 15,
+          "rank_min": 14,
           "rank_max": 15
         },
         "gap_above": 1,
@@ -42793,7 +42878,22 @@
         "t_4YXkkv"
       ],
       "official_context_snapshot": null,
-      "official_fixture_check": null,
+      "official_fixture_check": {
+        "match_id": "m_3v1B5q",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_39xTkA",
+          "away_team_id": "t_0xIzhj"
+        },
+        "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+        "division": 2,
+        "competition_type": "league",
+        "confirmed": true,
+        "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+        "corroborating_source": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "reviewed_at": "2027-01-01T20:48:00+00:00"
+      },
       "automatic_context": {
         "disparity": {
           "decision": null,
@@ -42829,7 +42929,7 @@
           "stake": null,
           "evidence": null
         },
-        "fixture_check": false,
+        "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null
@@ -46486,7 +46586,6 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
         "stake",
         "appropriate_opponent",
@@ -46888,8 +46987,19 @@
       "same_day_archived_ids": [],
       "complementary_status": "descriptive_only",
       "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "administrative_adjustments": [],
         "official": false,
         "as_of": "2027-01-01T02:56:17.325731+00:00",
@@ -47545,7 +47655,22 @@
         "t_4YXkkv"
       ],
       "official_context_snapshot": null,
-      "official_fixture_check": null,
+      "official_fixture_check": {
+        "match_id": "m_2VB617",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_15AmuZ",
+          "away_team_id": "t_4YXkkv"
+        },
+        "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+        "division": 2,
+        "competition_type": "league",
+        "confirmed": true,
+        "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+        "corroborating_source": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "reviewed_at": "2027-01-01T20:48:00+00:00"
+      },
       "automatic_context": {
         "disparity": {
           "decision": null,
@@ -47560,7 +47685,7 @@
           "stake": null,
           "evidence": null
         },
-        "fixture_check": false,
+        "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null
@@ -68081,7 +68206,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2027-01-01T20:42:57.684565+00:00",
+  "scan_generated_at": "2027-01-01T20:53:25.525354+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -69795,10 +69920,21 @@
         "league_name": "LaLiga2",
         "division": 2,
         "season": "2026/2027",
-        "matches": 208,
+        "matches": 209,
         "provider_matches": 208,
-        "source": "PitchAPI /leagues (reconstructed from completed matches)",
-        "repair": null,
+        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed final-score supplement",
+        "repair": {
+          "verified_at": "2027-01-01T20:48:00+00:00",
+          "sources": [
+            "https://rfef.es/sites/default/files/sanciones/Resolucion_TFE_AND_2D.pdf?cb=44121d44#page=1",
+            "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-12",
+            "https://www.laliga.com/es-FR/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-fc-andorra-12",
+            "https://www.laliga.com/laliga-hypermotion/clasificacion"
+          ],
+          "supplemented_matches": 1,
+          "provider_confirmed_matches": 0,
+          "scope": "standings_only"
+        },
         "identity_repair": null,
         "administrative_adjustments": [],
         "latest_match_date": "2026-12-21",
@@ -70025,35 +70161,35 @@
             "administrative_delta": 0,
             "goal_difference": -4,
             "rank_min": 14,
-            "rank_max": 14
+            "rank_max": 15
           },
           {
             "team_id": "t_0xIzhj",
             "team_name": "Tenerife",
-            "played": 18,
+            "played": 19,
             "wins": 5,
-            "draws": 8,
+            "draws": 9,
             "losses": 5,
-            "goals_for": 19,
-            "goals_against": 22,
-            "points": 23,
-            "sporting_points": 23,
+            "goals_for": 21,
+            "goals_against": 24,
+            "points": 24,
+            "sporting_points": 24,
             "administrative_delta": 0,
             "goal_difference": -3,
-            "rank_min": 15,
+            "rank_min": 14,
             "rank_max": 15
           },
           {
             "team_id": "t_4HU7yw",
             "team_name": "FC Andorra",
-            "played": 18,
+            "played": 19,
             "wins": 7,
-            "draws": 1,
+            "draws": 2,
             "losses": 10,
-            "goals_for": 23,
-            "goals_against": 30,
-            "points": 22,
-            "sporting_points": 22,
+            "goals_for": 25,
+            "goals_against": 32,
+            "points": 23,
+            "sporting_points": 23,
             "administrative_delta": 0,
             "goal_difference": -7,
             "rank_min": 16,
@@ -90706,14 +90842,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91032,14 +91168,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91329,14 +91465,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91600,14 +91736,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91897,14 +92033,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92168,14 +92304,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92439,14 +92575,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92788,14 +92924,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93057,14 +93193,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93246,14 +93382,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93438,14 +93574,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:43:16.782597+00:00",
+      "checked_at": "2027-01-01T20:53:46.972679+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93807,7 +93943,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2027-01-01T20:43:16.782597+00:00",
+    "observed_at": "2027-01-01T20:53:46.972679+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -93975,6 +94111,139 @@
     ],
     "new_api_calls": 0
   },
+  "spain_d2_reviewed_calendar": {
+    "league_id": "l_3kyHLd",
+    "round": 20,
+    "source_url": "https://www.laliga.com/laliga-hypermotion/resultados?controltype=plan&iddivision=2&idequipo=28&idtemporada=100&tabid=113",
+    "observed_at": "2027-01-01T20:48:00+00:00",
+    "counts": {
+      "fixture_verified": 11
+    },
+    "fixtures": [
+      {
+        "match_id": "m_0O81tt",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3glmGr",
+          "away_team_id": "t_2CjdmV"
+        },
+        "official_kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_2IwNWz",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_1pKstK",
+          "away_team_id": "t_0zUYIo"
+        },
+        "official_kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_2g9FTV",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_09S6wR",
+          "away_team_id": "t_3jBGGK"
+        },
+        "official_kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_2HcNfk",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_4Isjdl",
+          "away_team_id": "t_3EUKlb"
+        },
+        "official_kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_3C82DE",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3qiVeP",
+          "away_team_id": "t_4HU7yw"
+        },
+        "official_kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_1gFC61",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3Z6Ymw",
+          "away_team_id": "t_4FyD35"
+        },
+        "official_kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_3v1B5q",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_39xTkA",
+          "away_team_id": "t_0xIzhj"
+        },
+        "official_kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_0NO7hT",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_3x8HUq",
+          "away_team_id": "t_3WOEdk"
+        },
+        "official_kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_1EcLwT",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_06N2GA",
+          "away_team_id": "t_3uKyHi"
+        },
+        "official_kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_2VB617",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_15AmuZ",
+          "away_team_id": "t_4YXkkv"
+        },
+        "official_kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+        "status": "fixture_verified"
+      },
+      {
+        "match_id": "m_2WE2Kd",
+        "research_identity": {
+          "league_id": "l_3kyHLd",
+          "season": "2026/2027",
+          "home_team_id": "t_0gbI47",
+          "away_team_id": "t_3B001j"
+        },
+        "official_kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+        "status": "fixture_verified"
+      }
+    ],
+    "new_api_calls": 0
+  },
   "recent_opposition_priorities": [
     {
       "league_id": "l_1LMdEO",
@@ -94107,7 +94376,7 @@
   ],
   "context_coverage": {
     "disparity_verified": 4,
-    "fixture_verified": 16,
+    "fixture_verified": 21,
     "stake_verified": 2,
     "research_rows_deferred_fixture_hold": 2,
     "research_rows_deferred_outside_gap": 1
@@ -95830,6 +96099,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "39be7ea3c5545857da5d7940cd99e344ceb57326",
-  "archive_commit": "1d8f25c7a53544e4ed9883e76f1c06c6c19e6adb"
+  "source_commit": "420103cb02d3b2e1151bf9e0dffb24ac9c57eec1",
+  "archive_commit": "83ee59b0b1cf943449dd5346687d7dd4b79e1de1"
 }
