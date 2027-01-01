@@ -13,6 +13,16 @@ import json
 POLICY = "user_approved_d2_relegation_disparity_2027-01-01"
 APPROVED = date(2027, 1, 1)
 ARCHIVE = Path(__file__).resolve().parents[2] / "docs/d2-current-market-2027-01-01.json"
+# Explicit source/competition bindings only. A complete current-season roster
+# is required, never a generic country match or a historical valuation.
+MARKET_SPECS = {
+    "l_4DWyTT": ("EN", "GB2", 24,
+        "https://www.transfermarkt.fr/championship/startseite/wettbewerb/GB2",
+        "user_supplied_screenshot"),
+    "l_3kyHLd": ("ES", "ES2", 22,
+        "https://www.transfermarkt.fr/laliga2/startseite/wettbewerb/ES2/saison_id/2026",
+        "direct_browser_visible_current_season_table"),
+}
 
 
 def load(path=ARCHIVE):
@@ -24,30 +34,36 @@ def load(path=ARCHIVE):
 
 
 def _snapshot_valid(s, league, season, checked, fixture_day):
-    """The initial evidence is scoped to the exact Championship roster."""
+    """Validate the exact competition, full roster and observation window."""
     try:
+        country,code,size,source,basis = MARKET_SPECS[league]
         start = date.fromisoformat(s["observed_date"])
         end = date.fromisoformat(s["valid_until_exclusive"])
         next_refresh = date(start.year, 2, 1) if start.month == 1 else (
             date(start.year, 9, 1) if start.month < 9 else date(start.year+1, 2, 1))
         rows = s["rows"]
         return ((s["league_id"], s["season"], s["country"], s["division"], s["market_competition"]) ==
-                    (league, season, "EN", 2, "GB2") and league == "l_4DWyTT"
-                and s["source_url"] == "https://www.transfermarkt.fr/championship/startseite/wettbewerb/GB2"
-                and s["source_basis"] == "user_supplied_screenshot" and s["valuation_date"] is None
+                    (league, season, country, 2, code)
+                and s["source_url"] == source
+                and s["source_basis"] == basis and s["valuation_date"] is None
                 and (s["currency"], s["unit"]) == ("EUR", "million")
                 and APPROVED <= start <= checked <= fixture_day < end == next_refresh
-                and len(rows) == 24 and len({r["team_id"] for r in rows}) == 24
-                and len({r["team_name"] for r in rows}) == 24
-                and [r["rank"] for r in rows] == list(range(1,25))
+                and len(rows) == size and len({r["team_id"] for r in rows}) == size
+                and len({r["team_name"] for r in rows}) == size
+                and [r["rank"] for r in rows] == list(range(1,size+1))
                 and all(type(r["eur_m"]) in (int,float) and isfinite(r["eur_m"]) and r["eur_m"] > 0 for r in rows)
-                and [r["eur_m"] for r in rows] == sorted((r["eur_m"] for r in rows), reverse=True))
+                and [r["eur_m"] for r in rows] == sorted((r["eur_m"] for r in rows), reverse=True)
+                and (basis != "direct_browser_visible_current_season_table" or (
+                    type(s["total_eur_m"]) in (int,float) and isfinite(s["total_eur_m"])
+                    and abs(sum(r["eur_m"] for r in rows)-s["total_eur_m"])<0.000001
+                    and len({r["source_club_name"] for r in rows})==size
+                    and all(isinstance(r["source_club_name"],str) and r["source_club_name"].strip() for r in rows))))
     except (KeyError, TypeError, ValueError, AttributeError):
         return False
 
 
 def market_pair(row, cache, now, snapshots):
-    """Freeze only the two exact values after reconciling all 24 roster IDs."""
+    """Freeze only the two exact values after reconciling every roster ID."""
     try:
         from app.prospective_audit import timestamp
         ident = row["research_identity"]
@@ -94,7 +110,8 @@ def evidence(row):
                 or level not in (("TOP1","TOP2") if side=="away" else ("TOP1","TOP2","TOP3"))
                 or e["expert_classification"]!=level or date.fromisoformat(e["decision_date"])>checked
                 or not expert_bound(a,league,t,season) or checked<APPROVED
-                or market["policy"]!=POLICY or market["roster_count"]!=24):
+                or market["policy"]!=POLICY or league not in MARKET_SPECS
+                or market["roster_count"]!=MARKET_SPECS[league][2]):
             return None
         snapshots=[s for s in load() if _snapshot_valid(s,league,season,checked,kick.date())]
         if len(snapshots)!=1:return None
