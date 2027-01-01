@@ -26,7 +26,7 @@ OFFICIAL={
     "l_1LMdEO":{"spfl.co.uk"},
     "l_1Isor4":{"bundesliga.com"},
     "l_0ErfuF":{"laliga.com"},
-    "l_3kyHLd":{"laliga.com"},  # Official Segunda fixtures only; stake rules remain separate.
+    "l_3kyHLd":{"laliga.com"},  # RFEF rules are validated separately.
     "l_0ALvwF":{"legaseriea.it"},
     "l_3FJFUl":{"ligue1.com","ligue1.fr","lfp.fr"},
     "l_0aEfof":{"uaeproleague.ae"},
@@ -41,10 +41,11 @@ def official_url(url,league):
         return False
 
 def verified_rule_source(snapshot,now):
-    # Segunda promotion/playoff boundaries also require reserve-team eligibility.
-    # The reviewed calendar does not authorise an official stake snapshot.
+    # Segunda rules include reserve-team restrictions; do not infer them
+    # from a calendar or a generic official URL.
     if snapshot.get('league_id') == 'l_3kyHLd':
-        return False
+        from .reviewed_segunda_context import valid_rules
+        return valid_rules(snapshot,now)
     # Explicit user approval applies only to the exact 2026/27 French D1
     # rule set; it never broadens the official domain whitelist.
     if snapshot.get("rules_basis") is not None:
@@ -212,6 +213,11 @@ def official_context(row, snapshot, now):
         if len(match)!=1 or match[0]["status"]!="not_started" or any(match[0].get(k)!=ident[k] for k in ("home_team_id","away_team_id")) or timestamp(match[0]["kickoff_datetime_utc"])!=kick:return out
         out["fixture"]=True
         t=ident[row["side"]+"_team_id"];rank=ids.index(t)+1;points=standings[rank-1]["points"]
+        if league=="l_3kyHLd" and t in snapshot.get("reserve_sources",{}):
+            # Reserve survival also depends on the parent club; no automatic
+            # stake approval for reserve targets.
+            out["stake_diagnostic"]={"status":"reserve_target_requires_manual_review"}
+            return out
         pts={v["team_id"]:v["points"] for v in standings}
         # Any absent club farther than three points from the target cannot
         # change its relative position, whatever the single-game results.
