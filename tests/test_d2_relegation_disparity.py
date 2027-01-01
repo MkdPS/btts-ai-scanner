@@ -79,13 +79,13 @@ class RelegationDisparityTests(unittest.TestCase):
                 self.assertFalse(row["structural_admission"])
                 self.assertFalse(decide(row,{},self.now))
 
-    def test_spanish_snapshot_supports_mixed_proof_only_after_target_approval(self):
+    def test_spanish_snapshot_uses_both_approved_clubs_and_lower_tier_path(self):
         league="l_3kyHLd"
         spanish=next(s for s in self.snapshots if s["league_id"]==league)
         cache={"leagues":{league:{"league_id":league,"season":self.season,
                 "teams":{r["team_id"]:{"team_name":r["team_name"]} for r in spanish["rows"]}}}}
         scope={"rows":[dict(provider_id=league,country="ES",division=2,status="provider_candidate_with_matches")]}
-        row=dict(method="team_goal",division=2,side="home",match_id="synthetic_es2_test",
+        row=dict(method="team_goal",division=2,side="home",match_id="m_2IwNWz",
                  home_team="Girona",away_team="Sabadell",kickoff_datetime_utc="2027-01-02T15:15:00Z",
                  research_identity=dict(league_id=league,season=self.season,
                                       home_team_id="t_1pKstK",away_team_id="t_0zUYIo"),
@@ -93,19 +93,39 @@ class RelegationDisparityTests(unittest.TestCase):
         enrich(dict(status="fresh",rows=[row]),cache,scope,self.now,self.ds,
                {"schema":"academy-structural-evidence-v1","records":[]})
         self.assertIn("d2_current_market",row)
-        self.assertFalse(row["structural_admission"])
-        target=row["structural_dossiers"]["home"]
-        target.update(user_expert_validation=None,user_approved_level=None)
-        self.assertIsNone(mixed.evidence(row))
-        # A hypothetical, identity-bound approval is confined to this test.
-        target.update(user_approved_level="TOP1",
-                      user_expert_validation=dict(expert_classification="TOP1",decision_date="2027-01-01",
-                           league_id=league,team_id="t_1pKstK",season=self.season))
+        self.assertTrue(row["structural_admission"])
+        self.assertNotIn("approved_structural_levels",row["missing"])
+        self.assertTrue(disparity(row)["decision"])
+        self.assertEqual(expert_match_levels(row)["opponent_level"],"HORS_TOP")
+        self.assertFalse(row["structural_dossiers"]["away"]["certified"])
+        self.assertFalse(row["d2_relegation_review"]["match_admission"])
+        self.assertIn("stake",row["missing"])
+        # Context may reuse this opponent category, but rank and defensive
+        # evidence are still independently required.
+        from experiments.academy.qualitative_context_v3 import evaluate
+        row["context_roster_ids"]=list(cache["leagues"][league]["teams"])
+        result=evaluate(row,self.now,True)
+        self.assertTrue(result["appropriate_opponent"]["ordinary_profile"])
+        self.assertIsNone(result["appropriate_opponent"]["decision"])
+        self.assertIsNone(result["opponent_defensive_weakness"]["decision"])
+        self.assertFalse(decide(row,{},self.now))
+        for case in ("no_opponent_approval","wrong_opponent_identity","future_decision",
+                     "no_decision_reference","opponent_top","no_target_approval","wrong_market"):
+            bad=copy.deepcopy(row)
+            a=bad["structural_dossiers"]["home"];b=bad["structural_dossiers"]["away"]
+            if case=="no_opponent_approval":b["user_expert_validation"]=None
+            if case=="wrong_opponent_identity":b["user_expert_validation"]["team_id"]="other"
+            if case=="future_decision":b["user_expert_validation"]["decision_date"]="2027-01-02"
+            if case=="no_decision_reference":b["user_expert_validation"]["decision_reference"]=""
+            if case=="opponent_top":b["user_expert_validation"]["expert_classification"]="TOP3"
+            if case=="no_target_approval":a["user_expert_validation"]=None
+            if case=="wrong_market":bad["d2_current_market"]["clubs"]["t_0zUYIo"]["eur_m"]=1
+            self.assertIsNone(disparity(bad)["decision"],case)
+            self.assertIsNone(evaluate(bad,self.now,None)["appropriate_opponent"]["decision"],case)
         proof=mixed.evidence(row)
         self.assertIsNotNone(proof)
         self.assertEqual(sum(c["superior_division"] for c in proof["comparisons"]),4)
         self.assertEqual((proof["target_eur_m"],proof["opponent_eur_m"]),(63.65,12.60))
-        self.assertFalse(decide(row,{},self.now))
 
     def test_market_requires_complete_current_same_league_roster(self):
         row=self.row()

@@ -417,7 +417,24 @@ def expert_match_levels(row):
             level=expert_documented_level(d,ident,role)
             return level,"expert" if level else None
         tl,tb=profile(a,side); ol,ob=profile(b,other)
-        if mixed:tl,tb=mixed["target_level"],"expert"
+        if mixed:
+            tl,tb=mixed["target_level"],"expert"
+            # A user-approved ordinary opponent with all five positive
+            # memberships below D2 has no five D2 market comparisons to
+            # provide. Reuse the already validated mixed-division proof,
+            # only inside this fixture and only with the explicit category.
+            # No category is inferred from absent data or tier alone.
+            e=b.get("user_expert_validation") or {}
+            if (ol is None and b.get("certified") is not True
+                    and b.get("user_approved_level") is None
+                    and expert_bound(b,ident["league_id"],ident[other+"_team_id"],ident["season"])
+                    and e.get("expert_classification")=="HORS_TOP"
+                    and isinstance(e.get("decision_reference"),str) and e["decision_reference"]
+                    and valid_date(e.get("decision_date"))
+                    and e["decision_date"]<=row["d2_current_market"]["checked_on"]
+                    and len(mixed["comparisons"])==5
+                    and all(c["opponent_division"]>2 for c in mixed["comparisons"])):
+                ol,ob="HORS_TOP","expert"
         d2_year=None
         if ol is None and row.get("method")=="team_goal":
             d2_year=expert_d2_opponent_year(b,ident,other)
