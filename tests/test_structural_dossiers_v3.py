@@ -21,6 +21,37 @@ class StructuralDossierTests(unittest.TestCase):
                           observations=[dict(club="FC Basel",eur_m=40.0)])]
         self.data=(self.history,self.decisions,self.market)
 
+    def test_wolves_user_top1_is_d2_season_bound_and_not_match_admission(self):
+        datasets = load()
+        club = "Wolverhampton Wanderers"
+        approved = dossier("EN", 2, club, "2026/2027", "2027-01-01", datasets)
+        self.assertEqual(approved["user_approved_level"], "TOP1")
+        self.assertEqual(approved["user_expert_validation"]["team_id"], "t_18kSmS")
+        self.assertEqual(approved["user_expert_validation"]["league_id"], "l_4DWyTT")
+        self.assertFalse(approved["certified"])
+        self.assertIsNone(approved["certified_level"])
+        for division, season, cutoff in ((1, "2026/2027", "2027-01-01"),
+                                        (2, "2026/2027", "2026-12-31"),
+                                        (2, "2027/2028", "2027-08-01")):
+            rejected = dossier("EN", division, club, season, cutoff, datasets)
+            self.assertIsNone(rejected["user_approved_level"])
+            self.assertIsNone(rejected["user_expert_validation"])
+        league = "l_4DWyTT"
+        identity = dict(league_id=league, season="2026/2027", home_team_id="t_4KTkpO", away_team_id="t_18kSmS")
+        row = dict(method="ldem", side="away", division=2, match_id="m_test_wolves",
+                   kickoff_datetime_utc="2027-01-02T12:30:00+00:00", home_team="Millwall", away_team=club,
+                   research_identity=identity, missing=["approved_structural_levels", "stake"])
+        cache = {"leagues": {league: {"teams": {"t_4KTkpO": {"team_name": "Millwall"},
+                                                "t_18kSmS": {"team_name": club}}}}}
+        scope = {"rows": [dict(provider_id=league, country="EN", division=2, status="provider_candidate_with_matches")]}
+        enrich({"status": "fresh", "rows": [row]}, cache, scope,
+               datetime(2027, 1, 1, 12, tzinfo=timezone.utc), datasets=datasets,
+               registry={"schema": "academy-structural-evidence-v1", "records": []})
+        self.assertEqual(row["structural_dossiers"]["away"]["user_approved_level"], "TOP1")
+        self.assertFalse(row["structural_admission"])
+        self.assertIn("approved_structural_levels", row["missing"])
+        self.assertIn("stake", row["missing"])
+
     def test_user_expert_batch_is_separate_and_blocks_non_top_target(self):
         datasets=load()
         now=datetime(2026,12,27,22,tzinfo=timezone.utc)
