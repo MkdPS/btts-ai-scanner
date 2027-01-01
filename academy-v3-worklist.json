@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2027-01-01T20:53:46.972679+00:00",
+  "updated_at": "2027-01-01T20:59:13.584460+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1509,7 +1509,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2027-01-01T20:53:46.972679+00:00",
+        "reviewed_at": "2027-01-01T20:59:13.584460+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -11624,8 +11624,6 @@
       },
       "status": "factual_pass_context_not_certified",
       "missing": [
-        "stake",
-        "appropriate_opponent",
         "opponent_defensive_weakness"
       ],
       "recent_match_ids": {
@@ -12662,7 +12660,434 @@
         "t_4Isjdl",
         "t_4YXkkv"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "division": 2,
+        "round_id": "20",
+        "as_of": "2027-01-01T20:55:00Z",
+        "verified": true,
+        "completed_match_reconciled": true,
+        "calendar_mode": "complete_round",
+        "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+        "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+        "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+        "rules_articles": [
+          15,
+          16
+        ],
+        "reserve_sources": {
+          "t_2CjdmV": "https://www.realsociedad.eus/es/equipo/sanse",
+          "t_4YXkkv": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-hace-historia-y-asciende-a-segunda-division/"
+        },
+        "standings": [
+          {
+            "rank": 1,
+            "team_id": "t_3WOEdk",
+            "official_name": "CD Castellón",
+            "points": 46,
+            "played": 19,
+            "wins": 14,
+            "draws": 4,
+            "losses": 1,
+            "goals_for": 35,
+            "goals_against": 6,
+            "goal_difference": 29
+          },
+          {
+            "rank": 2,
+            "team_id": "t_3EUKlb",
+            "official_name": "UD Almería",
+            "points": 39,
+            "played": 19,
+            "wins": 12,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 34,
+            "goals_against": 21,
+            "goal_difference": 13
+          },
+          {
+            "rank": 3,
+            "team_id": "t_3jBGGK",
+            "official_name": "Burgos CF",
+            "points": 33,
+            "played": 19,
+            "wins": 10,
+            "draws": 3,
+            "losses": 6,
+            "goals_for": 28,
+            "goals_against": 25,
+            "goal_difference": 3
+          },
+          {
+            "rank": 4,
+            "team_id": "t_3glmGr",
+            "official_name": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 28,
+            "goals_against": 19,
+            "goal_difference": 9
+          },
+          {
+            "rank": 5,
+            "team_id": "t_06N2GA",
+            "official_name": "RCD Mallorca",
+            "points": 32,
+            "played": 19,
+            "wins": 8,
+            "draws": 8,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 12,
+            "goal_difference": 9
+          },
+          {
+            "rank": 6,
+            "team_id": "t_4Isjdl",
+            "official_name": "Granada CF",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 25,
+            "goals_against": 19,
+            "goal_difference": 6
+          },
+          {
+            "rank": 7,
+            "team_id": "t_1pKstK",
+            "official_name": "Girona FC",
+            "points": 31,
+            "played": 19,
+            "wins": 9,
+            "draws": 4,
+            "losses": 6,
+            "goals_for": 31,
+            "goals_against": 20,
+            "goal_difference": 11
+          },
+          {
+            "rank": 8,
+            "team_id": "t_3qiVeP",
+            "official_name": "Córdoba CF",
+            "points": 30,
+            "played": 19,
+            "wins": 9,
+            "draws": 3,
+            "losses": 7,
+            "goals_for": 38,
+            "goals_against": 33,
+            "goal_difference": 5
+          },
+          {
+            "rank": 9,
+            "team_id": "t_09S6wR",
+            "official_name": "Real Valladolid CF",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 31,
+            "goals_against": 27,
+            "goal_difference": 4
+          },
+          {
+            "rank": 10,
+            "team_id": "t_3uKyHi",
+            "official_name": "Real Sporting",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 19,
+            "goals_against": 20,
+            "goal_difference": -1
+          },
+          {
+            "rank": 11,
+            "team_id": "t_39xTkA",
+            "official_name": "UD Las Palmas",
+            "points": 27,
+            "played": 19,
+            "wins": 8,
+            "draws": 3,
+            "losses": 8,
+            "goals_for": 28,
+            "goals_against": 30,
+            "goal_difference": -2
+          },
+          {
+            "rank": 12,
+            "team_id": "t_3x8HUq",
+            "official_name": "Real Oviedo",
+            "points": 26,
+            "played": 19,
+            "wins": 7,
+            "draws": 5,
+            "losses": 7,
+            "goals_for": 24,
+            "goals_against": 25,
+            "goal_difference": -1
+          },
+          {
+            "rank": 13,
+            "team_id": "t_0zUYIo",
+            "official_name": "CE Sabadell",
+            "points": 25,
+            "played": 19,
+            "wins": 5,
+            "draws": 10,
+            "losses": 4,
+            "goals_for": 17,
+            "goals_against": 17,
+            "goal_difference": 0
+          },
+          {
+            "rank": 14,
+            "team_id": "t_0xIzhj",
+            "official_name": "CD Tenerife",
+            "points": 24,
+            "played": 19,
+            "wins": 5,
+            "draws": 9,
+            "losses": 5,
+            "goals_for": 21,
+            "goals_against": 24,
+            "goal_difference": -3
+          },
+          {
+            "rank": 15,
+            "team_id": "t_0gbI47",
+            "official_name": "CD Eldense",
+            "points": 24,
+            "played": 19,
+            "wins": 7,
+            "draws": 3,
+            "losses": 9,
+            "goals_for": 23,
+            "goals_against": 27,
+            "goal_difference": -4
+          },
+          {
+            "rank": 16,
+            "team_id": "t_4HU7yw",
+            "official_name": "FC Andorra",
+            "points": 23,
+            "played": 19,
+            "wins": 7,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 25,
+            "goals_against": 32,
+            "goal_difference": -7
+          },
+          {
+            "rank": 17,
+            "team_id": "t_15AmuZ",
+            "official_name": "CD Leganés",
+            "points": 20,
+            "played": 19,
+            "wins": 5,
+            "draws": 5,
+            "losses": 9,
+            "goals_for": 20,
+            "goals_against": 33,
+            "goal_difference": -13
+          },
+          {
+            "rank": 18,
+            "team_id": "t_4FyD35",
+            "official_name": "Albacete BP",
+            "points": 19,
+            "played": 19,
+            "wins": 5,
+            "draws": 4,
+            "losses": 10,
+            "goals_for": 22,
+            "goals_against": 29,
+            "goal_difference": -7
+          },
+          {
+            "rank": 19,
+            "team_id": "t_2CjdmV",
+            "official_name": "R. Sociedad B",
+            "points": 17,
+            "played": 19,
+            "wins": 4,
+            "draws": 5,
+            "losses": 10,
+            "goals_for": 23,
+            "goals_against": 34,
+            "goal_difference": -11
+          },
+          {
+            "rank": 20,
+            "team_id": "t_4YXkkv",
+            "official_name": "Celta Fortuna",
+            "points": 16,
+            "played": 19,
+            "wins": 3,
+            "draws": 7,
+            "losses": 9,
+            "goals_for": 24,
+            "goals_against": 34,
+            "goal_difference": -10
+          },
+          {
+            "rank": 21,
+            "team_id": "t_3Z6Ymw",
+            "official_name": "Cádiz CF",
+            "points": 15,
+            "played": 19,
+            "wins": 3,
+            "draws": 6,
+            "losses": 10,
+            "goals_for": 26,
+            "goals_against": 29,
+            "goal_difference": -3
+          },
+          {
+            "rank": 22,
+            "team_id": "t_3B001j",
+            "official_name": "AD Ceuta FC",
+            "points": 7,
+            "played": 19,
+            "wins": 1,
+            "draws": 4,
+            "losses": 14,
+            "goals_for": 16,
+            "goals_against": 43,
+            "goal_difference": -27
+          }
+        ],
+        "fixtures": [
+          {
+            "match_id": "m_0O81tt",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV",
+            "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2IwNWz",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo",
+            "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2g9FTV",
+            "home_team_id": "t_09S6wR",
+            "away_team_id": "t_3jBGGK",
+            "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2HcNfk",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3C82DE",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw",
+            "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1gFC61",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35",
+            "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3v1B5q",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_0NO7hT",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1EcLwT",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi",
+            "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2VB617",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv",
+            "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2WE2Kd",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j",
+            "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          }
+        ],
+        "boundaries": [
+          {
+            "rank": 2,
+            "kind": "promotion"
+          },
+          {
+            "rank": 6,
+            "kind": "playoff"
+          },
+          {
+            "rank": 18,
+            "kind": "survival"
+          }
+        ],
+        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
+        "matched_clubs": 22,
+        "matched_fixtures": 11
+      },
       "official_fixture_check": {
         "match_id": "m_2IwNWz",
         "research_identity": {
@@ -12768,15 +13193,81 @@
           }
         },
         "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
+          "fixture": true,
+          "stake": true,
+          "evidence": {
+            "kind": "playoff",
+            "direction": "gain",
+            "boundary_rank": 6,
+            "target_rank": 7,
+            "target_points": 31,
+            "rival_team_id": "t_4Isjdl",
+            "rival_points": 32,
+            "gap_points": 1,
+            "urgency": "maximum",
+            "calendar_mode": "complete_round",
+            "direct_competitor_ids": [
+              "t_06N2GA",
+              "t_09S6wR",
+              "t_3glmGr",
+              "t_3jBGGK",
+              "t_3qiVeP",
+              "t_3uKyHi",
+              "t_4Isjdl"
+            ],
+            "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+            "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+            "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+            "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+            "as_of": "2027-01-01T20:55:00Z",
+            "rank_scenarios": {
+              "0": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 7
+              },
+              "1": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 7
+              },
+              "3": {
+                "possible_worst_rank_without_tiebreak": 7,
+                "possible_best_rank_even_with_adverse_ties": 3
+              }
+            }
+          },
+          "stake_diagnostic": {
+            "status": "verified",
+            "boundaries": [
+              {
+                "kind": "promotion",
+                "boundary_rank": 2,
+                "direction": "gain",
+                "gap_points": 8,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 1,
+                "gap_eligible": true,
+                "crossing_proven": true
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
-            "decision": null,
-            "official_rank": null,
+            "decision": true,
+            "official_rank": {
+              "rank_min": 13,
+              "rank_max": 13,
+              "league_size": 22,
+              "source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+              "as_of": "2027-01-01T20:55:00Z"
+            },
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
@@ -26705,7 +27196,6 @@
       "missing": [
         "approved_structural_levels",
         "relative_strength",
-        "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness"
       ],
@@ -27820,7 +28310,434 @@
         "t_4Isjdl",
         "t_4YXkkv"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "division": 2,
+        "round_id": "20",
+        "as_of": "2027-01-01T20:55:00Z",
+        "verified": true,
+        "completed_match_reconciled": true,
+        "calendar_mode": "complete_round",
+        "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+        "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+        "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+        "rules_articles": [
+          15,
+          16
+        ],
+        "reserve_sources": {
+          "t_2CjdmV": "https://www.realsociedad.eus/es/equipo/sanse",
+          "t_4YXkkv": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-hace-historia-y-asciende-a-segunda-division/"
+        },
+        "standings": [
+          {
+            "rank": 1,
+            "team_id": "t_3WOEdk",
+            "official_name": "CD Castellón",
+            "points": 46,
+            "played": 19,
+            "wins": 14,
+            "draws": 4,
+            "losses": 1,
+            "goals_for": 35,
+            "goals_against": 6,
+            "goal_difference": 29
+          },
+          {
+            "rank": 2,
+            "team_id": "t_3EUKlb",
+            "official_name": "UD Almería",
+            "points": 39,
+            "played": 19,
+            "wins": 12,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 34,
+            "goals_against": 21,
+            "goal_difference": 13
+          },
+          {
+            "rank": 3,
+            "team_id": "t_3jBGGK",
+            "official_name": "Burgos CF",
+            "points": 33,
+            "played": 19,
+            "wins": 10,
+            "draws": 3,
+            "losses": 6,
+            "goals_for": 28,
+            "goals_against": 25,
+            "goal_difference": 3
+          },
+          {
+            "rank": 4,
+            "team_id": "t_3glmGr",
+            "official_name": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 28,
+            "goals_against": 19,
+            "goal_difference": 9
+          },
+          {
+            "rank": 5,
+            "team_id": "t_06N2GA",
+            "official_name": "RCD Mallorca",
+            "points": 32,
+            "played": 19,
+            "wins": 8,
+            "draws": 8,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 12,
+            "goal_difference": 9
+          },
+          {
+            "rank": 6,
+            "team_id": "t_4Isjdl",
+            "official_name": "Granada CF",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 25,
+            "goals_against": 19,
+            "goal_difference": 6
+          },
+          {
+            "rank": 7,
+            "team_id": "t_1pKstK",
+            "official_name": "Girona FC",
+            "points": 31,
+            "played": 19,
+            "wins": 9,
+            "draws": 4,
+            "losses": 6,
+            "goals_for": 31,
+            "goals_against": 20,
+            "goal_difference": 11
+          },
+          {
+            "rank": 8,
+            "team_id": "t_3qiVeP",
+            "official_name": "Córdoba CF",
+            "points": 30,
+            "played": 19,
+            "wins": 9,
+            "draws": 3,
+            "losses": 7,
+            "goals_for": 38,
+            "goals_against": 33,
+            "goal_difference": 5
+          },
+          {
+            "rank": 9,
+            "team_id": "t_09S6wR",
+            "official_name": "Real Valladolid CF",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 31,
+            "goals_against": 27,
+            "goal_difference": 4
+          },
+          {
+            "rank": 10,
+            "team_id": "t_3uKyHi",
+            "official_name": "Real Sporting",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 19,
+            "goals_against": 20,
+            "goal_difference": -1
+          },
+          {
+            "rank": 11,
+            "team_id": "t_39xTkA",
+            "official_name": "UD Las Palmas",
+            "points": 27,
+            "played": 19,
+            "wins": 8,
+            "draws": 3,
+            "losses": 8,
+            "goals_for": 28,
+            "goals_against": 30,
+            "goal_difference": -2
+          },
+          {
+            "rank": 12,
+            "team_id": "t_3x8HUq",
+            "official_name": "Real Oviedo",
+            "points": 26,
+            "played": 19,
+            "wins": 7,
+            "draws": 5,
+            "losses": 7,
+            "goals_for": 24,
+            "goals_against": 25,
+            "goal_difference": -1
+          },
+          {
+            "rank": 13,
+            "team_id": "t_0zUYIo",
+            "official_name": "CE Sabadell",
+            "points": 25,
+            "played": 19,
+            "wins": 5,
+            "draws": 10,
+            "losses": 4,
+            "goals_for": 17,
+            "goals_against": 17,
+            "goal_difference": 0
+          },
+          {
+            "rank": 14,
+            "team_id": "t_0xIzhj",
+            "official_name": "CD Tenerife",
+            "points": 24,
+            "played": 19,
+            "wins": 5,
+            "draws": 9,
+            "losses": 5,
+            "goals_for": 21,
+            "goals_against": 24,
+            "goal_difference": -3
+          },
+          {
+            "rank": 15,
+            "team_id": "t_0gbI47",
+            "official_name": "CD Eldense",
+            "points": 24,
+            "played": 19,
+            "wins": 7,
+            "draws": 3,
+            "losses": 9,
+            "goals_for": 23,
+            "goals_against": 27,
+            "goal_difference": -4
+          },
+          {
+            "rank": 16,
+            "team_id": "t_4HU7yw",
+            "official_name": "FC Andorra",
+            "points": 23,
+            "played": 19,
+            "wins": 7,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 25,
+            "goals_against": 32,
+            "goal_difference": -7
+          },
+          {
+            "rank": 17,
+            "team_id": "t_15AmuZ",
+            "official_name": "CD Leganés",
+            "points": 20,
+            "played": 19,
+            "wins": 5,
+            "draws": 5,
+            "losses": 9,
+            "goals_for": 20,
+            "goals_against": 33,
+            "goal_difference": -13
+          },
+          {
+            "rank": 18,
+            "team_id": "t_4FyD35",
+            "official_name": "Albacete BP",
+            "points": 19,
+            "played": 19,
+            "wins": 5,
+            "draws": 4,
+            "losses": 10,
+            "goals_for": 22,
+            "goals_against": 29,
+            "goal_difference": -7
+          },
+          {
+            "rank": 19,
+            "team_id": "t_2CjdmV",
+            "official_name": "R. Sociedad B",
+            "points": 17,
+            "played": 19,
+            "wins": 4,
+            "draws": 5,
+            "losses": 10,
+            "goals_for": 23,
+            "goals_against": 34,
+            "goal_difference": -11
+          },
+          {
+            "rank": 20,
+            "team_id": "t_4YXkkv",
+            "official_name": "Celta Fortuna",
+            "points": 16,
+            "played": 19,
+            "wins": 3,
+            "draws": 7,
+            "losses": 9,
+            "goals_for": 24,
+            "goals_against": 34,
+            "goal_difference": -10
+          },
+          {
+            "rank": 21,
+            "team_id": "t_3Z6Ymw",
+            "official_name": "Cádiz CF",
+            "points": 15,
+            "played": 19,
+            "wins": 3,
+            "draws": 6,
+            "losses": 10,
+            "goals_for": 26,
+            "goals_against": 29,
+            "goal_difference": -3
+          },
+          {
+            "rank": 22,
+            "team_id": "t_3B001j",
+            "official_name": "AD Ceuta FC",
+            "points": 7,
+            "played": 19,
+            "wins": 1,
+            "draws": 4,
+            "losses": 14,
+            "goals_for": 16,
+            "goals_against": 43,
+            "goal_difference": -27
+          }
+        ],
+        "fixtures": [
+          {
+            "match_id": "m_0O81tt",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV",
+            "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2IwNWz",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo",
+            "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2g9FTV",
+            "home_team_id": "t_09S6wR",
+            "away_team_id": "t_3jBGGK",
+            "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2HcNfk",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3C82DE",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw",
+            "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1gFC61",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35",
+            "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3v1B5q",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_0NO7hT",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1EcLwT",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi",
+            "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2VB617",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv",
+            "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2WE2Kd",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j",
+            "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          }
+        ],
+        "boundaries": [
+          {
+            "rank": 2,
+            "kind": "promotion"
+          },
+          {
+            "rank": 6,
+            "kind": "playoff"
+          },
+          {
+            "rank": 18,
+            "kind": "survival"
+          }
+        ],
+        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
+        "matched_clubs": 22,
+        "matched_fixtures": 11
+      },
       "official_fixture_check": {
         "match_id": "m_3C82DE",
         "research_identity": {
@@ -27858,9 +28775,70 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
+          "fixture": true,
+          "stake": true,
+          "evidence": {
+            "kind": "playoff",
+            "direction": "gain",
+            "boundary_rank": 6,
+            "target_rank": 8,
+            "target_points": 30,
+            "rival_team_id": "t_4Isjdl",
+            "rival_points": 32,
+            "gap_points": 2,
+            "urgency": "strong",
+            "calendar_mode": "complete_round",
+            "direct_competitor_ids": [
+              "t_06N2GA",
+              "t_09S6wR",
+              "t_1pKstK",
+              "t_39xTkA",
+              "t_3glmGr",
+              "t_3jBGGK",
+              "t_3uKyHi",
+              "t_4Isjdl"
+            ],
+            "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+            "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+            "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+            "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+            "as_of": "2027-01-01T20:55:00Z",
+            "rank_scenarios": {
+              "0": {
+                "possible_worst_rank_without_tiebreak": 10,
+                "possible_best_rank_even_with_adverse_ties": 8
+              },
+              "1": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 8
+              },
+              "3": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 4
+              }
+            }
+          },
+          "stake_diagnostic": {
+            "status": "verified",
+            "boundaries": [
+              {
+                "kind": "promotion",
+                "boundary_rank": 2,
+                "direction": "gain",
+                "gap_points": 9,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 2,
+                "gap_eligible": true,
+                "crossing_proven": true
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -33051,7 +34029,434 @@
         "t_4Isjdl",
         "t_4YXkkv"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "division": 2,
+        "round_id": "20",
+        "as_of": "2027-01-01T20:55:00Z",
+        "verified": true,
+        "completed_match_reconciled": true,
+        "calendar_mode": "complete_round",
+        "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+        "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+        "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+        "rules_articles": [
+          15,
+          16
+        ],
+        "reserve_sources": {
+          "t_2CjdmV": "https://www.realsociedad.eus/es/equipo/sanse",
+          "t_4YXkkv": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-hace-historia-y-asciende-a-segunda-division/"
+        },
+        "standings": [
+          {
+            "rank": 1,
+            "team_id": "t_3WOEdk",
+            "official_name": "CD Castellón",
+            "points": 46,
+            "played": 19,
+            "wins": 14,
+            "draws": 4,
+            "losses": 1,
+            "goals_for": 35,
+            "goals_against": 6,
+            "goal_difference": 29
+          },
+          {
+            "rank": 2,
+            "team_id": "t_3EUKlb",
+            "official_name": "UD Almería",
+            "points": 39,
+            "played": 19,
+            "wins": 12,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 34,
+            "goals_against": 21,
+            "goal_difference": 13
+          },
+          {
+            "rank": 3,
+            "team_id": "t_3jBGGK",
+            "official_name": "Burgos CF",
+            "points": 33,
+            "played": 19,
+            "wins": 10,
+            "draws": 3,
+            "losses": 6,
+            "goals_for": 28,
+            "goals_against": 25,
+            "goal_difference": 3
+          },
+          {
+            "rank": 4,
+            "team_id": "t_3glmGr",
+            "official_name": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 28,
+            "goals_against": 19,
+            "goal_difference": 9
+          },
+          {
+            "rank": 5,
+            "team_id": "t_06N2GA",
+            "official_name": "RCD Mallorca",
+            "points": 32,
+            "played": 19,
+            "wins": 8,
+            "draws": 8,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 12,
+            "goal_difference": 9
+          },
+          {
+            "rank": 6,
+            "team_id": "t_4Isjdl",
+            "official_name": "Granada CF",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 25,
+            "goals_against": 19,
+            "goal_difference": 6
+          },
+          {
+            "rank": 7,
+            "team_id": "t_1pKstK",
+            "official_name": "Girona FC",
+            "points": 31,
+            "played": 19,
+            "wins": 9,
+            "draws": 4,
+            "losses": 6,
+            "goals_for": 31,
+            "goals_against": 20,
+            "goal_difference": 11
+          },
+          {
+            "rank": 8,
+            "team_id": "t_3qiVeP",
+            "official_name": "Córdoba CF",
+            "points": 30,
+            "played": 19,
+            "wins": 9,
+            "draws": 3,
+            "losses": 7,
+            "goals_for": 38,
+            "goals_against": 33,
+            "goal_difference": 5
+          },
+          {
+            "rank": 9,
+            "team_id": "t_09S6wR",
+            "official_name": "Real Valladolid CF",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 31,
+            "goals_against": 27,
+            "goal_difference": 4
+          },
+          {
+            "rank": 10,
+            "team_id": "t_3uKyHi",
+            "official_name": "Real Sporting",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 19,
+            "goals_against": 20,
+            "goal_difference": -1
+          },
+          {
+            "rank": 11,
+            "team_id": "t_39xTkA",
+            "official_name": "UD Las Palmas",
+            "points": 27,
+            "played": 19,
+            "wins": 8,
+            "draws": 3,
+            "losses": 8,
+            "goals_for": 28,
+            "goals_against": 30,
+            "goal_difference": -2
+          },
+          {
+            "rank": 12,
+            "team_id": "t_3x8HUq",
+            "official_name": "Real Oviedo",
+            "points": 26,
+            "played": 19,
+            "wins": 7,
+            "draws": 5,
+            "losses": 7,
+            "goals_for": 24,
+            "goals_against": 25,
+            "goal_difference": -1
+          },
+          {
+            "rank": 13,
+            "team_id": "t_0zUYIo",
+            "official_name": "CE Sabadell",
+            "points": 25,
+            "played": 19,
+            "wins": 5,
+            "draws": 10,
+            "losses": 4,
+            "goals_for": 17,
+            "goals_against": 17,
+            "goal_difference": 0
+          },
+          {
+            "rank": 14,
+            "team_id": "t_0xIzhj",
+            "official_name": "CD Tenerife",
+            "points": 24,
+            "played": 19,
+            "wins": 5,
+            "draws": 9,
+            "losses": 5,
+            "goals_for": 21,
+            "goals_against": 24,
+            "goal_difference": -3
+          },
+          {
+            "rank": 15,
+            "team_id": "t_0gbI47",
+            "official_name": "CD Eldense",
+            "points": 24,
+            "played": 19,
+            "wins": 7,
+            "draws": 3,
+            "losses": 9,
+            "goals_for": 23,
+            "goals_against": 27,
+            "goal_difference": -4
+          },
+          {
+            "rank": 16,
+            "team_id": "t_4HU7yw",
+            "official_name": "FC Andorra",
+            "points": 23,
+            "played": 19,
+            "wins": 7,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 25,
+            "goals_against": 32,
+            "goal_difference": -7
+          },
+          {
+            "rank": 17,
+            "team_id": "t_15AmuZ",
+            "official_name": "CD Leganés",
+            "points": 20,
+            "played": 19,
+            "wins": 5,
+            "draws": 5,
+            "losses": 9,
+            "goals_for": 20,
+            "goals_against": 33,
+            "goal_difference": -13
+          },
+          {
+            "rank": 18,
+            "team_id": "t_4FyD35",
+            "official_name": "Albacete BP",
+            "points": 19,
+            "played": 19,
+            "wins": 5,
+            "draws": 4,
+            "losses": 10,
+            "goals_for": 22,
+            "goals_against": 29,
+            "goal_difference": -7
+          },
+          {
+            "rank": 19,
+            "team_id": "t_2CjdmV",
+            "official_name": "R. Sociedad B",
+            "points": 17,
+            "played": 19,
+            "wins": 4,
+            "draws": 5,
+            "losses": 10,
+            "goals_for": 23,
+            "goals_against": 34,
+            "goal_difference": -11
+          },
+          {
+            "rank": 20,
+            "team_id": "t_4YXkkv",
+            "official_name": "Celta Fortuna",
+            "points": 16,
+            "played": 19,
+            "wins": 3,
+            "draws": 7,
+            "losses": 9,
+            "goals_for": 24,
+            "goals_against": 34,
+            "goal_difference": -10
+          },
+          {
+            "rank": 21,
+            "team_id": "t_3Z6Ymw",
+            "official_name": "Cádiz CF",
+            "points": 15,
+            "played": 19,
+            "wins": 3,
+            "draws": 6,
+            "losses": 10,
+            "goals_for": 26,
+            "goals_against": 29,
+            "goal_difference": -3
+          },
+          {
+            "rank": 22,
+            "team_id": "t_3B001j",
+            "official_name": "AD Ceuta FC",
+            "points": 7,
+            "played": 19,
+            "wins": 1,
+            "draws": 4,
+            "losses": 14,
+            "goals_for": 16,
+            "goals_against": 43,
+            "goal_difference": -27
+          }
+        ],
+        "fixtures": [
+          {
+            "match_id": "m_0O81tt",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV",
+            "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2IwNWz",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo",
+            "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2g9FTV",
+            "home_team_id": "t_09S6wR",
+            "away_team_id": "t_3jBGGK",
+            "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2HcNfk",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3C82DE",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw",
+            "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1gFC61",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35",
+            "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3v1B5q",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_0NO7hT",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1EcLwT",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi",
+            "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2VB617",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv",
+            "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2WE2Kd",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j",
+            "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          }
+        ],
+        "boundaries": [
+          {
+            "rank": 2,
+            "kind": "promotion"
+          },
+          {
+            "rank": 6,
+            "kind": "playoff"
+          },
+          {
+            "rank": 18,
+            "kind": "survival"
+          }
+        ],
+        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
+        "matched_clubs": 22,
+        "matched_fixtures": 11
+      },
       "official_fixture_check": {
         "match_id": "m_1gFC61",
         "research_identity": {
@@ -33099,9 +34504,38 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
+          "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "outside_approved_gap",
+            "boundaries": [
+              {
+                "kind": "promotion",
+                "boundary_rank": 2,
+                "direction": "gain",
+                "gap_points": 24,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 17,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 18,
+                "direction": "gain",
+                "gap_points": 4,
+                "gap_eligible": false,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -42877,7 +44311,434 @@
         "t_4Isjdl",
         "t_4YXkkv"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "division": 2,
+        "round_id": "20",
+        "as_of": "2027-01-01T20:55:00Z",
+        "verified": true,
+        "completed_match_reconciled": true,
+        "calendar_mode": "complete_round",
+        "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+        "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+        "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+        "rules_articles": [
+          15,
+          16
+        ],
+        "reserve_sources": {
+          "t_2CjdmV": "https://www.realsociedad.eus/es/equipo/sanse",
+          "t_4YXkkv": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-hace-historia-y-asciende-a-segunda-division/"
+        },
+        "standings": [
+          {
+            "rank": 1,
+            "team_id": "t_3WOEdk",
+            "official_name": "CD Castellón",
+            "points": 46,
+            "played": 19,
+            "wins": 14,
+            "draws": 4,
+            "losses": 1,
+            "goals_for": 35,
+            "goals_against": 6,
+            "goal_difference": 29
+          },
+          {
+            "rank": 2,
+            "team_id": "t_3EUKlb",
+            "official_name": "UD Almería",
+            "points": 39,
+            "played": 19,
+            "wins": 12,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 34,
+            "goals_against": 21,
+            "goal_difference": 13
+          },
+          {
+            "rank": 3,
+            "team_id": "t_3jBGGK",
+            "official_name": "Burgos CF",
+            "points": 33,
+            "played": 19,
+            "wins": 10,
+            "draws": 3,
+            "losses": 6,
+            "goals_for": 28,
+            "goals_against": 25,
+            "goal_difference": 3
+          },
+          {
+            "rank": 4,
+            "team_id": "t_3glmGr",
+            "official_name": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 28,
+            "goals_against": 19,
+            "goal_difference": 9
+          },
+          {
+            "rank": 5,
+            "team_id": "t_06N2GA",
+            "official_name": "RCD Mallorca",
+            "points": 32,
+            "played": 19,
+            "wins": 8,
+            "draws": 8,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 12,
+            "goal_difference": 9
+          },
+          {
+            "rank": 6,
+            "team_id": "t_4Isjdl",
+            "official_name": "Granada CF",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 25,
+            "goals_against": 19,
+            "goal_difference": 6
+          },
+          {
+            "rank": 7,
+            "team_id": "t_1pKstK",
+            "official_name": "Girona FC",
+            "points": 31,
+            "played": 19,
+            "wins": 9,
+            "draws": 4,
+            "losses": 6,
+            "goals_for": 31,
+            "goals_against": 20,
+            "goal_difference": 11
+          },
+          {
+            "rank": 8,
+            "team_id": "t_3qiVeP",
+            "official_name": "Córdoba CF",
+            "points": 30,
+            "played": 19,
+            "wins": 9,
+            "draws": 3,
+            "losses": 7,
+            "goals_for": 38,
+            "goals_against": 33,
+            "goal_difference": 5
+          },
+          {
+            "rank": 9,
+            "team_id": "t_09S6wR",
+            "official_name": "Real Valladolid CF",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 31,
+            "goals_against": 27,
+            "goal_difference": 4
+          },
+          {
+            "rank": 10,
+            "team_id": "t_3uKyHi",
+            "official_name": "Real Sporting",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 19,
+            "goals_against": 20,
+            "goal_difference": -1
+          },
+          {
+            "rank": 11,
+            "team_id": "t_39xTkA",
+            "official_name": "UD Las Palmas",
+            "points": 27,
+            "played": 19,
+            "wins": 8,
+            "draws": 3,
+            "losses": 8,
+            "goals_for": 28,
+            "goals_against": 30,
+            "goal_difference": -2
+          },
+          {
+            "rank": 12,
+            "team_id": "t_3x8HUq",
+            "official_name": "Real Oviedo",
+            "points": 26,
+            "played": 19,
+            "wins": 7,
+            "draws": 5,
+            "losses": 7,
+            "goals_for": 24,
+            "goals_against": 25,
+            "goal_difference": -1
+          },
+          {
+            "rank": 13,
+            "team_id": "t_0zUYIo",
+            "official_name": "CE Sabadell",
+            "points": 25,
+            "played": 19,
+            "wins": 5,
+            "draws": 10,
+            "losses": 4,
+            "goals_for": 17,
+            "goals_against": 17,
+            "goal_difference": 0
+          },
+          {
+            "rank": 14,
+            "team_id": "t_0xIzhj",
+            "official_name": "CD Tenerife",
+            "points": 24,
+            "played": 19,
+            "wins": 5,
+            "draws": 9,
+            "losses": 5,
+            "goals_for": 21,
+            "goals_against": 24,
+            "goal_difference": -3
+          },
+          {
+            "rank": 15,
+            "team_id": "t_0gbI47",
+            "official_name": "CD Eldense",
+            "points": 24,
+            "played": 19,
+            "wins": 7,
+            "draws": 3,
+            "losses": 9,
+            "goals_for": 23,
+            "goals_against": 27,
+            "goal_difference": -4
+          },
+          {
+            "rank": 16,
+            "team_id": "t_4HU7yw",
+            "official_name": "FC Andorra",
+            "points": 23,
+            "played": 19,
+            "wins": 7,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 25,
+            "goals_against": 32,
+            "goal_difference": -7
+          },
+          {
+            "rank": 17,
+            "team_id": "t_15AmuZ",
+            "official_name": "CD Leganés",
+            "points": 20,
+            "played": 19,
+            "wins": 5,
+            "draws": 5,
+            "losses": 9,
+            "goals_for": 20,
+            "goals_against": 33,
+            "goal_difference": -13
+          },
+          {
+            "rank": 18,
+            "team_id": "t_4FyD35",
+            "official_name": "Albacete BP",
+            "points": 19,
+            "played": 19,
+            "wins": 5,
+            "draws": 4,
+            "losses": 10,
+            "goals_for": 22,
+            "goals_against": 29,
+            "goal_difference": -7
+          },
+          {
+            "rank": 19,
+            "team_id": "t_2CjdmV",
+            "official_name": "R. Sociedad B",
+            "points": 17,
+            "played": 19,
+            "wins": 4,
+            "draws": 5,
+            "losses": 10,
+            "goals_for": 23,
+            "goals_against": 34,
+            "goal_difference": -11
+          },
+          {
+            "rank": 20,
+            "team_id": "t_4YXkkv",
+            "official_name": "Celta Fortuna",
+            "points": 16,
+            "played": 19,
+            "wins": 3,
+            "draws": 7,
+            "losses": 9,
+            "goals_for": 24,
+            "goals_against": 34,
+            "goal_difference": -10
+          },
+          {
+            "rank": 21,
+            "team_id": "t_3Z6Ymw",
+            "official_name": "Cádiz CF",
+            "points": 15,
+            "played": 19,
+            "wins": 3,
+            "draws": 6,
+            "losses": 10,
+            "goals_for": 26,
+            "goals_against": 29,
+            "goal_difference": -3
+          },
+          {
+            "rank": 22,
+            "team_id": "t_3B001j",
+            "official_name": "AD Ceuta FC",
+            "points": 7,
+            "played": 19,
+            "wins": 1,
+            "draws": 4,
+            "losses": 14,
+            "goals_for": 16,
+            "goals_against": 43,
+            "goal_difference": -27
+          }
+        ],
+        "fixtures": [
+          {
+            "match_id": "m_0O81tt",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV",
+            "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2IwNWz",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo",
+            "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2g9FTV",
+            "home_team_id": "t_09S6wR",
+            "away_team_id": "t_3jBGGK",
+            "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2HcNfk",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3C82DE",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw",
+            "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1gFC61",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35",
+            "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3v1B5q",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_0NO7hT",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1EcLwT",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi",
+            "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2VB617",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv",
+            "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2WE2Kd",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j",
+            "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          }
+        ],
+        "boundaries": [
+          {
+            "rank": 2,
+            "kind": "promotion"
+          },
+          {
+            "rank": 6,
+            "kind": "playoff"
+          },
+          {
+            "rank": 18,
+            "kind": "survival"
+          }
+        ],
+        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
+        "matched_clubs": 22,
+        "matched_fixtures": 11
+      },
       "official_fixture_check": {
         "match_id": "m_3v1B5q",
         "research_identity": {
@@ -42925,9 +44786,38 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
+          "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "outside_approved_gap",
+            "boundaries": [
+              {
+                "kind": "promotion",
+                "boundary_rank": 2,
+                "direction": "gain",
+                "gap_points": 12,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 5,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 18,
+                "direction": "defend",
+                "gap_points": 10,
+                "gap_eligible": false,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -47654,7 +49544,434 @@
         "t_4Isjdl",
         "t_4YXkkv"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3kyHLd",
+        "season": "2026/2027",
+        "division": 2,
+        "round_id": "20",
+        "as_of": "2027-01-01T20:55:00Z",
+        "verified": true,
+        "completed_match_reconciled": true,
+        "calendar_mode": "complete_round",
+        "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+        "calendar_source": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20",
+        "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "rules_basis": "rfef_2026_27_direct_promotion_playoff_and_sporting_survival",
+        "rules_articles": [
+          15,
+          16
+        ],
+        "reserve_sources": {
+          "t_2CjdmV": "https://www.realsociedad.eus/es/equipo/sanse",
+          "t_4YXkkv": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-hace-historia-y-asciende-a-segunda-division/"
+        },
+        "standings": [
+          {
+            "rank": 1,
+            "team_id": "t_3WOEdk",
+            "official_name": "CD Castellón",
+            "points": 46,
+            "played": 19,
+            "wins": 14,
+            "draws": 4,
+            "losses": 1,
+            "goals_for": 35,
+            "goals_against": 6,
+            "goal_difference": 29
+          },
+          {
+            "rank": 2,
+            "team_id": "t_3EUKlb",
+            "official_name": "UD Almería",
+            "points": 39,
+            "played": 19,
+            "wins": 12,
+            "draws": 3,
+            "losses": 4,
+            "goals_for": 34,
+            "goals_against": 21,
+            "goal_difference": 13
+          },
+          {
+            "rank": 3,
+            "team_id": "t_3jBGGK",
+            "official_name": "Burgos CF",
+            "points": 33,
+            "played": 19,
+            "wins": 10,
+            "draws": 3,
+            "losses": 6,
+            "goals_for": 28,
+            "goals_against": 25,
+            "goal_difference": 3
+          },
+          {
+            "rank": 4,
+            "team_id": "t_3glmGr",
+            "official_name": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 28,
+            "goals_against": 19,
+            "goal_difference": 9
+          },
+          {
+            "rank": 5,
+            "team_id": "t_06N2GA",
+            "official_name": "RCD Mallorca",
+            "points": 32,
+            "played": 19,
+            "wins": 8,
+            "draws": 8,
+            "losses": 3,
+            "goals_for": 21,
+            "goals_against": 12,
+            "goal_difference": 9
+          },
+          {
+            "rank": 6,
+            "team_id": "t_4Isjdl",
+            "official_name": "Granada CF",
+            "points": 32,
+            "played": 19,
+            "wins": 9,
+            "draws": 5,
+            "losses": 5,
+            "goals_for": 25,
+            "goals_against": 19,
+            "goal_difference": 6
+          },
+          {
+            "rank": 7,
+            "team_id": "t_1pKstK",
+            "official_name": "Girona FC",
+            "points": 31,
+            "played": 19,
+            "wins": 9,
+            "draws": 4,
+            "losses": 6,
+            "goals_for": 31,
+            "goals_against": 20,
+            "goal_difference": 11
+          },
+          {
+            "rank": 8,
+            "team_id": "t_3qiVeP",
+            "official_name": "Córdoba CF",
+            "points": 30,
+            "played": 19,
+            "wins": 9,
+            "draws": 3,
+            "losses": 7,
+            "goals_for": 38,
+            "goals_against": 33,
+            "goal_difference": 5
+          },
+          {
+            "rank": 9,
+            "team_id": "t_09S6wR",
+            "official_name": "Real Valladolid CF",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 31,
+            "goals_against": 27,
+            "goal_difference": 4
+          },
+          {
+            "rank": 10,
+            "team_id": "t_3uKyHi",
+            "official_name": "Real Sporting",
+            "points": 28,
+            "played": 19,
+            "wins": 8,
+            "draws": 4,
+            "losses": 7,
+            "goals_for": 19,
+            "goals_against": 20,
+            "goal_difference": -1
+          },
+          {
+            "rank": 11,
+            "team_id": "t_39xTkA",
+            "official_name": "UD Las Palmas",
+            "points": 27,
+            "played": 19,
+            "wins": 8,
+            "draws": 3,
+            "losses": 8,
+            "goals_for": 28,
+            "goals_against": 30,
+            "goal_difference": -2
+          },
+          {
+            "rank": 12,
+            "team_id": "t_3x8HUq",
+            "official_name": "Real Oviedo",
+            "points": 26,
+            "played": 19,
+            "wins": 7,
+            "draws": 5,
+            "losses": 7,
+            "goals_for": 24,
+            "goals_against": 25,
+            "goal_difference": -1
+          },
+          {
+            "rank": 13,
+            "team_id": "t_0zUYIo",
+            "official_name": "CE Sabadell",
+            "points": 25,
+            "played": 19,
+            "wins": 5,
+            "draws": 10,
+            "losses": 4,
+            "goals_for": 17,
+            "goals_against": 17,
+            "goal_difference": 0
+          },
+          {
+            "rank": 14,
+            "team_id": "t_0xIzhj",
+            "official_name": "CD Tenerife",
+            "points": 24,
+            "played": 19,
+            "wins": 5,
+            "draws": 9,
+            "losses": 5,
+            "goals_for": 21,
+            "goals_against": 24,
+            "goal_difference": -3
+          },
+          {
+            "rank": 15,
+            "team_id": "t_0gbI47",
+            "official_name": "CD Eldense",
+            "points": 24,
+            "played": 19,
+            "wins": 7,
+            "draws": 3,
+            "losses": 9,
+            "goals_for": 23,
+            "goals_against": 27,
+            "goal_difference": -4
+          },
+          {
+            "rank": 16,
+            "team_id": "t_4HU7yw",
+            "official_name": "FC Andorra",
+            "points": 23,
+            "played": 19,
+            "wins": 7,
+            "draws": 2,
+            "losses": 10,
+            "goals_for": 25,
+            "goals_against": 32,
+            "goal_difference": -7
+          },
+          {
+            "rank": 17,
+            "team_id": "t_15AmuZ",
+            "official_name": "CD Leganés",
+            "points": 20,
+            "played": 19,
+            "wins": 5,
+            "draws": 5,
+            "losses": 9,
+            "goals_for": 20,
+            "goals_against": 33,
+            "goal_difference": -13
+          },
+          {
+            "rank": 18,
+            "team_id": "t_4FyD35",
+            "official_name": "Albacete BP",
+            "points": 19,
+            "played": 19,
+            "wins": 5,
+            "draws": 4,
+            "losses": 10,
+            "goals_for": 22,
+            "goals_against": 29,
+            "goal_difference": -7
+          },
+          {
+            "rank": 19,
+            "team_id": "t_2CjdmV",
+            "official_name": "R. Sociedad B",
+            "points": 17,
+            "played": 19,
+            "wins": 4,
+            "draws": 5,
+            "losses": 10,
+            "goals_for": 23,
+            "goals_against": 34,
+            "goal_difference": -11
+          },
+          {
+            "rank": 20,
+            "team_id": "t_4YXkkv",
+            "official_name": "Celta Fortuna",
+            "points": 16,
+            "played": 19,
+            "wins": 3,
+            "draws": 7,
+            "losses": 9,
+            "goals_for": 24,
+            "goals_against": 34,
+            "goal_difference": -10
+          },
+          {
+            "rank": 21,
+            "team_id": "t_3Z6Ymw",
+            "official_name": "Cádiz CF",
+            "points": 15,
+            "played": 19,
+            "wins": 3,
+            "draws": 6,
+            "losses": 10,
+            "goals_for": 26,
+            "goals_against": 29,
+            "goal_difference": -3
+          },
+          {
+            "rank": 22,
+            "team_id": "t_3B001j",
+            "official_name": "AD Ceuta FC",
+            "points": 7,
+            "played": 19,
+            "wins": 1,
+            "draws": 4,
+            "losses": 14,
+            "goals_for": 16,
+            "goals_against": 43,
+            "goal_difference": -27
+          }
+        ],
+        "fixtures": [
+          {
+            "match_id": "m_0O81tt",
+            "home_team_id": "t_3glmGr",
+            "away_team_id": "t_2CjdmV",
+            "kickoff_datetime_utc": "2027-01-02T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2IwNWz",
+            "home_team_id": "t_1pKstK",
+            "away_team_id": "t_0zUYIo",
+            "kickoff_datetime_utc": "2027-01-02T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2g9FTV",
+            "home_team_id": "t_09S6wR",
+            "away_team_id": "t_3jBGGK",
+            "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2HcNfk",
+            "home_team_id": "t_4Isjdl",
+            "away_team_id": "t_3EUKlb",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3C82DE",
+            "home_team_id": "t_3qiVeP",
+            "away_team_id": "t_4HU7yw",
+            "kickoff_datetime_utc": "2027-01-03T13:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1gFC61",
+            "home_team_id": "t_3Z6Ymw",
+            "away_team_id": "t_4FyD35",
+            "kickoff_datetime_utc": "2027-01-03T15:15:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_3v1B5q",
+            "home_team_id": "t_39xTkA",
+            "away_team_id": "t_0xIzhj",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_0NO7hT",
+            "home_team_id": "t_3x8HUq",
+            "away_team_id": "t_3WOEdk",
+            "kickoff_datetime_utc": "2027-01-03T17:30:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_1EcLwT",
+            "home_team_id": "t_06N2GA",
+            "away_team_id": "t_3uKyHi",
+            "kickoff_datetime_utc": "2027-01-03T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2VB617",
+            "home_team_id": "t_15AmuZ",
+            "away_team_id": "t_4YXkkv",
+            "kickoff_datetime_utc": "2027-01-04T18:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          },
+          {
+            "match_id": "m_2WE2Kd",
+            "home_team_id": "t_0gbI47",
+            "away_team_id": "t_3B001j",
+            "kickoff_datetime_utc": "2027-01-04T20:00:00+00:00",
+            "status": "not_started",
+            "round_id": "20",
+            "source_url": "https://www.laliga.com/laliga-hypermotion/resultados/2026-27/jornada-20"
+          }
+        ],
+        "boundaries": [
+          {
+            "rank": 2,
+            "kind": "promotion"
+          },
+          {
+            "rank": 6,
+            "kind": "playoff"
+          },
+          {
+            "rank": 18,
+            "kind": "survival"
+          }
+        ],
+        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
+        "matched_clubs": 22,
+        "matched_fixtures": 11
+      },
       "official_fixture_check": {
         "match_id": "m_2VB617",
         "research_identity": {
@@ -47681,9 +49998,12 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
+          "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "reserve_target_requires_manual_review"
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -68206,7 +70526,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2027-01-01T20:53:25.525354+00:00",
+  "scan_generated_at": "2027-01-01T20:58:54.359286+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -90842,14 +93162,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91168,14 +93488,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91465,14 +93785,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91736,14 +94056,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92033,14 +94353,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92304,14 +94624,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92575,14 +94895,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92924,14 +95244,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93193,14 +95513,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93382,14 +95702,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93574,14 +95894,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:53:46.972679+00:00",
+      "checked_at": "2027-01-01T20:59:13.584460+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93943,7 +96263,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2027-01-01T20:53:46.972679+00:00",
+    "observed_at": "2027-01-01T20:59:13.584460+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -94244,6 +96564,31 @@
     ],
     "new_api_calls": 0
   },
+  "spain_d2_stake_context": {
+    "status": "verified",
+    "matched_clubs": 22,
+    "matched_fixtures": 11,
+    "as_of": "2027-01-01T20:55:00Z",
+    "table_source": "https://www.laliga.com/laliga-hypermotion/clasificacion",
+    "rules_source": "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+    "boundaries": [
+      {
+        "rank": 2,
+        "kind": "promotion"
+      },
+      {
+        "rank": 6,
+        "kind": "playoff"
+      },
+      {
+        "rank": 18,
+        "kind": "survival"
+      }
+    ],
+    "reserve_redistribution": "not_possible_in_reviewed_round",
+    "new_api_calls": 0,
+    "expires_at": "2027-01-02T13:00:00+00:00"
+  },
   "recent_opposition_priorities": [
     {
       "league_id": "l_1LMdEO",
@@ -94377,12 +96722,12 @@
   "context_coverage": {
     "disparity_verified": 4,
     "fixture_verified": 21,
-    "stake_verified": 2,
+    "stake_verified": 4,
     "research_rows_deferred_fixture_hold": 2,
-    "research_rows_deferred_outside_gap": 1
+    "research_rows_deferred_outside_gap": 3
   },
   "qualitative_coverage": {
-    "appropriate_opponent": 2,
+    "appropriate_opponent": 3,
     "opponent_defensive_weakness": 8,
     "outsider_offensive_behaviour": 2
   },
@@ -94576,93 +96921,6 @@
           2021,
           2022,
           2023
-        ],
-        "missing_d2_market_unexplained": [],
-        "admission_use": false
-      }
-    },
-    {
-      "club": "Cádiz",
-      "league_id": "l_3kyHLd",
-      "team_id": "t_3Z6Ymw",
-      "division": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-03T15:15:00Z",
-      "d2_history_review": {
-        "known_division_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "missing_division_years": [],
-        "d1_membership_years": [
-          2021,
-          2022,
-          2023
-        ],
-        "same_d2_membership_years": [
-          2024,
-          2025
-        ],
-        "missing_d2_market_explained_by_other_division": [
-          2021,
-          2022,
-          2023
-        ],
-        "missing_d2_market_unexplained": [],
-        "admission_use": false
-      }
-    },
-    {
-      "club": "Las Palmas",
-      "league_id": "l_3kyHLd",
-      "team_id": "t_39xTkA",
-      "division": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-03T17:30:00Z",
-      "d2_history_review": {
-        "known_division_years": [
-          2021,
-          2022,
-          2023,
-          2024,
-          2025
-        ],
-        "missing_division_years": [],
-        "d1_membership_years": [
-          2023,
-          2024
-        ],
-        "same_d2_membership_years": [
-          2021,
-          2022,
-          2025
-        ],
-        "missing_d2_market_explained_by_other_division": [
-          2023,
-          2024
         ],
         "missing_d2_market_unexplained": [],
         "admission_use": false
@@ -96099,6 +98357,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "420103cb02d3b2e1151bf9e0dffb24ac9c57eec1",
-  "archive_commit": "83ee59b0b1cf943449dd5346687d7dd4b79e1de1"
+  "source_commit": "b7e46471159d6a0ebc9fb354768393479d7cf806",
+  "archive_commit": "e86820002bfef1ee9c49cb8e9166cb8ff8478693"
 }
