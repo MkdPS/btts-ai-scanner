@@ -134,6 +134,57 @@ class StructuralDossierTests(unittest.TestCase):
             if case=="missing_path":d["historical_division_path"].pop()
             self.assertIsNone(disparity(bad)["decision"],case)
 
+    def test_strict_d2_expert_path_requires_five_same_division_seasons(self):
+        from copy import deepcopy
+        from experiments.academy.structural_dossiers_v3 import expert_match_levels, expert_documented_level
+        from experiments.academy.context_v3 import disparity
+        from experiments.academy.admission_v3 import decide
+        years = list(range(2021, 2026))
+        ident = dict(league_id="L", season="2026/2027", home_team_id="H", away_team_id="A")
+        def proof(name, team, final_rank, market_rank, value):
+            finals = [dict(season=y, club=name, rank=final_rank, stage="overall_final",
+                           source_url="https://example.org/finals") for y in years]
+            # Test a mixed official/secondary final archive, with no duplicate season.
+            return dict(club=name, country="ES", division=2, league_id="L", team_id=team,
+                        season="2026/2027", expected_seasons=years[:], final_rank_market_review_ready=True,
+                        comparable_season_market_years=years[:], documented_other_division_years=[],
+                        official_final_observations=finals[:2], secondary_final_observations=finals[2:],
+                        historical_division_path=[dict(season_start=y, division=2, club=name,
+                            evidence=dict(source_type="secondary_final_table", source_url="https://example.org/finals")) for y in years],
+                        season_market_comparisons=[dict(season_start=y, rank_min=market_rank, rank_max=market_rank,
+                            eur_m=value, comparison_clubs=22, effective_date=None, historical_roster_matches_archive=True,
+                            source_url="https://www.transfermarkt.com/") for y in years], certified=False)
+        top = proof("Synthetic TOP", "A", 3, 2, 40)
+        top.update(user_approved_level="TOP2", user_expert_validation=dict(expert_classification="TOP2",
+                   league_id="L", team_id="A", season="2026/2027"))
+        ordinary = proof("Synthetic ordinary", "H", 13, 15, 10)
+        ordinary.update(ordinary_opponent_profile=dict(league_id="L", team_id="H", season="2026/2027",
+                        classification="HORS_TOP", weak_opponent_automatically=False))
+        row = dict(method="ldem", division=2, side="away", research_identity=ident,
+                   structural_dossiers=dict(home=ordinary, away=top), structural_admission=True,
+                   structural_admission_basis="expert_with_five_season_evidence", missing=["stake"])
+        self.assertEqual(expert_documented_level(top, ident, "away"), "TOP2")
+        self.assertEqual(expert_match_levels(row)["opponent_level"], "HORS_TOP")
+        self.assertTrue(disparity(row)["decision"])
+        self.assertEqual(len(disparity(row)["comparison"]), 5)
+        self.assertTrue(disparity(dict(row, method="team_goal"))["decision"])
+        self.assertFalse(decide(row, {}, datetime(2027, 1, 1, 12, tzinfo=timezone.utc)))
+        for case in ("mixed_divisions", "missing_path", "duplicate_final", "missing_market",
+                     "weak_disparity", "wrong_binding", "unapproved", "top3_away", "wrong_division"):
+            bad = deepcopy(row); target = bad["structural_dossiers"]["away"]
+            if case == "mixed_divisions": target["historical_division_path"][0]["division"] = 1
+            if case == "missing_path": target["historical_division_path"].pop()
+            if case == "duplicate_final": target["secondary_final_observations"].append(target["official_final_observations"][0])
+            if case == "missing_market": target["season_market_comparisons"].pop()
+            if case == "weak_disparity":
+                for m in target["season_market_comparisons"][:2]: m.update(rank_min=17, rank_max=17)
+            if case == "wrong_binding": target["user_expert_validation"]["team_id"] = "wrong"
+            if case == "unapproved": target["user_expert_validation"] = None
+            if case == "top3_away":
+                target["user_expert_validation"]["expert_classification"] = target["user_approved_level"] = "TOP3"
+            if case == "wrong_division": bad["division"] = 1
+            self.assertIsNone(disparity(bad)["decision"], case)
+
     def test_exact_alias_and_separate_evidence(self):
         d=dossier("CH",1,"Basel","2026/2027","2026-12-26",self.data)
         self.assertEqual(d["user_approved_level"],"TOP2")
