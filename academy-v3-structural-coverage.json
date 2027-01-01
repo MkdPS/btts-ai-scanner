@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2027-01-01T12:51:16.396497+00:00",
+  "updated_at": "2027-01-01T16:36:08.371236+00:00",
   "cache_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -35735,7 +35735,14 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2027-01-01",
+            "decision_reference": "user_girona_top1_sabadell_hors_top_2027-01-01",
+            "league_id": "l_3kyHLd",
+            "team_id": "t_0zUYIo",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [],
           "missing_rank_years": [
             2021,
@@ -36477,9 +36484,16 @@
           "team_id": "t_1pKstK",
           "club": "Girona",
           "status": "review_pending",
-          "priority": "standard",
-          "approved_level": null,
-          "user_expert_validation": null,
+          "priority": "approved_decision",
+          "approved_level": "TOP1",
+          "user_expert_validation": {
+            "expert_classification": "TOP1",
+            "decision_date": "2027-01-01",
+            "decision_reference": "user_girona_top1_sabadell_hors_top_2027-01-01",
+            "league_id": "l_3kyHLd",
+            "team_id": "t_1pKstK",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021
           ],
@@ -43177,7 +43191,7 @@
         "final_rank_market_review_ready": 3,
         "ten_official_final_years": 0,
         "sporting_screen": 0,
-        "approved_decisions": 0,
+        "approved_decisions": 1,
         "market_evidence": 19,
         "five_comparable_market_years": 3,
         "market_requirement_documented": 3,
@@ -130102,6 +130116,94 @@
       }
     },
     {
+      "country": "ES",
+      "division": 2,
+      "league_id": "l_3kyHLd",
+      "team_id": "t_1pKstK",
+      "club": "Girona",
+      "tier": 1,
+      "approved_level": "TOP1",
+      "pending": [
+        "stable_historical_identity_and_final_stages",
+        "titles_qualifications_and_transitions",
+        "five_seasons_relative_transfermarkt",
+        "independent_structural_certification"
+      ],
+      "missing_market_years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "archived_afc_entry_evidence": null,
+      "archived_review_facts": {
+        "seasons": [
+          {
+            "season_start": 2021,
+            "division": 2,
+            "final_rank": 6,
+            "final_stage": "overall_final",
+            "final_source_url": "https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=111",
+            "market_rank": [
+              4,
+              4
+            ],
+            "market_eur_m": 38.05,
+            "market_source_url": "https://www.transfermarkt.de/laliga2/startseite/wettbewerb/ES2/saison_id/2021"
+          },
+          {
+            "season_start": 2022,
+            "division": 1,
+            "final_rank": null,
+            "final_stage": null,
+            "final_source_url": null,
+            "market_rank": null,
+            "market_eur_m": null,
+            "market_source_url": null
+          },
+          {
+            "season_start": 2023,
+            "division": 1,
+            "final_rank": null,
+            "final_stage": null,
+            "final_source_url": null,
+            "market_rank": null,
+            "market_eur_m": null,
+            "market_source_url": null
+          },
+          {
+            "season_start": 2024,
+            "division": 1,
+            "final_rank": null,
+            "final_stage": null,
+            "final_source_url": null,
+            "market_rank": null,
+            "market_eur_m": null,
+            "market_source_url": null
+          },
+          {
+            "season_start": 2025,
+            "division": 1,
+            "final_rank": null,
+            "final_stage": null,
+            "final_source_url": null,
+            "market_rank": null,
+            "market_eur_m": null,
+            "market_source_url": null
+          }
+        ],
+        "admission_use": false,
+        "european_entry_coverage": []
+      },
+      "available_final_years": [
+        2021
+      ],
+      "review_triage": {
+        "status": "insufficient_evidence",
+        "admission_use": false
+      }
+    },
+    {
       "country": "DE",
       "division": 2,
       "league_id": "l_3hvsne",
@@ -131489,7 +131591,7 @@
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 97,
+  "expert_validated_clubs": 99,
   "external_roster_inventory": {
     "mode": "documentary_only",
     "archive": "docs/external-d1-rosters-2026-12-30.json",
@@ -151204,7 +151306,7 @@
       "five_single_rank_years": 209,
       "five_consistent_stage_years": 149,
       "final_rank_market_review_ready": 209,
-      "approved_decisions": 89,
+      "approved_decisions": 90,
       "market_evidence": 378,
       "five_comparable_market_years": 209,
       "market_requirement_documented": 209,
@@ -151235,5 +151337,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "624aa475e227e6d602038e0f6889a6f61b73786e"
+  "archive_commit": "2fcc3f3055d0f7573e10defd70adda2fae5f3b61"
 }
