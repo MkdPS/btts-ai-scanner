@@ -23,6 +23,8 @@ def apply(report, registry, scan_matches, now, path=None):
     if path is None:
         _apply(report, registry, scan_matches, now, UAE, UAE_PROFILE)
         _apply(report, registry, scan_matches, now, ES2, ES2_PROFILE)
+        from .reviewed_segunda_context import apply as apply_segunda_context
+        apply_segunda_context(report, registry, now)
     else:
         _apply(report, registry, scan_matches, now, path, ES2_PROFILE if path == ES2 else UAE_PROFILE)
 
