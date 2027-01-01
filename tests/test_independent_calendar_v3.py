@@ -88,6 +88,41 @@ class IndependentCalendarTests(unittest.TestCase):
                    fetch=lambda *a:self.fail("rate limit ignored"),coverage=True)
         self.assertEqual(report["independent_calendar_research"]["new_requests"],0)
 
+    def test_scheduled_day_agreement_is_not_exact_or_admissible(self):
+        report,payload,scan=inputs()
+        # Midnight is not in the future, but the match's date is meaningful.
+        payload["matches"][0].update(status="SCHEDULED",utcDate="2026-12-31T00:00:00Z")
+        scan[0]["kickoff_datetime_utc"]="2026-12-31T15:00:00Z"
+        p=report["stake_gap_research"]["calendar_priorities"]["fixtures"][0]
+        p["kickoff_datetime_utc"]=scan[0]["kickoff_datetime_utc"]
+        mod.enrich(report,NOW,scan_matches=scan,token="test-secret",fetch=lambda *a:payload,coverage=True)
+        result=report["independent_calendar_research"]["fixtures"][0]
+        self.assertEqual(result["status"],"candidate_not_confirmed")
+        self.assertEqual(result["reason"],"scheduled_date_agreement_time_pending")
+        self.assertTrue(result["manual_time_confirmation_required"])
+        self.assertFalse(result["admission_use"])
+        self.assertFalse(result["stake_verified"])
+        self.assertEqual(result["stake_projections"],[])
+        audit=report["independent_calendar_coverage"]["leagues"][FRANCE.league]
+        self.assertEqual(audit["exact_matches"],1)
+        self.assertEqual(audit["scheduled_date_matches"],1)
+        self.assertEqual(audit["scheduled_date_match_ids"],["m1"])
+        self.assertEqual(audit["primary_unconfirmed_match_ids"],["m1"])
+
+    def test_scheduled_date_does_not_match_wrong_day_or_ambiguous_pair(self):
+        report,payload,scan=inputs()
+        payload["matches"][0]["status"]="SCHEDULED"
+        cards=mod.parse(payload,report["current_standings"]["leagues"][FRANCE.league],FRANCE,*mod.query(FRANCE,SEASON,NOW)[1:])
+        roster={f"t{i}" for i in range(FRANCE.size)}
+        def compare(c,s):
+            return mod.calendar_comparison(c,FRANCE.league,SEASON,s,NOW,roster)
+        self.assertEqual(compare(cards,scan)["scheduled_date_matches"],1)
+        wrong=[{**scan[0],"kickoff_datetime_utc":"2027-01-03T20:00:00Z"},scan[1]]
+        self.assertEqual(compare(cards,wrong)["scheduled_date_matches"],0)
+        self.assertEqual(compare(cards,[*scan,{**scan[0],"match_id":"other"}])["scheduled_date_matches"],0)
+        self.assertEqual(compare([*cards,{**cards[0],"provider_match_id":10}],scan)["scheduled_date_matches"],0)
+        self.assertEqual(compare(cards,[{**scan[0],"date_missing_from_provider":True},scan[1]])["scheduled_date_matches"],0)
+
     def test_exact_deduplicated_calendar_and_daily_cache(self):
         report,payload,scan=inputs()
         calls=[]
