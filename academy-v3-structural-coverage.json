@@ -1,6 +1,6 @@
 {
   "schema": "academy-v3-structural-coverage-v1",
-  "updated_at": "2027-01-01T16:36:08.371236+00:00",
+  "updated_at": "2027-01-01T20:22:35.019510+00:00",
   "cache_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "status": "fresh_cache_observations",
   "leagues": [
@@ -29176,7 +29176,14 @@
           "status": "review_pending",
           "priority": "standard",
           "approved_level": null,
-          "user_expert_validation": null,
+          "user_expert_validation": {
+            "expert_classification": "HORS_TOP",
+            "decision_date": "2027-01-01",
+            "decision_reference": "user_levante_d1_hors_top_2027-01-01",
+            "league_id": "l_0ErfuF",
+            "team_id": "t_0NnBSa",
+            "season": "2026/2027"
+          },
           "rank_observation_years": [
             2021,
             2025
@@ -131591,7 +131598,7 @@
   ],
   "certified_leagues": 0,
   "production_activation": false,
-  "expert_validated_clubs": 99,
+  "expert_validated_clubs": 100,
   "external_roster_inventory": {
     "mode": "documentary_only",
     "archive": "docs/external-d1-rosters-2026-12-30.json",
@@ -151337,5 +151344,5 @@
       "top": 2
     }
   ],
-  "archive_commit": "2fcc3f3055d0f7573e10defd70adda2fae5f3b61"
+  "archive_commit": "254356ca126d4b2d9d357b75b9e006991b08fa7b"
 }
