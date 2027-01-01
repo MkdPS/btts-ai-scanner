@@ -58,6 +58,27 @@ class RelegationDisparityTests(unittest.TestCase):
             if case=="ldem_home":bad["side"]="home"
             self.assertIsNone(disparity(bad)["decision"],case)
 
+    def test_lower_tier_membership_supports_disparity_but_not_admission(self):
+        for club,tid,tiers in (
+            ("Bolton Wanderers","t_3x7xvo",[3,3,3,3,3]),
+            ("Wrexham","t_1YgWVR",[5,5,4,3,2]),
+        ):
+            with self.subTest(club=club):
+                row=self.row()
+                row["home_team"]=club
+                row["research_identity"]["home_team_id"]=tid
+                enrich(dict(status="fresh",rows=[row]),self.cache,self.scope,self.now,self.ds,
+                       {"schema":"academy-structural-evidence-v1","records":[]})
+                review=row["structural_dossiers"]["home"]["d2_division_history_review"]
+                self.assertEqual(review["missing_division_years"],[])
+                self.assertFalse(review["admission_use"])
+                ev=mixed.evidence(row)
+                self.assertIsNotNone(ev)
+                self.assertEqual([x["opponent_division"] for x in ev["comparisons"]],tiers)
+                self.assertFalse(row["d2_relegation_review"]["match_admission"])
+                self.assertFalse(row["structural_admission"])
+                self.assertFalse(decide(row,{},self.now))
+
     def test_market_requires_complete_current_same_league_roster(self):
         row=self.row()
         self.assertIsNotNone(mixed.market_pair(row,self.cache,self.now,self.snapshots))

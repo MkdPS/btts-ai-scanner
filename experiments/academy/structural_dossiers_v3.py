@@ -549,6 +549,10 @@ def dossier(country, division, name, season, cutoff, datasets):
             "user_expert_validation": expert_classification(decision, season),
             "certified_level": None, "certified": False,
             "pending": pending}
+    if division == 2:
+        from .d2_division_history import review
+        result["d2_division_history_review"] = review(country,name,sorted(years),cutoff,
+            division_path,market_missing)
     result["european_qualification_coverage"] = qualification_coverage.for_club(
         datasets[7] if len(datasets)>7 else {},country,division,exact,years,cutoff)
     cert = individual_certification.verify(result, datasets[6] if len(datasets)>6 else {}, cutoff)
