@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3-prospective",
-  "updated_at": "2027-01-01T12:19:27.576691+00:00",
+  "updated_at": "2027-01-01T12:23:36.835325+00:00",
   "status": "fresh",
   "prematch_control": {
     "window_minutes": 60,
@@ -232,7 +232,7 @@
       }
     ]
   },
-  "scan_generated_at": "2027-01-01T12:18:58.038047+00:00",
+  "scan_generated_at": "2027-01-01T12:23:11.855449+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "production_selections": 0,
   "rows": [],
@@ -3060,669 +3060,6 @@
       "stake_gap_precheck": null,
       "review_stage": "certified_opponent_pending",
       "stake_research_status": "official_context_unverified"
-    },
-    {
-      "match_id": "m_0sthY8",
-      "league": "Championship",
-      "home_team": "Millwall",
-      "away_team": "Wolverhampton Wanderers",
-      "kickoff_datetime_utc": "2027-01-01T12:30:00Z",
-      "method": "team_goal",
-      "side": "away",
-      "division": 2,
-      "missing": [
-        "approved_structural_levels",
-        "league_fixture_verification",
-        "relative_strength",
-        "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
-      ],
-      "structural_status": "structural_review_pending",
-      "structural_admission_basis": null,
-      "flags": {
-        "previous_setback": true,
-        "previous_venue_eligible": true,
-        "target_scored_four_of_five": true,
-        "opponent_conceded_four_of_five_at_venue": true
-      },
-      "complementary": {
-        "home": {
-          "match_ids": [
-            "m_2FSS5W",
-            "m_3uuYwU",
-            "m_4VK4c0",
-            "m_27DKdD",
-            "m_4UU1yD"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 4,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            }
-          }
-        },
-        "away": {
-          "match_ids": [
-            "m_1ft20n",
-            "m_3uuYwU",
-            "m_0qNEL3",
-            "m_4MdQXL",
-            "m_27KE4M"
-          ],
-          "metrics": {
-            "possession": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "corners": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            },
-            "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
-              "four_of_five": null
-            }
-          },
-          "goal_events": {
-            "first_half": {
-              "known_matches": 5,
-              "positive_matches": 2,
-              "unknown_matches": 0
-            },
-            "second_half": {
-              "known_matches": 5,
-              "positive_matches": 3,
-              "unknown_matches": 0
-            },
-            "both_halves": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "trailed": {
-              "known_matches": 5,
-              "positive_matches": 1,
-              "unknown_matches": 0
-            },
-            "came_back": {
-              "known_matches": 5,
-              "positive_matches": 0,
-              "unknown_matches": 0
-            }
-          }
-        }
-      },
-      "automatic_context": {
-        "disparity": {
-          "decision": null,
-          "comparison": [],
-          "target_level": null,
-          "opponent_level": null,
-          "ordinary_opponent": false,
-          "classification_basis": null
-        },
-        "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
-        },
-        "fixture_check": false,
-        "qualitative": {
-          "appropriate_opponent": {
-            "decision": null
-          },
-          "opponent_defensive_weakness": {
-            "decision": null
-          }
-        }
-      },
-      "current_points": {
-        "source": "PitchAPI /leagues (reconstructed from completed matches) + reviewed administrative adjustments",
-        "repair": null,
-        "administrative_adjustments": [
-          {
-            "league_id": "l_4DWyTT",
-            "season": "2026/2027",
-            "team_id": "t_4YyS8J",
-            "team_name": "Southampton",
-            "points_delta": -4,
-            "effective_date": "2026-08-14",
-            "reviewed_date": "2026-12-30",
-            "status": "effective",
-            "sources": [
-              "https://www.efl.com/news/2026/may/19/efl-statement-southampton-football-club/",
-              "https://www.efl.com/news/2026/may/21/efl-statement--written-reasons-relating-to-southampton-fc/",
-              "https://www.efl.com/news/2026/june/25/the-2026-27-efl-fixtures-are-here/",
-              "https://www.efl.com/news/2026/september/19/sky-bet-championship--post-match-stat-pack/"
-            ]
-          }
-        ],
-        "official": false,
-        "as_of": "2027-01-01T02:56:17.325731+00:00",
-        "target": {
-          "team_id": "t_18kSmS",
-          "team_name": "Wolverhampton Wanderers",
-          "played": 24,
-          "wins": 12,
-          "draws": 8,
-          "losses": 4,
-          "goals_for": 40,
-          "goals_against": 26,
-          "points": 44,
-          "sporting_points": 44,
-          "administrative_delta": 0,
-          "goal_difference": 14,
-          "rank_min": 3,
-          "rank_max": 3
-        },
-        "opponent": {
-          "team_id": "t_4KTkpO",
-          "team_name": "Millwall",
-          "played": 24,
-          "wins": 8,
-          "draws": 6,
-          "losses": 10,
-          "goals_for": 35,
-          "goals_against": 38,
-          "points": 30,
-          "sporting_points": 30,
-          "administrative_delta": 0,
-          "goal_difference": -3,
-          "rank_min": 16,
-          "rank_max": 17
-        },
-        "gap_above": 1,
-        "gap_below": 1,
-        "latest_match_date": "2026-12-29"
-      },
-      "history_refresh_required": false,
-      "history_evidence": {
-        "source": "PitchAPI /leagues",
-        "cutoff_date": "2026-12-31",
-        "home": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_2FSS5W",
-                "date": "2026-12-08",
-                "venue": "home",
-                "opponent_id": "t_17wRA8",
-                "opponent_name": "Sheffield United",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3uuYwU",
-                "date": "2026-12-12",
-                "venue": "away",
-                "opponent_id": "t_18kSmS",
-                "opponent_name": "Wolverhampton Wanderers",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4VK4c0",
-                "date": "2026-12-19",
-                "venue": "home",
-                "opponent_id": "t_2JTPLO",
-                "opponent_name": "Charlton Athletic",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_27DKdD",
-                "date": "2026-12-26",
-                "venue": "away",
-                "opponent_id": "t_1RYJBe",
-                "opponent_name": "Cardiff City",
-                "goals_for": 1,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4UU1yD",
-                "date": "2026-12-29",
-                "venue": "home",
-                "opponent_id": "t_107Djm",
-                "opponent_name": "Portsmouth",
-                "goals_for": 4,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 9,
-            "goals_against": 6,
-            "scored_matches": 5,
-            "conceded_matches": 4,
-            "win": 2,
-            "draw": 3,
-            "loss": 0
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_4LUimJ",
-                "date": "2026-11-21",
-                "venue": "home",
-                "opponent_id": "t_19qFjE",
-                "opponent_name": "Queens Park Rangers",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_38gFjt",
-                "date": "2026-11-28",
-                "venue": "home",
-                "opponent_id": "t_0VMURm",
-                "opponent_name": "Burnley",
-                "goals_for": 0,
-                "goals_against": 1,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_2FSS5W",
-                "date": "2026-12-08",
-                "venue": "home",
-                "opponent_id": "t_17wRA8",
-                "opponent_name": "Sheffield United",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4VK4c0",
-                "date": "2026-12-19",
-                "venue": "home",
-                "opponent_id": "t_2JTPLO",
-                "opponent_name": "Charlton Athletic",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4UU1yD",
-                "date": "2026-12-29",
-                "venue": "home",
-                "opponent_id": "t_107Djm",
-                "opponent_name": "Portsmouth",
-                "goals_for": 4,
-                "goals_against": 2,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 7,
-            "goals_against": 7,
-            "scored_matches": 3,
-            "conceded_matches": 5,
-            "win": 1,
-            "draw": 2,
-            "loss": 2
-          }
-        },
-        "away": {
-          "last_five": {
-            "matches": [
-              {
-                "match_id": "m_1ft20n",
-                "date": "2026-12-08",
-                "venue": "away",
-                "opponent_id": "t_19qFjE",
-                "opponent_name": "Queens Park Rangers",
-                "goals_for": 1,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_3uuYwU",
-                "date": "2026-12-12",
-                "venue": "home",
-                "opponent_id": "t_4KTkpO",
-                "opponent_name": "Millwall",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0qNEL3",
-                "date": "2026-12-19",
-                "venue": "away",
-                "opponent_id": "t_45x9GW",
-                "opponent_name": "Norwich City",
-                "goals_for": 1,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_4MdQXL",
-                "date": "2026-12-26",
-                "venue": "home",
-                "opponent_id": "t_2SNuEh",
-                "opponent_name": "Swansea City",
-                "goals_for": 2,
-                "goals_against": 2,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_27KE4M",
-                "date": "2026-12-29",
-                "venue": "away",
-                "opponent_id": "t_35ZYcd",
-                "opponent_name": "Watford",
-                "goals_for": 0,
-                "goals_against": 0,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 5,
-            "goals_against": 6,
-            "scored_matches": 4,
-            "conceded_matches": 3,
-            "win": 1,
-            "draw": 3,
-            "loss": 1
-          },
-          "venue_last_five": {
-            "matches": [
-              {
-                "match_id": "m_1xULzG",
-                "date": "2026-11-07",
-                "venue": "away",
-                "opponent_id": "t_1YgWVR",
-                "opponent_name": "Wrexham",
-                "goals_for": 1,
-                "goals_against": 1,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_03dUle",
-                "date": "2026-11-28",
-                "venue": "away",
-                "opponent_id": "t_23E4u0",
-                "opponent_name": "Lincoln City",
-                "goals_for": 0,
-                "goals_against": 0,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_1ft20n",
-                "date": "2026-12-08",
-                "venue": "away",
-                "opponent_id": "t_19qFjE",
-                "opponent_name": "Queens Park Rangers",
-                "goals_for": 1,
-                "goals_against": 0,
-                "result": "win",
-                "opponent_structure": {
-                  "status": "documented_ordinary",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_0qNEL3",
-                "date": "2026-12-19",
-                "venue": "away",
-                "opponent_id": "t_45x9GW",
-                "opponent_name": "Norwich City",
-                "goals_for": 1,
-                "goals_against": 3,
-                "result": "loss",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              },
-              {
-                "match_id": "m_27KE4M",
-                "date": "2026-12-29",
-                "venue": "away",
-                "opponent_id": "t_35ZYcd",
-                "opponent_name": "Watford",
-                "goals_for": 0,
-                "goals_against": 0,
-                "result": "draw",
-                "opponent_structure": {
-                  "status": "unknown",
-                  "level": null,
-                  "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
-                }
-              }
-            ],
-            "sample_size": 5,
-            "goals_for": 3,
-            "goals_against": 4,
-            "scored_matches": 3,
-            "conceded_matches": 2,
-            "win": 1,
-            "draw": 3,
-            "loss": 1
-          }
-        }
-      },
-      "same_day_archived_ids": [],
-      "stake_gap_precheck": {
-        "status": "potential_gap_calendar_required",
-        "admission_use": false,
-        "calendar_verified": false,
-        "stake_verified": false,
-        "league_id": "l_4DWyTT",
-        "season": "2026/2027",
-        "target_team_id": "t_18kSmS",
-        "target_points": 44,
-        "target_rank_min": 3,
-        "target_rank_max": 3,
-        "reviewed_boundaries": [
-          {
-            "kind": "promotion",
-            "boundary_rank": 2,
-            "direction": "gain",
-            "gap_points": 1,
-            "gap_eligible": true
-          },
-          {
-            "kind": "playoff",
-            "boundary_rank": 8,
-            "direction": "defend",
-            "gap_points": 8,
-            "gap_eligible": false
-          },
-          {
-            "kind": "survival",
-            "boundary_rank": 21,
-            "direction": "defend",
-            "gap_points": 24,
-            "gap_eligible": false
-          }
-        ],
-        "rules_source": "https://www.efl.com/news/2026/march/05/efl-statement--sky-bet-championship-play-off-format/",
-        "rules_basis": "official_domestic_promotion_playoff_and_survival_only",
-        "direct_competitor_ids": [
-          "t_1EHNP6",
-          "t_2GnleH"
-        ],
-        "table_source": "https://api.football-data.org/v4/competitions/ELC/standings",
-        "observed_at": "2026-12-31T23:32:23.761041+00:00",
-        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
-        "basis": "independent_api_reconciled",
-        "reviewed_administrative_clubs": []
-      },
-      "review_stage": "unclassified_target",
-      "stake_research_status": "potential_gap_calendar_required"
     },
     {
       "match_id": "m_1DDcpX",
@@ -29345,7 +28682,7 @@
       "certified_context_pending": 2,
       "certified_opponent_pending": 1,
       "approved_target_pending": 0,
-      "unclassified_target": 19,
+      "unclassified_target": 18,
       "documented_block": 19,
       "fixture_hold": 2,
       "history_hold": 0
@@ -29378,20 +28715,20 @@
         }
       },
       "team_goal_D2": {
-        "total": 10,
+        "total": 9,
         "stages": {
-          "unclassified_target": 10
+          "unclassified_target": 9
         },
         "missing_criteria": {
-          "appropriate_opponent": 10,
-          "league_fixture_verification": 10,
-          "approved_structural_levels": 10,
-          "opponent_defensive_weakness": 10,
-          "relative_strength": 10,
-          "stake": 10
+          "opponent_defensive_weakness": 9,
+          "appropriate_opponent": 9,
+          "league_fixture_verification": 9,
+          "approved_structural_levels": 9,
+          "stake": 9,
+          "relative_strength": 9
         },
         "stake_research_status": {
-          "potential_gap_calendar_required": 2,
+          "potential_gap_calendar_required": 1,
           "official_context_unverified": 8
         }
       },
@@ -29402,11 +28739,11 @@
           "documented_block": 2
         },
         "missing_criteria": {
+          "outsider_offensive_behaviour": 2,
           "league_fixture_verification": 2,
           "approved_structural_levels": 4,
-          "outsider_offensive_behaviour": 2,
-          "relative_strength": 4,
-          "stake": 4
+          "stake": 4,
+          "relative_strength": 4
         },
         "stake_research_status": {
           "official_context_unverified": 1,
@@ -29423,7 +28760,7 @@
     },
     "stake_research_status": {
       "official_context_unverified": 19,
-      "potential_gap_calendar_required": 8,
+      "potential_gap_calendar_required": 7,
       "outside_reviewed_gaps_only": 13,
       "crossing_not_proven": 1,
       "outside_approved_gap": 1
@@ -29438,8 +28775,8 @@
     "source": "PitchAPI /matches/{id}/stats",
     "eligible_candidates": 2,
     "deferred_by_stage": {
-      "unclassified_target": 19,
       "documented_block": 19,
+      "unclassified_target": 18,
       "fixture_hold": 2
     },
     "optional_lookahead_hours": 48,
@@ -29456,15 +28793,15 @@
   "stake_gap_research": {
     "admission_use": false,
     "counts": {
-      "potential_gap_calendar_required": 9,
+      "potential_gap_calendar_required": 8,
       "table_or_identity_unverified": 2,
       "outside_reviewed_gaps_only": 14
     },
     "calendar_priorities": {
       "admission_use": false,
       "counts": {
-        "potential_gap_dossiers": 9,
-        "structure_pending": 8,
+        "potential_gap_dossiers": 8,
+        "structure_pending": 7,
         "calendar_priority_dossiers": 1
       },
       "unique_fixtures": 1,
@@ -29498,7 +28835,7 @@
   },
   "counts": {
     "team_goal_D1": 30,
-    "team_goal_D2": 10,
+    "team_goal_D2": 9,
     "ldem_D1": 4,
     "ldem_D2": 0
   },
@@ -29509,14 +28846,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29564,14 +28901,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29590,14 +28927,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29616,14 +28953,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29642,14 +28979,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29668,14 +29005,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29694,14 +29031,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29718,14 +29055,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29742,14 +29079,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29769,14 +29106,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29795,14 +29132,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T12:19:20.442810+00:00",
+      "checked_at": "2027-01-01T12:23:34.408832+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -29822,7 +29159,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "observed_at": "2027-01-01T12:23:34.408832+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -29859,17 +29196,13 @@
         }
       ]
     },
-    "raw_parse_reason": "incomplete_or_duplicate_round",
-    "collection_mode": "rendered_public_page",
+    "collection_mode": "verified_daily_cache",
+    "cache_hit": true,
+    "source_observed_at": "2027-01-01T12:19:20.442810+00:00",
+    "slate_status": "verified_cached_full_slate",
     "matching_clubs": 18,
     "differences": [],
     "official_cards": 9,
-    "reviewed_clock_reconciliation": {
-      "reference_observed_at": "2026-12-31T21:38:30+00:00",
-      "reference_source": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
-      "displayed_clock_basis": "paris"
-    },
-    "slate_status": "verified",
     "matched_fixtures": 9
   },
   "context_coverage": {
@@ -30005,24 +29338,6 @@
         "team_goal"
       ],
       "first_kickoff": "2027-01-06T19:30:00Z"
-    },
-    {
-      "club": "Wolverhampton Wanderers",
-      "league_id": "l_4DWyTT",
-      "team_id": "t_18kSmS",
-      "division": 2,
-      "approved_level": null,
-      "pending": [
-        "stable_historical_identity_and_final_stages",
-        "titles_qualifications_and_transitions",
-        "five_seasons_relative_transfermarkt",
-        "independent_structural_certification"
-      ],
-      "candidates": 1,
-      "methods": [
-        "team_goal"
-      ],
-      "first_kickoff": "2027-01-01T12:30:00Z"
     },
     {
       "club": "Sheffield United",
