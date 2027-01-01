@@ -103,13 +103,14 @@ def evidence(row):
         if (set(pair)!={t,o} or any(market.get(k)!=v for k,v in s.items() if k!="rows")
                 or pair!={r["team_id"]:r for r in s["rows"] if r["team_id"] in (t,o)}
                 or pair[t]["eur_m"]<=pair[o]["eur_m"]):return None
+        from .d2_division_history import final_table_path
         paths=[]
         for d,tid in ((a,t),(b,o)):
-            p=d["historical_division_path"]
+            p=final_table_path(d["country"],d["club"],years,checked.isoformat(),d["historical_division_path"])
             if ((d["league_id"],d["team_id"],d["season"],d["division"],d["country"])!=(league,tid,season,2,s["country"])
                     or d["club"]!=pair[tid]["team_name"] or d["expected_seasons"]!=years
                     or [r["season_start"] for r in p]!=years or any(
-                        type(r["division"]) is not int or r["division"] not in (1,2,3,4)
+                        type(r["division"]) is not int or r["division"] not in (1,2,3,4,5)
                         or r["club"] not in names(d["country"],2,d["club"])
                         or r["evidence"]["source_type"] not in ("official_final_table","secondary_final_table")
                         or not source_ok(r["evidence"]["source_url"]) for r in p)):

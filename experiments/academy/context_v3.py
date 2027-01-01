@@ -417,6 +417,15 @@ def enrich(report,cache,registry,now):
             key=(league,ident[r["side"]+"_team_id"])
             p=priorities.setdefault(key,dict(club=r[r["side"]+"_team"],league_id=league,team_id=key[1],division=r["division"],
                 approved_level=target.get("user_approved_level"),pending=target.get("pending",[]),candidates=0,methods=[],first_kickoff=r["kickoff_datetime_utc"]))
+            history_review=target.get("d2_division_history_review")
+            if r["division"]==2 and isinstance(history_review,dict) and history_review.get("admission_use") is False:
+                # The research queue should request only genuinely missing
+                # history, not D2 valuations for seasons spent elsewhere.
+                p["d2_history_review"]={k:history_review[k] for k in (
+                    "known_division_years","missing_division_years","d1_membership_years",
+                    "same_d2_membership_years","missing_d2_market_explained_by_other_division",
+                    "missing_d2_market_unexplained") if k in history_review}
+                p["d2_history_review"]["admission_use"]=False
             p["candidates"]+=1
             if r["method"] not in p["methods"]:p["methods"].append(r["method"])
             p["first_kickoff"]=min(p["first_kickoff"],r["kickoff_datetime_utc"])
