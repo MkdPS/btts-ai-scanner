@@ -19,12 +19,14 @@ ES2_PROFILE = ('l_3kyHLd', 2, 'LALIGA HYPERMOTION', 'Europe/Madrid', 11, '2026/2
 IDENTITY = ('league_id', 'season', 'home_team_id', 'away_team_id')
 
 
-def apply(report, registry, scan_matches, now, path=None):
+def apply(report, registry, scan_matches, now, path=None, *, archive=None, fetch_segunda=None, fetch_segunda_recent=None):
     if path is None:
         _apply(report, registry, scan_matches, now, UAE, UAE_PROFILE)
         _apply(report, registry, scan_matches, now, ES2, ES2_PROFILE)
         from .reviewed_segunda_context import apply as apply_segunda_context
-        apply_segunda_context(report, registry, now)
+        from .live_segunda_context import apply as apply_live_segunda
+        if fetch_segunda is None or not apply_live_segunda(report, registry, archive, scan_matches, now, fetch_segunda, fetch_recent=fetch_segunda_recent):
+            apply_segunda_context(report, registry, now)
     else:
         _apply(report, registry, scan_matches, now, path, ES2_PROFILE if path == ES2 else UAE_PROFILE)
 
