@@ -79,6 +79,34 @@ class RelegationDisparityTests(unittest.TestCase):
                 self.assertFalse(row["structural_admission"])
                 self.assertFalse(decide(row,{},self.now))
 
+    def test_spanish_snapshot_supports_mixed_proof_only_after_target_approval(self):
+        league="l_3kyHLd"
+        spanish=next(s for s in self.snapshots if s["league_id"]==league)
+        cache={"leagues":{league:{"league_id":league,"season":self.season,
+                "teams":{r["team_id"]:{"team_name":r["team_name"]} for r in spanish["rows"]}}}}
+        scope={"rows":[dict(provider_id=league,country="ES",division=2,status="provider_candidate_with_matches")]}
+        row=dict(method="team_goal",division=2,side="home",match_id="synthetic_es2_test",
+                 home_team="Girona",away_team="Sabadell",kickoff_datetime_utc="2027-01-02T15:15:00Z",
+                 research_identity=dict(league_id=league,season=self.season,
+                                      home_team_id="t_1pKstK",away_team_id="t_0zUYIo"),
+                 missing=["approved_structural_levels","relative_strength","stake"])
+        enrich(dict(status="fresh",rows=[row]),cache,scope,self.now,self.ds,
+               {"schema":"academy-structural-evidence-v1","records":[]})
+        self.assertIn("d2_current_market",row)
+        self.assertFalse(row["structural_admission"])
+        target=row["structural_dossiers"]["home"]
+        target.update(user_expert_validation=None,user_approved_level=None)
+        self.assertIsNone(mixed.evidence(row))
+        # A hypothetical, identity-bound approval is confined to this test.
+        target.update(user_approved_level="TOP1",
+                      user_expert_validation=dict(expert_classification="TOP1",decision_date="2027-01-01",
+                           league_id=league,team_id="t_1pKstK",season=self.season))
+        proof=mixed.evidence(row)
+        self.assertIsNotNone(proof)
+        self.assertEqual(sum(c["superior_division"] for c in proof["comparisons"]),4)
+        self.assertEqual((proof["target_eur_m"],proof["opponent_eur_m"]),(63.65,12.60))
+        self.assertFalse(decide(row,{},self.now))
+
     def test_market_requires_complete_current_same_league_roster(self):
         row=self.row()
         self.assertIsNotNone(mixed.market_pair(row,self.cache,self.now,self.snapshots))
