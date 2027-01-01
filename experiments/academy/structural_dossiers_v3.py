@@ -718,7 +718,8 @@ def enrich(report, cache, scope, now, datasets=None, registry=None):
                     if status == "unknown":
                         from .recent_opponent_exceptions import evidence as recent_exception
                         exception=recent_exception(d,league,season,tid,name,now.date().isoformat(),
-                                                    market_tables=datasets[3],game=g,subject_team_id=ident[role+"_team_id"])
+                                                    market_tables=datasets[3] if len(datasets)>3 else None,
+                                                    game=g,subject_team_id=ident[role+"_team_id"])
                         if exception:
                             status="expert_recent_only_ordinary"
                             proof=exception
