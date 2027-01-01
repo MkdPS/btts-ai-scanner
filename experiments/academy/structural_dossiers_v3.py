@@ -408,6 +408,7 @@ def dossier(country, division, name, season, cutoff, datasets):
     counts = Counter(r["season"] for r in observations)
     rank_years = {y for y,n in counts.items() if n == 1}
     matches = [r for r in decisions if (r.get("country"), r.get("division")) == (country, division)
+               and r.get("season") in (None, season)
                and r.get("club") in exact and valid_date(r.get("decision_date",DECISION_DATE))
                and cutoff >= r.get("decision_date",DECISION_DATE)]
     decision = matches[0] if len(matches) == 1 else None
