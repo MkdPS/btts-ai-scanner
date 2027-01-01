@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2027-01-01T11:52:56.835340+00:00",
+  "updated_at": "2027-01-01T12:19:20.442810+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -5662,7 +5662,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2027-01-01T11:52:56.835340+00:00",
+        "reviewed_at": "2027-01-01T12:19:20.442810+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -23990,8 +23990,8 @@
       "structural_admission": false,
       "structural_admission_basis": null,
       "france_calendar_diagnostic": {
-        "admission_use": false,
-        "kickoff_verified": false,
+        "admission_use": true,
+        "kickoff_verified": true,
         "source": "https://ligue1.com/fr/calendar/ligue1",
         "target_rank": 12,
         "target_points": 18,
@@ -24000,7 +24000,7 @@
           "home_team_id": "t_3t6spd",
           "away_team_id": "t_0ZkdUF",
           "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
-          "displayed_time": "20H",
+          "displayed_time": "21H",
           "displayed_day": "demain",
           "displayed_round": "Journée 15"
         },
@@ -24048,7 +24048,7 @@
             "home_team_id": "t_0EMLtg",
             "away_team_id": "t_2s2eyG",
             "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
-            "displayed_time": "16H",
+            "displayed_time": "17H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -24057,7 +24057,7 @@
             "home_team_id": "t_13gLEF",
             "away_team_id": "t_0QUJ2Y",
             "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -24066,7 +24066,7 @@
             "home_team_id": "t_0GDAiO",
             "away_team_id": "t_0xMlRV",
             "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
-            "displayed_time": "14H",
+            "displayed_time": "15H",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -24075,7 +24075,7 @@
             "home_team_id": "t_38NVJO",
             "away_team_id": "t_41iFW3",
             "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
-            "displayed_time": "19H45",
+            "displayed_time": "20H45",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           }
@@ -24101,7 +24101,343 @@
         "t_41iFW3",
         "t_4BCeSu"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "division": 1,
+        "verified": true,
+        "as_of": "2027-01-01T02:56:17.325731+00:00",
+        "table_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_mode": "complete_round",
+        "round_id": "lfp:2026/2027:15",
+        "calendar_sources": [
+          "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+          "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+          "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+          "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+          "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+          "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+          "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+          "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+          "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain"
+        ],
+        "standings": [
+          {
+            "team_id": "t_41iFW3",
+            "rank": 1,
+            "points": 35,
+            "played": 14,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "rank": 2,
+            "points": 26,
+            "played": 14,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "rank": 3,
+            "points": 24,
+            "played": 14,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "rank": 4,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_13gLEF",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "rank": 6,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "rank": 8,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "rank": 9,
+            "points": 21,
+            "played": 14,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5
+          },
+          {
+            "team_id": "t_38NVJO",
+            "rank": 10,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "rank": 11,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_3t6spd",
+            "rank": 12,
+            "points": 18,
+            "played": 14,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "rank": 13,
+            "points": 15,
+            "played": 14,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "rank": 14,
+            "points": 14,
+            "played": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "rank": 16,
+            "points": 13,
+            "played": 14,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "rank": 17,
+            "points": 11,
+            "played": 14,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "rank": 18,
+            "points": 8,
+            "played": 14,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10
+          }
+        ],
+        "fixtures": [
+          {
+            "official_fixture_id": "73947",
+            "home_team_id": "t_0EMLtg",
+            "away_team_id": "t_2s2eyG",
+            "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+            "displayed_time": "17H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_0EOsXz",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73951",
+            "home_team_id": "t_2lHmy6",
+            "away_team_id": "t_2Vc7mg",
+            "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1vile4",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73952",
+            "home_team_id": "t_13gLEF",
+            "away_team_id": "t_0QUJ2Y",
+            "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3pUo04",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73954",
+            "home_team_id": "t_3t6spd",
+            "away_team_id": "t_0ZkdUF",
+            "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_35txD0",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73955",
+            "home_team_id": "t_0zVhE4",
+            "away_team_id": "t_3Ng6PH",
+            "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2VkKEa",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73948",
+            "home_team_id": "t_0GDAiO",
+            "away_team_id": "t_0xMlRV",
+            "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+            "displayed_time": "15H",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2YFkl2",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73950",
+            "home_team_id": "t_0tnX1I",
+            "away_team_id": "t_1p1AQf",
+            "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_08b4IX",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73953",
+            "home_team_id": "t_0LMnwp",
+            "away_team_id": "t_4BCeSu",
+            "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3M2rJJ",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73949",
+            "home_team_id": "t_38NVJO",
+            "away_team_id": "t_41iFW3",
+            "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
+            "displayed_time": "20H45",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1zb4HL",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T19:45:00+00:00"
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "boundaries": [
+          {
+            "rank": 1,
+            "kind": "title"
+          },
+          {
+            "rank": 3,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 4,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 5,
+            "kind": "europa"
+          },
+          {
+            "rank": 6,
+            "kind": "conference"
+          },
+          {
+            "rank": 15,
+            "kind": "survival"
+          },
+          {
+            "rank": 16,
+            "kind": "playoff"
+          }
+        ]
+      },
       "official_fixture_check": {
         "match_id": "m_35txD0",
         "research_identity": {
@@ -24129,9 +24465,70 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
+          "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "outside_approved_gap",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 17,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 3,
+                "direction": "gain",
+                "gap_points": 6,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 4,
+                "direction": "gain",
+                "gap_points": 5,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "europa",
+                "boundary_rank": 5,
+                "direction": "gain",
+                "gap_points": 5,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "conference",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 5,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 15,
+                "direction": "defend",
+                "gap_points": 5,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 16,
+                "direction": "defend",
+                "gap_points": 7,
+                "gap_eligible": false,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
@@ -26254,8 +26651,8 @@
       "structural_admission": false,
       "structural_admission_basis": null,
       "france_calendar_diagnostic": {
-        "admission_use": false,
-        "kickoff_verified": false,
+        "admission_use": true,
+        "kickoff_verified": true,
         "source": "https://ligue1.com/fr/calendar/ligue1",
         "target_rank": 11,
         "target_points": 20,
@@ -26264,7 +26661,7 @@
           "home_team_id": "t_13gLEF",
           "away_team_id": "t_0QUJ2Y",
           "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-          "displayed_time": "20H",
+          "displayed_time": "21H",
           "displayed_day": "demain",
           "displayed_round": "Journée 15"
         },
@@ -26348,7 +26745,7 @@
             "home_team_id": "t_0EMLtg",
             "away_team_id": "t_2s2eyG",
             "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
-            "displayed_time": "16H",
+            "displayed_time": "17H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -26357,7 +26754,7 @@
             "home_team_id": "t_2lHmy6",
             "away_team_id": "t_2Vc7mg",
             "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -26366,7 +26763,7 @@
             "home_team_id": "t_13gLEF",
             "away_team_id": "t_0QUJ2Y",
             "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -26375,7 +26772,7 @@
             "home_team_id": "t_3t6spd",
             "away_team_id": "t_0ZkdUF",
             "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -26384,7 +26781,7 @@
             "home_team_id": "t_0zVhE4",
             "away_team_id": "t_3Ng6PH",
             "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -26393,7 +26790,7 @@
             "home_team_id": "t_0GDAiO",
             "away_team_id": "t_0xMlRV",
             "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
-            "displayed_time": "14H",
+            "displayed_time": "15H",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -26402,7 +26799,7 @@
             "home_team_id": "t_0tnX1I",
             "away_team_id": "t_1p1AQf",
             "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
-            "displayed_time": "16H15",
+            "displayed_time": "17H15",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -26411,7 +26808,7 @@
             "home_team_id": "t_38NVJO",
             "away_team_id": "t_41iFW3",
             "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
-            "displayed_time": "19H45",
+            "displayed_time": "20H45",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           }
@@ -26437,7 +26834,343 @@
         "t_41iFW3",
         "t_4BCeSu"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "division": 1,
+        "verified": true,
+        "as_of": "2027-01-01T02:56:17.325731+00:00",
+        "table_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_mode": "complete_round",
+        "round_id": "lfp:2026/2027:15",
+        "calendar_sources": [
+          "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+          "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+          "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+          "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+          "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+          "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+          "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+          "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+          "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain"
+        ],
+        "standings": [
+          {
+            "team_id": "t_41iFW3",
+            "rank": 1,
+            "points": 35,
+            "played": 14,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "rank": 2,
+            "points": 26,
+            "played": 14,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "rank": 3,
+            "points": 24,
+            "played": 14,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "rank": 4,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_13gLEF",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "rank": 6,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "rank": 8,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "rank": 9,
+            "points": 21,
+            "played": 14,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5
+          },
+          {
+            "team_id": "t_38NVJO",
+            "rank": 10,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "rank": 11,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_3t6spd",
+            "rank": 12,
+            "points": 18,
+            "played": 14,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "rank": 13,
+            "points": 15,
+            "played": 14,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "rank": 14,
+            "points": 14,
+            "played": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "rank": 16,
+            "points": 13,
+            "played": 14,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "rank": 17,
+            "points": 11,
+            "played": 14,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "rank": 18,
+            "points": 8,
+            "played": 14,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10
+          }
+        ],
+        "fixtures": [
+          {
+            "official_fixture_id": "73947",
+            "home_team_id": "t_0EMLtg",
+            "away_team_id": "t_2s2eyG",
+            "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+            "displayed_time": "17H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_0EOsXz",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73951",
+            "home_team_id": "t_2lHmy6",
+            "away_team_id": "t_2Vc7mg",
+            "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1vile4",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73952",
+            "home_team_id": "t_13gLEF",
+            "away_team_id": "t_0QUJ2Y",
+            "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3pUo04",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73954",
+            "home_team_id": "t_3t6spd",
+            "away_team_id": "t_0ZkdUF",
+            "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_35txD0",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73955",
+            "home_team_id": "t_0zVhE4",
+            "away_team_id": "t_3Ng6PH",
+            "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2VkKEa",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73948",
+            "home_team_id": "t_0GDAiO",
+            "away_team_id": "t_0xMlRV",
+            "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+            "displayed_time": "15H",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2YFkl2",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73950",
+            "home_team_id": "t_0tnX1I",
+            "away_team_id": "t_1p1AQf",
+            "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_08b4IX",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73953",
+            "home_team_id": "t_0LMnwp",
+            "away_team_id": "t_4BCeSu",
+            "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3M2rJJ",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73949",
+            "home_team_id": "t_38NVJO",
+            "away_team_id": "t_41iFW3",
+            "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
+            "displayed_time": "20H45",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1zb4HL",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T19:45:00+00:00"
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "boundaries": [
+          {
+            "rank": 1,
+            "kind": "title"
+          },
+          {
+            "rank": 3,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 4,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 5,
+            "kind": "europa"
+          },
+          {
+            "rank": 6,
+            "kind": "conference"
+          },
+          {
+            "rank": 15,
+            "kind": "survival"
+          },
+          {
+            "rank": 16,
+            "kind": "playoff"
+          }
+        ]
+      },
       "official_fixture_check": {
         "match_id": "m_3pUo04",
         "research_identity": {
@@ -26516,15 +27249,82 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
+          "fixture": true,
           "stake": null,
-          "evidence": null
+          "evidence": null,
+          "stake_diagnostic": {
+            "status": "crossing_not_proven",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 15,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 3,
+                "direction": "gain",
+                "gap_points": 4,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 4,
+                "direction": "gain",
+                "gap_points": 3,
+                "gap_eligible": true,
+                "crossing_proven": false
+              },
+              {
+                "kind": "europa",
+                "boundary_rank": 5,
+                "direction": "gain",
+                "gap_points": 3,
+                "gap_eligible": true,
+                "crossing_proven": false
+              },
+              {
+                "kind": "conference",
+                "boundary_rank": 6,
+                "direction": "gain",
+                "gap_points": 3,
+                "gap_eligible": true,
+                "crossing_proven": false
+              },
+              {
+                "kind": "survival",
+                "boundary_rank": 15,
+                "direction": "defend",
+                "gap_points": 7,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "playoff",
+                "boundary_rank": 16,
+                "direction": "defend",
+                "gap_points": 9,
+                "gap_eligible": false,
+                "crossing_proven": false
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": null,
-            "official_rank": null,
+            "official_rank": {
+              "rank_min": 5,
+              "rank_max": 5,
+              "league_size": 18,
+              "source": "https://ligue1.com/fr/calendar/ligue1",
+              "as_of": "2027-01-01T02:56:17.325731+00:00"
+            },
             "ordinary_profile": false
           },
           "opponent_defensive_weakness": {
@@ -26773,9 +27573,7 @@
         "opponent_conceded_four_of_five_at_venue": true
       },
       "status": "factual_pass_context_not_certified",
-      "missing": [
-        "stake"
-      ],
+      "missing": [],
       "recent_match_ids": {
         "home": [
           "m_3osflk",
@@ -28655,7 +29453,7 @@
         "schema": "academy-lfp-opponent-rank-v1",
         "scope": "opponent_rank_only",
         "source": "https://ligue1.com/fr/calendar/ligue1",
-        "observed_at": "2027-01-01T11:52:56.835340+00:00",
+        "observed_at": "2027-01-01T12:19:20.442810+00:00",
         "source_updated_at": null,
         "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
         "research_identity": {
@@ -29085,8 +29883,8 @@
         ]
       },
       "france_calendar_diagnostic": {
-        "admission_use": false,
-        "kickoff_verified": false,
+        "admission_use": true,
+        "kickoff_verified": true,
         "source": "https://ligue1.com/fr/calendar/ligue1",
         "target_rank": 5,
         "target_points": 23,
@@ -29095,7 +29893,7 @@
           "home_team_id": "t_13gLEF",
           "away_team_id": "t_0QUJ2Y",
           "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-          "displayed_time": "20H",
+          "displayed_time": "21H",
           "displayed_day": "demain",
           "displayed_round": "Journée 15"
         },
@@ -29188,7 +29986,7 @@
             "home_team_id": "t_0EMLtg",
             "away_team_id": "t_2s2eyG",
             "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
-            "displayed_time": "16H",
+            "displayed_time": "17H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -29197,7 +29995,7 @@
             "home_team_id": "t_2lHmy6",
             "away_team_id": "t_2Vc7mg",
             "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -29206,7 +30004,7 @@
             "home_team_id": "t_13gLEF",
             "away_team_id": "t_0QUJ2Y",
             "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -29215,7 +30013,7 @@
             "home_team_id": "t_0zVhE4",
             "away_team_id": "t_3Ng6PH",
             "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -29224,7 +30022,7 @@
             "home_team_id": "t_0GDAiO",
             "away_team_id": "t_0xMlRV",
             "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
-            "displayed_time": "14H",
+            "displayed_time": "15H",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -29233,7 +30031,7 @@
             "home_team_id": "t_0tnX1I",
             "away_team_id": "t_1p1AQf",
             "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
-            "displayed_time": "16H15",
+            "displayed_time": "17H15",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -29242,7 +30040,7 @@
             "home_team_id": "t_0LMnwp",
             "away_team_id": "t_4BCeSu",
             "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
-            "displayed_time": "16H15",
+            "displayed_time": "17H15",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -29251,7 +30049,7 @@
             "home_team_id": "t_38NVJO",
             "away_team_id": "t_41iFW3",
             "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
-            "displayed_time": "19H45",
+            "displayed_time": "20H45",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           }
@@ -29277,7 +30075,343 @@
         "t_41iFW3",
         "t_4BCeSu"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "division": 1,
+        "verified": true,
+        "as_of": "2027-01-01T02:56:17.325731+00:00",
+        "table_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_mode": "complete_round",
+        "round_id": "lfp:2026/2027:15",
+        "calendar_sources": [
+          "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+          "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+          "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+          "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+          "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+          "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+          "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+          "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+          "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain"
+        ],
+        "standings": [
+          {
+            "team_id": "t_41iFW3",
+            "rank": 1,
+            "points": 35,
+            "played": 14,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "rank": 2,
+            "points": 26,
+            "played": 14,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "rank": 3,
+            "points": 24,
+            "played": 14,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "rank": 4,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_13gLEF",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "rank": 6,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "rank": 8,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "rank": 9,
+            "points": 21,
+            "played": 14,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5
+          },
+          {
+            "team_id": "t_38NVJO",
+            "rank": 10,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "rank": 11,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_3t6spd",
+            "rank": 12,
+            "points": 18,
+            "played": 14,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "rank": 13,
+            "points": 15,
+            "played": 14,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "rank": 14,
+            "points": 14,
+            "played": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "rank": 16,
+            "points": 13,
+            "played": 14,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "rank": 17,
+            "points": 11,
+            "played": 14,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "rank": 18,
+            "points": 8,
+            "played": 14,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10
+          }
+        ],
+        "fixtures": [
+          {
+            "official_fixture_id": "73947",
+            "home_team_id": "t_0EMLtg",
+            "away_team_id": "t_2s2eyG",
+            "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+            "displayed_time": "17H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_0EOsXz",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73951",
+            "home_team_id": "t_2lHmy6",
+            "away_team_id": "t_2Vc7mg",
+            "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1vile4",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73952",
+            "home_team_id": "t_13gLEF",
+            "away_team_id": "t_0QUJ2Y",
+            "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3pUo04",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73954",
+            "home_team_id": "t_3t6spd",
+            "away_team_id": "t_0ZkdUF",
+            "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_35txD0",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73955",
+            "home_team_id": "t_0zVhE4",
+            "away_team_id": "t_3Ng6PH",
+            "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2VkKEa",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73948",
+            "home_team_id": "t_0GDAiO",
+            "away_team_id": "t_0xMlRV",
+            "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+            "displayed_time": "15H",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2YFkl2",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73950",
+            "home_team_id": "t_0tnX1I",
+            "away_team_id": "t_1p1AQf",
+            "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_08b4IX",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73953",
+            "home_team_id": "t_0LMnwp",
+            "away_team_id": "t_4BCeSu",
+            "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3M2rJJ",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73949",
+            "home_team_id": "t_38NVJO",
+            "away_team_id": "t_41iFW3",
+            "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
+            "displayed_time": "20H45",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1zb4HL",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T19:45:00+00:00"
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "boundaries": [
+          {
+            "rank": 1,
+            "kind": "title"
+          },
+          {
+            "rank": 3,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 4,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 5,
+            "kind": "europa"
+          },
+          {
+            "rank": 6,
+            "kind": "conference"
+          },
+          {
+            "rank": 15,
+            "kind": "survival"
+          },
+          {
+            "rank": 16,
+            "kind": "playoff"
+          }
+        ]
+      },
       "official_fixture_check": {
         "match_id": "m_3pUo04",
         "research_identity": {
@@ -29356,24 +30490,82 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
+          "fixture": true,
+          "stake": true,
+          "evidence": {
+            "kind": "champions_league",
+            "direction": "gain",
+            "boundary_rank": 3,
+            "target_rank": 5,
+            "target_points": 23,
+            "rival_team_id": "t_0LMnwp",
+            "rival_points": 24,
+            "gap_points": 1,
+            "urgency": "maximum",
+            "calendar_mode": "complete_round",
+            "direct_competitor_ids": [
+              "t_0EMLtg",
+              "t_0LMnwp",
+              "t_0QUJ2Y",
+              "t_0tnX1I",
+              "t_0xMlRV",
+              "t_2lHmy6",
+              "t_2s2eyG",
+              "t_38NVJO",
+              "t_3Ng6PH"
+            ],
+            "table_source": "https://ligue1.com/fr/calendar/ligue1",
+            "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+            "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+            "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+            "as_of": "2027-01-01T02:56:17.325731+00:00",
+            "rank_scenarios": {
+              "0": {
+                "possible_worst_rank_without_tiebreak": 9,
+                "possible_best_rank_even_with_adverse_ties": 7
+              },
+              "1": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 4
+              },
+              "3": {
+                "possible_worst_rank_without_tiebreak": 4,
+                "possible_best_rank_even_with_adverse_ties": 3
+              }
+            }
+          },
+          "stake_diagnostic": {
+            "status": "verified",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 12,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 3,
+                "direction": "gain",
+                "gap_points": 1,
+                "gap_eligible": true,
+                "crossing_proven": true
+              }
+            ]
+          }
         },
         "fixture_check": true,
         "qualitative": {
           "appropriate_opponent": {
             "decision": true,
             "official_rank": {
-              "rank_min": 10,
+              "rank_min": 11,
               "rank_max": 11,
-              "official_rank": 11,
               "league_size": 18,
               "source": "https://ligue1.com/fr/calendar/ligue1",
-              "as_of": "2027-01-01T11:52:56.835340+00:00",
-              "source_updated_at": null,
-              "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
-              "basis": "official_observation_reconciled_rank_only"
+              "as_of": "2027-01-01T02:56:17.325731+00:00"
             },
             "ordinary_profile": false,
             "profile_basis": "approved_top4_lower_half_defensive_weakness"
@@ -29389,103 +30581,6 @@
             "known_levels": 4
           }
         }
-      },
-      "stake_gap_precheck": {
-        "status": "potential_gap_calendar_required",
-        "admission_use": false,
-        "calendar_verified": false,
-        "stake_verified": false,
-        "league_id": "l_3FJFUl",
-        "season": "2026/2027",
-        "target_team_id": "t_13gLEF",
-        "target_points": 23,
-        "target_rank_min": 4,
-        "target_rank_max": 6,
-        "reviewed_boundaries": [
-          {
-            "kind": "title",
-            "boundary_rank": 1,
-            "direction": "gain",
-            "gap_points": 12,
-            "gap_eligible": false
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 3,
-            "direction": "gain",
-            "gap_points": 1,
-            "gap_eligible": true
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 4,
-            "direction": "defend",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 4,
-            "direction": "gain",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "europa",
-            "boundary_rank": 5,
-            "direction": "defend",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "europa",
-            "boundary_rank": 5,
-            "direction": "gain",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "conference",
-            "boundary_rank": 6,
-            "direction": "defend",
-            "gap_points": 1,
-            "gap_eligible": true
-          },
-          {
-            "kind": "survival",
-            "boundary_rank": 15,
-            "direction": "defend",
-            "gap_points": 10,
-            "gap_eligible": false
-          },
-          {
-            "kind": "playoff",
-            "boundary_rank": 16,
-            "direction": "defend",
-            "gap_points": 12,
-            "gap_eligible": false
-          }
-        ],
-        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
-        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
-        "direct_competitor_ids": [
-          "t_0EMLtg",
-          "t_0LMnwp",
-          "t_0QUJ2Y",
-          "t_0tnX1I",
-          "t_0xMlRV",
-          "t_2lHmy6",
-          "t_2s2eyG",
-          "t_38NVJO",
-          "t_3Ng6PH"
-        ],
-        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
-        "observed_at": "2026-12-31T23:32:23.761041+00:00",
-        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
-        "basis": "independent_api_reconciled",
-        "reviewed_administrative_clubs": [
-          "t_2s2eyG"
-        ]
       },
       "complementary": {
         "home": {
@@ -30793,9 +31888,7 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "approved_structural_levels",
-        "league_fixture_verification",
         "relative_strength",
-        "stake",
         "appropriate_opponent",
         "opponent_defensive_weakness"
       ],
@@ -32108,8 +33201,8 @@
       "structural_admission": false,
       "structural_admission_basis": null,
       "france_calendar_diagnostic": {
-        "admission_use": false,
-        "kickoff_verified": false,
+        "admission_use": true,
+        "kickoff_verified": true,
         "source": "https://ligue1.com/fr/calendar/ligue1",
         "target_rank": 4,
         "target_points": 23,
@@ -32118,7 +33211,7 @@
           "home_team_id": "t_0GDAiO",
           "away_team_id": "t_0xMlRV",
           "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
-          "displayed_time": "14H",
+          "displayed_time": "15H",
           "displayed_day": "dimanche 3 jan.",
           "displayed_round": "Journée 15"
         },
@@ -32211,7 +33304,7 @@
             "home_team_id": "t_0EMLtg",
             "away_team_id": "t_2s2eyG",
             "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
-            "displayed_time": "16H",
+            "displayed_time": "17H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -32220,7 +33313,7 @@
             "home_team_id": "t_2lHmy6",
             "away_team_id": "t_2Vc7mg",
             "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -32229,7 +33322,7 @@
             "home_team_id": "t_13gLEF",
             "away_team_id": "t_0QUJ2Y",
             "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -32238,7 +33331,7 @@
             "home_team_id": "t_0zVhE4",
             "away_team_id": "t_3Ng6PH",
             "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
-            "displayed_time": "20H",
+            "displayed_time": "21H",
             "displayed_day": "demain",
             "displayed_round": "Journée 15"
           },
@@ -32247,7 +33340,7 @@
             "home_team_id": "t_0tnX1I",
             "away_team_id": "t_1p1AQf",
             "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
-            "displayed_time": "16H15",
+            "displayed_time": "17H15",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -32256,7 +33349,7 @@
             "home_team_id": "t_0LMnwp",
             "away_team_id": "t_4BCeSu",
             "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
-            "displayed_time": "16H15",
+            "displayed_time": "17H15",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           },
@@ -32265,7 +33358,7 @@
             "home_team_id": "t_38NVJO",
             "away_team_id": "t_41iFW3",
             "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
-            "displayed_time": "19H45",
+            "displayed_time": "20H45",
             "displayed_day": "dimanche 3 jan.",
             "displayed_round": "Journée 15"
           }
@@ -32291,7 +33384,343 @@
         "t_41iFW3",
         "t_4BCeSu"
       ],
-      "official_context_snapshot": null,
+      "official_context_snapshot": {
+        "league_id": "l_3FJFUl",
+        "season": "2026/2027",
+        "division": 1,
+        "verified": true,
+        "as_of": "2027-01-01T02:56:17.325731+00:00",
+        "table_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+        "calendar_mode": "complete_round",
+        "round_id": "lfp:2026/2027:15",
+        "calendar_sources": [
+          "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+          "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+          "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+          "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+          "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+          "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+          "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+          "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+          "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain"
+        ],
+        "standings": [
+          {
+            "team_id": "t_41iFW3",
+            "rank": 1,
+            "points": 35,
+            "played": 14,
+            "wins": 11,
+            "draws": 2,
+            "losses": 1
+          },
+          {
+            "team_id": "t_2s2eyG",
+            "rank": 2,
+            "points": 26,
+            "played": 14,
+            "wins": 9,
+            "draws": 0,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0LMnwp",
+            "rank": 3,
+            "points": 24,
+            "played": 14,
+            "wins": 7,
+            "draws": 3,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0xMlRV",
+            "rank": 4,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_13gLEF",
+            "rank": 5,
+            "points": 23,
+            "played": 14,
+            "wins": 6,
+            "draws": 5,
+            "losses": 3
+          },
+          {
+            "team_id": "t_3Ng6PH",
+            "rank": 6,
+            "points": 23,
+            "played": 14,
+            "wins": 7,
+            "draws": 2,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0tnX1I",
+            "rank": 7,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_2lHmy6",
+            "rank": 8,
+            "points": 22,
+            "played": 14,
+            "wins": 6,
+            "draws": 4,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0EMLtg",
+            "rank": 9,
+            "points": 21,
+            "played": 14,
+            "wins": 6,
+            "draws": 3,
+            "losses": 5
+          },
+          {
+            "team_id": "t_38NVJO",
+            "rank": 10,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_0QUJ2Y",
+            "rank": 11,
+            "points": 20,
+            "played": 14,
+            "wins": 6,
+            "draws": 2,
+            "losses": 6
+          },
+          {
+            "team_id": "t_3t6spd",
+            "rank": 12,
+            "points": 18,
+            "played": 14,
+            "wins": 4,
+            "draws": 6,
+            "losses": 4
+          },
+          {
+            "team_id": "t_0GDAiO",
+            "rank": 13,
+            "points": 15,
+            "played": 14,
+            "wins": 3,
+            "draws": 6,
+            "losses": 5
+          },
+          {
+            "team_id": "t_0zVhE4",
+            "rank": 14,
+            "points": 14,
+            "played": 14,
+            "wins": 4,
+            "draws": 2,
+            "losses": 8
+          },
+          {
+            "team_id": "t_1p1AQf",
+            "rank": 15,
+            "points": 13,
+            "played": 14,
+            "wins": 4,
+            "draws": 1,
+            "losses": 9
+          },
+          {
+            "team_id": "t_2Vc7mg",
+            "rank": 16,
+            "points": 13,
+            "played": 14,
+            "wins": 3,
+            "draws": 4,
+            "losses": 7
+          },
+          {
+            "team_id": "t_0ZkdUF",
+            "rank": 17,
+            "points": 11,
+            "played": 14,
+            "wins": 3,
+            "draws": 2,
+            "losses": 9
+          },
+          {
+            "team_id": "t_4BCeSu",
+            "rank": 18,
+            "points": 8,
+            "played": 14,
+            "wins": 2,
+            "draws": 2,
+            "losses": 10
+          }
+        ],
+        "fixtures": [
+          {
+            "official_fixture_id": "73947",
+            "home_team_id": "t_0EMLtg",
+            "away_team_id": "t_2s2eyG",
+            "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+            "displayed_time": "17H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_0EOsXz",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73951",
+            "home_team_id": "t_2lHmy6",
+            "away_team_id": "t_2Vc7mg",
+            "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1vile4",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73952",
+            "home_team_id": "t_13gLEF",
+            "away_team_id": "t_0QUJ2Y",
+            "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3pUo04",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73954",
+            "home_team_id": "t_3t6spd",
+            "away_team_id": "t_0ZkdUF",
+            "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_35txD0",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73955",
+            "home_team_id": "t_0zVhE4",
+            "away_team_id": "t_3Ng6PH",
+            "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+            "displayed_time": "21H",
+            "displayed_day": "samedi 2 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2VkKEa",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73948",
+            "home_team_id": "t_0GDAiO",
+            "away_team_id": "t_0xMlRV",
+            "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+            "displayed_time": "15H",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_2YFkl2",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
+          },
+          {
+            "official_fixture_id": "73950",
+            "home_team_id": "t_0tnX1I",
+            "away_team_id": "t_1p1AQf",
+            "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_08b4IX",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73953",
+            "home_team_id": "t_0LMnwp",
+            "away_team_id": "t_4BCeSu",
+            "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+            "displayed_time": "17H15",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_3M2rJJ",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
+          },
+          {
+            "official_fixture_id": "73949",
+            "home_team_id": "t_38NVJO",
+            "away_team_id": "t_41iFW3",
+            "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
+            "displayed_time": "20H45",
+            "displayed_day": "dimanche 3 jan.",
+            "displayed_round": "Journée 15",
+            "match_id": "m_1zb4HL",
+            "round_id": "lfp:2026/2027:15",
+            "status": "not_started",
+            "kickoff_datetime_utc": "2027-01-03T19:45:00+00:00"
+          }
+        ],
+        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+        "boundaries": [
+          {
+            "rank": 1,
+            "kind": "title"
+          },
+          {
+            "rank": 3,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 4,
+            "kind": "champions_league"
+          },
+          {
+            "rank": 5,
+            "kind": "europa"
+          },
+          {
+            "rank": 6,
+            "kind": "conference"
+          },
+          {
+            "rank": 15,
+            "kind": "survival"
+          },
+          {
+            "rank": 16,
+            "kind": "playoff"
+          }
+        ]
+      },
       "official_fixture_check": null,
       "automatic_context": {
         "disparity": {
@@ -32303,9 +33732,71 @@
           "classification_basis": null
         },
         "official": {
-          "fixture": null,
-          "stake": null,
-          "evidence": null
+          "fixture": true,
+          "stake": true,
+          "evidence": {
+            "kind": "champions_league",
+            "direction": "gain",
+            "boundary_rank": 3,
+            "target_rank": 4,
+            "target_points": 23,
+            "rival_team_id": "t_0LMnwp",
+            "rival_points": 24,
+            "gap_points": 1,
+            "urgency": "maximum",
+            "calendar_mode": "complete_round",
+            "direct_competitor_ids": [
+              "t_0EMLtg",
+              "t_0LMnwp",
+              "t_0QUJ2Y",
+              "t_0tnX1I",
+              "t_13gLEF",
+              "t_2lHmy6",
+              "t_2s2eyG",
+              "t_38NVJO",
+              "t_3Ng6PH"
+            ],
+            "table_source": "https://ligue1.com/fr/calendar/ligue1",
+            "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
+            "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
+            "rules_basis": "user_approved_flashscore_zones_2026_12_28",
+            "as_of": "2027-01-01T02:56:17.325731+00:00",
+            "rank_scenarios": {
+              "0": {
+                "possible_worst_rank_without_tiebreak": 9,
+                "possible_best_rank_even_with_adverse_ties": 6
+              },
+              "1": {
+                "possible_worst_rank_without_tiebreak": 8,
+                "possible_best_rank_even_with_adverse_ties": 4
+              },
+              "3": {
+                "possible_worst_rank_without_tiebreak": 4,
+                "possible_best_rank_even_with_adverse_ties": 3
+              }
+            }
+          },
+          "stake_diagnostic": {
+            "status": "verified",
+            "boundaries": [
+              {
+                "kind": "title",
+                "boundary_rank": 1,
+                "direction": "gain",
+                "gap_points": 12,
+                "gap_eligible": false,
+                "crossing_proven": false
+              },
+              {
+                "kind": "champions_league",
+                "boundary_rank": 3,
+                "direction": "gain",
+                "gap_points": 1,
+                "gap_eligible": true,
+                "crossing_proven": true
+              }
+            ]
+          }
         },
         "fixture_check": false,
         "qualitative": {
@@ -32316,103 +33807,6 @@
             "decision": null
           }
         }
-      },
-      "stake_gap_precheck": {
-        "status": "potential_gap_calendar_required",
-        "admission_use": false,
-        "calendar_verified": false,
-        "stake_verified": false,
-        "league_id": "l_3FJFUl",
-        "season": "2026/2027",
-        "target_team_id": "t_0xMlRV",
-        "target_points": 23,
-        "target_rank_min": 4,
-        "target_rank_max": 6,
-        "reviewed_boundaries": [
-          {
-            "kind": "title",
-            "boundary_rank": 1,
-            "direction": "gain",
-            "gap_points": 12,
-            "gap_eligible": false
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 3,
-            "direction": "gain",
-            "gap_points": 1,
-            "gap_eligible": true
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 4,
-            "direction": "defend",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "champions_league",
-            "boundary_rank": 4,
-            "direction": "gain",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "europa",
-            "boundary_rank": 5,
-            "direction": "defend",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "europa",
-            "boundary_rank": 5,
-            "direction": "gain",
-            "gap_points": 0,
-            "gap_eligible": true
-          },
-          {
-            "kind": "conference",
-            "boundary_rank": 6,
-            "direction": "defend",
-            "gap_points": 1,
-            "gap_eligible": true
-          },
-          {
-            "kind": "survival",
-            "boundary_rank": 15,
-            "direction": "defend",
-            "gap_points": 10,
-            "gap_eligible": false
-          },
-          {
-            "kind": "playoff",
-            "boundary_rank": 16,
-            "direction": "defend",
-            "gap_points": 12,
-            "gap_eligible": false
-          }
-        ],
-        "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
-        "rules_basis": "user_approved_flashscore_zones_2026_12_28",
-        "direct_competitor_ids": [
-          "t_0EMLtg",
-          "t_0LMnwp",
-          "t_0QUJ2Y",
-          "t_0tnX1I",
-          "t_13gLEF",
-          "t_2lHmy6",
-          "t_2s2eyG",
-          "t_38NVJO",
-          "t_3Ng6PH"
-        ],
-        "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
-        "observed_at": "2026-12-31T23:32:23.761041+00:00",
-        "archive_as_of": "2027-01-01T02:56:17.325731+00:00",
-        "basis": "independent_api_reconciled",
-        "reviewed_administrative_clubs": [
-          "t_2s2eyG"
-        ]
       },
       "complementary": {
         "home": {
@@ -70063,7 +71457,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2027-01-01T11:52:37.286732+00:00",
+  "scan_generated_at": "2027-01-01T12:18:58.038047+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -94999,14 +96393,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -95325,14 +96719,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -95622,14 +97016,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -95893,14 +97287,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -96190,14 +97584,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -96461,14 +97855,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -96732,14 +98126,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -97081,14 +98475,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -97350,14 +98744,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -97539,14 +98933,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -97731,14 +99125,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T11:52:56.835340+00:00",
+      "checked_at": "2027-01-01T12:19:20.442810+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -97757,27 +99151,27 @@
   },
   "france_full_slate_evidence": {
     "schema": "lfp-full-slate-v1",
-    "observed_at": "2026-12-30T18:27:50.054195+00:00",
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "snapshot": {
       "league_id": "l_3FJFUl",
       "season": "2026/2027",
       "division": 1,
       "verified": true,
-      "as_of": "2026-12-30T02:56:54.803344+00:00",
+      "as_of": "2027-01-01T02:56:17.325731+00:00",
       "table_source": "https://ligue1.com/fr/calendar/ligue1",
       "calendar_source": "https://ligue1.com/fr/calendar/ligue1",
       "calendar_mode": "complete_round",
       "round_id": "lfp:2026/2027:15",
       "calendar_sources": [
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73947",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73951",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73952",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73954",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73955",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73948",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73950",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73953",
-        "https://ligue1.com/fr/match-sheet/l1_championship_match_73949"
+        "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
+        "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
+        "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
+        "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
+        "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
+        "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
+        "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
+        "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
+        "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain"
       ],
       "standings": [
         {
@@ -97945,10 +99339,10 @@
       ],
       "fixtures": [
         {
-          "official_fixture_id": "l1_championship_match_73947",
+          "official_fixture_id": "73947",
           "home_team_id": "t_0EMLtg",
           "away_team_id": "t_2s2eyG",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73947",
+          "source_url": "https://ligue1.com/fr/match/73947/stade-brestois-29-olympique-de-marseille",
           "displayed_time": "17H",
           "displayed_day": "samedi 2 jan.",
           "displayed_round": "Journée 15",
@@ -97958,10 +99352,10 @@
           "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73951",
+          "official_fixture_id": "73951",
           "home_team_id": "t_2lHmy6",
           "away_team_id": "t_2Vc7mg",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73951",
+          "source_url": "https://ligue1.com/fr/match/73951/fc-lorient-aj-auxerre",
           "displayed_time": "21H",
           "displayed_day": "samedi 2 jan.",
           "displayed_round": "Journée 15",
@@ -97971,10 +99365,10 @@
           "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73952",
+          "official_fixture_id": "73952",
           "home_team_id": "t_13gLEF",
           "away_team_id": "t_0QUJ2Y",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73952",
+          "source_url": "https://ligue1.com/fr/match/73952/as-monaco-ogc-nice",
           "displayed_time": "21H",
           "displayed_day": "samedi 2 jan.",
           "displayed_round": "Journée 15",
@@ -97984,10 +99378,10 @@
           "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73954",
+          "official_fixture_id": "73954",
           "home_team_id": "t_3t6spd",
           "away_team_id": "t_0ZkdUF",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73954",
+          "source_url": "https://ligue1.com/fr/match/73954/toulouse-fc-angers-sco",
           "displayed_time": "21H",
           "displayed_day": "samedi 2 jan.",
           "displayed_round": "Journée 15",
@@ -97997,10 +99391,10 @@
           "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73955",
+          "official_fixture_id": "73955",
           "home_team_id": "t_0zVhE4",
           "away_team_id": "t_3Ng6PH",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73955",
+          "source_url": "https://ligue1.com/fr/match/73955/estac-troyes-stade-rennais-fc",
           "displayed_time": "21H",
           "displayed_day": "samedi 2 jan.",
           "displayed_round": "Journée 15",
@@ -98010,10 +99404,10 @@
           "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73948",
+          "official_fixture_id": "73948",
           "home_team_id": "t_0GDAiO",
           "away_team_id": "t_0xMlRV",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73948",
+          "source_url": "https://ligue1.com/fr/match/73948/le-mans-fc-olympique-lyonnais",
           "displayed_time": "15H",
           "displayed_day": "dimanche 3 jan.",
           "displayed_round": "Journée 15",
@@ -98023,10 +99417,10 @@
           "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73950",
+          "official_fixture_id": "73950",
           "home_team_id": "t_0tnX1I",
           "away_team_id": "t_1p1AQf",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73950",
+          "source_url": "https://ligue1.com/fr/match/73950/losc-lille-rc-strasbourg-alsace",
           "displayed_time": "17H15",
           "displayed_day": "dimanche 3 jan.",
           "displayed_round": "Journée 15",
@@ -98036,10 +99430,10 @@
           "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73953",
+          "official_fixture_id": "73953",
           "home_team_id": "t_0LMnwp",
           "away_team_id": "t_4BCeSu",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73953",
+          "source_url": "https://ligue1.com/fr/match/73953/paris-fc-havre-athletic-club",
           "displayed_time": "17H15",
           "displayed_day": "dimanche 3 jan.",
           "displayed_round": "Journée 15",
@@ -98049,10 +99443,10 @@
           "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
         },
         {
-          "official_fixture_id": "l1_championship_match_73949",
+          "official_fixture_id": "73949",
           "home_team_id": "t_38NVJO",
           "away_team_id": "t_41iFW3",
-          "source_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73949",
+          "source_url": "https://ligue1.com/fr/match/73949/rc-lens-paris-saint-germain",
           "displayed_time": "20H45",
           "displayed_day": "dimanche 3 jan.",
           "displayed_round": "Journée 15",
@@ -98099,10 +99493,10 @@
   "france_official_calendar": {
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
-    "admission_use": false,
-    "observed_at": "2027-01-01T11:52:56.835340+00:00",
+    "admission_use": true,
+    "observed_at": "2027-01-01T12:19:20.442810+00:00",
     "source_updated_at": null,
-    "kickoff_verified": false,
+    "kickoff_verified": true,
     "approved_rules": {
       "rules_source": "https://www.flashscore.fr/football/france/ligue-1/classement/CQF28KxR/classements/global/",
       "rules_basis": "user_approved_flashscore_zones_2026_12_28",
@@ -98142,7 +99536,13 @@
     "matching_clubs": 18,
     "differences": [],
     "official_cards": 9,
-    "slate_status": "missing_or_invalid_card_date"
+    "reviewed_clock_reconciliation": {
+      "reference_observed_at": "2026-12-31T21:38:30+00:00",
+      "reference_source": "https://ligue1.com/fr/articles/l1_article_6216-reprise-ou-et-quand-regarder-la-j15-ligue-1-2026-2027",
+      "displayed_clock_basis": "paris"
+    },
+    "slate_status": "verified",
+    "matched_fixtures": 9
   },
   "official_fixture_collection": {
     "status": "collected",
@@ -98355,9 +99755,10 @@
   ],
   "context_coverage": {
     "disparity_verified": 3,
-    "fixture_verified": 15,
-    "stake_verified": 0,
-    "research_rows_deferred_fixture_hold": 2
+    "fixture_verified": 16,
+    "stake_verified": 2,
+    "research_rows_deferred_fixture_hold": 2,
+    "research_rows_deferred_outside_gap": 1
   },
   "qualitative_coverage": {
     "appropriate_opponent": 1,
@@ -98659,48 +100060,19 @@
   "stake_gap_research": {
     "admission_use": false,
     "counts": {
-      "potential_gap_calendar_required": 11,
+      "potential_gap_calendar_required": 9,
       "table_or_identity_unverified": 2,
       "outside_reviewed_gaps_only": 14
     },
     "calendar_priorities": {
       "admission_use": false,
       "counts": {
-        "potential_gap_dossiers": 11,
-        "structure_pending": 9,
-        "calendar_priority_dossiers": 2
+        "potential_gap_dossiers": 9,
+        "structure_pending": 8,
+        "calendar_priority_dossiers": 1
       },
-      "unique_fixtures": 2,
+      "unique_fixtures": 1,
       "fixtures": [
-        {
-          "match_id": "m_3pUo04",
-          "league_id": "l_3FJFUl",
-          "season": "2026/2027",
-          "home_team_id": "t_13gLEF",
-          "away_team_id": "t_0QUJ2Y",
-          "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
-          "direct_competitor_ids": [
-            "t_0EMLtg",
-            "t_0LMnwp",
-            "t_0QUJ2Y",
-            "t_0tnX1I",
-            "t_0xMlRV",
-            "t_2lHmy6",
-            "t_2s2eyG",
-            "t_38NVJO",
-            "t_3Ng6PH"
-          ],
-          "candidates": [
-            {
-              "method": "team_goal",
-              "side": "home",
-              "target_team_id": "t_13gLEF",
-              "min_gap_points": 0,
-              "other_pending_criteria": []
-            }
-          ],
-          "min_gap_points": 0
-        },
         {
           "match_id": "m_2SeNTj",
           "league_id": "l_0ErfuF",
@@ -99072,6 +100444,178 @@
       "quota": {
         "X-RequestCounter-Reset": 60
       }
+    },
+    "l_4WFCIZ": {
+      "day": "2027-01-01",
+      "season": "2026/2027",
+      "observed_at": "2027-01-01T12:19:20.442810+00:00",
+      "source": "https://api.football-data.org/v4/competitions/PL/matches?season=2026&dateFrom=2027-01-01&dateTo=2027-01-09",
+      "status": "collected",
+      "cards": [
+        {
+          "provider_match_id": 560724,
+          "matchday": 19,
+          "home_team_id": "t_19Nr9K",
+          "away_team_id": "t_21IR9d",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-01T20:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560730,
+          "matchday": 19,
+          "home_team_id": "t_3eV7Ev",
+          "away_team_id": "t_2I313i",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T12:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560723,
+          "matchday": 19,
+          "home_team_id": "t_2ihyjC",
+          "away_team_id": "t_4bz4EP",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560725,
+          "matchday": 19,
+          "home_team_id": "t_1gkhxH",
+          "away_team_id": "t_2C9laO",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560726,
+          "matchday": 19,
+          "home_team_id": "t_2xPV6y",
+          "away_team_id": "t_0HV3k6",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560727,
+          "matchday": 19,
+          "home_team_id": "t_0BrMnM",
+          "away_team_id": "t_0C4xyR",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560729,
+          "matchday": 19,
+          "home_team_id": "t_0msSwp",
+          "away_team_id": "t_1c1ZPD",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560722,
+          "matchday": 19,
+          "home_team_id": "t_1iaglr",
+          "away_team_id": "t_4RqKpo",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-02T17:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560728,
+          "matchday": 19,
+          "home_team_id": "t_4R934X",
+          "away_team_id": "t_2eQl9k",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
+        },
+        {
+          "provider_match_id": 560731,
+          "matchday": 19,
+          "home_team_id": "t_0UCNPX",
+          "away_team_id": "t_4A7FfD",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-03T16:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560732,
+          "matchday": 20,
+          "home_team_id": "t_1gkhxH",
+          "away_team_id": "t_2ihyjC",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-05T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560735,
+          "matchday": 20,
+          "home_team_id": "t_3eV7Ev",
+          "away_team_id": "t_1iaglr",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-05T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560736,
+          "matchday": 20,
+          "home_team_id": "t_0msSwp",
+          "away_team_id": "t_0HV3k6",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-05T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560738,
+          "matchday": 20,
+          "home_team_id": "t_21IR9d",
+          "away_team_id": "t_4RqKpo",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-05T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560739,
+          "matchday": 20,
+          "home_team_id": "t_2xPV6y",
+          "away_team_id": "t_0BrMnM",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-05T20:15:00+00:00"
+        },
+        {
+          "provider_match_id": 560737,
+          "matchday": 20,
+          "home_team_id": "t_1c1ZPD",
+          "away_team_id": "t_4A7FfD",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-06T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560740,
+          "matchday": 20,
+          "home_team_id": "t_4bz4EP",
+          "away_team_id": "t_4R934X",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-06T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560741,
+          "matchday": 20,
+          "home_team_id": "t_2C9laO",
+          "away_team_id": "t_0C4xyR",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-06T19:30:00+00:00"
+        },
+        {
+          "provider_match_id": 560733,
+          "matchday": 20,
+          "home_team_id": "t_19Nr9K",
+          "away_team_id": "t_0UCNPX",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-06T20:15:00+00:00"
+        },
+        {
+          "provider_match_id": 560734,
+          "matchday": 20,
+          "home_team_id": "t_2I313i",
+          "away_team_id": "t_2eQl9k",
+          "status": "TIMED",
+          "kickoff_datetime_utc": "2027-01-07T20:00:00+00:00"
+        }
+      ],
+      "quota": {
+        "X-RequestCounter-Reset": 60
+      }
     }
   },
   "independent_calendar_research": {
@@ -99080,190 +100624,6 @@
     "new_requests": 1,
     "max_daily_requests": 8,
     "fixtures": [
-      {
-        "match_id": "m_3pUo04",
-        "league_id": "l_3FJFUl",
-        "season": "2026/2027",
-        "admission_use": false,
-        "official": false,
-        "source": "https://api.football-data.org/v4/competitions/FL1/matches?season=2026&dateFrom=2026-12-31&dateTo=2027-01-08",
-        "observed_at": "2026-12-31T23:32:23.761041+00:00",
-        "stake_verified": false,
-        "status": "direct_competitor_calendars_agree",
-        "matchday": 15,
-        "matched_fixtures": [
-          {
-            "match_id": "m_0EOsXz",
-            "provider_match_id": 559587,
-            "matchday": 15,
-            "home_team_id": "t_0EMLtg",
-            "away_team_id": "t_2s2eyG",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-02T16:00:00+00:00"
-          },
-          {
-            "match_id": "m_2VkKEa",
-            "provider_match_id": 559588,
-            "matchday": 15,
-            "home_team_id": "t_0zVhE4",
-            "away_team_id": "t_3Ng6PH",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
-          },
-          {
-            "match_id": "m_3pUo04",
-            "provider_match_id": 559590,
-            "matchday": 15,
-            "home_team_id": "t_13gLEF",
-            "away_team_id": "t_0QUJ2Y",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
-          },
-          {
-            "match_id": "m_1vile4",
-            "provider_match_id": 559592,
-            "matchday": 15,
-            "home_team_id": "t_2lHmy6",
-            "away_team_id": "t_2Vc7mg",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00"
-          },
-          {
-            "match_id": "m_2YFkl2",
-            "provider_match_id": 559586,
-            "matchday": 15,
-            "home_team_id": "t_0GDAiO",
-            "away_team_id": "t_0xMlRV",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-03T14:00:00+00:00"
-          },
-          {
-            "match_id": "m_3M2rJJ",
-            "provider_match_id": 559591,
-            "matchday": 15,
-            "home_team_id": "t_0LMnwp",
-            "away_team_id": "t_4BCeSu",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
-          },
-          {
-            "match_id": "m_08b4IX",
-            "provider_match_id": 559593,
-            "matchday": 15,
-            "home_team_id": "t_0tnX1I",
-            "away_team_id": "t_1p1AQf",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-03T16:15:00+00:00"
-          },
-          {
-            "match_id": "m_1zb4HL",
-            "provider_match_id": 559585,
-            "matchday": 15,
-            "home_team_id": "t_38NVJO",
-            "away_team_id": "t_41iFW3",
-            "status": "TIMED",
-            "kickoff_datetime_utc": "2027-01-03T19:45:00+00:00"
-          }
-        ],
-        "covered_team_ids": [
-          "t_0EMLtg",
-          "t_0LMnwp",
-          "t_0QUJ2Y",
-          "t_0tnX1I",
-          "t_0xMlRV",
-          "t_13gLEF",
-          "t_2lHmy6",
-          "t_2s2eyG",
-          "t_38NVJO",
-          "t_3Ng6PH"
-        ],
-        "unconfirmed_team_ids": [],
-        "stake_projections": [
-          {
-            "method": "team_goal",
-            "side": "home",
-            "target_team_id": "t_13gLEF",
-            "status": "supports_targeted_official_review",
-            "admission_use": false,
-            "official": false,
-            "stake_verified": false,
-            "target_rank_min": 4,
-            "target_rank_max": 6,
-            "rank_scenarios": {
-              "0": {
-                "possible_worst_rank_without_tiebreak": 9,
-                "possible_best_rank_even_with_adverse_ties": 7
-              },
-              "1": {
-                "possible_worst_rank_without_tiebreak": 8,
-                "possible_best_rank_even_with_adverse_ties": 4
-              },
-              "3": {
-                "possible_worst_rank_without_tiebreak": 4,
-                "possible_best_rank_even_with_adverse_ties": 3
-              }
-            },
-            "reviewed_boundaries": [
-              {
-                "kind": "champions_league",
-                "boundary_rank": 3,
-                "direction": "gain",
-                "gap_points": 1,
-                "gap_eligible": true,
-                "current_direction_confirmed": true,
-                "conditional_crossing_possible": true
-              },
-              {
-                "kind": "champions_league",
-                "boundary_rank": 4,
-                "direction": "defend",
-                "gap_points": 0,
-                "gap_eligible": true,
-                "current_direction_confirmed": false,
-                "conditional_crossing_possible": true
-              },
-              {
-                "kind": "champions_league",
-                "boundary_rank": 4,
-                "direction": "gain",
-                "gap_points": 0,
-                "gap_eligible": true,
-                "current_direction_confirmed": false,
-                "conditional_crossing_possible": true
-              },
-              {
-                "kind": "europa",
-                "boundary_rank": 5,
-                "direction": "defend",
-                "gap_points": 0,
-                "gap_eligible": true,
-                "current_direction_confirmed": false,
-                "conditional_crossing_possible": true
-              },
-              {
-                "kind": "europa",
-                "boundary_rank": 5,
-                "direction": "gain",
-                "gap_points": 0,
-                "gap_eligible": true,
-                "current_direction_confirmed": false,
-                "conditional_crossing_possible": true
-              },
-              {
-                "kind": "conference",
-                "boundary_rank": 6,
-                "direction": "defend",
-                "gap_points": 1,
-                "gap_eligible": true,
-                "current_direction_confirmed": true,
-                "conditional_crossing_possible": true
-              }
-            ],
-            "table_source": "https://api.football-data.org/v4/competitions/FL1/standings",
-            "table_observed_at": "2026-12-31T23:32:23.761041+00:00"
-          }
-        ]
-      },
       {
         "match_id": "m_2SeNTj",
         "league_id": "l_0ErfuF",
@@ -99349,17 +100709,24 @@
     "official": false,
     "max_new_per_cycle": 2,
     "daily_limit": 8,
-    "attempted_today": 4,
+    "attempted_today": 5,
     "counts": {
-      "awaiting_daily_collection": 4,
-      "compared": 4,
-      "independent_calendar_not_configured": 17
+      "compared": 5,
+      "independent_calendar_not_configured": 17,
+      "awaiting_daily_collection": 3
     },
     "leagues": {
       "l_4WFCIZ": {
         "season": "2026/2027",
         "admission_use": false,
-        "status": "awaiting_daily_collection"
+        "status": "compared",
+        "primary_fixtures": 20,
+        "secondary_fixtures": 20,
+        "exact_matches": 20,
+        "primary_unconfirmed_match_ids": [],
+        "secondary_unconfirmed": [],
+        "source": "https://api.football-data.org/v4/competitions/PL/matches?season=2026&dateFrom=2027-01-01&dateTo=2027-01-09",
+        "observed_at": "2027-01-01T12:19:20.442810+00:00"
       },
       "l_4DWyTT": {
         "season": "2026/2027",
@@ -99645,6 +101012,6 @@
     },
     "deferred_by_context": {}
   },
-  "source_commit": "3587ea5eb28f451d277f4f6f9bab5e775b4aa790",
-  "archive_commit": "956ba145c75b9cf9a1ecfa3c9e1b10052ac3ffb7"
+  "source_commit": "9f23127136a1a9331b233bd5d237a425e71a92d1",
+  "archive_commit": "6d7b24519065aa5d4cf778a078777a7f7376da9f"
 }
