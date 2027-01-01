@@ -1,6 +1,6 @@
 {
   "protocol": "academy-v3",
-  "updated_at": "2027-01-01T20:22:31.630450+00:00",
+  "updated_at": "2027-01-01T20:32:22.929948+00:00",
   "status": "fresh",
   "production_selections": 0,
   "rows": [
@@ -1509,7 +1509,7 @@
         "confirmed": true,
         "source_url": "https://spfl.co.uk/league/premiership/fixtures",
         "official_fixture_id": "g2643890",
-        "reviewed_at": "2027-01-01T20:22:31.630450+00:00",
+        "reviewed_at": "2027-01-01T20:32:22.929948+00:00",
         "note": "Exact official pre-match card; no full round or stake inferred."
       },
       "automatic_context": {
@@ -12754,29 +12754,29 @@
           ],
           "metrics": {
             "possession": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 4,
+              "known_matches": 5,
+              "four_of_five": true
             },
             "shots": {
-              "superior_matches": 3,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 5,
+              "known_matches": 5,
+              "four_of_five": true
             },
             "shots_on_target": {
-              "superior_matches": 2,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 3,
+              "known_matches": 5,
+              "four_of_five": false
             },
             "corners": {
-              "superior_matches": 3,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 5,
+              "known_matches": 5,
+              "four_of_five": true
             },
             "xg": {
-              "superior_matches": 1,
-              "known_matches": 3,
-              "four_of_five": null
+              "superior_matches": 2,
+              "known_matches": 5,
+              "four_of_five": false
             }
           },
           "goal_events": {
@@ -32965,27 +32965,27 @@
           "metrics": {
             "possession": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots_on_target": {
-              "superior_matches": 0,
-              "known_matches": 0,
+              "superior_matches": 1,
+              "known_matches": 1,
               "four_of_five": null
             },
             "corners": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "xg": {
-              "superior_matches": 0,
-              "known_matches": 0,
+              "superior_matches": 1,
+              "known_matches": 1,
               "four_of_five": null
             }
           },
@@ -39823,8 +39823,7 @@
         "approved_structural_levels",
         "relative_strength",
         "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
+        "appropriate_opponent"
       ],
       "recent_match_ids": {
         "home": [
@@ -39874,10 +39873,56 @@
                 "goals_against": 1,
                 "result": "win",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "expert_recent_only_ordinary",
                   "level": null,
                   "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_0NnBSa",
+                    "league_id": "l_0ErfuF",
+                    "season": "2026/2027",
+                    "club": "Levante",
+                    "classification": "HORS_TOP",
+                    "decision_date": "2027-01-01",
+                    "decision_reference": "user_levante_d1_hors_top_2027-01-01",
+                    "scope": "recent_opposition_only",
+                    "archived_club": "Levante UD",
+                    "d1_comparisons": [
+                      {
+                        "season_start": 2021,
+                        "final_rank": 19,
+                        "market_rank": 15,
+                        "eur_m": 77.9,
+                        "final_source_url": "https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=110",
+                        "market_source_url": "https://www.transfermarkt.com/laliga/startseite/wettbewerb/ES1/saison_id/2021"
+                      },
+                      {
+                        "season_start": 2025,
+                        "final_rank": 16,
+                        "market_rank": 14,
+                        "eur_m": 113.95,
+                        "final_source_url": "https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf#page=115",
+                        "market_source_url": "https://www.transfermarkt.de/laliga/startseite/wettbewerb/ES1/saison_id/2025"
+                      }
+                    ],
+                    "d2_seasons": [
+                      {
+                        "season_start": 2022,
+                        "final_rank": 3,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2022-2023-laliga-smartbank-42-r-racing-club-vs-fc-cartagena"
+                      },
+                      {
+                        "season_start": 2023,
+                        "final_rank": 8,
+                        "source_url": "https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=127"
+                      },
+                      {
+                        "season_start": 2024,
+                        "final_rank": 1,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2024-2025-laliga-hypermotion-42-r-racing-club-vs-granada-cf"
+                      }
+                    ]
+                  }
                 }
               },
               {
@@ -40136,10 +40181,56 @@
                 "goals_against": 3,
                 "result": "loss",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "expert_recent_only_ordinary",
                   "level": null,
                   "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_0NnBSa",
+                    "league_id": "l_0ErfuF",
+                    "season": "2026/2027",
+                    "club": "Levante",
+                    "classification": "HORS_TOP",
+                    "decision_date": "2027-01-01",
+                    "decision_reference": "user_levante_d1_hors_top_2027-01-01",
+                    "scope": "recent_opposition_only",
+                    "archived_club": "Levante UD",
+                    "d1_comparisons": [
+                      {
+                        "season_start": 2021,
+                        "final_rank": 19,
+                        "market_rank": 15,
+                        "eur_m": 77.9,
+                        "final_source_url": "https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=110",
+                        "market_source_url": "https://www.transfermarkt.com/laliga/startseite/wettbewerb/ES1/saison_id/2021"
+                      },
+                      {
+                        "season_start": 2025,
+                        "final_rank": 16,
+                        "market_rank": 14,
+                        "eur_m": 113.95,
+                        "final_source_url": "https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf#page=115",
+                        "market_source_url": "https://www.transfermarkt.de/laliga/startseite/wettbewerb/ES1/saison_id/2025"
+                      }
+                    ],
+                    "d2_seasons": [
+                      {
+                        "season_start": 2022,
+                        "final_rank": 3,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2022-2023-laliga-smartbank-42-r-racing-club-vs-fc-cartagena"
+                      },
+                      {
+                        "season_start": 2023,
+                        "final_rank": 8,
+                        "source_url": "https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=127"
+                      },
+                      {
+                        "season_start": 2024,
+                        "final_rank": 1,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2024-2025-laliga-hypermotion-42-r-racing-club-vs-granada-cf"
+                      }
+                    ]
+                  }
                 }
               },
               {
@@ -41190,13 +41281,14 @@
             "ordinary_profile": false
           },
           "opponent_defensive_weakness": {
-            "decision": null,
+            "decision": true,
             "qualifying_matches": [
+              "m_0bCfNS",
               "m_2s2FJD"
             ],
             "minimum": 2,
             "window": "venue_last_five",
-            "known_levels": 2
+            "known_levels": 3
           }
         }
       },
@@ -42674,27 +42766,27 @@
           "metrics": {
             "possession": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "shots_on_target": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "corners": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             },
             "xg": {
               "superior_matches": 0,
-              "known_matches": 0,
+              "known_matches": 1,
               "four_of_five": null
             }
           },
@@ -50058,8 +50150,7 @@
       "status": "factual_pass_context_not_certified",
       "missing": [
         "stake",
-        "appropriate_opponent",
-        "opponent_defensive_weakness"
+        "appropriate_opponent"
       ],
       "recent_match_ids": {
         "home": [
@@ -50327,10 +50418,56 @@
                 "goals_against": 3,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "expert_recent_only_ordinary",
                   "level": null,
                   "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_0NnBSa",
+                    "league_id": "l_0ErfuF",
+                    "season": "2026/2027",
+                    "club": "Levante",
+                    "classification": "HORS_TOP",
+                    "decision_date": "2027-01-01",
+                    "decision_reference": "user_levante_d1_hors_top_2027-01-01",
+                    "scope": "recent_opposition_only",
+                    "archived_club": "Levante UD",
+                    "d1_comparisons": [
+                      {
+                        "season_start": 2021,
+                        "final_rank": 19,
+                        "market_rank": 15,
+                        "eur_m": 77.9,
+                        "final_source_url": "https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=110",
+                        "market_source_url": "https://www.transfermarkt.com/laliga/startseite/wettbewerb/ES1/saison_id/2021"
+                      },
+                      {
+                        "season_start": 2025,
+                        "final_rank": 16,
+                        "market_rank": 14,
+                        "eur_m": 113.95,
+                        "final_source_url": "https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf#page=115",
+                        "market_source_url": "https://www.transfermarkt.de/laliga/startseite/wettbewerb/ES1/saison_id/2025"
+                      }
+                    ],
+                    "d2_seasons": [
+                      {
+                        "season_start": 2022,
+                        "final_rank": 3,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2022-2023-laliga-smartbank-42-r-racing-club-vs-fc-cartagena"
+                      },
+                      {
+                        "season_start": 2023,
+                        "final_rank": 8,
+                        "source_url": "https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=127"
+                      },
+                      {
+                        "season_start": 2024,
+                        "final_rank": 1,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2024-2025-laliga-hypermotion-42-r-racing-club-vs-granada-cf"
+                      }
+                    ]
+                  }
                 }
               },
               {
@@ -50435,10 +50572,56 @@
                 "goals_against": 3,
                 "result": "draw",
                 "opponent_structure": {
-                  "status": "unknown",
+                  "status": "expert_recent_only_ordinary",
                   "level": null,
                   "as_of": "2027-01-01",
-                  "basis": "current_structural_registry_not_historical_rank"
+                  "basis": "current_structural_registry_not_historical_rank",
+                  "expert_evidence": {
+                    "team_id": "t_0NnBSa",
+                    "league_id": "l_0ErfuF",
+                    "season": "2026/2027",
+                    "club": "Levante",
+                    "classification": "HORS_TOP",
+                    "decision_date": "2027-01-01",
+                    "decision_reference": "user_levante_d1_hors_top_2027-01-01",
+                    "scope": "recent_opposition_only",
+                    "archived_club": "Levante UD",
+                    "d1_comparisons": [
+                      {
+                        "season_start": 2021,
+                        "final_rank": 19,
+                        "market_rank": 15,
+                        "eur_m": 77.9,
+                        "final_source_url": "https://rfef.es/sites/default/files/2023-07/MEMORIA%202022.pdf#page=110",
+                        "market_source_url": "https://www.transfermarkt.com/laliga/startseite/wettbewerb/ES1/saison_id/2021"
+                      },
+                      {
+                        "season_start": 2025,
+                        "final_rank": 16,
+                        "market_rank": 14,
+                        "eur_m": 113.95,
+                        "final_source_url": "https://rfef.es/sites/default/files/2026-11/MEMORIA_RFEF_2025-2026_05.11.2026_baja.pdf#page=115",
+                        "market_source_url": "https://www.transfermarkt.de/laliga/startseite/wettbewerb/ES1/saison_id/2025"
+                      }
+                    ],
+                    "d2_seasons": [
+                      {
+                        "season_start": 2022,
+                        "final_rank": 3,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2022-2023-laliga-smartbank-42-r-racing-club-vs-fc-cartagena"
+                      },
+                      {
+                        "season_start": 2023,
+                        "final_rank": 8,
+                        "source_url": "https://rfef.es/sites/default/files/2024-11/MEMORIA_RFEF_2024_Interactivo.pdf#page=127"
+                      },
+                      {
+                        "season_start": 2024,
+                        "final_rank": 1,
+                        "source_url": "https://www.realracingclub.es/partidos/temporada-2024-2025-laliga-hypermotion-42-r-racing-club-vs-granada-cf"
+                      }
+                    ]
+                  }
                 }
               }
             ],
@@ -51746,13 +51929,14 @@
             "ordinary_profile": true
           },
           "opponent_defensive_weakness": {
-            "decision": null,
+            "decision": true,
             "qualifying_matches": [
-              "m_2gB2TY"
+              "m_2gB2TY",
+              "m_4DCoM4"
             ],
             "minimum": 2,
             "window": "venue_last_five",
-            "known_levels": 4
+            "known_levels": 5
           }
         }
       },
@@ -67812,7 +67996,7 @@
     "ldem_D1": 4,
     "ldem_D2": 0
   },
-  "scan_generated_at": "2027-01-01T20:22:06.933692+00:00",
+  "scan_generated_at": "2027-01-01T20:32:01.939514+00:00",
   "history_generated_at": "2027-01-01T02:56:17.325731+00:00",
   "current_standings": {
     "source": "PitchAPI /leagues (reconstructed from completed matches)",
@@ -90042,10 +90226,10 @@
     ]
   },
   "recent_opposition_coverage": {
-    "unknown": 270,
+    "unknown": 267,
     "documented_ordinary": 131,
     "certified_top": 129,
-    "expert_recent_only_ordinary": 3
+    "expert_recent_only_ordinary": 6
   },
   "structural_review": {
     "status_counts": {
@@ -90437,14 +90621,14 @@
   "france_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "disagrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/FL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -90763,14 +90947,14 @@
   "england_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91060,14 +91244,14 @@
   "spain_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PD/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91331,14 +91515,14 @@
   "germany_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/BL1/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91628,14 +91812,14 @@
   "italy_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/SA/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -91899,14 +92083,14 @@
   "portugal_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/PPL/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92170,14 +92354,14 @@
   "netherlands_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/DED/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92519,14 +92703,14 @@
   "championship_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.football-data.org/v4/competitions/ELC/standings",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92788,14 +92972,14 @@
   "belgium_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=63",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -92977,14 +93161,14 @@
   "switzerland_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees_season_unverified",
       "season_explicitly_verified": false,
       "source": "https://apiv3.apifootball.com/?action=get_standings&league_id=308",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93169,14 +93353,14 @@
   "denmark_table_crosscheck": {
     "official": false,
     "admission_use": false,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "archive_status": "reconciled_internal_totals",
     "independent_api": {
       "status": "agrees",
       "season_explicitly_verified": true,
       "source": "https://api.sportmonks.com/v3/football/standings/seasons/27897",
       "observed_at": "2026-12-31T23:32:23.761041+00:00",
-      "checked_at": "2027-01-01T20:22:31.630450+00:00",
+      "checked_at": "2027-01-01T20:32:22.929948+00:00",
       "cache_hit": true,
       "source_updated_at": null,
       "may_be_delayed": true,
@@ -93538,7 +93722,7 @@
     "status": "table_agrees",
     "source": "https://ligue1.com/fr/calendar/ligue1",
     "admission_use": true,
-    "observed_at": "2027-01-01T20:22:31.630450+00:00",
+    "observed_at": "2027-01-01T20:32:22.929948+00:00",
     "source_updated_at": null,
     "kickoff_verified": true,
     "approved_rules": {
@@ -93740,23 +93924,6 @@
           "additional_qualifying_matches_needed": 1
         }
       ]
-    },
-    {
-      "league_id": "l_0ErfuF",
-      "season": "2026/2027",
-      "team_id": "t_0NnBSa",
-      "club": "Levante",
-      "first_kickoff": "2027-01-04T20:00:00Z",
-      "cases": [
-        {
-          "match_id": "m_2SeNTj",
-          "method": "team_goal",
-          "criterion": "opponent_defensive_weakness",
-          "recent_match_id": "m_4DCoM4",
-          "event_count": 3,
-          "additional_qualifying_matches_needed": 1
-        }
-      ]
     }
   ],
   "structural_opponent_priorities": [
@@ -93811,7 +93978,7 @@
   },
   "qualitative_coverage": {
     "appropriate_opponent": 2,
-    "opponent_defensive_weakness": 6,
+    "opponent_defensive_weakness": 8,
     "outsider_offensive_behaviour": 2
   },
   "structural_target_priorities": [
@@ -94293,8 +94460,7 @@
               "target_team_id": "t_0HSzvM",
               "min_gap_points": 2,
               "other_pending_criteria": [
-                "appropriate_opponent",
-                "opponent_defensive_weakness"
+                "appropriate_opponent"
               ]
             }
           ],
@@ -95550,9 +95716,9 @@
     }
   },
   "stats_collector": {
-    "status": "run_cap",
-    "attempted_this_run": 8,
-    "attempts_today_utc": 16,
+    "status": "ready",
+    "attempted_this_run": 2,
+    "attempts_today_utc": 18,
     "daily_limit": 48,
     "per_run_limit": 8,
     "source": "PitchAPI /matches/{id}/stats",
@@ -95566,13 +95732,13 @@
     "complete_stats_cache_days": 90,
     "partial_stats_cache_days": 7,
     "cache_reused_this_run": {
-      "complete": 30
+      "complete": 38
     },
     "deferred_by_time": {
       "outside_optional_window": 1
     },
     "deferred_by_context": {}
   },
-  "source_commit": "2cef5fefe6f1cc87cb100efb8c284e2cc3bf894d",
-  "archive_commit": "254356ca126d4b2d9d357b75b9e006991b08fa7b"
+  "source_commit": "89221ea844f4ce8d0e3544a8ddd4eb734ae2905a",
+  "archive_commit": "37e16d9bc4f970e75c8dbd5549a19dacc965521f"
 }
