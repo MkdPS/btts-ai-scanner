@@ -1,11 +1,11 @@
 {
   "protocol": "academy-ldem-prospective-v2",
-  "updated_at": "2027-01-02T03:16:01.174572+00:00",
+  "updated_at": "2027-01-02T10:45:15.340746+00:00",
   "capture": {
-    "new": 0,
+    "new": 50,
     "new_context": 0,
     "excluded": {
-      "not_same_utc_day_or_history_not_today": 147
+      "not_same_utc_day_or_history_not_today": 97
     },
     "source": {
       "new": 147,
@@ -14,7 +14,8 @@
         "archive_mismatch_or_ambiguous_league": 1
       },
       "archive_exclusions": {
-        "outside_domestic_whitelist": 618
+        "outside_domestic_whitelist": 618,
+        "after_cutoff": 1
       },
       "source_admission": {
         "new": 148,
@@ -25,16 +26,1015 @@
     }
   },
   "review_queue": {
-    "rows": [],
+    "rows": [
+      {
+        "match_id": "m_3zpPgw",
+        "league": "Premier League",
+        "home_team": "Arsenal",
+        "away_team": "Ipswich Town",
+        "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_4WFCIZ",
+          "season": "2026/2027",
+          "home_team_id": "t_1gkhxH",
+          "away_team_id": "t_2C9laO"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-30",
+            true,
+            0,
+            4
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              1,
+              2
+            ],
+            [
+              "2026-12-20",
+              false,
+              0,
+              4
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-06",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-13",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-20",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-27",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-30",
+              false,
+              2,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-13",
+              true,
+              4,
+              1
+            ],
+            [
+              "2026-12-20",
+              true,
+              3,
+              2
+            ]
+          ],
+          "home_goals_last_five": 11,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 0
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.129587+00:00"
+      },
+      {
+        "match_id": "m_4KIN5J",
+        "league": "Premier League",
+        "home_team": "Brentford",
+        "away_team": "Crystal Palace",
+        "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_4WFCIZ",
+          "season": "2026/2027",
+          "home_team_id": "t_2ihyjC",
+          "away_team_id": "t_4bz4EP"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-30",
+            true,
+            0,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-05",
+              false,
+              3,
+              3
+            ],
+            [
+              "2026-12-20",
+              false,
+              2,
+              2
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-05",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-12-19",
+              true,
+              1,
+              4
+            ],
+            [
+              "2026-12-26",
+              false,
+              0,
+              0
+            ],
+            [
+              "2026-12-30",
+              false,
+              3,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-05",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-19",
+              true,
+              1,
+              4
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 1
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.129958+00:00"
+      },
+      {
+        "match_id": "m_4Mbhbz",
+        "league": "Ligat ha'Al",
+        "home_team": "Maccabi Netanya",
+        "away_team": "Hapoel Ramat Gan",
+        "kickoff_datetime_utc": "2027-01-02T15:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_16Sq13",
+          "season": "2026/2027",
+          "home_team_id": "t_2gLor7",
+          "away_team_id": "t_2bVYts"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-30",
+            true,
+            0,
+            0
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-01",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-20",
+              false,
+              3,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-03",
+              false,
+              1,
+              5
+            ],
+            [
+              "2026-12-07",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-12",
+              false,
+              0,
+              0
+            ],
+            [
+              "2026-12-19",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-30",
+              false,
+              1,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-07",
+              true,
+              3,
+              1
+            ],
+            [
+              "2026-12-19",
+              true,
+              3,
+              1
+            ]
+          ],
+          "home_goals_last_five": 8,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.130161+00:00"
+      },
+      {
+        "match_id": "m_35BUhE",
+        "league": "Saudi Pro League",
+        "home_team": "Al Qadsiah",
+        "away_team": "Al Khaleej",
+        "kickoff_datetime_utc": "2027-01-02T16:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_0Lpz1f",
+          "season": "2026/2027",
+          "home_team_id": "t_398m23",
+          "away_team_id": "t_3ME0TB"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-18",
+            true,
+            1,
+            5
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-27",
+              false,
+              1,
+              2
+            ],
+            [
+              "2026-12-10",
+              false,
+              1,
+              3
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-10-29",
+              false,
+              6,
+              0
+            ],
+            [
+              "2026-11-27",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-04",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-11",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-15",
+              false,
+              6,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-27",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-11",
+              true,
+              2,
+              1
+            ]
+          ],
+          "home_goals_last_five": 16,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 1
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.130381+00:00"
+      },
+      {
+        "match_id": "m_1vile4",
+        "league": "Ligue 1",
+        "home_team": "Lorient",
+        "away_team": "Auxerre",
+        "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+        "research_identity": {
+          "league_id": "l_3FJFUl",
+          "season": "2026/2027",
+          "home_team_id": "t_2lHmy6",
+          "away_team_id": "t_2Vc7mg"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-11",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-21",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-05",
+              false,
+              1,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-08",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-11-22",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-11-28",
+              false,
+              0,
+              2
+            ],
+            [
+              "2026-12-05",
+              false,
+              2,
+              0
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-22",
+              true,
+              1,
+              1
+            ],
+            [
+              "2026-12-13",
+              true,
+              2,
+              0
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 1
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.130948+00:00"
+      },
+      {
+        "match_id": "m_1tAzr3",
+        "league": "Premier League",
+        "home_team": "Manchester City",
+        "away_team": "Tottenham Hotspur",
+        "kickoff_datetime_utc": "2027-01-03T16:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_4WFCIZ",
+          "season": "2026/2027",
+          "home_team_id": "t_0UCNPX",
+          "away_team_id": "t_4A7FfD"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-29",
+            true,
+            1,
+            1
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-14",
+              false,
+              0,
+              2
+            ],
+            [
+              "2026-12-19",
+              false,
+              1,
+              2
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-05",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-12",
+              true,
+              3,
+              3
+            ],
+            [
+              "2026-12-19",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-26",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-29",
+              false,
+              0,
+              0
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-12",
+              true,
+              3,
+              3
+            ],
+            [
+              "2026-12-19",
+              true,
+              2,
+              1
+            ]
+          ],
+          "home_goals_last_five": 8,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 2,
+          "home_losses_last_five": 0
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.132251+00:00"
+      },
+      {
+        "match_id": "m_2lO2fv",
+        "league": "Serie A",
+        "home_team": "Milan",
+        "away_team": "Fiorentina",
+        "kickoff_datetime_utc": "2027-01-05T19:45:00+00:00",
+        "research_identity": {
+          "league_id": "l_0ALvwF",
+          "season": "2026/2027",
+          "home_team_id": "t_1DYf1D",
+          "away_team_id": "t_3QzSiW"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-20",
+            true,
+            1,
+            3
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-29",
+              false,
+              0,
+              1
+            ],
+            [
+              "2026-12-13",
+              false,
+              0,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-22",
+              true,
+              5,
+              1
+            ],
+            [
+              "2026-11-30",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-12-06",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-13",
+              false,
+              1,
+              1
+            ],
+            [
+              "2026-12-19",
+              true,
+              1,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-06",
+              true,
+              1,
+              0
+            ],
+            [
+              "2026-12-19",
+              true,
+              1,
+              1
+            ]
+          ],
+          "home_goals_last_five": 9,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 0
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.135362+00:00"
+      },
+      {
+        "match_id": "m_0Y2SeX",
+        "league": "Qatar Stars League",
+        "home_team": "Lusail City",
+        "away_team": "Al Ahli",
+        "kickoff_datetime_utc": "2027-01-07T16:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_3wr44B",
+          "season": "2026/2027",
+          "home_team_id": "t_0tSBlO",
+          "away_team_id": "t_4AU94D"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-03",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-10-30",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-11-06",
+              false,
+              2,
+              2
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-10-31",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-11-08",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-11-20",
+              false,
+              2,
+              3
+            ],
+            [
+              "2026-11-27",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-05",
+              true,
+              1,
+              2
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-27",
+              true,
+              2,
+              0
+            ],
+            [
+              "2026-12-05",
+              true,
+              1,
+              2
+            ]
+          ],
+          "home_goals_last_five": 10,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 2
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.136546+00:00"
+      },
+      {
+        "match_id": "m_38TwnF",
+        "league": "Bundesliga",
+        "home_team": "Borussia Dortmund",
+        "away_team": "Mainz 05",
+        "kickoff_datetime_utc": "2027-01-08T19:30:00+00:00",
+        "research_identity": {
+          "league_id": "l_1Isor4",
+          "season": "2026/2027",
+          "home_team_id": "t_386iz1",
+          "away_team_id": "t_3pp390"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-19",
+            true,
+            2,
+            2
+          ],
+          "away_last_two_away": [
+            [
+              "2026-11-22",
+              false,
+              1,
+              3
+            ],
+            [
+              "2026-12-05",
+              false,
+              3,
+              1
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-11-21",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-11-29",
+              true,
+              1,
+              2
+            ],
+            [
+              "2026-12-06",
+              false,
+              1,
+              0
+            ],
+            [
+              "2026-12-12",
+              true,
+              4,
+              2
+            ],
+            [
+              "2026-12-19",
+              false,
+              0,
+              2
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-11-29",
+              true,
+              1,
+              2
+            ],
+            [
+              "2026-12-12",
+              true,
+              4,
+              2
+            ]
+          ],
+          "home_goals_last_five": 7,
+          "home_matches_scored_last_five": 4,
+          "home_wins_last_five": 3,
+          "home_losses_last_five": 2
+        },
+        "status": "needs_context_and_recheck",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.137434+00:00"
+      }
+    ],
     "documented_exclusions": [],
     "fixture_holds": [],
-    "division_pending": [],
-    "status": "unavailable",
+    "division_pending": [
+      {
+        "match_id": "m_3bThMa",
+        "league": "Saudi First Division",
+        "home_team": "Al Anwar",
+        "away_team": "Al Bukayriyah",
+        "kickoff_datetime_utc": "2027-01-05T12:20:00+00:00",
+        "research_identity": {
+          "league_id": "l_3CB6qX",
+          "season": "2026/2027",
+          "home_team_id": "t_2JfNRc",
+          "away_team_id": "t_0vCP0a"
+        },
+        "history_generated_at": "2027-01-02T09:03:45.346401+00:00",
+        "archive_cutoff_utc": "2027-01-01",
+        "source_commit": "38af05d3ff352b28ad801aaa9ea2de42cf7329b2",
+        "archive_commit": "ad27f4eaac38a4a5b789c9f797967c85352b3126",
+        "evidence": {
+          "away_last_match": [
+            "2026-12-29",
+            true,
+            2,
+            3
+          ],
+          "away_last_two_away": [
+            [
+              "2026-12-08",
+              false,
+              2,
+              3
+            ],
+            [
+              "2026-12-21",
+              false,
+              1,
+              2
+            ]
+          ],
+          "home_last_five": [
+            [
+              "2026-12-06",
+              false,
+              2,
+              1
+            ],
+            [
+              "2026-12-11",
+              true,
+              2,
+              1
+            ],
+            [
+              "2026-12-16",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-22",
+              false,
+              1,
+              2
+            ],
+            [
+              "2026-12-28",
+              true,
+              2,
+              1
+            ]
+          ],
+          "home_last_two_home": [
+            [
+              "2026-12-16",
+              true,
+              3,
+              2
+            ],
+            [
+              "2026-12-28",
+              true,
+              2,
+              1
+            ]
+          ],
+          "home_goals_last_five": 10,
+          "home_matches_scored_last_five": 5,
+          "home_wins_last_five": 4,
+          "home_losses_last_five": 1
+        },
+        "status": "division_protocol_pending",
+        "missing": [
+          "TOP1/2 sur cinq saisons",
+          "relative_strength",
+          "stake",
+          "favorite_scoring_capacity",
+          "outsider_offensive_behaviour",
+          "outsider_goal_distribution"
+        ],
+        "source_observed_at": "2027-01-02T10:44:58.133456+00:00",
+        "scope_evidence": {
+          "status": "division_protocol_pending",
+          "division": "sa.2",
+          "source_url": "https://www.spl.com.sa/en/news/rsl-101-get-to-know-the-saudi-top-flight",
+          "published_date": "2024-08-01",
+          "note": "Yelo First Division : deuxième niveau saoudien officiel, hors périmètre des cinq D2 approuvées."
+        }
+      }
+    ],
+    "status": "fresh",
     "horizon_days": 7,
-    "scan_generated_at": "2027-01-02T03:15:37.145151+00:00",
-    "history_generated_at": "2027-01-01T02:56:17.325731+00:00"
+    "scan_generated_at": "2027-01-02T10:44:58.137501+00:00",
+    "history_generated_at": "2027-01-02T09:03:45.346401+00:00"
   },
-  "total_observations": 250,
+  "total_observations": 300,
   "baseline": {
     "selected": 247,
     "won": 130,
@@ -44,8 +1044,8 @@
       46.41,
       58.77
     ],
-    "total": 250,
-    "pending": 3
+    "total": 300,
+    "pending": 53
   },
   "factual": {
     "selected": 22,
@@ -56,8 +1056,8 @@
       30.72,
       69.28
     ],
-    "total": 22,
-    "pending": 0
+    "total": 27,
+    "pending": 5
   },
   "strict": {
     "selected": 0,
@@ -1913,6 +2913,426 @@
         ],
         "home_goals_last_five": 10,
         "home_matches_scored_last_five": 3,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_3zpPgw",
+      "league": "Premier League",
+      "home_team": "Arsenal",
+      "away_team": "Ipswich Town",
+      "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00",
+      "captured_at": "2027-01-02T10:45:15.340746+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-30",
+          true,
+          0,
+          4
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-05",
+            false,
+            1,
+            2
+          ],
+          [
+            "2026-12-20",
+            false,
+            0,
+            4
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-12-06",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-13",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-12-20",
+            true,
+            3,
+            2
+          ],
+          [
+            "2026-12-27",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-30",
+            false,
+            2,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-13",
+            true,
+            4,
+            1
+          ],
+          [
+            "2026-12-20",
+            true,
+            3,
+            2
+          ]
+        ],
+        "home_goals_last_five": 11,
+        "home_matches_scored_last_five": 5,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 0
+      }
+    },
+    {
+      "match_id": "m_4KIN5J",
+      "league": "Premier League",
+      "home_team": "Brentford",
+      "away_team": "Crystal Palace",
+      "kickoff_datetime_utc": "2027-01-02T15:00:00+00:00",
+      "captured_at": "2027-01-02T10:45:15.340746+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-30",
+          true,
+          0,
+          2
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-05",
+            false,
+            3,
+            3
+          ],
+          [
+            "2026-12-20",
+            false,
+            2,
+            2
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-12-05",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-12-19",
+            true,
+            1,
+            4
+          ],
+          [
+            "2026-12-26",
+            false,
+            0,
+            0
+          ],
+          [
+            "2026-12-30",
+            false,
+            3,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-05",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-19",
+            true,
+            1,
+            4
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 2,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_4Mbhbz",
+      "league": "Ligat ha'Al",
+      "home_team": "Maccabi Netanya",
+      "away_team": "Hapoel Ramat Gan",
+      "kickoff_datetime_utc": "2027-01-02T15:30:00+00:00",
+      "captured_at": "2027-01-02T10:45:15.340746+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-30",
+          true,
+          0,
+          0
+        ],
+        "away_last_two_away": [
+          [
+            "2026-12-01",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-20",
+            false,
+            3,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-12-03",
+            false,
+            1,
+            5
+          ],
+          [
+            "2026-12-07",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-12",
+            false,
+            0,
+            0
+          ],
+          [
+            "2026-12-19",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-30",
+            false,
+            1,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-12-07",
+            true,
+            3,
+            1
+          ],
+          [
+            "2026-12-19",
+            true,
+            3,
+            1
+          ]
+        ],
+        "home_goals_last_five": 8,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 3,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_35BUhE",
+      "league": "Saudi Pro League",
+      "home_team": "Al Qadsiah",
+      "away_team": "Al Khaleej",
+      "kickoff_datetime_utc": "2027-01-02T16:30:00+00:00",
+      "captured_at": "2027-01-02T10:45:15.340746+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-18",
+          true,
+          1,
+          5
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-27",
+            false,
+            1,
+            2
+          ],
+          [
+            "2026-12-10",
+            false,
+            1,
+            3
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-10-29",
+            false,
+            6,
+            0
+          ],
+          [
+            "2026-11-27",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-04",
+            false,
+            0,
+            1
+          ],
+          [
+            "2026-12-11",
+            true,
+            2,
+            1
+          ],
+          [
+            "2026-12-15",
+            false,
+            6,
+            1
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-27",
+            true,
+            2,
+            0
+          ],
+          [
+            "2026-12-11",
+            true,
+            2,
+            1
+          ]
+        ],
+        "home_goals_last_five": 16,
+        "home_matches_scored_last_five": 4,
+        "home_wins_last_five": 4,
+        "home_losses_last_five": 1
+      }
+    },
+    {
+      "match_id": "m_1vile4",
+      "league": "Ligue 1",
+      "home_team": "Lorient",
+      "away_team": "Auxerre",
+      "kickoff_datetime_utc": "2027-01-02T20:00:00+00:00",
+      "captured_at": "2027-01-02T10:45:15.340746+00:00",
+      "factual_pass": true,
+      "strict_reviewed": false,
+      "outcome": null,
+      "resolution": "awaiting_result",
+      "evidence": {
+        "away_last_match": [
+          "2026-12-11",
+          true,
+          1,
+          1
+        ],
+        "away_last_two_away": [
+          [
+            "2026-11-21",
+            false,
+            1,
+            1
+          ],
+          [
+            "2026-12-05",
+            false,
+            1,
+            1
+          ]
+        ],
+        "home_last_five": [
+          [
+            "2026-11-08",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-11-22",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-11-28",
+            false,
+            0,
+            2
+          ],
+          [
+            "2026-12-05",
+            false,
+            2,
+            0
+          ],
+          [
+            "2026-12-13",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_last_two_home": [
+          [
+            "2026-11-22",
+            true,
+            1,
+            1
+          ],
+          [
+            "2026-12-13",
+            true,
+            2,
+            0
+          ]
+        ],
+        "home_goals_last_five": 7,
+        "home_matches_scored_last_five": 4,
         "home_wins_last_five": 3,
         "home_losses_last_five": 1
       }
