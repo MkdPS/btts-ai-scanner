@@ -36,6 +36,10 @@ RULES_SEASON = "2026/2027"
 REVIEWED_ON = "2026-12-31"
 # (division, source, basis, boundary ranks/kinds)
 DOMESTIC_RULES = {
+    # Spanish Segunda: research boundaries only; independent table support
+    # must be verified separately before any gap evidence can be emitted.
+    "l_3kyHLd": (2, "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
+        "official_domestic_promotion_playoff_and_survival_only", ((2,"promotion"),(6,"playoff"),(18,"survival"))),
     crosscheck.ENGLAND.league: (1, ENGLAND_RULES_SOURCE,
         "official_title_and_direct_survival_only", ((1,"title"),(17,"survival"))),
     crosscheck.SPAIN.league: (1, "https://rfef.es/sites/default/files/2026-06/1._CNL_Primera_y_Segunda_Division.pdf",
